@@ -71,12 +71,33 @@ pub fn normalize_windows_path(raw: &str) -> String {
     trimmed.trim_end_matches('\\').to_ascii_lowercase()
 }
 
-/// 优先规范化实体路径，不可用时回退字面规范化字符串。
+/// 优先规范化实体路径；若目标尚不存在则回溯最深已存在祖先展开 8.3 短路径后拼回普通子段。
 pub fn canonical_text(path: &Path) -> String {
-    fs::canonicalize(path)
-        .unwrap_or_else(|_| path.to_path_buf())
-        .to_string_lossy()
-        .into_owned()
+    if let Ok(canonical) = fs::canonicalize(path) {
+        return canonical.to_string_lossy().into_owned();
+    }
+    let mut tail = Vec::new();
+    let mut cursor = path;
+    while !cursor.exists() {
+        match cursor.components().next_back() {
+            Some(std::path::Component::Normal(name)) => tail.push(name.to_os_string()),
+            _ => return path.to_string_lossy().into_owned(),
+        }
+        let Some(parent) = cursor.parent() else {
+            return path.to_string_lossy().into_owned();
+        };
+        cursor = parent;
+    }
+    let mut resolved = fs::canonicalize(cursor).unwrap_or_else(|_| cursor.to_path_buf());
+    for part in tail.into_iter().rev() {
+        resolved.push(part);
+    }
+    resolved.to_string_lossy().into_owned()
+}
+
+/// 生成展开 Windows 8.3 短路径、去除 `\\?\` 前缀且大小写无关的比较规范键。
+pub fn canonical_windows_key(path: &Path) -> String {
+    normalize_windows_path(&canonical_text(path))
 }
 
 /// 仅向即将启动的游戏子进程环境块注入只读归属指纹，父进程环境保持不变且不含凭据。

@@ -4,6 +4,15 @@
 param([string]$Python = 'python', [string]$Ruff = 'ruff')
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+# 统一子进程标准流解码为 UTF-8，避免 cmd/pnpm 触发 CP936 代码页导致中文输出乱码。
+$taskUtf8 = [System.Text.UTF8Encoding]::new($false)
+$taskPrevPipelineEncoding = $OutputEncoding
+$taskPrevConsoleEncoding = $null
+try {
+    $taskPrevConsoleEncoding = [Console]::OutputEncoding
+    [Console]::OutputEncoding = $taskUtf8
+} catch {}
+$OutputEncoding = $taskUtf8
 
 # taskRoot 由脚本位置确定；工具不存在时在构建前失败，不自动安装解释器或格式器。
 $taskRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
@@ -29,4 +38,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw '独立探针验收失败' }
 } finally {
     Pop-Location
+    $OutputEncoding = $taskPrevPipelineEncoding
+    if ($null -ne $taskPrevConsoleEncoding) {
+        try { [Console]::OutputEncoding = $taskPrevConsoleEncoding } catch {}
+    }
 }

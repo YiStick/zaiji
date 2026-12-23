@@ -30,6 +30,14 @@ jobs:
           node-version: 24
           cache: pnpm
 
+      - name: 安装 Python 3.12 与 Ruff
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装固定版本 Ruff
+        run: python -m pip install --disable-pip-version-check ruff==0.17.3
+
       - name: 配置 Rust MSVC 工具链
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -52,8 +60,11 @@ jobs:
       - name: 纯 Rust 多开核心库检查
         run: pnpm check:multi-launch
 
-      - name: 构建正式读取组件并检查客户端静态、覆盖率、原生与前端产物
-        run: pnpm check:client
+      - name: 读取器构建、Python/Ruff 与模拟进程桥接检查
+        run: pnpm check:reader
+
+      - name: 客户端静态、五子包覆盖率、原生与前端产物检查
+        run: pnpm --dir apps/desktop check
 
       - name: 独立探针与解包器检查
         run: pnpm check:probes

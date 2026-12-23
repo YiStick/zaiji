@@ -4,6 +4,14 @@
 param([string]$Python = 'python', [string]$Ruff = 'ruff', [string]$SevenZip = '7z')
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+$taskUtf8 = [System.Text.UTF8Encoding]::new($false)
+$taskPrevPipelineEncoding = $OutputEncoding
+$taskPrevConsoleEncoding = $null
+try {
+    $taskPrevConsoleEncoding = [Console]::OutputEncoding
+    [Console]::OutputEncoding = $taskUtf8
+} catch {}
+$OutputEncoding = $taskUtf8
 
 # taskResults 记录每项检查：名称、是否必需、是否通过、说明。
 $taskResults = [System.Collections.Generic.List[object]]::new()
@@ -52,5 +60,15 @@ foreach ($taskResult in $taskResults) {
     Write-Host ("{0} {1} - {2}" -f $taskMark, $taskResult.Name, $taskResult.Note)
     if ($taskResult.Required -and -not $taskResult.Ok) { $taskFailed++ }
 }
-if ($taskFailed -gt 0) { throw "必需工具缺失或版本不符：$taskFailed 项，请按 README 安装后重试。" }
+if ($taskFailed -gt 0) {
+    $OutputEncoding = $taskPrevPipelineEncoding
+    if ($null -ne $taskPrevConsoleEncoding) {
+        try { [Console]::OutputEncoding = $taskPrevConsoleEncoding } catch {}
+    }
+    throw "必需工具缺失或版本不符：$taskFailed 项，请按 README 安装后重试。"
+}
+$OutputEncoding = $taskPrevPipelineEncoding
+if ($null -ne $taskPrevConsoleEncoding) {
+    try { [Console]::OutputEncoding = $taskPrevConsoleEncoding } catch {}
+}
 Write-Host '环境检查完成。'

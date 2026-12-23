@@ -3,6 +3,15 @@
 # ReaderRoot 为开发读取器目录；ComponentDirectory 可指定从安装包提取的三种组件。
 param([string]$ReaderRoot = (Split-Path -Parent $PSScriptRoot), [string]$ComponentDirectory = '')
 $ErrorActionPreference = 'Stop'
+# 强制以无 BOM UTF-8 解码原生工具标准输出/错误流，消除中文 Windows 默认 CP936 终端乱码误判。
+$taskUtf8 = [System.Text.UTF8Encoding]::new($false)
+$taskPrevPipelineEncoding = $OutputEncoding
+$taskPrevConsoleEncoding = $null
+try {
+    $taskPrevConsoleEncoding = [Console]::OutputEncoding
+    [Console]::OutputEncoding = $taskUtf8
+} catch {}
+$OutputEncoding = $taskUtf8
 # taskRoot 只定位模拟宿主；实际待测启动器及 DLL 可以来自独立安装内容。
 $taskRoot = (Resolve-Path -LiteralPath $ReaderRoot).Path
 if (-not $ComponentDirectory) { $ComponentDirectory = Join-Path $taskRoot 'target/debug' }
@@ -44,7 +53,10 @@ try {
     if ($taskMock.HasExited) { throw '模拟进程提前退出' }
     # taskRejected 必须为目标校验失败，正式模式不能连接模拟宿主。
     $taskRejected = & $taskLauncher $taskMock.Id $taskLive --data-dir $taskData 2>&1
-    if ($LASTEXITCODE -eq 0 -or "$taskRejected" -notmatch '指定进程不是') { throw '正式模式未拒绝模拟目标' }
+    $taskRejectExit = $LASTEXITCODE
+    if ($taskRejectExit -eq 0 -or "$taskRejected" -notmatch '指定进程不是') {
+        throw "正式模式未拒绝模拟目标（退出码=$taskRejectExit，输出=$taskRejected）"
+    }
     foreach ($taskDll in @($taskLive, $taskIdentity)) {
         [IO.File]::WriteAllText($taskResult, 'awaiting mock bridge')
         & $taskLauncher $taskMock.Id $taskDll --test --data-dir $taskData
@@ -54,8 +66,8 @@ try {
     # 批量先拒绝无效编号，再验证同一安装副本能继续处理有效宿主。
     & $taskLauncher --batch-test $taskLive $taskData 0 $taskMock.Id --data-dir $taskData
     if ($LASTEXITCODE -ne 0) { throw '批量桥接未正常收尾' }
-    $taskFailed = Get-Content -LiteralPath (Join-Path $taskData '0.done') -Raw | ConvertFrom-Json
-    $taskSuccess = Get-Content -LiteralPath (Join-Path $taskData ($taskMock.Id.ToString() + '.done')) -Raw | ConvertFrom-Json
+    $taskFailed = Get-Content -LiteralPath (Join-Path $taskData '0.done') -Raw -Encoding utf8 | ConvertFrom-Json
+    $taskSuccess = Get-Content -LiteralPath (Join-Path $taskData ($taskMock.Id.ToString() + '.done')) -Raw -Encoding utf8 | ConvertFrom-Json
     if ($taskFailed.ok -ne $false -or $taskSuccess.ok -ne $true) { throw '批量失败隔离结果不符' }
     Write-Output '迁移桥接通过：独立中文目录、哈希命名的完整与身份运行副本、目标拒绝和批量失败隔离均正常。'
 } finally {
@@ -67,4 +79,8 @@ try {
         throw '临时目录范围校验失败，未执行删除'
     }
     Remove-Item -LiteralPath $taskResolved -Recurse -Force
+    $OutputEncoding = $taskPrevPipelineEncoding
+    if ($null -ne $taskPrevConsoleEncoding) {
+        try { [Console]::OutputEncoding = $taskPrevConsoleEncoding } catch {}
+    }
 }

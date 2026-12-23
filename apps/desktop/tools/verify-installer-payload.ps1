@@ -1,17 +1,32 @@
 ﻿#requires -Version 7.0
 # 解压实际 NSIS 安装包并核对组件字节，随后验证安装布局中的读取桥接；不执行系统安装。
-param([Parameter(Mandatory=$true)][string]$SevenZip)
+param(
+    [Parameter(Mandatory=$true)][string]$SevenZip,
+    [string]$InstallerPath = ''
+)
 $ErrorActionPreference = 'Stop'
-# taskProject、taskReader 定位维护项目；包位置由与构建流程共用的版本目录契约读取。
+$taskUtf8 = [System.Text.UTF8Encoding]::new($false)
+$taskPrevPipelineEncoding = $OutputEncoding
+$taskPrevConsoleEncoding = $null
+try {
+    $taskPrevConsoleEncoding = [Console]::OutputEncoding
+    [Console]::OutputEncoding = $taskUtf8
+} catch {}
+$OutputEncoding = $taskUtf8
+# taskProject、taskReader 定位维护项目；未显式传入 InstallerPath 时由测试包版本目录契约读取。
 $taskProject = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $taskRepoRoot = (Resolve-Path -LiteralPath (Join-Path $taskProject '../..')).Path
 $taskReader = Join-Path $taskRepoRoot 'crates/live-reader'
-$taskLocationJson = & node (Join-Path $PSScriptRoot 'test-installer-output.ts') paths
-if ($LASTEXITCODE -ne 0) { throw '测试包版本目录读取失败' }
-$taskLocation = $taskLocationJson | ConvertFrom-Json
-$taskInstaller = $taskLocation.installer
+if ($InstallerPath) {
+    $taskInstaller = (Resolve-Path -LiteralPath $InstallerPath).Path
+} else {
+    $taskLocationJson = & node (Join-Path $PSScriptRoot 'test-installer-output.ts') paths
+    if ($LASTEXITCODE -ne 0) { throw '测试包版本目录读取失败' }
+    $taskLocation = $taskLocationJson | ConvertFrom-Json
+    $taskInstaller = $taskLocation.installer
+}
 $taskManifestPath = $taskInstaller + '.manifest.json'
-$taskManifest = Get-Content -LiteralPath $taskManifestPath -Raw | ConvertFrom-Json
+$taskManifest = Get-Content -LiteralPath $taskManifestPath -Raw -Encoding utf8 | ConvertFrom-Json
 if ((Get-FileHash -LiteralPath $taskInstaller -Algorithm SHA256).Hash.ToLowerInvariant() -ne $taskManifest.installer.sha256) { throw '安装包哈希不符' }
 # taskDirectory 是本次独占的解压目录，与用户安装目录和账号结果分离。
 $taskDirectory = Join-Path ([IO.Path]::GetTempPath()) ('zaiji-payload-' + [guid]::NewGuid().ToString())
@@ -43,4 +58,8 @@ try {
     $taskParent = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
     if ([IO.Path]::GetDirectoryName($taskResolved) -ne $taskParent -or [IO.Path]::GetFileName($taskResolved) -notlike 'zaiji-payload-*') { throw '临时目录范围不符' }
     Remove-Item -LiteralPath $taskResolved -Recurse -Force
+    $OutputEncoding = $taskPrevPipelineEncoding
+    if ($null -ne $taskPrevConsoleEncoding) {
+        try { [Console]::OutputEncoding = $taskPrevConsoleEncoding } catch {}
+    }
 }

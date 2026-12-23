@@ -49,7 +49,7 @@
     "verify:commit": "node tools/verify-commit-msg.ts",
     "package:test": "pwsh -NoProfile -File apps/desktop/tools/build-test-installer.ps1",
     "package:test:fast": "pwsh -NoProfile -File apps/desktop/tools/build-test-installer.ps1 -FastCompile",
-    "package:release": "pnpm check && cd apps/desktop && node node_modules/@tauri-apps/cli/tauri.js build --bundles nsis --ci --no-sign -- --locked",
+    "package:release": "pwsh -NoProfile -File apps/desktop/tools/build-release-installer.ps1",
     "pack:pet-models": "node apps/desktop/tools/pack-pet-models.ts",
     "update:keygen": "node apps/desktop/tools/updater/keygen.ts",
     "pack:update": "node apps/desktop/tools/updater/pack-update-cli.ts"

@@ -100,10 +100,23 @@ pub(crate) unsafe fn validate_open_handle(
     }
     let full = String::from_utf16_lossy(&image[..len as usize]);
     if let Some(expected_image) = target.image {
-        let actual_norm = full.trim_start_matches(r"\\?\");
-        let expect_norm = expected_image.trim_start_matches(r"\\?\");
-        if !actual_norm.eq_ignore_ascii_case(expect_norm) {
-            return Err("目标进程完整路径与期望不一致，已停止注入".into());
+        let actual_norm = full.trim_start_matches(r"\\?\").replace('/', "\\");
+        let expect_norm = expected_image
+            .trim_start_matches(r"\\?\")
+            .replace('/', "\\");
+        if !actual_norm.eq_ignore_ascii_case(&expect_norm) {
+            let is_plain_file = |p: &Path| {
+                fs::symlink_metadata(p).is_ok_and(|m| {
+                    m.is_file() && (m.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) == 0
+                })
+            };
+            let (pa, pb) = (Path::new(&full), Path::new(expected_image));
+            let same_canonical = is_plain_file(pa)
+                && is_plain_file(pb)
+                && matches!((fs::canonicalize(pa), fs::canonicalize(pb)), (Ok(a), Ok(b)) if a == b);
+            if !same_canonical {
+                return Err("目标进程完整路径与期望不一致，已停止注入".into());
+            }
         }
     }
     let matched = Path::new(&full)

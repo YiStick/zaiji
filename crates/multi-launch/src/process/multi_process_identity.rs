@@ -13,9 +13,27 @@ pub(crate) struct ProcessIdentity {
 }
 
 impl ProcessIdentity {
-    // created、image 为原记录；只有时间和大小写无关路径均一致才属于同一进程。
+    // created、image 为原记录；优先字面无大小写比较，不一致时在确认非重解析点普通文件后兜底展开 8.3 短路径比较。
     pub(crate) fn matches(&self, created: u64, image: &str) -> bool {
-        self.created == created && self.image.eq_ignore_ascii_case(image)
+        if self.created != created {
+            return false;
+        }
+        let norm_a = crate::multi_process_marker::normalize_windows_path(&self.image);
+        let norm_b = crate::multi_process_marker::normalize_windows_path(image);
+        if norm_a == norm_b {
+            return true;
+        }
+        use std::{fs, os::windows::fs::MetadataExt, path::Path};
+        let is_plain_file = |p: &Path| {
+            fs::symlink_metadata(p).is_ok_and(|m| m.is_file() && (m.file_attributes() & 0x400) == 0)
+        };
+        let (pa, pb) = (Path::new(&self.image), Path::new(image));
+        is_plain_file(pa)
+            && is_plain_file(pb)
+            && match (fs::canonicalize(pa), fs::canonicalize(pb)) {
+                (Ok(ca), Ok(cb)) => ca == cb,
+                _ => false,
+            }
     }
 }
 

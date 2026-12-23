@@ -3,7 +3,7 @@
 use super::*;
 use crate::{
     multi_account_process,
-    multi_process_marker::{LaunchMode, inject, normalize_windows_path},
+    multi_process_marker::{LaunchMode, canonical_windows_key, inject},
     storage::safe_remove::safe_remove_tree,
 };
 use std::{
@@ -90,12 +90,12 @@ fn reads_real_child_cwd_and_whitelisted_env_without_admin() {
     };
 
     assert_eq!(
-        normalize_windows_path(info.current_dir.as_deref().unwrap()),
-        normalize_windows_path(&fixture.cwd.to_string_lossy())
+        canonical_windows_key(std::path::Path::new(info.current_dir.as_deref().unwrap())),
+        canonical_windows_key(&fixture.cwd)
     );
     assert_eq!(
-        normalize_windows_path(info.env.get("USERPROFILE").unwrap()),
-        normalize_windows_path(&fixture.profile.to_string_lossy())
+        canonical_windows_key(std::path::Path::new(info.env.get("USERPROFILE").unwrap())),
+        canonical_windows_key(&fixture.profile)
     );
     assert_eq!(
         info.env.get(ENV_WINDOW_ID).map(String::as_str),

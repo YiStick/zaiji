@@ -4,7 +4,7 @@ use super::{ClaimConfidence, ClaimedProcess};
 use crate::{
     multi_account_process::AccountProcess,
     multi_launch::validate_id,
-    multi_process_marker::{LaunchMode, canonical_text, normalize_windows_path, parse_env_pairs},
+    multi_process_marker::{LaunchMode, canonical_text, canonical_windows_key, parse_env_pairs},
     multi_process_peb::ProcessPebInfo,
 };
 use std::{
@@ -14,12 +14,23 @@ use std::{
     path::{Path, PathBuf},
 };
 
-/// 校验路径为已存在且非重解析点的实体目录。
+/// 校验路径为已存在且非重解析点（非符号链接 / NTFS Junction）的实体目录。
 fn is_plain_dir(path: &Path) -> bool {
     matches!(
         fs::symlink_metadata(path),
         Ok(meta) if meta.is_dir() && (meta.file_attributes() & 0x400) == 0
     )
+}
+
+/// 核验实体非重解析点目录并生成展开 8.3 短路径后的小写比较键。
+fn plain_dir_key(path: &Path) -> Option<String> {
+    is_plain_dir(path).then(|| canonical_windows_key(path))
+}
+
+/// 将已核实的实体目录转换为剥离 `\\?\` 前缀的规范长路径，避免短路径写入运行状态。
+fn clean_long_dir(path: &Path) -> PathBuf {
+    let raw = canonical_text(path);
+    PathBuf::from(raw.strip_prefix(r"\\?\").unwrap_or(&raw))
 }
 
 /// 判断目标进程映像文件名是否为阴阳师桌面客户端。
@@ -35,43 +46,42 @@ fn match_account_profile(
     app_data_dir: &Path,
     peb: &ProcessPebInfo,
 ) -> Option<(String, PathBuf, PathBuf)> {
-    let user_profile = peb.env.get("USERPROFILE")?;
-    let appdata = peb.env.get("APPDATA")?;
-    let cwd = peb.current_dir.as_deref()?;
+    let user_profile = Path::new(peb.env.get("USERPROFILE")?.trim());
+    let appdata = Path::new(peb.env.get("APPDATA")?.trim());
+    let cwd = Path::new(peb.current_dir.as_deref()?.trim());
     let accounts_root = app_data_dir.join("multi-accounts");
-    let expected_prefix = format!(
-        "{}\\",
-        normalize_windows_path(&canonical_text(&accounts_root))
-    );
-    let rest = normalize_windows_path(user_profile)
+    let expected_prefix = format!("{}\\", plain_dir_key(&accounts_root)?);
+    let rest = plain_dir_key(user_profile)?
         .strip_prefix(&expected_prefix)?
         .to_owned();
     let (account_id, tail) = rest.split_once('\\')?;
     if tail != "profile" || validate_id(account_id).is_err() {
         return None;
     }
-    let profile_dir = accounts_root.join(account_id).join("profile");
+    let account_dir = accounts_root.join(account_id);
+    let profile_dir = account_dir.join("profile");
     let game_dir = profile_dir.join("game");
-    if !is_plain_dir(&profile_dir) || !is_plain_dir(&game_dir) {
+    let roaming_dir = profile_dir.join("AppData/Roaming");
+    if !is_plain_dir(&account_dir)
+        || !is_plain_dir(&profile_dir)
+        || plain_dir_key(cwd)? != plain_dir_key(&game_dir)?
+        || plain_dir_key(appdata)? != plain_dir_key(&roaming_dir)?
+    {
         return None;
     }
-    if normalize_windows_path(cwd) != normalize_windows_path(&canonical_text(&game_dir)) {
-        return None;
-    }
-    let expected_roaming =
-        normalize_windows_path(&canonical_text(&profile_dir.join("AppData/Roaming")));
-    if normalize_windows_path(appdata) != expected_roaming {
-        return None;
-    }
-    Some((account_id.to_owned(), profile_dir, game_dir))
+    Some((
+        account_id.to_owned(),
+        clean_long_dir(&profile_dir),
+        clean_long_dir(&game_dir),
+    ))
 }
 
 /// 从常规多开工作目录 `<game_root>\.pinganchong-instances\<window_id>` 提取窗口 UUID。
 fn match_standard_instance(cwd: &str, known_game_roots: &[PathBuf]) -> Option<(String, PathBuf)> {
-    let instance_dir = PathBuf::from(cwd.trim().trim_end_matches(['\\', '/']));
-    let window_id = instance_dir.file_name()?.to_str()?;
+    let raw_instance = PathBuf::from(cwd.trim().trim_end_matches(['\\', '/']));
+    let window_id = raw_instance.file_name()?.to_str()?;
     validate_id(window_id).ok()?;
-    let instances_parent = instance_dir.parent()?;
+    let instances_parent = raw_instance.parent()?;
     if !instances_parent
         .file_name()?
         .to_str()?
@@ -80,18 +90,30 @@ fn match_standard_instance(cwd: &str, known_game_roots: &[PathBuf]) -> Option<(S
         return None;
     }
     let game_root = instances_parent.parent()?;
-    let root_valid = known_game_roots.iter().any(|known| {
-        normalize_windows_path(&canonical_text(known))
-            == normalize_windows_path(&canonical_text(game_root))
-    }) || (game_root.join("Launch.exe").is_file()
-        && game_root.join("bin/onmyoji.exe").is_file());
-    if !root_valid
-        || !is_plain_dir(&instance_dir)
-        || !instance_dir.join(".pinganchong-ready").is_file()
-    {
+    if !is_plain_dir(&raw_instance) || !is_plain_dir(instances_parent) || !is_plain_dir(game_root) {
         return None;
     }
-    Some((window_id.to_owned(), instance_dir))
+    let game_root_key = canonical_windows_key(game_root);
+    let root_valid = known_game_roots
+        .iter()
+        .any(|known| canonical_windows_key(known) == game_root_key)
+        || (game_root.join("Launch.exe").is_file() && game_root.join("bin/onmyoji.exe").is_file());
+    if !root_valid || !raw_instance.join(".pinganchong-ready").is_file() {
+        return None;
+    }
+    Some((window_id.to_owned(), clean_long_dir(&raw_instance)))
+}
+
+/// 组装确定性常规多开进程认领记录。
+fn standard_claim(process: AccountProcess, instance_dir: PathBuf) -> ClaimedProcess {
+    ClaimedProcess {
+        process,
+        account_id: None,
+        mode: LaunchMode::Standard,
+        confidence: ClaimConfidence::FullDeterministic,
+        profile_dir: None,
+        instance_dir,
+    }
 }
 
 /// 在单个候选 `app_data_dir` 命名空间下按 PEB 指纹或账号隔离目录匹配候选进程。
@@ -103,15 +125,18 @@ fn classify_for_app_data(
     app_data_dir: &Path,
     known_game_roots: &[PathBuf],
 ) -> Option<ClaimedProcess> {
+    if !is_plain_dir(app_data_dir) {
+        return None;
+    }
     let make_proc = |window_id| AccountProcess {
         pid,
         created,
         image: image.to_owned(),
         window_id,
     };
-    let expected_app_data = normalize_windows_path(&canonical_text(app_data_dir));
+    let expected_app_data = canonical_windows_key(app_data_dir);
     if let Some(marker) = parse_env_pairs(&peb.env)
-        && normalize_windows_path(&marker.app_data_dir) == expected_app_data
+        && plain_dir_key(Path::new(&marker.app_data_dir)).as_deref() == Some(&expected_app_data)
     {
         return match marker.mode {
             LaunchMode::Account | LaunchMode::Binding => {
@@ -133,14 +158,7 @@ fn classify_for_app_data(
                     match_standard_instance(peb.current_dir.as_deref()?, known_game_roots)?;
                 cwd_wid
                     .eq_ignore_ascii_case(&marker.window_id)
-                    .then_some(ClaimedProcess {
-                        process: make_proc(marker.window_id),
-                        account_id: None,
-                        mode: LaunchMode::Standard,
-                        confidence: ClaimConfidence::FullDeterministic,
-                        profile_dir: None,
-                        instance_dir,
-                    })
+                    .then(|| standard_claim(make_proc(marker.window_id), instance_dir))
             }
         };
     }
@@ -174,19 +192,15 @@ pub(super) fn classify_process(
     }
     let (window_id, instance_dir) =
         match_standard_instance(peb.current_dir.as_deref()?, known_game_roots)?;
-    Some(ClaimedProcess {
-        process: AccountProcess {
+    Some(standard_claim(
+        AccountProcess {
             pid,
             created,
             image,
             window_id,
         },
-        account_id: None,
-        mode: LaunchMode::Standard,
-        confidence: ClaimConfidence::FullDeterministic,
-        profile_dir: None,
         instance_dir,
-    })
+    ))
 }
 
 #[cfg(test)]

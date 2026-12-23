@@ -1,6 +1,15 @@
 ﻿# 读取器完整验证：参数指定本机工具，不触发管理员授权或连接真实游戏。
 param([string]$Python = 'python', [string]$Ruff = 'ruff')
 $ErrorActionPreference = 'Stop'
+# 统一原生子进程输出流解码为 UTF-8，兼容单独运行 pnpm check:reader 时的 CP936 控制台。
+$taskUtf8 = [System.Text.UTF8Encoding]::new($false)
+$taskPrevPipelineEncoding = $OutputEncoding
+$taskPrevConsoleEncoding = $null
+try {
+    $taskPrevConsoleEncoding = [Console]::OutputEncoding
+    [Console]::OutputEncoding = $taskUtf8
+} catch {}
+$OutputEncoding = $taskUtf8
 # taskReader 为同工作区读取器，独立探针各自使用原有 Cargo 清单。
 $taskRepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../..')).Path
 $taskReader = Join-Path $taskRepoRoot 'crates/live-reader'
@@ -45,4 +54,8 @@ try {
     & ./tests/test_bridge_smoke.ps1 -ComponentDirectory (Join-Path $taskReader 'target/release')
 } finally {
     Pop-Location
+    $OutputEncoding = $taskPrevPipelineEncoding
+    if ($null -ne $taskPrevConsoleEncoding) {
+        try { [Console]::OutputEncoding = $taskPrevConsoleEncoding } catch {}
+    }
 }
