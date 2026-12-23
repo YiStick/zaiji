@@ -1,0 +1,3 @@
+/* archive-dialog 的样式入口，按原有层叠顺序组合职责模块。 */
+@import './archive-dialog/archive-history.css';
+@import './archive-dialog/archive-comparison.css';

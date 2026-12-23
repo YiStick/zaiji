@@ -1,0 +1,160 @@
+[
+  {
+    "heroId": "340",
+    "awakened": true,
+    "id": "3402",
+    "name": "落纸",
+    "type": "被动",
+    "icon": "/assets/skills/wiki-254f96d083e168b2b5d5c1a05aae64e97dbdce6f36c4ccab5e90fdb544c7be7a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3402:1",
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3402:1",
+          "tips:3:1"
+        ],
+        "upgrade": "落纸上限增至2层"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3402:1",
+          "tips:3:1"
+        ],
+        "upgrade": "每层落纸额外提升10%防御"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3402:1",
+          "tips:3:1"
+        ],
+        "upgrade": "落纸上限增至3层"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3402:1",
+          "tips:3:1"
+        ],
+        "upgrade": "施放『纸刃翩跹』时，每层落纸可使鬼火消耗减少1点"
+      }
+    ],
+    "effects": {
+      "buff:3402:1": {
+        "description": "无视30点防御。",
+        "name": "落纸",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "任一敌方施放技能时，自身获得1层落纸，上限1层，持续1回合。\n回合开始时，驱散自身带有的减益状态和控制效果，并消耗等量层数的落纸。"
+  },
+  {
+    "heroId": "340",
+    "awakened": true,
+    "id": "3403",
+    "name": "纸刃翩跹",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-1544498fbccdc8bf3ca38b187ac5f24fec94b21d47158fe11c5bbcc10df508eb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3403:1",
+          "tips:5:1",
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3403:1",
+          "tips:5:1",
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": "间接伤害增至110%，纸刃被引爆时造成的间接伤害将无视100点防御"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3403:1",
+          "tips:5:1",
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": "间接伤害增至112%，纸刃被引爆时造成的间接伤害将无视150点防御"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3403:1",
+          "tips:5:1",
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": "间接伤害增至114%，纸刃被引爆时造成的间接伤害将无视200点防御"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3403:1",
+          "tips:5:1",
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": "施放时，对带有纸刃的敌方，重置其纸刃持续时间并额外造成攻击154%间接伤害"
+      }
+    ],
+    "effects": {
+      "buff:3403:1": {
+        "description": "回合后造成间接伤害。带有纸刃的目标施放技能时将引爆纸刃，消耗此状态并造成攻击108%间接伤害。",
+        "name": "纸刃",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:104:1": {
+        "description": "无法施放技能。",
+        "name": "沉默",
+        "references": []
+      }
+    },
+    "baseDescription": "快速旋转，在敌群中卷起大量飞旋纸片，为敌方全体附加纸刃，造成攻击108%间接伤害，持续2回合。\n纸刃被引爆时，100%基础概率使目标沉默1回合。"
+  }
+]

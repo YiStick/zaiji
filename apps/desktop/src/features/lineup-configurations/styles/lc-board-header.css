@@ -1,0 +1,182 @@
+/* 中栏元信息顶条、档位页签、官方码徽章与自动配速顺序条（两种模式共享）。 */
+@layer features {
+  .lc-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .lc-meta-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+
+  .lc-root .z-input-shell.lc-title-input {
+    flex: 1 1 140px;
+    min-width: min(110px, 100%);
+    padding: 0 10px;
+  }
+
+  .lc-root .z-input-shell.lc-title-input .z-input-el {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .lc-root .lc-meta-select {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .lc-meta-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .lc-meta-sub {
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--z-border-default);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+  }
+
+  .lc-variant-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .lc-variant-pill {
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--z-text-2);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 999px;
+  }
+
+  .lc-variant-pill.is-active {
+    color: var(--z-text-on-brand);
+    border-color: var(--z-brand-btn-bg);
+    background: linear-gradient(110deg, var(--z-brand-btn-bg), var(--z-brand-btn-active));
+  }
+
+  .lc-ta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-bg-recessed) 55%, var(--z-bg-surface));
+    border: 1px dashed var(--z-brand-primary);
+    border-radius: 6px;
+  }
+
+  .lc-speed-track {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 3px 2px;
+  }
+
+  .lc-speed-node {
+    flex: 1 1 0;
+    min-width: 72px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 5px;
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 9px;
+    text-align: center;
+    white-space: normal;
+    transition:
+      background-color 0.14s ease,
+      border-color 0.14s ease,
+      color 0.14s ease,
+      transform 0.14s ease;
+  }
+
+  .lc-speed-node:hover,
+  .lc-speed-node.is-selected {
+    border-color: var(--z-brand-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--z-brand-primary) 20%, transparent);
+  }
+
+  .lc-speed-node.is-onmyoji {
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--z-brand-soft-bg) 75%, var(--z-bg-surface)),
+      var(--z-bg-surface)
+    );
+  }
+
+  .lc-speed-rank {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--z-brand-primary);
+  }
+
+  .lc-speed-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--z-border-default);
+    background: var(--z-bg-recessed);
+  }
+
+  .lc-speed-name {
+    max-width: 100%;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--z-text-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lc-speed-val {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lc-speed-arrow {
+    color: var(--z-brand-primary);
+    font-weight: 800;
+    font-size: 12px;
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  .lc-relation-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+  }
+}

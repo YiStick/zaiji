@@ -1,0 +1,109 @@
+[
+  {
+    "heroId": "344",
+    "awakened": false,
+    "id": "3444",
+    "name": "落影",
+    "type": "普攻",
+    "icon": "/assets/skills/game-f42f9a30aa81675435a481995003a0ef8092a3179b2bb0ba518e502505076f64.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:3441:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:3441:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:3441:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:3441:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:3441:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "official-skill:0:3441": {
+        "name": "昙无",
+        "description": "以神器之力攻击敌方目标，造成防御200%伤害，并使行动条最前端的另一友方增加20%行动条。",
+        "upgrades": {
+          "2": "伤害增加至240%",
+          "3": "伤害增加至280%",
+          "4": "伤害增加至320%",
+          "5": "伤害增加至360%"
+        }
+      }
+    },
+    "baseDescription": "以混沌之力攻击敌方目标，造成攻击100%伤害。\n处于阳状态时，技能替换为『昙无』，等级随『落影』技能强化。"
+  },
+  {
+    "heroId": "344",
+    "awakened": false,
+    "id": "3445",
+    "name": "斗转",
+    "type": "主动",
+    "icon": "/assets/skills/game-c8e3e28ac0d1b4448538f1afa9ad4f1c9b17fb963a1a83313f7ddb93ee7be678.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:3443:1",
+          "tips:3442:1",
+          "tips:3933:1",
+          "skill:3442:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:3443:1": {
+        "description": "云外镜无法通过受到治疗恢复生命，但会将治疗效果的50%转化为护盾，持续2回合。",
+        "name": "镜中世界",
+        "references": []
+      },
+      "tips:3442:1": {
+        "description": "阴/阳为云外镜特有的两种状态：阴状态下额外增加初始防御200%的攻击，阳状态下额外增加初始攻击10%的防御。阴阳状态的生命值互补，在阴状态下受到伤害会使阴生命值减少，阳生命值增加，反之亦然；阴阳生命值初始各一半。\n战斗开始时，若云外镜初始攻击高于初始防御的500%，则进入阴状态，否则进入阳状态。",
+        "name": "阴/阳",
+        "references": []
+      },
+      "tips:3933:1": {
+        "description": "当前生命与已损失生命互换。",
+        "name": "翻转",
+        "references": []
+      },
+      "official-skill:0:3442": {
+        "name": "昭回",
+        "description": "【施放】进入阴状态并翻转生命值，同时提升自身100点速度，持续1回合；每次施放后鬼火消耗永久+2。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "云外镜处于镜中世界，镜中相互隔绝，可于阴/阳状态间转换，阴阳状态的生命值互补，初始各一半。\n【施放】进入阳状态并翻转至阳生命值，同时提升自身100点速度，持续1回合；每次施放后鬼火消耗永久+2。\n处于阳状态时，技能替换为『昭回』。"
+  }
+]

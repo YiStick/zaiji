@@ -1,0 +1,178 @@
+/* 多屏排布画布 MonitorLayoutCanvas 外框、顶栏、版式胶囊与任务栏安全避让区样式。 */
+@layer features {
+  .z-monitor-canvas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+
+  .z-monitor-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    min-width: 0;
+    font-size: var(--z-type-meta);
+  }
+
+  .z-monitor-header.has-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .z-monitor-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+
+  .z-monitor-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-1);
+    flex-shrink: 0;
+  }
+
+  .z-monitor-header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+
+  .z-monitor-name {
+    color: var(--z-text-1);
+    font-weight: 600;
+  }
+
+  .z-monitor-resolution {
+    color: var(--z-text-2);
+  }
+
+  .z-monitor-presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-1);
+  }
+
+  .z-monitor-preset-pill {
+    padding: 3px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-recessed);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      color var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard);
+  }
+
+  .z-monitor-preset-pill:hover:not(:disabled) {
+    background: var(--z-bg-hover);
+    color: var(--z-text-1);
+  }
+
+  .z-monitor-preset-pill[data-active="true"] {
+    background: var(--z-brand-primary);
+    color: var(--z-text-on-brand);
+    font-weight: 700;
+  }
+
+  .z-monitor-preset-pill:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .z-monitor-selected-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    line-height: 1.35;
+  }
+
+  .z-monitor-stage {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--z-border-strong);
+    border-radius: 0;
+    background: var(--z-bg-recessed);
+    overflow: hidden;
+    user-select: none;
+    isolation: isolate;
+  }
+
+  .z-monitor-reserved {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    background: color-mix(
+      in srgb,
+      var(--z-brand-primary) 12%,
+      var(--z-bg-recessed)
+    );
+    pointer-events: none;
+  }
+
+  .z-monitor-work-area {
+    position: absolute;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: var(--z-bg-recessed);
+    z-index: var(--z-idx-base);
+  }
+
+  .z-monitor-grid-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: color-mix(in srgb, var(--z-border-strong) 45%, transparent);
+    pointer-events: none;
+    z-index: var(--z-idx-base);
+  }
+
+  .z-monitor-guide-col {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 0;
+    border-inline-start: 1px dashed
+      color-mix(in srgb, var(--z-brand-primary) 48%, transparent);
+    pointer-events: none;
+    z-index: var(--z-idx-base);
+  }
+
+  .z-monitor-guide-col-label {
+    position: absolute;
+    inset-block-end: var(--z-space-2);
+    text-align: center;
+    color: color-mix(in srgb, var(--z-text-2) 52%, transparent);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    pointer-events: none;
+    z-index: var(--z-idx-base);
+  }
+
+  .z-monitor-footer-hint {
+    margin: 0;
+    color: var(--z-text-3);
+    font-size: var(--z-type-meta);
+    line-height: 1.45;
+  }
+}

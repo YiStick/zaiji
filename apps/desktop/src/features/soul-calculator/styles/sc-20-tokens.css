@@ -1,0 +1,54 @@
+/* 御魂计算器 Design System 2.0 语义令牌样式（52px 操作顶条、42-58 双栏与三风格同心圆角）。 */
+@layer features {
+  .sc-root .sc-topbar {
+    min-height: 52px;
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    padding: 8px var(--z-pad-card);
+  }
+
+  .sc-root .sc-card,
+  .sc-root .sc-empty-box {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    padding: var(--z-pad-card);
+  }
+
+  .sc-root .sc-set-row,
+  .sc-root .sc-piece-card,
+  .sc-root .sc-progress-strip {
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+  }
+
+  .sc-root .sc-pill-btn {
+    border-radius: var(--z-radius-pill);
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+  }
+
+  .sc-root .sc-pill-btn.active {
+    background: var(--z-brand-soft-bg);
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+
+  .sc-root .sc-cand-tab {
+    font-family: var(--z-font-numeric);
+    font-variant-numeric: tabular-nums;
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .sc-root .sc-cand-tab.active {
+    background: var(--z-brand-soft-bg);
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+  }
+}

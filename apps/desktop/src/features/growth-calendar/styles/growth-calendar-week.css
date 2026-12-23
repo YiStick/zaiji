@@ -1,0 +1,97 @@
+/* 整周对照按星期分行，窄窗口横向浏览时保持日期列可见。 */
+@layer features {
+  .growth-calendar-week {
+    overflow-x: auto;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+  }
+
+  .growth-calendar-week:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+
+  .growth-calendar-week table {
+    width: 100%;
+    min-width: 48rem;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .growth-calendar-week :is(th, td) {
+    padding: var(--z-space-3);
+    border-block-end: 1px solid var(--z-border-default);
+    text-align: start;
+    vertical-align: top;
+    white-space: normal;
+  }
+
+  .growth-calendar-week thead th {
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+
+  .growth-calendar-week th:first-child {
+    position: sticky;
+    z-index: 1;
+    inset-inline-start: 0;
+    width: 6rem;
+    border-inline-end: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+  }
+
+  .growth-calendar-week tbody th {
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+
+  .growth-calendar-week tr[data-today='true'] > th {
+    color: var(--z-brand-primary);
+    box-shadow: inset 2px 0 var(--z-brand-primary);
+  }
+
+  .growth-calendar-week time {
+    display: block;
+    margin-block-start: var(--z-space-1);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .growth-calendar-week tbody tr:last-child > * {
+    border-block-end: 0;
+  }
+
+  .growth-calendar-summary {
+    display: grid;
+    gap: var(--z-space-2);
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-body);
+    overflow-wrap: anywhere;
+  }
+
+  .growth-calendar-summary dt {
+    display: inline;
+    margin-inline-end: var(--z-space-1);
+    color: var(--z-text-1);
+    font-weight: 600;
+  }
+
+  .growth-calendar-summary dd {
+    display: inline;
+    margin: 0;
+  }
+
+  .growth-calendar-summary small {
+    display: block;
+    color: var(--z-text-2);
+    font-size: inherit;
+  }
+}

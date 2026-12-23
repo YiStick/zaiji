@@ -1,0 +1,160 @@
+/* 版本 B 右侧数据支持致谢卡（含空相面灵气头像与原视频直链）与三大误区快检卡。 */
+@layer features {
+  .dr-author-hero {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-3);
+    margin-bottom: 10px;
+  }
+
+  .dr-creator-avatar {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--z-border-default);
+    border-radius: 10px;
+    background: var(--z-bg-recessed);
+    color: var(--z-brand-primary);
+    font-weight: 700;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--z-brand-primary) 14%, transparent);
+    overflow: hidden;
+  }
+
+  .dr-creator-avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dr-author-hero h4 {
+    margin: 0;
+    color: var(--z-brand-primary);
+    font-size: 0.9375rem;
+  }
+
+  .dr-author-hero p {
+    margin: 2px 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+  }
+
+  .dr-credit-desc {
+    margin: 0 0 10px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: 1.55;
+  }
+
+  .dr-video-mini-list {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .dr-video-mini-link {
+    display: block;
+    padding: 8px 10px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.14s ease,
+      background-color 0.14s ease;
+  }
+
+  .dr-video-mini-link:hover {
+    border-color: var(--z-brand-primary);
+    background: var(--z-bg-recessed);
+  }
+
+  .dr-video-mini-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+  }
+
+  .dr-video-mini-top span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dr-video-mini-top code {
+    flex-shrink: 0;
+    color: var(--z-brand-primary);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: var(--z-type-badge);
+    white-space: nowrap;
+  }
+
+  .dr-video-mini-sub {
+    margin-top: 2px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+  }
+
+  .dr-side-actions {
+    display: grid;
+    gap: var(--z-space-2);
+  }
+
+  .dr-side-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .dr-side-link-btn:hover {
+    border-color: var(--z-brand-primary);
+    background: var(--z-bg-hover);
+    color: var(--z-brand-primary);
+  }
+
+  .dr-myth-list {
+    display: grid;
+    gap: var(--z-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dr-myth-list li {
+    padding: 8px 10px;
+    border: 1px solid color-mix(in srgb, var(--z-border-default) 72%, transparent);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: 1.5;
+  }
+
+  .dr-myth-list strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--z-brand-primary);
+  }
+
+  .dr-root :where(.dr-video-mini-link, .dr-side-link-btn):focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

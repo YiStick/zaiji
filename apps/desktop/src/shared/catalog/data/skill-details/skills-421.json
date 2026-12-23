@@ -1,0 +1,158 @@
+[
+  {
+    "heroId": "559",
+    "awakened": true,
+    "id": "5592",
+    "name": "灵合",
+    "type": "被动",
+    "icon": "/assets/skills/game-8e4fb68312243edc9ad4c4c6c3284924adac6192c8089094f66b872eec953688.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5592:1",
+          "tips:15:1",
+          "buff:5593:1",
+          "skill:55921:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5592:1",
+          "tips:15:1",
+          "buff:5593:1",
+          "skill:55921:1"
+        ],
+        "upgrade": "灵狐守护提高至攻击140%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5592:1",
+          "tips:15:1",
+          "buff:5593:1",
+          "skill:55921:1"
+        ],
+        "upgrade": "汲魄新增效果：每攻击1个目标，自身增加10%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5592:1",
+          "tips:15:1",
+          "buff:5593:1",
+          "skill:55921:1"
+        ],
+        "upgrade": "灵狐守护新增效果：消失时，恢复自身剩余护盾量80%生命"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5592:1",
+          "tips:15:1",
+          "buff:5593:1",
+          "skill:55921:1"
+        ],
+        "upgrade": "先机：获得灵狐守护与3层心焰"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5592:1": {
+        "description": "护盾，可吸收一定量伤害，不可驱散。存在时，免疫控制效果与放逐。",
+        "name": "灵狐守护",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "buff:5593:1": {
+        "description": "上限3层，每层提高15%防御。任意目标行动后，若自身未受到控制效果，且敌方非召唤物目标的生命降低超过当前值的25%时（降低值需达到最大生命的10%），施放「汲魄」。",
+        "name": "心焰",
+        "references": []
+      },
+      "official-skill:0:55921": {
+        "name": "汲魄",
+        "description": "消耗1层心焰攻击对应目标，造成攻击168%伤害，连续攻击同一目标时伤害递减30%。若目标为怪物，则前3次施放不消耗心焰，该效果冷却1回合。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果。\n回合结束时，怀中灵狐激发妖力，获得能吸收攻击90%伤害的灵狐守护，维持1回合。同时获得3层心焰。"
+  },
+  {
+    "heroId": "559",
+    "awakened": true,
+    "id": "5593",
+    "name": "狐惑魅影",
+    "type": "主动",
+    "icon": "/assets/skills/game-db20fb21d3ba7c92b806b8f0fb1d8cf1bbc7374d12f119b4b469de66d9670126.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:5594:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:5594:1"
+        ],
+        "upgrade": "伤害均提升至攻击125%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:5594:1"
+        ],
+        "upgrade": "伤害均提升至攻击135%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:5594:1"
+        ],
+        "upgrade": "伤害均提升至攻击145%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:5594:1"
+        ],
+        "upgrade": "直接触发选中目标的狐印"
+      }
+    ],
+    "effects": {
+      "buff:5594:1": {
+        "description": "上限1层，造成伤害时移除。回合开始时触发，造成目标已损失最大生命50%的间接伤害。（此伤害最高不超过自身初始攻击的1000%）",
+        "name": "狐印",
+        "references": []
+      }
+    },
+    "baseDescription": "使用普攻或单体技能时，附带20%吸血并额外对目标附加狐印。\n【施放】对敌方目标造成攻击105%伤害，攻击时目标生命比例每降低25%，追加1次伤害。之后对其他敌方角色造成1段攻击105%伤害。"
+  }
+]

@@ -1,0 +1,163 @@
+/* @zaiji/ui 徽章芯片、三风格骨架扫光、旋转加载与键帽气泡原语样式。 */
+@keyframes zSpinAnim {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes zSkelSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes zSkelPulse {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.56;
+  }
+}
+
+@layer primitives {
+  .z-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--z-radius-pill);
+    font-size: var(--z-type-badge);
+    font-weight: 600;
+    line-height: 1.25;
+    border: 1px solid transparent;
+  }
+  .z-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: var(--z-radius-pill);
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition:
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      color var(--z-dur-fast) var(--z-ease-standard),
+      transform var(--z-dur-instant) var(--z-ease-standard);
+  }
+  .z-chip:hover {
+    background: var(--z-bg-hover);
+    border-color: var(--z-border-strong);
+    color: var(--z-text-1);
+  }
+  .z-chip:active {
+    transform: scale(0.97);
+  }
+  .z-chip-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1;
+  }
+  .z-chip-label > svg {
+    display: block;
+    flex-shrink: 0;
+  }
+  .z-chip .z-num {
+    min-width: 2ch;
+    text-align: center;
+  }
+  .z-chip .z-chip-count {
+    color: var(--z-text-3);
+  }
+  .z-chip[aria-pressed="true"] {
+    background: var(--z-brand-soft-bg);
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+    font-weight: 500;
+    text-shadow: 0 0 0.35px currentColor;
+  }
+  .z-chip[aria-pressed="true"] .z-chip-count {
+    color: inherit;
+  }
+  .z-chip[aria-pressed="true"]:hover {
+    background: var(--z-brand-soft-hover);
+  }
+
+  .z-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: 8px;
+  }
+  .z-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      rgb(255 255 255 / 52%) 50%,
+      transparent 80%
+    );
+    animation: zSkelSweep 1.6s var(--z-ease-standard) infinite;
+  }
+  .zaiji-root[data-style="obsidian"] .z-skeleton::after {
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      rgb(255 255 255 / 7%) 50%,
+      transparent 80%
+    );
+  }
+  .zaiji-root[data-style="journal"] .z-skeleton {
+    animation: zSkelPulse 1.8s ease-in-out infinite;
+  }
+  .zaiji-root[data-style="journal"] .z-skeleton::after,
+  .z-skeleton[data-static="true"]::after {
+    display: none;
+  }
+
+  .z-spinner {
+    display: inline-block;
+    border-radius: 999px;
+    border: 2px solid var(--z-border-default);
+    border-top-color: var(--z-brand-primary);
+    animation: zSpinAnim 0.75s linear infinite;
+  }
+
+  .z-kbd {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-recessed);
+    color: var(--z-text-2);
+    font-family: var(--z-font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .z-speech-bubble {
+    position: relative;
+    padding: 10px 14px;
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-overlay);
+    border: 1px solid var(--z-border-default);
+    box-shadow: var(--z-shadow-card);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+  }
+}

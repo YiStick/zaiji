@@ -1,0 +1,150 @@
+/* 式神推荐缺失角标、梯队徽章、标签与账号练度对比条样式（品级统一由 @zaiji/game-assets RarityBadge 渲染）。 */
+@layer features {
+  /* 已读取账号且当前未拥有时，在头像左上角展示高对比「缺」角标。 */
+  .shikigami-rec-missing-stamp {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    padding: 1px 5px;
+    border: 1px solid var(--z-danger-bd);
+    border-radius: 6px;
+    background: var(--z-danger-bg);
+    color: var(--z-danger-fg);
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .shikigami-rec-missing-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--z-danger-fg) 55%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-danger-fg) 12%, var(--z-bg-surface));
+    color: var(--z-danger-fg);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    line-height: var(--leading-meta);
+  }
+
+  .shikigami-rec-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-1);
+  }
+
+  .shikigami-rec-tier-badge,
+  .shikigami-rec-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .shikigami-rec-tier-badge {
+    font-weight: 600;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+  }
+
+  .shikigami-rec-tier-badge[data-tier='core'] {
+    color: var(--z-text-on-brand);
+    background: linear-gradient(110deg, var(--z-brand-btn-bg), var(--z-brand-btn-active));
+    border-color: var(--z-brand-btn-bg);
+  }
+
+  .shikigami-rec-tier-badge[data-tier='high'] {
+    color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-bg-recessed) 85%, var(--z-bg-surface));
+    border-color: color-mix(in srgb, var(--z-brand-primary) 45%, var(--z-bg-surface));
+  }
+
+  .shikigami-rec-tier-badge[data-tier='situational'] {
+    color: var(--proficiency-intermediate);
+    background: color-mix(in srgb, var(--z-brand-soft-bg) 80%, var(--z-bg-surface));
+    border-color: color-mix(in srgb, var(--proficiency-intermediate) 40%, var(--z-bg-surface));
+  }
+
+  .shikigami-rec-tag {
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    color: var(--z-text-2);
+  }
+
+  .shikigami-rec-tag.is-black-egg-none {
+    color: var(--z-success-fg);
+    border-color: color-mix(in srgb, var(--z-success-fg) 40%, var(--z-bg-surface));
+  }
+
+  .shikigami-rec-ownership {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    padding: var(--z-space-2) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    border: 1px solid var(--z-border-default);
+    background: color-mix(in srgb, var(--z-brand-soft-bg) 48%, var(--z-bg-surface));
+    font-size: var(--z-type-help);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shikigami-rec-ownership[data-status='ready'] {
+    border-color: color-mix(in srgb, var(--z-success-fg) 45%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-success-fg) 10%, var(--z-bg-surface));
+  }
+
+  .shikigami-rec-ownership[data-status='usable'] {
+    border-color: color-mix(in srgb, var(--proficiency-intermediate) 45%, var(--z-bg-surface));
+  }
+
+  .shikigami-rec-ownership[data-status='needs-upgrade'] {
+    border-color: color-mix(in srgb, var(--z-brand-primary) 45%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-bg-recessed) 70%, var(--z-bg-surface));
+  }
+
+  .shikigami-rec-ownership[data-status='unowned'] {
+    border-color: color-mix(in srgb, var(--z-danger-fg) 55%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-danger-fg) 10%, var(--z-bg-surface));
+  }
+
+  .shikigami-rec-ownership-status {
+    font-weight: 600;
+    color: var(--z-text-1);
+  }
+
+  .shikigami-rec-ownership[data-status='ready'] .shikigami-rec-ownership-status {
+    color: var(--z-success-fg);
+  }
+
+  .shikigami-rec-ownership[data-status='needs-upgrade'] .shikigami-rec-ownership-status {
+    color: var(--z-brand-primary);
+  }
+
+  .shikigami-rec-ownership[data-status='unowned'] .shikigami-rec-ownership-status {
+    color: var(--z-danger-fg);
+  }
+
+  /* 已读取账号且当前缺失该式神时，卡片采用语义虚线边框、顶边强调条与微低饱和头像区分。 */
+  .shikigami-rec-card[data-ownership='unowned'] {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--z-danger-fg) 55%, var(--z-border-default));
+    box-shadow:
+      inset 0 3px 0 var(--z-danger-fg),
+      0 4px 16px color-mix(in srgb, var(--z-brand-primary) 6%, transparent);
+  }
+
+  .shikigami-rec-card[data-ownership='unowned'] .shikigami-rec-avatar {
+    filter: saturate(0.72);
+  }
+
+  .shikigami-rec-ownership-detail {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+}

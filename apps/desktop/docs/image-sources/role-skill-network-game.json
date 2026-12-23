@@ -1,0 +1,90 @@
+[
+  {
+    "roleId": "15",
+    "skillId": "1501",
+    "name": "天剑",
+    "page": "https://shouyou.3dmgame.com/gl/520777.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0822/1724318995783.jpg",
+    "indexHash": "fecc3d66d2e5df3fd41497f1dea202ce",
+    "package": "icon2.wpk",
+    "sha256": "a7087c7e770ca2e4579f50e89c8721a4411a8138ec91146f03ef911deff45840",
+    "local": "/assets/skills/game-a7087c7e770ca2e4579f50e89c8721a4411a8138ec91146f03ef911deff45840.png"
+  },
+  {
+    "roleId": "15",
+    "skillId": "1502",
+    "name": "天诛·八华斩",
+    "page": "https://shouyou.3dmgame.com/gl/520777.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0822/1724318995649.jpg",
+    "indexHash": "92e1c2c7dcbe069619861ab52c0aadf1",
+    "package": "icon2.wpk",
+    "sha256": "a5c82ce67bac236e7d42cfc938355314e4f1bd64d7511544fc6fdc87bc57dfe3",
+    "local": "/assets/skills/game-a5c82ce67bac236e7d42cfc938355314e4f1bd64d7511544fc6fdc87bc57dfe3.png"
+  },
+  {
+    "roleId": "15",
+    "skillId": "1504",
+    "name": "天下布武",
+    "page": "https://shouyou.3dmgame.com/gl/520777.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0822/1724318995762.jpg",
+    "indexHash": "bc9055a32fec4ed0c888da289afd07bd",
+    "package": "icon2.wpk",
+    "sha256": "71efaecd7c637cb35e27ab892985667f6709c78bf3bac963a36b4c3bcf1d412a",
+    "local": "/assets/skills/game-71efaecd7c637cb35e27ab892985667f6709c78bf3bac963a36b4c3bcf1d412a.png"
+  },
+  {
+    "roleId": "15",
+    "skillId": "1503",
+    "name": "鬼神之策",
+    "page": "https://shouyou.3dmgame.com/gl/520777.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0822/1724318995826.jpg",
+    "indexHash": "319a7b4eb917590d3a80e8542331b3d1",
+    "package": "icon2.wpk",
+    "sha256": "928c3fd164e3811d557e68103de34d7ad8e567c2ceae246aa7ca81fe6dad3b29",
+    "local": "/assets/skills/game-928c3fd164e3811d557e68103de34d7ad8e567c2ceae246aa7ca81fe6dad3b29.png"
+  },
+  {
+    "roleId": "15",
+    "skillId": "1507",
+    "name": "血之契",
+    "page": "https://shouyou.3dmgame.com/gl/520777.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0822/1724318995634.jpg",
+    "indexHash": "0b3611d83282c8b2ef3ec6acd73d9c04",
+    "package": "icon2.wpk",
+    "sha256": "b037dfaf9d41f26432640a7935dd500d1247b4b1a10dfe4f340f1b6dbdd301bf",
+    "local": "/assets/skills/game-b037dfaf9d41f26432640a7935dd500d1247b4b1a10dfe4f340f1b6dbdd301bf.png"
+  },
+  {
+    "roleId": "15",
+    "skillId": "1506",
+    "name": "鬼胄",
+    "page": "https://shouyou.3dmgame.com/gl/520777.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0822/1724318995117.jpg",
+    "indexHash": "6a8d6fab43c82747429e36d8de6c9547",
+    "package": "icon2.wpk",
+    "sha256": "d9289c6998b957503dee549c21ebfdf49bc3cdfbb760880ea68ca19dabd17c8e",
+    "local": "/assets/skills/game-d9289c6998b957503dee549c21ebfdf49bc3cdfbb760880ea68ca19dabd17c8e.png"
+  },
+  {
+    "roleId": "15",
+    "skillId": "1508",
+    "name": "剑之垒",
+    "page": "https://shouyou.3dmgame.com/gl/520777.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0822/1724318995671.jpg",
+    "indexHash": "fafd9efbe5b1817a3e0fdd0ecc99edef",
+    "package": "icon2.wpk",
+    "sha256": "0f9111a7df6f90cbb08a5e0e42e7c17464db9e73acd7f30f6f58c36282804795",
+    "local": "/assets/skills/game-0f9111a7df6f90cbb08a5e0e42e7c17464db9e73acd7f30f6f58c36282804795.png"
+  },
+  {
+    "roleId": "16",
+    "skillId": "1604",
+    "name": "破阵奏曲",
+    "page": "https://m.ali213.net/news/gl2601/1737233.html",
+    "imageSource": "https://img1.ali213.net/glpic/2026/01/16/20260116100109145.jpg",
+    "indexHash": "9a3319f80ffff5b1ab914abd6ca13509",
+    "package": "icon2.wpk",
+    "sha256": "0e0009a4a7e2a30aa77d92073ef13285a44e62f29ca75a8485b3745dc09fa862",
+    "local": "/assets/skills/game-0e0009a4a7e2a30aa77d92073ef13285a44e62f29ca75a8485b3745dc09fa862.png"
+  }
+]

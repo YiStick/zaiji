@@ -1,0 +1,61 @@
+/* 档案与外观卡片主题绑定（裸输入框/按钮样式已交由 @zaiji/ui 统一接管）。 */
+@layer base {
+  .profile-card {
+    background: linear-gradient(
+      145deg,
+      var(--z-bg-surface),
+      var(--z-bg-recessed),
+      var(--z-brand-soft-bg)
+    );
+    border-color: var(--z-border-default);
+  }
+  .profile-seal {
+    color: var(--z-text-on-brand);
+    background: linear-gradient(145deg, var(--z-brand-btn-bg), var(--z-brand-btn-active));
+    border-color: var(--z-border-default);
+  }
+  .profile-metrics > div {
+    border-color: var(--z-border-default);
+  }
+  .profile-current {
+    background: var(--z-bg-hover);
+    color: var(--z-brand-primary);
+  }
+  .app-shell .archive-delete,
+  .app-shell .confirm-delete,
+  .app-shell .confirm-error,
+  .app-shell .archive-settings-error {
+    color: var(--z-danger-fg);
+  }
+  .app-shell .confirm-delete {
+    border-color: var(--z-danger-fg);
+  }
+  .app-shell .outline.archive-delete:hover:not(:disabled),
+  .app-shell .outline.confirm-delete:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--z-danger-fg) 16%, var(--z-bg-surface));
+    border-color: var(--z-danger-fg);
+    box-shadow: 0 3px 9px color-mix(in srgb, var(--z-danger-fg) 24%, transparent);
+  }
+  .app-shell .read-badge,
+  .app-shell .copy-feedback,
+  .app-shell .appearance-card.owned .appearance-status {
+    color: var(--z-success-fg);
+  }
+  .app-shell .copy-button:focus-visible,
+  .app-shell .fragment-filter:focus-visible,
+  .app-shell .skill-item:focus-visible {
+    outline-color: var(--z-brand-primary);
+  }
+  .app-shell .resource-card {
+    background: var(--z-bg-surface);
+    border-color: var(--z-border-default);
+  }
+  .appearance-card {
+    border-color: var(--z-border-default);
+    background: color-mix(in srgb, var(--z-bg-surface) 80%, var(--z-bg-recessed));
+  }
+  .appearance-tags span {
+    border-color: var(--z-border-default);
+    color: var(--z-brand-primary);
+  }
+}

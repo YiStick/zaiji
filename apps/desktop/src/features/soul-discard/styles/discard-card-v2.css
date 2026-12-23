@@ -1,0 +1,170 @@
+/* +15 满级整理 v2 御魂卡片外框、防断字头部、强化状态胶囊行与贴底流派依据栏。 */
+@layer features {
+  .discard-soul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    padding: var(--z-space-4);
+  }
+  .discard-soul--strong {
+    border-color: color-mix(in srgb, var(--z-danger-fg) 42%, var(--z-border-default));
+  }
+  .discard-soul--moderate {
+    border-color: color-mix(in srgb, var(--discard-amber) 45%, var(--z-border-default));
+  }
+  .discard-soul--redundancy {
+    border-color: color-mix(in srgb, var(--discard-mild) 45%, var(--z-border-default));
+  }
+  .discard-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .discard-card-check {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .discard-card-title {
+    flex: 1 1 88px;
+    min-width: 0;
+  }
+  .discard-card-name {
+    margin: 0;
+    font-size: var(--z-type-card);
+    line-height: 1.25;
+    color: var(--z-text-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .discard-card-meta {
+    margin: 2px 0 0;
+    font-size: var(--z-type-meta);
+    line-height: 1.2;
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .discard-severity-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    padding: 2px var(--z-space-2);
+    border-radius: 999px;
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .discard-severity-badge--strong {
+    background: var(--z-danger-fg);
+    color: var(--z-text-on-brand);
+  }
+  .discard-severity-badge--moderate {
+    background: var(--discard-amber);
+    color: var(--z-text-on-brand);
+  }
+  .discard-severity-badge--redundancy {
+    background: var(--discard-mild);
+    color: var(--z-text-on-brand);
+  }
+  .discard-severity-badge--keep {
+    border: 1px solid var(--z-success-fg);
+    background: color-mix(in srgb, var(--z-success-fg) 12%, var(--z-bg-surface));
+    color: var(--z-success-fg);
+  }
+  .discard-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .discard-metric-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .discard-metric-pill--strong {
+    background: color-mix(in srgb, var(--z-danger-fg) 12%, var(--z-bg-surface));
+    color: var(--z-danger-fg);
+  }
+  .discard-metric-pill--moderate {
+    background: color-mix(in srgb, var(--discard-amber) 14%, var(--z-bg-surface));
+    color: var(--discard-amber);
+  }
+  .discard-metric-pill--redundancy {
+    background: color-mix(in srgb, var(--discard-mild) 12%, var(--z-bg-surface));
+    color: var(--discard-mild);
+  }
+  .discard-metric-pill--keep {
+    background: color-mix(in srgb, var(--z-success-fg) 12%, var(--z-bg-surface));
+    color: var(--z-success-fg);
+  }
+  .discard-state-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 6px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    white-space: nowrap;
+  }
+  .discard-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    margin-top: auto;
+    padding: var(--z-space-2) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+  .discard-card-footer--strong {
+    background: color-mix(in srgb, var(--z-danger-fg) 10%, var(--z-bg-surface));
+    color: var(--z-danger-fg);
+  }
+  .discard-card-footer--moderate {
+    background: color-mix(in srgb, var(--discard-amber) 12%, var(--z-bg-surface));
+    color: var(--discard-amber);
+  }
+  .discard-card-footer--redundancy {
+    background: color-mix(in srgb, var(--discard-mild) 11%, var(--z-bg-surface));
+    color: var(--discard-mild);
+  }
+  .discard-card-footer--keep {
+    background: color-mix(in srgb, var(--z-success-fg) 10%, var(--z-bg-surface));
+    color: var(--z-success-fg);
+  }
+  .discard-card-reason {
+    min-width: 0;
+  }
+  .discard-keep-btn {
+    min-height: 28px;
+    padding: 2px var(--z-space-2);
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: var(--z-bg-surface);
+    color: inherit;
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .discard-keep-btn:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

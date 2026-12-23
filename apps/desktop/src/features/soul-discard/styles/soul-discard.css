@@ -1,0 +1,150 @@
+/* 御魂整理复用公共主题与尺寸，二维码使用自带黑白静区保证扫码。 */
+@layer features {
+  .discard-panel {
+    padding: var(--z-space-6);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    min-width: 0;
+  }
+  .discard-panel p {
+    margin: var(--z-space-3) 0;
+    line-height: var(--leading-body);
+  }
+  .discard-tabs,
+  .discard-actions,
+  .discard-filters,
+  .discard-stats,
+  .discard-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-3);
+  }
+  .discard-tabs {
+    margin-bottom: var(--z-space-4);
+  }
+  .discard-workspace {
+    display: grid;
+    gap: var(--z-space-4);
+  }
+  .discard-workspace > .discard-soul-grid {
+    margin-top: 0;
+  }
+  .discard-filters {
+    align-items: end;
+  }
+  .discard-filters label,
+  .discard-batch-actions > label {
+    display: grid;
+    gap: var(--z-space-2);
+    font-size: var(--z-type-control);
+    min-width: 130px;
+  }
+  .discard-filters .z-input-shell,
+  .discard-filters select,
+  .discard-batch-actions select {
+    min-height: 40px;
+    max-width: 100%;
+  }
+  .discard-filters .z-input-shell {
+    min-width: 0;
+  }
+  .discard-stats {
+    margin-bottom: var(--z-space-4);
+  }
+  .discard-batch-actions {
+    margin-top: var(--z-space-4);
+  }
+  .discard-soul-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--z-space-4);
+    margin-top: var(--z-space-4);
+  }
+  /* 只调整满级御魂卡片；博主二维码保持独立的两列布局。 */
+  @container page (min-width: 620px) {
+    .discard-soul-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container page (min-width: 940px) {
+    .discard-soul-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container page (min-width: 1240px) {
+    .discard-soul-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .discard-soul .discard-actions {
+    gap: var(--z-space-2);
+  }
+  .discard-soul .discard-score-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .discard-help {
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+  .discard-workspace > .empty-reading {
+    color: var(--z-text-1);
+  }
+  .discard-meta {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .discard-badges span {
+    padding: var(--z-space-1) var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-control);
+  }
+  .discard-scheme {
+    display: flex;
+    flex-direction: column;
+  }
+  .discard-scheme .discard-actions {
+    margin-top: auto;
+    padding-top: var(--z-space-3);
+  }
+  .discard-qr {
+    display: block;
+    width: min(100%, 440px);
+    height: auto;
+    margin: var(--z-space-4) auto;
+  }
+  .discard-soul > details {
+    margin-top: var(--z-space-4);
+    font-size: var(--z-type-help);
+  }
+  .discard-check {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    font-size: var(--z-type-control);
+  }
+  .discard-score-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--z-space-2);
+    padding-top: var(--z-space-3);
+  }
+  .discard-batch-pieces {
+    display: grid;
+    gap: var(--z-space-4);
+    margin-top: var(--z-space-3);
+  }
+  @media (max-width: 700px) {
+    .discard-panel {
+      padding: var(--z-space-4);
+    }
+    .discard-filters label {
+      flex: 1 1 170px;
+      min-width: 0;
+    }
+  }
+}

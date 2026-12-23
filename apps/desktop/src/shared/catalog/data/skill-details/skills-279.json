@@ -1,0 +1,169 @@
+[
+  {
+    "heroId": "347",
+    "awakened": true,
+    "id": "3472",
+    "name": "绯色花月",
+    "type": "被动",
+    "icon": "/assets/skills/game-460b0b2ddc4d623411ddcee7cf3ee52ed9a3b3cea29753444cd9141622e66c16.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3470:1",
+          "buff:34726:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3470:1": {
+        "description": "上限7层，每层缘使施放神赐良缘时，额外提升友方全体5%的伤害和治疗生命上限1%的生命值。",
+        "name": "缘",
+        "references": []
+      },
+      "buff:34726:1": {
+        "description": "积累至5层时，消耗全部驱散或解除自身所有控制效果，击退敌方全体25%行动条。每次结缘成功时减少2层。",
+        "name": "生气了",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n其他友方回合开始前，赐予其4种随机缘结之一，若其获得的缘结与上一个行动的其他友方相同，则结缘成功，立刻获得1点鬼火，同时缘结神获得1层缘。若不相同，则结缘失败，缘结神获得1层生气了，积累至5层时，使友方下次结缘必定成功。"
+  },
+  {
+    "heroId": "347",
+    "awakened": true,
+    "id": "3473",
+    "name": "神赐良缘",
+    "type": "主动",
+    "icon": "/assets/skills/game-6af910c66d9cbac8d8d0e35e27d730c0ee681ee5140c928072e20e5f733eeee7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:14:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:14:1"
+        ],
+        "upgrade": "若拥有至少1层缘，鼓舞时溢出治疗量的50%转化为护盾，持续1回合"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:14:1"
+        ],
+        "upgrade": "若拥有至少3层缘，鼓舞时额外使友方全体提升30点速度，维持1回合"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:3475:1"
+        ],
+        "upgrade": "若拥有7层缘，祝福其他友方时额外使其获得再续前缘，并使自身获得庇护"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:3475:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：获得庇护"
+      }
+    ],
+    "effects": {
+      "tips:14:1": {
+        "description": "可抵挡单次技能当中的所有控制效果和放逐。",
+        "name": "庇护",
+        "references": []
+      },
+      "buff:3475:1": {
+        "description": "回合结束后，获得1个新的回合，且施放技能消耗鬼火减少3点。",
+        "name": "再续前缘",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "祝福1个友方目标，使其获得庇护，同时鼓舞非召唤物的友方全体，提升40%的伤害，并治疗非召唤物的友方全体生命上限9%的生命值，维持1回合。"
+  },
+  {
+    "heroId": "348",
+    "awakened": true,
+    "id": "3481",
+    "name": "浮光",
+    "type": "普攻",
+    "icon": "/assets/skills/game-858d00a6b30cc5920fa32741c02ead5e82c41fd4b057b827156156f68c65d6c5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3481:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3481:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3481:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3481:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3481:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {
+      "buff:3481:1": {
+        "description": "首次施放技能额外消耗1点鬼火并解除此状态，持续2回合，对怪物、召唤物无效。",
+        "name": "掠火",
+        "references": []
+      }
+    },
+    "baseDescription": "青焰化作蝴蝶，引燃敌方目标，造成攻击100%伤害并附加掠火，持续2回合。"
+  }
+]

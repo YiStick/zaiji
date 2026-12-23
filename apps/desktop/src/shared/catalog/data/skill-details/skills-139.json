@@ -1,0 +1,148 @@
+[
+  {
+    "heroId": "283",
+    "awakened": false,
+    "id": "2831",
+    "name": "星轨",
+    "type": "普攻",
+    "icon": "/assets/skills/game-3c7e75c30a224c3716e0d27ff594429fc281269c53448ee4cf0bf714707fe6a0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2831:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2831:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2831:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2831:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2831:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "buff:2831:1": {
+        "description": "最多叠加5层。累计5层，若荒未处于控制状态，消耗所有层数，对敌方目标无消耗施放1次「天罚·星」。",
+        "name": "星痕",
+        "references": []
+      }
+    },
+    "baseDescription": "释放星束攻击敌方目标，造成攻击100%伤害并为敌方目标附加1层星痕。"
+  },
+  {
+    "heroId": "283",
+    "awakened": false,
+    "id": "2832",
+    "name": "星辰之境",
+    "type": "主动",
+    "icon": "/assets/skills/game-91c7df6ae10f2d444f5d76a4edf5fd87ee9587c2cc01b50cef18e6fa81a8f8ea.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:3:1",
+          "tips:9:1",
+          "buff:2831:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:3:1",
+          "tips:9:1",
+          "buff:2831:1"
+        ],
+        "upgrade": "释放幻境概率增至50%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:3:1",
+          "tips:9:1",
+          "buff:2831:1"
+        ],
+        "upgrade": "释放幻境概率增至60%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:3:1",
+          "tips:9:1",
+          "buff:2831:1"
+        ],
+        "upgrade": "若鬼火数量不少于4点，则必定释放幻境"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:3:1",
+          "tips:9:1",
+          "buff:2831:1"
+        ],
+        "upgrade": "若幻境已经存在，施放时额外提升友方全体25%行动条"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "tips:9:1": {
+        "description": "当友方使用普攻攻击敌方目标时，一起使用普攻攻击同个敌方目标。",
+        "name": "协战",
+        "references": []
+      },
+      "buff:2831:1": {
+        "description": "最多叠加5层。累计5层，若荒未处于控制状态，消耗所有层数，对敌方目标无消耗施放1次「天罚·星」。",
+        "name": "星痕",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n回合开始前，有30%概率创造存在1回合的幻境；幻境中，荒回合开始时，驱散自身带有的1个减益状态或控制效果，任一友方对敌方进行普攻时，荒有50%概率协战。\n【施放】开启或延长幻境存在时间1回合，并对敌方目标附加3层星痕。"
+  }
+]

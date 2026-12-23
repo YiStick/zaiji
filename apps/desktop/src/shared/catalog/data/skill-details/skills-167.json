@@ -1,0 +1,122 @@
+[
+  {
+    "heroId": "295",
+    "awakened": false,
+    "id": "2953",
+    "name": "清辉月华",
+    "type": "主动",
+    "icon": "/assets/skills/capture-0ed5e381ef876406784468189a852c8c39944030e345e2326df5b820aefa7161.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:2954:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:2954:1",
+          "tips:15:1"
+        ],
+        "upgrade": "月之祝福持续期间额外提升10%攻击"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:2954:1",
+          "tips:15:1"
+        ],
+        "upgrade": "月之祝福持续期间提升速度效果增至20点"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:2954:1",
+          "tips:15:1"
+        ],
+        "upgrade": "月之祝福持续期间提升攻击效果增至20%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:2954:1",
+          "tips:15:1"
+        ],
+        "upgrade": "施放时，使自身获得庇护，可抵挡单次技能当中的所有控制效果"
+      }
+    ],
+    "effects": {
+      "tips:14:1": {
+        "description": "可抵挡单次技能当中的所有控制效果和放逐。",
+        "name": "庇护",
+        "references": []
+      },
+      "buff:2954:1": {
+        "description": "期间使其他友方提升10点速度，并在其回合结束时，使鬼火行动条额外推进1格。",
+        "name": "月之祝福",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      }
+    },
+    "baseDescription": "战斗开始时获得庇护，回合开始时失去庇护。向月亮起舞降下月之祝福，维持1回合。"
+  },
+  {
+    "heroId": "295",
+    "awakened": true,
+    "id": "2951",
+    "name": "邀月",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-549ec3d5aa347280ed842c760baaba3936596041c0cb0d0879604cea6c5bfcaa.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用月之印攻击敌方目标，造成攻击100%伤害，并增加自身20%行动条。"
+  }
+]

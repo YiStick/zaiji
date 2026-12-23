@@ -1,0 +1,130 @@
+/* 桌崽位置设置弹框样式：屏幕 5 点可视化选位器与位置记忆开关，完全使用三主题语义变量。 */
+@layer features {
+  .pet-position-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+  }
+
+  .pet-position-screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--z-space-3) var(--z-space-3) var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    gap: var(--z-space-2);
+  }
+
+  .pet-position-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 44px);
+    gap: var(--z-space-2);
+    align-items: center;
+    justify-items: center;
+  }
+
+  .pet-position-anchor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--z-space-1);
+    width: 100%;
+    height: 100%;
+    min-height: 36px;
+    padding: 0 var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .pet-position-anchor:hover:not(:disabled) {
+    border-color: var(--z-brand-primary);
+    background: var(--z-bg-hover);
+  }
+
+  .pet-position-anchor:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+
+  .pet-position-anchor--active {
+    border-color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-brand-primary) 14%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+    box-shadow: 0 0 0 1px var(--z-brand-primary);
+    font-weight: 600;
+  }
+
+  .pet-position-anchor--top-left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .pet-position-anchor--top-right {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .pet-position-anchor--center {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .pet-position-anchor--bottom-left {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .pet-position-anchor--bottom-right {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  .pet-position-taskbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    border-radius: var(--z-radius-ctrl);
+    border: 1px dashed var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .pet-position-remember {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--z-space-1);
+    padding: var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+
+  .pet-position-status {
+    margin: 0;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pet-position-footer-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+}

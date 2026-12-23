@@ -1,0 +1,63 @@
+/* 游戏方案列表处置标记、详情调序提示与目标槽位补充样式。 */
+@layer features {
+  .synthesis-detail-target {
+    min-width: 0;
+    scroll-margin-block-start: calc(var(--topbar-height) + var(--z-space-4));
+  }
+
+  .synthesis-list-action {
+    display: inline-block;
+    margin-inline-start: var(--z-space-2);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .synthesis-list-action[data-action='keep'] {
+    color: var(--z-success-fg);
+  }
+
+  .synthesis-list-action[data-action='remove'],
+  .synthesis-list-action[data-action='standby'] {
+    color: var(--z-text-2);
+  }
+
+  .synthesis-list-action[data-action='review'] {
+    color: var(--z-danger-fg);
+  }
+
+  .synthesis-target-slots {
+    margin-top: var(--z-space-3);
+  }
+
+  .synthesis-target-slots > p {
+    margin-bottom: var(--z-space-2);
+    font-weight: 600;
+  }
+
+  .synthesis-game-summary {
+    margin-top: var(--z-space-3);
+  }
+
+  .synthesis-scheme-role-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .synthesis-order-hint {
+    padding: var(--z-space-2) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    background: color-mix(in srgb, var(--z-danger-fg) 10%, var(--z-bg-surface));
+    color: var(--z-text-1);
+  }
+
+  .synthesis-list-order-tag {
+    display: inline-block;
+    margin-inline-start: var(--z-space-2);
+    color: var(--z-danger-fg);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}

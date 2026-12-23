@@ -1,0 +1,133 @@
+[
+  {
+    "heroId": "332",
+    "awakened": true,
+    "id": "3323",
+    "name": "鱼鳞之备",
+    "type": "主动",
+    "icon": "/assets/skills/capture-d3092870edf6bb06fdb180e3d23e6430c134a7c0cfe9eb22163b69cd266d51ce.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:3320:1",
+          "skill:3326:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:3320:1",
+          "skill:3326:1"
+        ],
+        "upgrade": "提升防御效果增至20%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:3320:1",
+          "skill:3326:1"
+        ],
+        "upgrade": "提升效果抵抗效果增至20%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:3320:1",
+          "skill:3326:1"
+        ],
+        "upgrade": "增加行动条效果增至30%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:3320:1",
+          "skill:3326:1"
+        ],
+        "upgrade": "增加行动条效果对自身增至60%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:3320:1": {
+        "description": "久次良的特殊机制，减少单个回合内40%受到的暴击伤害，受到暴击伤害后，于回合结束时消失。",
+        "name": "骨盾",
+        "references": []
+      },
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "official-skill:0:3326": {
+        "name": "方圆之备",
+        "description": "唯一效果。\n进攻姿态下，友方全体提升20点速度。\n【施放】久次良切换为守备姿态，并使友方全体获得无法驱散的护盾，能吸收攻击94％的伤害（不超过目标生命上限的100%），持续2回合。",
+        "upgrades": {
+          "2": "进攻姿态下，友方全体额外提升15%暴击伤害",
+          "3": "速度提升效果增至30",
+          "4": "护盾吸收量增至攻击的108%",
+          "5": "暴击伤害提升效果增至30%"
+        }
+      }
+    },
+    "baseDescription": "唯一效果。\n守备姿态下，友方全体提升10%效果抵抗，10%防御，并在回合结束后有80%概率获得骨盾，若已拥有骨盾，则该友方会治疗自身已损生命值15%（不超过久次良攻击120%）。\n【施放】久次良切换为进攻姿态，并为友方全体增加15%行动条。\n处于进攻姿态时，技能替换为「方圆之备」，等级随「鱼鳞之备」技能强化。"
+  },
+  {
+    "heroId": "332",
+    "awakened": true,
+    "id": "3322",
+    "name": "以守为攻",
+    "type": "被动",
+    "icon": "/assets/skills/capture-8aaa82d2d7b8833e62bda3faf77539a6933526a46adb27dbdf75b85fd5d05746.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:3320:1",
+          "skill:3325:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:3320:1": {
+        "description": "久次良的特殊机制，减少单个回合内40%受到的暴击伤害，受到暴击伤害后，于回合结束时消失。",
+        "name": "骨盾",
+        "references": []
+      },
+      "tips:9:1": {
+        "description": "当友方使用普攻攻击敌方目标时，一起使用普攻攻击同个敌方目标。",
+        "name": "协战",
+        "references": []
+      },
+      "official-skill:0:3325": {
+        "name": "协同作战",
+        "description": "30%概率协战。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果。\n没有骨盾的友方受到非传导伤害时，为受到伤害的友方施加骨盾并反击伤害来源。\n单个回合内，若多个没有骨盾的友方受到伤害，仅为其中一个施加骨盾并反击。\n处于进攻姿态时，技能替换为「协同作战」。"
+  }
+]

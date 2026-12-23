@@ -1,0 +1,144 @@
+[
+  {
+    "heroId": "321",
+    "awakened": false,
+    "id": "3211",
+    "name": "葬仪",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-3e1b3a055128281548205020a80822d78704a974038edfa01aff4681c8b1177e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "释放来自冥界的力量，对敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "321",
+    "awakened": false,
+    "id": "3212",
+    "name": "离魂",
+    "type": "主动",
+    "icon": "/assets/skills/capture-25f61949693b84f975a81b75ddf976ecef2c10968a919e63a492620c4ef701c4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至221%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至232%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至244%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "消耗鬼火减少1点"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "对敌方目标造成攻击211%伤害。"
+  },
+  {
+    "heroId": "321",
+    "awakened": false,
+    "id": "3213",
+    "name": "荼蘼盛放之棺",
+    "type": "主动",
+    "icon": "/assets/skills/capture-43bdeeed0ceeae0c8b26138299a88a3b944d73fb4e2bfeae3974977405bef8db.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:17:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:17:1"
+        ],
+        "upgrade": "伤害增加至25%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:17:1"
+        ],
+        "upgrade": "敌方消耗鬼火的额外伤害增至20%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:17:1"
+        ],
+        "upgrade": "伤害增加至30%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:17:1"
+        ],
+        "upgrade": "冷却回合数减1"
+      }
+    ],
+    "effects": {
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      }
+    },
+    "baseDescription": "召唤出棺中少女织雪，持续1回合。此期间降低自身50%速度，提升250%基础防御、70%效果抵抗。\n任一敌方回合结束后，若自身未处于无法动作，则对其以及另一生命比例最低的敌方，造成攻击20%伤害（该敌方回合内每消耗1点鬼火，再额外加上攻击10%伤害）。\n自身生命比例每降低1%，提升2.5%此技能伤害。"
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "579",
+    "awakened": true,
+    "id": "5792",
+    "name": "与世同奏",
+    "type": "被动",
+    "icon": "/assets/skills/game-8a3c3ce1bc7b95aa75a3d71bee2c4c2899f96572dced337a81e98947e6ae86d1.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5792:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5792:1"
+        ],
+        "upgrade": "玄象被唤醒时，提升自身100%暴击抵抗，持续2回合"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5792:1"
+        ],
+        "upgrade": "玄象被唤醒时，提升自身100%效果抵抗，持续2回合"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5792:1"
+        ],
+        "upgrade": "玄象被唤醒时，提升友方全体160点防御，持续2回合"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5792:1"
+        ],
+        "upgrade": "玄象每次攻击后，提升『世间之曲』12%伤害系数（至多24%，跨回目不消失）"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:5792:1": {
+        "description": "唤醒后将在初始攻击最高的非召唤物友方回合内协助攻击3次，每次造成攻击62%伤害，攻击后沉眠。若未指定目标，优先攻击生命比例最低的敌方目标。",
+        "name": "玄象",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。战斗开始时与每次回合结束后，唤醒琵琶玄象。"
+  },
+  {
+    "heroId": "579",
+    "awakened": true,
+    "id": "5793",
+    "name": "世间之曲",
+    "type": "主动",
+    "icon": "/assets/skills/game-72c5e64643123cf4b59dd1f2b5bcaee7f912d85bac975a74a082040e406639ed.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增至80%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增至90%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增至100%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:5792:1"
+        ],
+        "upgrade": "攻击怪物时，自身与玄象的单次攻击内伤害系数递增23%"
+      }
+    ],
+    "effects": {
+      "tips:5792:1": {
+        "description": "唤醒后将在初始攻击最高的非召唤物友方回合内协助攻击3次，每次造成攻击62%伤害，攻击后沉眠。若未指定目标，优先攻击生命比例最低的敌方目标。",
+        "name": "玄象",
+        "references": []
+      }
+    },
+    "baseDescription": "以此曲，唤光明。攻击敌方目标6次，每次造成攻击70%伤害。"
+  },
+  {
+    "heroId": "580",
+    "awakened": true,
+    "id": "5801",
+    "name": "轰隆隆",
+    "type": "普攻",
+    "icon": "/assets/skills/game-29efaef73fac4a05de17e63d5756e871a1a2d83e8a23bb1999dd9ef0c7b7bfae.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "调皮的霹雳娃娃带着雾雨娃娃向敌方目标出击，造成攻击100%伤害。"
+  }
+]

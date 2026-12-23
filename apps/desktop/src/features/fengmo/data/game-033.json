@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-322",
+    "question": "以下式神中，擅长演奏的是？",
+    "answer": "妖琴师",
+    "options": [
+      "妖琴师",
+      "骨女",
+      "河童",
+      "兔丸"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-323",
+    "question": "以下式神中，擅长演奏的是？",
+    "answer": "万年竹",
+    "options": [
+      "万年竹",
+      "山兔",
+      "金鱼姬",
+      "辉夜姬"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-324",
+    "question": "以下式神中，吹奏笛子控制妖怪们的是？",
+    "answer": "大天狗",
+    "options": [
+      "大天狗",
+      "一目连",
+      "荒",
+      "茨木童子"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-325",
+    "question": "以下式神中，觉醒前头上没有面具的式神是？",
+    "answer": "大天狗",
+    "options": [
+      "大天狗",
+      "以津真天",
+      "金鱼姬",
+      "般若"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-326",
+    "question": "以下式神中，白发黑帽的是？",
+    "answer": "黑童子",
+    "options": [
+      "黑童子",
+      "白童子",
+      "鬼使黑",
+      "鬼使白"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-327",
+    "question": "以下式神中，黑发白帽的是？",
+    "answer": "白童子",
+    "options": [
+      "白童子",
+      "黑童子",
+      "鬼使白",
+      "鬼使黑"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-328",
+    "question": "以下式神中，白发白帽的是？",
+    "answer": "鬼使白",
+    "options": [
+      "鬼使白",
+      "黑童子",
+      "白童子",
+      "鬼使黑"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-329",
+    "question": "以下式神中，黑发黑帽的是？",
+    "answer": "鬼使黑",
+    "options": [
+      "鬼使黑",
+      "白童子",
+      "黑童子",
+      "鬼使白"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-330",
+    "question": "在主线剧情中，身体被枷锁束缚的是？",
+    "answer": "跳跳弟弟",
+    "options": [
+      "跳跳弟弟",
+      "武士之灵",
+      "鬼使黑",
+      "饿鬼"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-331",
+    "question": "以下式神中，谁喜欢和小妖怪们玩耍？",
+    "answer": "阎魔",
+    "options": [
+      "阎魔",
+      "大天狗",
+      "彼岸花",
+      "判官"
+    ],
+    "correctIndex": 0
+  }
+]

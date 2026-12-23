@@ -1,0 +1,127 @@
+[
+  {
+    "id": "builtin-201",
+    "question": "「不惑之年」指的是多少岁?",
+    "answer": "40"
+  },
+  {
+    "id": "builtin-202",
+    "question": "「沉鱼落雁，闭月羞花」中「闭月」是指?",
+    "answer": "貂蝉"
+  },
+  {
+    "id": "builtin-203",
+    "question": "[打蛇打七寸的「七寸」是指哪个部位?",
+    "answer": "心脏"
+  },
+  {
+    "id": "builtin-204",
+    "question": "「麻婆豆腐」是哪一菜系的名菜?",
+    "answer": "川菜"
+  },
+  {
+    "id": "builtin-205",
+    "question": "[轻于鸿毛」中的鸿毛是哪种动物的毛?",
+    "answer": "大雁"
+  },
+  {
+    "id": "builtin-206",
+    "question": "「入木三分」这个成语原本是用来形容什么的?",
+    "answer": "书法"
+  },
+  {
+    "id": "builtin-207",
+    "question": "以下技能中，能保护友方的技能是?",
+    "answer": "方圆之备"
+  },
+  {
+    "id": "builtin-208",
+    "question": "以下哪种控制效果不能被驱散?",
+    "answer": "变形"
+  },
+  {
+    "id": "builtin-209",
+    "question": "以下哪种控制效果会使自身处于无法动作?",
+    "answer": "变形"
+  },
+  {
+    "id": "builtin-210",
+    "question": "以下哪种控制效果能被驱散?",
+    "answer": "封印"
+  },
+  {
+    "id": "builtin-211",
+    "question": "以下哪个技能可以为友方全体获得护盾?",
+    "answer": "风神之佑"
+  },
+  {
+    "id": "builtin-212",
+    "question": "以下哪个技能是群体伤害技能?",
+    "answer": "堕天"
+  },
+  {
+    "id": "builtin-213",
+    "question": "以下哪个式神的技能无法降低敌方暴击?",
+    "answer": "薰"
+  },
+  {
+    "id": "builtin-214",
+    "question": "以下哪个式神的技能无法使友方获得护盾?",
+    "answer": "惠比寿"
+  },
+  {
+    "id": "builtin-215",
+    "question": "以下哪个式神开启的结界有代替承受伤害的效果?",
+    "answer": "白藏主"
+  },
+  {
+    "id": "builtin-216",
+    "question": "以下哪个式神没有复活友方的能力?",
+    "answer": "白童子"
+  },
+  {
+    "id": "builtin-217",
+    "question": "以下哪个式神没有击退行动条的能力?",
+    "answer": "面灵气"
+  },
+  {
+    "id": "builtin-218",
+    "question": "以下哪个式神没有驱散能力?",
+    "answer": "天井下"
+  },
+  {
+    "id": "builtin-219",
+    "question": "以下哪个式神没有使敌方中毒的能力?",
+    "answer": "一反木绵"
+  },
+  {
+    "id": "builtin-220",
+    "question": "以下哪个式神没有造成问接伤害的能力?",
+    "answer": "般若"
+  },
+  {
+    "id": "builtin-221",
+    "question": "以下哪个式神没有召唤能力?",
+    "answer": "鬼使黑"
+  },
+  {
+    "id": "builtin-222",
+    "question": "以下哪个式神能解除眩晕效果?",
+    "answer": "鬼灯"
+  },
+  {
+    "id": "builtin-223",
+    "question": "以下式神中，不携带任何御魂的情况下，谁的技能能造成间接伤害?",
+    "answer": "山风"
+  },
+  {
+    "id": "builtin-224",
+    "question": "以下式神中，哪一个不能开启幻境?",
+    "answer": "紧那罗"
+  },
+  {
+    "id": "builtin-225",
+    "question": "以下式神中，哪一个能为友方提供护盾?",
+    "answer": "其余选项皆对"
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "heroId": "601",
+    "awakened": true,
+    "id": "6013",
+    "name": "智火长明",
+    "type": "主动",
+    "icon": "/assets/skills/game-a36448174b65004ce503fb36e596faeee9a191b589bd1e58b9b9e235fd295f80.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:6011:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:6011:1",
+          "tips:6:1"
+        ],
+        "upgrade": "施放时获得失去生命等量的护盾（不可驱散）"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:6011:1"
+        ],
+        "upgrade": "智识之火暴击伤害提升增至60%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:6011:1"
+        ],
+        "upgrade": "施放时获得3点鬼火"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:6011:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：对攻击最高的友方式神施放"
+      }
+    ],
+    "effects": {
+      "buff:6011:1": {
+        "description": "暴击伤害提升30%。",
+        "name": "智识之火",
+        "references": []
+      },
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "心之所向，身之所往。失去当前生命的24%，使友方目标获得智识之火。"
+  },
+  {
+    "heroId": "602",
+    "awakened": true,
+    "id": "6021",
+    "name": "铃刀",
+    "type": "普攻",
+    "icon": "/assets/skills/game-051c72f8e796a24930ec9b20ecc1173903825ca8e41881df8adf3231218a2480.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "手中铃刀刺出，攻击目标1次，造成攻击100%伤害。"
+  }
+]

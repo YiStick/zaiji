@@ -1,0 +1,132 @@
+[
+  {
+    "skillId": "3623",
+    "hero": "蝉冰雪女",
+    "skillName": "永冬",
+    "screenshot": "sp雪女.png",
+    "indexHash": "956d6122678827248202921bf2e8367a",
+    "package": "icon2.wpk",
+    "sha256": "2ee5140bf2d2f0aea16463a9cc77e0ae801ad33f8603065dd2a86069936130af",
+    "local": "/assets/skills/game-2ee5140bf2d2f0aea16463a9cc77e0ae801ad33f8603065dd2a86069936130af.png"
+  },
+  {
+    "skillId": "3481",
+    "hero": "浮世青行灯",
+    "skillName": "浮光",
+    "screenshot": "sp青行灯.png",
+    "indexHash": "7e1273c575c2560c5cd6489ff45d916a",
+    "package": "icon2.wpk",
+    "sha256": "858d00a6b30cc5920fa32741c02ead5e82c41fd4b057b827156156f68c65d6c5",
+    "local": "/assets/skills/game-858d00a6b30cc5920fa32741c02ead5e82c41fd4b057b827156156f68c65d6c5.png"
+  },
+  {
+    "skillId": "3482",
+    "hero": "浮世青行灯",
+    "skillName": "茕灯焕夜",
+    "screenshot": "sp青行灯.png",
+    "indexHash": "6ec8f4f9b219744ad11d57993b5eb5ca",
+    "package": "icon2.wpk",
+    "sha256": "809c7e02319ffde85075b6d435ac5ebf87e1ccc0b3b683cc9406ea99695b7a63",
+    "local": "/assets/skills/game-809c7e02319ffde85075b6d435ac5ebf87e1ccc0b3b683cc9406ea99695b7a63.png"
+  },
+  {
+    "skillId": "3483",
+    "hero": "浮世青行灯",
+    "skillName": "告死暝灯",
+    "screenshot": "sp青行灯.png",
+    "indexHash": "96930a6e5e984be6cf09060787a6f08c",
+    "package": "icon2.wpk",
+    "sha256": "843c7801f27391df12e1f3974b7c269bcb0a1caaf6db8c2e32eadedf383ecfe6",
+    "local": "/assets/skills/game-843c7801f27391df12e1f3974b7c269bcb0a1caaf6db8c2e32eadedf383ecfe6.png"
+  },
+  {
+    "skillId": "3661",
+    "hero": "空相面灵气",
+    "skillName": "存湮",
+    "screenshot": "sp面灵气.png",
+    "indexHash": "6180f48d1d2e3917535a5ddf53c2067b",
+    "package": "icon2.wpk",
+    "sha256": "c7fd25c43b055a0adc134dc2263e966949dd5b8f45eb6d66fa1547587ab8d164",
+    "local": "/assets/skills/game-c7fd25c43b055a0adc134dc2263e966949dd5b8f45eb6d66fa1547587ab8d164.png"
+  },
+  {
+    "skillId": "3662",
+    "hero": "空相面灵气",
+    "skillName": "表里之相",
+    "screenshot": "sp面灵气.png",
+    "indexHash": "249e2a086bbd73f0b71681edc34983d2",
+    "package": "icon2.wpk",
+    "sha256": "ec781026bfce4622d51b5efae83952d1087e12255add80535b831ab918968490",
+    "local": "/assets/skills/game-ec781026bfce4622d51b5efae83952d1087e12255add80535b831ab918968490.png"
+  },
+  {
+    "skillId": "3663",
+    "hero": "空相面灵气",
+    "skillName": "梦虚空境",
+    "screenshot": "sp面灵气.png",
+    "indexHash": "ad85024e3ba703e38fcc274c079a180d",
+    "package": "icon2.wpk",
+    "sha256": "c19684b4517b45465da51ac201027565f676aecd5f7d395ffc1cd0902af89b1d",
+    "local": "/assets/skills/game-c19684b4517b45465da51ac201027565f676aecd5f7d395ffc1cd0902af89b1d.png"
+  },
+  {
+    "skillId": "3431",
+    "hero": "天剑韧心鬼切",
+    "skillName": "无剑",
+    "screenshot": "sp鬼切.png",
+    "indexHash": "60517a7a39b9e9c315ed84452cd1aee7",
+    "package": "icon2.wpk",
+    "sha256": "95fdcff71b428e8f682296f74d0a3e3b3c9049aa79e8af8abb32657ce6d407a7",
+    "local": "/assets/skills/game-95fdcff71b428e8f682296f74d0a3e3b3c9049aa79e8af8abb32657ce6d407a7.png"
+  },
+  {
+    "skillId": "3432",
+    "hero": "天剑韧心鬼切",
+    "skillName": "真剑·韧心",
+    "screenshot": "sp鬼切.png",
+    "indexHash": "3f4d0a211159cc5c7fb1191a5403b489",
+    "package": "icon2.wpk",
+    "sha256": "cacaba82180dfb99986caf787d96b8eb2fffb0ea0b6c5ecd6a8337f2b210338a",
+    "local": "/assets/skills/game-cacaba82180dfb99986caf787d96b8eb2fffb0ea0b6c5ecd6a8337f2b210338a.png"
+  },
+  {
+    "skillId": "3433",
+    "hero": "天剑韧心鬼切",
+    "skillName": "天剑·断恶斩",
+    "screenshot": "sp鬼切.png",
+    "indexHash": "33322e2352558974c1c8eecee9878bc8",
+    "package": "icon2.wpk",
+    "sha256": "01055411666d2f551b788213338c5de07766401adf02e2ef289ca300c32a5771",
+    "local": "/assets/skills/game-01055411666d2f551b788213338c5de07766401adf02e2ef289ca300c32a5771.png"
+  },
+  {
+    "skillId": "3961",
+    "hero": "修罗鬼童丸",
+    "skillName": "蚀骸",
+    "screenshot": "sp鬼童丸.png",
+    "indexHash": "573dc4cabc392e723c6219cdff7c25e5",
+    "package": "icon2.wpk",
+    "sha256": "5d13b557390963bf31e694a03a7e3ecb4c675e222d82b103ae7acb28c26d1f5d",
+    "local": "/assets/skills/game-5d13b557390963bf31e694a03a7e3ecb4c675e222d82b103ae7acb28c26d1f5d.png"
+  },
+  {
+    "skillId": "3962",
+    "hero": "修罗鬼童丸",
+    "skillName": "骨锁拥魂",
+    "screenshot": "sp鬼童丸.png",
+    "indexHash": "4900437a38cba858a082bb744a827389",
+    "package": "icon2.wpk",
+    "sha256": "4876e7614d088ba05822a8727504892cbbc0d59045d86b965332ca813f3bf1a0",
+    "local": "/assets/skills/game-4876e7614d088ba05822a8727504892cbbc0d59045d86b965332ca813f3bf1a0.png"
+  },
+  {
+    "skillId": "3963",
+    "hero": "修罗鬼童丸",
+    "skillName": "迷迹鬼城",
+    "screenshot": "sp鬼童丸.png",
+    "indexHash": "147b8a1d774bd2813e7b8b2dd045b6fd",
+    "package": "icon2.wpk",
+    "sha256": "2d544e0dc9cb05bd4bcdaaac17881fc3b6a4861af832a2e782851d0adf1d7ebb",
+    "local": "/assets/skills/game-2d544e0dc9cb05bd4bcdaaac17881fc3b6a4861af832a2e782851d0adf1d7ebb.png"
+  }
+]

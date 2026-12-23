@@ -1,0 +1,184 @@
+{
+  "242": {
+    "name": "傀儡师",
+    "avatar": "/assets/shikigami/242.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "傀儡·出击",
+      "傀儡·爆发"
+    ]
+  },
+  "243": {
+    "name": "山童",
+    "avatar": "/assets/shikigami/243.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "碎岩",
+      "怪力",
+      "崩山"
+    ]
+  },
+  "244": {
+    "name": "首无",
+    "avatar": "/assets/shikigami/244.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "重击",
+      "虚无"
+    ]
+  },
+  "245": {
+    "name": "提灯小僧",
+    "avatar": "/assets/shikigami/245.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "头槌",
+      "鬼火球"
+    ]
+  },
+  "246": {
+    "name": "赤舌",
+    "avatar": "/assets/shikigami/246.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "海扁",
+      "鼓舞",
+      "风鼓雷"
+    ]
+  },
+  "247": {
+    "name": "海坊主",
+    "avatar": "/assets/shikigami/247.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "水龙卷",
+      "祝福之水",
+      "巨浪"
+    ]
+  },
+  "248": {
+    "name": "荒川之主",
+    "avatar": "/assets/shikigami/248.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "游鱼",
+      "逐流",
+      "吞噬"
+    ]
+  },
+  "249": {
+    "name": "觉",
+    "avatar": "/assets/shikigami/249.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "棒打",
+      "棒球炸弹"
+    ]
+  },
+  "250": {
+    "name": "青蛙瓷器",
+    "avatar": "/assets/shikigami/250.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "出千",
+      "岭上开花"
+    ]
+  },
+  "251": {
+    "name": "判官",
+    "avatar": "/assets/shikigami/251.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "墨笔夺魂",
+      "死亡宣告"
+    ]
+  },
+  "252": {
+    "name": "凤凰火",
+    "avatar": "/assets/shikigami/252.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "凤火",
+      "凤凰业火"
+    ]
+  },
+  "253": {
+    "name": "吸血姬",
+    "avatar": "/assets/shikigami/253.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "血袭",
+      "血怒",
+      "鲜血之拥"
+    ]
+  },
+  "254": {
+    "name": "妖狐",
+    "avatar": "/assets/shikigami/254.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "风刃",
+      "聚气",
+      "狂风刃卷"
+    ]
+  },
+  "255": {
+    "name": "阎魔",
+    "avatar": "/assets/shikigami/255.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "鬼面",
+      "夺魂",
+      "怨魂重压"
+    ]
+  },
+  "256": {
+    "name": "妖琴师",
+    "avatar": "/assets/shikigami/256.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "惊弦",
+      "余音",
+      "疯魔琴心"
+    ]
+  },
+  "257": {
+    "name": "食梦貘",
+    "avatar": "/assets/shikigami/257.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "入眠",
+      "沉睡",
+      "食梦者"
+    ]
+  },
+  "258": {
+    "name": "两面佛",
+    "avatar": "/assets/shikigami/258.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "风雷两生",
+      "怒目",
+      "神罪连击"
+    ]
+  },
+  "259": {
+    "name": "小鹿男",
+    "avatar": "/assets/shikigami/259.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "森之力",
+      "鹿角冲撞"
+    ]
+  },
+  "260": {
+    "name": "清姬",
+    "avatar": "/assets/shikigami/260.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "蛇行击",
+      "淬毒",
+      "焚身之火"
+    ]
+  }
+}

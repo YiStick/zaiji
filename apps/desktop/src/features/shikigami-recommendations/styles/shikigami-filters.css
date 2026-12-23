@@ -1,0 +1,56 @@
+/* 式神推荐筛选栏、梯队与副本场景按钮组及结果统计样式。 */
+@layer features {
+  .shikigami-rec-browser {
+    padding: var(--panel-padding, var(--z-space-6));
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+  }
+
+  .shikigami-rec-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+    margin-bottom: var(--z-space-4);
+  }
+
+  .shikigami-rec-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--z-space-4);
+  }
+
+  .shikigami-rec-filters label,
+  .shikigami-rec-filters .shikigami-rec-field {
+    display: grid;
+    gap: var(--z-space-2);
+    min-width: 140px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-control);
+  }
+
+  .shikigami-rec-filters .shikigami-rec-search {
+    flex: 1 1 240px;
+  }
+
+  .shikigami-rec-result-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    margin: var(--z-space-3) 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 700px) {
+    .shikigami-rec-filters label,
+    .shikigami-rec-filters .shikigami-rec-field {
+      flex: 1 1 150px;
+      min-width: 0;
+    }
+  }
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "heroId": "587",
+    "awakened": true,
+    "id": "5873",
+    "name": "火焰",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-8baf8121702cf05ee7e8815e06806e3c40b098919441de7bcee9620ac6d255a0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:5872:1",
+          "tips:2:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:5872:1",
+          "tips:2:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:5872:1",
+          "tips:2:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:5872:1",
+          "tips:2:1"
+        ],
+        "upgrade": "伤害增加至145%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:5872:1",
+          "tips:2:1",
+          "tips:5871:1"
+        ],
+        "upgrade": "若目标为幻影，则伤害系数提升50%"
+      }
+    ],
+    "effects": {
+      "buff:5872:1": {
+        "description": "上限5层，可消耗魔力将非幻影的敌方目标变形。每获得或消耗1层魔力，木之本樱获得等量于最大生命值4%的护盾，持续2回合。",
+        "name": "魔力",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:5871:1": {
+        "description": "木之本樱专属变形效果。无法被驱散，无法动作，式神被动技能失效。每当敌方目标被变形为幻影时，友方全体永久获得15点无视防御，上限15次。",
+        "name": "幻影",
+        "references": []
+      }
+    },
+    "baseDescription": "使用火焰牌，攻击敌方全体2次，每次造成攻击105%伤害。之后对选中目标使用幻影牌，此次施放将不消耗魔力且基础概率提升50%。"
+  },
+  {
+    "heroId": "588",
+    "awakened": false,
+    "id": "5881",
+    "name": "火神招来",
+    "type": "普攻",
+    "icon": "/assets/skills/guidemyoji-7a9073d8a45dfdecb57f3ed37b43a919d62fccc0a6fccda26b4a5c09f1718bbe.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "攻击目标，造成攻击100%的伤害。"
+  }
+]

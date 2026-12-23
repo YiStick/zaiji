@@ -1,0 +1,141 @@
+[
+  {
+    "heroId": "581",
+    "awakened": true,
+    "id": "5811",
+    "name": "青短",
+    "type": "普攻",
+    "icon": "/assets/skills/game-02eeafe077bd6f058e45f8c8f9b8b2a9eec17b6a8d2c0e4085dae8306ea31311.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:5811:1"
+        ],
+        "upgrade": "伤害增加至125%，附加1层花忆"
+      }
+    ],
+    "effects": {
+      "buff:5811:1": {
+        "description": "上限6层；达到上限时，歌留多对携带者施放『雨四光』（携带者回合开始前仅可被同一目标攻击1次），并在携带者回合后全部移除。",
+        "name": "花忆",
+        "references": []
+      }
+    },
+    "baseDescription": "柳下风清花影斜。使用花札飞牌进行攻击，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "581",
+    "awakened": true,
+    "id": "5812",
+    "name": "猪鹿蝶",
+    "type": "被动",
+    "icon": "/assets/skills/game-169be8e6d4e7848e1faa1c0e7e6a41419fdc8f6c3091f8fcc99ac0de8987e796.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:5812:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:5812:1",
+          "tips:15:1"
+        ],
+        "upgrade": "每层花忆减疗10%，对怪物无效"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:5812:1",
+          "tips:15:1"
+        ],
+        "upgrade": "附加猪鹿蝶时，获得30%减伤，持续2回合"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:5812:1",
+          "tips:15:1",
+          "tips:5:1"
+        ],
+        "upgrade": "自身技能造成间接伤害提升50%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:5812:1",
+          "tips:15:1",
+          "tips:5:1",
+          "buff:5811:1"
+        ],
+        "upgrade": "攻击携带6层花忆的目标时无视180点防御"
+      }
+    ],
+    "effects": {
+      "buff:5812:1": {
+        "description": "唯一效果。造成伤害降低40%，对怪物无效。歌留多攻击携带者时，为敌方全体附加1层花忆。",
+        "name": "猪鹿蝶",
+        "references": [
+          "tips:11:1",
+          "buff:5811:1"
+        ]
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      },
+      "buff:5811:1": {
+        "description": "上限6层；达到上限时，歌留多对携带者施放『雨四光』（携带者回合开始前仅可被同一目标攻击1次），并在携带者回合后全部移除。",
+        "name": "花忆",
+        "references": []
+      },
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      }
+    },
+    "baseDescription": "花札牌中品真意。施放『五光斩』时，为选定目标附加猪鹿蝶，维持1回合。 "
+  }
+]

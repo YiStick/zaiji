@@ -1,0 +1,174 @@
+/* 御魂动态上下限编辑器、对怪增伤口径与 11 项额外属性面板样式（严守 @layer features）。 */
+@layer features {
+  .sbe-root {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .sbe-help {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta, 1.4);
+  }
+  .sbe-row--standard {
+    display: grid;
+    grid-template-columns: 1fr auto 1.15fr auto 1fr 32px;
+    grid-template-areas:
+      "min s1 metric s2 max del"
+      "quick quick quick quick quick quick";
+    gap: 5px;
+    align-items: center;
+    margin: 2px 0;
+  }
+  .sbe-row--standard > * {
+    min-width: 0;
+  }
+  .sbe-row--standard .sbe-min {
+    grid-area: min;
+  }
+  .sbe-row--standard .sbe-s1 {
+    grid-area: s1;
+  }
+  .sbe-row--standard .sbe-metric {
+    grid-area: metric;
+    min-width: 0;
+  }
+  .sbe-row--standard .sbe-s2 {
+    grid-area: s2;
+  }
+  .sbe-row--standard .sbe-max {
+    grid-area: max;
+  }
+  .sbe-row--standard .sbe-del {
+    grid-area: del;
+  }
+  .sbe-row--standard .sbe-quick {
+    grid-area: quick;
+  }
+  .sbe-row--compact {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    padding: 7px 8px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+  .sbe-compact-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px;
+    gap: 6px;
+    min-width: 0;
+    align-items: center;
+  }
+  .sbe-compact-range {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 5px;
+    min-width: 0;
+    align-items: center;
+  }
+  .sbe-sep {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    text-align: center;
+  }
+  .sbe-del {
+    padding: 0;
+    min-width: 28px;
+  }
+  .sbe-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .sbe-add-btn {
+    justify-self: start;
+  }
+  .sbe-root--compact .sbe-add-btn {
+    width: 100%;
+    justify-self: stretch;
+  }
+  .dbf-root {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .dbf-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+  }
+  .dbf-orbs-box {
+    display: grid;
+    gap: 4px;
+    padding: 7px 10px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta, 1.4);
+  }
+  .dbf-root--compact .dbf-orbs-box {
+    padding: 6px 8px;
+  }
+  .dbf-orbs-field {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+  .dbf-root--compact .dbf-orbs-field {
+    grid-template-columns: minmax(0, 1fr) 72px;
+    align-items: center;
+    gap: 6px;
+  }
+  .dbf-note {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta, 1.4);
+  }
+  .ebp-details {
+    min-width: 0;
+    margin-top: 6px;
+  }
+  .ebp-summary-meta {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .ebp-summary-meta--active {
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+  .ebp-help {
+    margin: 0 0 8px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta, 1.4);
+  }
+  .ebp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ebp-details--compact .ebp-grid {
+    gap: 6px;
+  }
+  .ebp-actions {
+    margin-top: 8px;
+  }
+}

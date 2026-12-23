@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "320",
+    "hero": "一反木绵",
+    "skillId": "3201",
+    "skillName": "缠击",
+    "screenshot": "sr/sr一反木绵.png",
+    "slot": 1,
+    "sha256": "424bca5536f8a4d55f82a61423642ca5c77115550a7110854f114485c74a5e70",
+    "local": "/assets/skills/capture-424bca5536f8a4d55f82a61423642ca5c77115550a7110854f114485c74a5e70.png"
+  },
+  {
+    "heroId": "320",
+    "hero": "一反木绵",
+    "skillId": "3202",
+    "skillName": "雪织",
+    "screenshot": "sr/sr一反木绵.png",
+    "slot": 2,
+    "sha256": "22ed1604bf4670b5b803d1f0f2ee958043ce62c5de106387af056b34cd21bcf3",
+    "local": "/assets/skills/capture-22ed1604bf4670b5b803d1f0f2ee958043ce62c5de106387af056b34cd21bcf3.png"
+  },
+  {
+    "heroId": "320",
+    "hero": "一反木绵",
+    "skillId": "3203",
+    "skillName": "绯夜散华",
+    "screenshot": "sr/sr一反木绵.png",
+    "slot": 3,
+    "sha256": "ce6d6008a28f9fd7f7aad57b2be4924e39408411627aab2d758223726347b09a",
+    "local": "/assets/skills/capture-ce6d6008a28f9fd7f7aad57b2be4924e39408411627aab2d758223726347b09a.png"
+  },
+  {
+    "heroId": "275",
+    "hero": "万年竹",
+    "skillId": "2751",
+    "skillName": "笛中剑",
+    "screenshot": "sr/sr万年竹.png",
+    "slot": 1,
+    "sha256": "f1e74da53e2b96fcd544e0fd9561c588cd661887c652e2ba7ff1c40ed0003f8d",
+    "local": "/assets/skills/capture-f1e74da53e2b96fcd544e0fd9561c588cd661887c652e2ba7ff1c40ed0003f8d.png"
+  },
+  {
+    "heroId": "275",
+    "hero": "万年竹",
+    "skillId": "2752",
+    "skillName": "竹叶守护",
+    "screenshot": "sr/sr万年竹.png",
+    "slot": 2,
+    "sha256": "36ce9c1142e63c06353c436eb1bda06d502779ee4349bdd2c4ca7d697c600f63",
+    "local": "/assets/skills/capture-36ce9c1142e63c06353c436eb1bda06d502779ee4349bdd2c4ca7d697c600f63.png"
+  },
+  {
+    "heroId": "275",
+    "hero": "万年竹",
+    "skillId": "2753",
+    "skillName": "竹语",
+    "screenshot": "sr/sr万年竹.png",
+    "slot": 3,
+    "sha256": "526c8a1a555d366a9f53b524080653d478dc6f7333f6e81405eec404ad67a441",
+    "local": "/assets/skills/capture-526c8a1a555d366a9f53b524080653d478dc6f7333f6e81405eec404ad67a441.png"
+  },
+  {
+    "heroId": "332",
+    "hero": "久次良",
+    "skillId": "3321",
+    "skillName": "鲸骨·驻",
+    "screenshot": "sr/sr久次良.png",
+    "slot": 1,
+    "sha256": "ef0c8ce3df1d1723d7b87067a72031ca5bc6c1a02321317a4219c61c9d8b347c",
+    "local": "/assets/skills/capture-ef0c8ce3df1d1723d7b87067a72031ca5bc6c1a02321317a4219c61c9d8b347c.png"
+  },
+  {
+    "heroId": "332",
+    "hero": "久次良",
+    "skillId": "3323",
+    "skillName": "鱼鳞之备",
+    "screenshot": "sr/sr久次良.png",
+    "slot": 2,
+    "sha256": "d3092870edf6bb06fdb180e3d23e6430c134a7c0cfe9eb22163b69cd266d51ce",
+    "local": "/assets/skills/capture-d3092870edf6bb06fdb180e3d23e6430c134a7c0cfe9eb22163b69cd266d51ce.png"
+  },
+  {
+    "heroId": "332",
+    "hero": "久次良",
+    "skillId": "3322",
+    "skillName": "以守为攻",
+    "screenshot": "sr/sr久次良.png",
+    "slot": 3,
+    "sha256": "8aaa82d2d7b8833e62bda3faf77539a6933526a46adb27dbdf75b85fd5d05746",
+    "local": "/assets/skills/capture-8aaa82d2d7b8833e62bda3faf77539a6933526a46adb27dbdf75b85fd5d05746.png"
+  },
+  {
+    "heroId": "291",
+    "hero": "书翁",
+    "skillId": "2911",
+    "skillName": "墨染",
+    "screenshot": "sr/sr书翁.png",
+    "slot": 1,
+    "sha256": "1ad009f5525022e8082d5e92bca9473b652cba38363a804707333258e8b4a7d8",
+    "local": "/assets/skills/capture-1ad009f5525022e8082d5e92bca9473b652cba38363a804707333258e8b4a7d8.png"
+  },
+  {
+    "heroId": "291",
+    "hero": "书翁",
+    "skillId": "2912",
+    "skillName": "云游",
+    "screenshot": "sr/sr书翁.png",
+    "slot": 2,
+    "sha256": "14c8d055c0664242a1f5f849a4f66f1d916cbaf492ba497c6849529e862722a9",
+    "local": "/assets/skills/capture-14c8d055c0664242a1f5f849a4f66f1d916cbaf492ba497c6849529e862722a9.png"
+  },
+  {
+    "heroId": "291",
+    "hero": "书翁",
+    "skillId": "2913",
+    "skillName": "万象之书",
+    "screenshot": "sr/sr书翁.png",
+    "slot": 3,
+    "sha256": "0e1a3a6cfc1239e7e1ea2348cd67e84b4c676ee2241d45760f9e1e1f8827be36",
+    "local": "/assets/skills/capture-0e1a3a6cfc1239e7e1ea2348cd67e84b4c676ee2241d45760f9e1e1f8827be36.png"
+  },
+  {
+    "heroId": "263",
+    "hero": "二口女",
+    "skillId": "2631",
+    "skillName": "意外袭击",
+    "screenshot": "sr/sr二口女.png",
+    "slot": 1,
+    "sha256": "7b34d12b0f7048c26710d1baf6c1fba8a4ef2a1360bd118cffb638e6b2e922f2",
+    "local": "/assets/skills/capture-7b34d12b0f7048c26710d1baf6c1fba8a4ef2a1360bd118cffb638e6b2e922f2.png"
+  },
+  {
+    "heroId": "263",
+    "hero": "二口女",
+    "skillId": "2632",
+    "skillName": "恐惧",
+    "screenshot": "sr/sr二口女.png",
+    "slot": 2,
+    "sha256": "9d1126d2a48e85686ccd66109a82d86832ec7077f9c545ddbc3812ab5f7679d2",
+    "local": "/assets/skills/capture-9d1126d2a48e85686ccd66109a82d86832ec7077f9c545ddbc3812ab5f7679d2.png"
+  },
+  {
+    "heroId": "263",
+    "hero": "二口女",
+    "skillId": "2633",
+    "skillName": "歉意",
+    "screenshot": "sr/sr二口女.png",
+    "slot": 3,
+    "sha256": "163b41bb1a1f1080e04bcc15085d6ee19707fcc069edacb121ce32d686c078fa",
+    "local": "/assets/skills/capture-163b41bb1a1f1080e04bcc15085d6ee19707fcc069edacb121ce32d686c078fa.png"
+  },
+  {
+    "heroId": "317",
+    "hero": "人面树",
+    "skillId": "3171",
+    "skillName": "神木",
+    "screenshot": "sr/sr人面树.png",
+    "slot": 1,
+    "sha256": "1935a09774a6630d00286a312feeb8d605fa5c1074931e822d251e5445f4e17b",
+    "local": "/assets/skills/capture-1935a09774a6630d00286a312feeb8d605fa5c1074931e822d251e5445f4e17b.png"
+  }
+]

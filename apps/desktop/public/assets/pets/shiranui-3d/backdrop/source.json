@@ -1,0 +1,140 @@
+{
+  "skinId": 413301,
+  "lanternVertices": 183,
+  "lanternTriangles": 220,
+  "lanternSha256": "3ee31f626587c3c3d2563d3e688f939ab3de5de738d227771ac90172dc4c9b70",
+  "resources": [
+    {
+      "path": "fx/model/show/buzhihuo/tiandeng.gim",
+      "archive": "base/fx_model.idx",
+      "index": 7425,
+      "md5": "1359c718c35b9b1b1637ae3963e57aa4"
+    },
+    {
+      "path": "fx/model/show/buzhihuo/tiandeng.mesh",
+      "archive": "base/fx_model.idx",
+      "index": 15380,
+      "md5": "9f3b335f2987d35869d80b7f4cf7eff3"
+    },
+    {
+      "path": "fx/model/show/buzhihuo/tiandeng.mtg",
+      "archive": "base/fx_model.idx",
+      "index": 40261,
+      "md5": "52b03d39f55f0417b8f79e44ad90c200"
+    },
+    {
+      "path": "fx/model/show/buzhihuo/tiandeng.png",
+      "archive": "base/fx_model.idx",
+      "index": 43309,
+      "md5": "223c0dafe70e8787ec297da30c160423",
+      "file": "lantern.png",
+      "sha256": "cb2a9277e0bbf2e48250b3a92d882f9913ade1556f67d782e8b56b4d756ef15c"
+    },
+    {
+      "path": "fx/s1_buzhihuo/book2_5.sfx",
+      "archive": "base/fx.idx",
+      "index": 25299,
+      "md5": "2cf81ae44285758921f1557c9b212ee5"
+    },
+    {
+      "path": "fx/texture/object/yueliang_01.png",
+      "archive": "base/fx_texture.idx",
+      "index": 26318,
+      "md5": "5d227dc066bebbc297f9ce9b340d0f04",
+      "file": "moon.png",
+      "sha256": "669eafbe486cf37e4b5cc9c561007e0fd4885351129bcb6f79063eb7588f576c"
+    },
+    {
+      "path": "fx/texture/show/trail/guangshu_04.png",
+      "archive": "base/fx_texture.idx",
+      "index": 30957,
+      "md5": "afd40266a5b7c642b1a3034adccf04ae",
+      "file": "light.png",
+      "sha256": "77a1dbd1ffa4dc171d46a7426e710e63eab04c2c809db864dd5e885149926338"
+    },
+    {
+      "path": "fx/texture/ray/ripple_2.png",
+      "archive": "base/fx_texture.idx",
+      "index": 23666,
+      "md5": "acf9283adee65545bc25baff97352cde",
+      "file": "ripple.png",
+      "sha256": "87ab6962a581fe13a2f6dc3337095162ec97a419d0c9e748273a1fdda48cb681"
+    },
+    {
+      "path": "fx/s1_buzhihuo/book2_1.sfx",
+      "archive": "base/fx.idx",
+      "index": 10828,
+      "md5": "af4ffd4f4598448b7e3b566921ac29fe"
+    },
+    {
+      "path": "fx/show/buzhihuo/show_14.sfx",
+      "archive": "base/fx.idx",
+      "index": 8195,
+      "md5": "92f97cf10d77b5dcb577e3d18c7316c0"
+    },
+    {
+      "path": "model/s1_buzhihuo_show/s1_buzhihuo_jingxiang.gim",
+      "archive": "base/model.idx",
+      "index": 67449,
+      "md5": "1de3905b851667dd60df438e833853a9"
+    },
+    {
+      "path": "model/s1_buzhihuo/animations_s1_buzhihuo/book.animation",
+      "archive": "base/model.idx",
+      "index": 53757,
+      "md5": "d6523543a632e9b300025c066df70c2a"
+    },
+    {
+      "path": "model/s1_buzhihuo/animations_s1_buzhihuo/book2.animation",
+      "archive": "base/model.idx",
+      "index": 53697,
+      "md5": "35faa062d2dd913dd421465563e14253"
+    }
+  ],
+  "animationCues": {
+    "fx_idle": 0.0010399999,
+    "fx_book2": 1.0062
+  },
+  "emitter": {
+    "PosOffset": "0.000000,5.014332,-24.606319",
+    "EmissionHight": "6.000",
+    "ParticlesPerSecond": "20.000",
+    "FxLifeSpan": "1.000",
+    "MinSpriteLifespan": "4.000",
+    "MaxSpriteLifespan": "4.000",
+    "AccelForward": "-30.000000,10.000000,0.000000",
+    "MinScale": "0.450",
+    "MaxScale": "0.100"
+  },
+  "lanternOpacity": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.1022,
+      1.0
+    ],
+    [
+      0.7925,
+      1.0
+    ],
+    [
+      1.0,
+      0.0
+    ]
+  ],
+  "moon": {
+    "PosOffset": "0.000000,0.000000,-1.200000",
+    "Direction": "0.000000,1.000000,0.000000",
+    "DirType": "2",
+    "Radius": "6.000",
+    "FxStartTime": "0.000",
+    "FxLifeSpan": "5.000"
+  },
+  "ripple": {
+    "PosOffset": "0.000000,0.000000,-1.200000",
+    "FxStartTime": "1.100",
+    "FxLifeSpan": "0.600"
+  }
+}

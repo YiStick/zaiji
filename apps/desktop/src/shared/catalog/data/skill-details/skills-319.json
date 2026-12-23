@@ -1,0 +1,120 @@
+[
+  {
+    "heroId": "367",
+    "awakened": true,
+    "id": "3671",
+    "name": "寒梅裁雪",
+    "type": "普攻",
+    "icon": "/assets/skills/game-7f2e95c2f7312295793b18c234f9a644c1a136235a4a0acd321105d3de3add9d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3675:1"
+        ],
+        "upgrade": "伤害增加至125%，并为自身施加庇护1回合"
+      }
+    ],
+    "effects": {
+      "buff:3675:1": {
+        "description": "可抵挡1次控制效果。",
+        "name": "庇护",
+        "references": []
+      }
+    },
+    "baseDescription": "绘出彩墨凝成的花枝攻击敌方目标，对敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "367",
+    "awakened": true,
+    "id": "3672",
+    "name": "墨气常萦",
+    "type": "被动",
+    "icon": "/assets/skills/game-6666e4155674c27d2d5a57bdc37f6e56212c701bd9bf8a8a9e3ccc235800c8fe.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3672:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3672:1"
+        ],
+        "upgrade": "墨萦提升的治疗量增至30%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3672:1"
+        ],
+        "upgrade": "墨萦额外提升20%效果抵抗"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3672:1"
+        ],
+        "upgrade": "战斗开始时，墨萦使全体非召唤物友方生命上限永久增加10%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3672:1"
+        ],
+        "upgrade": "『浮生画影』在自身回合外消失时，增加自身30%行动条"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3672:1": {
+        "description": "受到治疗时，治疗量提升20%。",
+        "name": "墨萦",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n使友方全体获得墨萦。"
+  }
+]

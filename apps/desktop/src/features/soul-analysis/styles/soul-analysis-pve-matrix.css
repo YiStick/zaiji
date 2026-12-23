@@ -1,0 +1,135 @@
+/* 御魂分析 · PVE 输出矩阵表格、首领列头/四件套行头图标与达标色阶样式。 */
+@layer features {
+  .pve-matrix-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--z-brand-primary) 6%, transparent);
+  }
+  .pve-matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 820px;
+  }
+  .pve-matrix-table th,
+  .pve-matrix-table td {
+    padding: var(--z-space-2) var(--z-space-3);
+    border-bottom: 1px solid var(--z-border-default);
+    border-right: 1px solid var(--z-border-default);
+    vertical-align: top;
+    text-align: left;
+  }
+  .pve-matrix-table td {
+    white-space: normal;
+  }
+  .pve-matrix-table th {
+    background: var(--z-bg-hover);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+    color: var(--z-text-1);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .pve-matrix-table tr:last-child td {
+    border-bottom: none;
+  }
+  .pve-matrix-table td:last-child,
+  .pve-matrix-table th:last-child {
+    border-right: none;
+  }
+  .pve-suit-row-head {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .pve-suit-row-head .soul-icon-frame {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    overflow: hidden;
+  }
+  .pve-suit-row-head .soul-icon {
+    width: 26px;
+    height: 26px;
+    display: block;
+    background: var(--z-bg-surface);
+  }
+  .pve-suit-row-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .pve-suit-cell {
+    min-width: 168px;
+    background: var(--z-bg-surface);
+  }
+  .pve-suit-name {
+    font-weight: 600;
+    font-size: var(--z-type-body);
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-1);
+    white-space: nowrap;
+  }
+  .pve-cell {
+    min-width: 154px;
+  }
+  .pve-cell--graduated {
+    background: color-mix(in srgb, var(--z-success-fg) 10%, var(--z-bg-surface));
+  }
+  .pve-cell--qualified {
+    background: color-mix(in srgb, var(--sa-mild) 8%, var(--z-bg-surface));
+  }
+  .pve-cell--below {
+    background: color-mix(in srgb, var(--sa-amber) 7%, var(--z-bg-surface));
+  }
+  .pve-cell--empty {
+    background: color-mix(in srgb, var(--z-bg-hover) 55%, var(--z-bg-surface));
+  }
+  .pve-cell-top,
+  .pve-plan-top,
+  .pve-assist-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .pve-cell-val {
+    font-size: var(--z-type-card);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--z-text-1);
+    white-space: nowrap;
+  }
+  .pve-cell-sub {
+    margin-top: 2px;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+  .pve-mini-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-1);
+    margin-top: var(--z-space-2);
+  }
+  .pve-mini-btn {
+    min-height: 26px;
+    padding: 0 var(--z-space-2);
+    border-radius: 6px;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    cursor: pointer;
+  }
+  .pve-mini-btn:hover:not(:disabled) {
+    border-color: var(--z-brand-primary);
+    background: var(--z-bg-hover, var(--z-brand-soft-border));
+  }
+}

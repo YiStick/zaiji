@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "2802",
+    "hero": "辉夜姬",
+    "skillName": "火鼠裘",
+    "screenshot": "ssr辉夜姬.png",
+    "indexHash": "1fc24486581d0bf3db544373c43feef8",
+    "package": "icon2.wpk",
+    "sha256": "905751041ef77c72af92899fdce2f83200e8d29cb980976b026dc8426ed734b4",
+    "local": "/assets/skills/game-905751041ef77c72af92899fdce2f83200e8d29cb980976b026dc8426ed734b4.png"
+  },
+  {
+    "skillId": "2803",
+    "hero": "辉夜姬",
+    "skillName": "龙首之玉",
+    "screenshot": "ssr辉夜姬.png",
+    "indexHash": "f9cb70a4178c485d9719c2d2a67f5d6a",
+    "package": "icon2.wpk",
+    "sha256": "1b5c13bdd14e0dc9d306596e1314b40f1e74989c732a9a3644598d67a113ad3a",
+    "local": "/assets/skills/game-1b5c13bdd14e0dc9d306596e1314b40f1e74989c732a9a3644598d67a113ad3a.png"
+  },
+  {
+    "skillId": "2191",
+    "hero": "酒吞童子",
+    "skillName": "鬼葫芦",
+    "screenshot": "ssr酒吞童子.png",
+    "indexHash": "ba3684500213be00711e37f4526f7290",
+    "package": "icon2.wpk",
+    "sha256": "15ae022723b20d805d39e464a3bf893703bc02d2bc4ac2c3b6259adf721873e4",
+    "local": "/assets/skills/game-15ae022723b20d805d39e464a3bf893703bc02d2bc4ac2c3b6259adf721873e4.png"
+  },
+  {
+    "skillId": "2192",
+    "hero": "酒吞童子",
+    "skillName": "狂气",
+    "screenshot": "ssr酒吞童子.png",
+    "indexHash": "02154182ab1276ded88aee224fac81dd",
+    "package": "icon2.wpk",
+    "sha256": "7e5cb3df9d1a47160e1a71a1eb6c86a7424c9244e148875577bb11f62a24f38c",
+    "local": "/assets/skills/game-7e5cb3df9d1a47160e1a71a1eb6c86a7424c9244e148875577bb11f62a24f38c.png"
+  },
+  {
+    "skillId": "2193",
+    "hero": "酒吞童子",
+    "skillName": "狂啸",
+    "screenshot": "ssr酒吞童子.png",
+    "indexHash": "ad2f856d930f839744a76707ad30eec0",
+    "package": "icon2.wpk",
+    "sha256": "6a03a87e0c00955b9bfe44619e9340d31067a68325a25eb34e787f3bb987355b",
+    "local": "/assets/skills/game-6a03a87e0c00955b9bfe44619e9340d31067a68325a25eb34e787f3bb987355b.png"
+  },
+  {
+    "skillId": "3761",
+    "hero": "铃彦姬",
+    "skillName": "振铃",
+    "screenshot": "ssr铃彦姬.png",
+    "indexHash": "36b930e212b220d79538bd931eacdaa4",
+    "package": "icon2.wpk",
+    "sha256": "305b2096da829be350779575c2e0aa70ae007a9278f10117caf4b4610c4a3d8b",
+    "local": "/assets/skills/game-305b2096da829be350779575c2e0aa70ae007a9278f10117caf4b4610c4a3d8b.png"
+  },
+  {
+    "skillId": "3762",
+    "hero": "铃彦姬",
+    "skillName": "铃焰灼心",
+    "screenshot": "ssr铃彦姬.png",
+    "indexHash": "8bc1b5256d3486091d142595ccdff341",
+    "package": "icon2.wpk",
+    "sha256": "808795d6e838846559a17781e9b83a8ca48e586162869c46d3d021c072d6c970",
+    "local": "/assets/skills/game-808795d6e838846559a17781e9b83a8ca48e586162869c46d3d021c072d6c970.png"
+  },
+  {
+    "skillId": "3763",
+    "hero": "铃彦姬",
+    "skillName": "五山火祭",
+    "screenshot": "ssr铃彦姬.png",
+    "indexHash": "701081189512a2ee65532af6b01cc716",
+    "package": "icon2.wpk",
+    "sha256": "f320a2853ba4aa290efd897d440343872ecc626f945cbe615fc31c95612c3b57",
+    "local": "/assets/skills/game-f320a2853ba4aa290efd897d440343872ecc626f945cbe615fc31c95612c3b57.png"
+  },
+  {
+    "skillId": "3511",
+    "hero": "铃鹿御前",
+    "skillName": "逐影",
+    "screenshot": "ssr铃鹿御前.png",
+    "indexHash": "d7c8d136b49728ba7c67595cc26dabc5",
+    "package": "icon2.wpk",
+    "sha256": "f56fe7b813bbfb0bf619614d6579f7f6d93b68ed461c9e2a883da8894265d1f5",
+    "local": "/assets/skills/game-f56fe7b813bbfb0bf619614d6579f7f6d93b68ed461c9e2a883da8894265d1f5.png"
+  },
+  {
+    "skillId": "3512",
+    "hero": "铃鹿御前",
+    "skillName": "麓魂·极",
+    "screenshot": "ssr铃鹿御前.png",
+    "indexHash": "63429a0b70fd8c76f76ca036195c4495",
+    "package": "icon2.wpk",
+    "sha256": "f48aef8a2553fb789effbcc60051a5f0fd1b830aed746ddbcf27e74c74967a86",
+    "local": "/assets/skills/game-f48aef8a2553fb789effbcc60051a5f0fd1b830aed746ddbcf27e74c74967a86.png"
+  },
+  {
+    "skillId": "3513",
+    "hero": "铃鹿御前",
+    "skillName": "万羽浪行",
+    "screenshot": "ssr铃鹿御前.png",
+    "indexHash": "995ba3869e932a4edf41238b6957a142",
+    "package": "icon2.wpk",
+    "sha256": "e265304c0cd2ae77c25f87969f8eeaa4a2948e98747631ee42913b820a29155f",
+    "local": "/assets/skills/game-e265304c0cd2ae77c25f87969f8eeaa4a2948e98747631ee42913b820a29155f.png"
+  },
+  {
+    "skillId": "2551",
+    "hero": "阎魔",
+    "skillName": "鬼面",
+    "screenshot": "ssr阎魔.png",
+    "indexHash": "e6e0b8772edcfe1edf9b27f3722f860a",
+    "package": "icon2.wpk",
+    "sha256": "373a380cb5dcd4c8bfdeaec0feb7c2a087acbe15ec3e25a0251c98f5cfa14fce",
+    "local": "/assets/skills/game-373a380cb5dcd4c8bfdeaec0feb7c2a087acbe15ec3e25a0251c98f5cfa14fce.png"
+  },
+  {
+    "skillId": "2552",
+    "hero": "阎魔",
+    "skillName": "夺魂",
+    "screenshot": "ssr阎魔.png",
+    "indexHash": "6d1520ec2b8a0393be3fca7eea9998c9",
+    "package": "icon2.wpk",
+    "sha256": "176b79affd16103d34f590274df33e3218ffc6c26bb1963e279af24740fa5751",
+    "local": "/assets/skills/game-176b79affd16103d34f590274df33e3218ffc6c26bb1963e279af24740fa5751.png"
+  },
+  {
+    "skillId": "3641",
+    "hero": "阿修罗",
+    "skillName": "红莲诛灭",
+    "screenshot": "ssr阿修罗.png",
+    "indexHash": "20e1fe8b1c9409715316ac81750c15b7",
+    "package": "icon2.wpk",
+    "sha256": "6edd3a07b65931445999857faa5f01f905a61d8e724e03b43d50a8809865ef09",
+    "local": "/assets/skills/game-6edd3a07b65931445999857faa5f01f905a61d8e724e03b43d50a8809865ef09.png"
+  },
+  {
+    "skillId": "3642",
+    "hero": "阿修罗",
+    "skillName": "天魔威压",
+    "screenshot": "ssr阿修罗.png",
+    "indexHash": "e32d8c694fa756bcc657a46df77915c9",
+    "package": "icon2.wpk",
+    "sha256": "ebe43b3ba0419073bcde37e158086c91ad6da098233408dd8358dc1ad1a54ec6",
+    "local": "/assets/skills/game-ebe43b3ba0419073bcde37e158086c91ad6da098233408dd8358dc1ad1a54ec6.png"
+  },
+  {
+    "skillId": "3643",
+    "hero": "阿修罗",
+    "skillName": "炼狱虐杀",
+    "screenshot": "ssr阿修罗.png",
+    "indexHash": "5f8129c3bc617ddd05f333e9f575b1e7",
+    "package": "icon2.wpk",
+    "sha256": "568d81de48bf4190a2c1594bcf455b0e24ea695283f7b9cbfd65af1d945482cb",
+    "local": "/assets/skills/game-568d81de48bf4190a2c1594bcf455b0e24ea695283f7b9cbfd65af1d945482cb.png"
+  },
+  {
+    "skillId": "5911",
+    "hero": "雪御前",
+    "skillName": "雪立·裁",
+    "screenshot": "ssr雪御前.png",
+    "indexHash": "4ac6d40884509d81405c84de8195db7d",
+    "package": "icon2.wpk",
+    "sha256": "72c013be4a237a027c05bf61f200ee574ea7f295cd01f663fd0c62d2b925022d",
+    "local": "/assets/skills/game-72c013be4a237a027c05bf61f200ee574ea7f295cd01f663fd0c62d2b925022d.png"
+  }
+]

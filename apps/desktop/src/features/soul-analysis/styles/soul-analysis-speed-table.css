@@ -1,0 +1,80 @@
+/* 板块一（一速御魂）1~6 号位满速、真 17、假 17、真 16 横向统计表格样式。 */
+@layer features {
+  .sa-slot-table-wrap {
+    margin-top: var(--z-space-3);
+    overflow-x: auto;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+  .sa-slot-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .sa-slot-table th,
+  .sa-slot-table td {
+    padding: var(--z-space-2) var(--z-space-3);
+    border-bottom: 1px solid var(--z-border-default);
+    border-right: 1px solid var(--z-border-default);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .sa-slot-table th {
+    background: var(--z-bg-hover);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+  .sa-slot-table th:first-child,
+  .sa-slot-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+  }
+  .sa-slot-table th:first-child {
+    background: var(--z-bg-hover);
+  }
+  .sa-slot-table tr:last-child td {
+    border-bottom: none;
+  }
+  .sa-slot-table th:last-child,
+  .sa-slot-table td:last-child {
+    border-right: none;
+  }
+  .sa-slot-table tbody tr:hover td {
+    background: color-mix(in srgb, var(--z-bg-hover) 45%, var(--z-bg-surface));
+  }
+  .sa-slot-table .sa-slot-col--weak {
+    background: color-mix(in srgb, var(--z-danger-fg) 6%, var(--z-bg-surface));
+  }
+  .sa-slot-table th.sa-slot-col--weak {
+    background: color-mix(in srgb, var(--z-danger-fg) 12%, var(--z-bg-hover));
+    color: var(--z-danger-fg);
+  }
+  .sa-slot-table td.sa-slot-cell--weak {
+    background: color-mix(in srgb, var(--z-danger-fg) 12%, var(--z-bg-surface));
+    color: var(--z-danger-fg);
+    font-weight: 700;
+  }
+  .sa-slot-table .sa-slot-cell--summary {
+    background: color-mix(in srgb, var(--z-bg-hover) 55%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+    font-weight: 700;
+  }
+  .sa-slot-max-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--z-space-1);
+  }
+  .sa-slot-num--hit {
+    color: var(--z-brand-primary);
+    font-weight: 700;
+  }
+  .sa-slot-num--zero {
+    color: var(--z-text-2);
+  }
+}

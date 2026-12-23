@@ -1,0 +1,141 @@
+/* 多屏排布画布单窗口卡片、缩放手柄、实测虚线框与前置选择条样式。 */
+@layer features {
+  .z-monitor-tile {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5px 7px;
+    color: var(--z-text-1);
+    overflow: hidden;
+    touch-action: none;
+    cursor: pointer;
+    transition:
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard);
+  }
+
+  .z-monitor-tile:disabled {
+    cursor: default;
+  }
+
+  .z-monitor-tile[data-interactive="true"] {
+    cursor: grab;
+  }
+
+  .z-monitor-tile[data-compact="true"] {
+    padding: 3px 5px;
+  }
+
+  .z-monitor-tile[data-dragging="true"] {
+    cursor: grabbing;
+    transition: none;
+  }
+
+  .z-monitor-tile:hover {
+    background: var(--z-bg-hover);
+  }
+
+  .z-monitor-tile[data-active="true"]:hover {
+    background: var(--z-brand-soft-hover);
+  }
+
+  .z-monitor-tile-top,
+  .z-monitor-tile-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-1);
+    min-width: 0;
+  }
+
+  .z-monitor-tile-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .z-monitor-tile[data-active="true"] .z-monitor-tile-title {
+    color: var(--z-brand-primary);
+  }
+
+  .z-monitor-tile-grip {
+    flex-shrink: 0;
+    opacity: 0.72;
+  }
+
+  .z-monitor-tile-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .z-monitor-tile-pos,
+  .z-monitor-tile-size {
+    flex-shrink: 0;
+    color: var(--z-text-2);
+    font-size: 10px;
+    line-height: 1.2;
+    pointer-events: none;
+  }
+
+  .z-monitor-resize-handle {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    border: 1px solid var(--z-border-strong);
+    border-radius: 4px;
+    background: var(--z-bg-recessed);
+    color: var(--z-brand-primary);
+    font-size: 10px;
+    line-height: 1;
+    cursor: nwse-resize;
+  }
+
+  .z-monitor-actual-outline {
+    position: absolute;
+    box-sizing: border-box;
+    border: 1.5px dashed var(--z-brand-primary);
+    pointer-events: none;
+    z-index: var(--z-idx-raised);
+  }
+
+  .z-monitor-picker-wrap {
+    display: grid;
+    gap: var(--z-space-2);
+  }
+
+  .z-monitor-active-status {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .z-monitor-active-status strong {
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+
+  .z-monitor-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .z-monitor-tile,
+    .z-monitor-preset-pill {
+      transition: none !important;
+    }
+  }
+}

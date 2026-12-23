@@ -1,0 +1,128 @@
+[
+  {
+    "heroId": "306",
+    "awakened": true,
+    "id": "3063",
+    "name": "虫之护",
+    "type": "主动",
+    "icon": "/assets/skills/capture-f3fc4cc60e52e17ecd94ee535dd68a708c2d6377781dbbfda022edad541407b8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "可驱散友方目标增至4个"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "治疗增至15%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "受驱散的友方治疗量降低降至20%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "治疗增至18%"
+      }
+    ],
+    "effects": {
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "为最多3个友方目标驱散1个减益状态或控制效果。然后为友方全体治疗生命上限12%的生命，受驱散的友方治疗量降低30%。"
+  },
+  {
+    "heroId": "307",
+    "awakened": false,
+    "id": "3071",
+    "name": "猫猫召来",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-c476893b51eaf31944f9a7eeab716a50ddc73498fa57d25c445f82707d99ae05.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至84%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至88%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至92%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至100%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "攻击敌方目标造成攻击80%伤害，并随机呼唤以下其中一只小猫助攻。\n黑之助：60%概率削减1点鬼火\n雪姬：造成攻击40%伤害\n茶茶：击退20%行动条"
+  },
+  {
+    "heroId": "307",
+    "awakened": false,
+    "id": "3072",
+    "name": "猫合战",
+    "type": "主动",
+    "icon": "/assets/skills/capture-2d4be31ca5beb909ef8523570096083569ca40f303b9d401bffeda7f20c3d3f7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:3072:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:3072:1": {
+        "description": "骑上橘乃，普攻和技能得到增强。",
+        "name": "骑乘",
+        "references": []
+      }
+    },
+    "baseDescription": "注入妖力让橘乃变大并骑乘2回合，期间提升20点速度，且每次呼唤小猫改为其中两只。"
+  }
+]

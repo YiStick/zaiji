@@ -1,0 +1,181 @@
+[
+  {
+    "heroId": "271",
+    "awakened": false,
+    "id": "2711",
+    "name": "鬼之假面",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-d4a9d62daf7579e6a4b01ca6b9cc39b21f96ae548bd5f14ac7cdb27cc567472d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%，鬼之爪伤害增加至94.5%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%，鬼之爪伤害增加至99%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%，鬼之爪伤害增加至103.5%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%，鬼之爪伤害增加至108%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "甩出鬼面具攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "271",
+    "awakened": false,
+    "id": "2712",
+    "name": "嫉恨之心",
+    "type": "被动",
+    "icon": "/assets/skills/capture-e5a57551a487823154d9e83b0d43486f6002ced4087c1dcb9a845cf80c67bfd0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2712:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2712:1": {
+        "description": "式神所配戴御魂效果失效，觉醒后，额外使式神被动技能失效。",
+        "name": "鬼面",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击时，有40%基础概率为目标附加鬼面，持续2回合。"
+  },
+  {
+    "heroId": "271",
+    "awakened": false,
+    "id": "2713",
+    "name": "鬼袭",
+    "type": "主动",
+    "icon": "/assets/skills/capture-f5ea15dc17625376fee76b20bfa6a8b1d60725e3e1a84cfe03c4902308338df9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "skill:2714:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "skill:2714:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "skill:2714:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "skill:2714:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "skill:2714:1"
+        ],
+        "upgrade": "伤害增加至130%"
+      }
+    ],
+    "effects": {
+      "official-skill:0:2714": {
+        "name": "鬼之爪",
+        "description": "使用利爪攻击敌方目标2次，每次造成攻击90%伤害。",
+        "upgrades": {
+          "2": "鬼之爪伤害增加至94.5%",
+          "3": "鬼之爪伤害增加至99%",
+          "4": "鬼之爪伤害增加至103.5%",
+          "5": "鬼之爪伤害增加至108%"
+        }
+      }
+    },
+    "baseDescription": "巨大的鬼面袭向敌方全体，造成攻击110%伤害，并使自身狂暴，替换普攻为『鬼之爪』，持续2回合。"
+  },
+  {
+    "heroId": "271",
+    "awakened": true,
+    "id": "2711",
+    "name": "鬼之假面",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-d4a9d62daf7579e6a4b01ca6b9cc39b21f96ae548bd5f14ac7cdb27cc567472d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%，鬼之爪伤害增加至94.5%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%，鬼之爪伤害增加至99%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%，鬼之爪伤害增加至103.5%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%，鬼之爪伤害增加至108%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "甩出鬼面具攻击敌方目标，造成攻击100%伤害。"
+  }
+]

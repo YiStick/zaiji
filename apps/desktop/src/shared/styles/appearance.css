@@ -1,0 +1,3 @@
+/* appearance 的样式入口，按原有层叠顺序组合职责模块。 */
+@import './appearance/appearance-browser.css';
+@import './appearance/appearance-cards.css';

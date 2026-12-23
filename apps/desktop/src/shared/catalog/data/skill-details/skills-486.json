@@ -1,0 +1,164 @@
+[
+  {
+    "heroId": "596",
+    "awakened": true,
+    "id": "5963",
+    "name": "美梦赐予",
+    "type": "主动",
+    "icon": "/assets/skills/game-27df9451f6aef71b6bb93fdcffb1fecf64f8986adb40b50ee0cfec46f295a152.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5965:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5965:1"
+        ],
+        "upgrade": "幻境中自身和入梦携带者回合前，获得1点鬼火"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5965:1"
+        ],
+        "upgrade": "幻境效果增加为2回合"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5965:1"
+        ],
+        "upgrade": "消耗鬼火减少2点"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5965:1",
+          "tips:5964:1"
+        ],
+        "upgrade": "使目标下一回合内获得美梦必成"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5965:1": {
+        "description": "至多2层，友方场上至多存在1个此效果。携带者施放妖术消耗鬼火减少3点并消耗1层。",
+        "name": "入梦",
+        "references": []
+      },
+      "tips:5964:1": {
+        "description": "携带者初始4件套御魂效果的概率和基础概率提升至100%（除神无月外友方场上至多存在1个此效果，生效后移除）。",
+        "name": "美梦必成",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。神无月为伙伴织就梦境，创造存在1回合的幻境，并使非召唤物友方目标获得2层入梦，维持2回合。   "
+  },
+  {
+    "heroId": "596",
+    "awakened": true,
+    "id": "5962",
+    "name": "织梦曲",
+    "type": "被动",
+    "icon": "/assets/skills/game-04502e50738efe2e16979f8c71a201e699e8a042eac16f98928c9f1641960e3a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5965:1",
+          "tips:5964:1",
+          "buff:5962:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5965:1",
+          "tips:5964:1",
+          "buff:5962:1"
+        ],
+        "upgrade": "梦神伤害提升增至14%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5965:1",
+          "tips:5964:1",
+          "buff:5962:1"
+        ],
+        "upgrade": "梦神伤害提升增至16% "
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5965:1",
+          "tips:5964:1",
+          "buff:5962:1"
+        ],
+        "upgrade": "梦神伤害提升增至18% "
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5965:1",
+          "tips:5964:1",
+          "buff:5962:1"
+        ],
+        "upgrade": "先机：获得1层梦神"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5965:1": {
+        "description": "至多2层，友方场上至多存在1个此效果。携带者施放妖术消耗鬼火减少3点并消耗1层。",
+        "name": "入梦",
+        "references": []
+      },
+      "tips:5964:1": {
+        "description": "携带者初始4件套御魂效果的概率和基础概率提升至100%（除神无月外友方场上至多存在1个此效果，生效后移除）。",
+        "name": "美梦必成",
+        "references": []
+      },
+      "buff:5962:1": {
+        "description": "上限5层。每层使幻境中的友方获得12%增伤。",
+        "name": "梦神",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。月自长梦升，神无月和入梦携带者获得40%减伤，其他友方获得20%减伤。战斗开始时，获得美梦必成。神无月每次创造幻境，自身获得1层梦神。"
+  }
+]

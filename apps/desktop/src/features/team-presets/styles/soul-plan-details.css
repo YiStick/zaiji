@@ -1,0 +1,131 @@
+/* 方案详情按实际可用宽度展示六个号位、队伍绑定及缺失提示。 */
+@layer features {
+  .soul-plan-detail {
+    padding: var(--z-space-4);
+  }
+  .soul-plan-detail .z-section-title {
+    overflow-wrap: anywhere;
+  }
+  .soul-plan-detail > .z-section-header {
+    margin-bottom: var(--z-space-2);
+  }
+  .soul-plan-unbound {
+    margin: var(--z-space-1) 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .soul-plan-bindings {
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .soul-plan-bindings summary {
+    width: fit-content;
+    padding-block: var(--z-space-1);
+    color: var(--z-text-1);
+    cursor: pointer;
+  }
+  .soul-plan-bindings ul {
+    margin-block: var(--z-space-1);
+    padding-inline-start: var(--z-space-5);
+    overflow-wrap: anywhere;
+  }
+  .soul-plan-warning {
+    margin: var(--z-space-2) 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .soul-plan-slots {
+    --soul-card-padding: var(--z-space-3) var(--z-space-2);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--z-space-3);
+    margin-top: var(--z-space-3);
+  }
+  /* 方案内的御魂显示较紧凑的身份区，号位与星级共用一行。 */
+  .soul-plan-slots .soul-piece-heading {
+    gap: var(--z-space-1);
+    margin-bottom: var(--z-space-2);
+    line-height: var(--leading-section);
+  }
+  .soul-plan-slots .soul-piece-heading .soul-icon-frame {
+    flex-basis: var(--z-space-7);
+    width: var(--z-space-7);
+    height: var(--z-space-7);
+  }
+  .soul-plan-slots .soul-piece-heading .soul-icon {
+    width: var(--z-space-6);
+    height: var(--z-space-6);
+  }
+  .soul-plan-slots .soul-piece-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--z-space-1);
+  }
+  .soul-plan-slots .soul-piece-heading h3 {
+    order: -1;
+    flex-basis: 100%;
+    min-width: 0;
+    font-size: var(--z-type-body);
+    line-height: inherit;
+  }
+  .soul-plan-slots .soul-piece-star > [aria-hidden='true'] {
+    display: none;
+  }
+  .soul-plan-slots .soul-piece-level,
+  .soul-plan-slots .soul-piece-attributes {
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-section);
+  }
+  .soul-plan-slots .soul-piece-attributes {
+    gap: var(--z-space-2);
+  }
+  .soul-plan-slots .soul-piece-attributes h4,
+  .soul-plan-slots .soul-stats {
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .soul-plan-slots .soul-piece-attributes h4 {
+    margin-bottom: 0;
+  }
+  .soul-plan-slots .soul-stats {
+    gap: calc(var(--z-space-1) / 2);
+  }
+  .soul-plan-slots .soul-stat {
+    align-items: baseline;
+    gap: var(--z-space-2);
+  }
+  .soul-plan-slots .soul-stat-value {
+    flex-wrap: wrap;
+    gap: 0 var(--z-space-1);
+  }
+  .soul-plan-slots .soul-stat-value > span + span {
+    margin-inline-start: auto;
+  }
+  .soul-plan-slots .soul-roll-text {
+    flex: 0 0 auto;
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    white-space: nowrap;
+  }
+  .soul-plan-empty-slot {
+    display: grid;
+    align-content: start;
+    gap: var(--z-space-1);
+    padding: var(--soul-card-padding);
+    border: 1px dashed var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .soul-plan-no-results {
+    display: grid;
+    justify-items: start;
+    gap: var(--z-space-3);
+  }
+  .soul-plan-no-results h2 {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+  }
+}

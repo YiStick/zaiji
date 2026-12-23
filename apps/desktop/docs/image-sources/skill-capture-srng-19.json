@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "408",
+    "hero": "帚神",
+    "skillId": "4081",
+    "skillName": "蓄力一击",
+    "screenshot": "n/n帚神.png",
+    "slot": 1,
+    "sha256": "84a3601e7a18074de883c8899cf36c7d6c3ff9cefd202fb4a96a330edac2f6a7",
+    "local": "/assets/skills/capture-84a3601e7a18074de883c8899cf36c7d6c3ff9cefd202fb4a96a330edac2f6a7.png"
+  },
+  {
+    "heroId": "408",
+    "hero": "帚神",
+    "skillId": "4082",
+    "skillName": "大扫除",
+    "screenshot": "n/n帚神.png",
+    "slot": 2,
+    "sha256": "6137d2718a7f4658d6bfb26f619b34b1dfca6c96b414f6a1c2bac4551bb6e276",
+    "local": "/assets/skills/capture-6137d2718a7f4658d6bfb26f619b34b1dfca6c96b414f6a1c2bac4551bb6e276.png"
+  },
+  {
+    "heroId": "245",
+    "hero": "提灯小僧",
+    "skillId": "2451",
+    "skillName": "头槌",
+    "screenshot": "n/n提灯小僧.png",
+    "slot": 1,
+    "sha256": "044ed1921dc1cdb1f2b47596ce089164bb249fad7ad90553411efd8c0e65058f",
+    "local": "/assets/skills/capture-044ed1921dc1cdb1f2b47596ce089164bb249fad7ad90553411efd8c0e65058f.png"
+  },
+  {
+    "heroId": "245",
+    "hero": "提灯小僧",
+    "skillId": "2453",
+    "skillName": "鬼火球",
+    "screenshot": "n/n提灯小僧.png",
+    "slot": 2,
+    "sha256": "2f058429482314fb1ce37b4c8a77aed56e331a76beee09d038bb530783604798",
+    "local": "/assets/skills/capture-2f058429482314fb1ce37b4c8a77aed56e331a76beee09d038bb530783604798.png"
+  },
+  {
+    "heroId": "409",
+    "hero": "涂壁",
+    "skillId": "4091",
+    "skillName": "地震",
+    "screenshot": "n/n涂壁.png",
+    "slot": 1,
+    "sha256": "8e378a6bce87720779fa3843658a90f10dbfd0b5da19284018edf2af0dd6de8a",
+    "local": "/assets/skills/capture-8e378a6bce87720779fa3843658a90f10dbfd0b5da19284018edf2af0dd6de8a.png"
+  },
+  {
+    "heroId": "409",
+    "hero": "涂壁",
+    "skillId": "4092",
+    "skillName": "坚壁",
+    "screenshot": "n/n涂壁.png",
+    "slot": 2,
+    "sha256": "fadb29ec91936468f51fda1a295788e82d6c0b09e59c0e81e76095f9f23ed63f",
+    "local": "/assets/skills/capture-fadb29ec91936468f51fda1a295788e82d6c0b09e59c0e81e76095f9f23ed63f.png"
+  },
+  {
+    "heroId": "203",
+    "hero": "灯笼鬼",
+    "skillId": "2031",
+    "skillName": "舔",
+    "screenshot": "n/n灯笼鬼.png",
+    "slot": 1,
+    "sha256": "4eea3b890dfd940d653d90d6a2f01bbead63dcff54b48f14b00b5c2712ded440",
+    "local": "/assets/skills/capture-4eea3b890dfd940d653d90d6a2f01bbead63dcff54b48f14b00b5c2712ded440.png"
+  },
+  {
+    "heroId": "203",
+    "hero": "灯笼鬼",
+    "skillId": "2032",
+    "skillName": "笼中火",
+    "screenshot": "n/n灯笼鬼.png",
+    "slot": 2,
+    "sha256": "b2e0ee76644e671b91029c64ff4549f994ae06718bafa36fea89ce4be2ca6cc5",
+    "local": "/assets/skills/capture-b2e0ee76644e671b91029c64ff4549f994ae06718bafa36fea89ce4be2ca6cc5.png"
+  },
+  {
+    "heroId": "203",
+    "hero": "灯笼鬼",
+    "skillId": "2033",
+    "skillName": "大鬼笼",
+    "screenshot": "n/n灯笼鬼.png",
+    "slot": 3,
+    "sha256": "9ca53e001f2e276a56ac5dc573567469afb1f53ef6d2eb57b13134a4ac70ea2d",
+    "local": "/assets/skills/capture-9ca53e001f2e276a56ac5dc573567469afb1f53ef6d2eb57b13134a4ac70ea2d.png"
+  },
+  {
+    "heroId": "400",
+    "hero": "盗墓小鬼",
+    "skillId": "4001",
+    "skillName": "不祥黑火",
+    "screenshot": "n/n盗墓小鬼.png",
+    "slot": 1,
+    "sha256": "d06f113bc7d03a6060dbcaca9ba1fe3e464946d3772d91df32faa0ae0b897848",
+    "local": "/assets/skills/capture-d06f113bc7d03a6060dbcaca9ba1fe3e464946d3772d91df32faa0ae0b897848.png"
+  },
+  {
+    "heroId": "246",
+    "hero": "赤舌",
+    "skillId": "2461",
+    "skillName": "海扁",
+    "screenshot": "n/n赤舌.png",
+    "slot": 1,
+    "sha256": "a2d9ae0676675c1086c85d4d79e41f00c74df8e49ec25ab79a6418f84c690d69",
+    "local": "/assets/skills/capture-a2d9ae0676675c1086c85d4d79e41f00c74df8e49ec25ab79a6418f84c690d69.png"
+  },
+  {
+    "heroId": "246",
+    "hero": "赤舌",
+    "skillId": "2462",
+    "skillName": "鼓舞",
+    "screenshot": "n/n赤舌.png",
+    "slot": 2,
+    "sha256": "49463d7617bf8dfd4e75fd7837996df907b29ff74f187a2a42c96934c077bc32",
+    "local": "/assets/skills/capture-49463d7617bf8dfd4e75fd7837996df907b29ff74f187a2a42c96934c077bc32.png"
+  },
+  {
+    "heroId": "246",
+    "hero": "赤舌",
+    "skillId": "2463",
+    "skillName": "风鼓雷",
+    "screenshot": "n/n赤舌.png",
+    "slot": 3,
+    "sha256": "47dbb8f6a28d7540a2991deb4f6f18c52b68160e7ca2ebac8af29b7f9aeb18bc",
+    "local": "/assets/skills/capture-47dbb8f6a28d7540a2991deb4f6f18c52b68160e7ca2ebac8af29b7f9aeb18bc.png"
+  },
+  {
+    "heroId": "423",
+    "hero": "一目连呱",
+    "skillId": "4231",
+    "skillName": "呱·风符·破",
+    "screenshot": "呱/n一目连呱.png",
+    "slot": 1,
+    "sha256": "39169c1ddefecf6e2dff14c3f5eddb183b45f2384227a9b7afa44b292555adba",
+    "local": "/assets/skills/capture-39169c1ddefecf6e2dff14c3f5eddb183b45f2384227a9b7afa44b292555adba.png"
+  },
+  {
+    "heroId": "423",
+    "hero": "一目连呱",
+    "skillId": "4232",
+    "skillName": "呱·风神之佑",
+    "screenshot": "呱/n一目连呱.png",
+    "slot": 2,
+    "sha256": "ca9f7a5c2f7738369c1fabc499ffd6f83c12b31d33f1065d12ed8e9294c8a173",
+    "local": "/assets/skills/capture-ca9f7a5c2f7738369c1fabc499ffd6f83c12b31d33f1065d12ed8e9294c8a173.png"
+  },
+  {
+    "heroId": "418",
+    "hero": "两面佛呱",
+    "skillId": "4181",
+    "skillName": "呱·风雷两生",
+    "screenshot": "呱/n两面佛呱.png",
+    "slot": 1,
+    "sha256": "1fac22ddd813e15b5cdd723e2ce392321854b92050d04ab6254dde8d8aca8630",
+    "local": "/assets/skills/capture-1fac22ddd813e15b5cdd723e2ce392321854b92050d04ab6254dde8d8aca8630.png"
+  }
+]

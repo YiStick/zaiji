@@ -1,0 +1,29 @@
+[
+  {
+    "heroId": "588",
+    "skillId": "5881",
+    "skillName": "火神招来",
+    "page": "https://guidemyoji.com/li-syaoran/",
+    "imageSource": "https://img.guidemyoji.com/shikigami/skill-icon/5881",
+    "sha256": "7a9073d8a45dfdecb57f3ed37b43a919d62fccc0a6fccda26b4a5c09f1718bbe",
+    "local": "/assets/skills/guidemyoji-7a9073d8a45dfdecb57f3ed37b43a919d62fccc0a6fccda26b4a5c09f1718bbe.png"
+  },
+  {
+    "heroId": "588",
+    "skillId": "5882",
+    "skillName": "魔力追踪",
+    "page": "https://guidemyoji.com/li-syaoran/",
+    "imageSource": "https://img.guidemyoji.com/shikigami/skill-icon/5882",
+    "sha256": "910f38f741b184508632e6829cbaa5bd26f0c2c7533eda819c7eeafa7637798d",
+    "local": "/assets/skills/guidemyoji-910f38f741b184508632e6829cbaa5bd26f0c2c7533eda819c7eeafa7637798d.png"
+  },
+  {
+    "heroId": "588",
+    "skillId": "5883",
+    "skillName": "雷帝招来",
+    "page": "https://guidemyoji.com/li-syaoran/",
+    "imageSource": "https://img.guidemyoji.com/shikigami/skill-icon/5883",
+    "sha256": "8cf8782ad1d7ef011d78d5b0f8f91e6a7d576b4b355c214c41efd444fa138035",
+    "local": "/assets/skills/guidemyoji-8cf8782ad1d7ef011d78d5b0f8f91e6a7d576b4b355c214c41efd444fa138035.png"
+  }
+]

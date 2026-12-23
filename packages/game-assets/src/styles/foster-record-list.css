@@ -1,0 +1,116 @@
+/* 纸人手札寄养记录列表 FosterRecordList 样式（严守 @layer features 与全语义令牌）。 */
+@layer features {
+  .z-foster-records {
+    display: grid;
+    gap: var(--z-space-3);
+    margin-block-start: var(--z-space-4);
+    padding-block-start: var(--z-space-4);
+    border-block-start: 1px solid var(--z-border-subtle);
+  }
+
+  .z-foster-records-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+  }
+
+  .z-foster-records-title {
+    display: grid;
+    gap: var(--z-space-1);
+    min-width: 0;
+  }
+
+  .z-foster-records-title h3 {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+    line-height: 1.3;
+  }
+
+  .z-foster-records-title span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .z-foster-record-list {
+    display: grid;
+    gap: var(--z-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-block-size: 420px;
+    overflow-y: auto;
+    padding-inline-end: var(--z-space-1);
+  }
+
+  .z-foster-record-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2) var(--z-space-3);
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+
+  .z-foster-record-player {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+
+  .z-foster-record-meta {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .z-foster-record-meta strong {
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .z-foster-record-meta time {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .z-foster-record-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+    margin-inline-start: auto;
+  }
+
+  .z-foster-record-rewards {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .z-foster-record-card {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-1);
+    padding: 2px var(--z-space-2);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-recessed);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,0 +1,114 @@
+/* 共享六槽位编排卡片内部御魂条、指标胶囊、备注、底部练度及响应式断点。 */
+@layer features {
+  .lc-soul-strip {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 7px;
+    min-width: 0;
+    background: var(--z-bg-recessed);
+    border: 1px solid color-mix(in srgb, var(--z-border-default) 75%, transparent);
+    border-radius: 7px;
+  }
+
+  .lc-slot-card--immersive .lc-soul-strip {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .lc-soul-icons {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .lc-soul-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    object-fit: contain;
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+  }
+
+  .lc-soul-text {
+    min-width: 0;
+    flex: 1;
+    width: 100%;
+  }
+
+  .lc-soul-names {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--z-text-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lc-soul-246 {
+    font-size: 10.5px;
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lc-slot-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .lc-slot-card--immersive .lc-slot-metrics {
+    justify-content: center;
+  }
+
+  .lc-slot-note {
+    font-size: 11px;
+    color: var(--z-text-2);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .lc-slot-foot {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 5px;
+    border-top: 1px dashed var(--z-border-default);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 10.5px;
+  }
+
+  @container page (max-width: 1080px) {
+    .lc-slots-grid {
+      gap: 7px;
+    }
+    .lc-slots-grid--immersive {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .lc-slot-card {
+      padding: 8px;
+    }
+    .lc-slot-avatar {
+      width: 38px;
+      height: 38px;
+    }
+  }
+
+  @container page (max-width: 760px) {
+    .lc-slots-grid,
+    .lc-slots-grid--immersive {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

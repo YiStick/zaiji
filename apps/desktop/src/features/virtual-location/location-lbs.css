@@ -1,0 +1,172 @@
+/* 虚拟定位动态 LBS 高亮卡片与时间倒排快捷地点条样式，遵循三主题不透明语义变量与高对比文字。 */
+@layer features {
+  .location-lbs {
+    display: grid;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .location-lbs-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .location-lbs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .location-lbs-title {
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 700;
+  }
+  .location-lbs-status {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+  .location-lbs-sync {
+    flex: 0 0 auto;
+    min-height: 30px;
+    padding: 0 var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .location-lbs-sync:hover:not(:disabled) {
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+  }
+  .location-lbs-featured {
+    display: grid;
+    gap: var(--z-space-2);
+    max-height: 156px;
+    overflow-y: auto;
+    min-width: 0;
+  }
+  .location-lbs-card {
+    display: grid;
+    gap: var(--z-space-2);
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1.5px solid var(--z-brand-primary);
+    border-radius: var(--z-radius-ctrl);
+    background: linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--z-brand-primary) 10%, var(--z-bg-surface)),
+      color-mix(in srgb, var(--z-bg-recessed) 70%, var(--z-bg-surface))
+    );
+    min-width: 0;
+  }
+  .location-lbs-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .location-lbs-badge {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .location-lbs-badge--active {
+    background: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+  }
+  .location-lbs-badge--upcoming {
+    border: 1px solid var(--z-brand-primary);
+    background: var(--z-bg-surface);
+    color: var(--z-brand-primary);
+  }
+  .location-lbs-card-title {
+    flex: 1 1 140px;
+    min-width: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .location-lbs-date {
+    flex: 0 0 auto;
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .location-lbs-spots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+  .location-lbs-spot-btn {
+    min-height: 32px;
+    padding: 0 var(--z-space-3);
+    border: 1px solid var(--z-brand-primary);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .location-lbs-spot-btn:hover:not(:disabled) {
+    background: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+  }
+  .location-lbs-fallback {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+  .location-lbs-detail {
+    flex: 1 1 180px;
+    min-width: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+  .location-lbs-link {
+    flex: 0 0 auto;
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .location-preset-ended {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    min-height: 26px;
+    padding: 4px 8px;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+  .location-preset-tag {
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    font-variant-numeric: tabular-nums;
+  }
+  .location-lbs-sync:focus-visible,
+  .location-lbs-spot-btn:focus-visible,
+  .location-lbs-link:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

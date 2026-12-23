@@ -1,0 +1,144 @@
+[
+  {
+    "heroId": "256",
+    "awakened": false,
+    "id": "2563",
+    "name": "疯魔琴心",
+    "type": "主动",
+    "icon": "/assets/skills/capture-607fd3949e765bd908ba50898a8fa327db1c97233466e0ad7f731bb4f92b1ade.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至89%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至93%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至97%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至101%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "将心中所想全部灌注在演奏之中，奏出让人癫狂的音色，对敌方全体造成攻击85%伤害，并有20%概率击退100%行动条。"
+  },
+  {
+    "heroId": "256",
+    "awakened": true,
+    "id": "2561",
+    "name": "惊弦",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-af9d089eefe25210e3024c0534e50a614a6e7a0882bab2ea8de49e9ee349e01c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以琴为弓，以妖力将琴音凝成音箭攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "256",
+    "awakened": true,
+    "id": "2562",
+    "name": "余音",
+    "type": "主动",
+    "icon": "/assets/skills/capture-62200750accbc2898dc1feb37072dbf104610a0c9d1341fad1cf70322d4bc354.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:2562:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:2562:1"
+        ],
+        "upgrade": "余音提升速度效果增至11点"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:2562:1"
+        ],
+        "upgrade": "余音提升速度效果增至14点"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:2562:1"
+        ],
+        "upgrade": "余音提升速度效果增至17点"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:2562:1"
+        ],
+        "upgrade": "余音提升速度效果增至20点"
+      }
+    ],
+    "effects": {
+      "buff:2562:1": {
+        "description": "提升8点速度。",
+        "name": "余音",
+        "references": []
+      }
+    },
+    "baseDescription": "使友方目标获得新的回合。\n使友方全体获得余音，持续1回合。"
+  }
+]

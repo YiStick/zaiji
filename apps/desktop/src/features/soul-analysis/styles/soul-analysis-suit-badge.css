@@ -1,0 +1,35 @@
+/* 紧凑无框御魂套装徽章样式（xs=20px / sm=24px / md=26px），防止默认 40px 图标溢出遮挡文案。 */
+@layer features {
+  .sa-suit-badge {
+    --sa-suit-icon-size: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .sa-suit-badge--xs {
+    --sa-suit-icon-size: 20px;
+    gap: 5px;
+  }
+  .sa-suit-badge--md {
+    --sa-suit-icon-size: 26px;
+  }
+  .sa-suit-badge .soul-icon-frame {
+    flex: 0 0 var(--sa-suit-icon-size);
+    width: var(--sa-suit-icon-size);
+    height: var(--sa-suit-icon-size);
+    overflow: hidden;
+  }
+  .sa-suit-badge .soul-icon {
+    width: var(--sa-suit-icon-size);
+    height: var(--sa-suit-icon-size);
+    display: block;
+    background: var(--z-bg-surface);
+  }
+  .sa-suit-badge-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+}

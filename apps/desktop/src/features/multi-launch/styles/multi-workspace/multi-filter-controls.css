@@ -1,0 +1,98 @@
+/* multi-filter-controls：维护该组视觉职责及响应式规则。 */
+@layer features {
+  .multi-list-filters > label > span,
+  .multi-filter-field > label,
+  .multi-add > label > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .multi-filter-choice {
+    width: 100%;
+  }
+
+  .multi-panel .multi-list-summary {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 10px 0 16px;
+  }
+
+  .multi-list-summary > span {
+    font-size: var(--z-type-meta);
+  }
+
+  .multi-windows .multi-header > div:first-child {
+    flex: 1 1 180px;
+  }
+
+  .multi-windows .multi-header p {
+    margin: 6px 0 0;
+  }
+
+  .multi-windows .multi-add {
+    margin-left: auto;
+    flex: none;
+  }
+
+  .multi-add .multi-add-count {
+    width: 64px;
+  }
+
+  .multi-windows .pagination {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  @media (max-width: 1050px) {
+    .multi-settings-shortcut {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .multi-toolbar .multi-batch-actions {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .multi-toolbar-selection {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .multi-batch-actions {
+      width: 100%;
+    }
+
+    .multi-batch-actions > button {
+      flex: 1;
+    }
+  }
+
+  @container multi-windows (max-width: 600px) {
+    .multi-toolbar-selection {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .multi-toolbar .multi-batch-actions {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    .multi-batch-actions > button {
+      flex: 1;
+    }
+  }
+}

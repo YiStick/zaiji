@@ -1,0 +1,43 @@
+/* 设置页主题说明与本机快照保存设置样式（已移除废弃的 1.0 主题预览色块）。 */
+@layer features {
+  .theme-settings-note {
+    margin: 22px 0 0;
+    color: var(--z-text-2);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  /* 本机快照保存设置沿用统一面板与控件语义令牌。 */
+  .archive-settings p {
+    color: var(--z-text-2);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .archive-settings fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 24px 0 12px;
+    padding: 16px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 8px;
+  }
+  .archive-settings legend {
+    padding: 0 6px;
+  }
+  .archive-settings label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .archive-settings .archive-limit-input {
+    width: 90px;
+  }
+  .archive-settings .archive-settings-error {
+    color: var(--z-danger-fg);
+  }
+  .archive-settings-status {
+    margin-left: 12px;
+    color: var(--z-brand-primary);
+    font-size: 13px;
+  }
+}

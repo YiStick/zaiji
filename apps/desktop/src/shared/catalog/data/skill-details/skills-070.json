@@ -1,0 +1,112 @@
+[
+  {
+    "heroId": "241",
+    "awakened": false,
+    "id": "2413",
+    "name": "祈愿之舞",
+    "type": "主动",
+    "icon": "/assets/skills/capture-82fb66c1fe6c11e1cf42e6283afa1a9056894065bf468d9b0db1aa339534e11e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:3:1",
+          "buff:2414:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:3:1",
+          "buff:2414:1"
+        ],
+        "upgrade": "治疗增至31%，受到伤害后治疗增至9%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:3:1",
+          "buff:2414:1"
+        ],
+        "upgrade": "治疗增至33%，受到伤害后治疗增至10%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:3:1",
+          "buff:2414:1"
+        ],
+        "upgrade": "治疗增至34%，受到伤害后治疗增至11%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:3:1",
+          "buff:2414:1"
+        ],
+        "upgrade": "治疗增至36%，受到伤害后治疗增至12%"
+      }
+    ],
+    "effects": {
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "buff:2414:1": {
+        "description": "增加20点速度，并在受到伤害后获得蝴蝶精生命上限8%的治疗（每回合最多触发1次）。",
+        "name": "蝶舞",
+        "references": []
+      }
+    },
+    "baseDescription": "为友方目标驱散3个减益状态或控制效果，并治疗生命上限30%的生命，若治疗溢出，则获得1个能够吸收蝴蝶精生命上限5%的护盾，持续2回合；之后为其施加蝶舞，持续3回合。"
+  },
+  {
+    "heroId": "241",
+    "awakened": true,
+    "id": "2411",
+    "name": "香气袭人",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-be697b0a7bc9e98a89c707a8a37fbc0caab5d2b6fb27445bf1666352827a9c73.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "扇动翅膀将能乱人心神的花粉吹向敌方目标，造成攻击100%伤害。"
+  }
+]

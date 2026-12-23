@@ -1,0 +1,158 @@
+[
+  {
+    "heroId": "362",
+    "awakened": true,
+    "id": "3622",
+    "name": "息吹",
+    "type": "主动",
+    "icon": "/assets/skills/game-ca130422d77fd89acc1ff98f43eb3d37a4c54df5724f55e17ab894d90494786d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3621:1",
+          "tips:20:1",
+          "skill:3625:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3621:1",
+          "tips:20:1",
+          "skill:3625:1"
+        ],
+        "upgrade": "极寒之气对霜冻的敌方伤害增加50%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3621:1",
+          "tips:20:1",
+          "skill:3625:1"
+        ],
+        "upgrade": "每有1个凝结形态的友方，速度增加50点"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3621:1",
+          "tips:20:1",
+          "skill:3625:1"
+        ],
+        "upgrade": "极寒之气对友方的伤害降低30%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3621:1",
+          "tips:20:1",
+          "skill:3625:1"
+        ],
+        "upgrade": "自身回合结束后获得3朵冰花"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3621:1": {
+        "description": "若未处于无法动作，每叠加6朵，激发极寒之气，对自身外的友方和敌方目标造成防御450%的不触发被动的间接伤害。",
+        "name": "冰花",
+        "references": []
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "official-skill:0:3625": {
+        "name": "春告",
+        "description": "唯一效果。\n春风吹过之处，万物复苏，为友方全体提升20%伤害和20点速度。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果。使友方全体提升30%防御。非召唤物的友方和敌方回合结束后，蝉冰雪女结出1朵冰花。除自身外的友方式神受到致命伤害时，以凝结形态占据原位置，视为已经阵亡。\n【施放】场上有凝结形态的友方式神时，复活所有凝结形态的友方式神，恢复其最大生命的血量，并提升选中凝结形态友方式神100%行动条。施放后将技能替换为「春告」。"
+  },
+  {
+    "heroId": "362",
+    "awakened": true,
+    "id": "3623",
+    "name": "永冬",
+    "type": "主动",
+    "icon": "/assets/skills/game-2ee5140bf2d2f0aea16463a9cc77e0ae801ad33f8603065dd2a86069936130af.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:3621:1",
+          "buff:3622:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:3621:1",
+          "buff:3622:1"
+        ],
+        "upgrade": "霜冻附加行动条位置锁定"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:3621:1",
+          "buff:3622:1"
+        ],
+        "upgrade": "蝉翼护盾量增加至初始防御585%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:3621:1",
+          "buff:3622:1"
+        ],
+        "upgrade": "蝉翼存在时，获得100%暴击抵抗"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:3621:1",
+          "buff:3622:1"
+        ],
+        "upgrade": "先机：获得蝉翼"
+      }
+    ],
+    "effects": {
+      "tips:3621:1": {
+        "description": "直至蝉冰雪女下个回合开始前无法动作。无法被反弹、驱散和解除。",
+        "name": "霜冻",
+        "references": []
+      },
+      "buff:3622:1": {
+        "description": "护盾，不可驱散，蝉冰雪女回合开始前消失。能吸收初始防御450%的伤害。",
+        "name": "蝉翼",
+        "references": []
+      }
+    },
+    "baseDescription": "化作凛冽的冰枪侵袭敌方目标，造成防御450%伤害，使其霜冻。自身获得蝉翼，若失去蝉翼则结束霜冻。\n敌方存在霜冻目标时，无法施放此技能。"
+  }
+]

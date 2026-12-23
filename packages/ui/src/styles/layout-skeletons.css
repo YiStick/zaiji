@@ -1,0 +1,158 @@
+/* @zaiji/ui 6 大响应式页面骨架原语（基于 @container page 与低高屏保护）。 */
+@layer patterns {
+  .z-page-container {
+    container-type: inline-size;
+    container-name: page;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: var(--z-gap-section) var(--z-pad-page-x);
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-gap-section);
+  }
+  @media (max-width: 960px) {
+    .z-page-container {
+      padding-left: var(--z-pad-page-x-narrow);
+      padding-right: var(--z-pad-page-x-narrow);
+    }
+  }
+
+  .z-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .z-page-header[data-variant="studio-bar"] {
+    min-height: 52px;
+    padding: 8px 14px;
+    background: var(--z-glass-bg-topbar);
+    backdrop-filter: var(--z-glass-filter-topbar);
+    border: 1px solid var(--z-glass-border);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+  }
+
+  .z-filter-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-idx-sticky);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--z-glass-bg-topbar);
+    backdrop-filter: var(--z-glass-filter-topbar);
+    border: 1px solid var(--z-glass-border);
+    border-radius: var(--z-radius-card);
+    box-shadow: 0 4px 14px rgb(var(--z-shadow-rgb) / 8%);
+  }
+  @media (max-height: 600px) {
+    .z-filter-toolbar {
+      position: static;
+    }
+  }
+
+  .z-split-pane {
+    display: grid;
+    gap: var(--z-gap-grid);
+    align-items: start;
+  }
+  .z-split-pane > * {
+    min-width: 0;
+  }
+  .z-split-pane[data-preset="42-58"] {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  }
+  .z-split-pane[data-preset="56-44"] {
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  }
+  .z-split-pane[data-preset="sidebar-240"] {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  @container page (max-width: 959px) {
+    .z-split-pane[data-preset="42-58"],
+    .z-split-pane[data-preset="sidebar-240"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @container page (max-width: 879px) {
+    .z-split-pane[data-preset="56-44"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .z-grid {
+    display: grid;
+    gap: var(--z-gap-grid);
+  }
+  .z-grid > * {
+    min-width: 0;
+  }
+  .z-grid[data-preset="cards"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .z-grid[data-preset="cards-wide"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .z-grid[data-preset="two-col"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .z-grid[data-preset="dense"] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr));
+  }
+  @container page (max-width: 1179px) {
+    .z-grid[data-preset="cards"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container page (max-width: 879px) {
+    .z-grid[data-preset="cards"],
+    .z-grid[data-preset="cards-wide"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container page (max-width: 679px) {
+    .z-grid[data-preset="two-col"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @container page (max-width: 579px) {
+    .z-grid[data-preset="cards"],
+    .z-grid[data-preset="cards-wide"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .z-sticky-action-bar {
+    position: sticky;
+    bottom: 12px;
+    z-index: var(--z-idx-sticky);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--z-glass-bg-popover);
+    backdrop-filter: var(--z-glass-filter-topbar);
+    border: 1px solid var(--z-border-strong);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-overlay);
+  }
+
+  .z-scroll-table-box {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    contain: layout style;
+    border-radius: var(--z-radius-card);
+    border: 1px solid var(--z-border-subtle);
+    background: var(--z-bg-surface);
+  }
+}

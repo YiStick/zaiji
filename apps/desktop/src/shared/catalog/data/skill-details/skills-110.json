@@ -1,0 +1,172 @@
+[
+  {
+    "heroId": "266",
+    "awakened": true,
+    "id": "2663",
+    "name": "吸魂灯",
+    "type": "主动",
+    "icon": "/assets/skills/game-fd2d44c0de070f1f4d52c4a45eee507fcb0b3b310b802634367192a55ad83813.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至165%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至172%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至180%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:2663:1"
+        ],
+        "upgrade": "伤害增加至190%，使攻击最高的友方式神获得明灯"
+      }
+    ],
+    "effects": {
+      "buff:2663:1": {
+        "description": "施放技能无需消耗鬼火。",
+        "name": "明灯",
+        "references": []
+      }
+    },
+    "baseDescription": "燃起鬼灯攻击敌方全体，造成攻击158%伤害，并对每个敌方有30%概率吸取1点鬼火。攻击后，友方每比敌方多出1点鬼火，额外对全体敌方追加1次目标最大生命值5%的真实伤害（至多不超过初始攻击的100%，对怪物不生效）。"
+  },
+  {
+    "heroId": "267",
+    "awakened": false,
+    "id": "2671",
+    "name": "樱落",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-651d0102a8efb8ed5fd112be996e5176e549070072b710abe274a1f544618c68.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用花瓣攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "267",
+    "awakened": false,
+    "id": "2672",
+    "name": "复苏",
+    "type": "主动",
+    "icon": "/assets/skills/capture-9cbb7ec4a9e71a85f9ad44d0987fd5db4b6292d492bed3ce59d5beace7f613a0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "buff:2672:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "buff:2672:1"
+        ],
+        "upgrade": "复苏之舞额外提升50%效果抵抗"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "buff:2672:1"
+        ],
+        "upgrade": "复苏之舞治疗效果提升增至100%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "buff:2672:1"
+        ],
+        "upgrade": "复苏之舞持续时间增至2回合"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "buff:2672:1"
+        ],
+        "upgrade": "消耗鬼火降至2点"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "buff:2672:1": {
+        "description": "提升40%治疗。",
+        "name": "复苏之舞",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n若自身未处于无法动作，则其他非召唤物的友方行动结束后，为其治疗生命上限6%的生命；若为回合结束后，则改为为其治疗生命上限9%生命，并同时樱花妖治疗自身生命上限4%生命。\n【施放】获得复苏之舞，持续1回合。"
+  }
+]

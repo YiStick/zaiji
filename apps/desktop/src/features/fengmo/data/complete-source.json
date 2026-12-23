@@ -1,0 +1,17 @@
+{
+  "collected": "2026-11-03",
+  "game": {
+    "name": "阴阳师客户端逢魔题表",
+    "table": "com.data.cdata.event2",
+    "version": "2431996",
+    "count": 758,
+    "sha256": "b9cee132c136a82530e9bc26190a271d23589a264133beaa683c8eb15e5aff9c"
+  },
+  "pinganzhi": {
+    "name": "平安志本地答题题库",
+    "asset": "/assets/CQ7BTh6N2.js",
+    "count": 1600,
+    "csvSha256": "4d05fd56df7fdd71b0d404135a298f671f9ae5d6c4d51a2a67ae8b6bad1daa0e",
+    "executableSha256": "1910926ac78fc96e793fb792d561bc15bc29aa7fa9f1dac5b7b0a30f5e8ed4bb"
+  }
+}

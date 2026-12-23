@@ -1,0 +1,137 @@
+[
+  {
+    "heroId": "285",
+    "awakened": false,
+    "id": "2851",
+    "name": "鸩羽",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-0b4f4dabd77027ac7fc5abe9dea1c8193fa28d32570b91252f8dd881ebe7090b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2852:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2852:1"
+        ],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2852:1"
+        ],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2852:1"
+        ],
+        "upgrade": "伤害增加至95%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2852:1"
+        ],
+        "upgrade": "伤害增加至100%"
+      }
+    ],
+    "effects": {
+      "buff:2852:1": {
+        "description": "附加毒羽层数等级的中毒效果2回合，回合开始前造成间接伤害，之后减少1层，上限5层。",
+        "name": "毒羽",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "射出毒羽攻击敌方目标，造成攻击80%伤害并附加2层毒羽。"
+  },
+  {
+    "heroId": "285",
+    "awakened": false,
+    "id": "2852",
+    "name": "毒之华",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-b004b28fba3fe7529f7af76073bf3dbd1e5bbed61e39b94298720f23b05905b2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:2852:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:2852:1",
+          "tips:5:1"
+        ],
+        "upgrade": "毒羽造成的间接伤害根据层数增至1.5%、4.5%、9%、15%、22.5%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:2852:1",
+          "tips:5:1"
+        ],
+        "upgrade": "鸩造成间接伤害时，目标带有的每层毒羽视同降低50防御"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:2852:1",
+          "tips:5:1"
+        ],
+        "upgrade": "毒羽造成的间接伤害根据层数增至2%、6%、12%、20%、30%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:2852:1",
+          "tips:5:1"
+        ],
+        "upgrade": "对层数已达上限的目标再次附加毒羽时，对该目标造成其生命上限30%的间接伤害（不超过鸩攻击280%）"
+      }
+    ],
+    "effects": {
+      "buff:2852:1": {
+        "description": "附加毒羽层数等级的中毒效果2回合，回合开始前造成间接伤害，之后减少1层，上限5层。",
+        "name": "毒羽",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "为敌方全体附加2层毒羽，根据毒羽层数1～5层，造成目标生命上限1%、3%、6%、10%、15%间接伤害（不超过鸩攻击280%）。"
+  }
+]

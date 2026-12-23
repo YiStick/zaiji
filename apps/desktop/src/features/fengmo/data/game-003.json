@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-21",
+    "question": "以下哪个不是铁鼠的技能？",
+    "answer": "家财万贯",
+    "options": [
+      "家财万贯",
+      "横财护身",
+      "钱响叮当",
+      "钱即正义"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-22",
+    "question": "以下哪个技能可以为己方提供鬼火？",
+    "answer": "祸福相生",
+    "options": [
+      "祸福相生",
+      "饥不择食",
+      "摩诃",
+      "竹语"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-23",
+    "question": "以下哪个技能是群体伤害技能？",
+    "answer": "吸魂灯",
+    "options": [
+      "吸魂灯",
+      "不祥之刃",
+      "鬼葫芦",
+      "岭上开花"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-24",
+    "question": "以下哪个技能是治疗技能？",
+    "answer": "治愈之光",
+    "options": [
+      "治愈之光",
+      "竹管投掷",
+      "崩山",
+      "虚无"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-25",
+    "question": "以下哪个技能是嘲讽技能？",
+    "answer": "坚不可破",
+    "options": [
+      "坚不可破",
+      "魔蛊毒爆",
+      "真实之颜",
+      "火风车"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-26",
+    "question": "以下哪个技能可以保护队友？",
+    "answer": "言灵·守",
+    "options": [
+      "言灵·守",
+      "花鸟相闻",
+      "扇舞",
+      "黄泉之海"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-27",
+    "question": "以下哪个技能可以增加己方行动条？",
+    "answer": "兔子舞",
+    "options": [
+      "兔子舞",
+      "蹂躏",
+      "赐福",
+      "墨笔夺魂"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-28",
+    "question": "以下哪个技能是单体伤害技能？",
+    "answer": "无我",
+    "options": [
+      "无我",
+      "羽刃暴风",
+      "巨浪",
+      "无常夺命"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-29",
+    "question": "以下哪个技能可以复活队友？",
+    "answer": "桃华灼灼",
+    "options": [
+      "桃华灼灼",
+      "惩戒",
+      "汤盆冲撞",
+      "食梦者"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-30",
+    "question": "以下哪个技能可以沉默敌人？",
+    "answer": "怨魂重压",
+    "options": [
+      "怨魂重压",
+      "天翔鹤斩",
+      "凤凰业火",
+      "暴风雪"
+    ],
+    "correctIndex": 0
+  }
+]

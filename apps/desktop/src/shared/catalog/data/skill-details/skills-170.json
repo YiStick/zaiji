@@ -1,0 +1,112 @@
+[
+  {
+    "heroId": "296",
+    "awakened": false,
+    "id": "2963",
+    "name": "斩",
+    "type": "主动",
+    "icon": "/assets/skills/game-b4f63edd45ff4c417ebb046553da160532894615f5f8b2086c114e7ee41b43b3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:2963:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:2963:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至139%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:2963:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至145%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:2963:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至152%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:2963:1",
+          "tips:5:1"
+        ],
+        "upgrade": "撕裂消失后，附加减疗100%，持续1回合"
+      }
+    ],
+    "effects": {
+      "buff:2963:1": {
+        "description": "回合后受到伤害，该伤害忽略目标防御600点。",
+        "name": "撕裂",
+        "references": []
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "爆发全身力量攻击敌方目标，接着再攻击另一名生命比例最低的敌方目标，均造成攻击132%伤害且必定暴击，并附加撕裂，造成敌方当前生命值12%+攻击88%间接伤害（不超过自身攻击320%），持续1回合。"
+  },
+  {
+    "heroId": "296",
+    "awakened": true,
+    "id": "2961",
+    "name": "风",
+    "type": "普攻",
+    "icon": "/assets/skills/game-14e67a510583188d30cc626231dad615fea5fcd55bec9761d4e8e23a67b1ba6e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至80%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至84%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至87%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至95%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "迅速前冲并攻击敌方目标2次，每次造成攻击76%伤害。当目标血量低于35%时，必定暴击。"
+  }
+]

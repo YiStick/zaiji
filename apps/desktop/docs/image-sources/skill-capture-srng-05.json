@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "371",
+    "hero": "川猿",
+    "skillId": "3713",
+    "skillName": "变幻自在",
+    "screenshot": "sr/sr川猿.png",
+    "slot": 2,
+    "sha256": "248e154dc4f28b3d61af9ab64589790c7cc7b4af64c9c2542dbac8b90d15d8d0",
+    "local": "/assets/skills/capture-248e154dc4f28b3d61af9ab64589790c7cc7b4af64c9c2542dbac8b90d15d8d0.png"
+  },
+  {
+    "heroId": "371",
+    "hero": "川猿",
+    "skillId": "3712",
+    "skillName": "猿形毕露",
+    "screenshot": "sr/sr川猿.png",
+    "slot": 3,
+    "sha256": "e896c29fb6ff5ccadf231c61dcee626c42db95192f6289ef634c0564b8861281",
+    "local": "/assets/skills/capture-e896c29fb6ff5ccadf231c61dcee626c42db95192f6289ef634c0564b8861281.png"
+  },
+  {
+    "heroId": "303",
+    "hero": "弈",
+    "skillId": "3031",
+    "skillName": "征子",
+    "screenshot": "sr/sr弈.png",
+    "slot": 1,
+    "sha256": "2dc40f1f7eca6e4c42e006785550c2d28569c95c99d7575560b81fe0f32fc054",
+    "local": "/assets/skills/capture-2dc40f1f7eca6e4c42e006785550c2d28569c95c99d7575560b81fe0f32fc054.png"
+  },
+  {
+    "heroId": "303",
+    "hero": "弈",
+    "skillId": "3032",
+    "skillName": "气合",
+    "screenshot": "sr/sr弈.png",
+    "slot": 2,
+    "sha256": "58fdcbe8c08df12f1ed2f4f9f5c4aa6b66d57257b07e9e0a202f0fbad0acd328",
+    "local": "/assets/skills/capture-58fdcbe8c08df12f1ed2f4f9f5c4aa6b66d57257b07e9e0a202f0fbad0acd328.png"
+  },
+  {
+    "heroId": "303",
+    "hero": "弈",
+    "skillId": "3033",
+    "skillName": "神之一手",
+    "screenshot": "sr/sr弈.png",
+    "slot": 3,
+    "sha256": "7b96bde32057573f83ccf869a74c603c5096b8722b72378ef28a60abc2e8c37e",
+    "local": "/assets/skills/capture-7b96bde32057573f83ccf869a74c603c5096b8722b72378ef28a60abc2e8c37e.png"
+  },
+  {
+    "heroId": "268",
+    "hero": "惠比寿",
+    "skillId": "2681",
+    "skillName": "赐福",
+    "screenshot": "sr/sr惠比寿.png",
+    "slot": 1,
+    "sha256": "03e3c539167ef4e20a8fb88f61ce911034e21c6da7b580a59f828eb0d81cb898",
+    "local": "/assets/skills/capture-03e3c539167ef4e20a8fb88f61ce911034e21c6da7b580a59f828eb0d81cb898.png"
+  },
+  {
+    "heroId": "268",
+    "hero": "惠比寿",
+    "skillId": "2683",
+    "skillName": "鲤鱼旗",
+    "screenshot": "sr/sr惠比寿.png",
+    "slot": 2,
+    "sha256": "394114c4e49cdb79ef41c3d22e2ce8739b37d2af85aa064fc7477e9d16c317f0",
+    "local": "/assets/skills/capture-394114c4e49cdb79ef41c3d22e2ce8739b37d2af85aa064fc7477e9d16c317f0.png"
+  },
+  {
+    "heroId": "268",
+    "hero": "惠比寿",
+    "skillId": "2682",
+    "skillName": "转祸为福",
+    "screenshot": "sr/sr惠比寿.png",
+    "slot": 3,
+    "sha256": "ebda31dd2ed177390641faf3d1923b1b6c14f8d7321a6731c6752ca3008feffe",
+    "local": "/assets/skills/capture-ebda31dd2ed177390641faf3d1923b1b6c14f8d7321a6731c6752ca3008feffe.png"
+  },
+  {
+    "heroId": "318",
+    "hero": "於菊虫",
+    "skillId": "3181",
+    "skillName": "吐丝",
+    "screenshot": "sr/sr於菊虫.png",
+    "slot": 1,
+    "sha256": "f9115eb83de45c0475c5dbd0feafbfc44b0d95112f5e11c4b27b00d1d2f292d0",
+    "local": "/assets/skills/capture-f9115eb83de45c0475c5dbd0feafbfc44b0d95112f5e11c4b27b00d1d2f292d0.png"
+  },
+  {
+    "heroId": "318",
+    "hero": "於菊虫",
+    "skillId": "3182",
+    "skillName": "破茧",
+    "screenshot": "sr/sr於菊虫.png",
+    "slot": 2,
+    "sha256": "e3d3f49246a4ce1dcf02dd3e24d3bdd73ccca7d0b59a51b85f43510161a2794f",
+    "local": "/assets/skills/capture-e3d3f49246a4ce1dcf02dd3e24d3bdd73ccca7d0b59a51b85f43510161a2794f.png"
+  },
+  {
+    "heroId": "318",
+    "hero": "於菊虫",
+    "skillId": "3183",
+    "skillName": "虫之毒",
+    "screenshot": "sr/sr於菊虫.png",
+    "slot": 3,
+    "sha256": "d48534eb27b8d4020c36237b4276f85c6942632385154da137dac23e1444a8ca",
+    "local": "/assets/skills/capture-d48534eb27b8d4020c36237b4276f85c6942632385154da137dac23e1444a8ca.png"
+  },
+  {
+    "heroId": "297",
+    "hero": "日和坊",
+    "skillId": "2971",
+    "skillName": "阳炎",
+    "screenshot": "sr/sr日和坊.png",
+    "slot": 1,
+    "sha256": "06843b4f2dcfc0028056b3c756c5abd9bac376ff29c59201cf66a433f4026853",
+    "local": "/assets/skills/capture-06843b4f2dcfc0028056b3c756c5abd9bac376ff29c59201cf66a433f4026853.png"
+  },
+  {
+    "heroId": "297",
+    "hero": "日和坊",
+    "skillId": "2972",
+    "skillName": "晴雨",
+    "screenshot": "sr/sr日和坊.png",
+    "slot": 2,
+    "sha256": "678e8f08f58c18709a63e7b254aacb9c773964c8f47fdb3bd4691758dd9e128a",
+    "local": "/assets/skills/capture-678e8f08f58c18709a63e7b254aacb9c773964c8f47fdb3bd4691758dd9e128a.png"
+  },
+  {
+    "heroId": "297",
+    "hero": "日和坊",
+    "skillId": "2973",
+    "skillName": "滋养",
+    "screenshot": "sr/sr日和坊.png",
+    "slot": 3,
+    "sha256": "89ffdffa41b12d4b52d6834fb774e43a239705f23f0f9ccc75e1e971572a42e5",
+    "local": "/assets/skills/capture-89ffdffa41b12d4b52d6834fb774e43a239705f23f0f9ccc75e1e971572a42e5.png"
+  },
+  {
+    "heroId": "342",
+    "hero": "星熊童子",
+    "skillId": "3421",
+    "skillName": "听咱一言",
+    "screenshot": "sr/sr星熊童子.png",
+    "slot": 1,
+    "sha256": "417b5efb82d6f3d95de0804f73a5eaee6087c9a794d8ef71522c2042b99a0874",
+    "local": "/assets/skills/capture-417b5efb82d6f3d95de0804f73a5eaee6087c9a794d8ef71522c2042b99a0874.png"
+  },
+  {
+    "heroId": "342",
+    "hero": "星熊童子",
+    "skillId": "3422",
+    "skillName": "刀下留人",
+    "screenshot": "sr/sr星熊童子.png",
+    "slot": 2,
+    "sha256": "276e2fc90869cd32662c7cb5ec599d6cc1250f528ea5cd1f7820c1c9e0c86b15",
+    "local": "/assets/skills/capture-276e2fc90869cd32662c7cb5ec599d6cc1250f528ea5cd1f7820c1c9e0c86b15.png"
+  }
+]

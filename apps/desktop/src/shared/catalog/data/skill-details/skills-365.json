@@ -1,0 +1,164 @@
+[
+  {
+    "heroId": "389",
+    "awakened": true,
+    "id": "3892",
+    "name": "神之领域",
+    "type": "被动",
+    "icon": "/assets/skills/game-9526712ef87eff44735f6c7ca3983a0af41b75619228b1df28a2cc3a00e54067.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:3894:1",
+          "tips:3896:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:3894:1",
+          "tips:3896:1"
+        ],
+        "upgrade": "「天威」造成伤害增加至攻击231%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:3894:1",
+          "tips:3896:1"
+        ],
+        "upgrade": "「天威」无视目标御魂效果"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:3894:1",
+          "tips:3896:1"
+        ],
+        "upgrade": "施放「天威」时，须佐之男获得攻击49%的雷盾，持续2个回合，最多可叠加2层"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:3894:1",
+          "tips:3896:1"
+        ],
+        "upgrade": "若自身未受雷盾保护，激发斗志，使「天雷万象」每次造成的伤害和伤害提升上限额外提升20%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:3896:1": {
+        "description": "无法行动，不触发御魂和被动，生命为须佐之男初始攻击150%。雷冢被击败后，被镇压的式神以1点生命复活。若敌方只存在雷冢，视为战斗胜利。同一式神该效果只可生效1次。",
+        "name": "雷冢",
+        "references": []
+      },
+      "official-skill:0:3894": {
+        "name": "天威",
+        "description": "除自身外的非召唤物友方目标可在回合开始时施放。\n长枪破空，威震四海，若须佐之男未处于无法动作，使用神剑·天羽羽斩攻击敌方，本次攻击无法受到友方助战且此回合内该友方目标自身无法造成伤害。\n【施放】消耗1把天羽羽斩施放，对敌方目标造成须佐之男攻击211%的伤害，不超过该友方目标初始攻击的400%。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果。\n战斗和回合开始时，获得6把神剑·天羽羽斩。天羽羽斩存在时，除自身外非召唤物的友方目标获得技能「天威」。敌方式神受到来自须佐之男的致命伤害时，将会优先被镇压成雷冢。"
+  },
+  {
+    "heroId": "389",
+    "awakened": true,
+    "id": "3893",
+    "name": "天雷万象",
+    "type": "主动",
+    "icon": "/assets/skills/game-688ab4e461dd06f8840184313b672d39246f87aa2a5b62a20b030da47ff87a0f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害提升最多不超过65%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "每次造成的伤害增加至70%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害提升最多不超过80%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "每次造成的伤害增加至80%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "雷霆万钧，皆遵神意。凝聚天雷万象之力，化为破穹之枪，对敌方目标造成6次伤害，每次对敌方目标造成攻击60%伤害。敌方目标的最大生命每比须佐之男高10%，本次伤害提升3%，最多不超过50%。"
+  },
+  {
+    "heroId": "390",
+    "awakened": true,
+    "id": "3901",
+    "name": "陨星",
+    "type": "普攻",
+    "icon": "/assets/skills/game-e62291f725bf5443abe97bc4a207b5a4a14607584b30f5ea4d2fdc81ac3c0e63.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "在「命运星河」幻境中进行普通攻击时增加1次幻境的触发次数，触发次数不超过6次"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "指挥流星坠击敌方目标造成攻击100%伤害。"
+  }
+]

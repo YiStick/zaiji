@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-172",
+    "question": "在七角山秘闻剧情中，谁帮助晴明寻找白狼？",
+    "answer": "萤草",
+    "options": [
+      "萤草",
+      "妖刀姬",
+      "二口女",
+      "金鱼姬"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-173",
+    "question": "在爱上鲤的美剧情中，掳走鲤鱼精的妖怪是谁？",
+    "answer": "妖狐",
+    "options": [
+      "妖狐",
+      "狸猫",
+      "鸦天狗",
+      "般若"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-174",
+    "question": "通过「式神录」，不能做到的是？",
+    "answer": "升级御灵",
+    "options": [
+      "升级御灵",
+      "升级式神",
+      "查看式神传记",
+      "觉醒式神"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-175",
+    "question": "以下式神中，没有尾巴的是？",
+    "answer": "雪女",
+    "options": [
+      "雪女",
+      "三尾狐",
+      "九命猫",
+      "狸猫"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-176",
+    "question": "以下哪个不是镰鼬的技能？",
+    "answer": "鬼袭",
+    "options": [
+      "鬼袭",
+      "胖揍",
+      "人多势众",
+      "兄弟之绊"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-177",
+    "question": "以下哪个不是丑时之女的技能？",
+    "answer": "穿针引线",
+    "options": [
+      "穿针引线",
+      "咒锥",
+      "咒火",
+      "草人替身"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-178",
+    "question": "晴明的御灵是？",
+    "answer": "神龙",
+    "options": [
+      "神龙",
+      "白藏主",
+      "黑豹",
+      "孔雀"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-179",
+    "question": "神乐与晴明第一次见面的地点是？",
+    "answer": "黑夜山",
+    "options": [
+      "黑夜山",
+      "凤凰林",
+      "红叶林",
+      "樱花林"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-180",
+    "question": "博雅与晴明第一次见面的地点是？",
+    "answer": "黑夜山",
+    "options": [
+      "黑夜山",
+      "阴界之门",
+      "京都",
+      "庭院"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-181",
+    "question": "以下式神中，哪个在攻击沉睡目标时，不会让其苏醒？",
+    "answer": "食梦貘",
+    "options": [
+      "食梦貘",
+      "蝴蝶精",
+      "巫蛊师",
+      "鸦天狗"
+    ],
+    "correctIndex": 0
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-272",
+    "question": "以下式神中，惧怕下雨天的是？",
+    "answer": "日和坊",
+    "options": [
+      "日和坊",
+      "追月神",
+      "书翁",
+      "河童"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-273",
+    "question": "以下式神中，手持巨大蒲公英的是？",
+    "answer": "萤草",
+    "options": [
+      "萤草",
+      "山童",
+      "蝴蝶精",
+      "觉"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-274",
+    "question": "以下式神中，手持木锤和草人的是？",
+    "answer": "丑时之女",
+    "options": [
+      "丑时之女",
+      "铁鼠",
+      "蝴蝶精",
+      "首无"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-275",
+    "question": "以下式神中，手上拿着琴的是？",
+    "answer": "孟婆",
+    "options": [
+      "孟婆",
+      "山兔",
+      "桃花妖",
+      "樱花妖"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-276",
+    "question": "以下式神中，手上拿着琴的是？",
+    "answer": "妖琴师",
+    "options": [
+      "妖琴师",
+      "妖狐",
+      "弈",
+      "鬼使白"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-277",
+    "question": "以下式神中，手持巨大毛笔的是？",
+    "answer": "判官",
+    "options": [
+      "判官",
+      "惠比寿",
+      "妖琴师",
+      "首无"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-278",
+    "question": "以下式神中，手持毛笔的是？",
+    "answer": "书翁",
+    "options": [
+      "书翁",
+      "天邪鬼绿",
+      "古笼火",
+      "青蛙瓷器"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-279",
+    "question": "以下式神中，手持一杆长烟的是？",
+    "answer": "食发鬼",
+    "options": [
+      "食发鬼",
+      "书翁",
+      "惠比寿",
+      "巫蛊师"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-280",
+    "question": "以下式神中，手持一杆长烟的是？",
+    "answer": "烟烟罗",
+    "options": [
+      "烟烟罗",
+      "鸩",
+      "金鱼姬",
+      "薰"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-281",
+    "question": "匣中少女的手上拿着的是什么？",
+    "answer": "人偶",
+    "options": [
+      "人偶",
+      "长烟",
+      "折扇",
+      "木锤"
+    ],
+    "correctIndex": 0
+  }
+]

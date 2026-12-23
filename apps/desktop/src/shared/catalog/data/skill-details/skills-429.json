@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "564",
+    "awakened": true,
+    "id": "5642",
+    "name": "羁绊二重奏",
+    "type": "主动",
+    "icon": "/assets/skills/game-6025f88c780bbef160b9f03cbac1d7635e0b32bc0188f45cfc235a9fc3dd7d14.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5643:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5643:1"
+        ],
+        "upgrade": "转化血量增至40%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5643:1"
+        ],
+        "upgrade": "转化血量增至50%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5643:1"
+        ],
+        "upgrade": "转化血量增至60%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5643:1"
+        ],
+        "upgrade": "镜之旋律每消耗一层免疫效果，自身行动条提升20%，持续1回合。"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5643:1": {
+        "description": "护盾，可吸收一定伤害。每有初始生命的10%，可获得1次免疫效果，至多不超过3次。每位敌方目标对非召唤物友方造成的所有控制效果、减益和放逐效果后，消耗1次免疫效果进行免疫。当一次伤害足以击破护盾时，可将该次过量伤害吸收。",
+        "name": "镜之旋律",
+        "references": [
+          "tips:3:1"
+        ]
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。无法受到自身外的生命增加效果。镜之旋律存在时，为全体友方目标提升20%防御。\n【施放】将当前血量的30%等量转化为镜之旋律。\n"
+  },
+  {
+    "heroId": "564",
+    "awakened": true,
+    "id": "5643",
+    "name": "守护定格",
+    "type": "主动",
+    "icon": "/assets/skills/game-2841d61e35dff29a757a30a44f6e0dca0fbb6ee03e9c34af8f3b8ffdad6a42ce.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:20:1",
+          "buff:5643:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:20:1",
+          "buff:5643:1",
+          "tips:5:1"
+        ],
+        "upgrade": "恢复量增至40%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:20:1",
+          "buff:5643:1",
+          "tips:5:1"
+        ],
+        "upgrade": "自身恢复量额外增加剩余镜之旋律50%的生命"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:20:1",
+          "buff:5643:1",
+          "tips:5:1"
+        ],
+        "upgrade": "若击败目标时有剩余次数，则转化攻击生命最低的另一敌方目标"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:20:1",
+          "buff:5643:1",
+          "tips:5:1"
+        ],
+        "upgrade": "施放后生成一个等同于10%最大生命的镜之旋律"
+      }
+    ],
+    "effects": {
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "buff:5643:1": {
+        "description": "护盾，可吸收一定伤害。每有初始生命的10%，可获得1次免疫效果，至多不超过3次。每位敌方目标对非召唤物友方造成的所有控制效果、减益和放逐效果后，消耗1次免疫效果进行免疫。当一次伤害足以击破护盾时，可将该次过量伤害吸收。",
+        "name": "镜之旋律",
+        "references": [
+          "tips:3:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "为指定友方和自身恢复已损失生命30%血量。\n若镜之旋律存在，则消耗镜之旋律对敌方生命最低的非召唤物目标造成3次镜之旋律剩余护盾量的间接伤害，每次伤害最高不超过镜音铃·连初始攻击的400%。"
+  }
+]

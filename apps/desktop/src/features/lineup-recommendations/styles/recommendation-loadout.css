@@ -1,0 +1,149 @@
+/* 推荐阵容成员卡的等高御魂/契灵盒、防断字词组行与技能配速降噪样式。 */
+@layer features {
+  .recommendation-loadout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+    min-height: 4.5rem;
+    padding: 6px 4px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: 1.3;
+  }
+
+  .recommendation-loadout.is-empty {
+    border-style: dashed;
+    background: var(--z-bg-recessed);
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+  }
+
+  .recommendation-loadout.is-configured {
+    background: color-mix(in srgb, var(--z-bg-recessed) 62%, var(--z-bg-surface));
+    border-color: var(--z-border-default);
+    color: var(--z-text-1);
+  }
+
+  .recommendation-loadout.is-hunling {
+    background: color-mix(in srgb, var(--z-brand-soft-bg) 78%, var(--z-bg-surface));
+    border-color: color-mix(in srgb, var(--z-brand-accent) 28%, var(--z-bg-surface));
+    color: var(--z-text-1);
+  }
+
+  /* 阴阳师无契灵或未注明辅助信息时视觉完全留空，同时保留 subgrid 槽位对齐。 */
+  .recommendation-loadout-empty,
+  .recommendation-slot-empty {
+    display: block;
+    min-height: 0;
+  }
+
+  .recommendation-soul-icons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1px;
+  }
+
+  .recommendation-soul-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--z-bg-surface);
+    box-shadow: 0 0 0 1px var(--z-border-default);
+    background: var(--z-bg-surface);
+    flex: none;
+  }
+
+  .recommendation-soul-icons .recommendation-soul-icon + .recommendation-soul-icon {
+    margin-left: -4px;
+  }
+
+  .recommendation-soul-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: 1px;
+  }
+
+  .recommendation-soul-line {
+    display: block;
+    max-width: 100%;
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .recommendation-soul-main {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 100%;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--z-bg-surface) 82%, transparent);
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-badge);
+    font-weight: 500;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+  }
+
+  .recommendation-hunling-detail {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 100%;
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    line-height: 1.28;
+    overflow-wrap: break-word;
+  }
+
+  /* 有效技能与配速清晰突出，缺省未注明文本柔和降噪。 */
+  .recommendation-meta-value {
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 500;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .recommendation-speed-badge {
+    display: inline-block;
+    max-width: 100%;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--z-brand-soft-bg) 72%, var(--z-bg-surface));
+    border: 1px solid var(--z-border-default);
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-badge);
+    font-weight: 600;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .recommendation-meta-muted {
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    line-height: 1.3;
+  }
+}

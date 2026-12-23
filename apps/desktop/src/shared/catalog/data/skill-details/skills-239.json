@@ -1,0 +1,161 @@
+[
+  {
+    "heroId": "330",
+    "awakened": false,
+    "id": "3301",
+    "name": "初舞",
+    "type": "普攻",
+    "icon": "/assets/skills/game-ef32ae0b6bf0cb18602c4ea67eed356cb812b1d7007c48df40f748a7efebcadf.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:3304:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:3304:1"
+        ],
+        "upgrade": "伤害增加至52%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:3304:1"
+        ],
+        "upgrade": "伤害增加至54%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:3304:1"
+        ],
+        "upgrade": "伤害增加至56%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:3304:1"
+        ],
+        "upgrade": "伤害增加至60%"
+      }
+    ],
+    "effects": {
+      "official-skill:0:3304": {
+        "name": "终舞",
+        "description": "舞动火焰，以火蝶攻击敌方目标2次，每次造成攻击62%伤害。",
+        "upgrades": {
+          "2": "伤害增加至64%",
+          "3": "伤害增加至66%",
+          "4": "伤害增加至68%",
+          "5": "伤害增加至72%"
+        }
+      }
+    },
+    "baseDescription": "随音而舞，以蝴蝶攻击敌方目标2次，每次造成攻击50%伤害。\n处于离殇姿态时，技能替换为『终舞』，等级随『初舞』技能强化。"
+  },
+  {
+    "heroId": "330",
+    "awakened": false,
+    "id": "3302",
+    "name": "离影",
+    "type": "主动",
+    "icon": "/assets/skills/game-7d23dd512334935ef8212ce96a5fab4bb8bdb204cb7ab8b0257e3756a8fa9424.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3300:1",
+          "skill:3305:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3300:1",
+          "skill:3305:1"
+        ],
+        "upgrade": "提升效果抵抗增至60%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3300:1",
+          "skill:3305:1"
+        ],
+        "upgrade": "提升效果抵抗增至70%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3300:1",
+          "skill:3305:1"
+        ],
+        "upgrade": "提升效果抵抗增至80%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3300:1",
+          "skill:3305:1"
+        ],
+        "upgrade": "在星火结界中，起舞概率增至100%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3300:1": {
+        "description": "提升30%暴击。在每个回合（不论敌我）结束时恢复40%已损失的生命。在自身回合结束时，失去当前15%的生命上限。\n攻击时附加离火，不知火再次攻击承受离火的目标时，消耗离火并造成双倍伤害。\n进入此姿态时，恢复100%生命、并移除自身所有状态和印记。",
+        "name": "离殇",
+        "references": [
+          "tips:20:1",
+          "tips:25:1"
+        ]
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "tips:25:1": {
+        "description": "增益状态、增益印记、减益状态、减益印记与通用印记。",
+        "name": "状态和印记",
+        "references": []
+      },
+      "official-skill:0:3305": {
+        "name": "离歌",
+        "description": "不知火增加自身20点速度。",
+        "upgrades": {
+          "2": "每点鬼火可增加5点速度",
+          "3": "增加20%效果抵抗",
+          "4": "每点鬼火可增加5%效果抵抗",
+          "5": "主动施放『烬染不夜』后，每剩余1点鬼火，便额外对1名随机敌方目标造成攻击46%伤害"
+        }
+      }
+    },
+    "baseDescription": "唯一效果。\n若友方在回合中普攻或无法动作，在该回合结束时，不知火有50%概率起舞，牺牲自身当前生命值的5%，使该友方提升50%效果抵抗，持续1回合。\n【施放】自身生命比例低于50%可施放，进入离殇姿态，同时施放一次无消耗的『烬染不夜』。\n处于离殇姿态时，技能替换为『离歌』，等级随『离影』技能强化。"
+  }
+]

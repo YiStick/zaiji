@@ -1,0 +1,175 @@
+[
+  {
+    "heroId": "590",
+    "awakened": true,
+    "id": "5902",
+    "name": "国王驾到",
+    "type": "主动",
+    "icon": "/assets/skills/game-7e0faa3de352285687dc07bcaf14fbf63f1cd8a4ba7fe1bd7389af5494833644.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "buff:5901:1",
+          "tips:3:1",
+          "tips:5901:1",
+          "skill:5904:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "buff:5901:1",
+          "tips:3:1",
+          "tips:5901:1",
+          "skill:5904:1",
+          "tips:15:1"
+        ],
+        "upgrade": "阴阳师喵均处于护驾状态时，妙主九命猫速度提升150点并免疫行动条击退效果"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "buff:5901:1",
+          "tips:3:1",
+          "tips:5901:1",
+          "skill:5904:1",
+          "tips:15:1"
+        ],
+        "upgrade": "敌方每施放4次减益，妙主九命猫唤醒1只阴阳师喵并对其施放「速速护驾」"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "buff:5901:1",
+          "tips:3:1",
+          "tips:5901:1",
+          "skill:5904:1",
+          "tips:15:1"
+        ],
+        "upgrade": "每有1只阴阳师喵护驾，「速速护驾」伤害系数提升8%"
+      },
+      {
+        "level": 5,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "buff:5901:1",
+          "tips:3:1",
+          "tips:5901:1",
+          "skill:5904:1",
+          "tips:15:1"
+        ],
+        "upgrade": "先机:施放「国王驾到」"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5901:1": {
+        "description": "获得40%减伤，且每有1%效果抵抗，获得1%暴击伤害（至多获得300%暴击伤害）。",
+        "name": "国王形态",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "tips:5901:1": {
+        "description": "将以晴明·喵、源博雅·喵、神乐·喵、八百比丘尼·喵的顺序依次护驾。",
+        "name": "阴阳师喵",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "official-skill:0:5904": {
+        "name": "速速护驾",
+        "description": "自身与所有护驾的阴阳师喵各攻击敌方目标1次，均造成攻击25%伤害（不触发自身与全体敌方的御魂效果），并根据唤醒的阴阳师喵附加不同效果。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果\n我看谁敢妨碍本王喵！国王形态下，当敌方对友方非召唤物目标施加控制效果后，妙主九命猫唤醒1只阴阳师喵护驾，持续1回合，并对减益来源施放速速护驾（此效果每回合限1次，优先对血量最低敌方施放）。若自身受到控制效果，则改为失去2只阴阳师喵护驾并解除所有控制。\n【施放】进入国王形态，维持4回合，并使已唤醒的阴阳师喵护驾时间延长1回合。"
+  },
+  {
+    "heroId": "590",
+    "awakened": true,
+    "id": "5903",
+    "name": "猫的报仇",
+    "type": "主动",
+    "icon": "/assets/skills/game-1452fcfc7f1b682abccfd26a0803eee8a1098cd27836fed0408ea2b31d13b57c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:5901:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:5901:1"
+        ],
+        "upgrade": "追加伤害增加至125%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:5901:1",
+          "buff:5910:1"
+        ],
+        "upgrade": "首次受到致命伤害时，获得猫妖·报仇"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:5901:1"
+        ],
+        "upgrade": "追加伤害增加至135%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:5901:1",
+          "buff:5910:1"
+        ],
+        "upgrade": "再次受到致命伤害时，若有至少3只阴阳师喵处于护驾状态，则再次获得猫妖·报仇并在结算后失去所有阴阳师喵护驾"
+      }
+    ],
+    "effects": {
+      "tips:5901:1": {
+        "description": "将以晴明·喵、源博雅·喵、神乐·喵、八百比丘尼·喵的顺序依次护驾。",
+        "name": "阴阳师喵",
+        "references": []
+      },
+      "buff:5910:1": {
+        "description": "获得时，免疫所有伤害，恢复至最大生命值的50%，解除自身所有控制效果，对伤害来源施放「猫的报仇」。",
+        "name": "猫妖·报仇",
+        "references": []
+      }
+    },
+    "baseDescription": "冲向目标，快速爪击。攻击敌方目标2次，造成攻击70%的伤害，之后自身与所有被唤醒的阴阳师喵各追加1段攻击，造成攻击115%的伤害。"
+  }
+]

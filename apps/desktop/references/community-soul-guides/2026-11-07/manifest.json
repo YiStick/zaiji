@@ -1,0 +1,62 @@
+{
+  "source": "https://www.bilibili.com/opus/1205142036297023490",
+  "author": "姝酱的小本本",
+  "published": "2026-05-22",
+  "checked": "2026-11-07",
+  "images": [
+    {
+      "file": "shu-effective-01.jpg",
+      "url": "https://i0.hdslb.com/bfs/new_dyn/97e722eb8211a32a2644225f80bd9eec687489264.jpg",
+      "bytes": 5450980,
+      "sha256": "1282e13b5baa5a3539ff65387225d73515d6a0762b3e7893e493dfefd8f78c9c"
+    },
+    {
+      "file": "shu-effective-02.jpg",
+      "url": "https://i0.hdslb.com/bfs/new_dyn/de62f67b8010af3be9dc5c59ac08d134687489264.jpg",
+      "bytes": 11087574,
+      "sha256": "d2de1e9597f3a61755d0e9a53ab8a7811d3d834a0b495767ac16c31b0bbfa211"
+    },
+    {
+      "file": "shu-effective-03.jpg",
+      "url": "https://i0.hdslb.com/bfs/new_dyn/1b8c37156702b4a789c99cd4798a8f28687489264.jpg",
+      "bytes": 9777081,
+      "sha256": "4c5bc2a592dda9141d829864aab08bf17f449fe59b593a901be627b7cb94e336"
+    },
+    {
+      "file": "shu-effective-04.jpg",
+      "url": "https://i0.hdslb.com/bfs/new_dyn/5f2a122a8ff2e42845d66fc4e53e0eef687489264.jpg",
+      "bytes": 10395759,
+      "sha256": "0ec16ef5d2e9745457a700abf014d25ccd12d5e810ab00421a6bce275210c86a"
+    },
+    {
+      "file": "shu-effective-05.png",
+      "url": "https://i0.hdslb.com/bfs/new_dyn/81b2deec2887344a609296234b3be0bd687489264.png",
+      "bytes": 2201132,
+      "sha256": "323d368eaa23638740599b9b151a1f8c3e793175ee3661cc4e443257a27078c5"
+    },
+    {
+      "file": "shu-effective-06.jpg",
+      "url": "https://i0.hdslb.com/bfs/new_dyn/1842a99f8186da547834fa337f699764687489264.jpg",
+      "bytes": 10843448,
+      "sha256": "050ca090eb50c3f224412a72091e2acd08506ba6dabd9c10f686331f792a1bcc"
+    },
+    {
+      "file": "shu-effective-07.jpg",
+      "url": "https://i0.hdslb.com/bfs/new_dyn/ac59c79ce9867d07979c95734e41c887687489264.jpg",
+      "bytes": 6429847,
+      "sha256": "ed31ca10865468ca4d56e947a9c28d94221071cd7347938bc1b84cdbd2220a4b"
+    },
+    {
+      "file": "shu-effective-08.jpg",
+      "url": "https://i0.hdslb.com/bfs/new_dyn/b403232984e0ba9b12e9a2079a37ffd2687489264.jpg",
+      "bytes": 7306849,
+      "sha256": "edad094c5dfeb960640101c2212d9780a799e446288e7d8021d2497b9c6f0c36"
+    },
+    {
+      "file": "shu-effective-09.jpg",
+      "url": "https://i0.hdslb.com/bfs/new_dyn/70a55ebfbcc1383abedece58ff9f68b4687489264.jpg",
+      "bytes": 13947480,
+      "sha256": "275f167b92d585526d90298a45fbeafbf28ca831ad43bf277fed39737d64b214"
+    }
+  ]
+}

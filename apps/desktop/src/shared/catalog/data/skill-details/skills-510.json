@@ -1,0 +1,132 @@
+[
+  {
+    "heroId": "608",
+    "awakened": false,
+    "id": "6081",
+    "name": "叩岩",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-5d561565825d23bc2da38674a9ed05d5c7482f5ff4cc252db533d56065f4e127.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至35%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至37%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至39%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至41%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "驾驭岩石之力，造成3段攻击33%的伤害。"
+  },
+  {
+    "heroId": "608",
+    "awakened": false,
+    "id": "6082",
+    "name": "磐长纪",
+    "type": "主动",
+    "icon": "/assets/skills/capture-bbbb8890d37d007b5fb656aad14f074e6fddd5c64593eb684dc936f6be4d5361.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6082:1",
+          "buff:6083:1",
+          "tips:6081:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6082:1",
+          "buff:6083:1",
+          "tips:6081:1"
+        ],
+        "upgrade": "行动时，将自身暴击同步为磐长花记录的最大值"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6082:1",
+          "buff:6083:1",
+          "tips:6081:1"
+        ],
+        "upgrade": "行动时，将自身暴击伤害同步为磐长花记录的最大值"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6082:1",
+          "buff:6083:1",
+          "tips:6081:1"
+        ],
+        "upgrade": "行动时，将自身攻击同步为磐长花记录的最大值"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6082:1",
+          "buff:6083:1",
+          "tips:6081:1"
+        ],
+        "upgrade": "行动时，将自身技能系数同步为磐长花记录的最大值"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:6082:1": {
+        "description": "每朵储存25%石长姬初始生命并使石长姬所有技能伤害系数提升20%。石长姬回合开始时，4朵磐长花依次记录石长姬当前暴击伤害、技能系数、攻击、暴击的最大值。",
+        "name": "磐长花",
+        "references": []
+      },
+      "buff:6083:1": {
+        "description": "护盾，能够吸收一定量伤害，不可驱散，回合开始时移除。",
+        "name": "磐根之佑",
+        "references": []
+      },
+      "tips:6081:1": {
+        "description": "将目标所有属性、状态和印记重置为战斗开始时（含目标自身先机）的记录值。",
+        "name": "还原",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。无法被复活。战斗开始时，记录所有式神的初始属性并将自身初始生命凝炼成4朵磐长花。受到致命伤害时，消耗1朵磐长花，获得其中的生命。友方回合开始时，获得石长姬初始攻击24%的磐根之佑。\n【施放】还原除自身外的指定式神。"
+  }
+]

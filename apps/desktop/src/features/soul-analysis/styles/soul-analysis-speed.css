@@ -1,0 +1,166 @@
+/* 板块一（一速御魂）KPI 概览卡、散件独占条与五大分组卡片矩阵样式。 */
+@layer features {
+  .sa-speed-root,
+  .sa-scatter-bars,
+  .sa-kpi-card,
+  .sa-speed-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .sa-speed-root {
+    gap: var(--z-space-4);
+  }
+  .sa-speed-kpi-grid,
+  .sa-speed-card-grid {
+    display: grid;
+    gap: var(--z-space-3);
+  }
+  .sa-speed-kpi-grid {
+    grid-template-columns: minmax(240px, 0.9fr) minmax(360px, 1.55fr) minmax(280px, 1.1fr);
+  }
+  .sa-speed-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+  .sa-kpi-card {
+    justify-content: space-between;
+    padding: var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--z-brand-primary) 6%, transparent);
+  }
+  .sa-kpi-card .outline {
+    min-height: 30px;
+    padding: 0 var(--z-space-3);
+  }
+  .sa-kpi-title,
+  .sa-speed-group-header h3 {
+    font-weight: 600;
+  }
+  .sa-kpi-title {
+    color: var(--z-text-2);
+    font-size: var(--z-type-control);
+  }
+  .sa-kpi-hero-val {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--z-brand-primary);
+  }
+  .sa-speed-card {
+    width: 100%;
+    height: auto;
+    padding: var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    align-items: stretch;
+    justify-content: flex-start;
+    color: var(--z-text-1);
+    text-align: left;
+    white-space: normal;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+  .sa-speed-card-sub {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .sa-kpi-hero-val,
+  .sa-speed-card-val {
+    font-variant-numeric: tabular-nums;
+  }
+  .sa-scatter-bar-btn {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 68px;
+    align-items: center;
+    gap: var(--z-space-2);
+    width: 100%;
+    height: auto;
+    padding: 2px 0;
+    border: none;
+    background: transparent;
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: 1.35;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
+  }
+  .sa-scatter-bar-btn:hover {
+    color: var(--z-brand-primary);
+  }
+  .sa-bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--z-bg-hover);
+    overflow: hidden;
+  }
+  .sa-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--z-brand-primary), var(--z-brand-accent));
+  }
+  .sa-speed-filter-bar {
+    padding: var(--z-space-3) var(--z-space-5);
+  }
+  .sa-speed-card-top,
+  .sa-speed-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .sa-speed-group-header {
+    flex-wrap: wrap;
+    gap: var(--z-space-3);
+    margin-bottom: var(--z-space-3);
+  }
+  .sa-speed-card:hover {
+    border-color: var(--z-brand-primary);
+    background: var(--z-bg-hover);
+  }
+  .sa-speed-card--incomplete {
+    border-style: dashed;
+    background: var(--z-bg-recessed);
+  }
+  .sa-speed-card-name {
+    flex: 1 1 auto;
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+  .sa-speed-card-sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .sa-speed-card-val {
+    font-size: var(--z-type-section);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--z-brand-primary);
+  }
+  @media (max-width: 1180px) {
+    .sa-speed-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sa-kpi-card--headtail {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+  }
+  @media (max-width: 680px) {
+    .sa-speed-kpi-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sa-kpi-card--headtail {
+      order: 0;
+    }
+  }
+}

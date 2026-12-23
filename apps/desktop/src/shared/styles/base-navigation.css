@@ -1,0 +1,123 @@
+/* 客户端界面应用外壳与侧栏导航基础样式（对齐 Design System 2.0 语义令牌）。 */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  :root {
+    font-family: var(--z-font-sans);
+    color: var(--z-text-1);
+    background: var(--z-bg-canvas);
+    font-synthesis: none;
+  }
+  body {
+    margin: 0;
+    /* 最窄窗口的垂直滚动条占用宽度时，页面仍应收缩到实际内容宽度。 */
+    min-width: min(600px, 100%);
+  }
+  .app-shell {
+    --sidebar-width: 216px;
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    background-color: var(--z-bg-canvas);
+    background-image: var(--z-bg-aura);
+    color: var(--z-text-1);
+  }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex: 0 0 var(--sidebar-width);
+    width: var(--sidebar-width);
+    background: var(--z-bg-shell);
+    color: var(--z-text-1);
+    display: flex;
+    flex-direction: column;
+    z-index: var(--z-idx-sidebar);
+    border-right: 1px solid var(--z-border-subtle);
+    transition:
+      width var(--z-dur-normal) var(--z-ease-standard),
+      flex-basis var(--z-dur-normal) var(--z-ease-standard);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 12px 12px 12px 14px;
+    border-bottom: 1px solid var(--z-border-subtle);
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-content: center;
+    flex-shrink: 0;
+  }
+  .brand strong {
+    display: block;
+    font-family: var(--z-font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: var(--z-text-1);
+    white-space: nowrap;
+  }
+  .brand small {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--z-text-3);
+  }
+  .sidebar nav {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 8px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nav-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+  }
+  .navigation-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .placeholder-symbol .navigation-icon {
+    width: 42px;
+    height: 42px;
+  }
+  .sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--z-border-subtle);
+    padding: 10px 12px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .sidebar[data-collapsed='true'] {
+    flex-basis: 68px;
+    width: 68px;
+  }
+  .sidebar[data-collapsed='true'] .brand,
+  .sidebar[data-collapsed='true'] .sidebar-footer {
+    justify-content: center;
+    padding-inline: 8px;
+  }
+  .sidebar[data-collapsed='true'] .brand-copy,
+  .sidebar[data-collapsed='true'] .sidebar-footer-copy {
+    display: none;
+  }
+}

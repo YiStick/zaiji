@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "2653",
+    "hero": "茨木童子",
+    "skillName": "地狱之手",
+    "screenshot": "ssr茨木童子.png",
+    "indexHash": "b2296a73c5efd697e875941230503416",
+    "package": "icon2.wpk",
+    "sha256": "db75d339d2f1dad9e53d1344d31435a81596329b5777da81b72a2eeca882427f",
+    "local": "/assets/skills/game-db75d339d2f1dad9e53d1344d31435a81596329b5777da81b72a2eeca882427f.png"
+  },
+  {
+    "skillId": "2831",
+    "hero": "荒",
+    "skillName": "星轨",
+    "screenshot": "ssr荒.png",
+    "indexHash": "ad30ab9b8626bd4acca5cd58d7039d2c",
+    "package": "icon2.wpk",
+    "sha256": "3c7e75c30a224c3716e0d27ff594429fc281269c53448ee4cf0bf714707fe6a0",
+    "local": "/assets/skills/game-3c7e75c30a224c3716e0d27ff594429fc281269c53448ee4cf0bf714707fe6a0.png"
+  },
+  {
+    "skillId": "2832",
+    "hero": "荒",
+    "skillName": "星辰之境",
+    "screenshot": "ssr荒.png",
+    "indexHash": "3b7f3c1da38d24fdca6f3218f5ea9179",
+    "package": "icon2.wpk",
+    "sha256": "91c7df6ae10f2d444f5d76a4edf5fd87ee9587c2cc01b50cef18e6fa81a8f8ea",
+    "local": "/assets/skills/game-91c7df6ae10f2d444f5d76a4edf5fd87ee9587c2cc01b50cef18e6fa81a8f8ea.png"
+  },
+  {
+    "skillId": "2833",
+    "hero": "荒",
+    "skillName": "天罚·星",
+    "screenshot": "ssr荒.png",
+    "indexHash": "f2a118cf57e305819ec636348405e0a3",
+    "package": "icon2.wpk",
+    "sha256": "f436fcc1a53f845c4a20dd869c8616f0f3533b3dc2822ca1850ba6aedef7d250",
+    "local": "/assets/skills/game-f436fcc1a53f845c4a20dd869c8616f0f3533b3dc2822ca1850ba6aedef7d250.png"
+  },
+  {
+    "skillId": "2481",
+    "hero": "荒川之主",
+    "skillName": "游鱼",
+    "screenshot": "ssr荒川之主.png",
+    "indexHash": "6076875f417a9d25b0457a33bdd5a00c",
+    "package": "icon2.wpk",
+    "sha256": "efde976669a3afa700d818c12119b8343dd2929c8d447eadc04d38e92628e64c",
+    "local": "/assets/skills/game-efde976669a3afa700d818c12119b8343dd2929c8d447eadc04d38e92628e64c.png"
+  },
+  {
+    "skillId": "2482",
+    "hero": "荒川之主",
+    "skillName": "逐流",
+    "screenshot": "ssr荒川之主.png",
+    "indexHash": "4cfcd632440832025bb5d3849fc15156",
+    "package": "icon2.wpk",
+    "sha256": "755bd602b86d347df8092b13ef48ab10b3d9ad91f7539d4f596991dd891af396",
+    "local": "/assets/skills/game-755bd602b86d347df8092b13ef48ab10b3d9ad91f7539d4f596991dd891af396.png"
+  },
+  {
+    "skillId": "2483",
+    "hero": "荒川之主",
+    "skillName": "吞噬",
+    "screenshot": "ssr荒川之主.png",
+    "indexHash": "df6b0f11a2b28e9eba8f7b5e7e9e2bc0",
+    "package": "icon2.wpk",
+    "sha256": "50763b72a4abf6bb783836bc4a4e2785c069c7d4d9d537dad47729135c63bdb3",
+    "local": "/assets/skills/game-50763b72a4abf6bb783836bc4a4e2785c069c7d4d9d537dad47729135c63bdb3.png"
+  },
+  {
+    "skillId": "5851",
+    "hero": "荒骷髅",
+    "skillName": "骸袭",
+    "screenshot": "ssr荒骷髅.png",
+    "indexHash": "5471d15722cd73789d488f9b4b6eee4b",
+    "package": "icon2.wpk",
+    "sha256": "8335e45b77f1c8d440a0e632eb53849804a2706a103f6ab4e7da029b87fa0dca",
+    "local": "/assets/skills/game-8335e45b77f1c8d440a0e632eb53849804a2706a103f6ab4e7da029b87fa0dca.png"
+  },
+  {
+    "skillId": "5852",
+    "hero": "荒骷髅",
+    "skillName": "花吻烈魂",
+    "screenshot": "ssr荒骷髅.png",
+    "indexHash": "de99850f07996af363df0a478c24171a",
+    "package": "icon2.wpk",
+    "sha256": "9fe96891009432c310e033b9b4a01afc43a7718257d5586b6fa9d51728325fb8",
+    "local": "/assets/skills/game-9fe96891009432c310e033b9b4a01afc43a7718257d5586b6fa9d51728325fb8.png"
+  },
+  {
+    "skillId": "5853",
+    "hero": "荒骷髅",
+    "skillName": "黄泉战旗",
+    "screenshot": "ssr荒骷髅.png",
+    "indexHash": "804087b60805e5d99d554c2a93fc3437",
+    "package": "icon2.wpk",
+    "sha256": "18601908926c81c4da29ee4c499dfc0260f4f3f69c5965f1600bf2feeeb783d7",
+    "local": "/assets/skills/game-18601908926c81c4da29ee4c499dfc0260f4f3f69c5965f1600bf2feeeb783d7.png"
+  },
+  {
+    "skillId": "5971",
+    "hero": "葛叶",
+    "skillName": "狐言",
+    "screenshot": "ssr葛叶.png",
+    "indexHash": "dc0bc8ef119aca25d82079bb452e8cf9",
+    "package": "icon2.wpk",
+    "sha256": "8892c08ffa82e6adcde918dfc27c82dcb362c5faf9dd50f880c5b2b7cf83bf5e",
+    "local": "/assets/skills/game-8892c08ffa82e6adcde918dfc27c82dcb362c5faf9dd50f880c5b2b7cf83bf5e.png"
+  },
+  {
+    "skillId": "5972",
+    "hero": "葛叶",
+    "skillName": "渡灵",
+    "screenshot": "ssr葛叶.png",
+    "indexHash": "1dfd5dc8471c6856d3445aefd5e4efcf",
+    "package": "icon2.wpk",
+    "sha256": "46f0a8dc5ba22d512521fbf1d8ff366f19fbbfc55e1b4527e56b38f4db75b9c9",
+    "local": "/assets/skills/game-46f0a8dc5ba22d512521fbf1d8ff366f19fbbfc55e1b4527e56b38f4db75b9c9.png"
+  },
+  {
+    "skillId": "5973",
+    "hero": "葛叶",
+    "skillName": "狐影阵",
+    "screenshot": "ssr葛叶.png",
+    "indexHash": "d3dce989eeeef014b06e67560d393518",
+    "package": "icon2.wpk",
+    "sha256": "6e3583ec8195555284bb063de9a730d687aa5ae4f57dce38b12252b320f23a21",
+    "local": "/assets/skills/game-6e3583ec8195555284bb063de9a730d687aa5ae4f57dce38b12252b320f23a21.png"
+  },
+  {
+    "skillId": "3991",
+    "hero": "言灵",
+    "skillName": "言动",
+    "screenshot": "ssr言灵.png",
+    "indexHash": "fe0e7b4ca5af25f0d468cb184328c770",
+    "package": "icon2.wpk",
+    "sha256": "2974988d2f9825746d2e4ee7fd7cf18735ce741294b517778aaba062b7607379",
+    "local": "/assets/skills/game-2974988d2f9825746d2e4ee7fd7cf18735ce741294b517778aaba062b7607379.png"
+  },
+  {
+    "skillId": "3992",
+    "hero": "言灵",
+    "skillName": "语罪",
+    "screenshot": "ssr言灵.png",
+    "indexHash": "c8517667aa957fd9b068da914dad2bcd",
+    "package": "icon2.wpk",
+    "sha256": "1186a4d12582ae6e14e7127aee982156399f04f601c78d57620f5f3dc89b812d",
+    "local": "/assets/skills/game-1186a4d12582ae6e14e7127aee982156399f04f601c78d57620f5f3dc89b812d.png"
+  },
+  {
+    "skillId": "3993",
+    "hero": "言灵",
+    "skillName": "真言奥秘",
+    "screenshot": "ssr言灵.png",
+    "indexHash": "e6446954df86eeedb9e69b48a646e0b3",
+    "package": "icon2.wpk",
+    "sha256": "e44ee146ea8f87ef425fc82e2acd89ca95ac795a7f38790e861906d983d40afc",
+    "local": "/assets/skills/game-e44ee146ea8f87ef425fc82e2acd89ca95ac795a7f38790e861906d983d40afc.png"
+  },
+  {
+    "skillId": "2801",
+    "hero": "辉夜姬",
+    "skillName": "蓬莱玉枝",
+    "screenshot": "ssr辉夜姬.png",
+    "indexHash": "521162a51503625785e83ffe9b0f5e67",
+    "package": "icon2.wpk",
+    "sha256": "72b74ec6b94bde3ac11e5b9657c5585f947bcaa09ffb574f9bd265c64cabbc57",
+    "local": "/assets/skills/game-72b74ec6b94bde3ac11e5b9657c5585f947bcaa09ffb574f9bd265c64cabbc57.png"
+  }
+]

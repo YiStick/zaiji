@@ -1,0 +1,114 @@
+/* 单窗弹框将账号与窗口参数集中排放。 */
+@layer features {
+  .multi-window-settings .detail-dialog-body {
+    display: grid;
+    gap: var(--z-space-4);
+  }
+
+  .multi-window-settings .multi-account-binding {
+    margin: 0;
+    padding-block-end: var(--z-space-4);
+    border-block-end: 1px solid var(--z-border-default);
+  }
+
+  .multi-card-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--z-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .multi-title {
+    grid-column: 1 / -1;
+  }
+
+  .multi-geometry-heading {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-1);
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
+  .multi-title-note {
+    display: block;
+    margin-block-start: var(--z-space-1);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-body);
+  }
+
+  .multi-window-settings :is(.multi-size-note, .multi-account-result) {
+    margin: 0;
+  }
+
+  .multi-window-settings .multi-account-result[role='alert'] {
+    color: var(--z-danger-fg);
+  }
+
+  /* 删除入口固定在卡片右上角，禁用状态也能通过包裹层显示原因。 */
+
+  .multi-delete-control {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+  }
+
+  .multi-panel .multi-delete {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    min-height: 30px;
+    padding: 0;
+    color: var(--z-text-2);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+  }
+
+  .multi-panel .multi-delete:hover:enabled {
+    color: var(--z-danger-fg);
+    background: color-mix(in srgb, var(--z-danger-fg) 10%, var(--z-bg-surface));
+    border-color: color-mix(in srgb, var(--z-danger-fg) 45%, var(--z-bg-surface));
+  }
+
+  .multi-delete:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+
+  .multi-delete:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .multi-delete-tooltip {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: var(--z-idx-sticky);
+    padding: 6px 9px;
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--z-text-1) 12%, transparent);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: nowrap;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .multi-delete-control:is(:hover, :focus-within) .multi-delete-tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+}

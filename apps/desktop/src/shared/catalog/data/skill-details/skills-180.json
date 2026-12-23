@@ -1,0 +1,144 @@
+[
+  {
+    "heroId": "302",
+    "awakened": false,
+    "id": "3022",
+    "name": "丝缕相连",
+    "type": "主动",
+    "icon": "/assets/skills/capture-e93614f90a82175a4ef1993e2764ce7eaf7ba8a839563a0b2762b03180bd8949.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "继承生命值增至60%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "概率增至50%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "继承防御值增至80%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "概率增至60%"
+      }
+    ],
+    "effects": {
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "召唤针线连接敌方目标及另一名随机敌方，当其中一名敌方受到除霜冻与放逐以外的控制效果，另一名敌方有40%概率被附加同样效果，且不触发其御魂及被动。\n针线继承目标50%生命（不超过小袖之手生命上限300%）、70%防御。"
+  },
+  {
+    "heroId": "302",
+    "awakened": false,
+    "id": "3023",
+    "name": "穿针引线",
+    "type": "主动",
+    "icon": "/assets/skills/capture-b16e0606b15d7d9aef38696069f336e1bf5188a02f819fbca64b282cc8675c4f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至125%，对针线连接的敌方的伤害提升30%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "操纵针线攻击敌方全体，造成攻击100%伤害，每攻击1个针线连接的单位，返还1点鬼火；最后对敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "302",
+    "awakened": true,
+    "id": "3021",
+    "name": "绵里藏针",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-00ab2b860d9df535fc2671d052ce3d84a891bc4700d6695bb5f632e8588e1829.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "操控针线穿过敌方目标，造成攻击100%伤害。"
+  }
+]

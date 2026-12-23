@@ -1,0 +1,133 @@
+[
+  {
+    "heroId": "574",
+    "awakened": true,
+    "id": "5741",
+    "name": "天心斩",
+    "type": "普攻",
+    "icon": "/assets/skills/game-f73d4a1f808a56ec083f5ec7ab9a0d8f0ee92e31566d5e7dbfaf12966a4b61e7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:5744:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:5744:2"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:5744:3"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:5744:4"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:5744:5"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "official-skill:0:5744": {
+        "name": "雀灵·天心斩",
+        "description": "与雀联手施放强力斩击，攻击敌方目标5次，每次造成攻击60%伤害。技能等级随『天心斩』技能强化。",
+        "upgrades": {
+          "2": "伤害增加至65%",
+          "3": "伤害增加至70%",
+          "4": "伤害增加至75%",
+          "5": "伤害增加至80%"
+        }
+      }
+    },
+    "baseDescription": "袭出飞刃攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "574",
+    "awakened": true,
+    "id": "5742",
+    "name": "残心·雀守",
+    "type": "被动",
+    "icon": "/assets/skills/game-0bed5b04d40e1065d7ad443ded361c14731d8991c8dd40d64c039695963a72df.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5742:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5742:1"
+        ],
+        "upgrade": "自身普攻携带雀之印的目标时，提升阴阳师10%行动条"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5742:1"
+        ],
+        "upgrade": "自身普攻携带雀之印的目标时，提升阴阳师20%攻击（至多叠加3次）"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5742:1"
+        ],
+        "upgrade": "自身普攻携带雀之印的目标时，提升阴阳师20%效果命中（至多叠加3次，对御灵不生效）"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5742:1"
+        ],
+        "upgrade": "阴阳师对携带雀之印目标造成伤害时，心友犬神使用普攻进行助战"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5742:1": {
+        "description": "被心友犬神、阴阳师普攻时增加1层，上限5层。叠至满层时，心友犬神立即消耗全部层数施放强化普攻『雀灵·天心斩』。",
+        "name": "雀之印",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。普攻时为敌方目标施加雀之印。切换普攻目标时，雀之印随之转移。携带者阵亡时，雀之印将转移给生命比例最低的其他敌方目标。"
+  }
+]

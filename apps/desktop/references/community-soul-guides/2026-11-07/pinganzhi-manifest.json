@@ -1,0 +1,58 @@
+{
+  "source": "本机平安志系统内置规则，只读导出，不含账号和激活记录",
+  "checked": "2026-11-07",
+  "standards": [
+    {
+      "file": "pinganzhi-effective.json",
+      "title": "有效属性方案（草案）",
+      "rules": 529,
+      "status": "draft",
+      "sha256": "5d85d238153fd841a6f34ee444c56cb6fa8d1f1595a4372989494144750aaba9",
+      "stages": {
+        "admission": 529
+      },
+      "levels": {
+        "[]": 529
+      }
+    },
+    {
+      "file": "pinganzhi-low.json",
+      "title": "低练度标准",
+      "rules": 28,
+      "status": "draft",
+      "sha256": "d1040393aa5b5c3faf4aefe53150f9076caeaa7f53f1bb2fae925c85d76bde9b",
+      "stages": {
+        "admission": 28
+      },
+      "levels": {
+        "[0, 1, 2]": 28
+      }
+    },
+    {
+      "file": "pinganzhi-mid.json",
+      "title": "中练度标准",
+      "rules": 28,
+      "status": "draft",
+      "sha256": "9a187f9fc6bdc9ce6b8099bf8bd158d8e35b7178a11abcd96665fda8f76130ff",
+      "stages": {
+        "admission": 28
+      },
+      "levels": {
+        "[0, 1, 2]": 28
+      }
+    },
+    {
+      "file": "pinganzhi-high.json",
+      "title": "高练度标准",
+      "rules": 28,
+      "status": "draft",
+      "sha256": "e448a22c38cd8ebf6c8123fb631fb941c96d5d9258b5db2378174deed2891e7b",
+      "stages": {
+        "admission": 28
+      },
+      "levels": {
+        "[0, 1, 2]": 28
+      }
+    }
+  ]
+}

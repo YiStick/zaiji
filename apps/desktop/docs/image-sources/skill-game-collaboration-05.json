@@ -1,0 +1,35 @@
+[
+  {
+    "heroId": "310",
+    "skillId": "3101",
+    "skillName": "兔狱卒·叱责",
+    "page": "https://www.9game.cn/yys/9707424.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240118/10/10/b6f26324a4284eea118e9fedad6d1f93.jpg",
+    "sha256": "df483600f190184b0fa6c8e93c29e0b52d5ece3e4884be0a7188bf56433c2e9f",
+    "local": "/assets/skills/game-df483600f190184b0fa6c8e93c29e0b52d5ece3e4884be0a7188bf56433c2e9f.png",
+    "indexHash": "d8a62f9c109ed06528c2e1577a5241e4",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "310",
+    "skillId": "3102",
+    "skillName": "兔狱卒·坚毅",
+    "page": "https://www.9game.cn/yys/9707424.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240118/10/26/ab66510562163639648a54c3d3710a1c.jpg",
+    "sha256": "09644bc89c70da748f4e34d056dbd8b73559380c5687a2f8f745c0a51f8e18dd",
+    "local": "/assets/skills/game-09644bc89c70da748f4e34d056dbd8b73559380c5687a2f8f745c0a51f8e18dd.png",
+    "indexHash": "aa3eabe2794269b70317c24dc2b409f2",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "310",
+    "skillId": "3103",
+    "skillName": "蜜桃·地狱偶像",
+    "page": "https://www.9game.cn/yys/9707424.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240118/4/4/cb4f85e7aa715468b86ff86a5e583d49.jpg",
+    "sha256": "a52f4f58bb43b1872ca9391df76a2ba8642364005be8b28c80d0b40a1a2cbc51",
+    "local": "/assets/skills/game-a52f4f58bb43b1872ca9391df76a2ba8642364005be8b28c80d0b40a1a2cbc51.png",
+    "indexHash": "fbb830a5a7d5be6ab27ebbe5f0146600",
+    "package": "icon2.wpk"
+  }
+]

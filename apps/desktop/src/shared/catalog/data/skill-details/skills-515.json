@@ -1,0 +1,130 @@
+[
+  {
+    "heroId": "611",
+    "awakened": false,
+    "id": "6111",
+    "name": "劲羽",
+    "type": "普攻",
+    "icon": "/assets/skills/c719039f18ad633debefdb0843061ad990e51b12f8859f86eea432762db0cc13.webp",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用钢铁般的羽翼突破所有障碍，造成攻击100%的伤害。"
+  },
+  {
+    "heroId": "611",
+    "awakened": false,
+    "id": "6112",
+    "name": "心羽之佑",
+    "type": "主动",
+    "icon": "/assets/skills/220c9eec94dbc1b16cae7bcb553bb0f7a4ab22d4626f997e6a433f25a5365cd1.webp",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6112:1",
+          "tips:20:1",
+          "tips:3:1"
+        ],
+        "upgrade": "控制效果"
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6112:1",
+          "tips:20:1"
+        ],
+        "upgrade": "每获得1层心羽，提升10点速度（至多提升100点）"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6112:1",
+          "tips:20:1"
+        ],
+        "upgrade": "每获得1层心羽，提升10%攻击（至多提升100%）"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6112:1",
+          "tips:20:1",
+          "tips:3:1"
+        ],
+        "upgrade": "受到控制效果时，获得2层心羽（自身回合开始前限1次）"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6112:1",
+          "tips:20:1",
+          "tips:3:1"
+        ],
+        "upgrade": "敌方行动条提升时，获得1层心羽（自身回合开始前限1次）"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:6112:1": {
+        "description": "上限5层，到达上限时移除所有层数并对血量最少的敌方无消耗施放「万风钧落」（自身回合开始前限1次）。",
+        "name": "心羽",
+        "references": []
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果，飞驰于赛道之上，自身行动条无法被锁定。行动条每提升或被击退30%，获得1层心羽。受到行动条击退效果时，速度提升50%，持续2回合。\n【施放】自身行动条提升30%，获得50%减伤1回合，并恢复30%已损失生命。"
+  }
+]

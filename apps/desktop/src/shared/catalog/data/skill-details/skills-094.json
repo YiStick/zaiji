@@ -1,0 +1,150 @@
+[
+  {
+    "heroId": "258",
+    "awakened": true,
+    "id": "2582",
+    "name": "怒目",
+    "type": "被动",
+    "icon": "/assets/skills/game-416b44d0e98b7e41d9fedeba41bd327af419489d60ca9a49345ad3a9778ad2af.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2582:1",
+          "buff:2583:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2582:1",
+          "buff:2583:1"
+        ],
+        "upgrade": "降低防御、降低攻击，均增至12%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2582:1",
+          "buff:2583:1"
+        ],
+        "upgrade": "降低防御、降低攻击，均增至14%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2582:1",
+          "buff:2583:1"
+        ],
+        "upgrade": "降低防御、降低攻击，均增至16%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2582:1",
+          "buff:2583:1"
+        ],
+        "upgrade": "雷神对攻击低于自身的敌方进行攻击时，击退8%行动条；风神对防御低于自身的敌方触发间接伤害后，增加自身8%行动条"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2582:1": {
+        "description": "降低10%防御。",
+        "name": "雷之怒目",
+        "references": []
+      },
+      "buff:2583:1": {
+        "description": "降低10%攻击。",
+        "name": "风之怒目",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击时，雷神有100%基础概率为目标附加雷之怒目、风神有100%基础概率附加风之怒目，持续2回合。"
+  },
+  {
+    "heroId": "258",
+    "awakened": true,
+    "id": "2583",
+    "name": "神罪连击",
+    "type": "主动",
+    "icon": "/assets/skills/game-e7dfc3f08a40beb8577fe0155669b1d3ab64638c5922bc950814d4e6e5b6f60e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:2585:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:2585:1",
+          "tips:5:1"
+        ],
+        "upgrade": "雷神伤害增至47%；风神伤害增至12%，间接伤害增至59%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:2585:1",
+          "tips:5:1"
+        ],
+        "upgrade": "雷神伤害增至49%；风神伤害增至13%，间接伤害增至61%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:2585:1",
+          "tips:5:1"
+        ],
+        "upgrade": "雷神伤害增至51%；风神伤害增至14%，间接伤害增至64%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:2585:1",
+          "tips:5:1"
+        ],
+        "upgrade": "雷神伤害增至55%；风神伤害增至15%，间接伤害增至69%"
+      }
+    ],
+    "effects": {
+      "buff:2585:1": {
+        "description": "回合后造成间接伤害。",
+        "name": "风袭状态",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "跳入敌阵，每次随机一面攻击敌方全体3次，雷神造成攻击44%伤害；风神造成攻击11%伤害并附加风袭状态，造成攻击55%间接伤害，持续1回合。"
+  }
+]

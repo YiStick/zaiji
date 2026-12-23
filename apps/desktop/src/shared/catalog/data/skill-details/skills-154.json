@@ -1,0 +1,80 @@
+[
+  {
+    "heroId": "289",
+    "awakened": true,
+    "id": "2892",
+    "name": "治愈",
+    "type": "被动",
+    "icon": "/assets/skills/capture-1c4a8200a6eb02a620311067d6ece7b5f3eecff2ee102f54564de065fbdb81b3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:12:1",
+          "buff:2892:1",
+          "tips:7:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:12:1",
+          "buff:2892:1",
+          "tips:7:1"
+        ],
+        "upgrade": "胡萝卜提升效果抵抗，增至30%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:12:1",
+          "buff:2892:1",
+          "tips:7:1"
+        ],
+        "upgrade": "触发概率增至50%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:12:1",
+          "buff:2892:1",
+          "tips:7:1"
+        ],
+        "upgrade": "胡萝卜提升效果抵抗，增至40%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:12:1",
+          "buff:2892:1",
+          "tips:7:1"
+        ],
+        "upgrade": "触发概率增至60%"
+      }
+    ],
+    "effects": {
+      "tips:12:1": {
+        "description": "伤害类型的一种，不会暴击，不触发御魂「薙魂」。由某些式神的技能转化出现，例如式神椒图的『涓流』技能。",
+        "name": "传导伤害",
+        "references": []
+      },
+      "buff:2892:1": {
+        "description": "每层提升20%效果抵抗。",
+        "name": "胡萝卜",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "受到非传导伤害时，有40%概率获得1层胡萝卜，上限4层。单次攻击内最多触发1次。\n回合开始时，获得2层胡萝卜。\n先机：获得1层胡萝卜。"
+  }
+]

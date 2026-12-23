@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-242",
+    "question": "一目连呱把谁当做妹妹来照顾？",
+    "answer": "妖刀姬呱",
+    "options": [
+      "妖刀姬呱",
+      "花鸟卷呱",
+      "辉夜姬呱",
+      "彼岸花呱"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-243",
+    "question": "以下呱太中，因平衡感极差而常常摔下木轮车的是？",
+    "answer": "阎魔呱",
+    "options": [
+      "阎魔呱",
+      "彼岸花呱",
+      "荒呱",
+      "辉夜姬呱"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-244",
+    "question": "传记中，捉弄大天狗呱，让他往两颊上抹淤泥的是？",
+    "answer": "辉夜姬呱",
+    "options": [
+      "辉夜姬呱",
+      "阎魔呱",
+      "彼岸花呱",
+      "花鸟卷呱"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-245",
+    "question": "「粉色头发的毒舌女孩」指的是？",
+    "answer": "觉",
+    "options": [
+      "觉",
+      "萤草",
+      "金鱼姬",
+      "鲤鱼精"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-246",
+    "question": "「拿着大人偶的女孩」指的是？",
+    "answer": "傀儡师",
+    "options": [
+      "傀儡师",
+      "觉",
+      "童女",
+      "跳跳妹妹"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-247",
+    "question": "「穿着僧袍的鼠妖」指的是？",
+    "answer": "铁鼠",
+    "options": [
+      "铁鼠",
+      "青坊主",
+      "书翁",
+      "海坊主"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-248",
+    "question": "以下式神中，喜欢摇着手鼓跳舞的是？",
+    "answer": "蝴蝶精",
+    "options": [
+      "蝴蝶精",
+      "鲤鱼精",
+      "萤草",
+      "山兔"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-249",
+    "question": "以下式神中，手上提着灯的是？",
+    "answer": "提灯小僧",
+    "options": [
+      "提灯小僧",
+      "灯笼鬼",
+      "山童",
+      "独眼小僧"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-250",
+    "question": "以下式神中，手上提着灯的是？",
+    "answer": "兔丸",
+    "options": [
+      "兔丸",
+      "灯笼鬼",
+      "河童",
+      "雨女"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-251",
+    "question": "传记中，饿鬼每天吃什么？",
+    "answer": "地瓜",
+    "options": [
+      "地瓜",
+      "树皮",
+      "树根",
+      "饭团"
+    ],
+    "correctIndex": 0
+  }
+]

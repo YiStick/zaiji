@@ -1,0 +1,172 @@
+[
+  {
+    "heroId": "398",
+    "awakened": true,
+    "id": "3983",
+    "name": "惧刃之风",
+    "type": "主动",
+    "icon": "/assets/skills/capture-42924d0cd268db06200f0da5d08773e8fd8348971e611c51a0eb3cad96f0e591.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "buff:3981:1",
+          "skill:3984:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "buff:3981:1",
+          "skill:3984:1"
+        ],
+        "upgrade": "沉默基础概率提升至11%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "buff:3981:1",
+          "skill:3984:1"
+        ],
+        "upgrade": "沉默基础概率提升至12%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "buff:3981:1",
+          "skill:3984:1"
+        ],
+        "upgrade": "沉默基础概率提升至13%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "buff:3981:1",
+          "skill:3984:1"
+        ],
+        "upgrade": "沉默基础概率提升至15%，敌方目标每有1层恐惧，基础概率提升5%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:104:1": {
+        "description": "无法施放技能。",
+        "name": "沉默",
+        "references": []
+      },
+      "buff:3981:1": {
+        "description": "对怪物无效，上限8层。携带者普攻友方目标时，增加2层；普攻敌方目标时，减少1层。回合开始时，携带者有15%×当前层数的基础概率沉默1个回合。",
+        "name": "恐惧",
+        "references": []
+      },
+      "tips:103:1": {
+        "description": "被混乱的敌方在行动时，强制使用普攻攻击场上随机目标。",
+        "name": "混乱",
+        "references": []
+      },
+      "tips:10:1": {
+        "description": "被邀战的友方，将使用普攻攻击同个敌方目标。",
+        "name": "邀战",
+        "references": []
+      },
+      "official-skill:0:3984": {
+        "name": "惧意蔓延",
+        "description": "在惧意中失序。消耗3层恐惧，有60%基础概率使敌方全体混乱，持续1回合，并邀战所有友方式神攻击恐惧目标。\n当敌方目标恐惧层数不足6层，将技能替换为「惧刃之风」。",
+        "upgrades": {}
+      },
+      "skill:3983:1": {
+        "description": "恐惧掀起暴风，有10%基础概率使敌方全体沉默，持续1回合。敌方目标每有1层恐惧，基础概率提升3%。\n当敌方目标恐惧满6层时，将技能替换为「惧意蔓延」。",
+        "name": "惧刃之风",
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "buff:3981:1",
+          "skill:3984:1"
+        ],
+        "upgrades": {
+          "2": "沉默基础概率提升至11%",
+          "3": "沉默基础概率提升至12%",
+          "4": "沉默基础概率提升至13%",
+          "5": "沉默基础概率提升至15%，敌方目标每有1层恐惧，基础概率提升5%"
+        }
+      }
+    },
+    "baseDescription": "恐惧掀起暴风，有10%基础概率使敌方全体沉默，持续1回合。敌方目标每有1层恐惧，基础概率提升3%。\n当敌方目标恐惧满6层时，将技能替换为「惧意蔓延」。"
+  },
+  {
+    "heroId": "399",
+    "awakened": false,
+    "id": "3991",
+    "name": "言动",
+    "type": "普攻",
+    "icon": "/assets/skills/game-2974988d2f9825746d2e4ee7fd7cf18735ce741294b517778aaba062b7607379.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": "伤害提升至125%，有20%基础概率沉默敌方目标，持续1个回合"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:104:1": {
+        "description": "无法施放技能。",
+        "name": "沉默",
+        "references": []
+      }
+    },
+    "baseDescription": "心本无形，言现善恶，以言中所蕴含的力量攻击敌方目标，造成攻击100%伤害。"
+  }
+]

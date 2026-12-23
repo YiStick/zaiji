@@ -1,0 +1,158 @@
+[
+  {
+    "heroId": "310",
+    "awakened": true,
+    "id": "3102",
+    "name": "兔狱卒·坚毅",
+    "type": "被动",
+    "icon": "/assets/skills/game-09644bc89c70da748f4e34d056dbd8b73559380c5687a2f8f745c0a51f8e18dd.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      }
+    ],
+    "effects": {},
+    "baseDescription": "受到伤害时，有30%概率使该次伤害降低50%。"
+  },
+  {
+    "heroId": "311",
+    "awakened": false,
+    "id": "3111",
+    "name": "注灵",
+    "type": "普攻",
+    "icon": "/assets/skills/game-679fc41b7361a9e7cc473ec22414e90cda7078db4eab5580e3ec8a251c216588.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3111:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3111:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3111:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3111:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3111:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至125%"
+      }
+    ],
+    "effects": {
+      "buff:3111:1": {
+        "description": "面灵气的白色面具，回合开始前造成间接伤害。",
+        "name": "无面",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "为敌方目标附加无面，造成攻击100%间接伤害，持续1回合。"
+  },
+  {
+    "heroId": "311",
+    "awakened": false,
+    "id": "3112",
+    "name": "轮回之面",
+    "type": "被动",
+    "icon": "/assets/skills/game-4f2d066e83346c275b3a9b465b711c0b9dabbd6b3510914b9af58d02916c736b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3114:1",
+          "buff:3113:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3114:1",
+          "buff:3113:1"
+        ],
+        "upgrade": "恶面提升速度增至15点"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3114:1",
+          "buff:3113:1"
+        ],
+        "upgrade": "善面提升效果抵抗增至20%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3114:1",
+          "buff:3113:1"
+        ],
+        "upgrade": "恶面提升速度增至20点"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3114:1",
+          "buff:3113:1"
+        ],
+        "upgrade": "善面增加行动条增至10%"
+      }
+    ],
+    "effects": {
+      "buff:3114:1": {
+        "description": "面灵气的黑色面具，由『禁断之面』所产生，附加于敌方，可以叠加。",
+        "name": "恶面",
+        "references": []
+      },
+      "buff:3113:1": {
+        "description": "面灵气的红色面具，由『禁断之面』所产生，附加于友方，不可叠加。",
+        "name": "善面",
+        "references": []
+      }
+    },
+    "baseDescription": "场上每层恶面使自身提升10点速度、10%伤害，每层善面提升10%效果抵抗、10%减伤。\n善面在友方行动后，为其增加5%行动条，后转化为恶面附加至随机敌方目标（没有恶面优先，再是生命比例较低优先）。"
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "heroId": "349",
+    "awakened": true,
+    "id": "3493",
+    "name": "风车·雷火弹",
+    "type": "主动",
+    "icon": "/assets/skills/capture-2bc2e4f198adf1bc562a554355bf3a50bb5e800a0f847a5a16d7954ea5d80170.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3495:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3495:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3495:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3495:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3495:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增加至350%"
+      }
+    ],
+    "effects": {
+      "buff:3495:1": {
+        "description": "爆炸后造成间接伤害，引爆后移除。每次引爆后，风狸从「欺软怕硬」中获得的忽略防御能力都将提升50点，上限300点。",
+        "name": "雷火弹",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "灵活使用巨大的手里剑，对敌方目标造成攻击100%伤害，引爆其余雷火弹，造成攻击175%间接伤害，并对目标附加雷火弹。"
+  },
+  {
+    "heroId": "350",
+    "awakened": false,
+    "id": "3501",
+    "name": "蝎刺",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-65cd4f509b55cfaea3faa47a0fa5ec51ebf1679207d7772b62f6e74076d677c8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至52%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至54%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至56%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至60%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "快速地闪到敌人面前，用蝎尾和双钳攻击敌方2次，每次造成攻击50%伤害。"
+  }
+]

@@ -1,0 +1,17 @@
+/* 阵容推荐目录页 Design System 2.0 语义令牌样式（筛选盒、卡片与二维码白静区）。 */
+@layer features {
+  .recommendations-page .recommendation-browser,
+  .recommendations-page .recommendation-card {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    color: var(--z-text-1);
+  }
+
+  .recommendations-page .recommendation-qr,
+  .recommendations-page .recommendation-qr canvas {
+    background: var(--z-qr-quiet-bg);
+    border-radius: 8px;
+  }
+}

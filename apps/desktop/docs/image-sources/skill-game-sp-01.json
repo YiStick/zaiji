@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "3271",
+    "hero": "苍风一目连",
+    "skillName": "风符·灭",
+    "screenshot": "sp一目连.png",
+    "indexHash": "8c3959c95720e112c830a3e0441113d8",
+    "package": "icon2.wpk",
+    "sha256": "aaa20bc22f9031a8c397fa162cf2cc7147bb24161b467c806cfb3e38221207a3",
+    "local": "/assets/skills/game-aaa20bc22f9031a8c397fa162cf2cc7147bb24161b467c806cfb3e38221207a3.png"
+  },
+  {
+    "skillId": "3272",
+    "hero": "苍风一目连",
+    "skillName": "风符·守",
+    "screenshot": "sp一目连.png",
+    "indexHash": "3356bad2460e9619cee0c7059cf3587a",
+    "package": "icon2.wpk",
+    "sha256": "fe609e754870c344eae7facc7d342de81597dbe23044a26fca03e8e5187bf22c",
+    "local": "/assets/skills/game-fe609e754870c344eae7facc7d342de81597dbe23044a26fca03e8e5187bf22c.png"
+  },
+  {
+    "skillId": "3273",
+    "hero": "苍风一目连",
+    "skillName": "风止·苍龙坠",
+    "screenshot": "sp一目连.png",
+    "indexHash": "3f8a88e31c1240acac900adfaa6d674b",
+    "package": "icon2.wpk",
+    "sha256": "6a5348008fc629254b3e0e1588f19ad10ca55f4d63ee729e6e571649fc34975a",
+    "local": "/assets/skills/game-6a5348008fc629254b3e0e1588f19ad10ca55f4d63ee729e6e571649fc34975a.png"
+  },
+  {
+    "skillId": "5591",
+    "hero": "本真三尾狐",
+    "skillName": "摄心",
+    "screenshot": "sp三尾狐.png",
+    "indexHash": "9c85f16068a7b1629852b4d64fcc87f1",
+    "package": "icon2.wpk",
+    "sha256": "e6f31380b11c1df5330a45ce5c625365ed19fd78e2024776a7a075b542dd41bb",
+    "local": "/assets/skills/game-e6f31380b11c1df5330a45ce5c625365ed19fd78e2024776a7a075b542dd41bb.png"
+  },
+  {
+    "skillId": "5592",
+    "hero": "本真三尾狐",
+    "skillName": "灵合",
+    "screenshot": "sp三尾狐.png",
+    "indexHash": "c5c98e9be9201f6b67440cbb0822f516",
+    "package": "icon2.wpk",
+    "sha256": "8e4fb68312243edc9ad4c4c6c3284924adac6192c8089094f66b872eec953688",
+    "local": "/assets/skills/game-8e4fb68312243edc9ad4c4c6c3284924adac6192c8089094f66b872eec953688.png"
+  },
+  {
+    "skillId": "5593",
+    "hero": "本真三尾狐",
+    "skillName": "狐惑魅影",
+    "screenshot": "sp三尾狐.png",
+    "indexHash": "aa5a856f8530b48463efd46a38fea16d",
+    "package": "icon2.wpk",
+    "sha256": "db20fb21d3ba7c92b806b8f0fb1d8cf1bbc7374d12f119b4b469de66d9670126",
+    "local": "/assets/skills/game-db20fb21d3ba7c92b806b8f0fb1d8cf1bbc7374d12f119b4b469de66d9670126.png"
+  },
+  {
+    "skillId": "5861",
+    "hero": "云间不见岳",
+    "skillName": "巍峨",
+    "screenshot": "sp不见岳.png",
+    "indexHash": "6fe280ffac75fe0619aae2b661d74d26",
+    "package": "icon2.wpk",
+    "sha256": "5669f98672cdb7a5e6e866c0d7d00a355d6125ba60fbb72f4565ccbc292ec3a8",
+    "local": "/assets/skills/game-5669f98672cdb7a5e6e866c0d7d00a355d6125ba60fbb72f4565ccbc292ec3a8.png"
+  },
+  {
+    "skillId": "5862",
+    "hero": "云间不见岳",
+    "skillName": "炎崖",
+    "screenshot": "sp不见岳.png",
+    "indexHash": "84e689d397be921c6a4213032fba0a3b",
+    "package": "icon2.wpk",
+    "sha256": "fc236d457e644006941a246823018db80bb77f279353c668a88d7857e35931e4",
+    "local": "/assets/skills/game-fc236d457e644006941a246823018db80bb77f279353c668a88d7857e35931e4.png"
+  },
+  {
+    "skillId": "5863",
+    "hero": "云间不见岳",
+    "skillName": "归山之路",
+    "screenshot": "sp不见岳.png",
+    "indexHash": "f05d99b820eb6f5497e8a64d9e9789c7",
+    "package": "icon2.wpk",
+    "sha256": "c4acee61e6382ae957f67f23fc88f4146f394c1c5c53e729945948027304537f",
+    "local": "/assets/skills/game-c4acee61e6382ae957f67f23fc88f4146f394c1c5c53e729945948027304537f.png"
+  },
+  {
+    "skillId": "5901",
+    "hero": "妙主九命猫",
+    "skillName": "毛呼毛呼",
+    "screenshot": "sp九命猫.png",
+    "indexHash": "752568eb7e4aa5d6e56ca0077edb9a7b",
+    "package": "icon2.wpk",
+    "sha256": "3f7660ae3330ed1f1aa855e3a06614fe6f0fe8ff8c78fda1b8fd658ebebc13c3",
+    "local": "/assets/skills/game-3f7660ae3330ed1f1aa855e3a06614fe6f0fe8ff8c78fda1b8fd658ebebc13c3.png"
+  },
+  {
+    "skillId": "5902",
+    "hero": "妙主九命猫",
+    "skillName": "国王驾到",
+    "screenshot": "sp九命猫.png",
+    "indexHash": "d79d9ab19e37f5a51a6ba571a4f6fbd2",
+    "package": "icon2.wpk",
+    "sha256": "7e0faa3de352285687dc07bcaf14fbf63f1cd8a4ba7fe1bd7389af5494833644",
+    "local": "/assets/skills/game-7e0faa3de352285687dc07bcaf14fbf63f1cd8a4ba7fe1bd7389af5494833644.png"
+  },
+  {
+    "skillId": "5903",
+    "hero": "妙主九命猫",
+    "skillName": "猫的报仇",
+    "screenshot": "sp九命猫.png",
+    "indexHash": "88b282529ed40b54b435fd36a6e9446e",
+    "package": "icon2.wpk",
+    "sha256": "1452fcfc7f1b682abccfd26a0803eee8a1098cd27836fed0408ea2b31d13b57c",
+    "local": "/assets/skills/game-1452fcfc7f1b682abccfd26a0803eee8a1098cd27836fed0408ea2b31d13b57c.png"
+  },
+  {
+    "skillId": "3931",
+    "hero": "禅心云外镜",
+    "skillName": "水无垠",
+    "screenshot": "sp云外镜.png",
+    "indexHash": "9e52111a1949a76656852b8956628c2e",
+    "package": "icon2.wpk",
+    "sha256": "977ba0dca44e3f19f813d4864fd0f8ad5691813a1b011e2daf200e6b022537d7",
+    "local": "/assets/skills/game-977ba0dca44e3f19f813d4864fd0f8ad5691813a1b011e2daf200e6b022537d7.png"
+  },
+  {
+    "skillId": "3932",
+    "hero": "禅心云外镜",
+    "skillName": "心净明",
+    "screenshot": "sp云外镜.png",
+    "indexHash": "72326d461ac62de71a80f7b9ea4b18f7",
+    "package": "icon2.wpk",
+    "sha256": "aa239b152ff430f114408eff38c0420452111f0b2feeae03a011ce8628649714",
+    "local": "/assets/skills/game-aa239b152ff430f114408eff38c0420452111f0b2feeae03a011ce8628649714.png"
+  },
+  {
+    "skillId": "3933",
+    "hero": "禅心云外镜",
+    "skillName": "万法皆空",
+    "screenshot": "sp云外镜.png",
+    "indexHash": "72a475418e6bbe1a8a1d79243094f62d",
+    "package": "icon2.wpk",
+    "sha256": "06217171583c62cc2d1cad6c860618f797bad043cd17af4b66deeae017391cc9",
+    "local": "/assets/skills/game-06217171583c62cc2d1cad6c860618f797bad043cd17af4b66deeae017391cc9.png"
+  },
+  {
+    "skillId": "3831",
+    "hero": "神堕八岐大蛇",
+    "skillName": "灵魂惩戒",
+    "screenshot": "sp八岐大蛇.png",
+    "indexHash": "f5f613817c0c15b01110a8c85cb4ac6e",
+    "package": "icon2.wpk",
+    "sha256": "7cf2f63e918bbdb73a0e3276592dc8b5c0583f32247c6c3f150d3ab5addf44ca",
+    "local": "/assets/skills/game-7cf2f63e918bbdb73a0e3276592dc8b5c0583f32247c6c3f150d3ab5addf44ca.png"
+  },
+  {
+    "skillId": "3832",
+    "hero": "神堕八岐大蛇",
+    "skillName": "神堕之力",
+    "screenshot": "sp八岐大蛇.png",
+    "indexHash": "b6f70c0694d94f4ba1344e9c22abe996",
+    "package": "icon2.wpk",
+    "sha256": "6421a2604f357aa1f50bdc96c97dd24e212c1210e62c930243c82b5f108113a0",
+    "local": "/assets/skills/game-6421a2604f357aa1f50bdc96c97dd24e212c1210e62c930243c82b5f108113a0.png"
+  }
+]

@@ -1,0 +1,125 @@
+[
+  {
+    "heroId": "611",
+    "awakened": false,
+    "id": "6113",
+    "name": "万风钧落",
+    "type": "主动",
+    "icon": "/assets/skills/e097370f119086b6784b78e5cdab836dd5e092779bca3e83eb6f3c37878525ae.webp",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:6112:1",
+          "buff:6114:1"
+        ],
+        "upgrade": "心羽袭掠"
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "对指定目标伤害增至50%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "施放后提升自身15%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "若击败目标，指定血量最少的敌方继续攻击"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:6112:1",
+          "buff:6114:1"
+        ],
+        "upgrade": "每获得5层心羽，获得2层袭掠"
+      }
+    ],
+    "effects": {
+      "buff:6112:1": {
+        "description": "上限5层，到达上限时移除所有层数并对血量最少的敌方无消耗施放「万风钧落」（自身回合开始前限1次）。",
+        "name": "心羽",
+        "references": []
+      },
+      "buff:6114:1": {
+        "description": "上限4层，每层对指定目标攻击次数增加1次（至多增加4次）。",
+        "name": "袭掠",
+        "references": []
+      }
+    },
+    "baseDescription": "以钢铁羽翼面对狂风呼啸，对敌方全体造成攻击220%伤害；随后攻击指定目标4次，每次造成攻击40%伤害。对怪物造成伤害提高20%。"
+  },
+  {
+    "heroId": "611",
+    "awakened": false,
+    "id": "6114",
+    "name": "羽影相合",
+    "type": "主动",
+    "icon": "/assets/skills/9a2324338799ff7b7d2e47c4a2695ad831e307ca3a0eea7e49d6a9f48a6d6d38.webp",
+    "levels": [
+      {
+        "level": 1,
+        "description": "提高60%减伤；行动时，每对怪物造成3次伤害，额外造成1次攻击180%的固定伤害。\n【联结切换】仅对被联结的其他品阶式神生效。切换为联结的大天狗·高天铁羽，登场时获得1个行动回合与1层心羽，首回合技能系数降低80%。",
+        "cost": 0,
+        "references": [
+          "tips:28:1",
+          "buff:6112:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:28:1": {
+        "description": "伤害类型的一种，无视防御，不会暴击，不受增减伤效果影响。",
+        "name": "固定伤害",
+        "references": []
+      },
+      "buff:6112:1": {
+        "description": "上限5层，到达上限时移除所有层数并对血量最少的敌方无消耗施放「万风钧落」（自身回合开始前限1次）。",
+        "name": "心羽",
+        "references": []
+      }
+    }
+  },
+  {
+    "heroId": "611",
+    "awakened": false,
+    "id": "6115",
+    "name": "羽影相合",
+    "type": "被动",
+    "icon": null,
+    "levels": [
+      {
+        "level": 1,
+        "description": "提高60%减伤；行动时，每对怪物造成3次伤害，额外造成1次攻击180%的固定伤害。\n【联结切换】仅对被联结的其他品阶式神生效。切换为联结的大天狗·高天铁羽，登场时获得1个行动回合与1层心羽，首回合技能系数降低80%。",
+        "cost": 0,
+        "references": [
+          "tips:28:1",
+          "buff:6112:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:28:1": {
+        "description": "伤害类型的一种，无视防御，不会暴击，不受增减伤效果影响。",
+        "name": "固定伤害",
+        "references": []
+      },
+      "buff:6112:1": {
+        "description": "上限5层，到达上限时移除所有层数并对血量最少的敌方无消耗施放「万风钧落」（自身回合开始前限1次）。",
+        "name": "心羽",
+        "references": []
+      }
+    }
+  }
+]

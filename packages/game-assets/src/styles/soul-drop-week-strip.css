@@ -1,0 +1,144 @@
+/* 御魂掉落一周日期选择条 SoulDropWeekStrip 共享样式（严守 @layer features、免疫 .z-btn 单行裁剪）。 */
+@layer features {
+  .z-soul-week-strip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    min-width: 0;
+  }
+
+  .z-soul-week-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+
+  .z-soul-week-grid[data-full-week="true"] {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  /* 强制多行自适应高度与列向排版，彻底免疫 .z-btn 36px 单行高度裁剪。 */
+  .z-soul-week-day {
+    height: auto;
+    min-height: 58px;
+    white-space: normal;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    line-height: 1.35;
+  }
+
+  .z-soul-week-day:hover:not(:disabled) {
+    background: var(--z-bg-hover);
+    border-color: var(--z-border-strong);
+    color: var(--z-text-1);
+  }
+
+  .z-soul-week-day[aria-pressed="true"],
+  .z-soul-week-day[data-selected="true"] {
+    background: var(--z-brand-btn-bg);
+    color: var(--z-btn-primary-fg);
+    border-color: var(--z-brand-btn-bg);
+    box-shadow: 0 4px 12px var(--z-brand-glow);
+  }
+
+  .z-soul-week-day[aria-pressed="true"]:hover:not(:disabled),
+  .z-soul-week-day[data-selected="true"]:hover:not(:disabled) {
+    background: var(--z-brand-btn-hover);
+    color: var(--z-btn-primary-fg);
+    border-color: var(--z-brand-btn-hover);
+  }
+
+  .z-soul-week-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .z-soul-week-label {
+    font-size: var(--z-type-control);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .z-soul-week-today {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: var(--z-radius-pill);
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+    border: 1px solid var(--z-brand-soft-border);
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  /* 选中态“今天”徽标采用主按钮前景色反底与主按钮背景色文字，确保全主题 WCAG ≥ 4.65:1。 */
+  .z-soul-week-day[aria-pressed="true"] .z-soul-week-today,
+  .z-soul-week-day[data-selected="true"] .z-soul-week-today {
+    background: var(--z-btn-primary-fg);
+    color: var(--z-brand-btn-bg);
+    border-color: transparent;
+  }
+
+  .z-soul-week-date {
+    font-size: var(--z-type-meta);
+    line-height: 1.3;
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .z-soul-week-suits {
+    font-size: var(--z-type-badge);
+    line-height: 1.4;
+    color: var(--z-text-2);
+    overflow-wrap: anywhere;
+  }
+
+  .z-soul-week-day[aria-pressed="true"] .z-soul-week-date,
+  .z-soul-week-day[data-selected="true"] .z-soul-week-date,
+  .z-soul-week-day[aria-pressed="true"] .z-soul-week-suits,
+  .z-soul-week-day[data-selected="true"] .z-soul-week-suits {
+    color: var(--z-btn-primary-fg);
+  }
+
+  .z-soul-week-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  @container page (max-width: 640px) {
+    .z-soul-week-grid[data-full-week="true"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .z-soul-week-grid[data-full-week="true"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .z-soul-week-day {
+      transition: none !important;
+    }
+  }
+}

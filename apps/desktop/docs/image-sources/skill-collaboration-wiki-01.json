@@ -1,0 +1,32 @@
+[
+  {
+    "heroId": "582",
+    "hero": "巡音流歌",
+    "skillId": "5821",
+    "skillName": "管弦奏",
+    "page": "https://yys.huijiwiki.com/wiki/巡音流歌",
+    "imageSource": "https://huiji-public.huijistatic.com/yys/uploads/e/ed/Skill_582_1.png",
+    "sha256": "549556ad8699fe8664e7d331646524e6ff81ab03cd9bba82a84b5cec558cf19d",
+    "local": "/assets/skills/wiki-549556ad8699fe8664e7d331646524e6ff81ab03cd9bba82a84b5cec558cf19d.png"
+  },
+  {
+    "heroId": "582",
+    "hero": "巡音流歌",
+    "skillId": "5822",
+    "skillName": "和音回响",
+    "page": "https://yys.huijiwiki.com/wiki/巡音流歌",
+    "imageSource": "https://huiji-public.huijistatic.com/yys/uploads/0/02/Skill_582_2.png",
+    "sha256": "da2c2a4fb092fbffd62e9e53cc6feb8d40b1ad029fe1aa31101b47fd7d4946f7",
+    "local": "/assets/skills/wiki-da2c2a4fb092fbffd62e9e53cc6feb8d40b1ad029fe1aa31101b47fd7d4946f7.png"
+  },
+  {
+    "heroId": "582",
+    "hero": "巡音流歌",
+    "skillId": "5823",
+    "skillName": "律动巡游",
+    "page": "https://yys.huijiwiki.com/wiki/巡音流歌",
+    "imageSource": "https://huiji-public.huijistatic.com/yys/uploads/6/69/Skill_582_3.png",
+    "sha256": "1d33358c9c0b7043347a2e9f3bd36c331ddcaedcd67ce46fe4af4ff061972b9b",
+    "local": "/assets/skills/wiki-1d33358c9c0b7043347a2e9f3bd36c331ddcaedcd67ce46fe4af4ff061972b9b.png"
+  }
+]

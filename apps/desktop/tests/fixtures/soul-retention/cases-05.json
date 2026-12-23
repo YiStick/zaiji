@@ -1,0 +1,108 @@
+[
+  {
+    "uid": "retention-case-05",
+    "equipId": 150006,
+    "suitId": 300024,
+    "strongLevel": 15,
+    "lock": true,
+    "inHero": false,
+    "love": false,
+    "garbage": false,
+    "inPlan": false,
+    "singleAttr": 0,
+    "baseAttrs": {
+      "maxHpAdditionVal": 2052
+    },
+    "randomAttrs": {
+      "maxHpAdditionVal": 210.45160918110216,
+      "critRateAdditionVal": 0.05355327745277564,
+      "debuffEnhance": 0.10495906769537076,
+      "debuffResist": 0.03702985388620842
+    },
+    "randomAttrRolls": [
+      [
+        "debuffResist",
+        0.9257463471552105
+      ],
+      [
+        "debuffEnhance",
+        0.8230926947965582
+      ],
+      [
+        "critRateAdditionVal",
+        0.9261323212841641
+      ],
+      [
+        "maxHpAdditionVal",
+        0.9392349702749744
+      ],
+      [
+        "maxHpAdditionVal",
+        0.906831776927676
+      ],
+      [
+        "debuffEnhance",
+        0.9489161425041871
+      ],
+      [
+        "debuffEnhance",
+        0.8519678550835239
+      ],
+      [
+        "critRateAdditionVal",
+        0.8589769271416907
+      ]
+    ]
+  },
+  {
+    "uid": "retention-case-06",
+    "equipId": 150006,
+    "suitId": 300024,
+    "strongLevel": 15,
+    "lock": true,
+    "inHero": false,
+    "love": false,
+    "garbage": false,
+    "inPlan": false,
+    "singleAttr": 0,
+    "baseAttrs": {
+      "maxHpAdditionVal": 2052
+    },
+    "randomAttrs": {
+      "maxHpAdditionVal": 208.912253653459,
+      "defenseAdditionVal": 4.311971297712257,
+      "maxHpAdditionRate": 0.05252350009673056,
+      "defenseAdditionRate": 0.054014313116718095
+    },
+    "randomAttrRolls": [
+      [
+        "maxHpAdditionRate",
+        0.9486967252495577
+      ],
+      [
+        "defenseAdditionRate",
+        0.9103495497720976
+      ],
+      [
+        "maxHpAdditionVal",
+        0.8343347181591485
+      ],
+      [
+        "defenseAdditionVal",
+        0.8623942595424514
+      ],
+      [
+        "maxHpAdditionVal",
+        0.9982289103799655
+      ],
+      [
+        "defenseAdditionRate",
+        0.8901275541185055
+      ],
+      [
+        "maxHpAdditionRate",
+        0.8020866113081279
+      ]
+    ]
+  }
+]

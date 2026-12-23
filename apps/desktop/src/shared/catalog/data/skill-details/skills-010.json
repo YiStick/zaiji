@@ -1,0 +1,136 @@
+[
+  {
+    "heroId": "207",
+    "awakened": true,
+    "id": "2071",
+    "name": "猫爪",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-a7bd4bf0df7f481b1968dae55fe5a3d671879a064de9fc18bad5d1894de9fcf3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "伸出利爪狠抓敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "207",
+    "awakened": true,
+    "id": "2073",
+    "name": "报复",
+    "type": "主动",
+    "icon": "/assets/skills/capture-e317b0a8ac97f86784a5a4d66395f7062372ae8eafca9b466b7775ca2a56a82c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至77%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至81%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至89%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "张牙舞爪，仿佛有发泄不完的怨恨，攻击敌方目标3次，每次造成攻击73%伤害。"
+  },
+  {
+    "heroId": "207",
+    "awakened": true,
+    "id": "2072",
+    "name": "九命",
+    "type": "被动",
+    "icon": "/assets/skills/capture-8edd8318be864e9002d3c00134716ad31cdc55b2bfcb176307b1cd6ce8e0be96.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2072:1",
+          "tips:20:1",
+          "skill:2073:1",
+          "buff:2073:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:2072:1": {
+        "description": "这就是本喵能一直出场的原因！",
+        "name": "猫妖·九命",
+        "references": []
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "buff:2073:1": {
+        "description": "回合开始后，九命猫对其施放1次无消耗的「报复」；「报复」造成伤害时无视目标100点防御。",
+        "name": "猫妖·复仇",
+        "references": []
+      },
+      "skill:2073:1": {
+        "description": "张牙舞爪，仿佛有发泄不完的怨恨，攻击敌方目标3次，每次造成攻击73%伤害。",
+        "name": "报复",
+        "references": [],
+        "upgrades": {
+          "2": "伤害增加至77%",
+          "3": "伤害增加至81%",
+          "4": "伤害增加至85%",
+          "5": "伤害增加至89%"
+        }
+      }
+    },
+    "baseDescription": "暴击时，获得1层猫妖·九命，上限4层。\n阵亡时，若拥有4层猫妖·九命，则会立即复活并恢复生命上限20%的生命，并对随机敌方目标施放『报复』。\n阵亡时，对伤害来源附加猫妖·复仇。"
+  }
+]

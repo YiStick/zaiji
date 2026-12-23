@@ -1,0 +1,39 @@
+[
+  {
+    "id": "night-discard",
+    "author": "夜笙从小就很困",
+    "version": "10月版",
+    "kind": "discard",
+    "tier": "中高练度",
+    "recommendation": "作者建议：中高练度，首次使用先核对自身保留需求",
+    "published": "2026-10-13",
+    "scope": "只针对 0–2 级御魂胚子；先弃置，再用配套强化方案恢复。与崽记 +15 满级整理独立使用",
+    "source": "https://www.bilibili.com/video/BV13Epf6yEaP/",
+    "sourceImage": "https://www.bilibili.com/video/BV13Epf6yEaP/?t=1",
+    "captureSource": "video-frame",
+    "captureTimestamp": "00:01",
+    "note": "从原视频第 1 秒画面提取，画面标题为御魂弃置方案分享；与作者 11 月强化更新配套。",
+    "checked": "2026-11-27",
+    "image": "/assets/soul-schemes/night-discard.png",
+    "payload": "eNpzDVZXjDw9cWOoF4P3noOT3jOIPpu+4On2dU87Vj/d0/x87zpDXbNnM+YzsP/nZwACJgA/dxYB",
+    "sourceImageSha256": "f23cd5869408d44421f717eccaf86c3a55463b909adc006b31e81bc8d89602c5"
+  },
+  {
+    "id": "night-enhance",
+    "author": "夜笙从小就很困",
+    "version": "11月更新",
+    "kind": "enhance",
+    "tier": "中高练度",
+    "recommendation": "作者建议：中高练度，覆盖首领固有属性及特殊胚子保留",
+    "published": "2026-11-02",
+    "scope": "只针对 0–2 级御魂胚子；作者本次补充因幡无刀取和火灵极限爆伤胚子。与崽记 +15 满级整理独立使用",
+    "source": "https://www.bilibili.com/video/BV13Epf6yEaP/",
+    "sourceImage": "https://i0.hdslb.com/bfs/new_dyn/d147a83ccab42cdbd22d27672d23f2d993735938.png",
+    "captureSource": "pinned-comment",
+    "note": "采用作者 2026-11-02 评论 322725579312 更新原图，避开左下角官网码，只提取御魂强化方案码。",
+    "checked": "2026-11-27",
+    "image": "/assets/soul-schemes/night-enhance.png",
+    "payload": "eNpdVF9IU1EcPrt3dc9E9DrvloLmjEATRnh33ZtzQUYYaCFF9RD0WG8l+hLIdUu9rIlaA0sptxAxwofEdPnn6ih66SWinnrd2Z9eQigJcq7fued6p10YnO18fN/v933fbmdvU+ONT5NvrnahSxupxz9tJ8hMnLxL+LPaSHpjjiTn2UHBKIjoYxM8GE4aX82Ard42E5F5niiBGjBCIuYrc/oTMrrW6msj49HM9LJD5Po1fThW4LELEKiMFyusSy+lcBTNp8NEhBsceXWWrM3nwtNIaP/zAGHEV5C5ZfhOFie8Sm54CwkcttPfnQwqw9xw8vqA0LxTOYkkk9nYQkmO3jrEUH9EJyuFSiYX4UR3Xp0GHHUAaABIRte9PgWxxUN8lawAdya27mU8PsWxas1c1mwHknC1lHkxlH82kY3NkslNkGS7dd10yoGz0b1yQ4xDPFedn1rIP10iekJWDlxwhLqlFXSnk7MJZZphUg0ZHyPxET+IwkgHOFjcgUJVmv7hIfjpaWZ+unP6MIm8khWmbQ6pOHov7rYEtr4XvbgMcxTplKxF4GMxDm3vhPTCr6JAd+EQFxbdZDGWn1EVYDtwzkB6vpz/W9xIF49heGhSkotiMpEpOqRxYJSJIOo7V3ubkwSMa1AcYoIowBSQBZOBjXqDgp9VvfC1IGDXdRuHtLBYQpU0Re63ppPYASoE08l+tul/okNBdD9Qt70n4VOwL4iWV7NMAJROLsp+FknjFXRtsC6+ZwcYQh7E17nM/GnyJbNp/B4jC8ZCoxhd95Px1fTmGFMc/nFG0299LAiCp1kFi8NmCVi+VgmGeib8gfZH+6dpCYCSt5m4TOQtTC8r5mRLXaivoz21r+AWbQCpiMdHcBaf3A24eoqjpQJc+ZHyGXx0vK4a56lAU3S/HLfg40b5KpgVFhN4cWGwnnrhYl7YS/8ZlgLEBXWXXhYOhxCBqBQrACA0U/+GBu6e3N1xGfUw2A4XjiZv4FK0cEWrcDjc4O69nI2+ZmuyFwhDLgWle7baIKI9EpHK8UcMthZN9aj+QMd7MLhFsxsG/wMlpRaf",
+    "sourceImageSha256": "39cfe14db5c30a75d4c3f49b72cf71f7ef507701218429972e005298e9554d96"
+  }
+]

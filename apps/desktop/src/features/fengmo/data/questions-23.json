@@ -1,0 +1,127 @@
+[
+  {
+    "id": "builtin-551",
+    "question": "协同斗技玩法的入口在哪里?",
+    "answer": "町中"
+  },
+  {
+    "id": "builtin-552",
+    "question": "协同斗技中每位玩家可以上阵几位式神?",
+    "answer": "3"
+  },
+  {
+    "id": "builtin-553",
+    "question": "协同斗技中每位玩家可以选择几位式神?",
+    "answer": "5"
+  },
+  {
+    "id": "builtin-554",
+    "question": "悬赏封印的任务每天刷新几次?",
+    "answer": "2"
+  },
+  {
+    "id": "builtin-555",
+    "question": "有个每周获取有上限的是？",
+    "answer": "斗技荣誉点"
+  },
+  {
+    "id": "builtin-556",
+    "question": "以下材料或道具，哪种不能在结界突破中获得?",
+    "answer": "御行达摩"
+  },
+  {
+    "id": "builtin-557",
+    "question": "以下材料或道具,哪种不能在秘闻副本中获得?",
+    "answer": "插画券"
+  },
+  {
+    "id": "builtin-558",
+    "question": "以下道具或材料,哪种不能通过花合战获得?",
+    "answer": "御魂"
+  },
+  {
+    "id": "builtin-559",
+    "question": "以下道具或材料,哪种不能通过式神委派获得?",
+    "answer": "结界挑战券"
+  },
+  {
+    "id": "builtin-560",
+    "question": "以下哪种方式不能获得增加式神亲密度的道具?",
+    "answer": "御灵副本"
+  },
+  {
+    "id": "builtin-561",
+    "question": "阴阳师达到多少级,百鬼夜行可以邀请好友?",
+    "answer": "10"
+  },
+  {
+    "id": "builtin-562",
+    "question": "阴阳师等级达到多少级,百鬼夜行中才会出现SP阶式神?",
+    "answer": "60"
+  },
+  {
+    "id": "builtin-563",
+    "question": "久勾玉卡多少小时可以领取一",
+    "answer": "次5勾玉?-6"
+  },
+  {
+    "id": "builtin-564",
+    "question": "SP阶式神可以通过多少个对应的式神碎片召唤获得",
+    "answer": "60"
+  },
+  {
+    "id": "builtin-565",
+    "question": "烟花中使用的延迟剂通常是什么？",
+    "answer": "石蜡"
+  },
+  {
+    "id": "builtin-566",
+    "question": "烟花设计中，哪种技术用于产生旋转效果？",
+    "answer": "使用离心力"
+  },
+  {
+    "id": "builtin-567",
+    "question": "烟花大会中，哪种安全措施是必须遵守的？",
+    "answer": "保持安全距离"
+  },
+  {
+    "id": "builtin-568",
+    "question": "游园会上，哪种表演通常在晚上举行",
+    "answer": "烟火表演"
+  },
+  {
+    "id": "builtin-569",
+    "question": "烟花设计中，哪种技术用于产生瀑布效果？",
+    "answer": "使用长条火药"
+  },
+  {
+    "id": "builtin-570",
+    "question": "烟花大会通常在哪个季节举行？",
+    "answer": "夏季"
+  },
+  {
+    "id": "builtin-571",
+    "question": "烟火大会中，哪种情况下应该遵守安全指示？",
+    "answer": "任何时候"
+  },
+  {
+    "id": "builtin-572",
+    "question": "烟火大会中，哪种情况下应该立即撤离？",
+    "answer": "烟火表演中出现异常"
+  },
+  {
+    "id": "builtin-573",
+    "question": "烟火大会中使用的烟火是有什么制成的？",
+    "answer": "火药"
+  },
+  {
+    "id": "builtin-574",
+    "question": "可以通过什么方式获得金币？",
+    "answer": "其余选项皆对"
+  },
+  {
+    "id": "builtin-575",
+    "question": "哪种材料可以提升式神技能等级？",
+    "answer": "御行达摩"
+  }
+]

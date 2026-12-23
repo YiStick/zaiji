@@ -1,0 +1,49 @@
+/* 启动页设置沿用共享尺寸令牌与主题语义色，不覆写基础层级。 */
+@layer features {
+  .startup-page-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-3);
+  }
+  .startup-page-label {
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+  .startup-page-control {
+    min-width: 240px;
+    max-width: 100%;
+    flex: 0 1 440px;
+  }
+  .startup-page-control > div,
+  .startup-page-control .choice-trigger {
+    width: 100%;
+  }
+  .startup-page-hint {
+    margin: var(--z-space-3) 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+  .startup-page-status {
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+  .startup-page-error {
+    margin: var(--z-space-2) 0 0;
+    color: var(--z-danger-fg);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+  .general-behavior-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    margin-top: var(--z-space-4);
+  }
+  .general-behavior-row {
+    margin-top: var(--z-space-3);
+  }
+}

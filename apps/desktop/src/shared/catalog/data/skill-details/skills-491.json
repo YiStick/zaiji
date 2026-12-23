@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "598",
+    "awakened": true,
+    "id": "5983",
+    "name": "醒时花",
+    "type": "主动",
+    "icon": "/assets/skills/game-0da0029ac8e53118eb54acefe8e4880d4a08f5d2542413fed877c5cf1e012331.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:5982:1",
+          "buff:5981:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:5982:1",
+          "buff:5981:1"
+        ],
+        "upgrade": "友方目标被复活时，为其治疗灼华桃花妖生命上限10%的生命"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:5982:1",
+          "buff:5981:1"
+        ],
+        "upgrade": "被『醒时花』复活的友方提升50%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:5982:1",
+          "buff:5981:1"
+        ],
+        "upgrade": "盛放持续回合增至3回合"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:5982:1",
+          "buff:5981:1"
+        ],
+        "upgrade": "敌方行动结束后，若友方目标被击败，无消耗施放（单次战斗至多触发3次 ）"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5982:1": {
+        "description": "攻击、防御与速度提升50%。",
+        "name": "盛放",
+        "references": []
+      },
+      "buff:5981:1": {
+        "description": "携带者行动开始时为其治疗灼华桃花妖生命上限10%的生命，治疗暴击时将治疗全体友方。触发3次后移除并使携带者获得盛放，持续3回合。",
+        "name": "新蕊",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。自身初始暴击达到100%时，受到的伤害降低35%；友方被复活时，获得盛放，持续2回合。\n【施放】复活友方目标并为其施加新蕊。"
+  },
+  {
+    "heroId": "599",
+    "awakened": true,
+    "id": "5991",
+    "name": "蝠击",
+    "type": "普攻",
+    "icon": "/assets/skills/game-c5cadc76f1926daae6606c74e505b34aab8d7821535bbc5f20b828682a3c56d9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:5991:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:5991:1"
+        ],
+        "upgrade": "伤害提升至80%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:5991:1"
+        ],
+        "upgrade": "伤害提升至85%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:5991:1"
+        ],
+        "upgrade": "伤害提升至90%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:5991:1"
+        ],
+        "upgrade": "伤害提升至100%"
+      }
+    ],
+    "effects": {
+      "tips:5991:1": {
+        "description": "攻击敌方附加对应层数《喰噬》，累积12只进入《此身即夜》姿态。",
+        "name": "蝙蝠",
+        "references": []
+      }
+    },
+    "baseDescription": "召唤1只蝙蝠攻击敌方目标，造成攻击75%伤害，并附带100%吸血效果。"
+  }
+]

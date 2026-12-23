@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "403",
+    "awakened": false,
+    "id": "4031",
+    "name": "我顶！",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-325e8dcdccfc828759faa859a14c16eef2f6dfd9826b493eb4e7db6cf19beb7f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "跳过去用伞尖顶撞敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "403",
+    "awakened": false,
+    "id": "4032",
+    "name": "天旋地转",
+    "type": "主动",
+    "icon": "/assets/skills/capture-3cd46b322717b74d1c5d3208bab9847764d58f78aa3abbb5b4d416acd6c63b5e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至114%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至119%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至124%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至129%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "跳到场地中央，一边转圈一边恐吓敌人，对敌方全体造成攻击109%伤害。"
+  },
+  {
+    "heroId": "404",
+    "awakened": false,
+    "id": "4041",
+    "name": "我打",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-d2b7451dac32a22148160faff5c076fe31cf5185d924b1235080aba32e715b38.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "跳过去用羽子板抽打敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "404",
+    "awakened": false,
+    "id": "4042",
+    "name": "我打打打",
+    "type": "主动",
+    "icon": "/assets/skills/capture-93b72f8ba1d9df2ba009c699bc95fb8805ea331048bc35db059924dd4b1ea995.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至76%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至80%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至84%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至88%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "跳过去用羽子板抽打敌方目标3次，每次造成攻击72%伤害。"
+  }
+]

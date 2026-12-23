@@ -1,0 +1,162 @@
+/* 御魂分析共用版面、导航页签、印章与 2.0 图表色板令牌。 */
+@layer features {
+  .soul-analysis-page {
+    --sa-amber: var(--z-chart-3, var(--z-warning-fg));
+    --sa-mild: var(--z-chart-2, var(--z-info-fg));
+    --sa-potential: var(--z-chart-4, var(--z-brand-accent));
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-4);
+  }
+  .sa-root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-4);
+    min-width: 0;
+  }
+  .sa-root :where(h2, h3, h4, p) {
+    margin: 0;
+  }
+  .sa-root :where(h2, h3, h4) + p {
+    margin-top: var(--z-space-1);
+  }
+  .sa-panel {
+    padding: var(--z-space-5);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--z-brand-primary) 6%, transparent);
+    min-width: 0;
+  }
+  .sa-root .notice {
+    padding: var(--z-space-3) var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+  }
+  .sa-subcard {
+    padding: var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    min-width: 0;
+  }
+  .sa-num {
+    font-variant-numeric: tabular-nums;
+  }
+  .sa-muted {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+  .sa-primary-tabs,
+  .sa-toolbar-row,
+  .sa-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+  .sa-toolbar-row {
+    justify-content: space-between;
+    gap: var(--z-space-3);
+  }
+  .sa-underline-tray {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-1);
+    padding: var(--z-space-1);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+  .sa-underline-tab,
+  .sa-segmented button {
+    border: none;
+    background: transparent;
+    color: var(--z-text-2);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .sa-underline-tab {
+    min-height: var(--control-compact-min-height);
+    padding: 0 var(--z-space-4);
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-control);
+  }
+  .sa-underline-tab.is-active {
+    background: var(--z-brand-soft-border);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--z-brand-primary);
+  }
+  .sa-segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-hover);
+  }
+  .sa-segmented button {
+    min-height: 30px;
+    padding: 0 var(--z-space-3);
+    border-radius: 6px;
+    font-size: var(--z-type-meta);
+    white-space: nowrap;
+  }
+  .sa-segmented button.is-active {
+    background: var(--z-bg-surface);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--z-brand-primary) 12%, transparent);
+  }
+  .sa-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-1);
+    padding: 2px var(--z-space-2);
+    border-radius: 999px;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .sa-stamp--success {
+    border-color: var(--z-success-bd);
+    background: var(--z-success-bg);
+    color: var(--z-success-fg);
+  }
+  .sa-stamp--warning {
+    border-color: var(--z-warning-bd);
+    background: var(--z-warning-bg);
+    color: var(--z-warning-fg);
+  }
+  .sa-stamp--danger {
+    border-color: var(--z-danger-bd);
+    background: var(--z-danger-bg);
+    color: var(--z-danger-fg);
+  }
+  .sa-stamp--info {
+    border-color: var(--z-brand-soft-border);
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+  }
+  .page-frame .sa-speed-search,
+  .sa-upgrade-modal .sa-speed-search {
+    width: 240px;
+    max-width: 100%;
+  }
+  @media (max-width: 700px) {
+    .sa-panel {
+      padding: var(--z-space-4);
+    }
+  }
+}

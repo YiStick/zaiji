@@ -1,0 +1,122 @@
+[
+  {
+    "heroId": "581",
+    "awakened": true,
+    "id": "5813",
+    "name": "五光斩",
+    "type": "主动",
+    "icon": "/assets/skills/game-9b07306af681de6dd87dd50f70756e98d48467e566d8bce14353a50b6f98f85d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:5811:1",
+          "tips:5:1",
+          "skill:5814:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:5811:1",
+          "tips:5:1",
+          "skill:5814:1"
+        ],
+        "upgrade": "受到伤害时为伤害来源附加2层花忆"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:5811:1",
+          "tips:5:1",
+          "skill:5814:1"
+        ],
+        "upgrade": "对选定目标伤害系数提高至310%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:5811:1",
+          "tips:5:1",
+          "skill:5814:1"
+        ],
+        "upgrade": "对选定目标伤害系数提高至330%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:5811:1",
+          "tips:5:1",
+          "skill:5814:1"
+        ],
+        "upgrade": "对选定目标伤害系数提高至350%"
+      }
+    ],
+    "effects": {
+      "buff:5811:1": {
+        "description": "上限6层；达到上限时，歌留多对携带者施放『雨四光』（携带者回合开始前仅可被同一目标攻击1次），并在携带者回合后全部移除。",
+        "name": "花忆",
+        "references": []
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      },
+      "official-skill:0:5814": {
+        "name": "雨四光",
+        "description": "因记往昔，而允未来。拔出花见刃攻击敌方目标，造成攻击300%间接伤害。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "过往种种，皆有其旨。抽出花见刃，对选定目标附加2层花忆，造成攻击290%间接伤害，并对其他目标造成攻击195%间接伤害。"
+  },
+  {
+    "heroId": "582",
+    "awakened": true,
+    "id": "5821",
+    "name": "管弦奏",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-549556ad8699fe8664e7d331646524e6ff81ab03cd9bba82a84b5cec558cf19d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "管弦轻奏，对敌方目标造成攻击100%的伤害。"
+  }
+]

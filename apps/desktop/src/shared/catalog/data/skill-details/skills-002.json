@@ -1,0 +1,132 @@
+[
+  {
+    "heroId": "201",
+    "awakened": false,
+    "id": "2011",
+    "name": "雪球",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-f14387dd16a23a71472398f17f16c418dd038b0a42dae1408eb705427112131a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": "有25%基础概率使目标减速10点，持续2回合"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": "减速基础概率增至50%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      }
+    },
+    "baseDescription": "扔出雪球攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "201",
+    "awakened": false,
+    "id": "2013",
+    "name": "暴风雪",
+    "type": "主动",
+    "icon": "/assets/skills/capture-f9f8d7411bc8214e6009c239c169a496ce8fde2799ac3ac9482e21587fa43c8f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:101:1",
+          "tips:112:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:101:1",
+          "tips:112:1"
+        ],
+        "upgrade": "伤害增加至33%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:101:1",
+          "tips:112:1"
+        ],
+        "upgrade": "有8%基础概率减速10点，持续2回合"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:101:1",
+          "tips:112:1"
+        ],
+        "upgrade": "伤害增加至36%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:101:1",
+          "tips:112:1"
+        ],
+        "upgrade": "减速基础概率增至16%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:101:1": {
+        "description": "无法动作。",
+        "name": "冰冻",
+        "references": []
+      },
+      "tips:112:1": {
+        "description": "无法动作、速度降低20点。",
+        "name": "深度冰冻",
+        "references": []
+      }
+    },
+    "baseDescription": "召唤暴风雪攻击敌方全体3次，每次造成攻击30%伤害，并有8%基础概率将其冰冻1回合。若敌方带有减速效果，则最终概率提升10%。若目标为怪物，则基础概率提升至25%。\n再次攻击被冰冻的目标时，有30%概率转化为深度冰冻。若目标为怪物，则改为冰冻2回合。"
+  }
+]

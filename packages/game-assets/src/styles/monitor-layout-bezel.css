@@ -1,0 +1,78 @@
+/* MonitorLayoutCanvas 可选显示器硬件外观（窄边框壳体、状态微灯与底座支架，内屏严守直角）。 */
+@layer features {
+  .z-monitor-hardware {
+    --z-monitor-shell: color-mix(
+      in srgb,
+      var(--z-brand-primary) 62%,
+      var(--z-text-1)
+    );
+    display: grid;
+    justify-items: center;
+    inline-size: 100%;
+  }
+
+  .z-monitor-bezel {
+    position: relative;
+    inline-size: 100%;
+    box-sizing: border-box;
+    padding: 5px 5px 10px;
+    border: 1px solid
+      color-mix(in srgb, var(--z-monitor-shell) 80%, var(--z-border-strong));
+    border-radius: var(--z-radius-ctrl);
+    background: linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--z-monitor-shell) 86%, var(--z-text-2)),
+      var(--z-monitor-shell)
+    );
+    box-shadow: var(--z-shadow-card);
+  }
+
+  .z-monitor-bezel::after {
+    position: absolute;
+    inset-inline-end: 10px;
+    inset-block-end: 3px;
+    inline-size: 3px;
+    block-size: 3px;
+    border-radius: var(--z-radius-pill);
+    background: var(--z-brand-soft-bg);
+    opacity: 0.85;
+    content: "";
+    pointer-events: none;
+  }
+
+  .z-monitor-bezel .z-monitor-stage {
+    border: 1px solid color-mix(in srgb, var(--z-text-1) 24%, transparent);
+    border-radius: 0;
+  }
+
+  .z-monitor-stand {
+    position: relative;
+    inline-size: clamp(46px, 26%, 124px);
+    block-size: 18px;
+    pointer-events: none;
+  }
+
+  .z-monitor-stand::before,
+  .z-monitor-stand::after {
+    position: absolute;
+    background: var(--z-monitor-shell);
+    content: "";
+  }
+
+  .z-monitor-stand::before {
+    inset-block: 0;
+    inset-inline: 37%;
+    background: linear-gradient(
+      90deg,
+      var(--z-monitor-shell),
+      color-mix(in srgb, var(--z-brand-primary) 70%, var(--z-monitor-shell))
+    );
+  }
+
+  .z-monitor-stand::after {
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 4px;
+    border-radius: var(--z-radius-pill);
+  }
+}

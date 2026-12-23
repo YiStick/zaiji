@@ -1,0 +1,161 @@
+/* 角色头像、式神头像占位与顶栏角色切换器样式（严守 @layer features 与语义令牌）。 */
+@layer features {
+  .role-avatar {
+    --role-avatar-size: 44px;
+    --role-avatar-radius: 10px;
+    --role-avatar-font: 20px;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--role-avatar-size);
+    block-size: var(--role-avatar-size);
+    overflow: visible;
+  }
+  .role-avatar--sm {
+    --role-avatar-size: 24px;
+    --role-avatar-radius: 6px;
+    --role-avatar-font: 12px;
+  }
+  .role-avatar--md {
+    --role-avatar-size: 44px;
+    --role-avatar-radius: 10px;
+    --role-avatar-font: 20px;
+  }
+  .role-avatar--lg {
+    --role-avatar-size: 58px;
+    --role-avatar-radius: var(--z-radius-card, 14px);
+    --role-avatar-font: 28px;
+  }
+  .profile-rail .role-avatar--lg {
+    --role-avatar-size: clamp(48px, 6cqw, 58px);
+    --role-avatar-font: var(--z-type-studio, 24px);
+  }
+  .role-avatar-inner {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: hidden;
+    border-radius: var(--role-avatar-radius);
+    border: 1px solid var(--z-border-default);
+    background: linear-gradient(
+      145deg,
+      var(--z-brand-btn-bg),
+      var(--z-brand-btn-active)
+    );
+    color: var(--z-text-on-brand);
+    font-family: serif;
+    font-size: var(--role-avatar-font);
+    line-height: 1;
+    user-select: none;
+  }
+  .role-avatar[data-has-image="true"] .role-avatar-inner {
+    background: var(--z-bg-surface);
+    border-color: color-mix(
+      in srgb,
+      var(--z-brand-primary) 48%,
+      var(--z-bg-surface)
+    );
+  }
+  .role-avatar[data-has-frame="true"] .role-avatar-inner {
+    border-color: transparent;
+  }
+  .role-avatar-initial {
+    position: relative;
+    z-index: 0;
+  }
+  .role-avatar-image {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    background: var(--z-bg-surface, transparent);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.16s ease;
+  }
+  .role-avatar-image[data-loaded="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+  .role-avatar-frame {
+    position: absolute;
+    inset: -14%;
+    z-index: var(--z-idx-raised);
+    display: block;
+    inline-size: 128%;
+    block-size: 128%;
+    max-inline-size: none;
+    object-fit: contain;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.16s ease;
+  }
+  .role-avatar-frame[data-loaded="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+  .hero-avatar {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 4px;
+    vertical-align: middle;
+    background: var(--z-bg-recessed);
+  }
+  .avatar-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--z-text-2);
+  }
+  .role-switcher {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    gap: 8px;
+  }
+  .role-switcher-label {
+    flex: 0 0 auto;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+  .role-switcher-menu {
+    width: clamp(180px, 24vw, 320px);
+    min-width: 0;
+  }
+  .role-primary-toggle {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: var(--z-text-2);
+  }
+  .role-primary-toggle:hover:not(:disabled) {
+    color: var(--z-brand-primary);
+  }
+  .role-primary-toggle.is-primary {
+    color: var(--z-brand-primary);
+  }
+  @media (max-width: 700px) {
+    .role-switcher-label {
+      display: none;
+    }
+    .role-switcher-menu {
+      width: 220px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .role-avatar-image,
+    .role-avatar-frame {
+      transition: none;
+    }
+  }
+}

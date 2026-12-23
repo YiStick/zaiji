@@ -1,0 +1,151 @@
+/* 御魂分析通用详情抽屉、进度弹框、一键提升高杠杆胚子、引导面板与分享摘要弹窗样式。 */
+@layer features {
+  .sa-detail-dialog,
+  .sa-upgrade-modal {
+    width: min(920px, calc(100% - 40px));
+  }
+  .sa-progress-modal {
+    width: min(560px, calc(100% - 40px));
+  }
+  .sa-dialog-stack,
+  .sa-embryo-list,
+  .sa-embryo-meta,
+  .sa-dialog-banner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    min-width: 0;
+  }
+  .sa-embryo-list,
+  .sa-dialog-banner {
+    gap: var(--z-space-2);
+  }
+  .sa-embryo-meta {
+    gap: var(--z-space-1);
+  }
+  :is(.sa-detail-dialog, .sa-upgrade-modal, .sa-share-dialog, .sa-progress-modal)
+    :where(h2, h3, h4, p) {
+    margin: 0;
+  }
+  .sa-dialog-stack .sa-subcard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+  }
+  .sa-dialog-banner {
+    padding: var(--z-space-3) var(--z-space-4);
+    border-radius: var(--z-radius-ctrl);
+  }
+  .sa-dialog-alert {
+    border: 1px solid color-mix(in srgb, var(--z-danger-fg) 42%, var(--z-border-default));
+    background: color-mix(in srgb, var(--z-danger-fg) 9%, var(--z-bg-surface));
+  }
+  .sa-stale-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    padding: var(--z-space-2) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    border: 1px solid var(--z-accent-soft-border);
+    background: var(--z-accent-soft-bg);
+    color: var(--z-accent-fg);
+    font-size: var(--z-type-meta);
+  }
+  .sa-stale-banner .outline {
+    min-height: 30px;
+    padding: 0 var(--z-space-3);
+  }
+  .sa-start-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--z-space-3);
+    min-height: 260px;
+    padding: var(--z-space-7) var(--z-space-5);
+  }
+  .sa-start-panel p {
+    max-width: 56ch;
+  }
+  .sa-progress-stages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+  .sa-stage-chip {
+    padding: 3px var(--z-space-2);
+    border-radius: 999px;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .sa-stage-chip.is-active {
+    border-color: var(--z-brand-primary);
+    background: var(--z-brand-soft-border);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+  .sa-stage-chip.is-done {
+    border-color: color-mix(in srgb, var(--z-success-fg) 44%, var(--z-border-default));
+    background: color-mix(in srgb, var(--z-success-fg) 11%, var(--z-bg-surface));
+    color: var(--z-success-fg);
+    font-weight: 600;
+  }
+  .sa-dialog-pieces {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--z-space-3);
+  }
+  .sa-dialog-pieces .sa-piece-weak.soul-piece-card,
+  .sa-dialog-pieces .sa-piece-weak {
+    border-color: var(--z-danger-bd, var(--z-danger-fg));
+    background: var(--z-danger-bg, color-mix(in srgb, var(--z-danger-fg) 7%, var(--z-bg-surface)));
+  }
+  .sa-embryo-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    padding: var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    min-width: 0;
+  }
+  .sa-embryo-main {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--z-space-3);
+    min-width: 0;
+    flex: 1 1 280px;
+  }
+  .sa-embryo-main .soul-icon-frame {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .sa-embryo-main .soul-icon {
+    width: 30px;
+    height: 30px;
+    background: var(--z-bg-surface);
+  }
+  .sa-drop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--z-space-2);
+  }
+  .sa-share-pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: var(--z-type-control);
+    line-height: var(--leading-body);
+    color: var(--z-text-1);
+  }
+}

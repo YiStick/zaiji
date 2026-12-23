@@ -1,0 +1,148 @@
+[
+  {
+    "heroId": "580",
+    "awakened": true,
+    "id": "5802",
+    "name": "澄空彩虹",
+    "type": "被动",
+    "icon": "/assets/skills/game-5645f1a8ad7e2fe2efabac7efa12bac0858a5af58e7a88294c1385c7964dea6c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5802:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5802:1"
+        ],
+        "upgrade": "储存伤害的比例提升至25%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5802:1"
+        ],
+        "upgrade": "储存伤害的比例提升至30%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5802:1"
+        ],
+        "upgrade": "自身和初始攻击最高的非召唤物友方受伤时，至多消耗初始攻击60%的彩虹能量抵挡等量的伤害"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5802:1"
+        ],
+        "upgrade": "自身受伤时，抵挡伤害所消耗的彩虹能量提升至初始攻击的90%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:5802:1": {
+        "description": "至多储存自身初始攻击的2400%。",
+        "name": "彩虹能量",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。其他友方造成伤害时，储存等同于伤害20%的彩虹能量。回合开始前，若存在生命比例低于70%的非召唤物友方，消耗初始攻击120%的彩虹能量治疗该目标，至多治疗3名。"
+  },
+  {
+    "heroId": "580",
+    "awakened": true,
+    "id": "5803",
+    "name": "晴日华光",
+    "type": "主动",
+    "icon": "/assets/skills/game-bbfb5f35db2119594fbd6c80b88a591fe49e844b24d592fac9fa55ecd860d2c3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:5803:1",
+          "tips:5802:1",
+          "buff:5804:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:5803:1",
+          "tips:5802:1",
+          "buff:5804:1"
+        ],
+        "upgrade": "储存彩虹能量的系数提升至660%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:5803:1",
+          "tips:5802:1",
+          "buff:5804:1"
+        ],
+        "upgrade": "储存彩虹能量的系数提升至720%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:5803:1",
+          "tips:5802:1",
+          "buff:5804:1"
+        ],
+        "upgrade": "带有霹雳娃娃的友方造成伤害或受到伤害后，为3名生命比例最低的非召唤物友方目标治疗初始攻击120%的生命（自身回合开始前限4次）"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:5803:1",
+          "tips:5802:1",
+          "buff:5804:1"
+        ],
+        "upgrade": "先机：对初始攻击最高的友方施放「晴日华光」"
+      }
+    ],
+    "effects": {
+      "buff:5803:1": {
+        "description": "携带者造成间接伤害时，额外对目标造成1次该次伤害的15%间接伤害（伤害至多不超过自身初始攻击4000%）。",
+        "name": "霹雳娃娃",
+        "references": []
+      },
+      "tips:5802:1": {
+        "description": "至多储存自身初始攻击的2400%。",
+        "name": "彩虹能量",
+        "references": []
+      },
+      "buff:5804:1": {
+        "description": "上限3个，敌我双方回合开始前，解除1名非召唤物友方的冰冻类控制效果并消耗1个。",
+        "name": "晴空娃娃",
+        "references": []
+      }
+    },
+    "baseDescription": "驱散阴霾，彩虹当空，使1位除自身外的友方获得霹雳娃娃，维持1回合，并储存等同于初始攻击600%的彩虹能量。每获得600%初始攻击的彩虹能量，获得1个晴空娃娃（回合开始前，至多获得3个）。"
+  }
+]

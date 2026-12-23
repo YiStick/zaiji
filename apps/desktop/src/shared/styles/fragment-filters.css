@@ -1,0 +1,74 @@
+/* 式神与碎片分类筛选按钮（纯 2.0 语义令牌，完整跟随三风格与 9 色体系）。 */
+@layer base {
+  .fragment-filters {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 26px 15px;
+  }
+  .fragment-filter {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--z-text-1);
+    border-radius: var(--z-radius-ctrl);
+    padding: 7px 11px;
+    white-space: nowrap;
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    transition:
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      color var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .fragment-filter:hover {
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+  }
+  .fragment-filter.active {
+    border-color: var(--z-brand-soft-border);
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+  }
+  .fragment-filter span {
+    margin-left: 6px;
+    color: var(--z-text-2);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .fragment-filter.active span {
+    color: var(--z-text-1);
+  }
+  .hero-filter {
+    text-align: left;
+  }
+  .fragment-filter .hero-filter-counts {
+    display: block;
+    margin: 4px 0 0;
+    color: var(--z-text-2);
+    font-size: 11px;
+    font-weight: 400;
+  }
+  .fragment-filter.active .hero-filter-counts {
+    color: var(--z-text-1);
+  }
+  .fragment-filters .fragment-filter:not(.active):hover {
+    background: var(--z-brand-soft-bg);
+    border-color: var(--z-brand-soft-border);
+    color: var(--z-brand-primary);
+  }
+  .fragment-filters .fragment-filter.active:hover {
+    background: var(--z-brand-soft-hover);
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+  }
+  .fragment-filter:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  @media (max-width: 700px) {
+    .fragment-filters {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  }
+}

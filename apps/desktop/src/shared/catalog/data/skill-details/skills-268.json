@@ -1,0 +1,142 @@
+[
+  {
+    "heroId": "342",
+    "awakened": true,
+    "id": "3423",
+    "name": "敌在酒碗处！",
+    "type": "主动",
+    "icon": "/assets/skills/capture-0aead09c33d44a346e53d73ebf64f3c4e1912ddaa2adde6dc8f21cfc44d3eee3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3423:2",
+          "tips:2:1",
+          "tips:103:1",
+          "skill:3421:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3423:2",
+          "tips:2:1",
+          "tips:103:1",
+          "skill:3421:1"
+        ],
+        "upgrade": "混乱基础概率增至28%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3423:2",
+          "tips:2:1",
+          "tips:103:1",
+          "skill:3421:1"
+        ],
+        "upgrade": "混乱基础概率增至32%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3423:2",
+          "tips:2:1",
+          "tips:103:1",
+          "skill:3421:1"
+        ],
+        "upgrade": "混乱基础概率增至36%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3423:2",
+          "tips:2:1",
+          "tips:103:1",
+          "skill:3421:1"
+        ],
+        "upgrade": "混乱基础概率增至40%"
+      }
+    ],
+    "effects": {
+      "buff:3423:2": {
+        "description": "受到的普攻伤害提升20%，并成为混乱者的优先攻击目标。\n被普攻攻击时消耗1层，每次行动中最多消耗1层。",
+        "name": "众矢之的",
+        "references": [
+          "tips:103:1"
+        ]
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:103:1": {
+        "description": "被混乱的敌方在行动时，强制使用普攻攻击场上随机目标。",
+        "name": "混乱",
+        "references": []
+      },
+      "skill:3421:1": {
+        "description": "用言语攻击敌方目标，造成攻击100%的伤害。若攻击后目标带有混乱，则有40%概率使其立即进行一次普攻。",
+        "name": "听咱一言",
+        "references": [
+          "tips:103:1"
+        ],
+        "upgrades": {
+          "2": "立即进行普攻的概率增至50%",
+          "3": "立即进行普攻的概率增至60%",
+          "4": "立即进行普攻的概率增至80%",
+          "5": "立即进行普攻的概率增至100%"
+        }
+      }
+    },
+    "baseDescription": "将酒碗抛向敌方目标，为其附加5层众矢之的，直到战斗结束。然后使敌方全体有25%基础概率混乱，持续1回合。\n为下一次『听咱一言』附加额外效果：有40%基础概率使目标混乱，持续1回合。\n众矢之的额外效果：被友方单位普攻后，若生命比例低于攻击来源，则反击攻击来源。"
+  },
+  {
+    "heroId": "343",
+    "awakened": true,
+    "id": "3431",
+    "name": "无剑",
+    "type": "普攻",
+    "icon": "/assets/skills/game-95fdcff71b428e8f682296f74d0a3e3b3c9049aa79e8af8abb32657ce6d407a7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "切断敌方目标，造成攻击100%伤害。"
+  }
+]

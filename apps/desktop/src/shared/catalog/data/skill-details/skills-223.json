@@ -1,0 +1,150 @@
+[
+  {
+    "heroId": "322",
+    "awakened": true,
+    "id": "3221",
+    "name": "鬼爪",
+    "type": "普攻",
+    "icon": "/assets/skills/game-51ef4ea0d904d6bf502d10d359667c00506130a331a1eafc8cb7a5f5669b9ee6.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "挥动鬼爪猛烈攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "322",
+    "awakened": true,
+    "id": "3222",
+    "name": "狂意",
+    "type": "被动",
+    "icon": "/assets/skills/game-9b60228252080294c5f0a7f34e2cb17855017be81fea82cea419a8efc519d104.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:3223:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:3223:1"
+        ],
+        "upgrade": "上限增至30%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:3223:1"
+        ],
+        "upgrade": "上限增至40%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:3223:1"
+        ],
+        "upgrade": "上限增至50%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:3223:1"
+        ],
+        "upgrade": "若鬼焰击败非召唤物的敌方，其后鬼手的攻击将额外附加一段伤害，等同先前鬼焰过量伤害的总和"
+      }
+    ],
+    "effects": {
+      "skill:3223:1": {
+        "description": "催动强劲的妖力，打开炼狱之门，号令汹涌而出的鬼焰对敌方全体造成攻击131%伤害，然后召唤出巨大的鬼手粉碎敌方目标，造成攻击131%伤害。\n若所选目标被鬼焰击败，鬼手会攻击生命最高的敌方。",
+        "name": "炼狱之门",
+        "references": [],
+        "upgrades": {
+          "2": "鬼焰和鬼手伤害增加至138%",
+          "3": "鬼焰和鬼手伤害增加至145%",
+          "4": "鬼焰和鬼手伤害增加至151%",
+          "5": "鬼焰和鬼手伤害增加至164%"
+        }
+      }
+    },
+    "baseDescription": "当『炼狱之门』的鬼焰将攻击超过1名敌方时，每有1个额外敌方可使鬼焰提升10%伤害，上限20%。"
+  },
+  {
+    "heroId": "322",
+    "awakened": true,
+    "id": "3223",
+    "name": "炼狱之门",
+    "type": "主动",
+    "icon": "/assets/skills/game-e26c34a2a4d6088272753600b4359d594d3020436d0d0e7aa927e101aa0d8fae.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "鬼焰和鬼手伤害增加至138%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "鬼焰和鬼手伤害增加至145%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "鬼焰和鬼手伤害增加至151%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "鬼焰和鬼手伤害增加至164%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "催动强劲的妖力，打开炼狱之门，号令汹涌而出的鬼焰对敌方全体造成攻击131%伤害，然后召唤出巨大的鬼手粉碎敌方目标，造成攻击131%伤害。\n若所选目标被鬼焰击败，鬼手会攻击生命最高的敌方。"
+  }
+]

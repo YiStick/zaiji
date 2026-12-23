@@ -1,0 +1,150 @@
+[
+  {
+    "heroId": "319",
+    "awakened": false,
+    "id": "3191",
+    "name": "灵力迸发",
+    "type": "普攻",
+    "icon": "/assets/skills/game-9809a531f9776d4c4fa54d2f4561a50b496a3a0626d1f4025c05082a7a933141.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至95%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至100%，驱散概率增至100%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "闪现并推出灵力攻击敌方目标，造成攻击80%伤害并有50%概率驱散1个增益状态。"
+  },
+  {
+    "heroId": "319",
+    "awakened": false,
+    "id": "3192",
+    "name": "灵魂结界",
+    "type": "被动",
+    "icon": "/assets/skills/game-b9c85c0d4dfb49626ac589ece97bf125c3f65eb73d6c447cdc14f51100d851fb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "buff:3192:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "buff:3192:1": {
+        "description": "视为护盾，不受暴击属性影响。当一次伤害足以击破护盾时，可将该次过量伤害吸收。",
+        "name": "灵魂结界",
+        "references": []
+      }
+    },
+    "baseDescription": "回合结束后，若自身未处于无法动作，释放灵魂结界防御自身，能吸收攻击100％的伤害。"
+  },
+  {
+    "heroId": "319",
+    "awakened": false,
+    "id": "3193",
+    "name": "破魔之箭",
+    "type": "主动",
+    "icon": "/assets/skills/capture-7b8e49788f98783c866cdca414a696d61cc27c906a3125ca7ceddab9c28cc240.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:3193:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:3193:1"
+        ],
+        "upgrade": "伤害增加至276%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:3193:1"
+        ],
+        "upgrade": "伤害增加至289%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:3193:1"
+        ],
+        "upgrade": "伤害增加至302%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:3193:1",
+          "buff:3194:1"
+        ],
+        "upgrade": "若破魔被驱散，则为目标附加四魂封印，将使式神所配戴御魂效果、被动技能失效，持续2回合"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:3193:1": {
+        "description": "无法获得增益印记或状态。",
+        "name": "破魔",
+        "references": []
+      },
+      "buff:3194:1": {
+        "description": "式神所配戴御魂效果失效，式神被动技能失效。",
+        "name": "四魂封印",
+        "references": []
+      }
+    },
+    "baseDescription": "向敌方目标射出圣属性的强力箭矢，造成攻击263%伤害，并有100%基础概率附加破魔，持续2回合；对带有破魔的敌方，伤害提升100%。"
+  }
+]

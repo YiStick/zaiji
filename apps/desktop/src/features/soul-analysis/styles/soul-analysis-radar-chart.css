@@ -1,0 +1,91 @@
+/* 板块三（御魂雷达）内联 SVG 多边形、顶点、达标线与图例样式。 */
+@layer features {
+  .sa-radar-svg-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--z-space-3);
+    min-width: 0;
+  }
+  .sa-radar-svg {
+    width: 100%;
+    max-width: 360px;
+    overflow: visible;
+  }
+  .sa-radar-grid-ring,
+  .sa-radar-pass-ring,
+  .sa-radar-spoke {
+    fill: none;
+    stroke: var(--z-border-default);
+  }
+  .sa-radar-pass-ring {
+    stroke: var(--z-success-fg);
+    stroke-dasharray: 4 3;
+  }
+  .sa-radar-poly-0,
+  .sa-radar-poly-1,
+  .sa-radar-poly-2,
+  .sa-radar-poly-potential {
+    --poly: var(--z-chart-1, var(--z-brand-primary));
+    fill: color-mix(in srgb, var(--poly) 18%, transparent);
+    stroke: var(--poly);
+    stroke-width: 2;
+  }
+  .sa-radar-poly-1,
+  .sa-radar-swatch--s1 {
+    --poly: var(--z-chart-2, var(--sa-mild));
+  }
+  .sa-radar-poly-2,
+  .sa-radar-swatch--s2 {
+    --poly: var(--z-chart-3, var(--sa-amber));
+  }
+  .sa-radar-poly-potential,
+  .sa-radar-swatch--potential {
+    --poly: var(--z-chart-5, var(--sa-potential));
+    stroke-dasharray: 5 4;
+  }
+  .sa-radar-swatch--pass {
+    --poly: var(--z-success-fg);
+  }
+  .sa-radar-vertex {
+    cursor: pointer;
+  }
+  .sa-radar-vertex-dot {
+    fill: var(--z-brand-primary);
+    stroke: var(--z-bg-surface);
+    stroke-width: 2;
+  }
+  .sa-radar-vertex-dot.is-muted,
+  .sa-radar-vertex-label.is-muted {
+    fill: var(--z-text-2);
+  }
+  .sa-radar-vertex-dot.is-selected,
+  .sa-radar-vertex-label.is-selected {
+    fill: var(--z-brand-primary);
+    font-weight: 700;
+  }
+  .sa-radar-vertex-label {
+    fill: var(--z-text-1);
+    font-size: 12px;
+  }
+  .sa-radar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--z-space-2);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .sa-radar-swatch {
+    display: inline-block;
+    width: 12px;
+    vertical-align: middle;
+    margin-right: 6px;
+    border-top: 3px solid var(--poly, var(--z-brand-primary));
+  }
+  .sa-radar-swatch--potential,
+  .sa-radar-swatch--pass {
+    border-top-style: dashed;
+  }
+}

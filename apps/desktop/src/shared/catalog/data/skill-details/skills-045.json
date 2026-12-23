@@ -1,0 +1,124 @@
+[
+  {
+    "heroId": "225",
+    "awakened": false,
+    "id": "2253",
+    "name": "毒气喷泉",
+    "type": "主动",
+    "icon": "/assets/skills/capture-329988f3a93529dc40586848607838abd4cb4391be73f2894a5c08f4dde14ade.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:2253:1",
+          "tips:5:1",
+          "buff:2255:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:2253:1",
+          "tips:5:1",
+          "buff:2255:1"
+        ],
+        "upgrade": "伤害增至80%，间接伤害增至23%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:2253:1",
+          "tips:5:1",
+          "buff:2255:1"
+        ],
+        "upgrade": "伤害增至84%，间接伤害增至24%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:2253:1",
+          "tips:5:1",
+          "buff:2255:1"
+        ],
+        "upgrade": "伤害增至88%，间接伤害增至25%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:2253:1",
+          "tips:5:1",
+          "buff:2255:1"
+        ],
+        "upgrade": "伤害增至92%，间接伤害增至26%"
+      }
+    ],
+    "effects": {
+      "buff:2253:1": {
+        "description": "回合后造成间接伤害。",
+        "name": "跳跳尸毒",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      },
+      "buff:2255:1": {
+        "description": "降低40%防御。",
+        "name": "腐蚀毒素",
+        "references": []
+      }
+    },
+    "baseDescription": "喷吐毒气攻击敌方全体，造成攻击76%伤害并附加跳跳尸毒，造成22%间接伤害，持续2回合。\n敌方带有的跳跳尸毒被驱散时，为其附加腐蚀毒素，持续2回合。"
+  },
+  {
+    "heroId": "225",
+    "awakened": true,
+    "id": "2251",
+    "name": "直拳",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-d2f0073437c6325dc74eabb54f03c35b1994aa187d0bc9658448feeec5b6f2d0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "往前跳并奋力使出直拳攻击敌方目标，造成攻击100%伤害。"
+  }
+]

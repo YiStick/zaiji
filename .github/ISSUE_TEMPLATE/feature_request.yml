@@ -1,0 +1,31 @@
+name: 功能建议（Feature Request）
+description: 提出新功能想法或交互体验改进建议
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出功能建议！请注意：崽记坚持**游戏进程零干扰、只读核验、隐私本地化**原则，不接受修改游戏内存或自动化模拟点击类需求。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景与痛点
+      description: 描述你当前遇到的问题或希望改善的流程
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望方案
+      description: 你希望崽记如何呈现或解决该问题？
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 补充说明（可选）
+      description: 可附参考界面说明、边界条件或替代思路

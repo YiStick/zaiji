@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-142",
+    "question": "九命猫有几条尾巴？",
+    "answer": "2",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "9"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-143",
+    "question": "以下哪个不是椒图的技能效果？",
+    "answer": "冰冻攻击目标",
+    "options": [
+      "冰冻攻击目标",
+      "增加暴击伤害",
+      "平摊受到的伤害",
+      "降低敌人速度"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-144",
+    "question": "铁鼠胸口的木牌上写的字是？",
+    "answer": "奉纳",
+    "options": [
+      "奉纳",
+      "铁鼠",
+      "九命猫",
+      "钱"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-145",
+    "question": "独眼小僧背着的石僧是他的？",
+    "answer": "师父",
+    "options": [
+      "师父",
+      "仇人",
+      "家人",
+      "朋友"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-146",
+    "question": "传记中，小袖之手一直在等待谁归来？",
+    "answer": "弟弟",
+    "options": [
+      "弟弟",
+      "恋人",
+      "父亲",
+      "儿子"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-147",
+    "question": "辉夜姬的坐骑是什么？",
+    "answer": "竹子",
+    "options": [
+      "竹子",
+      "狐狸",
+      "山蛙",
+      "妖锅"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-148",
+    "question": "剧情中，是谁将在宫廷中沉睡的妖刀姬唤醒？",
+    "answer": "荒",
+    "options": [
+      "荒",
+      "御馔津",
+      "晴明",
+      "白狼"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-149",
+    "question": "两面佛的两面分别是什么？",
+    "answer": "风神雷神",
+    "options": [
+      "风神雷神",
+      "风神火神",
+      "水神火神",
+      "水神雷神"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-150",
+    "question": "茨木呱的妹妹是谁？",
+    "answer": "辉夜姬呱",
+    "options": [
+      "辉夜姬呱",
+      "彼岸花呱",
+      "阎魔呱",
+      "小鹿男呱"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-151",
+    "question": "酒吞呱的好朋友是谁？",
+    "answer": "茨木呱",
+    "options": [
+      "茨木呱",
+      "一目连呱",
+      "两面佛呱",
+      "荒川呱"
+    ],
+    "correctIndex": 0
+  }
+]

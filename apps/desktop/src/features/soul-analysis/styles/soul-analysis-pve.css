@@ -1,0 +1,186 @@
+/* 御魂分析 · 板块二（PVE 御魂）工具栏、进度条、速度输出条、传家宝与辅助卡片样式。 */
+@layer features {
+  .pve-section,
+  .pve-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-4);
+    min-width: 0;
+  }
+  .pve-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+  }
+  .pve-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-3);
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+  .pve-progress-track {
+    flex: 1 1 160px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--z-bg-hover);
+    overflow: hidden;
+  }
+  .pve-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--z-brand-primary);
+    transition: width 140ms ease;
+  }
+  .pve-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+  }
+  .pve-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+  .pve-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    height: auto;
+    min-height: var(--control-compact-min-height);
+    padding: var(--z-space-1) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    line-height: 1.35;
+    white-space: normal;
+    cursor: pointer;
+  }
+  .pve-hero-pill:hover {
+    border-color: var(--z-brand-primary);
+    background: var(--z-bg-hover);
+  }
+  .pve-hero-pill.is-active {
+    border-color: var(--z-brand-primary);
+    background: var(--z-brand-soft-border);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+  .pve-avatar-xs,
+  .pve-avatar-sm {
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 auto;
+    background: var(--z-bg-hover);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .pve-avatar-xs {
+    width: 22px;
+    height: 22px;
+  }
+  .pve-avatar-sm {
+    width: 34px;
+    height: 34px;
+  }
+  .pve-hero-identity {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-3);
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .pve-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2) var(--z-space-4);
+  }
+  .pve-checks-group,
+  .pve-thresholds-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2) var(--z-space-4);
+  }
+  .pve-thresholds-group {
+    gap: var(--z-space-2) var(--z-space-3);
+  }
+  .pve-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--z-type-control);
+    color: var(--z-text-1);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pve-check.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .page-frame .pve-toolbar .pve-num-input {
+    width: 88px;
+  }
+  .pve-speed-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--z-space-3);
+  }
+  .pve-speed-card-title {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  @media (max-width: 1120px) {
+    .pve-speed-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .pve-speed-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .pve-heirloom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--z-space-4);
+  }
+  .pve-assist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: var(--z-space-3);
+  }
+  .pve-assist-plans {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    margin-top: var(--z-space-3);
+  }
+  .pve-plan-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-1);
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+  .pve-mode-tag {
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-hover);
+    font-size: var(--z-type-badge);
+    color: var(--z-text-2);
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+}

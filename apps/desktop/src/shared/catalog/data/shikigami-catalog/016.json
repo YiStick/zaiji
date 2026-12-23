@@ -1,0 +1,53 @@
+{
+  "606": {
+    "name": "言和",
+    "avatar": "/assets/shikigami/606.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "和音",
+      "与风言",
+      "听我一律"
+    ]
+  },
+  "607": {
+    "name": "百羽凤凰火",
+    "avatar": "/assets/shikigami/607.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "唤羽",
+      "未熄羽",
+      "百羽衔火"
+    ]
+  },
+  "608": {
+    "name": "石长姬",
+    "avatar": "/assets/shikigami/608.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "叩岩",
+      "磐长纪",
+      "永恒回响"
+    ]
+  },
+  "609": {
+    "name": "咲耶",
+    "avatar": "/assets/shikigami/609.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "瞬影",
+      "刹那之花",
+      "凝结之珀"
+    ]
+  },
+  "611": {
+    "name": "大天狗·高天铁羽",
+    "avatar": "/assets/shikigami/611.webp",
+    "rarity": "UR",
+    "referenceSkills": [
+      "劲羽",
+      "心羽之佑",
+      "万风钧落",
+      "羽影相合"
+    ]
+  }
+}

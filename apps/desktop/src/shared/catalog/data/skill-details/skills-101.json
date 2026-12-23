@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "261",
+    "awakened": false,
+    "id": "2613",
+    "name": "兄弟之绊",
+    "type": "主动",
+    "icon": "/assets/skills/capture-ac0c3a5f3b4ecba3908c086cd309ed34da3e0158fa37f3cc9256ed8beeb86f3f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:2613:1",
+          "buff:2614:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:2613:1",
+          "buff:2614:1"
+        ],
+        "upgrade": "二哥呼哨提升攻击效果增至20%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:2613:1",
+          "buff:2614:1"
+        ],
+        "upgrade": "可以使友方全体增加30%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:2613:1",
+          "buff:2614:1"
+        ],
+        "upgrade": "三弟呼哨提升效果抵抗增至20%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:2613:1",
+          "buff:2614:1"
+        ],
+        "upgrade": "二哥呼哨提升攻击效果增至25%"
+      }
+    ],
+    "effects": {
+      "buff:2613:1": {
+        "description": "提升15%攻击。",
+        "name": "二哥呼哨",
+        "references": []
+      },
+      "buff:2614:1": {
+        "description": "提升10%效果抵抗。",
+        "name": "三弟呼哨",
+        "references": []
+      }
+    },
+    "baseDescription": "激励队友，使友方全体获得二哥呼哨、三弟呼哨，持续2回合。"
+  },
+  {
+    "heroId": "261",
+    "awakened": true,
+    "id": "2611",
+    "name": "胖揍",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-7d10b4d2f1f2c51526609710df515cd364fb34c47f2b58f97f7f670ca806cccd.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:108:1": {
+        "description": "无法被驱散，无法动作。",
+        "name": "眩晕",
+        "references": []
+      }
+    },
+    "baseDescription": "使用多种武器攻击敌方目标，造成攻击100%伤害，有20%基础概率随机附加以下一种效果，降低30%防御2回合、眩晕1回合、或每回合受到生命上限5%的伤害，持续2回合。"
+  }
+]

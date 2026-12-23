@@ -1,0 +1,50 @@
+/* 档案资源采用两列内凹小卡网格，无多余外框与零间隙十字线。 */
+@layer features {
+  .profile-resources {
+    --profile-resource-icon-size: clamp(24px, 2rem, 36px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    align-self: start;
+    width: 100%;
+    gap: var(--z-space-2);
+    margin: var(--z-space-4) 0;
+  }
+  .profile-resources > div {
+    position: relative;
+    min-width: 0;
+    padding: var(--z-space-3) var(--z-space-4);
+    padding-inline-start: calc(
+      var(--z-space-3) + var(--profile-resource-icon-size) + var(--z-space-2)
+    );
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+    background: var(--z-bg-recessed);
+  }
+  .profile-resource-icon {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--z-space-3);
+    inline-size: var(--profile-resource-icon-size);
+    block-size: var(--profile-resource-icon-size);
+    margin-block: auto;
+    object-fit: contain;
+  }
+  .profile-resources dt {
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .profile-resources dd {
+    margin: var(--z-space-1) 0 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-metrics .profile-collection-complete {
+    color: var(--z-success-fg);
+    font-weight: 600;
+  }
+}

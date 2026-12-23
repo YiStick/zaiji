@@ -1,0 +1,39 @@
+/* 御魂整理 Design System 2.0 语义令牌样式（三风格同心圆角、条件流积木与 8px 扫码白静区）。 */
+@layer features {
+  .soul-discard-page .discard-panel {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    padding: var(--z-pad-card);
+    color: var(--z-text-1);
+  }
+
+  .soul-discard-page .rule-flow-card,
+  .soul-discard-page .discard-soul {
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+  }
+
+  .soul-discard-page .rule-view-btn {
+    border-radius: var(--z-radius-pill);
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+  }
+
+  .soul-discard-page .rule-view-btn.active {
+    background: var(--z-brand-soft-bg);
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+
+  .soul-discard-page .discard-qr {
+    padding: 8px;
+    border-radius: 8px;
+    background: var(--z-qr-quiet-bg);
+    border: 1px solid var(--z-border-subtle);
+  }
+}

@@ -1,0 +1,53 @@
+/* 游戏窗口选择区与已选窗口状态行的样式，间距、字号和圆角沿用共享变量。 */
+@layer features {
+  .location-clients {
+    display: grid;
+    gap: var(--z-space-2);
+  }
+  .location-clients-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+    color: var(--z-text-2);
+  }
+  .location-clients-head button {
+    min-height: var(--control-compact-min-height);
+  }
+  .location-client-status {
+    display: grid;
+    gap: var(--z-space-2);
+    max-height: 160px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+  .location-client-status li {
+    display: grid;
+    gap: var(--z-space-1);
+    min-width: 0;
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    overflow-wrap: anywhere;
+  }
+  .location-client-status strong {
+    font-size: var(--z-type-body);
+    font-weight: 600;
+    line-height: var(--leading-body);
+    color: var(--z-text-1);
+  }
+  .location-client-status small {
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+    color: var(--z-text-2);
+  }
+  .location-page .location-client-status .location-result--bad {
+    font-weight: 700;
+    color: var(--z-text-1);
+  }
+}

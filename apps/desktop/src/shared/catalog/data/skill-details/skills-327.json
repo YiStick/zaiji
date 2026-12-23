@@ -1,0 +1,163 @@
+[
+  {
+    "heroId": "371",
+    "awakened": false,
+    "id": "3711",
+    "name": "花纸散",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-a8c710ac332948aec30d273d5cf1dff5a64131659972391467ef42e1e121c4af.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "向敌方目标丢出手中的花纸，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "371",
+    "awakened": false,
+    "id": "3713",
+    "name": "变幻自在",
+    "type": "主动",
+    "icon": "/assets/skills/capture-248e154dc4f28b3d61af9ab64589790c7cc7b4af64c9c2542dbac8b90d15d8d0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:3711:1",
+          "tips:3713:1",
+          "skill:3714:1",
+          "skill:3715:1",
+          "skill:3716:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:3711:1",
+          "tips:3713:1",
+          "skill:3714:1",
+          "skill:3715:1",
+          "skill:3716:1"
+        ],
+        "upgrade": "花纸盾的吸收系数提高至30%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:3711:1",
+          "tips:3713:1",
+          "skill:3714:1",
+          "skill:3715:1",
+          "skill:3716:1"
+        ],
+        "upgrade": "「你是坏人」额外造成攻击180%的伤害"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:3711:1",
+          "tips:3713:1",
+          "skill:3714:1",
+          "skill:3715:1",
+          "skill:3716:1",
+          "buff:37152:1"
+        ],
+        "upgrade": "「别再追我啦」对目标施加百花纸，持续1回合"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:3711:1",
+          "tips:3713:1",
+          "skill:3714:1",
+          "skill:3715:1",
+          "skill:3716:1"
+        ],
+        "upgrade": "「快躲起来」治疗所有队友川猿31%攻击的生命"
+      }
+    ],
+    "effects": {
+      "tips:3711:1": {
+        "description": "战斗开始时，获得3张变身花纸。每次变幻形态消耗1张，当变身花纸张数为0时，川猿失去变幻形态的能力。",
+        "name": "变身花纸",
+        "references": []
+      },
+      "tips:3713:1": {
+        "description": "川猿变化时产生的护盾，能吸收一定量伤害，无法驱散。",
+        "name": "花纸盾",
+        "references": []
+      },
+      "buff:37152:1": {
+        "description": "回合结束后，受到川猿攻击140%的间接伤害。",
+        "name": "百花纸",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:103:1": {
+        "description": "被混乱的敌方在行动时，强制使用普攻攻击场上随机目标。",
+        "name": "混乱",
+        "references": []
+      },
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "official-skill:0:3714": {
+        "name": "你是坏人",
+        "description": "丢出使人迷惑的彩团，有80%的基础概率使敌方目标混乱2回合。",
+        "upgrades": {}
+      },
+      "official-skill:1:3715": {
+        "name": "别再追我啦",
+        "description": "扔出大量花纸，对全体敌方目标造成攻击100%的伤害。",
+        "upgrades": {}
+      },
+      "official-skill:2:3716": {
+        "name": "快躲起来",
+        "description": "展开二重伞保护所有友方目标，为所有友方目标施加川猿攻击62%的护盾，持续2回合。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "川猿千变万化，可以消耗变身花纸变幻形态。切换形态后，获得自身最大生命值15%的花纸盾，当花纸盾消失或切换其他形态时，结束当前形态。\n【施放】变幻形态，解锁「你是坏人」、「别再追我啦」、「快躲起来」中一个的技能并施放对应技能效果。"
+  }
+]

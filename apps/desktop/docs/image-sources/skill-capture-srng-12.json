@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "202",
+    "hero": "三尾狐",
+    "skillId": "2023",
+    "skillName": "红颜怒发",
+    "screenshot": "r/r三尾狐.png",
+    "slot": 3,
+    "sha256": "fb68c103e2a7a8c03d91458713f3ab815df7d78e1a62e1eb5b7b6ff83e4e0aab",
+    "local": "/assets/skills/capture-fb68c103e2a7a8c03d91458713f3ab815df7d78e1a62e1eb5b7b6ff83e4e0aab.png"
+  },
+  {
+    "heroId": "228",
+    "hero": "丑时之女",
+    "skillId": "2281",
+    "skillName": "咒锥",
+    "screenshot": "r/r丑时之女.png",
+    "slot": 1,
+    "sha256": "e697c1fbf65297b00e5844c44545c2a1dc1cd291ad915753598fabe3ea0dac85",
+    "local": "/assets/skills/capture-e697c1fbf65297b00e5844c44545c2a1dc1cd291ad915753598fabe3ea0dac85.png"
+  },
+  {
+    "heroId": "228",
+    "hero": "丑时之女",
+    "skillId": "2282",
+    "skillName": "咒火",
+    "screenshot": "r/r丑时之女.png",
+    "slot": 2,
+    "sha256": "cdcd389733abcf1666d0bcf176d4f9fe5616bc3b233072923a49f80fa7376a48",
+    "local": "/assets/skills/capture-cdcd389733abcf1666d0bcf176d4f9fe5616bc3b233072923a49f80fa7376a48.png"
+  },
+  {
+    "heroId": "228",
+    "hero": "丑时之女",
+    "skillId": "2283",
+    "skillName": "草人替身",
+    "screenshot": "r/r丑时之女.png",
+    "slot": 3,
+    "sha256": "fc19b6949903859aee7c3a72bd55e78d012b20fae4fb9bd3e8e20a2d0d8c79e2",
+    "local": "/assets/skills/capture-fc19b6949903859aee7c3a72bd55e78d012b20fae4fb9bd3e8e20a2d0d8c79e2.png"
+  },
+  {
+    "heroId": "207",
+    "hero": "九命猫",
+    "skillId": "2071",
+    "skillName": "猫爪",
+    "screenshot": "r/r九命猫.png",
+    "slot": 1,
+    "sha256": "a7bd4bf0df7f481b1968dae55fe5a3d671879a064de9fc18bad5d1894de9fcf3",
+    "local": "/assets/skills/capture-a7bd4bf0df7f481b1968dae55fe5a3d671879a064de9fc18bad5d1894de9fcf3.png"
+  },
+  {
+    "heroId": "207",
+    "hero": "九命猫",
+    "skillId": "2073",
+    "skillName": "报复",
+    "screenshot": "r/r九命猫.png",
+    "slot": 2,
+    "sha256": "e317b0a8ac97f86784a5a4d66395f7062372ae8eafca9b466b7775ca2a56a82c",
+    "local": "/assets/skills/capture-e317b0a8ac97f86784a5a4d66395f7062372ae8eafca9b466b7775ca2a56a82c.png"
+  },
+  {
+    "heroId": "207",
+    "hero": "九命猫",
+    "skillId": "2072",
+    "skillName": "九命",
+    "screenshot": "r/r九命猫.png",
+    "slot": 3,
+    "sha256": "8edd8318be864e9002d3c00134716ad31cdc55b2bfcb176307b1cd6ce8e0be96",
+    "local": "/assets/skills/capture-8edd8318be864e9002d3c00134716ad31cdc55b2bfcb176307b1cd6ce8e0be96.png"
+  },
+  {
+    "heroId": "289",
+    "hero": "兔丸",
+    "skillId": "2891",
+    "skillName": "萌动",
+    "screenshot": "r/r兔丸.png",
+    "slot": 1,
+    "sha256": "34af4c5ec36834713fdf1ccf5ea4a64c15e44aea305b7e6052a332437aa51d35",
+    "local": "/assets/skills/capture-34af4c5ec36834713fdf1ccf5ea4a64c15e44aea305b7e6052a332437aa51d35.png"
+  },
+  {
+    "heroId": "289",
+    "hero": "兔丸",
+    "skillId": "2892",
+    "skillName": "治愈",
+    "screenshot": "r/r兔丸.png",
+    "slot": 2,
+    "sha256": "1c4a8200a6eb02a620311067d6ece7b5f3eecff2ee102f54564de065fbdb81b3",
+    "local": "/assets/skills/capture-1c4a8200a6eb02a620311067d6ece7b5f3eecff2ee102f54564de065fbdb81b3.png"
+  },
+  {
+    "heroId": "289",
+    "hero": "兔丸",
+    "skillId": "2893",
+    "skillName": "守护之心",
+    "screenshot": "r/r兔丸.png",
+    "slot": 3,
+    "sha256": "fed81a9356f8fa7ae59c4c4a4740551eb2ac07304c11c818c2a880b5f8020108",
+    "local": "/assets/skills/capture-fed81a9356f8fa7ae59c4c4a4740551eb2ac07304c11c818c2a880b5f8020108.png"
+  },
+  {
+    "heroId": "227",
+    "hero": "兵俑",
+    "skillId": "2271",
+    "skillName": "挥斩",
+    "screenshot": "r/r兵俑.png",
+    "slot": 1,
+    "sha256": "220e5f6dbf1d59c8c8ba40d81d4bb0df17952600c2ad0d8a7e01b3b0d9642184",
+    "local": "/assets/skills/capture-220e5f6dbf1d59c8c8ba40d81d4bb0df17952600c2ad0d8a7e01b3b0d9642184.png"
+  },
+  {
+    "heroId": "227",
+    "hero": "兵俑",
+    "skillId": "2272",
+    "skillName": "坚甲",
+    "screenshot": "r/r兵俑.png",
+    "slot": 2,
+    "sha256": "0db2510aa5d6d7652fc8bf57803cc89e9f2f6cc2884707ca02e36b22782ff94d",
+    "local": "/assets/skills/capture-0db2510aa5d6d7652fc8bf57803cc89e9f2f6cc2884707ca02e36b22782ff94d.png"
+  },
+  {
+    "heroId": "227",
+    "hero": "兵俑",
+    "skillId": "2273",
+    "skillName": "坚不可破",
+    "screenshot": "r/r兵俑.png",
+    "slot": 3,
+    "sha256": "fae052c7861ffbda834bc490310c46ca236e6ed277558ff0080ddfd57f7ad559",
+    "local": "/assets/skills/capture-fae052c7861ffbda834bc490310c46ca236e6ed277558ff0080ddfd57f7ad559.png"
+  },
+  {
+    "heroId": "274",
+    "hero": "古笼火",
+    "skillId": "2741",
+    "skillName": "火风车",
+    "screenshot": "r/r古笼火.png",
+    "slot": 1,
+    "sha256": "aa2e2c9eef8c1b24b6e6b6ec594a1e0da7eb64a0fad4b4180d4f59e388acfc52",
+    "local": "/assets/skills/capture-aa2e2c9eef8c1b24b6e6b6ec594a1e0da7eb64a0fad4b4180d4f59e388acfc52.png"
+  },
+  {
+    "heroId": "274",
+    "hero": "古笼火",
+    "skillId": "2742",
+    "skillName": "灵运",
+    "screenshot": "r/r古笼火.png",
+    "slot": 2,
+    "sha256": "9284d6c523167a264829bd8a071455193fc6ec5870c1b10089fc43df89852407",
+    "local": "/assets/skills/capture-9284d6c523167a264829bd8a071455193fc6ec5870c1b10089fc43df89852407.png"
+  },
+  {
+    "heroId": "274",
+    "hero": "古笼火",
+    "skillId": "2743",
+    "skillName": "恶戏之火",
+    "screenshot": "r/r古笼火.png",
+    "slot": 3,
+    "sha256": "73d15429079723224c7da59a79927251cf350a76f1a7753e685bd7a7ede9c9fa",
+    "local": "/assets/skills/capture-73d15429079723224c7da59a79927251cf350a76f1a7753e685bd7a7ede9c9fa.png"
+  }
+]

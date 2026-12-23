@@ -1,0 +1,9 @@
+/* 套装筛选按钮与其他筛选控件保持一致的尺寸。 */
+@layer features {
+  .soul-suit-filter .choice-trigger {
+    width: auto;
+    min-width: 120px;
+    height: 34px;
+    padding: 0 10px;
+  }
+}

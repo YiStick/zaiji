@@ -1,0 +1,144 @@
+[
+  {
+    "heroId": "558",
+    "awakened": false,
+    "id": "5583",
+    "name": "盗亦有道",
+    "type": "主动",
+    "icon": "/assets/skills/capture-2bd3f6d63ca9c1f6821864608f4f45de0c06eff43e5cfa6f29bc92ff405aaf05.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害提升至44%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害提升至48%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害提升至52%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:5581:1"
+        ],
+        "upgrade": "若盗人神本回合从遁离状态回到战场，则使本次攻击次数+4，并返还2点鬼火"
+      }
+    ],
+    "effects": {
+      "tips:5581:1": {
+        "description": "移除自身减益，留下尾巴并离开战场。遁离时免疫伤害、增益效果、减益效果、控制效果、放逐和行动条改变效果，并会在下一次行动时回到战场，冷却2回合。\n若战场上仅剩下盗人神，则无法遁离，已遁离的盗人神会提前回到战场。",
+        "name": "遁离",
+        "references": []
+      }
+    },
+    "baseDescription": "物予贤主，盗亦有道！对敌方目标造成4次攻击40%伤害。若该次攻击未造成击败，每次攻击会随机偷取敌方目标属性，持续2回合。\n可偷取的属性包含15%攻击、20%防御、15%暴击、10点速度、每个目标最多可偷取3次相同属性，对怪物无效。"
+  },
+  {
+    "heroId": "558",
+    "awakened": true,
+    "id": "5581",
+    "name": "攻无备",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-b83162a92f24307736e577a8d16d77cf9c454770af14842cef63eaee9c956289.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "影跃抽刀，攻击单个敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "558",
+    "awakened": true,
+    "id": "5583",
+    "name": "盗亦有道",
+    "type": "主动",
+    "icon": "/assets/skills/capture-2bd3f6d63ca9c1f6821864608f4f45de0c06eff43e5cfa6f29bc92ff405aaf05.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害提升至44%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害提升至48%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害提升至52%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:5581:1"
+        ],
+        "upgrade": "若盗人神本回合从遁离状态回到战场，则使本次攻击次数+4，并返还2点鬼火"
+      }
+    ],
+    "effects": {
+      "tips:5581:1": {
+        "description": "移除自身减益，留下尾巴并离开战场。遁离时免疫伤害、增益效果、减益效果、控制效果、放逐和行动条改变效果，并会在下一次行动时回到战场，冷却2回合。\n若战场上仅剩下盗人神，则无法遁离，已遁离的盗人神会提前回到战场。",
+        "name": "遁离",
+        "references": []
+      }
+    },
+    "baseDescription": "物予贤主，盗亦有道！对敌方目标造成4次攻击40%伤害。若该次攻击未造成击败，每次攻击会随机偷取敌方目标属性，持续2回合。\n可偷取的属性包含15%攻击、20%防御、15%暴击、10点速度、每个目标最多可偷取3次相同属性，对怪物无效。"
+  }
+]

@@ -1,0 +1,177 @@
+/* sc-pieces：99.9% 暴击预警、8 项面板网格与 6 槽位御魂明细卡响应式布局。 */
+@layer features {
+  .sc-crit-alert {
+    padding: 7px 10px;
+    border: 1px solid var(--sc-warn-border);
+    border-radius: 8px;
+    background: var(--sc-warn-bg);
+    color: var(--sc-warn-ink);
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sc-crit-ok {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border: 1px solid var(--sc-ok-border);
+    border-radius: 999px;
+    background: var(--sc-ok-bg);
+    color: var(--sc-ok-ink);
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+  }
+
+  .sc-stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .sc-stat-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 8px;
+    border: 1px solid var(--sc-border);
+    border-radius: 7px;
+    background: var(--sc-surface);
+    color: var(--z-text-1);
+  }
+
+  .sc-stat-cell.warn {
+    border-color: var(--sc-warn-border);
+    background: var(--sc-warn-bg);
+  }
+
+  .sc-stat-name {
+    font-size: 11px;
+    color: var(--z-text-2);
+  }
+
+  .sc-stat-val {
+    font-size: var(--z-type-body);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--z-text-1);
+  }
+
+  .sc-piece-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .sc-piece-card {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--sc-border);
+    border-radius: 9px;
+    background: var(--sc-surface);
+    color: var(--z-text-1);
+  }
+
+  .sc-piece-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .sc-piece-icon {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--sc-border);
+    object-fit: cover;
+    background: var(--sc-surface-alt);
+  }
+
+  .sc-piece-icon-fallback {
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--z-text-2);
+  }
+
+  .sc-piece-title {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .sc-piece-title strong {
+    font-size: var(--z-type-control);
+    color: var(--z-text-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sc-piece-title small {
+    font-size: 11px;
+    color: var(--z-text-2);
+  }
+
+  .sc-piece-lv {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--sc-accent-soft);
+    color: var(--sc-accent);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sc-piece-innate {
+    margin: 0;
+    padding: 4px 6px;
+    border-radius: 5px;
+    background: var(--sc-accent-soft);
+    color: var(--z-text-1);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sc-piece-card .soul-stats {
+    min-width: 0;
+    gap: 3px;
+  }
+
+  .sc-piece-card .soul-stat {
+    padding: 3px 5px;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--z-text-1);
+    background: var(--sc-surface-alt);
+  }
+
+  .sc-piece-card .soul-stats-main .soul-stat {
+    background: var(--sc-accent-soft);
+    color: var(--sc-accent);
+    font-weight: 700;
+  }
+
+  @container page (max-width: 1220px) {
+    .sc-piece-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container page (max-width: 640px) {
+    .sc-stat-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sc-piece-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

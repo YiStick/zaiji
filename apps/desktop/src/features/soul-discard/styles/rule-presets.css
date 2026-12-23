@@ -1,0 +1,141 @@
+/* 御魂规则 v2 双栏外框、左侧三档练度卡片与 JSON 弹框样式。 */
+@layer features {
+  .rule-workspace-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    margin-bottom: var(--z-space-3);
+  }
+  .rule-workspace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+  .rule-two-column {
+    display: grid;
+    grid-template-columns: 268px minmax(0, 1fr);
+    gap: var(--z-space-4);
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .rule-two-column {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .rule-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    padding: var(--z-space-4);
+  }
+  .rule-preset-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    padding: var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    min-width: 0;
+  }
+  .rule-preset-item.active {
+    border-color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-brand-primary) 8%, var(--z-bg-surface));
+    box-shadow: 0 0 0 1px var(--z-brand-primary);
+  }
+  .rule-preset-select {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--z-space-1);
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--z-text-1);
+    line-height: 1.35;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
+  }
+  .rule-preset-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+  .rule-preset-summary {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+  .rule-preset-badge {
+    padding: 2px var(--z-space-2);
+    border-radius: 999px;
+    border: 1px solid var(--z-border-default);
+    color: var(--z-text-2);
+    background: var(--z-bg-surface);
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .rule-preset-badge--active {
+    border-color: var(--z-brand-btn-bg);
+    background: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+  }
+  .rule-preset-ops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-1);
+  }
+  .rule-mini-btn {
+    min-height: 28px;
+    padding: 2px var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: 6px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    cursor: pointer;
+  }
+  .rule-mini-btn--danger {
+    color: var(--z-danger-fg);
+    border-color: color-mix(in srgb, var(--z-danger-fg) 45%, var(--z-border-default));
+  }
+  .rule-sidebar-create {
+    margin-top: var(--z-space-1);
+    width: 100%;
+  }
+  .rule-editor-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-4);
+    min-width: 0;
+  }
+  .rule-json-textarea {
+    width: 100%;
+    min-height: 200px;
+    padding: var(--z-space-3);
+    border: 1px solid var(--z-border-input);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: var(--z-type-meta);
+  }
+  .rule-dialog-error {
+    margin: var(--z-space-2) 0 0;
+    color: var(--z-danger-fg);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+  .rule-preset-select:focus-visible,
+  .rule-mini-btn:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

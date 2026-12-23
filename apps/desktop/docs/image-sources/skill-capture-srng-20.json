@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "418",
+    "hero": "两面佛呱",
+    "skillId": "4182",
+    "skillName": "呱·神罪连击",
+    "screenshot": "呱/n两面佛呱.png",
+    "slot": 2,
+    "sha256": "2df6b3224dd0140d7f12a39e790c65fa214717375cafe527b486c5a0dddfaa61",
+    "local": "/assets/skills/capture-2df6b3224dd0140d7f12a39e790c65fa214717375cafe527b486c5a0dddfaa61.png"
+  },
+  {
+    "heroId": "414",
+    "hero": "大天狗呱",
+    "skillId": "4141",
+    "skillName": "呱·风袭",
+    "screenshot": "呱/n大天狗呱.png",
+    "slot": 1,
+    "sha256": "4ed689157917281d05615e6261cecf69bbe8ce4929b1aa1a098eef5d89b6e04f",
+    "local": "/assets/skills/capture-4ed689157917281d05615e6261cecf69bbe8ce4929b1aa1a098eef5d89b6e04f.png"
+  },
+  {
+    "heroId": "414",
+    "hero": "大天狗呱",
+    "skillId": "4142",
+    "skillName": "呱·羽刃暴风",
+    "screenshot": "呱/n大天狗呱.png",
+    "slot": 2,
+    "sha256": "ca41558afa6885cb7f890f4672798bd78fa1a79de56b4c03dcc972585d886cae",
+    "local": "/assets/skills/capture-ca41558afa6885cb7f890f4672798bd78fa1a79de56b4c03dcc972585d886cae.png"
+  },
+  {
+    "heroId": "422",
+    "hero": "妖刀姬呱",
+    "skillId": "4221",
+    "skillName": "呱·不祥之刃",
+    "screenshot": "呱/n妖刀姬呱.png",
+    "slot": 1,
+    "sha256": "27dc6c3cebd0d6389c0eeb74e33797e6db1a0e44b6891222440b0edbf070595c",
+    "local": "/assets/skills/capture-27dc6c3cebd0d6389c0eeb74e33797e6db1a0e44b6891222440b0edbf070595c.png"
+  },
+  {
+    "heroId": "422",
+    "hero": "妖刀姬呱",
+    "skillId": "4222",
+    "skillName": "呱·杀戮",
+    "screenshot": "呱/n妖刀姬呱.png",
+    "slot": 2,
+    "sha256": "f38f6317b302dc6041cf5af3d043b2e9725f78d66b5abb64bac9d3856fc2dbd3",
+    "local": "/assets/skills/capture-f38f6317b302dc6041cf5af3d043b2e9725f78d66b5abb64bac9d3856fc2dbd3.png"
+  },
+  {
+    "heroId": "419",
+    "hero": "小鹿男呱",
+    "skillId": "4191",
+    "skillName": "呱·森之力",
+    "screenshot": "呱/n小鹿男呱.png",
+    "slot": 1,
+    "sha256": "af8088fdd7f2101d084b08eb0904426b4a2c6dab7f5cbc85ad0ffefda61afe10",
+    "local": "/assets/skills/capture-af8088fdd7f2101d084b08eb0904426b4a2c6dab7f5cbc85ad0ffefda61afe10.png"
+  },
+  {
+    "heroId": "419",
+    "hero": "小鹿男呱",
+    "skillId": "4192",
+    "skillName": "呱·鹿角冲撞",
+    "screenshot": "呱/n小鹿男呱.png",
+    "slot": 2,
+    "sha256": "f1773c335096659418cad7f45834aa8d37d0b32c38758fd35aec07bedd4227cb",
+    "local": "/assets/skills/capture-f1773c335096659418cad7f45834aa8d37d0b32c38758fd35aec07bedd4227cb.png"
+  },
+  {
+    "heroId": "427",
+    "hero": "彼岸花呱",
+    "skillId": "4271",
+    "skillName": "呱·死亡之花",
+    "screenshot": "呱/n彼岸花呱.png",
+    "slot": 1,
+    "sha256": "622d02a4003de279130214ddc9e3f1d7c03ff424da55beb114f634210a1b1525",
+    "local": "/assets/skills/capture-622d02a4003de279130214ddc9e3f1d7c03ff424da55beb114f634210a1b1525.png"
+  },
+  {
+    "heroId": "427",
+    "hero": "彼岸花呱",
+    "skillId": "4272",
+    "skillName": "呱·血之花海",
+    "screenshot": "呱/n彼岸花呱.png",
+    "slot": 2,
+    "sha256": "dc64e376c4301523e2adf1f4115132055faea66140d3da79c3071eb1b0593f55",
+    "local": "/assets/skills/capture-dc64e376c4301523e2adf1f4115132055faea66140d3da79c3071eb1b0593f55.png"
+  },
+  {
+    "heroId": "429",
+    "hero": "玉藻前呱",
+    "skillId": "4291",
+    "skillName": "呱·灵击",
+    "screenshot": "呱/n玉藻前呱.png",
+    "slot": 1,
+    "sha256": "3bfa9ee4c00a156b3228f0500fca6e039dbb7945ca502ed18d3477a0b58ddcd9",
+    "local": "/assets/skills/capture-3bfa9ee4c00a156b3228f0500fca6e039dbb7945ca502ed18d3477a0b58ddcd9.png"
+  },
+  {
+    "heroId": "429",
+    "hero": "玉藻前呱",
+    "skillId": "4292",
+    "skillName": "呱·堕天",
+    "screenshot": "呱/n玉藻前呱.png",
+    "slot": 2,
+    "sha256": "60a0fd11cea4fdf7f1f8a731714546fa1a7cbe2075b4e897970573b6606cde29",
+    "local": "/assets/skills/capture-60a0fd11cea4fdf7f1f8a731714546fa1a7cbe2075b4e897970573b6606cde29.png"
+  },
+  {
+    "heroId": "424",
+    "hero": "花鸟卷呱",
+    "skillId": "4241",
+    "skillName": "呱·归鸟",
+    "screenshot": "呱/n花鸟卷呱.png",
+    "slot": 1,
+    "sha256": "1ab0c4833666617c4eed69a2dbc3e1bfacaa90a6effb0b9f85689d56e28c7d31",
+    "local": "/assets/skills/capture-1ab0c4833666617c4eed69a2dbc3e1bfacaa90a6effb0b9f85689d56e28c7d31.png"
+  },
+  {
+    "heroId": "424",
+    "hero": "花鸟卷呱",
+    "skillId": "4242",
+    "skillName": "呱·花鸟相闻",
+    "screenshot": "呱/n花鸟卷呱.png",
+    "slot": 2,
+    "sha256": "9f5e0e43df625f5fa5b52dbc95ab01a7950003fdbf04f503353be50cb6b5f07a",
+    "local": "/assets/skills/capture-9f5e0e43df625f5fa5b52dbc95ab01a7950003fdbf04f503353be50cb6b5f07a.png"
+  },
+  {
+    "heroId": "420",
+    "hero": "茨木呱",
+    "skillId": "4201",
+    "skillName": "呱·黑焰",
+    "screenshot": "呱/n茨木呱.png",
+    "slot": 1,
+    "sha256": "cd93e2f734b47ed4ef14dcf2f0daea21a79bb9c1f23c7b4ee26511e2aeea6c4f",
+    "local": "/assets/skills/capture-cd93e2f734b47ed4ef14dcf2f0daea21a79bb9c1f23c7b4ee26511e2aeea6c4f.png"
+  },
+  {
+    "heroId": "420",
+    "hero": "茨木呱",
+    "skillId": "4202",
+    "skillName": "呱·地狱之手",
+    "screenshot": "呱/n茨木呱.png",
+    "slot": 2,
+    "sha256": "f7b5b511610a50f1ed5856e2a8e434a89b7b001522a3dd9502f015883257cd61",
+    "local": "/assets/skills/capture-f7b5b511610a50f1ed5856e2a8e434a89b7b001522a3dd9502f015883257cd61.png"
+  },
+  {
+    "heroId": "426",
+    "hero": "荒呱",
+    "skillId": "4261",
+    "skillName": "呱·星轨",
+    "screenshot": "呱/n荒呱.png",
+    "slot": 1,
+    "sha256": "067e39225403a79f97a97053af8604373e1fb8051260dfc9a7c2fb3e8d6e81f1",
+    "local": "/assets/skills/capture-067e39225403a79f97a97053af8604373e1fb8051260dfc9a7c2fb3e8d6e81f1.png"
+  }
+]

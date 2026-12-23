@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "230",
+    "hero": "独眼小僧",
+    "skillId": "2302",
+    "skillName": "金刚经",
+    "screenshot": "r/r独眼小僧.png",
+    "slot": 3,
+    "sha256": "fae5ed151a4e0a81be75f5931f5a5900d0753f5f7e5383a88a3b9e67bcecf366",
+    "local": "/assets/skills/capture-fae5ed151a4e0a81be75f5931f5a5900d0753f5f7e5383a88a3b9e67bcecf366.png"
+  },
+  {
+    "heroId": "208",
+    "hero": "狸猫",
+    "skillId": "2081",
+    "skillName": "妖酒壶",
+    "screenshot": "r/r狸猫.png",
+    "slot": 1,
+    "sha256": "d24de022cd23283d57e47b378c75b2544126db71360c994deac2e681a35e3dc4",
+    "local": "/assets/skills/capture-d24de022cd23283d57e47b378c75b2544126db71360c994deac2e681a35e3dc4.png"
+  },
+  {
+    "heroId": "208",
+    "hero": "狸猫",
+    "skillId": "2082",
+    "skillName": "醉倒",
+    "screenshot": "r/r狸猫.png",
+    "slot": 2,
+    "sha256": "b231f85066d30ed1d45ceb1560abf3bafa223d38c86336d21a991f38cffefb6e",
+    "local": "/assets/skills/capture-b231f85066d30ed1d45ceb1560abf3bafa223d38c86336d21a991f38cffefb6e.png"
+  },
+  {
+    "heroId": "208",
+    "hero": "狸猫",
+    "skillId": "2083",
+    "skillName": "烈焰之酒",
+    "screenshot": "r/r狸猫.png",
+    "slot": 3,
+    "sha256": "bba84eb9d06d567b486b75f98649dc213572c53492090c39e127cdebf5d179e0",
+    "local": "/assets/skills/capture-bba84eb9d06d567b486b75f98649dc213572c53492090c39e127cdebf5d179e0.png"
+  },
+  {
+    "heroId": "213",
+    "hero": "童女",
+    "skillId": "2131",
+    "skillName": "羽刺",
+    "screenshot": "r/r童女.png",
+    "slot": 1,
+    "sha256": "1e0695d70feec0cfc207df9f6e04bd2c6a4e9a7250e18992a676be963d95d113",
+    "local": "/assets/skills/capture-1e0695d70feec0cfc207df9f6e04bd2c6a4e9a7250e18992a676be963d95d113.png"
+  },
+  {
+    "heroId": "213",
+    "hero": "童女",
+    "skillId": "2132",
+    "skillName": "羽衣",
+    "screenshot": "r/r童女.png",
+    "slot": 2,
+    "sha256": "c7e2956f0c5c166dd5c3767800fcd8cb7d8a793b8ccf198e65232fb18a5b17f6",
+    "local": "/assets/skills/capture-c7e2956f0c5c166dd5c3767800fcd8cb7d8a793b8ccf198e65232fb18a5b17f6.png"
+  },
+  {
+    "heroId": "213",
+    "hero": "童女",
+    "skillId": "2133",
+    "skillName": "命之祭献",
+    "screenshot": "r/r童女.png",
+    "slot": 3,
+    "sha256": "5cbc334e4713908900894c36b398930d2a1f6f0b32db9f630880e1c40af6ed4c",
+    "local": "/assets/skills/capture-5cbc334e4713908900894c36b398930d2a1f6f0b32db9f630880e1c40af6ed4c.png"
+  },
+  {
+    "heroId": "212",
+    "hero": "童男",
+    "skillId": "2121",
+    "skillName": "羽刃",
+    "screenshot": "r/r童男.png",
+    "slot": 1,
+    "sha256": "c97dc1af7158ee43ee16b7a8976402f715e145347d7b3284664df3e0e21d9c47",
+    "local": "/assets/skills/capture-c97dc1af7158ee43ee16b7a8976402f715e145347d7b3284664df3e0e21d9c47.png"
+  },
+  {
+    "heroId": "212",
+    "hero": "童男",
+    "skillId": "2122",
+    "skillName": "羽衣",
+    "screenshot": "r/r童男.png",
+    "slot": 2,
+    "sha256": "d76d39e2988ad81380ebc5b6a1969abedbe881f8ea5851d54008c1881526510c",
+    "local": "/assets/skills/capture-d76d39e2988ad81380ebc5b6a1969abedbe881f8ea5851d54008c1881526510c.png"
+  },
+  {
+    "heroId": "212",
+    "hero": "童男",
+    "skillId": "2123",
+    "skillName": "魂之祭献",
+    "screenshot": "r/r童男.png",
+    "slot": 3,
+    "sha256": "17dcc648e0797f37603127dbe8792d06506ab91ab793ee72383d64e476aa5300",
+    "local": "/assets/skills/capture-17dcc648e0797f37603127dbe8792d06506ab91ab793ee72383d64e476aa5300.png"
+  },
+  {
+    "heroId": "236",
+    "hero": "管狐",
+    "skillId": "2361",
+    "skillName": "竹管投掷",
+    "screenshot": "r/r管狐.png",
+    "slot": 1,
+    "sha256": "913e2bb7f5e40d2c03ed9b5dc4c61d6385f071ba2e8f7ad0bbf5b40cf2471144",
+    "local": "/assets/skills/capture-913e2bb7f5e40d2c03ed9b5dc4c61d6385f071ba2e8f7ad0bbf5b40cf2471144.png"
+  },
+  {
+    "heroId": "236",
+    "hero": "管狐",
+    "skillId": "2363",
+    "skillName": "爆轰炮",
+    "screenshot": "r/r管狐.png",
+    "slot": 2,
+    "sha256": "1f2df720b57e9a1bd5ca43416358e7a07ce7d40680c08ea5c88b8113939d47c5",
+    "local": "/assets/skills/capture-1f2df720b57e9a1bd5ca43416358e7a07ce7d40680c08ea5c88b8113939d47c5.png"
+  },
+  {
+    "heroId": "236",
+    "hero": "管狐",
+    "skillId": "2362",
+    "skillName": "竹之护",
+    "screenshot": "r/r管狐.png",
+    "slot": 3,
+    "sha256": "7b30e3649851509070c7e1630b44653ab33bd8c9a04c33208677c33dd4a0c7e7",
+    "local": "/assets/skills/capture-7b30e3649851509070c7e1630b44653ab33bd8c9a04c33208677c33dd4a0c7e7.png"
+  },
+  {
+    "heroId": "238",
+    "hero": "萤草",
+    "skillId": "2381",
+    "skillName": "吸取",
+    "screenshot": "r/r萤草.png",
+    "slot": 1,
+    "sha256": "6022e63871c3d5c0ac75fafde4d1af1abfb4782e210c77ca372b5f8f6367aef4",
+    "local": "/assets/skills/capture-6022e63871c3d5c0ac75fafde4d1af1abfb4782e210c77ca372b5f8f6367aef4.png"
+  },
+  {
+    "heroId": "238",
+    "hero": "萤草",
+    "skillId": "2382",
+    "skillName": "生花",
+    "screenshot": "r/r萤草.png",
+    "slot": 2,
+    "sha256": "20eec363a12efb07a9bd2ff864b3719d340e9df465947bde37847ba3b1950db1",
+    "local": "/assets/skills/capture-20eec363a12efb07a9bd2ff864b3719d340e9df465947bde37847ba3b1950db1.png"
+  },
+  {
+    "heroId": "238",
+    "hero": "萤草",
+    "skillId": "2383",
+    "skillName": "治愈之光",
+    "screenshot": "r/r萤草.png",
+    "slot": 3,
+    "sha256": "21a6c8200d07065b91b15fe672a48f7260114ce38e8aa3b81b809695caef2c68",
+    "local": "/assets/skills/capture-21a6c8200d07065b91b15fe672a48f7260114ce38e8aa3b81b809695caef2c68.png"
+  }
+]

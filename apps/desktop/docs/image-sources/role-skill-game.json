@@ -1,0 +1,35 @@
+[
+  {
+    "roleId": "16",
+    "skillId": "1601",
+    "name": "训诫之音",
+    "page": "https://m.ali213.net/news/gl2601/1737233.html",
+    "imageSource": "https://img1.ali213.net/glpic/2026/01/16/20260116100054615.jpg",
+    "indexHash": "fb24f1833096ee366fc3fcd3275ebfa4",
+    "package": "icon2.wpk",
+    "sha256": "10bbfc578b99a8d41c5a02dcf77ab78e3fd83f0ad72077af26eb74ec12137ca0",
+    "local": "/assets/skills/game-10bbfc578b99a8d41c5a02dcf77ab78e3fd83f0ad72077af26eb74ec12137ca0.png"
+  },
+  {
+    "roleId": "16",
+    "skillId": "1605",
+    "name": "诸律精通",
+    "page": "https://m.ali213.net/news/gl2601/1737233.html",
+    "imageSource": "https://img1.ali213.net/glpic/2026/01/16/20260116100109286.jpg",
+    "indexHash": "f438d8614723b1aa1618a90bf0f76e30",
+    "package": "icon2.wpk",
+    "sha256": "f94158ca9bbf94f6337c3265bee8c292f44841b23596582430560a28e8004211",
+    "local": "/assets/skills/game-f94158ca9bbf94f6337c3265bee8c292f44841b23596582430560a28e8004211.png"
+  },
+  {
+    "roleId": "16",
+    "skillId": "1607",
+    "name": "神鸟惊弦",
+    "page": "https://m.ali213.net/news/gl2601/1737233.html",
+    "imageSource": "https://img1.ali213.net/glpic/2026/01/16/20260116100109435.jpg",
+    "indexHash": "97ccca077c6c4a3996258aaef23b989c",
+    "package": "icon2.wpk",
+    "sha256": "60ec24568c3308f23261fa942e3bbcf1dfbac2c1f238fc79a193e76e3d96d6bf",
+    "local": "/assets/skills/game-60ec24568c3308f23261fa942e3bbcf1dfbac2c1f238fc79a193e76e3d96d6bf.png"
+  }
+]

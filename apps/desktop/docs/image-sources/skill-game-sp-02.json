@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "3833",
+    "hero": "神堕八岐大蛇",
+    "skillName": "审判仪式",
+    "screenshot": "sp八岐大蛇.png",
+    "indexHash": "f2312e4f1bc981b038f92848698be733",
+    "package": "icon2.wpk",
+    "sha256": "b25e19aa65119205ae9483a5b1f4588cfca672d268598303d12021d8303af923",
+    "local": "/assets/skills/game-b25e19aa65119205ae9483a5b1f4588cfca672d268598303d12021d8303af923.png"
+  },
+  {
+    "skillId": "5621",
+    "hero": "鲸汐千姬",
+    "skillName": "汐念",
+    "screenshot": "sp千姬.png",
+    "indexHash": "8e5df620e7d96c802cee9c20dcd01432",
+    "package": "icon2.wpk",
+    "sha256": "d1efd47c07b2aa7dacc410abb9120c69626501b7fa7003b025dfbab4ba5be7c5",
+    "local": "/assets/skills/game-d1efd47c07b2aa7dacc410abb9120c69626501b7fa7003b025dfbab4ba5be7c5.png"
+  },
+  {
+    "skillId": "5622",
+    "hero": "鲸汐千姬",
+    "skillName": "鲛人歌",
+    "screenshot": "sp千姬.png",
+    "indexHash": "eee0451694109359dcedf12ab310148a",
+    "package": "icon2.wpk",
+    "sha256": "c04bf1ad5f4075ea7de5bea1284ce4b4d8ce5a21ea5360c1052a7b42d46d6fc2",
+    "local": "/assets/skills/game-c04bf1ad5f4075ea7de5bea1284ce4b4d8ce5a21ea5360c1052a7b42d46d6fc2.png"
+  },
+  {
+    "skillId": "5623",
+    "hero": "鲸汐千姬",
+    "skillName": "鲸息洄梦",
+    "screenshot": "sp千姬.png",
+    "indexHash": "9748add07293fcb849ae6b75a5f218a5",
+    "package": "icon2.wpk",
+    "sha256": "240d01feb649caaf5744f1676784590848f1cb88eeb959b7bf1dd2cd6736c2ad",
+    "local": "/assets/skills/game-240d01feb649caaf5744f1676784590848f1cb88eeb959b7bf1dd2cd6736c2ad.png"
+  },
+  {
+    "skillId": "5991",
+    "hero": "蚀月吸血姬",
+    "skillName": "蝠击",
+    "screenshot": "sp吸血姬.png",
+    "indexHash": "9ec14132fdb7642c7f9cb9ab272f9ded",
+    "package": "icon2.wpk",
+    "sha256": "c5cadc76f1926daae6606c74e505b34aab8d7821535bbc5f20b828682a3c56d9",
+    "local": "/assets/skills/game-c5cadc76f1926daae6606c74e505b34aab8d7821535bbc5f20b828682a3c56d9.png"
+  },
+  {
+    "skillId": "5992",
+    "hero": "蚀月吸血姬",
+    "skillName": "寐息",
+    "screenshot": "sp吸血姬.png",
+    "indexHash": "edddb30317c3fef3933d411ee36afcd7",
+    "package": "icon2.wpk",
+    "sha256": "0f417de63bb9b88f7933b8694e42025457b373634226ad561e0a112dce0a89ae",
+    "local": "/assets/skills/game-0f417de63bb9b88f7933b8694e42025457b373634226ad561e0a112dce0a89ae.png"
+  },
+  {
+    "skillId": "5993",
+    "hero": "蚀月吸血姬",
+    "skillName": "月染幽红",
+    "screenshot": "sp吸血姬.png",
+    "indexHash": "4c305a0fc70a2809a5944baca3002d8a",
+    "package": "icon2.wpk",
+    "sha256": "6994876e68a4d52014dd3e066868fe50b0433ef23be52f4f935ee941d1d87464",
+    "local": "/assets/skills/game-6994876e68a4d52014dd3e066868fe50b0433ef23be52f4f935ee941d1d87464.png"
+  },
+  {
+    "skillId": "3151",
+    "hero": "少羽大天狗",
+    "skillName": "风缠",
+    "screenshot": "sp大天狗.png",
+    "indexHash": "95937abc13331b66f8471f1ebdb70440",
+    "package": "icon2.wpk",
+    "sha256": "01028ab5bfe441ddb50314ba2a0371c4926da0a83ad16a1c514410b1988d0e5b",
+    "local": "/assets/skills/game-01028ab5bfe441ddb50314ba2a0371c4926da0a83ad16a1c514410b1988d0e5b.png"
+  },
+  {
+    "skillId": "3152",
+    "hero": "少羽大天狗",
+    "skillName": "幼羽",
+    "screenshot": "sp大天狗.png",
+    "indexHash": "4ca041cd091cf2aa48b647eb2e2947be",
+    "package": "icon2.wpk",
+    "sha256": "c700b924b1c2ebd49bee5ce248ddcc20b0b54d56c2ae861ef684a701f26e1170",
+    "local": "/assets/skills/game-c700b924b1c2ebd49bee5ce248ddcc20b0b54d56c2ae861ef684a701f26e1170.png"
+  },
+  {
+    "skillId": "3153",
+    "hero": "少羽大天狗",
+    "skillName": "羽刃之风",
+    "screenshot": "sp大天狗.png",
+    "indexHash": "f4485739cbda8ce898050937bda4d8c2",
+    "package": "icon2.wpk",
+    "sha256": "410f126fa9649b0fd7dab8737591d94e5b64572bcdba1994d42dfc992e2a8a70",
+    "local": "/assets/skills/game-410f126fa9649b0fd7dab8737591d94e5b64572bcdba1994d42dfc992e2a8a70.png"
+  },
+  {
+    "skillId": "3551",
+    "hero": "麓铭大岳丸",
+    "skillName": "麓影·蚀",
+    "screenshot": "sp大岳丸.png",
+    "indexHash": "3e9183a24c82bccdcc3a2d1f8eb5ee4d",
+    "package": "icon2.wpk",
+    "sha256": "3ef20254d9440b2ae80ccc2147843b28c93b8ed50b8eefbc8e022b25851c1af2",
+    "local": "/assets/skills/game-3ef20254d9440b2ae80ccc2147843b28c93b8ed50b8eefbc8e022b25851c1af2.png"
+  },
+  {
+    "skillId": "3552",
+    "hero": "麓铭大岳丸",
+    "skillName": "铭海之主",
+    "screenshot": "sp大岳丸.png",
+    "indexHash": "29fc2c01557f64ec17538079c025284c",
+    "package": "icon2.wpk",
+    "sha256": "1cec37c8b07068e3250bc14940e289ed12c2a51487ee8a30772aacc7b83bf937",
+    "local": "/assets/skills/game-1cec37c8b07068e3250bc14940e289ed12c2a51487ee8a30772aacc7b83bf937.png"
+  },
+  {
+    "skillId": "3553",
+    "hero": "麓铭大岳丸",
+    "skillName": "断末无铭",
+    "screenshot": "sp大岳丸.png",
+    "indexHash": "f43440696c8483f8c3b8f613ce10f0cd",
+    "package": "icon2.wpk",
+    "sha256": "f33f3b14e56931faf077ad38bb71b951299bab21fc10c0d9d41eae444b4e9bf7",
+    "local": "/assets/skills/game-f33f3b14e56931faf077ad38bb71b951299bab21fc10c0d9d41eae444b4e9bf7.png"
+  },
+  {
+    "skillId": "3281",
+    "hero": "赤影妖刀姬",
+    "skillName": "炎刃",
+    "screenshot": "sp妖刀姬.png",
+    "indexHash": "ec838b95e3bcad7b0ce11380b6bb99a5",
+    "package": "icon2.wpk",
+    "sha256": "a01c8c4042797483e795a7535bebb1691e0f9d854dfea67b7d7a005dc3c59861",
+    "local": "/assets/skills/game-a01c8c4042797483e795a7535bebb1691e0f9d854dfea67b7d7a005dc3c59861.png"
+  },
+  {
+    "skillId": "3282",
+    "hero": "赤影妖刀姬",
+    "skillName": "穷追不舍",
+    "screenshot": "sp妖刀姬.png",
+    "indexHash": "03b6c7dafb052fb30efdcf2ff112ac8f",
+    "package": "icon2.wpk",
+    "sha256": "4d26d13d461bb61acffaabff231b392976553116f2e5c31b4c8f6ddd725614c8",
+    "local": "/assets/skills/game-4d26d13d461bb61acffaabff231b392976553116f2e5c31b4c8f6ddd725614c8.png"
+  },
+  {
+    "skillId": "3283",
+    "hero": "赤影妖刀姬",
+    "skillName": "赤影一瞬",
+    "screenshot": "sp妖刀姬.png",
+    "indexHash": "6e906984aa491409a80ef41c7b20874b",
+    "package": "icon2.wpk",
+    "sha256": "3f7a4b6df02cc240618317bdd57d32094a77e17dc2469396f2031a89870ccc32",
+    "local": "/assets/skills/game-3f7a4b6df02cc240618317bdd57d32094a77e17dc2469396f2031a89870ccc32.png"
+  },
+  {
+    "skillId": "3541",
+    "hero": "待宵姑获鸟",
+    "skillName": "墨风",
+    "screenshot": "sp姑获鸟.png",
+    "indexHash": "532dbcbdb015ac5c11a8e3ab63c9ab60",
+    "package": "icon2.wpk",
+    "sha256": "fc26da7019a7a320a2593cf1714f6a7c38e9fc46f09395430be5c9666cd1efed",
+    "local": "/assets/skills/game-fc26da7019a7a320a2593cf1714f6a7c38e9fc46f09395430be5c9666cd1efed.png"
+  }
+]

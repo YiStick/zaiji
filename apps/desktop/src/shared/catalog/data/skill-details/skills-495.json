@@ -1,0 +1,145 @@
+[
+  {
+    "heroId": "600",
+    "awakened": true,
+    "id": "6002",
+    "name": "爱见舍离",
+    "type": "主动",
+    "icon": "/assets/skills/game-ef34e72d376842f76404bcac09b748ef4d66deb21fda1c7df81603838ddf55f0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6003:1",
+          "buff:6004:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6003:1",
+          "buff:6004:1"
+        ],
+        "upgrade": "持垂悯之刃，获得450点防御"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6003:1",
+          "buff:6004:1"
+        ],
+        "upgrade": "施放可获得3层花祓"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6003:1",
+          "buff:6004:1"
+        ],
+        "upgrade": "持断罪之刃，攻击无视350点防御"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6003:1",
+          "buff:6004:1"
+        ],
+        "upgrade": "先机：获得2层花祓"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:6003:1": {
+        "description": "至多5层。每消耗1层，获得1层幻花。",
+        "name": "花祓",
+        "references": []
+      },
+      "buff:6004:1": {
+        "description": "行动后消失。若携带者施放妖术，则进入虚妄迷障，持续2回合。",
+        "name": "邪执",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n出刀之时，怀着无偏私的仁慈之心。战斗开始时，持垂悯之刃，获得60%效果抵抗；解锁断罪之刃时，额外获得50%暴击。敌方式神回合外行动时，消耗1层花祓，将其困入邪执。\n【施放】获得2层花祓，并提升自身100点速度，持续2回合。"
+  },
+  {
+    "heroId": "600",
+    "awakened": true,
+    "id": "6003",
+    "name": "寂灭现前",
+    "type": "主动",
+    "icon": "/assets/skills/game-74a6bb553940994733274d71334ab913273942f61bdff6d0b8ee8350798968a1.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:6006:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:6006:1"
+        ],
+        "upgrade": "未解锁断罪之刃时，鬼火消耗减少1点"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:6006:1"
+        ],
+        "upgrade": "对虚妄迷障中的敌方伤害系数提升30%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:6006:1",
+          "buff:6003:1"
+        ],
+        "upgrade": "施放可获得1层花祓"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:6006:1",
+          "buff:6003:1"
+        ],
+        "upgrade": "攻击虚妄迷障中的敌方额外无视100防御"
+      }
+    ],
+    "effects": {
+      "buff:6006:1": {
+        "description": "至多5层。累计5层，市加美解锁断罪之刃。",
+        "name": "幻花",
+        "references": []
+      },
+      "buff:6003:1": {
+        "description": "至多5层。每消耗1层，获得1层幻花。",
+        "name": "花祓",
+        "references": []
+      }
+    },
+    "baseDescription": "观世间苦而不恶生死，获得2层幻花，持垂悯之刃可为友方提升30%效果抵抗，持续2个回合，并为生命最低的3个友方恢复初始攻击130%生命；持断罪之刃可额外攻击敌方指定和生命最低的2个目标，依次造成攻击339%伤害。"
+  }
+]

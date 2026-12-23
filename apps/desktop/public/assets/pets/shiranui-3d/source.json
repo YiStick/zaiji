@@ -1,0 +1,89 @@
+{
+  "heroId": 330,
+  "skinId": 413301,
+  "name": "不知火·蝶步韶华",
+  "modelName": "s1_buzhihuo",
+  "meshVertices": 53014,
+  "triangles": 58719,
+  "bones": 271,
+  "submeshes": 11,
+  "bindMatrixMaxError": 9.371500558685852e-06,
+  "sourceIndex": "res/model.idx",
+  "resources": [
+    {
+      "index": 65830,
+      "md5": "35757a7a63f28e9494a9592bc4c0a0a9"
+    },
+    {
+      "index": 53721,
+      "md5": "5a0d9f454dc47cc0bf10356eb9d95497"
+    },
+    {
+      "index": 67449,
+      "md5": "1de3905b851667dd60df438e833853a9"
+    },
+    {
+      "index": 67448,
+      "md5": "c556a076e98c580c9696cc581b55b6de"
+    },
+    {
+      "index": 53276,
+      "md5": "02f4e1e9c491e724b5167451f4395c0a"
+    },
+    {
+      "index": 53829,
+      "md5": "264650761e0d5998f819c05269254b1d"
+    },
+    {
+      "index": 53448,
+      "md5": "744af2559373a94b691f7a419e0d65ac"
+    },
+    {
+      "index": 53668,
+      "md5": "c6b95769e36eae71a245fd05d9e8d620"
+    },
+    {
+      "index": 53803,
+      "md5": "8ae2317b27d79b795eb2b3d7b086dd50"
+    },
+    {
+      "index": 53703,
+      "md5": "489cfa64eaa190e181f3cf70f6e4e368"
+    },
+    {
+      "index": 53863,
+      "md5": "6516e95127499c8d65581d074ac7ae8b"
+    },
+    {
+      "index": 53771,
+      "md5": "b3371763bdf7c859035176ff0a4498fb"
+    },
+    {
+      "index": 3884,
+      "md5": "5cb4a62a50ace2ff5668597f74e01b6d"
+    },
+    {
+      "index": 690,
+      "md5": "f0686d05bbbb9e96024c709b281fad5a"
+    },
+    {
+      "index": 53683,
+      "md5": "23462ccb0f8e006a0d7f4a12a1b4bcc9"
+    },
+    {
+      "index": 23755,
+      "md5": "b81a180428b823b8c16bf373f5ee30d3"
+    },
+    {
+      "index": 10150,
+      "md5": "9f19ad3454f050c067f54d105be06687"
+    }
+  ],
+  "animationReport": "animations.tsv",
+  "glbSha256": "6add660ef2c79821491a6f0a8616f21cbb3d315f6a6efc874b8a194da6b2ec96",
+  "animationConfig": {
+    "source": "base",
+    "index": 53636,
+    "md5": "661e4de678512489a1c7439dc812fe8d"
+  }
+}

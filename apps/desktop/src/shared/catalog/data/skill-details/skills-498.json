@@ -1,0 +1,100 @@
+[
+  {
+    "heroId": "602",
+    "awakened": true,
+    "id": "6022",
+    "name": "焚心照夜",
+    "type": "主动",
+    "icon": "/assets/skills/game-954581749ac9096318f652b4c22a7f9a50e5febe26949fd554d6803d4cc5949e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6024:1",
+          "buff:6022:1",
+          "tips:1:1",
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6024:1",
+          "buff:6022:1",
+          "tips:1:1",
+          "tips:3:1"
+        ],
+        "upgrade": "火幕提升至攻击的240%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6024:1",
+          "buff:6022:1",
+          "tips:1:1",
+          "tips:3:1"
+        ],
+        "upgrade": "火幕提升至攻击的260%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6024:1",
+          "buff:6022:1",
+          "tips:1:1",
+          "tips:3:1"
+        ],
+        "upgrade": "火幕提升至攻击的280%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6024:1",
+          "buff:6022:1",
+          "tips:1:1",
+          "tips:3:1"
+        ],
+        "upgrade": "回合结束时，若自身有控制效果消失，获得等量于攻击280%的火幕并增加30%行动条"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:6024:1": {
+        "description": "护盾，不可驱散。施放妖术后再次获得。非先机获得的火幕将在下次行动时引爆，对敌方群体造成剩余护盾量65%的伤害。",
+        "name": "火幕",
+        "references": []
+      },
+      "buff:6022:1": {
+        "description": "提升12%伤害与12%减伤。携带者控制效果消失或阵亡时，其心火转移至天火命铃彦姬。",
+        "name": "心火",
+        "references": []
+      },
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果，战斗开始时，引燃七情， 获得等量于攻击220%的火幕至下次行动，同时令所有友方获得1层心火。回合结束时，将随机友方目标的心火（未受控制者优先）转移至自身。\n【施放】解除目标的所有控制效果。"
+  }
+]

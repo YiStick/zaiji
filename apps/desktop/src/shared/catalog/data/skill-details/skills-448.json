@@ -1,0 +1,174 @@
+[
+  {
+    "heroId": "574",
+    "awakened": true,
+    "id": "5743",
+    "name": "浪客归刀",
+    "type": "主动",
+    "icon": "/assets/skills/game-a4ff6688f08c1f72462b2a54b1c9c9894c9ec6302ddd3380e90c62af8bcac1c4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:6:1",
+          "buff:5744:1",
+          "skill:5745:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:6:1",
+          "buff:5744:1",
+          "skill:5745:1"
+        ],
+        "upgrade": "同时使阴阳师获得护盾"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:6:1",
+          "buff:5744:1",
+          "skill:5745:1"
+        ],
+        "upgrade": "若阴阳师在回合内未造成伤害，回合结束时心友犬神施放『一誓归心』"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:6:1",
+          "buff:5744:1",
+          "buff:5742:1",
+          "skill:5745:1"
+        ],
+        "upgrade": "『一誓归心』攻击处于雀之印的目标后，自身立即普攻该目标1次"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:6:1",
+          "buff:5744:1",
+          "skill:5745:1"
+        ],
+        "upgrade": "先机：施放『浪客归刀』"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "buff:5744:1": {
+        "description": "获得阴阳师50%初始防御；拥有护盾的友方目标受到攻击时，施放『一誓归心』（单个回合内限1次，自身回合开始前限4次）。",
+        "name": "会心守势",
+        "references": []
+      },
+      "buff:5742:1": {
+        "description": "被心友犬神、阴阳师普攻时增加1层，上限5层。叠至满层时，心友犬神立即消耗全部层数施放强化普攻『雀灵·天心斩』。",
+        "name": "雀之印",
+        "references": []
+      },
+      "official-skill:0:5745": {
+        "name": "一誓归心",
+        "description": "斩击敌方全体，造成攻击80%伤害，不触发敌方御魂效果。若此时敌方场上没有雀之印，则为生命比例最低的敌方目标施加雀之印。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果。使自身与生命比例最低的友方式神获得可吸收心友犬神攻击120%伤害的护盾，自身进入会心守势，维持2回合。"
+  },
+  {
+    "heroId": "575",
+    "awakened": true,
+    "id": "5751",
+    "name": "封阳刀法",
+    "type": "普攻",
+    "icon": "/assets/skills/game-f912864bdba8998b5f21253a521b5246cc4188c0d0b8f9711bb146b8eb67d25c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:5754:1",
+          "skill:5755:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:5754:1",
+          "skill:5755:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:5754:1",
+          "skill:5755:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:5754:1",
+          "skill:5755:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:5754:1",
+          "skill:5755:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:112:1": {
+        "description": "无法动作、速度降低20点。",
+        "name": "深度冰冻",
+        "references": []
+      },
+      "official-skill:0:5754": {
+        "name": "封阳刀法·寒雪",
+        "description": "攻击敌方目标2次，每次造成攻击50%伤害，并有30%基础概率施加深度冰冻，持续1回合。",
+        "upgrades": {}
+      },
+      "official-skill:1:5755": {
+        "name": "封阳刀法·晴空",
+        "description": "攻击敌方目标3次，每次分别造成攻击25%、35%和165%伤害。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "挥刀斩击敌方目标，造成攻击100%伤害。"
+  }
+]

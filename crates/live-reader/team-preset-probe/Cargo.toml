@@ -1,0 +1,16 @@
+# 队伍预设独立维护探针，复用读取器 target，不加入正式客户端或安装包。
+[package]
+name = "zaiji-team-preset-probe"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/YiStick/zaiji"
+
+[workspace]
+
+[lib]
+name = "zaiji_team_preset_probe_v2"
+crate-type = ["cdylib"]
+
+[dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_LibraryLoader"] }

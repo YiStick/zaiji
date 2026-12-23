@@ -1,0 +1,144 @@
+[
+  {
+    "heroId": "305",
+    "awakened": false,
+    "id": "3053",
+    "name": "退魔",
+    "type": "主动",
+    "icon": "/assets/skills/game-d6a9562f0ecf4fae7f58518fb5853eb2a90e6dcc728f531e9b0069fc2a5b86f4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3052:1",
+          "tips:6:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3052:1",
+          "tips:6:1"
+        ],
+        "upgrade": "伤害增加至276%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3052:1",
+          "tips:6:1"
+        ],
+        "upgrade": "伤害增加至289%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3052:1",
+          "tips:6:1"
+        ],
+        "upgrade": "伤害增加至302%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3052:1",
+          "tips:6:1"
+        ],
+        "upgrade": "伤害增加至329%"
+      }
+    ],
+    "effects": {
+      "buff:3052:1": {
+        "description": "已经被卖药郎知晓所有要素。",
+        "name": "看破",
+        "references": []
+      },
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      }
+    },
+    "baseDescription": "拔出退魔剑，变身为金色神灵，对敌方目标造成攻击263%伤害并使用天平将之标记。\n若敌方带有看破，则改为造成其当前生命300%伤害（不超过攻击600%），此次伤害无视护盾、无法分担、不触发其御魂及被动。"
+  },
+  {
+    "heroId": "305",
+    "awakened": true,
+    "id": "3051",
+    "name": "释物之形",
+    "type": "普攻",
+    "icon": "/assets/skills/game-664f966adb76d1d0ec4fccc4d90e24e594478238eca8bb8d74b448588c8f77a0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用符咒攻击敌方目标，揭示目标之『形』，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "305",
+    "awakened": true,
+    "id": "3052",
+    "name": "道物之真理",
+    "type": "被动",
+    "icon": "/assets/skills/game-1c158508ae57db55471f5992d476a57b6c4879b89064c1fb9279a45dbdf9584a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3052:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3052:1": {
+        "description": "已经被卖药郎知晓所有要素。",
+        "name": "看破",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n敌方回合结束后，有50%概率使用天平将之标记，上限3个天平。攻击带有天平的敌方时，每个天平提升33%伤害。\n带有1、2、3个天平的敌方，在生命低于30%、40%、60%时，将会把所有天平转化为看破，持续2回合。"
+  }
+]

@@ -1,0 +1,58 @@
+/* 博主方案码（近半年）v2 扩展样式：四大平台筛选、来源提取标签与码内规则目录弹框。 */
+@layer features {
+  .scheme-platform-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+    margin-bottom: var(--z-space-3);
+  }
+  .scheme-platform-bar .rule-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .scheme-platform-bar .rule-chip.active {
+    background: color-mix(in srgb, var(--z-brand-primary) 14%, var(--z-bg-surface));
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+  .scheme-meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+    margin-bottom: var(--z-space-2);
+  }
+  .scheme-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--z-space-2);
+    border-radius: 999px;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+  .scheme-tag--capture {
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+  }
+  .scheme-rules-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: var(--z-space-2);
+    margin: var(--z-space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .scheme-rules-list li {
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    overflow-wrap: anywhere;
+  }
+}

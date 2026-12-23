@@ -1,0 +1,49 @@
+/* 玩家方案页签与账号、内容区同宽，使用当前主题的选中与焦点颜色。 */
+@layer features {
+  .player-plans-tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    padding: var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+  .player-plans-tabs > button {
+    min-height: 40px;
+    padding: var(--z-space-2) var(--z-space-5);
+    border: 1px solid transparent;
+    border-radius: var(--z-radius-ctrl);
+    background: transparent;
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+  }
+  .player-plans-tabs > button:hover {
+    background: var(--z-bg-recessed);
+  }
+  .player-plans-tabs > button[aria-selected='true'] {
+    border-color: var(--z-border-default);
+    background: var(--z-brand-soft-border);
+    color: var(--z-bg-shell);
+    font-weight: 600;
+    box-shadow: inset 0 -2px var(--z-brand-primary);
+  }
+  .player-plans-tabs > button:focus-visible,
+  .player-plans-panel:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  .player-plans-panel:not([hidden]) {
+    display: grid;
+    gap: var(--page-gap);
+    min-width: 0;
+  }
+  .player-plans-panel > .empty-reading {
+    margin: 0;
+  }
+  @media (max-width: 700px) {
+    .player-plans-tabs > button {
+      flex: 1;
+    }
+  }
+}

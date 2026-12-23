@@ -1,0 +1,35 @@
+[
+  {
+    "heroId": "563",
+    "skillId": "5631",
+    "skillName": "音弦动",
+    "page": "https://shouyou.3dmgame.com/gl/494647.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/upload/image/20240228/20240228133415_97389.png",
+    "sha256": "121f62053b4fca529e34a9b135bdb734720e839d3efc46d74d9ca6c5fe6fc207",
+    "local": "/assets/skills/game-121f62053b4fca529e34a9b135bdb734720e839d3efc46d74d9ca6c5fe6fc207.png",
+    "indexHash": "aca8980ca067962d7e454ae6e7911a97",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "563",
+    "skillId": "5632",
+    "skillName": "音律起",
+    "page": "https://shouyou.3dmgame.com/gl/494647.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/upload/image/20240228/20240228133427_69104.png",
+    "sha256": "b90a50822291dd42f1f2c473de7a7d96df8316360d4524fc15cb94e46dfb93a8",
+    "local": "/assets/skills/game-b90a50822291dd42f1f2c473de7a7d96df8316360d4524fc15cb94e46dfb93a8.png",
+    "indexHash": "3b97130e38e48f978da141432b8e6188",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "563",
+    "skillId": "5633",
+    "skillName": "音之舞曲",
+    "page": "https://shouyou.3dmgame.com/gl/494647.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/upload/image/20240228/20240228133447_67119.png",
+    "sha256": "ebeeed3199905c120ac551a018918f183277a23fa8e93d9b32caecefc0f5c0b2",
+    "local": "/assets/skills/game-ebeeed3199905c120ac551a018918f183277a23fa8e93d9b32caecefc0f5c0b2.png",
+    "indexHash": "c54db3901a13de039551742e44f11c76",
+    "package": "icon2.wpk"
+  }
+]

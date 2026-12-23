@@ -1,0 +1,42 @@
+[
+  {
+    "id": "worm-discard",
+    "originalFile": "worm-1.jpg",
+    "sourceImage": "https://i0.hdslb.com/bfs/new_dyn/8583ad826693ca30909415517c9ae6493493281356843309.jpg",
+    "sourceImageSha256": "5ac3954e4b4ed83183adc434a0cf9b7cfaecf41524f4ab3d39060f745ff18c9d",
+    "published": "2026-03-19"
+  },
+  {
+    "id": "worm-enhance",
+    "originalFile": "worm-0.jpg",
+    "sourceImage": "https://i0.hdslb.com/bfs/new_dyn/5c8797b9eade054dcc4a708957d7fb283493281356843309.jpg",
+    "sourceImageSha256": "98d6c62de6076d1d3c82f2fc7fc8fe0206e2e03cba6bc622147e24ac80e7a979",
+    "published": "2026-03-19"
+  },
+  {
+    "id": "night-discard",
+    "originalFile": "night-frame.png",
+    "sourceImage": "https://www.bilibili.com/video/BV13Epf6yEaP/?t=1",
+    "sourceImageSha256": "f23cd5869408d44421f717eccaf86c3a55463b909adc006b31e81bc8d89602c5",
+    "published": "2026-10-13",
+    "region": {
+      "left": 240,
+      "top": 80,
+      "width": 160,
+      "height": 160
+    }
+  },
+  {
+    "id": "night-enhance",
+    "originalFile": "night-enhance.png",
+    "sourceImage": "https://i0.hdslb.com/bfs/new_dyn/d147a83ccab42cdbd22d27672d23f2d993735938.png",
+    "sourceImageSha256": "39cfe14db5c30a75d4c3f49b72cf71f7ef507701218429972e005298e9554d96",
+    "published": "2026-11-02",
+    "region": {
+      "left": 710,
+      "top": 260,
+      "width": 440,
+      "height": 440
+    }
+  }
+]

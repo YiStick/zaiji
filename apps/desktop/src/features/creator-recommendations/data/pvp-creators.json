@@ -1,0 +1,452 @@
+[
+  {
+    "id": "xuqinglin",
+    "name": "春秋霸主徐清林",
+    "aliases": [
+      "徐清林"
+    ],
+    "avatar": "/assets/creators/xuqinglin.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pvp",
+    "roleLabel": "高分段大名士/百星 · 赛事双冠王 & 解说",
+    "summary": "NeXT/春和演武双冠王，精讲千音、葛帝卑、神龙平等顶分段翻牌博弈与新式神实战测评。",
+    "tags": [
+      "大名士",
+      "百星",
+      "翻牌博弈",
+      "新式神测评",
+      "对弈竞猜"
+    ],
+    "activeEvidence": "2025–2026 多次入选官方特邀测试名单，持续更新大名士连胜阵容与体验服测评。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "徐清林",
+        "url": "https://space.bilibili.com/131918955",
+        "note": "17.8万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "春秋霸主徐清林",
+        "searchQuery": "春秋霸主徐清林",
+        "note": "抖音号 xiqinglin."
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "春秋霸主徐清林"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "春秋霸主徐清林",
+        "url": "https://weibo.com/u/1240631574",
+        "note": "159.9万粉，超话粉丝大咖"
+      }
+    }
+  },
+  {
+    "id": "kaolian-hunfan",
+    "name": "yys靠脸混饭",
+    "avatar": "/assets/creators/kaolian-hunfan.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "secondaryCategories": [
+      "pve"
+    ],
+    "roleLabel": "名士~百星 · 翻牌一图流 & 整活复盘",
+    "summary": "擅长禅境/禅吞及中速多变阵，兼具高含金量翻牌一图流与生动节目效果，兼做超鬼王等 PVE 作业。",
+    "tags": [
+      "大名士",
+      "百星",
+      "禅境",
+      "一图流",
+      "超鬼王"
+    ],
+    "activeEvidence": "2024–2026 持续高频更新禅境/禅吞等主流斗技体系作业，社区高频推荐。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "yys靠脸混饭",
+        "url": "https://space.bilibili.com/2889968",
+        "note": "21.2万粉"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "yys靠脸混饭",
+        "url": "https://weibo.com/u/7056167703",
+        "note": "164.7万粉"
+      }
+    }
+  },
+  {
+    "id": "yuxiaobai",
+    "name": "余小白呐",
+    "avatar": "/assets/creators/yuxiaobai.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "roleLabel": "高分段百鬼之主 · 禅羊/中速细讲",
+    "summary": "多次斩获百鬼之主，心态温和讲解细腻，动态常免费分享高配翻牌导图与 Ban 位对局复盘。",
+    "tags": [
+      "大名士",
+      "百鬼之主",
+      "禅羊",
+      "中速体系",
+      "翻牌导图"
+    ],
+    "activeEvidence": "2024–2025 NGA 高口碑推荐技术主播，持续直播禅羊/禅吞及各类 Ban 位对局。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "余小白呐",
+        "url": "https://space.bilibili.com/414116160",
+        "note": "4,796粉，直播间 23039389"
+      }
+    }
+  },
+  {
+    "id": "chengbao",
+    "name": "澄宝不睡觉",
+    "avatar": "/assets/creators/chengbao.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "roleLabel": "高分段百鬼第一 · 顶配 Ban 体系",
+    "summary": "多次登顶百鬼弈第一，主攻 ban蝉/ban卑 等顶配主流体系，高分段实战信息量密度高。",
+    "tags": [
+      "大名士",
+      "百鬼弈",
+      "Ban位体系",
+      "翻牌录播"
+    ],
+    "activeEvidence": "2024–2026 活跃于 B站与抖音，持续分享百鬼战绩与高分段翻牌实战录播。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "澄宝不睡觉",
+        "url": "https://space.bilibili.com/662560011",
+        "note": "2.4万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "澄宝不睡觉"
+      }
+    }
+  },
+  {
+    "id": "huazhiyuan",
+    "name": "花纸鸢i",
+    "avatar": "/assets/creators/huazhiyuan.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "roleLabel": "高分段百星/大名士 · 多体系全能",
+    "summary": "涉猎体系全面，覆盖无 ban、ban葛叶、ban平将门等版本变阵的实战教学与直播录播。",
+    "tags": [
+      "大名士",
+      "百星",
+      "多体系变阵",
+      "实战录播"
+    ],
+    "activeEvidence": "2025–2026 持续在 B站更新葛叶、平将门等新版本斗技实战与直播录屏。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "花纸鸢i",
+        "url": "https://space.bilibili.com/30509677",
+        "note": "7,394粉"
+      }
+    }
+  },
+  {
+    "id": "prince-banqi",
+    "name": "Prince班崎",
+    "avatar": "/assets/creators/prince-banqi.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "secondaryCategories": [
+      "pve"
+    ],
+    "roleLabel": "平民/挂机名士 · 全自动 & 小赛季",
+    "summary": "主打不变阵全自动挂机名士、小赛季低保体系并附友人帐阵容码，兼做逢魔 4500 与超鬼王。",
+    "tags": [
+      "挂机名士",
+      "全自动斗技",
+      "小赛季",
+      "友人帐码",
+      "逢魔",
+      "超鬼王"
+    ],
+    "activeEvidence": "2024–2026 在微博、网易大神与 B站持续更新祸津神、思金神等新版本挂机名士攻略。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "Prince班崎",
+        "url": "https://space.bilibili.com/34520611",
+        "note": "4.0万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "Prince班崎"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "Prince班崎"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "Prince班崎",
+        "url": "https://weibo.com/u/5400553035"
+      }
+    },
+    "extraLinks": [
+      {
+        "label": "网易大神主页",
+        "url": "https://www.ds.163.com/user/10d195655a5b467db5cfb64415fa0161"
+      }
+    ]
+  },
+  {
+    "id": "yys-henjiang",
+    "name": "yys痕酱",
+    "aliases": [
+      "重生之道痕酱"
+    ],
+    "avatar": "/assets/creators/yys-henjiang.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "roleLabel": "低配冲大名士/百星 · 千音/神龙平",
+    "summary": "小赛季 128 强与官方特邀测试玩家，主打 0头0尾/低配冲大名士公式化保姆级一图流导图。",
+    "tags": [
+      "大名士",
+      "百星",
+      "低配斗技",
+      "千音",
+      "一图流"
+    ],
+    "activeEvidence": "2025–2026 B站高热度斗技 UP 主，持续推出千音永动机、神龙平、神无月等公式导图。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "yys痕酱",
+        "url": "https://space.bilibili.com/399207378",
+        "note": "2.35万粉，游戏/特邀ID 重生之道痕酱"
+      }
+    }
+  },
+  {
+    "id": "bingqixi-den",
+    "name": "冰七喜Den",
+    "avatar": "/assets/creators/bingqixi-den.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "secondaryCategories": [
+      "pve"
+    ],
+    "roleLabel": "轮椅挂机/主流名士 · 实况锐评",
+    "summary": "擅长轮椅高效上分流派与新式神机制实测，风格幽默且紧跟版本环境锐评，兼做挖土与超鬼王。",
+    "tags": [
+      "轮椅挂机",
+      "挂机名士",
+      "新式神实测",
+      "超鬼王"
+    ],
+    "activeEvidence": "2025–2026 持续活跃，高产覆盖葛叶、SP吸血姬、周年庆斗技实况与活动解读。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "冰七喜Den",
+        "url": "https://space.bilibili.com/111506951",
+        "note": "10.3万粉，知名游戏UP主"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "冰七喜Den"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "冰七喜Den",
+        "url": "https://weibo.com/u/2296348190",
+        "note": "10万粉"
+      }
+    }
+  },
+  {
+    "id": "xiaodian-wanger",
+    "name": "小店王二",
+    "avatar": "/assets/creators/xiaodian-wanger.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "secondaryCategories": [
+      "pve"
+    ],
+    "roleLabel": "全式神百科 · 斗技实战直播 & 御魂养成",
+    "summary": "B站 13.4 万粉知名游戏 UP 主与高能主播，以持续更新的《式神百科》机制克制拆解及晚间斗技实战直播（葛吞/禅吞/小赛季）闻名，兼顾 PVE 毕业御魂精简、批量强化技巧与日常速通。",
+    "tags": [
+      "式神百科",
+      "斗技直播",
+      "翻牌克制",
+      "御魂强化",
+      "PVE速通",
+      "超鬼王"
+    ],
+    "activeEvidence": "2024–2026 持续更新《式神百科》（至 2026-11 SSR石长姬，共 61 期）与晚间斗技实战/看号强魂直播回放（葛吞、禅吞、小赛季及超鬼王）。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "小店王二",
+        "url": "https://space.bilibili.com/14238585",
+        "note": "13.4万粉，知名游戏UP主、直播高能主播（直播间 21681093）"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "小店王二",
+        "note": "约2.6万粉，每晚20:00–23:00直播"
+      }
+    }
+  },
+  {
+    "id": "youzi-dundae",
+    "name": "柚子炖大鹅dada",
+    "avatar": "/assets/creators/youzi-dundae.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "secondaryCategories": [
+      "pve"
+    ],
+    "roleLabel": "萌新/回坑低配名士 · 大白话教学",
+    "summary": "以大白话教学闻名，专攻少黑蛋与萌新回坑上名士体系，并重度兼顾新区开荒与抽卡规划。",
+    "tags": [
+      "萌新斗技",
+      "低配名士",
+      "新区开荒",
+      "秘闻挂机",
+      "抽卡规划"
+    ],
+    "activeEvidence": "2024–2026 在 B站与抖音高频更新低配名士体系、新区开荒与协同斗技专题。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "柚子炖大鹅dada",
+        "url": "https://space.bilibili.com/2857936"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "柚子炖大鹅dada"
+      }
+    }
+  },
+  {
+    "id": "shier-yemeng",
+    "name": "十二夜梦",
+    "avatar": "/assets/creators/shier-yemeng.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "secondaryCategories": [
+      "pve"
+    ],
+    "roleLabel": "挖土/Ban位大名士 · 低配高胜率",
+    "summary": "专注低配高胜率挖土与 ban阎/ban摩面大名士攻略及配号，兼做魂土极速阵容与活动 PVE。",
+    "tags": [
+      "挖土斗技",
+      "大名士",
+      "Ban位体系",
+      "魂土",
+      "协同斗技"
+    ],
+    "activeEvidence": "2024–2026 在 B站与抖音高频更新 SP蝴蝶精、神卑、茶几挖土等版本实战与直播。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "十二夜梦",
+        "url": "https://space.bilibili.com/210471055"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "十二夜梦"
+      }
+    }
+  },
+  {
+    "id": "huangchuan-shuiyumin",
+    "name": "荒川水鱼民",
+    "avatar": "/assets/creators/huangchuan-shuiyumin.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "secondaryCategories": [
+      "pve",
+      "guild"
+    ],
+    "roleLabel": "先手一速挖土 · 小赛季速战",
+    "summary": "主打效率至上的先手挖土与速战体系，覆盖名士与小赛季快速上分，兼做狭间暗域与道馆速刷。",
+    "tags": [
+      "先手挖土",
+      "大名士",
+      "小赛季",
+      "狭间暗域",
+      "道馆"
+    ],
+    "activeEvidence": "2024–2026 活跃于 B站与网易大神，持续产出新式神斗技配置与 PVE/道馆速刷攻略。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "荒川水鱼民",
+        "url": "https://space.bilibili.com/436939918",
+        "note": "4.2万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "荒川水鱼民"
+      }
+    }
+  },
+  {
+    "id": "tianxianyu",
+    "name": "天仙魚",
+    "aliases": [
+      "天仙鱼"
+    ],
+    "avatar": "/assets/creators/tianxianyu.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "roleLabel": "快节奏冲百星 · 纯录屏与一图流",
+    "summary": "NGA 口碑推荐纯录屏与一图流作者，专攻吞因照、蛇照挖土与卑龙/卑茶快节奏冲百星。",
+    "tags": [
+      "大名士",
+      "百星",
+      "挖土斗技",
+      "一图流",
+      "实战录屏"
+    ],
+    "activeEvidence": "2024–2026 活跃于 B站并被 NGA 频繁推荐，持续提供新版本快节奏上分录像。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "天仙魚",
+        "url": "https://space.bilibili.com/502148383",
+        "note": "8,538粉"
+      }
+    }
+  },
+  {
+    "id": "youshi-w",
+    "name": "诱势w",
+    "avatar": "/assets/creators/youshi-w.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pvp",
+    "roleLabel": "高分段蝉羊专精 · 禅羊/禅吞直播",
+    "summary": "NGA 公认蝉羊高分段专精主播，兼顾 ban平等主流体系直播教学与幽默整活。",
+    "tags": [
+      "大名士",
+      "蝉羊",
+      "禅吞",
+      "Ban位体系",
+      "直播教学"
+    ],
+    "activeEvidence": "2024–2025 NGA 活跃主播推荐榜常客，长期在 B站直播禅羊/禅吞及各 Ban 位对局。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "诱势w",
+        "url": "https://space.bilibili.com/39293159",
+        "note": "2.38万粉，直播间 3919205"
+      }
+    }
+  }
+]

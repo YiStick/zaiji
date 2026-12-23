@@ -1,0 +1,16 @@
+/* 独立窗口只显示角色与交互工具，不引入助手主页面的底色和最小宽度。 */
+@layer features {
+  :root,
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+  * {
+    box-sizing: border-box;
+  }
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "heroId": "567",
+    "awakened": true,
+    "id": "5672",
+    "name": "渊冰三尺",
+    "type": "被动",
+    "icon": "/assets/skills/game-c28c2edfb516d0239cc1afb54c7b46b98a4f23e7190f4841024fed01fc7d5fdf.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5671:1",
+          "tips:27:1",
+          "buff:5671:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5671:1",
+          "tips:27:1",
+          "buff:5671:1"
+        ],
+        "upgrade": "水行昭神姿态下额外造成的伤害增加至50%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5671:1",
+          "tips:27:1",
+          "buff:5671:1"
+        ],
+        "upgrade": "水行昭神姿态下施加冰冻的基础概率提升至20%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5671:1",
+          "tips:27:1",
+          "buff:5671:1"
+        ],
+        "upgrade": "水行昭神姿态下额外造成的伤害增加至75%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:5671:1",
+          "tips:27:1",
+          "buff:5671:1"
+        ],
+        "upgrade": "处于水行昭神姿态时，对处于冰冻类效果的敌方目标造成的伤害增加20%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:5671:1": {
+        "description": "冰冻、深度冰冻、霜冻与冰眠。",
+        "name": "冰冻类效果",
+        "references": []
+      },
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      },
+      "buff:5671:1": {
+        "description": "攻击时有10%基础概率施加冰冻1回合，对处于冰冻类效果的敌方目标攻击次数翻倍。其他友方施加冰冻类效果时，额外对目标造成1次申屠子夜攻击25%的伤害，该伤害无法触发水行昭神效果，最多不超过施加者初始攻击的900%。",
+        "name": "水行昭神",
+        "references": [
+          "tips:5671:1"
+        ]
+      }
+    },
+    "baseDescription": "唯一效果。\n敌方被施加冰冻类效果时，若自身处于可行动状态，则爆发寒气，进入水行昭神姿态，持续2回合，重复触发时重置持续时间。"
+  },
+  {
+    "heroId": "568",
+    "awakened": true,
+    "id": "5681",
+    "name": "麓魂·破刃",
+    "type": "普攻",
+    "icon": "/assets/skills/game-ce14713819806b9f44578f7ad5a6b4dba9fd99ac2f79f5155cee9bbc9c48c3f4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%；任意敌方目标拥有护盾时，自身受到的伤害降低50%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "麓魂宿于此身，挥出白刃『逐影』斩击敌方目标，造成攻击100%伤害。"
+  }
+]

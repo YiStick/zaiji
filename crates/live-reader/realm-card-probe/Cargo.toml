@@ -1,0 +1,14 @@
+# 开发维护用结界卡图标导出，不随客户端安装包分发，复用工作区现有 target。
+[package]
+name = "zaiji-realm-card-probe"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/YiStick/zaiji"
+
+[lib]
+name = "zaiji_realm_card_probe_v4"
+crate-type = ["cdylib"]
+
+[dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_LibraryLoader"] }

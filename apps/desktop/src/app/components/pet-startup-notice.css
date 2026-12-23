@@ -1,0 +1,21 @@
+/* 主窗口顶部一次性桌宠提示外层间距（视觉样式由 @zaiji/ui NoticeBanner 承载）。 */
+@layer features {
+  .pet-startup-notice {
+    max-width: 1440px;
+    margin: 12px auto 0;
+    padding: 0 var(--z-pad-page-x);
+  }
+
+  .pet-startup-notice-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  @media (max-width: 960px) {
+    .pet-startup-notice {
+      padding: 0 var(--z-pad-page-x-narrow);
+    }
+  }
+}

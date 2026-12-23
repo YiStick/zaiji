@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "316",
+    "awakened": false,
+    "id": "3161",
+    "name": "炎影",
+    "type": "普攻",
+    "icon": "/assets/skills/game-83132dc3a4486f9aff85ee7723e1027b38941e0f9443839e2ad78446a64e2aee.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3161:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3161:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3161:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3161:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3161:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:3161:1": {
+        "description": "降低10%攻击。",
+        "name": "残炎",
+        "references": []
+      }
+    },
+    "baseDescription": "对敌方目标造成攻击100%伤害，并有100%基础概率附加残炎，持续1回合。"
+  },
+  {
+    "heroId": "316",
+    "awakened": false,
+    "id": "3162",
+    "name": "守护誓约",
+    "type": "被动",
+    "icon": "/assets/skills/game-00249b96caafe62314801f5a8e9aada6bacb1e8cdf378508c8492234b9631858.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3162:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3162:1"
+        ],
+        "upgrade": "狐影·守吸收效果增至30%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3162:1"
+        ],
+        "upgrade": "狐影·守被击破时，若白藏主未受到控制，则反击伤害来源，造成生命上限10%伤害，并有100%基础概率使其降低30%暴击，持续1回合（该效果不可叠加）；多个狐影·守同时被击破时，伤害不累加"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3162:1"
+        ],
+        "upgrade": "狐影·守吸收效果增至40%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3162:1"
+        ],
+        "upgrade": "自身永久提升60点速度、60%效果抵抗，每个友方拥有的狐影·守，使此效果降低10点速度和10%效果抵抗"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3162:1": {
+        "description": "受到伤害时，吸收其中的20%，吸收总量等同白藏主生命上限10%。",
+        "name": "狐影·守",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n回合结束后，使其他友方获得狐影·守，维持至下个回合开始。"
+  }
+]

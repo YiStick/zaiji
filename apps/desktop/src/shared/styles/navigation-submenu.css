@@ -1,0 +1,56 @@
+/* 侧栏多级子菜单与窄轨响应式辅助样式（配合 @zaiji/ui NavItemButton，纯 --z-* 令牌）。 */
+@layer features {
+  .z-nav-item.nav-parent-active {
+    color: var(--z-text-1);
+    font-weight: 600;
+  }
+  .z-nav-item.nav-parent-active[data-active='true'] {
+    color: var(--z-brand-primary);
+  }
+  .nav-submenu-arrow {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--z-text-3);
+  }
+  .nav-submenu-arrow .navigation-icon {
+    transition: transform var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .z-nav-item[aria-expanded='true'] .nav-submenu-arrow .navigation-icon {
+    transform: rotate(90deg);
+  }
+  .nav-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px 0 4px 16px;
+  }
+  .nav-subicon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+  }
+  .assets-empty .primary {
+    margin-top: 18px;
+  }
+  @media (max-width: 700px) {
+    .z-sidebar-shell .z-nav-item-label,
+    .z-sidebar-shell .z-nav-item-trailing {
+      display: none;
+    }
+    .z-sidebar-shell .nav-submenu {
+      padding: 2px 0 6px;
+    }
+    .z-sidebar-shell .z-nav-item {
+      justify-content: center;
+      padding: 0;
+    }
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "roleId": "12",
+    "skillId": "1201",
+    "name": "星之光",
+    "page": "https://www.onmyojigame.jp/m/onmyoji/yaobikuni.html",
+    "source": "https://www.onmyojigame.jp/m/zt/20170718113039/img/skill/bb/skill1_785ef2a.png",
+    "sha256": "13c6487a821dbf4f0e15da8157d19648319e6b42b6852b97177d5bf1e6bc1dca",
+    "local": "/assets/skills/role-13c6487a821dbf4f0e15da8157d19648319e6b42b6852b97177d5bf1e6bc1dca.png"
+  },
+  {
+    "roleId": "12",
+    "skillId": "1203",
+    "name": "预知",
+    "page": "https://www.onmyojigame.jp/m/onmyoji/yaobikuni.html",
+    "source": "https://www.onmyojigame.jp/m/zt/20170718113039/img/skill/bb/skill2_5198db8.png",
+    "sha256": "61659eda57e58c0c4df44223ab55aa82a283dab8607f852fa0aaf180a767a560",
+    "local": "/assets/skills/role-61659eda57e58c0c4df44223ab55aa82a283dab8607f852fa0aaf180a767a560.png"
+  },
+  {
+    "roleId": "12",
+    "skillId": "1202",
+    "name": "星之咒",
+    "page": "https://www.onmyojigame.jp/m/onmyoji/yaobikuni.html",
+    "source": "https://www.onmyojigame.jp/m/zt/20170718113039/img/skill/bb/skill3_80faa12.png",
+    "sha256": "8cea7552c35359d9e2b1aa87cd00efd1a3a66fc0af04ad3b27b4b414f8fa0544",
+    "local": "/assets/skills/role-8cea7552c35359d9e2b1aa87cd00efd1a3a66fc0af04ad3b27b4b414f8fa0544.png"
+  },
+  {
+    "roleId": "12",
+    "skillId": "1204",
+    "name": "星陨",
+    "page": "https://www.onmyojigame.jp/m/onmyoji/yaobikuni.html",
+    "source": "https://www.onmyojigame.jp/m/zt/20170718113039/img/skill/bb/skill4_4fff9b2.png",
+    "sha256": "aab9654d6bfb011579b00db1d759a7b1598fc5d67ac234dd826e3e0f7e292d51",
+    "local": "/assets/skills/role-aab9654d6bfb011579b00db1d759a7b1598fc5d67ac234dd826e3e0f7e292d51.png"
+  },
+  {
+    "roleId": "12",
+    "skillId": "9021",
+    "name": "净化",
+    "page": "https://www.onmyojigame.jp/m/onmyoji/yaobikuni.html",
+    "source": "https://www.onmyojigame.jp/m/zt/20170718113039/img/skill/bb/skill5_ee05ceb.png",
+    "sha256": "d39eddab76a9278bea383477c6348e03fc2c3cbc20b82161bb04cfaa71387748",
+    "local": "/assets/skills/role-d39eddab76a9278bea383477c6348e03fc2c3cbc20b82161bb04cfaa71387748.png"
+  },
+  {
+    "roleId": "12",
+    "skillId": "1205",
+    "name": "占卜之印",
+    "page": "https://www.onmyojigame.jp/m/onmyoji/yaobikuni.html",
+    "source": "https://www.onmyojigame.jp/m/zt/20170718113039/img/skill/bb/skill6_9f5a996.png",
+    "sha256": "119a3c75dfd7a60ef379c80bc279c745cc60760abf48f8880e4d0c0dd371a6a4",
+    "local": "/assets/skills/role-119a3c75dfd7a60ef379c80bc279c745cc60760abf48f8880e4d0c0dd371a6a4.png"
+  },
+  {
+    "roleId": "12",
+    "skillId": "1206",
+    "name": "占卜之印",
+    "page": "https://www.onmyojigame.jp/m/onmyoji/yaobikuni.html",
+    "source": "https://www.onmyojigame.jp/m/zt/20170718113039/img/skill/bb/skill6_9f5a996.png",
+    "sha256": "119a3c75dfd7a60ef379c80bc279c745cc60760abf48f8880e4d0c0dd371a6a4",
+    "local": "/assets/skills/role-119a3c75dfd7a60ef379c80bc279c745cc60760abf48f8880e4d0c0dd371a6a4.png"
+  },
+  {
+    "roleId": "12",
+    "skillId": "1207",
+    "name": "占卜之印",
+    "page": "https://www.onmyojigame.jp/m/onmyoji/yaobikuni.html",
+    "source": "https://www.onmyojigame.jp/m/zt/20170718113039/img/skill/bb/skill6_9f5a996.png",
+    "sha256": "119a3c75dfd7a60ef379c80bc279c745cc60760abf48f8880e4d0c0dd371a6a4",
+    "local": "/assets/skills/role-119a3c75dfd7a60ef379c80bc279c745cc60760abf48f8880e4d0c0dd371a6a4.png"
+  }
+]

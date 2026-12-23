@@ -1,0 +1,32 @@
+/* 分类是筛选按钮，三主题沿用相同字号、间距和选中语义。 */
+@layer features {
+  .recommendation-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+    margin-bottom: var(--z-space-4);
+  }
+  .recommendation-categories button {
+    min-height: 40px;
+    padding: var(--z-space-2) var(--z-space-3);
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-control);
+    line-height: var(--leading-heading);
+  }
+  .recommendation-categories button[aria-pressed='true'] {
+    color: var(--z-bg-surface);
+    background: var(--z-brand-primary);
+    border-color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+  .recommendation-categories button:hover {
+    box-shadow: 0 0 0 1px var(--z-brand-primary);
+  }
+  .recommendation-categories button:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

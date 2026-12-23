@@ -1,0 +1,19 @@
+/* 选点地图：沿用主题色板，图钉用 CSS 绘制；容器高度保证 Leaflet 能计算尺寸。 */
+@layer features {
+  .location-map {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    z-index: 0;
+  }
+  .location-pin span {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--z-bg-surface);
+    border-radius: 50% 50% 50% 0;
+    background: var(--z-brand-primary);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--z-text-1) 35%, transparent);
+    transform: rotate(-45deg);
+  }
+}

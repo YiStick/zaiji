@@ -1,0 +1,96 @@
+/* 工作台多开方案迷你 SVG 排列缩略图与不透明预览浮层样式，严格使用主题语义色。 */
+@layer features {
+  .wb-launcher-preview {
+    position: static;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    padding: var(--z-space-3);
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--z-brand-primary) 18%, transparent);
+  }
+  .wb-launcher-preview.is-inline {
+    position: static;
+    border: 0;
+    border-bottom: 1px solid var(--z-border-default);
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--z-bg-surface);
+  }
+  .wb-launcher-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .wb-launcher-preview-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--z-type-body);
+    font-weight: 600;
+    color: var(--z-text-1);
+  }
+  .wb-launcher-preview-desc {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+  .wb-preset-preview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-1);
+    min-width: 0;
+  }
+  .wb-preset-preview-frame {
+    width: 100%;
+    padding: var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+  .wb-preset-preview-svg {
+    display: block;
+    width: 100%;
+    height: 92px;
+  }
+  .wb-preset-preview-screen {
+    fill: var(--z-bg-recessed);
+    stroke: var(--z-border-default);
+    stroke-width: 1.5;
+  }
+  .wb-preset-preview-rect {
+    fill: color-mix(in srgb, var(--z-brand-primary) 14%, var(--z-bg-surface));
+    stroke: var(--z-brand-primary);
+    stroke-width: 1.4;
+  }
+  .wb-preset-preview-rect.is-running {
+    fill: color-mix(in srgb, var(--z-success-fg) 20%, var(--z-bg-surface));
+    stroke: var(--z-success-fg);
+  }
+  .wb-preset-preview-rect.is-overflow {
+    fill: color-mix(in srgb, var(--z-danger-fg) 15%, var(--z-bg-surface));
+    stroke: var(--z-danger-fg);
+    stroke-dasharray: 4 2;
+  }
+  .wb-preset-preview-label {
+    fill: var(--z-text-1);
+    font-size: 11px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .wb-preset-overflow-note {
+    margin: 0;
+    color: var(--z-danger-fg);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+}

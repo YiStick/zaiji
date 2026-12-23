@@ -1,0 +1,166 @@
+[
+  {
+    "heroId": "10",
+    "id": "1003",
+    "name": "基础术式",
+    "type": "技能",
+    "icon": "/assets/skills/role-b992e8cc2e9082a4096f53add0a6f53c3d5194be31a1b0cc09afabf2ffc367aa.png",
+    "descriptionNote": "显示技能基础说明和已解锁的等级效果；部分数值可能待解析。",
+    "levels": [
+      {
+        "level": 1,
+        "description": "使用符咒攻击目标，造成攻击100%的伤害。",
+        "upgrade": "",
+        "cost": null
+      },
+      {
+        "level": 2,
+        "description": "使用符咒攻击目标，造成攻击100%的伤害。",
+        "upgrade": "有（数值待解析）（+效果命中：（数值待解析））的概率为目标附加[符咒·乱]效果，使其造成的伤害减少（数值待解析），持续（数值待解析）回合",
+        "cost": null
+      },
+      {
+        "level": 3,
+        "description": "使用符咒攻击目标，造成攻击100%的伤害。",
+        "upgrade": "[符咒·乱]效果的附加概率增至100%（+效果命中：（数值待解析））",
+        "cost": null
+      },
+      {
+        "level": 4,
+        "description": "使用符咒攻击目标，造成攻击100%的伤害。",
+        "upgrade": "[符咒·乱]效果强化：造成的伤害降低（数值待解析）",
+        "cost": null
+      },
+      {
+        "level": 5,
+        "description": "使用符咒攻击目标，造成攻击100%的伤害。",
+        "upgrade": "技能伤害额外+20%",
+        "cost": null
+      }
+    ],
+    "effects": {}
+  },
+  {
+    "heroId": "10",
+    "id": "1004",
+    "name": "符咒·生",
+    "type": "技能",
+    "icon": "/assets/skills/role-590aadf007ad274f355689b77d098291c0dbdd4270b3cf2513037d5242ba135a.png",
+    "descriptionNote": "显示技能基础说明和已解锁的等级效果；部分数值可能待解析。",
+    "levels": [
+      {
+        "level": 1,
+        "description": "为其他队友贴上[符咒·生]，使其受到的伤害降低15%，持续2回合。",
+        "upgrade": "",
+        "cost": null
+      },
+      {
+        "level": 2,
+        "description": "为其他队友贴上[符咒·生]，使其受到的伤害降低15%，持续2回合。",
+        "upgrade": "[符咒·生]持续回合数+1",
+        "cost": null
+      },
+      {
+        "level": 3,
+        "description": "为其他队友贴上[符咒·生]，使其受到的伤害降低15%，持续2回合。",
+        "upgrade": "[符咒·生]效果强化：受到的伤害降低（数值待解析）",
+        "cost": null
+      },
+      {
+        "level": 4,
+        "description": "为其他队友贴上[符咒·生]，使其受到的伤害降低15%，持续2回合。",
+        "upgrade": "[符咒·生]效果强化：受到的伤害降低（数值待解析）",
+        "cost": null
+      },
+      {
+        "level": 5,
+        "description": "为其他队友贴上[符咒·生]，使其受到的伤害降低15%，持续2回合。",
+        "upgrade": "[符咒·生]的效果同时作用于阴阳师",
+        "cost": null
+      }
+    ],
+    "effects": {}
+  },
+  {
+    "heroId": "10",
+    "id": "1005",
+    "name": "符咒·灭",
+    "type": "技能",
+    "icon": "/assets/skills/role-0d0da1942c8dc26a66b06d3b4be89b185b5583d2f1892d026dba4adaa1358e39.png",
+    "descriptionNote": "显示技能基础说明和已解锁的等级效果；部分数值可能待解析。",
+    "levels": [
+      {
+        "level": 1,
+        "description": "为敌方全体贴上[符咒·灭]，使目标受到的伤害增加15%，效果在目标行动2次后消失。",
+        "upgrade": "",
+        "cost": null
+      },
+      {
+        "level": 2,
+        "description": "为敌方全体贴上[符咒·灭]，使目标受到的伤害增加15%，效果在目标行动2次后消失。",
+        "upgrade": "[符咒·灭]效果强化：使目标受到的伤害增加（数值待解析）",
+        "cost": null
+      },
+      {
+        "level": 3,
+        "description": "为敌方全体贴上[符咒·灭]，使目标受到的伤害增加15%，效果在目标行动2次后消失。",
+        "upgrade": "[符咒·灭]效果强化：使目标受到的伤害增加（数值待解析）",
+        "cost": null
+      },
+      {
+        "level": 4,
+        "description": "为敌方全体贴上[符咒·灭]，使目标受到的伤害增加15%，效果在目标行动2次后消失。",
+        "upgrade": "[符咒·灭]效果强化：使目标受到的伤害增加（数值待解析）",
+        "cost": null
+      },
+      {
+        "level": 5,
+        "description": "为敌方全体贴上[符咒·灭]，使目标受到的伤害增加15%，效果在目标行动2次后消失。",
+        "upgrade": "[符咒·灭]持续回合数+1",
+        "cost": null
+      }
+    ],
+    "effects": {}
+  },
+  {
+    "heroId": "10",
+    "id": "1008",
+    "name": "言灵·星",
+    "type": "技能",
+    "icon": "/assets/skills/role-0a60082be4b3c36c903d5a18c6144e24d6f61b9fe6478962f2dfe6d7e49983c4.png",
+    "descriptionNote": "显示技能基础说明和已解锁的等级效果；部分数值可能待解析。",
+    "levels": [
+      {
+        "level": 1,
+        "description": "以灵力划出五芒星结界，提升全体队友15%的伤害，持续2回合。",
+        "upgrade": "",
+        "cost": null
+      },
+      {
+        "level": 2,
+        "description": "以灵力划出五芒星结界，提升全体队友15%的伤害，持续2回合。",
+        "upgrade": "[言灵·星]效果强化：造成的伤害增加（数值待解析）",
+        "cost": null
+      },
+      {
+        "level": 3,
+        "description": "以灵力划出五芒星结界，提升全体队友15%的伤害，持续2回合。",
+        "upgrade": "[言灵·星]效果强化：造成的伤害增加（数值待解析）",
+        "cost": null
+      },
+      {
+        "level": 4,
+        "description": "以灵力划出五芒星结界，提升全体队友15%的伤害，持续2回合。",
+        "upgrade": "[言灵·星]效果强化：造成的伤害增加（数值待解析）",
+        "cost": null
+      },
+      {
+        "level": 5,
+        "description": "以灵力划出五芒星结界，提升全体队友15%的伤害，持续2回合。",
+        "upgrade": "[言灵·星]持续回合数+1",
+        "cost": null
+      }
+    ],
+    "effects": {}
+  }
+]

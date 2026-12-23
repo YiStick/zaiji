@@ -1,0 +1,160 @@
+[
+  {
+    "heroId": "267",
+    "awakened": true,
+    "id": "2672",
+    "name": "复苏",
+    "type": "主动",
+    "icon": "/assets/skills/capture-9cbb7ec4a9e71a85f9ad44d0987fd5db4b6292d492bed3ce59d5beace7f613a0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "buff:2672:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "buff:2672:1"
+        ],
+        "upgrade": "复苏之舞额外提升50%效果抵抗"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "buff:2672:1"
+        ],
+        "upgrade": "复苏之舞治疗效果提升增至100%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "buff:2672:1"
+        ],
+        "upgrade": "复苏之舞持续时间增至2回合"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "buff:2672:1"
+        ],
+        "upgrade": "消耗鬼火降至2点"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "buff:2672:1": {
+        "description": "提升40%治疗。",
+        "name": "复苏之舞",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n若自身未处于无法动作，则其他非召唤物的友方行动结束后，为其治疗生命上限6%的生命；若为回合结束后，则改为为其治疗生命上限9%生命，并同时樱花妖治疗自身生命上限4%生命。\n【施放】获得复苏之舞，持续1回合。"
+  },
+  {
+    "heroId": "267",
+    "awakened": true,
+    "id": "2673",
+    "name": "樱吹雪",
+    "type": "主动",
+    "icon": "/assets/skills/capture-c88bdf1565454021d27dbc7a8b09ebcd7b9a30f47ec33b1d88fe6b22d019612f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2674:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2674:1",
+          "tips:5:1"
+        ],
+        "upgrade": "落樱间接伤害增至生命上限14%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2674:1",
+          "tips:5:1"
+        ],
+        "upgrade": "落樱间接伤害增至生命上限19%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2674:1",
+          "tips:5:1"
+        ],
+        "upgrade": "减疗效果增至60%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2674:1",
+          "tips:5:1"
+        ],
+        "upgrade": "若没有驱散任何增益，返还1点鬼火"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2674:1": {
+        "description": "回合后造成间接伤害。",
+        "name": "落樱",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "降下落樱攻击敌方全体，对每个敌方驱散3个增益状态，并且100%基础概率减疗50%，持续2回合；同时附加落樱，造成生命上限9%间接伤害（不超过樱花妖攻击370%），持续1回合。"
+  }
+]

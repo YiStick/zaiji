@@ -1,0 +1,105 @@
+/* sc-layout：御魂计算根作用域令牌、双栏工作台骨架与卡片表面。 */
+@layer features {
+  .sc-root,
+  .calculator-dialog {
+    color: var(--z-text-1);
+    --sc-surface: var(--z-bg-surface);
+    --sc-surface-alt: var(--z-bg-recessed);
+    --sc-field-bg: color-mix(in srgb, var(--z-bg-surface) 92%, var(--z-bg-recessed));
+    --sc-border: var(--z-border-default);
+    --sc-accent: var(--z-brand-primary);
+    --sc-accent-soft: color-mix(in srgb, var(--z-brand-primary) 12%, var(--z-bg-surface));
+    --sc-warn-bg: color-mix(in srgb, var(--z-warning-fg) 13%, var(--z-bg-surface));
+    --sc-warn-border: var(--z-warning-bd);
+    --sc-warn-ink: var(--z-warning-fg);
+    --sc-ok-bg: color-mix(in srgb, var(--z-success-fg) 12%, var(--z-bg-surface));
+    --sc-ok-border: var(--z-success-bd);
+    --sc-ok-ink: var(--z-success-fg);
+  }
+
+  .sc-root {
+    display: grid;
+    gap: var(--z-space-3);
+    min-width: 0;
+  }
+
+  /* 主双栏工作台：左侧紧凑参数区 + 右侧高密度结果区。 */
+  .sc-workbench {
+    display: grid;
+    grid-template-columns: minmax(380px, 440px) minmax(0, 1fr);
+    gap: var(--z-space-4);
+    align-items: start;
+    min-width: 0;
+  }
+
+  .sc-config-column,
+  .sc-result-column {
+    display: grid;
+    gap: var(--z-space-3);
+    min-width: 0;
+  }
+
+  /* 不透明卡片表面，压住 SceneBackground 并确保三套主题文字清晰可读。 */
+  .sc-card {
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--sc-border);
+    border-radius: var(--z-radius-card);
+    background: var(--sc-surface);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--z-bg-shell) 8%, transparent);
+    color: var(--z-text-1);
+  }
+
+  .sc-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    margin-bottom: 10px;
+  }
+
+  .sc-card-head .outline {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sc-card-title {
+    margin: 0;
+    font-size: var(--z-type-card);
+    font-weight: 700;
+    color: var(--z-text-1);
+  }
+
+  .sc-card-kicker {
+    display: inline-block;
+    margin-right: 6px;
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+    color: var(--sc-accent);
+    letter-spacing: 0.04em;
+  }
+
+  .sc-help {
+    margin: 4px 0 0;
+    font-size: var(--z-type-meta);
+    line-height: 1.5;
+    color: var(--z-text-2);
+  }
+
+  .sc-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @container page (max-width: 1120px) {
+    .sc-workbench {
+      grid-template-columns: minmax(340px, 390px) minmax(0, 1fr);
+      gap: var(--z-space-3);
+    }
+  }
+
+  @container page (max-width: 920px) {
+    .sc-workbench {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

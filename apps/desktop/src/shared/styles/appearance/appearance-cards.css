@@ -1,0 +1,73 @@
+/* appearance-cards：维护该组视觉职责及响应式规则。 */
+@layer features {
+  .appearance-scene-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .appearance-scene-artwork {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 356 / 196;
+    background: var(--z-bg-recessed);
+    border-bottom: 1px solid var(--z-border-default);
+  }
+
+  .appearance-scene-artwork img,
+  .appearance-scene-artwork .appearance-no-image {
+    display: block;
+    flex: none;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  .appearance-scene-artwork .appearance-no-image {
+    display: grid;
+    font-size: 13px;
+  }
+
+  .appearance-scene-card.missing img {
+    filter: none;
+    opacity: 1;
+  }
+
+  .appearance-scene-card .appearance-card-info {
+    padding: 14px 16px 16px;
+  }
+
+  .appearance-scene-card strong {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .appearance-scene-card .appearance-status {
+    margin-top: 5px;
+  }
+
+  @container (min-width: 1400px) {
+    .appearance-yard-grid,
+    .appearance-battle-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @container (max-width: 900px) {
+    .appearance-yard-grid,
+    .appearance-battle-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (max-width: 560px) {
+    .appearance-yard-grid,
+    .appearance-battle-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

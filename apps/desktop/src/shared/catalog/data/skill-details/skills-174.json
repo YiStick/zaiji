@@ -1,0 +1,157 @@
+[
+  {
+    "heroId": "298",
+    "awakened": false,
+    "id": "2983",
+    "name": "温柔的守护",
+    "type": "主动",
+    "icon": "/assets/skills/capture-ea5f79970cd1e35eb2a86c4b7a51e1af72ac978efa1a3dc041db30143d25e02c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:2984:1",
+          "tips:15:1",
+          "tips:3:1",
+          "tips:2983:1",
+          "buff:2986:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:2984:1",
+          "tips:15:1",
+          "tips:3:1",
+          "tips:2983:1",
+          "buff:2986:1",
+          "tips:21:1"
+        ],
+        "upgrade": "鸮之守消失时，友方失去的生命减少至记录值70%"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [
+          "buff:2984:1",
+          "tips:15:1",
+          "tips:3:1",
+          "tips:2983:1",
+          "buff:2986:1"
+        ],
+        "upgrade": "消耗鬼火减少1点"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [
+          "buff:2984:1",
+          "tips:15:1",
+          "tips:3:1",
+          "tips:2983:1",
+          "buff:2986:1",
+          "tips:21:1"
+        ],
+        "upgrade": "鸮之守消失时，友方失去的生命减少至记录值60%"
+      },
+      {
+        "level": 5,
+        "cost": 1,
+        "references": [
+          "buff:2984:1",
+          "tips:15:1",
+          "tips:3:1",
+          "tips:2983:1",
+          "buff:2986:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：使生命最少的友方获得鸮之守，维持1回合"
+      }
+    ],
+    "effects": {
+      "buff:2984:1": {
+        "description": "受到伤害时，吸收全部伤害并记录。在此印记消失时，使拥有的友方失去等同记录值80%的生命。（不超过薰生命上限的200%，达到上限时将移除并进行结算）",
+        "name": "鸮之守",
+        "references": [
+          "tips:21:1"
+        ]
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "tips:2983:1": {
+        "description": "自身提升10点速度以及40%效果抵抗。",
+        "name": "警戒",
+        "references": []
+      },
+      "buff:2986:1": {
+        "description": "提升50点速度",
+        "name": "鸮之舞",
+        "references": []
+      },
+      "tips:21:1": {
+        "description": "区别于受到伤害，失去生命不会暴击，无法被护盾吸收，不触发受到伤害相关效果。",
+        "name": "失去",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "使友方目标获得鸮之守，维持1回合；获得4点鬼火，并对友方全体各驱散1个减益状态或是控制效果。\n然后若薰处于警戒状态，则使仍承受控制效果的友方获得鸮之舞，持续2回合。"
+  },
+  {
+    "heroId": "298",
+    "awakened": true,
+    "id": "2981",
+    "name": "干扰投掷",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-98f1e07653753b6b2d5e4b57e758279d4c327bf0047592abe68b1cf12320f55b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "对拥有4个或更多增益的目标，额外击退15%行动条"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "调皮地朝敌方目标投掷石头，造成攻击100%伤害。"
+  }
+]

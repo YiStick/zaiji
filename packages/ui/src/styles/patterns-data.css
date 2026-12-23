@@ -1,0 +1,44 @@
+/* @zaiji/ui 数据表格与二维码静区公共组件样式（侧边导航与浮层子菜单拆分至 patterns-nav.css）。 */
+@layer patterns {
+  .z-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--z-type-data);
+    line-height: 1.45;
+  }
+  .z-table-th {
+    padding: 10px 12px;
+    background: var(--z-bg-recessed);
+    color: var(--z-text-2);
+    font-weight: 600;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--z-border-subtle);
+    white-space: nowrap;
+  }
+  .z-table-td {
+    padding: 10px 12px;
+    color: var(--z-text-1);
+    vertical-align: middle;
+    border-bottom: 1px solid var(--z-border-subtle);
+  }
+  .z-table-check-cell {
+    width: 40px;
+    line-height: 0;
+    text-align: center;
+  }
+  .z-table-row:hover .z-table-td {
+    background: var(--z-bg-hover);
+  }
+  .z-table-row[data-selected="true"] .z-table-td {
+    background: var(--z-brand-soft-bg);
+  }
+
+  .z-qrcode-quiet-zone {
+    display: inline-grid;
+    place-items: center;
+    padding: 8px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--z-border-subtle);
+  }
+}

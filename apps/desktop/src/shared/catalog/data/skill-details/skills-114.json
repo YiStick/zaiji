@@ -1,0 +1,132 @@
+[
+  {
+    "heroId": "268",
+    "awakened": true,
+    "id": "2683",
+    "name": "鲤鱼旗",
+    "type": "主动",
+    "icon": "/assets/skills/capture-394114c4e49cdb79ef41c3d22e2ce8739b37d2af85aa064fc7477e9d16c317f0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "鲤鱼旗行动时，驱散2个友方带有的减益状态或控制效果"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "继承生命值增至60%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "鲤鱼旗在场时，为友方全体增加20点速度；血量低于最大生命值30%的友方单位额外再增加30点速度"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": "鲤鱼旗行动时获得1点鬼火"
+      }
+    ],
+    "effects": {
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "召唤鲤鱼旗。友方行动前，鲤鱼旗为其治疗，治疗等同鲤鱼旗生命上限40%的生命。\n鲤鱼旗继承惠比寿40%生命值，140%速度，免疫减益状态和控制效果。"
+  },
+  {
+    "heroId": "268",
+    "awakened": true,
+    "id": "2682",
+    "name": "转祸为福",
+    "type": "被动",
+    "icon": "/assets/skills/capture-ebda31dd2ed177390641faf3d1923b1b6c14f8d7321a6731c6752ca3008feffe.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "触发概率增至25%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "触发概率增至30%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "受到攻击时，有20%概率回复1点鬼火。"
+  },
+  {
+    "heroId": "269",
+    "awakened": false,
+    "id": "2691",
+    "name": "不祥之刃",
+    "type": "普攻",
+    "icon": "/assets/skills/game-0580e011e83019bf3a5a830cdaeb27ab5b9183efd5753023fd068b818510e9fb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用太刀攻击敌方目标，造成攻击100%伤害。"
+  }
+]

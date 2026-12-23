@@ -1,0 +1,148 @@
+[
+  {
+    "heroId": "556",
+    "awakened": false,
+    "id": "5562",
+    "name": "无灭",
+    "type": "被动",
+    "icon": "/assets/skills/game-408876d698dd41136f7eb2b52d27fe0a5a7faafa383ecb9b59c5b473bbff20c2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5561:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5561:1"
+        ],
+        "upgrade": "伤害系数提升至60%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5561:1"
+        ],
+        "upgrade": "伤害系数提升至65%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5561:1"
+        ],
+        "upgrade": "伤害系数提升至70%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5561:1"
+        ],
+        "upgrade": "自身造成击杀时，提升50%行动条"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      },
+      "buff:5561:1": {
+        "description": "唯一效果。攻击下降15%。立刻提升20%行动条，受到致命伤害时，天照给予目标自身的1点生命。",
+        "name": "天晖",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。若自身处于可行动状态，携带天晖的友方式神在自身回合内造成技能伤害时，天照以相同形式对相同敌方目标造成此技能伤害系数55%的伤害。"
+  },
+  {
+    "heroId": "556",
+    "awakened": false,
+    "id": "5563",
+    "name": "神圣裁决",
+    "type": "主动",
+    "icon": "/assets/skills/game-6d11f8fd0dfc2b334728535704cb29b75e2b54fd43f50820b93b42568f1a13a9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:5561:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:5561:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害系数提升至79%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:5561:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害系数提升至86%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:5561:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害系数提升至93%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:5561:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害系数提升至100%"
+      }
+    ],
+    "effects": {
+      "buff:5561:1": {
+        "description": "唯一效果。攻击下降15%。立刻提升20%行动条，受到致命伤害时，天照给予目标自身的1点生命。",
+        "name": "天晖",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      }
+    },
+    "baseDescription": "知其形知其义，司其职明其责！凝结日耀光辉之力，对所有敌方造成3次攻击72%伤害，再对指定敌方目标追加3次攻击72%伤害。使除自身外的友方初始攻击最高的式神获得天晖，维持2个回合。"
+  }
+]

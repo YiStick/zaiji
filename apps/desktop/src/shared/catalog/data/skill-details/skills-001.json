@@ -1,0 +1,144 @@
+[
+  {
+    "heroId": "200",
+    "awakened": true,
+    "id": "2001",
+    "name": "花舞",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-7da5c00b2e46a07bb5dcdb107fad51a963736aaca9ee55b105561586d8ab72e4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "舞动的花瓣结成花之印攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "200",
+    "awakened": true,
+    "id": "2002",
+    "name": "花之馨息",
+    "type": "主动",
+    "icon": "/assets/skills/capture-76ef3dbe2d9401b1600d62a0ea6e01b826fb7c3933f255ab3a2a3516c9994e6b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:2002:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:2002:1"
+        ],
+        "upgrade": "治疗增至21%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:2002:1"
+        ],
+        "upgrade": "治疗增至22%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:2002:1"
+        ],
+        "upgrade": "治疗增至23%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:2002:1"
+        ],
+        "upgrade": "治疗增至25%"
+      }
+    ],
+    "effects": {
+      "buff:2002:1": {
+        "description": "伤害提升30%",
+        "name": "盛开",
+        "references": []
+      }
+    },
+    "baseDescription": "治疗时，额外治疗其他友方等同于本次治疗量30%的生命，受到桃花妖治疗的目标获得盛开，持续1回合。\n【施放】为友方目标治疗生命上限20%的生命。"
+  },
+  {
+    "heroId": "200",
+    "awakened": true,
+    "id": "2003",
+    "name": "桃华灼灼",
+    "type": "主动",
+    "icon": "/assets/skills/capture-e08377b3862a9f8190e17c23a8f71ee116b88bea0a6169be949ae0f5b44ce976.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "治疗增至21%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "治疗增至22%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "治疗增至23%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "治疗增至25%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "复活阵亡的友方目标，并为其治疗生命上限20%的生命。"
+  }
+]

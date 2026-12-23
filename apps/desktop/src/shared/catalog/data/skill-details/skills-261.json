@@ -1,0 +1,154 @@
+[
+  {
+    "heroId": "339",
+    "awakened": true,
+    "id": "3393",
+    "name": "焚天九尾",
+    "type": "主动",
+    "icon": "/assets/skills/game-22f949bd9f92c859eb471844e208e5308d15796ccad5cfb8508abcfc6a763f78.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至88%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至96%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至104%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "递减百分比降低至15%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "攻击12次，每次对随机敌方目标造成攻击80%伤害。\n重复攻击同一目标时，伤害依次递减20%。"
+  },
+  {
+    "heroId": "340",
+    "awakened": false,
+    "id": "3401",
+    "name": "纸燕",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-10cd80405495670da7f296c0433e0f35047160930d532039148e26f40fbc8032.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至100%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "攻击时，引爆目标带有的纸刃"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用纸扇攻击敌方目标，造成攻击80%伤害。"
+  },
+  {
+    "heroId": "340",
+    "awakened": false,
+    "id": "3402",
+    "name": "落纸",
+    "type": "被动",
+    "icon": "/assets/skills/wiki-254f96d083e168b2b5d5c1a05aae64e97dbdce6f36c4ccab5e90fdb544c7be7a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3402:1",
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3402:1",
+          "tips:3:1"
+        ],
+        "upgrade": "落纸上限增至2层"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3402:1",
+          "tips:3:1"
+        ],
+        "upgrade": "每层落纸额外提升10%防御"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3402:1",
+          "tips:3:1"
+        ],
+        "upgrade": "落纸上限增至3层"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3402:1",
+          "tips:3:1"
+        ],
+        "upgrade": "施放『纸刃翩跹』时，每层落纸可使鬼火消耗减少1点"
+      }
+    ],
+    "effects": {
+      "buff:3402:1": {
+        "description": "无视30点防御。",
+        "name": "落纸",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "任一敌方施放技能时，自身获得1层落纸，上限1层，持续1回合。\n回合开始时，驱散自身带有的减益状态和控制效果，并消耗等量层数的落纸。"
+  }
+]

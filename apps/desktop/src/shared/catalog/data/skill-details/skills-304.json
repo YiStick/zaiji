@@ -1,0 +1,159 @@
+[
+  {
+    "heroId": "360",
+    "awakened": false,
+    "id": "3603",
+    "name": "鬼化",
+    "type": "主动",
+    "icon": "/assets/skills/game-8c311e5d2e5fe87533653394401a60401982e7c1f51c7dbcb60fee2463a1058a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3604:1",
+          "tips:102:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3604:1",
+          "tips:102:1"
+        ],
+        "upgrade": "鬼化状态下额外提升自身100%暴击伤害"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3604:1",
+          "tips:102:1"
+        ],
+        "upgrade": "鬼化状态下额外提升自身100%暴击抵抗"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3604:1",
+          "tips:102:1"
+        ],
+        "upgrade": "若在鬼化状态承受控制效果，敌方回合结束后，驱散或解除自身1个控制效果，此次不会使用『拳打腿踢』进行攻击"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3604:1",
+          "tips:102:1"
+        ],
+        "upgrade": "鬼化状态结束时，曾受到鬼化状态下灶门祢豆子攻击的敌方，被击退40%行动条"
+      }
+    ],
+    "effects": {
+      "buff:3604:1": {
+        "description": "敌方回合结束后，祢豆子会使用拳打腿踢攻击行动条最前端的另一敌方。",
+        "name": "鬼化",
+        "references": []
+      },
+      "tips:102:1": {
+        "description": "无法动作，受到伤害时自动移除此效果。",
+        "name": "沉睡",
+        "references": []
+      }
+    },
+    "baseDescription": "进入鬼化状态2回合，鬼化状态结束后沉睡1回合。\n仅在非鬼化状态下可施放此技能。"
+  },
+  {
+    "heroId": "360",
+    "awakened": true,
+    "id": "3601",
+    "name": "腿踢",
+    "type": "普攻",
+    "icon": "/assets/skills/game-564917691ce6b29e73f5533af726f46d62578f970e92ee6ee05204ce4ba6287b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "buff:3604:1",
+          "skill:3604:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "buff:3604:1",
+          "skill:3604:1"
+        ],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "buff:3604:1",
+          "skill:3604:1"
+        ],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "buff:3604:1",
+          "skill:3604:1"
+        ],
+        "upgrade": "伤害增加至95%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "buff:3604:1",
+          "skill:3604:1",
+          "tips:1:1"
+        ],
+        "upgrade": "伤害增加至100%，当处于沉睡状态，每个回合（不论敌我）结束后，恢复自身生命上限10%的生命，回合开始前驱散或解除沉睡状态"
+      }
+    ],
+    "effects": {
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "buff:3604:1": {
+        "description": "敌方回合结束后，祢豆子会使用拳打腿踢攻击行动条最前端的另一敌方。",
+        "name": "鬼化",
+        "references": []
+      },
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      },
+      "official-skill:0:3604": {
+        "name": "拳打腿踢",
+        "description": "攻击两次，每次造成攻击力80%伤害，额外对护盾造成100%伤害。",
+        "upgrades": {
+          "2": "伤害增加至85%",
+          "3": "伤害增加至90%",
+          "4": "伤害增加至95%",
+          "5": "伤害增加至100%，当处于沉睡状态，每个回合（不论敌我）结束后，恢复自身生命上限10%的生命，回合开始前解除沉睡状态"
+        }
+      }
+    },
+    "baseDescription": "造成攻击力80%伤害，额外对护盾造成100%伤害。\n处于鬼化状态时替换为『拳打腿踢』，等级随『腿踢』技能强化。"
+  }
+]

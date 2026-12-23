@@ -1,0 +1,15 @@
+[workspace]
+members = ["agent", "launcher", "mock", "identity-agent", "location-agent", "realm-card-probe", "realm-income-probe", "activity-overview-probe"]
+resolver = "2"
+
+# 发布读取组件（workspace 根统一生效，仅影响 release，不影响 dev/test）保持高性能扫描优化与符号裁剪；
+# 成员含注入式 cdylib DLL，保持默认 panic = "unwind" 不启用 abort。
+[profile.release]
+# 合并为单个代码生成单元，最大化跨模块优化与死代码消除。
+codegen-units = 1
+# 启用完整 LTO，跨 crate 深度裁剪未使用的依赖符号。
+lto = true
+# 读取器属于内存扫描与结构解码密集型组件，保留最高速度优化等级 3。
+opt-level = 3
+# 剥离发布产物中的调试符号（等价于 strip = "symbols"），减小 DLL 与启动器体积。
+strip = true

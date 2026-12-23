@@ -1,0 +1,180 @@
+{
+  "279": {
+    "name": "花鸟卷",
+    "avatar": "/assets/shikigami/279.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "归鸟",
+      "花鸟相闻"
+    ]
+  },
+  "280": {
+    "name": "辉夜姬",
+    "avatar": "/assets/shikigami/280.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "蓬莱玉枝",
+      "火鼠裘",
+      "龙首之玉"
+    ]
+  },
+  "281": {
+    "name": "烟烟罗",
+    "avatar": "/assets/shikigami/281.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "蹂躏",
+      "扑朔迷离",
+      "烟之鬼"
+    ]
+  },
+  "282": {
+    "name": "金鱼姬",
+    "avatar": "/assets/shikigami/282.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "扇舞",
+      "金鱼·反击",
+      "金鱼·助阵"
+    ]
+  },
+  "283": {
+    "name": "荒",
+    "avatar": "/assets/shikigami/283.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "星轨",
+      "星辰之境",
+      "天罚·星"
+    ]
+  },
+  "285": {
+    "name": "鸩",
+    "avatar": "/assets/shikigami/285.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "鸩羽",
+      "毒之华",
+      "毒蚀"
+    ]
+  },
+  "286": {
+    "name": "以津真天",
+    "avatar": "/assets/shikigami/286.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "风之舞",
+      "黄金羽",
+      "千羽风之舞"
+    ]
+  },
+  "287": {
+    "name": "匣中少女",
+    "avatar": "/assets/shikigami/287.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "流光",
+      "溢彩",
+      "回梦"
+    ]
+  },
+  "288": {
+    "name": "彼岸花",
+    "avatar": "/assets/shikigami/288.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "死亡之花",
+      "赤团华",
+      "血之花海"
+    ]
+  },
+  "289": {
+    "name": "兔丸",
+    "avatar": "/assets/shikigami/289.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "萌动",
+      "治愈",
+      "守护之心"
+    ]
+  },
+  "290": {
+    "name": "小松丸",
+    "avatar": "/assets/shikigami/290.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "松果一击",
+      "胆怯",
+      "怒气"
+    ]
+  },
+  "291": {
+    "name": "书翁",
+    "avatar": "/assets/shikigami/291.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "墨染",
+      "云游",
+      "万象之书"
+    ]
+  },
+  "292": {
+    "name": "雪童子",
+    "avatar": "/assets/shikigami/292.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "雪走",
+      "霜天之织",
+      "胧月雪华斩"
+    ]
+  },
+  "293": {
+    "name": "百目鬼",
+    "avatar": "/assets/shikigami/293.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "瞳炎",
+      "鬼眸",
+      "诅咒之眼"
+    ]
+  },
+  "294": {
+    "name": "奴良陆生",
+    "avatar": "/assets/shikigami/294.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "弥弥切丸",
+      "镜花水月",
+      "百鬼夜行"
+    ]
+  },
+  "295": {
+    "name": "追月神",
+    "avatar": "/assets/shikigami/295.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "邀月",
+      "清辉月华"
+    ]
+  },
+  "296": {
+    "name": "山风",
+    "avatar": "/assets/shikigami/296.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "风",
+      "烈",
+      "斩"
+    ]
+  },
+  "297": {
+    "name": "日和坊",
+    "avatar": "/assets/shikigami/297.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "阳炎",
+      "晴雨",
+      "滋养"
+    ]
+  }
+}

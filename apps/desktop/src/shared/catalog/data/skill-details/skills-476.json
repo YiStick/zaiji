@@ -1,0 +1,157 @@
+[
+  {
+    "heroId": "592",
+    "awakened": false,
+    "id": "5921",
+    "name": "凌空一击",
+    "type": "普攻",
+    "icon": "/assets/skills/game-7e5c41ba52c715b4d3ea6755dfbfc82c5e3d650134dd3af749bb5678fe771d70.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "挥动布都御魂，造成攻击100%的伤害。"
+  },
+  {
+    "heroId": "592",
+    "awakened": false,
+    "id": "5922",
+    "name": "时隙轮转",
+    "type": "主动",
+    "icon": "/assets/skills/game-adae22197abb2ac05da66043b74d57b1d3e327480a3a456c33f337ee9a610067.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "references": [
+          "tips:5921:1",
+          "tips:5922:1",
+          "tips:11:1",
+          "tips:5923:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 1,
+        "references": [
+          "tips:5921:1",
+          "tips:5922:1",
+          "tips:11:1",
+          "tips:5923:1",
+          "tips:5832:1",
+          "tips:3:1"
+        ],
+        "upgrade": "自身的时之隙结束后，承受的减益以及控制效果持续时间减少1回合"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [
+          "tips:5921:1",
+          "tips:5922:1",
+          "tips:11:1",
+          "tips:5923:1",
+          "tips:5832:1",
+          "tips:3:1"
+        ],
+        "upgrade": "时之隙中，『骄阳长明』鬼火消耗减少2点"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [
+          "tips:5921:1",
+          "tips:5922:1",
+          "tips:11:1",
+          "tips:5923:1",
+          "tips:12:1",
+          "tips:5832:1",
+          "tips:3:1"
+        ],
+        "upgrade": "防守架势的恢复效果对其他友方也生效，恢复量为自身的70%（受传导伤害时不触发）"
+      },
+      {
+        "level": 5,
+        "cost": 1,
+        "references": [
+          "tips:5921:1",
+          "tips:5922:1",
+          "tips:11:1",
+          "tips:5923:1",
+          "tips:12:1",
+          "tips:5832:1",
+          "tips:3:1"
+        ],
+        "upgrade": "处于攻击架势时，每强化1次布都御魂，『骄阳长明』群体攻击系数提升5%，至多提升15%"
+      }
+    ],
+    "effects": {
+      "tips:5921:1": {
+        "description": "自身回合内施放『骄阳长明』时，强化1次布都御魂。",
+        "name": "攻击架势",
+        "references": []
+      },
+      "tips:5922:1": {
+        "description": "受到攻击时，恢复初始防御500%的生命（不超过初始攻击的70%）并强化1次布都御魂（每个回合限强化1次）。",
+        "name": "防守架势",
+        "references": []
+      },
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:5923:1": {
+        "description": "每强化3次，平将门立即进入时之隙。",
+        "name": "布都御魂",
+        "references": []
+      },
+      "tips:5832:1": {
+        "description": "穿行在时空的间隙，不计入回合统计，视为回合外行动。",
+        "name": "时之隙",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "tips:12:1": {
+        "description": "伤害类型的一种，不会暴击，不触发御魂「薙魂」。由某些式神的技能转化出现，例如式神椒图的『涓流』技能。",
+        "name": "传导伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "战斗开始时，若自身初始攻击高于防御的700%，进入攻击架势，否则进入防守架势。\n唯一效果。掌控神器布都御魂。\n【施放】切换架势。"
+  }
+]

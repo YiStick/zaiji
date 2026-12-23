@@ -1,0 +1,132 @@
+[
+  {
+    "heroId": "584",
+    "awakened": true,
+    "id": "5841",
+    "name": "岁痕之断",
+    "type": "普攻",
+    "icon": "/assets/skills/game-77ad3e54d6025ba5696f02f6051531e0df49cac795d93a6b99a01fb209807291.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "燃烧日与月的力量，对敌方造成攻击100%伤害。"
+  },
+  {
+    "heroId": "584",
+    "awakened": true,
+    "id": "5842",
+    "name": "曜时之旅",
+    "type": "主动",
+    "icon": "/assets/skills/game-ea832ef493678aec101ea823532f98ac124ca5a0cb36ebedc52f857f6c97ca7f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5842:1",
+          "tips:15:1",
+          "tips:5832:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5842:1",
+          "tips:15:1",
+          "tips:5832:1"
+        ],
+        "upgrade": "伤害减免效果提升至25%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5842:1",
+          "tips:15:1",
+          "tips:5832:1"
+        ],
+        "upgrade": "加速效果提升至25点"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5842:1",
+          "tips:15:1",
+          "tips:5832:1"
+        ],
+        "upgrade": "回溯满3层时，免疫控制效果和放逐"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5842:1",
+          "tips:15:1",
+          "tips:5832:1"
+        ],
+        "upgrade": "战斗开始时，获得3层回溯"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5842:1": {
+        "description": "至多3层。每累计消耗3层，遁入时空长河，恢复全部生命；若和怪物对战，额外施放1次「曜时之旅」。",
+        "name": "回溯",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:5832:1": {
+        "description": "穿行在时空的间隙，不计入回合统计，视为回合外行动。",
+        "name": "时之隙",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n每累计减少25%生命，消耗1层回溯。每消耗1层回溯，受到的伤害减少15%，速度提升15点，至多叠加3层，维持1个回合。\n【施放】穿梭在时间长河中，进入时之隙并获得3层回溯。"
+  }
+]

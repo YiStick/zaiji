@@ -1,0 +1,162 @@
+/* 完整原画只做平移和等比缩放；光雾、红叶独立运动，不对角色像素做变形。 */
+@layer base {
+  .scene-artwork {
+    position: absolute;
+    inset: -3%;
+    background: url('/assets/interface/official-home-jiaodao-20261030.jpg') center / cover no-repeat;
+    transform-origin: 60% 40%;
+    animation: scene-camera 28s ease-in-out infinite alternate;
+  }
+  .scene-mist,
+  .scene-light,
+  .scene-leaves {
+    position: absolute;
+    inset: 0;
+  }
+  .scene-mist {
+    inset: -12%;
+    pointer-events: none;
+  }
+  .scene-mist-far {
+    background:
+      radial-gradient(
+        ellipse at 25% 65%,
+        color-mix(in srgb, var(--z-brand-soft-bg) 24%, transparent),
+        transparent 48%
+      ),
+      radial-gradient(
+        ellipse at 75% 30%,
+        color-mix(in srgb, var(--z-brand-primary) 19%, transparent),
+        transparent 45%
+      );
+    animation: scene-mist-far 24s ease-in-out infinite alternate;
+  }
+  .scene-mist-near {
+    background:
+      radial-gradient(
+        ellipse at 10% 95%,
+        color-mix(in srgb, var(--z-brand-accent) 22%, transparent),
+        transparent 46%
+      ),
+      radial-gradient(
+        ellipse at 90% 80%,
+        color-mix(in srgb, var(--z-brand-accent) 19%, transparent),
+        transparent 38%
+      );
+    animation: scene-mist-near 17s ease-in-out infinite alternate;
+  }
+  .scene-light {
+    background:
+      radial-gradient(
+        ellipse at 65% 20%,
+        color-mix(in srgb, var(--z-bg-surface) 24%, transparent),
+        transparent 50%
+      ),
+      linear-gradient(
+        115deg,
+        transparent 40%,
+        color-mix(in srgb, var(--z-brand-primary) 9%, transparent) 55%,
+        transparent 70%
+      );
+    animation: scene-light 13s ease-in-out infinite alternate;
+  }
+  .scene-leaves {
+    perspective: 700px;
+  }
+  .scene-leaf {
+    position: absolute;
+    top: -8%;
+    animation: scene-leaf-fall linear infinite;
+  }
+  .scene-leaf svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    animation: scene-leaf-turn ease-in-out infinite alternate;
+  }
+  .scene-leaf-depth-0 {
+    filter: blur(0.65px);
+  }
+  .scene-leaf-depth-2 {
+    filter: blur(0.15px);
+  }
+  .scene-background[data-paused='true'] *,
+  :root.zaiji-root[data-resizing='true'] .scene-background * {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene-artwork {
+      inset: 0;
+      animation: none;
+      transform: none;
+    }
+    .scene-mist,
+    .scene-light,
+    .scene-leaves {
+      display: none;
+    }
+  }
+}
+
+@keyframes scene-camera {
+  from {
+    transform: translate(-0.6%, 0.4%) scale(1.025);
+  }
+  to {
+    transform: translate(0.8%, -0.6%) scale(1.055);
+  }
+}
+@keyframes scene-mist-far {
+  from {
+    transform: translate(-2%, 0);
+    opacity: 0.55;
+  }
+  to {
+    transform: translate(3%, -2%);
+    opacity: 0.9;
+  }
+}
+@keyframes scene-mist-near {
+  from {
+    transform: translate(4%, 2%);
+    opacity: 0.45;
+  }
+  to {
+    transform: translate(-4%, -1%);
+    opacity: 0.85;
+  }
+}
+@keyframes scene-light {
+  from {
+    transform: translate(-3%, 0);
+    opacity: 0.3;
+  }
+  to {
+    transform: translate(3%, 1%);
+    opacity: 0.85;
+  }
+}
+@keyframes scene-leaf-fall {
+  0% {
+    transform: translate3d(0, 0, 0);
+    visibility: hidden;
+  }
+  5% {
+    visibility: visible;
+  }
+  95% {
+    visibility: visible;
+  }
+  100% {
+    transform: translate3d(var(--leaf-drift), 112vh, 0);
+    visibility: hidden;
+  }
+}
+@keyframes scene-leaf-turn {
+  from {
+    transform: rotateZ(-35deg) rotateY(-45deg);
+  }
+  to {
+    transform: rotateZ(100deg) rotateY(70deg);
+  }
+}

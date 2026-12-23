@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "3446",
+    "hero": "云外镜",
+    "skillName": "云岸净空",
+    "screenshot": "ssr云外镜.png",
+    "indexHash": "585ebf2d94948d9d7fbd2cb51dfbc42b",
+    "package": "icon2.wpk",
+    "sha256": "d6ce0626dc039183334410aa2ee72daf7e0a5636046b691a2bee9facf8d5dfa8",
+    "local": "/assets/skills/game-d6ce0626dc039183334410aa2ee72daf7e0a5636046b691a2bee9facf8d5dfa8.png"
+  },
+  {
+    "skillId": "5571",
+    "hero": "伊邪那美",
+    "skillName": "湮灭",
+    "screenshot": "ssr伊邪那美.png",
+    "indexHash": "8e48b47471af65781cd7e98ba32c8985",
+    "package": "icon2.wpk",
+    "sha256": "1fd89f1e449329c58d1f09803e4832aa996aad9bc28633b0bc3d947adf43e34e",
+    "local": "/assets/skills/game-1fd89f1e449329c58d1f09803e4832aa996aad9bc28633b0bc3d947adf43e34e.png"
+  },
+  {
+    "skillId": "5572",
+    "hero": "伊邪那美",
+    "skillName": "神赐之吻",
+    "screenshot": "ssr伊邪那美.png",
+    "indexHash": "e1ad403a4e14abc7202cdf4d05aa28da",
+    "package": "icon2.wpk",
+    "sha256": "921feb4c0b529cca0606e486c0600a3539cd7d26ede33fbb7bb1c71459bafc9d",
+    "local": "/assets/skills/game-921feb4c0b529cca0606e486c0600a3539cd7d26ede33fbb7bb1c71459bafc9d.png"
+  },
+  {
+    "skillId": "5573",
+    "hero": "伊邪那美",
+    "skillName": "灭世之舞",
+    "screenshot": "ssr伊邪那美.png",
+    "indexHash": "a617a2c85617efad6eef025f3449df7c",
+    "package": "icon2.wpk",
+    "sha256": "ab51a8cda04a825a5e635604abe3a03fc193dcbcd8aa8bc394dba6abf6e9a990",
+    "local": "/assets/skills/game-ab51a8cda04a825a5e635604abe3a03fc193dcbcd8aa8bc394dba6abf6e9a990.png"
+  },
+  {
+    "skillId": "3251",
+    "hero": "八岐大蛇",
+    "skillName": "魂魄碎裂",
+    "screenshot": "ssr八岐大蛇.png",
+    "indexHash": "b7df7a5bce91f6401e12b865d69bd5b2",
+    "package": "icon2.wpk",
+    "sha256": "587edc9befd7e063ca7817dc42147d83c7ee5c156f66703517cc35203cefead7",
+    "local": "/assets/skills/game-587edc9befd7e063ca7817dc42147d83c7ee5c156f66703517cc35203cefead7.png"
+  },
+  {
+    "skillId": "3252",
+    "hero": "八岐大蛇",
+    "skillName": "不洁之力",
+    "screenshot": "ssr八岐大蛇.png",
+    "indexHash": "e1fcf0cf88b293af0ee2da61ceb7ab81",
+    "package": "icon2.wpk",
+    "sha256": "c6d75e1711cf937eb5b0e7155ef158884a27f804117691625a053ebf5669cd49",
+    "local": "/assets/skills/game-c6d75e1711cf937eb5b0e7155ef158884a27f804117691625a053ebf5669cd49.png"
+  },
+  {
+    "skillId": "3253",
+    "hero": "八岐大蛇",
+    "skillName": "神念之影",
+    "screenshot": "ssr八岐大蛇.png",
+    "indexHash": "1808fb9a399d83d6964736bbeebadb02",
+    "package": "icon2.wpk",
+    "sha256": "c17214a6dafc0fbca407c4735f4eb849e1fc9e651b1a2d2614a325c94847b348",
+    "local": "/assets/skills/game-c17214a6dafc0fbca407c4735f4eb849e1fc9e651b1a2d2614a325c94847b348.png"
+  },
+  {
+    "skillId": "3561",
+    "hero": "千姬",
+    "skillName": "千汐",
+    "screenshot": "ssr千姬.png",
+    "indexHash": "70605acba38a2f131f87230b2cc3afd3",
+    "package": "icon2.wpk",
+    "sha256": "3afc6e4008fb13fcba914257cfcaad938d67452e2fbdb274003742a9847088ec",
+    "local": "/assets/skills/game-3afc6e4008fb13fcba914257cfcaad938d67452e2fbdb274003742a9847088ec.png"
+  },
+  {
+    "skillId": "3562",
+    "hero": "千姬",
+    "skillName": "汐梦",
+    "screenshot": "ssr千姬.png",
+    "indexHash": "817145ce47daca36c3e215baa6b4e0ec",
+    "package": "icon2.wpk",
+    "sha256": "09d5edd3f009e910abe4c973b4a55aef3446c39e54aa5c5a3e990dd25085036c",
+    "local": "/assets/skills/game-09d5edd3f009e910abe4c973b4a55aef3446c39e54aa5c5a3e990dd25085036c.png"
+  },
+  {
+    "skillId": "3563",
+    "hero": "千姬",
+    "skillName": "海潮入梦",
+    "screenshot": "ssr千姬.png",
+    "indexHash": "e2b9fbc4e4de9f2cacce8c7d25a52e75",
+    "package": "icon2.wpk",
+    "sha256": "ff217dbb42fdbc54e5a111dd77c49dc605c177ee8f1bdf934db1956af4e08a98",
+    "local": "/assets/skills/game-ff217dbb42fdbc54e5a111dd77c49dc605c177ee8f1bdf934db1956af4e08a98.png"
+  },
+  {
+    "skillId": "5831",
+    "hero": "卑弥呼",
+    "skillName": "时汐之晷",
+    "screenshot": "ssr卑弥呼.png",
+    "indexHash": "2f954c7e9080cd89f6af5e60a25de63e",
+    "package": "icon2.wpk",
+    "sha256": "7dd264f0c5909a9709af8a5081a05e06c7c4baed15808f3c237833f4a16a7a6f",
+    "local": "/assets/skills/game-7dd264f0c5909a9709af8a5081a05e06c7c4baed15808f3c237833f4a16a7a6f.png"
+  },
+  {
+    "skillId": "5832",
+    "hero": "卑弥呼",
+    "skillName": "溯回时隙",
+    "screenshot": "ssr卑弥呼.png",
+    "indexHash": "c8303d4fa4126cf2d03a82af8f737fb5",
+    "package": "icon2.wpk",
+    "sha256": "03242a7b48fc2c75e862083978aaa8fb8e55c366c727d4540e598b50c343fadc",
+    "local": "/assets/skills/game-03242a7b48fc2c75e862083978aaa8fb8e55c366c727d4540e598b50c343fadc.png"
+  },
+  {
+    "skillId": "5833",
+    "hero": "卑弥呼",
+    "skillName": "日耀时辉",
+    "screenshot": "ssr卑弥呼.png",
+    "indexHash": "40caacf1996e9a617df8d96c0d1ebdea",
+    "package": "icon2.wpk",
+    "sha256": "010990220c77b0f2fdbcdc8fcdb7218ea15b4228ecd1d0ef4dfb451c9ceb8148",
+    "local": "/assets/skills/game-010990220c77b0f2fdbcdc8fcdb7218ea15b4228ecd1d0ef4dfb451c9ceb8148.png"
+  },
+  {
+    "skillId": "2171",
+    "hero": "大天狗",
+    "skillName": "风袭",
+    "screenshot": "ssr大天狗.png",
+    "indexHash": "df0a37f2388b16283edb1dc0240e3f5b",
+    "package": "icon2.wpk",
+    "sha256": "04638083095871310aa0ba30c3669d9765de3e31728b33520efe142726e6249a",
+    "local": "/assets/skills/game-04638083095871310aa0ba30c3669d9765de3e31728b33520efe142726e6249a.png"
+  },
+  {
+    "skillId": "2172",
+    "hero": "大天狗",
+    "skillName": "钢铁之羽",
+    "screenshot": "ssr大天狗.png",
+    "indexHash": "2cfce4a6766826d6a26c09ce3da4cc12",
+    "package": "icon2.wpk",
+    "sha256": "63c4eca3f34f69ea879b9ee3512b0ae74a3ec842c65bf7c6bbeaf8c37abf89d3",
+    "local": "/assets/skills/game-63c4eca3f34f69ea879b9ee3512b0ae74a3ec842c65bf7c6bbeaf8c37abf89d3.png"
+  },
+  {
+    "skillId": "2173",
+    "hero": "大天狗",
+    "skillName": "羽刃暴风",
+    "screenshot": "ssr大天狗.png",
+    "indexHash": "d0497afd7f6d851dfd2be403c05d7e2a",
+    "package": "icon2.wpk",
+    "sha256": "6a1f4b546a7e1d413cbf094965b759f4f3876e755fac1c11647073527f138c62",
+    "local": "/assets/skills/game-6a1f4b546a7e1d413cbf094965b759f4f3876e755fac1c11647073527f138c62.png"
+  },
+  {
+    "skillId": "3331",
+    "hero": "大岳丸",
+    "skillName": "麓鸣·轰",
+    "screenshot": "ssr大岳丸.png",
+    "indexHash": "07b2e79a4757c1503a20227eb6b2998b",
+    "package": "icon2.wpk",
+    "sha256": "a4717b19aea027a3bf8790c4cabe8fa2fa1dc405d8910d4d8e8558b3d9acd585",
+    "local": "/assets/skills/game-a4717b19aea027a3bf8790c4cabe8fa2fa1dc405d8910d4d8e8558b3d9acd585.png"
+  }
+]

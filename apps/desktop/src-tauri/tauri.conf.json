@@ -1,0 +1,79 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "崽记",
+  "mainBinaryName": "Zaiji",
+  "version": "0.1.0",
+  "identifier": "com.zaiji.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "beforeBundleCommand": "node tools/prepare-nsis-template.ts",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "title": "崽记",
+        "width": 1280,
+        "height": 720,
+        "minWidth": 960,
+        "minHeight": 620,
+        "backgroundColor": "#f3f5f9",
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: http://avatar.localhost http://zaiji-banner.localhost http://petmodel.localhost https://tile.openstreetmap.org; connect-src 'self' blob: http://avatar.localhost http://zaiji-banner.localhost http://petmodel.localhost https://nominatim.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "resources": {
+      "../../../crates/live-reader/target/release/zaiji-live-launcher.exe": "readers/zaiji-live-launcher.exe",
+      "../../../crates/live-reader/target/release/zaiji_live_agent_v1.dll": "readers/zaiji_live_agent_v1.dll",
+      "../../../crates/live-reader/target/release/zaiji_identity_agent_v1.dll": "readers/zaiji_identity_agent_v1.dll",
+      "../../../crates/live-reader/target/release/zaiji_location_agent_v1.dll": "readers/zaiji_location_agent_v1.dll",
+      "../public/assets/pets/shiranui-3d/shiranui.glb": "pet-models/shiranui/shiranui.glb",
+      "../public/assets/pets/shiranui-3d/texture-0.png": "pet-models/shiranui/texture-0.png",
+      "../public/assets/pets/shiranui-3d/texture-1.png": "pet-models/shiranui/texture-1.png",
+      "../public/assets/pets/shiranui-3d/animations.json": "pet-models/shiranui/animations.json",
+      "../public/assets/pets/shiranui-3d/backdrop/flow-mask.png": "pet-models/shiranui/backdrop/flow-mask.png",
+      "../public/assets/pets/shiranui-3d/backdrop/flow-noise-a.png": "pet-models/shiranui/backdrop/flow-noise-a.png",
+      "../public/assets/pets/shiranui-3d/backdrop/flow-noise-b.png": "pet-models/shiranui/backdrop/flow-noise-b.png",
+      "../public/assets/pets/shiranui-3d/backdrop/lantern-sprites.png": "pet-models/shiranui/backdrop/lantern-sprites.png",
+      "../public/assets/pets/shiranui-3d/backdrop/lantern.glb": "pet-models/shiranui/backdrop/lantern.glb",
+      "../public/assets/pets/shiranui-3d/backdrop/lantern.png": "pet-models/shiranui/backdrop/lantern.png",
+      "../public/assets/pets/shiranui-3d/backdrop/light-streak.png": "pet-models/shiranui/backdrop/light-streak.png",
+      "../public/assets/pets/shiranui-3d/backdrop/light.png": "pet-models/shiranui/backdrop/light.png",
+      "../public/assets/pets/shiranui-3d/backdrop/moon.png": "pet-models/shiranui/backdrop/moon.png",
+      "../public/assets/pets/shiranui-3d/backdrop/ripple.png": "pet-models/shiranui/backdrop/ripple.png",
+      "../public/assets/pets/shiranui-3d/backdrop/water-flow.glb": "pet-models/shiranui/backdrop/water-flow.glb",
+      "../public/assets/pets/shiranui-3d/butterfly/book2-butterfly.glb": "pet-models/shiranui/butterfly/book2-butterfly.glb",
+      "../public/assets/pets/shiranui-3d/butterfly/book2-butterfly.png": "pet-models/shiranui/butterfly/book2-butterfly.png"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installerHooks": "windows/installer-hooks.nsh",
+        "template": "target/nsis-template/installer.nsi",
+        "installMode": "currentUser",
+        "languages": ["SimpChinese"],
+        "displayLanguageSelector": false,
+        "compression": "zlib"
+      },
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      }
+    }
+  }
+}

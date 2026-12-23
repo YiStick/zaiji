@@ -1,0 +1,95 @@
+/* archive-comparison：维护该组视觉职责及响应式规则。 */
+@layer base {
+  .growth-topics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .growth-generate {
+    display: block;
+    margin: 0 auto;
+    padding: 12px 24px;
+  }
+
+  .growth-results {
+    margin-top: 26px;
+  }
+
+  .growth-results section {
+    margin-top: 18px;
+  }
+
+  .growth-results h4 {
+    margin: 0;
+    color: var(--z-brand-primary);
+  }
+
+  .growth-results .archive-table {
+    background: var(--z-bg-surface);
+  }
+
+  @media (max-width: 720px) {
+    .growth-layout {
+      grid-template-columns: 1fr;
+      padding: 16px;
+    }
+    .growth-records {
+      max-height: 25vh;
+    }
+    .history-toolbar {
+      align-items: start;
+      flex-direction: column;
+    }
+    .history-record {
+      flex-wrap: wrap;
+    }
+  }
+
+  /* 通用确认弹框正文与底部操作组，外框与通栏分隔线统一由 @zaiji/ui Dialog 承接。 */
+  .confirm-body {
+    display: flex;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .confirm-body h2 {
+    margin: 0 0 12px;
+    font-size: var(--z-type-section);
+  }
+
+  .confirm-body p {
+    margin: 0;
+    color: var(--z-text-2);
+    line-height: 1.7;
+  }
+
+  .confirm-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--z-brand-primary);
+    border-radius: 50%;
+    color: var(--z-brand-primary);
+    font-weight: 700;
+  }
+
+  .confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .confirm-delete {
+    color: var(--z-danger-fg);
+    border-color: var(--z-danger-bd);
+  }
+
+  .confirm-body .confirm-error {
+    margin-top: 10px;
+    color: var(--z-danger-fg);
+  }
+}

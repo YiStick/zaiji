@@ -1,0 +1,61 @@
+[
+  {
+    "uid": "retention-case-13",
+    "equipId": 150006,
+    "suitId": 300024,
+    "strongLevel": 15,
+    "lock": true,
+    "inHero": false,
+    "love": false,
+    "garbage": false,
+    "inPlan": false,
+    "singleAttr": 0,
+    "baseAttrs": {
+      "maxHpAdditionVal": 2052
+    },
+    "randomAttrs": {
+      "maxHpAdditionVal": 309.5204646829595,
+      "defenseAdditionVal": 4.223183272281906,
+      "speedAdditionVal": 5.394601229035082,
+      "critPowerAdditionVal": 0.1106975271300287
+    },
+    "randomAttrRolls": [
+      [
+        "speedAdditionVal",
+        0.8441735278844521
+      ],
+      [
+        "critPowerAdditionVal",
+        0.9294968783784809
+      ],
+      [
+        "maxHpAdditionVal",
+        0.9088714234675508
+      ],
+      [
+        "defenseAdditionVal",
+        0.8446366544563813
+      ],
+      [
+        "critPowerAdditionVal",
+        0.8654018455556003
+      ],
+      [
+        "speedAdditionVal",
+        0.9540268817939087
+      ],
+      [
+        "critPowerAdditionVal",
+        0.9725394543166361
+      ],
+      [
+        "maxHpAdditionVal",
+        0.9343564287350903
+      ],
+      [
+        "maxHpAdditionVal",
+        0.8718639432619159
+      ]
+    ]
+  }
+]

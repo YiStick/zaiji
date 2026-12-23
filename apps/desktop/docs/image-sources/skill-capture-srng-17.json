@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "224",
+    "hero": "雨女",
+    "skillId": "2241",
+    "skillName": "泪珠",
+    "screenshot": "r/r雨女.png",
+    "slot": 1,
+    "sha256": "969e7c7f21326df8a39d91f02dddf6ac4fcf1c450d786f64739c355172f5a08b",
+    "local": "/assets/skills/capture-969e7c7f21326df8a39d91f02dddf6ac4fcf1c450d786f64739c355172f5a08b.png"
+  },
+  {
+    "heroId": "224",
+    "hero": "雨女",
+    "skillId": "2243",
+    "skillName": "天之泪",
+    "screenshot": "r/r雨女.png",
+    "slot": 2,
+    "sha256": "f603624d3b41a8b7aa6c7b0f8d63982452d1a3d6742e04c0a2e64fe52d79a298",
+    "local": "/assets/skills/capture-f603624d3b41a8b7aa6c7b0f8d63982452d1a3d6742e04c0a2e64fe52d79a298.png"
+  },
+  {
+    "heroId": "224",
+    "hero": "雨女",
+    "skillId": "2242",
+    "skillName": "净化之雨",
+    "screenshot": "r/r雨女.png",
+    "slot": 3,
+    "sha256": "a4fc0c254fe81cc7b2f68321b25f40e51e2412eb45b15481708237e96d8d163b",
+    "local": "/assets/skills/capture-a4fc0c254fe81cc7b2f68321b25f40e51e2412eb45b15481708237e96d8d163b.png"
+  },
+  {
+    "heroId": "250",
+    "hero": "青蛙瓷器",
+    "skillId": "2501",
+    "skillName": "出千",
+    "screenshot": "r/r青蛙瓷器.png",
+    "slot": 1,
+    "sha256": "bff6cae3ef7a673f5dbdc4693bd5a1a83e06f929dd9b34d9b50a0f88bbac3680",
+    "local": "/assets/skills/capture-bff6cae3ef7a673f5dbdc4693bd5a1a83e06f929dd9b34d9b50a0f88bbac3680.png"
+  },
+  {
+    "heroId": "250",
+    "hero": "青蛙瓷器",
+    "skillId": "2503",
+    "skillName": "岭上开花",
+    "screenshot": "r/r青蛙瓷器.png",
+    "slot": 2,
+    "sha256": "585dd23487c5503ec80a86d7e205f42d357f4da694f310f859f10bb41eddd988",
+    "local": "/assets/skills/capture-585dd23487c5503ec80a86d7e205f42d357f4da694f310f859f10bb41eddd988.png"
+  },
+  {
+    "heroId": "250",
+    "hero": "青蛙瓷器",
+    "skillId": "2502",
+    "skillName": "转运",
+    "screenshot": "r/r青蛙瓷器.png",
+    "slot": 3,
+    "sha256": "e56b6118b1733aceab73e4ca66b14e6951a6536b30e17a0628deb1b7692dce24",
+    "local": "/assets/skills/capture-e56b6118b1733aceab73e4ca66b14e6951a6536b30e17a0628deb1b7692dce24.png"
+  },
+  {
+    "heroId": "221",
+    "hero": "食发鬼",
+    "skillId": "2211",
+    "skillName": "发鞭",
+    "screenshot": "r/r食发鬼.png",
+    "slot": 1,
+    "sha256": "27b50ea5def3a618f19bfb99e704ffaed6163a57c21052e40db950887dd74098",
+    "local": "/assets/skills/capture-27b50ea5def3a618f19bfb99e704ffaed6163a57c21052e40db950887dd74098.png"
+  },
+  {
+    "heroId": "221",
+    "hero": "食发鬼",
+    "skillId": "2212",
+    "skillName": "迷烟",
+    "screenshot": "r/r食发鬼.png",
+    "slot": 2,
+    "sha256": "c13d5d055967877773cd0d1bd487f96223a297e333a840bd9215cdaa9bc43bd6",
+    "local": "/assets/skills/capture-c13d5d055967877773cd0d1bd487f96223a297e333a840bd9215cdaa9bc43bd6.png"
+  },
+  {
+    "heroId": "221",
+    "hero": "食发鬼",
+    "skillId": "2213",
+    "skillName": "真实之颜",
+    "screenshot": "r/r食发鬼.png",
+    "slot": 3,
+    "sha256": "cfcc7caa0fd1b7b11ac306601b1820b9f3bf64a8e06d056a8c2cd9bd1bb47a82",
+    "local": "/assets/skills/capture-cfcc7caa0fd1b7b11ac306601b1820b9f3bf64a8e06d056a8c2cd9bd1bb47a82.png"
+  },
+  {
+    "heroId": "214",
+    "hero": "饿鬼",
+    "skillId": "2141",
+    "skillName": "臭馒头",
+    "screenshot": "r/r饿鬼.png",
+    "slot": 1,
+    "sha256": "90eb49dce87f8c367b0d88ce16b1efe4797f387200ba191cdc0e96702d1210c5",
+    "local": "/assets/skills/capture-90eb49dce87f8c367b0d88ce16b1efe4797f387200ba191cdc0e96702d1210c5.png"
+  },
+  {
+    "heroId": "214",
+    "hero": "饿鬼",
+    "skillId": "2142",
+    "skillName": "盗窃",
+    "screenshot": "r/r饿鬼.png",
+    "slot": 2,
+    "sha256": "e1a41f5a6953610f8504b3d61da48d77d279b94ea0b53713bdd76ff9ed100d6c",
+    "local": "/assets/skills/capture-e1a41f5a6953610f8504b3d61da48d77d279b94ea0b53713bdd76ff9ed100d6c.png"
+  },
+  {
+    "heroId": "214",
+    "hero": "饿鬼",
+    "skillId": "2143",
+    "skillName": "饥不择食",
+    "screenshot": "r/r饿鬼.png",
+    "slot": 3,
+    "sha256": "317c2fbed807d499dd65235ba1cf0d0e4431e796524f3dd0a4b17552bd0f9b29",
+    "local": "/assets/skills/capture-317c2fbed807d499dd65235ba1cf0d0e4431e796524f3dd0a4b17552bd0f9b29.png"
+  },
+  {
+    "heroId": "244",
+    "hero": "首无",
+    "skillId": "2441",
+    "skillName": "重击",
+    "screenshot": "r/r首无.png",
+    "slot": 1,
+    "sha256": "f91725533ca8ec8dbffe33c61afbd9eca5ec26826e41bcbb41af5e4577354426",
+    "local": "/assets/skills/capture-f91725533ca8ec8dbffe33c61afbd9eca5ec26826e41bcbb41af5e4577354426.png"
+  },
+  {
+    "heroId": "244",
+    "hero": "首无",
+    "skillId": "2443",
+    "skillName": "虚无",
+    "screenshot": "r/r首无.png",
+    "slot": 2,
+    "sha256": "20bb1e59c37f6cc217ba1c7d89bc144668247b1328b396a815f6d7a018f53b0b",
+    "local": "/assets/skills/capture-20bb1e59c37f6cc217ba1c7d89bc144668247b1328b396a815f6d7a018f53b0b.png"
+  },
+  {
+    "heroId": "244",
+    "hero": "首无",
+    "skillId": "2442",
+    "skillName": "冥火",
+    "screenshot": "r/r首无.png",
+    "slot": 3,
+    "sha256": "63af8ee51fae36be119b42d90a3f1d338d86fea173de24fff9dbe5e4963d560e",
+    "local": "/assets/skills/capture-63af8ee51fae36be119b42d90a3f1d338d86fea173de24fff9dbe5e4963d560e.png"
+  },
+  {
+    "heroId": "206",
+    "hero": "鲤鱼精",
+    "skillId": "2061",
+    "skillName": "尾鞭",
+    "screenshot": "r/r鲤鱼精.png",
+    "slot": 1,
+    "sha256": "bcca1f006b228e5384bd0cd6db025ec818712776bfaf23be8b8890c1d09e8b34",
+    "local": "/assets/skills/capture-bcca1f006b228e5384bd0cd6db025ec818712776bfaf23be8b8890c1d09e8b34.png"
+  }
+]

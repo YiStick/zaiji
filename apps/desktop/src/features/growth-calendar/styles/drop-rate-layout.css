@@ -1,0 +1,129 @@
+/* 版本 B 爆率页签主框架、主题派生变量与左右双栏响应式布局。 */
+@layer features {
+  .dr-root {
+    --dr-state-warn: var(--z-warning-fg);
+    --dr-state-info: var(--z-info-fg);
+    --dr-track-cart: linear-gradient(90deg, var(--z-brand-primary), var(--z-brand-primary));
+    --dr-track-normal: linear-gradient(90deg, var(--z-brand-primary), var(--z-brand-primary));
+    --dr-panel-bg:
+      radial-gradient(circle at 98% 0%, var(--z-brand-soft-bg), transparent 34%),
+      linear-gradient(
+        135deg,
+        var(--z-bg-surface),
+        color-mix(in srgb, var(--z-bg-recessed) 34%, var(--z-bg-surface))
+      );
+    --dr-panel-shadow:
+      0 8px 24px color-mix(in srgb, var(--z-brand-accent) 11%, transparent),
+      inset 0 1px var(--z-text-on-brand);
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-4);
+    min-width: 0;
+    color: var(--z-text-1);
+  }
+
+  .dr-workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 312px;
+    align-items: start;
+    gap: 18px;
+  }
+
+  .dr-main-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  /* 侧栏三卡总高超过常见视口，采用常规流式对齐避免滚动截断与长截图重影。 */
+  .dr-side-column {
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .dr-panel {
+    padding: 18px 20px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--dr-panel-bg);
+    color: var(--z-text-1);
+    box-shadow: var(--dr-panel-shadow);
+  }
+
+  .dr-panel--compact {
+    padding: var(--z-space-4);
+  }
+
+  .dr-section-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .dr-section-head h2 {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-section);
+    font-weight: 700;
+  }
+
+  .dr-section-head p {
+    margin: 3px 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .dr-group-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+    margin: var(--z-space-4) 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--z-border-default);
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+  }
+
+  .dr-group-subhead:first-of-type {
+    margin-top: 0;
+  }
+
+  .dr-group-subhead span {
+    color: var(--z-text-2);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dr-footnote {
+    padding: 12px 16px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 10px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: 1.55;
+  }
+
+  @container page (max-width: 1060px) {
+    .dr-workspace-grid {
+      grid-template-columns: minmax(0, 1fr) 304px;
+      gap: 14px;
+    }
+  }
+
+  @container page (max-width: 860px) {
+    .dr-workspace-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

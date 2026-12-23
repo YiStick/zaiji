@@ -1,0 +1,117 @@
+/* 工作台任务拖拽占位槽、浮空抓起镜像卡与松手落地微反馈样式。 */
+@layer features {
+  .wb-task[data-dragging='true'],
+  .wb-task-row[data-dragging='true'] {
+    border: 2px dashed var(--z-brand-primary);
+    background: var(--z-brand-soft-bg);
+    box-shadow: none;
+  }
+  .wb-task[data-dragging='true'] > *,
+  .wb-task-row[data-dragging='true'] > * {
+    opacity: 0.28;
+    pointer-events: none;
+  }
+  .wb-task[data-drag-over='true'],
+  .wb-task-row[data-drag-over='true'] {
+    border-color: var(--z-brand-soft-border);
+  }
+  .wb-task[data-drag-settled='true'],
+  .wb-task-row[data-drag-settled='true'] {
+    border-color: var(--z-brand-primary);
+    background: var(--z-brand-soft-bg);
+    box-shadow: 0 0 0 2px var(--z-brand-soft-border);
+  }
+  .wb-task-ghost {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 54px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--z-brand-primary);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-elevated);
+    color: var(--z-text-1);
+    box-shadow: var(--z-shadow-overlay);
+    user-select: none;
+  }
+  .wb-task-ghost--done {
+    background: color-mix(in srgb, var(--z-success-fg) 8%, var(--z-bg-elevated));
+  }
+  .wb-task-ghost-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding-inline: var(--z-space-2) var(--z-space-1);
+    color: var(--z-brand-primary);
+  }
+  .wb-task-ghost-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: var(--z-space-3);
+    padding: var(--z-space-2) var(--z-space-3);
+  }
+  .wb-task-ghost-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--z-radius-ctrl);
+    border: 1.5px solid var(--z-border-strong);
+    background: var(--z-bg-surface);
+  }
+  .wb-task-ghost-check[data-checked='true'] {
+    border-color: var(--z-success-fg);
+    background: var(--z-success-fg);
+  }
+  .wb-task-ghost-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--z-radius-pill);
+    background: var(--z-bg-elevated);
+  }
+  .wb-task-ghost-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--z-space-3);
+    min-width: 0;
+    width: 100%;
+  }
+  .wb-task-ghost-copy {
+    display: grid;
+    min-width: 0;
+    gap: var(--z-space-1);
+    line-height: var(--leading-heading);
+    overflow-wrap: anywhere;
+  }
+  .wb-task-ghost-copy strong {
+    font-size: var(--z-type-body);
+    font-weight: 600;
+    color: var(--z-text-1);
+  }
+  .wb-task-ghost--done .wb-task-ghost-copy strong {
+    color: var(--z-text-2);
+    text-decoration: line-through;
+  }
+  .wb-task-ghost-copy > span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .wb-task-ghost--done .wb-task-tag {
+    color: var(--z-success-fg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wb-task,
+    .wb-task-row,
+    .wb-task-ghost {
+      transition: none;
+    }
+  }
+}

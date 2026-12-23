@@ -1,0 +1,86 @@
+[
+  {
+    "heroId": "313",
+    "skillId": "3131",
+    "skillName": "风之伤",
+    "page": "https://www.9game.cn/yys/9673367.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240110/10/26/b6f94e4c0127902c47b41172681f3841.jpg",
+    "sha256": "4b929fcb4a3a0a53e320708379cf0270adfc4641b6b7c15689399f20bac773c6",
+    "local": "/assets/skills/game-4b929fcb4a3a0a53e320708379cf0270adfc4641b6b7c15689399f20bac773c6.png",
+    "indexHash": "13474cd5ca906950c63aaf5b5370c089",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "313",
+    "skillId": "3132",
+    "skillName": "爆流破",
+    "page": "https://www.9game.cn/yys/9673367.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240110/14/14/1209778357be87d3759663d230fbb293.jpg",
+    "sha256": "0356c12751bc434576bce4d2d8bcead0c9230222921b5111c67d60ca5a62cb2d",
+    "local": "/assets/skills/game-0356c12751bc434576bce4d2d8bcead0c9230222921b5111c67d60ca5a62cb2d.png",
+    "indexHash": "16c48d63cb7f59e8437e429b24720604",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "313",
+    "skillId": "3133",
+    "skillName": "铁碎牙",
+    "page": "https://www.9game.cn/yys/9673367.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240110/15/15/9e5d81e5d56cbafe31a8ca731b5a3459.jpg",
+    "sha256": "625b6d5055422d2c5e4c86c8be4989a771ed2774bc87b5514c06e928467930e9",
+    "local": "/assets/skills/capture-625b6d5055422d2c5e4c86c8be4989a771ed2774bc87b5514c06e928467930e9.png"
+  },
+  {
+    "heroId": "314",
+    "skillId": "3142",
+    "skillName": "天生牙结界",
+    "page": "https://www.9game.cn/yys/9677233.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240111/11/11/faa959ad87ef476b31081a6c3f675d43.jpg",
+    "sha256": "2305b0cf1e969d6bb3abb4deb81ede7f32e8d7011849afdb9029569754057bf3",
+    "local": "/assets/skills/game-2305b0cf1e969d6bb3abb4deb81ede7f32e8d7011849afdb9029569754057bf3.png",
+    "indexHash": "f9dfb566be38f9cace2fe244e90bea9f",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "319",
+    "skillId": "3191",
+    "skillName": "灵力迸发",
+    "page": "https://www.9game.cn/yys/9677953.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240111/15/31/e4ad2c40c425a7263f22645ab9014e32.jpg",
+    "sha256": "9809a531f9776d4c4fa54d2f4561a50b496a3a0626d1f4025c05082a7a933141",
+    "local": "/assets/skills/game-9809a531f9776d4c4fa54d2f4561a50b496a3a0626d1f4025c05082a7a933141.png",
+    "indexHash": "0e24a2cf751560baf43757bfe496b98b",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "319",
+    "skillId": "3192",
+    "skillName": "灵魂结界",
+    "page": "https://www.9game.cn/yys/9677953.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240111/3/3/598eed77655516d272106ea15a6bbfad.jpg",
+    "sha256": "b9c85c0d4dfb49626ac589ece97bf125c3f65eb73d6c447cdc14f51100d851fb",
+    "local": "/assets/skills/game-b9c85c0d4dfb49626ac589ece97bf125c3f65eb73d6c447cdc14f51100d851fb.png",
+    "indexHash": "c5577c9136555bbbf4905c9b256acea6",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "319",
+    "skillId": "3193",
+    "skillName": "破魔之箭",
+    "page": "https://www.9game.cn/yys/9677953.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240111/10/26/b5df53aecb50732ebb1efca2b55449a7.jpg",
+    "sha256": "7b8e49788f98783c866cdca414a696d61cc27c906a3125ca7ceddab9c28cc240",
+    "local": "/assets/skills/capture-7b8e49788f98783c866cdca414a696d61cc27c906a3125ca7ceddab9c28cc240.png"
+  },
+  {
+    "heroId": "314",
+    "skillId": "3141",
+    "skillName": "毒华爪",
+    "page": "https://www.9game.cn/yys/9677233.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240111/15/15/f21f7cd59f4c8729e886358fc7400003.jpg",
+    "sha256": "e5267329095abe01e455b4aaad9b551a36d2f9c0e7b8fbe70d6db963c3f24d50",
+    "local": "/assets/skills/game-e5267329095abe01e455b4aaad9b551a36d2f9c0e7b8fbe70d6db963c3f24d50.png",
+    "indexHash": "d79eda3089103aaad673d4fe9d8aa8c6",
+    "package": "icon2.wpk"
+  }
+]

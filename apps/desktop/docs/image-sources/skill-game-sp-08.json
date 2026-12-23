@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "3411",
+    "hero": "鬼王酒吞童子",
+    "skillName": "焚天",
+    "screenshot": "sp酒吞童子.png",
+    "indexHash": "7989f1861aecbe3a0b44d7ee695e17f2",
+    "package": "icon2.wpk",
+    "sha256": "f93d843f22857603967fb78b26a770fa345cf0f77f05bd4df6c299087a824cd6",
+    "local": "/assets/skills/game-f93d843f22857603967fb78b26a770fa345cf0f77f05bd4df6c299087a824cd6.png"
+  },
+  {
+    "skillId": "3412",
+    "hero": "鬼王酒吞童子",
+    "skillName": "红莲",
+    "screenshot": "sp酒吞童子.png",
+    "indexHash": "4bfcf18bcbf4db449ca3466c548fff42",
+    "package": "icon2.wpk",
+    "sha256": "4fa36338fd285caf9c46bd92a722bbc97835ba90379f2d40f76d051d14c62e5a",
+    "local": "/assets/skills/game-4fa36338fd285caf9c46bd92a722bbc97835ba90379f2d40f76d051d14c62e5a.png"
+  },
+  {
+    "skillId": "3413",
+    "hero": "鬼王酒吞童子",
+    "skillName": "天火怒焱",
+    "screenshot": "sp酒吞童子.png",
+    "indexHash": "e7ffbed1a79476679f25e0c7e03b9e9c",
+    "package": "icon2.wpk",
+    "sha256": "384aa8e1332db967ff4f3ebf241dbbbbce613ec10687427f925271320c962a73",
+    "local": "/assets/skills/game-384aa8e1332db967ff4f3ebf241dbbbbce613ec10687427f925271320c962a73.png"
+  },
+  {
+    "skillId": "3461",
+    "hero": "聆海金鱼姬",
+    "skillName": "川流",
+    "screenshot": "sp金鱼姬.png",
+    "indexHash": "4b4bf15ad106cd5444c2f1a3252e8a1b",
+    "package": "icon2.wpk",
+    "sha256": "4d161267ca33627638f24a3c1790180f6d099dc30ee7c32b85cd8222379e44bc",
+    "local": "/assets/skills/game-4d161267ca33627638f24a3c1790180f6d099dc30ee7c32b85cd8222379e44bc.png"
+  },
+  {
+    "skillId": "3462",
+    "hero": "聆海金鱼姬",
+    "skillName": "凌波",
+    "screenshot": "sp金鱼姬.png",
+    "indexHash": "31b83b4f4835a5b8e9f5607804bf4eb0",
+    "package": "icon2.wpk",
+    "sha256": "4c44e0ddba945bbcc627bf195ff837a118130ef94904fc187bc5e560c7063ecc",
+    "local": "/assets/skills/game-4c44e0ddba945bbcc627bf195ff837a118130ef94904fc187bc5e560c7063ecc.png"
+  },
+  {
+    "skillId": "3463",
+    "hero": "聆海金鱼姬",
+    "skillName": "灵鱼抱蕊",
+    "screenshot": "sp金鱼姬.png",
+    "indexHash": "3b2618ed2925da6c20f0124aabfd4295",
+    "package": "icon2.wpk",
+    "sha256": "38233bf5427e17c32777a6c7359fd08a0f87099db5ac0efda15effa0b7e3952d",
+    "local": "/assets/skills/game-38233bf5427e17c32777a6c7359fd08a0f87099db5ac0efda15effa0b7e3952d.png"
+  },
+  {
+    "skillId": "6021",
+    "hero": "天火命铃彦姬",
+    "skillName": "铃刀",
+    "screenshot": "sp铃彦姬.png",
+    "indexHash": "203be5522fcf280cefc728ff1f6433ab",
+    "package": "icon2.wpk",
+    "sha256": "051c72f8e796a24930ec9b20ecc1173903825ca8e41881df8adf3231218a2480",
+    "local": "/assets/skills/game-051c72f8e796a24930ec9b20ecc1173903825ca8e41881df8adf3231218a2480.png"
+  },
+  {
+    "skillId": "6022",
+    "hero": "天火命铃彦姬",
+    "skillName": "焚心照夜",
+    "screenshot": "sp铃彦姬.png",
+    "indexHash": "fed5d99860923231609ff4f09fc77a75",
+    "package": "icon2.wpk",
+    "sha256": "954581749ac9096318f652b4c22a7f9a50e5febe26949fd554d6803d4cc5949e",
+    "local": "/assets/skills/game-954581749ac9096318f652b4c22a7f9a50e5febe26949fd554d6803d4cc5949e.png"
+  },
+  {
+    "skillId": "6023",
+    "hero": "天火命铃彦姬",
+    "skillName": "与我燎原",
+    "screenshot": "sp铃彦姬.png",
+    "indexHash": "fdb0e5a0eba16bf8549f031f30e8276b",
+    "package": "icon2.wpk",
+    "sha256": "e74b95531afc3cb5ef421dee7400d9f4188a93dfdddbac140859ba040444f310",
+    "local": "/assets/skills/game-e74b95531afc3cb5ef421dee7400d9f4188a93dfdddbac140859ba040444f310.png"
+  },
+  {
+    "skillId": "5681",
+    "hero": "龙吟铃鹿御前",
+    "skillName": "麓魂·破刃",
+    "screenshot": "sp铃鹿御前.png",
+    "indexHash": "d6ada1a72a58ad188c24cb9635a18321",
+    "package": "icon2.wpk",
+    "sha256": "ce14713819806b9f44578f7ad5a6b4dba9fd99ac2f79f5155cee9bbc9c48c3f4",
+    "local": "/assets/skills/game-ce14713819806b9f44578f7ad5a6b4dba9fd99ac2f79f5155cee9bbc9c48c3f4.png"
+  },
+  {
+    "skillId": "5682",
+    "hero": "龙吟铃鹿御前",
+    "skillName": "麓魂·共赴",
+    "screenshot": "sp铃鹿御前.png",
+    "indexHash": "ce920067c40a148b509f6c6053aee73f",
+    "package": "icon2.wpk",
+    "sha256": "2dac4c995ab33d9fdd0de462f11e3f7e3df416d245d18d38bb7342de63e3db2e",
+    "local": "/assets/skills/game-2dac4c995ab33d9fdd0de462f11e3f7e3df416d245d18d38bb7342de63e3db2e.png"
+  },
+  {
+    "skillId": "5683",
+    "hero": "龙吟铃鹿御前",
+    "skillName": "麓魂·远征",
+    "screenshot": "sp铃鹿御前.png",
+    "indexHash": "f42648783487cc91c03d9937946ee6b6",
+    "package": "icon2.wpk",
+    "sha256": "8d6c7eb2dd5fc3c58bb4528c4ba154fbd511b1915710262c74306fe80bd2abc7",
+    "local": "/assets/skills/game-8d6c7eb2dd5fc3c58bb4528c4ba154fbd511b1915710262c74306fe80bd2abc7.png"
+  },
+  {
+    "skillId": "3851",
+    "hero": "大夜摩天阎魔",
+    "skillName": "亡者裁决",
+    "screenshot": "sp阎魔.png",
+    "indexHash": "d4e8cb85cd67b2dfdd30e6aafa7268a6",
+    "package": "icon2.wpk",
+    "sha256": "34ea2ba65da2405120c026331f8a0be0cba3381f1d4c17ec7cf747427e1413f6",
+    "local": "/assets/skills/game-34ea2ba65da2405120c026331f8a0be0cba3381f1d4c17ec7cf747427e1413f6.png"
+  },
+  {
+    "skillId": "3852",
+    "hero": "大夜摩天阎魔",
+    "skillName": "轮回之簿",
+    "screenshot": "sp阎魔.png",
+    "indexHash": "556377ca3cc23c04ca6e4af91e914694",
+    "package": "icon2.wpk",
+    "sha256": "ae7f35901963c049f5d71e54e1c496b49141cd1797a58c02248d99615387973e",
+    "local": "/assets/skills/game-ae7f35901963c049f5d71e54e1c496b49141cd1797a58c02248d99615387973e.png"
+  },
+  {
+    "skillId": "3853",
+    "hero": "大夜摩天阎魔",
+    "skillName": "安魂鬼域",
+    "screenshot": "sp阎魔.png",
+    "indexHash": "edd9f99bb869a3c878f6f9bde225b85d",
+    "package": "icon2.wpk",
+    "sha256": "20128bd3eba501c78b8920db79b01d5f16949f4c633cd8edfa888ca3427b06ef",
+    "local": "/assets/skills/game-20128bd3eba501c78b8920db79b01d5f16949f4c633cd8edfa888ca3427b06ef.png"
+  },
+  {
+    "skillId": "3621",
+    "hero": "蝉冰雪女",
+    "skillName": "玉响",
+    "screenshot": "sp雪女.png",
+    "indexHash": "14a75e07ef4089fad754b4a7256d9a2c",
+    "package": "icon2.wpk",
+    "sha256": "1cc6af3c3e67d012a612712017c0976429bbc93b73d0f330b7a506f163ef8d88",
+    "local": "/assets/skills/game-1cc6af3c3e67d012a612712017c0976429bbc93b73d0f330b7a506f163ef8d88.png"
+  },
+  {
+    "skillId": "3622",
+    "hero": "蝉冰雪女",
+    "skillName": "息吹",
+    "screenshot": "sp雪女.png",
+    "indexHash": "3a6a957b94ea3c4cb27057cc8bd56abf",
+    "package": "icon2.wpk",
+    "sha256": "ca130422d77fd89acc1ff98f43eb3d37a4c54df5724f55e17ab894d90494786d",
+    "local": "/assets/skills/game-ca130422d77fd89acc1ff98f43eb3d37a4c54df5724f55e17ab894d90494786d.png"
+  }
+]

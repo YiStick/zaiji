@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "418",
+    "awakened": true,
+    "id": "4182",
+    "name": "呱·神罪连击",
+    "type": "主动",
+    "icon": "/assets/skills/capture-2df6b3224dd0140d7f12a39e790c65fa214717375cafe527b486c5a0dddfaa61.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至21%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至22%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至23%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至24%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "跳入敌阵，雷神和风神交替攻击敌方全体共3次，每次造成攻击20%伤害。"
+  },
+  {
+    "heroId": "419",
+    "awakened": true,
+    "id": "4191",
+    "name": "呱·森之力",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-af8088fdd7f2101d084b08eb0904426b4a2c6dab7f5cbc85ad0ffefda61afe10.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以森林之力唤出藤蔓攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "419",
+    "awakened": true,
+    "id": "4192",
+    "name": "呱·鹿角冲撞",
+    "type": "主动",
+    "icon": "/assets/skills/capture-f1773c335096659418cad7f45834aa8d37d0b32c38758fd35aec07bedd4227cb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至80%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至95%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "将全身妖力注入鹿角攻击敌方目标，然后再随机攻击2个敌方目标，均造成攻击75%伤害。对同目标的重复伤害降低40％。"
+  },
+  {
+    "heroId": "420",
+    "awakened": true,
+    "id": "4201",
+    "name": "呱·黑焰",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-cd93e2f734b47ed4ef14dcf2f0daea21a79bb9c1f23c7b4ee26511e2aeea6c4f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以鬼气凝成黑色火焰攻击敌方目标，造成攻击100%伤害。"
+  }
+]

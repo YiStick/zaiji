@@ -1,0 +1,152 @@
+/* sc-constraints：套装行、2/4/6主属性胶囊、属性区间、游戏过滤开关、额外属性与公式提示条。 */
+@layer features {
+  .sc-set-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+    min-width: 0;
+  }
+
+  .sc-set-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 6px;
+    align-items: end;
+    min-width: 0;
+    padding: 6px 8px;
+  }
+
+  .sc-main-slots {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .sc-slot-box {
+    padding: 8px 10px;
+    border: 1px solid var(--sc-border);
+    border-radius: 8px;
+    background: var(--sc-surface-alt);
+  }
+
+  .sc-slot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+    color: var(--z-text-1);
+  }
+
+  .sc-slot-summary {
+    font-weight: 400;
+    color: var(--z-text-2);
+  }
+
+  .sc-rule-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr) auto minmax(0, 1fr) 30px;
+    grid-template-areas: 'min s1 metric s2 max del' 'quick quick quick quick quick quick';
+    gap: 5px;
+    align-items: center;
+    margin: 8px 0;
+  }
+
+  .sc-rule-min {
+    grid-area: min;
+  }
+  .sc-rule-s1 {
+    grid-area: s1;
+    color: var(--z-text-2);
+  }
+  .sc-rule-metric {
+    grid-area: metric;
+  }
+  .sc-rule-s2 {
+    grid-area: s2;
+    color: var(--z-text-2);
+  }
+  .sc-rule-max {
+    grid-area: max;
+  }
+  .sc-rule-del {
+    grid-area: del;
+    min-width: 30px;
+    height: 32px;
+    padding: 0;
+  }
+  .sc-rule-quick {
+    grid-area: quick;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sc-rule-input {
+    position: relative;
+    min-width: 0;
+  }
+
+  .sc-rule-unit {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: var(--z-text-2);
+    pointer-events: none;
+  }
+
+  .sc-check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+    margin-top: 8px;
+  }
+
+  .sc-check-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid var(--sc-border);
+    border-radius: 7px;
+    background: var(--sc-surface-alt);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    cursor: pointer;
+  }
+
+  .sc-extra-details {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--sc-border);
+  }
+
+  .sc-extra-details > summary {
+    cursor: pointer;
+    font-size: var(--z-type-control);
+    font-weight: 700;
+    color: var(--z-text-1);
+  }
+
+  .sc-extra-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .sc-formula-bar {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: var(--sc-surface-alt);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: 1.5;
+  }
+}

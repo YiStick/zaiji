@@ -1,0 +1,148 @@
+[
+  {
+    "heroId": "603",
+    "awakened": true,
+    "id": "6031",
+    "name": "震拳",
+    "type": "普攻",
+    "icon": "/assets/skills/game-08e815f6b910c5225ad02996205281aadf008b0e672c26633f977212946c127e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:6031:1"
+        ],
+        "upgrade": "伤害增加至120%，获得1层福威"
+      }
+    ],
+    "effects": {
+      "buff:6031:1": {
+        "description": "上限5层。每层提升自身30%效果抵抗。",
+        "name": "福威",
+        "references": []
+      }
+    },
+    "baseDescription": "哼，你无福消受。凝聚福运强化肉身，攻击敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "603",
+    "awakened": true,
+    "id": "6032",
+    "name": "戒·定·慧",
+    "type": "主动",
+    "icon": "/assets/skills/game-132b3dede25d31ea3b02ef1025052a7de6104d23155bb94f1b5659b56618e966.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "tips:6032:1",
+          "tips:15:1",
+          "buff:6031:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "tips:6032:1",
+          "tips:15:1",
+          "buff:6031:1"
+        ],
+        "upgrade": "鸣响象鼓时，使生命比例最低的2个敌方失去最大生命的10%（不超过毗沙门天初始攻击100%）"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "tips:6032:1",
+          "tips:15:1",
+          "buff:6031:1",
+          "buff:6033:1"
+        ],
+        "upgrade": "敌方失去生命时，毗沙门天获得1层心鼓（每次行动至多6层）"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "tips:6032:1",
+          "tips:15:1",
+          "buff:6031:1",
+          "buff:6033:1"
+        ],
+        "upgrade": "象鼓在场时，自身分担友方受到单体伤害的30%"
+      },
+      {
+        "level": 5,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "tips:6032:1",
+          "tips:15:1",
+          "buff:6031:1",
+          "buff:6033:1"
+        ],
+        "upgrade": "先机：施放『戒·定·慧』"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:6032:1": {
+        "description": "在场时，毗沙门天受到伤害的50%以传导伤害的形式被其他友方均摊（不致命、不触发御魂、被动效果，传导伤害不触发），触发时获得1层心鼓。",
+        "name": "象鼓",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "buff:6031:1": {
+        "description": "上限5层。每层提升自身30%效果抵抗。",
+        "name": "福威",
+        "references": []
+      },
+      "buff:6033:1": {
+        "description": "上限6层。到达上限时移除所有层数无消耗施放『戒·定·慧』（毗沙门天回合开始前至多触发3次）。",
+        "name": "心鼓",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。心念鸣鼓，福象助威。在场上唤醒象鼓，维持3回合。象鼓在场时，则鸣响象鼓，获得1点鬼火、2层福威并提升友方全体10%行动条。"
+  }
+]

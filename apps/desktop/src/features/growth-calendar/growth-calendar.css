@@ -1,0 +1,102 @@
+/* 日历面板布局、区块呼吸间距与顶层双页签样式（日期条由 @zaiji/game-assets SoulDropWeekStrip 承接）。 */
+@layer features {
+  .growth-calendar .growth-calendar-panel {
+    padding: var(--panel-padding);
+    background: linear-gradient(
+      135deg,
+      var(--z-bg-surface),
+      color-mix(in srgb, var(--z-bg-surface) 70%, var(--z-brand-soft-bg))
+    );
+  }
+
+  .growth-calendar .growth-calendar-panel > section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    min-width: 0;
+  }
+
+  .growth-calendar-results {
+    margin-top: var(--z-space-4);
+  }
+
+  /* 御魂日历顶层双页签栏与无障碍面板，遵循玩家方案页签的选中与焦点风格。 */
+  .growth-calendar-tabs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+    padding: var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+
+  .growth-calendar-tablist {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+
+  .growth-calendar-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: var(--z-space-2) var(--z-space-5);
+    border: 1px solid transparent;
+    border-radius: var(--z-radius-ctrl);
+    background: transparent;
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .growth-calendar-tab:hover {
+    background: var(--z-bg-hover);
+  }
+
+  .growth-calendar-tab[aria-selected='true'] {
+    border-color: var(--z-border-default);
+    background: var(--z-bg-recessed);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+    box-shadow: inset 0 -2px var(--z-brand-primary);
+  }
+
+  .growth-calendar-tab:focus-visible,
+  .growth-calendar-tabpanel:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+
+  .growth-calendar-tabpanel:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-gap);
+    min-width: 0;
+  }
+
+  .growth-calendar-loading {
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+    padding: var(--panel-padding);
+    color: var(--z-text-2);
+    font-size: var(--z-type-body);
+  }
+
+  @container page (max-width: 640px) {
+    .growth-calendar-tablist {
+      width: 100%;
+    }
+
+    .growth-calendar-tab {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+  }
+}

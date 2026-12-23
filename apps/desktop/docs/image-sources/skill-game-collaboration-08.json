@@ -1,0 +1,35 @@
+[
+  {
+    "heroId": "387",
+    "skillId": "3871",
+    "skillName": "壹之牙·穿透刺射",
+    "page": "https://www.9game.cn/yys/6964799.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20220818/0/16/f9f41ee182e764ec569e8b6116c7bbbc.png",
+    "sha256": "d2f2bbe631453ab8c0af0e9fbafac3a86a15b1330c75cbcc90fe48f0e7667d0f",
+    "local": "/assets/skills/game-d2f2bbe631453ab8c0af0e9fbafac3a86a15b1330c75cbcc90fe48f0e7667d0f.png",
+    "indexHash": "71c62a6fffd4a4b5d463f60eba31115c",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "387",
+    "skillId": "3872",
+    "skillName": "柒之型·空间感知",
+    "page": "https://www.9game.cn/yys/6964799.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20220818/12/12/14faa2b3486e7b08f0e199148cceb5c8.png",
+    "sha256": "72b7922b2deb912247af5c78b753473aa962b6cefe05b45d4f283d4a3f42bc47",
+    "local": "/assets/skills/game-72b7922b2deb912247af5c78b753473aa962b6cefe05b45d4f283d4a3f42bc47.png",
+    "indexHash": "c14a7c7d7aeb93390cb236f81d4f4909",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "387",
+    "skillId": "3873",
+    "skillName": "伍之牙·狂乱撕扯",
+    "page": "https://www.9game.cn/yys/6964799.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20220818/5/5/37f31e310636a173dfa7657a781bb80d.png",
+    "sha256": "c2e78045e97990ad8370f1a4298467553d8cb0a28614694e533bfb66f36ee83a",
+    "local": "/assets/skills/game-c2e78045e97990ad8370f1a4298467553d8cb0a28614694e533bfb66f36ee83a.png",
+    "indexHash": "e985b9a5d842686a333117d32ca1f2e5",
+    "package": "icon2.wpk"
+  }
+]

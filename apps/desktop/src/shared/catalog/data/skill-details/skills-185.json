@@ -1,0 +1,134 @@
+[
+  {
+    "heroId": "304",
+    "awakened": true,
+    "id": "3043",
+    "name": "燃爆·破魔箭",
+    "type": "主动",
+    "icon": "/assets/skills/game-02c5c8bb120f3e1770d2b7f1b24b485eeb4d9eddb999f62446d5ecd934111af1.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3041:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3041:1"
+        ],
+        "upgrade": "每层提升伤害增至21%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3041:1"
+        ],
+        "upgrade": "每层提升伤害增至22%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3041:1"
+        ],
+        "upgrade": "每层提升伤害增至23%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3041:1"
+        ],
+        "upgrade": "每层提升伤害增至25%"
+      }
+    ],
+    "effects": {
+      "buff:3041:1": {
+        "description": "每层使友方全体提升3%防御、2%伤害、1点速度。",
+        "name": "灵符",
+        "references": []
+      }
+    },
+    "baseDescription": "引燃全部灵符攻击敌方目标，造成攻击195%伤害，并消耗所有灵符层数，每层额外提升该次伤害20%。"
+  },
+  {
+    "heroId": "305",
+    "awakened": false,
+    "id": "3051",
+    "name": "释物之形",
+    "type": "普攻",
+    "icon": "/assets/skills/game-664f966adb76d1d0ec4fccc4d90e24e594478238eca8bb8d74b448588c8f77a0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用符咒攻击敌方目标，揭示目标之『形』，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "305",
+    "awakened": false,
+    "id": "3052",
+    "name": "道物之真理",
+    "type": "被动",
+    "icon": "/assets/skills/game-1c158508ae57db55471f5992d476a57b6c4879b89064c1fb9279a45dbdf9584a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3052:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3052:1": {
+        "description": "已经被卖药郎知晓所有要素。",
+        "name": "看破",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n敌方回合结束后，有40%概率使用天平将之标记，上限3个天平。攻击带有天平的敌方时，每个天平提升33%伤害。\n带有1、2、3个天平的敌方，在生命低于30%、40%、60%时，将会把所有天平转化为看破，持续2回合。"
+  }
+]

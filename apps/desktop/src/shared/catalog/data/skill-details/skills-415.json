@@ -1,0 +1,126 @@
+[
+  {
+    "heroId": "556",
+    "awakened": true,
+    "id": "5563",
+    "name": "神圣裁决",
+    "type": "主动",
+    "icon": "/assets/skills/game-6d11f8fd0dfc2b334728535704cb29b75e2b54fd43f50820b93b42568f1a13a9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:5561:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:5561:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害系数提升至79%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:5561:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害系数提升至86%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:5561:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害系数提升至93%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:5561:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害系数提升至100%"
+      }
+    ],
+    "effects": {
+      "buff:5561:1": {
+        "description": "唯一效果。攻击下降15%。立刻提升20%行动条，受到致命伤害时，天照给予目标自身的1点生命。",
+        "name": "天晖",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      }
+    },
+    "baseDescription": "知其形知其义，司其职明其责！凝结日耀光辉之力，对所有敌方造成3次攻击72%伤害，再对指定敌方目标追加3次攻击72%伤害。使除自身外的友方初始攻击最高的式神获得天晖，维持2个回合。"
+  },
+  {
+    "heroId": "557",
+    "awakened": false,
+    "id": "5571",
+    "name": "湮灭",
+    "type": "普攻",
+    "icon": "/assets/skills/game-1fd89f1e449329c58d1f09803e4832aa996aad9bc28633b0bc3d947adf43e34e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:5571:1"
+        ],
+        "upgrade": "伤害增加至125%，并有25%基础概率施加凋零，持续1回合"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:5571:1": {
+        "description": "防御降低100点，回合结束时受到施加者攻击120%间接伤害。",
+        "name": "凋零",
+        "references": []
+      }
+    },
+    "baseDescription": "召唤蛇群攻击敌方目标，造成攻击100%伤害。"
+  }
+]

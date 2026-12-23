@@ -1,0 +1,12 @@
+/* soul-calculator 样式入口：各样式模块自身声明 @layer features 并挂载 2.0 语义令牌。 */
+@import './styles/sc-layout.css';
+@import './styles/sc-topbar.css';
+@import './styles/sc-forms.css';
+@import './styles/sc-constraints.css';
+@import './styles/sc-results.css';
+@import './styles/sc-pieces.css';
+@import './styles/sc-team.css';
+@import './styles/sc-team-results.css';
+@import './styles/calculator-solutions.css';
+@import './styles/calculator-dialog.css';
+@import './styles/sc-20-tokens.css';

@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "6032",
+    "hero": "毗沙门天",
+    "skillName": "戒·定·慧",
+    "screenshot": "ssr毗沙门天.png",
+    "indexHash": "66e1a041360fb36c8bf368767f8abcc3",
+    "package": "icon2.wpk",
+    "sha256": "132b3dede25d31ea3b02ef1025052a7de6104d23155bb94f1b5659b56618e966",
+    "local": "/assets/skills/game-132b3dede25d31ea3b02ef1025052a7de6104d23155bb94f1b5659b56618e966.png"
+  },
+  {
+    "skillId": "6033",
+    "hero": "毗沙门天",
+    "skillName": "撼天伏魔棍",
+    "screenshot": "ssr毗沙门天.png",
+    "indexHash": "a8cb9b62a7b7b72f48e2ba0d6200c4ad",
+    "package": "icon2.wpk",
+    "sha256": "6b6e5bf397585065fc6b5eba177c0ece7b1156c7855c106fcb7d669377e7c9b0",
+    "local": "/assets/skills/game-6b6e5bf397585065fc6b5eba177c0ece7b1156c7855c106fcb7d669377e7c9b0.png"
+  },
+  {
+    "skillId": "5611",
+    "hero": "泷",
+    "skillName": "湍刃",
+    "screenshot": "ssr泷.png",
+    "indexHash": "8ed8a3b31441eaca67ae5ed4316e61fb",
+    "package": "icon2.wpk",
+    "sha256": "80c4a810bb6b5c918a5c3cf1f58c858618a15495049eaa150c51c8cf5570be4d",
+    "local": "/assets/skills/game-80c4a810bb6b5c918a5c3cf1f58c858618a15495049eaa150c51c8cf5570be4d.png"
+  },
+  {
+    "skillId": "5612",
+    "hero": "泷",
+    "skillName": "涛泷之佑",
+    "screenshot": "ssr泷.png",
+    "indexHash": "82bd949ffafb7dc9661df4afa6313f45",
+    "package": "icon2.wpk",
+    "sha256": "b4a817a988f31823064e4c086d48268ffc1a64747c8f213db15af46b5488a3e1",
+    "local": "/assets/skills/game-b4a817a988f31823064e4c086d48268ffc1a64747c8f213db15af46b5488a3e1.png"
+  },
+  {
+    "skillId": "5613",
+    "hero": "泷",
+    "skillName": "泷之决荡",
+    "screenshot": "ssr泷.png",
+    "indexHash": "e3eba612296626029881f4755acb672c",
+    "package": "icon2.wpk",
+    "sha256": "d76235778d4d7f76046276c359535ecc7d4cf1ce1a1737a2f16cef4239bbdcf0",
+    "local": "/assets/skills/game-d76235778d4d7f76046276c359535ecc7d4cf1ce1a1737a2f16cef4239bbdcf0.png"
+  },
+  {
+    "skillId": "3381",
+    "hero": "泷夜叉姬",
+    "skillName": "曜断",
+    "screenshot": "ssr泷夜叉姬.png",
+    "indexHash": "0392f3214bccd30aee698aadb5c8835c",
+    "package": "icon2.wpk",
+    "sha256": "66f6ea58448141de9b0d26c758b6230b68602374ba22311227155d337813a3e7",
+    "local": "/assets/skills/game-66f6ea58448141de9b0d26c758b6230b68602374ba22311227155d337813a3e7.png"
+  },
+  {
+    "skillId": "3382",
+    "hero": "泷夜叉姬",
+    "skillName": "月之奥义",
+    "screenshot": "ssr泷夜叉姬.png",
+    "indexHash": "a8c754b50fc156e56d3b35c36b30d0d7",
+    "package": "icon2.wpk",
+    "sha256": "047b7d2cf4da60899e3178f4564e5f0b9fba4b7d71a77802c1f393d92ad28236",
+    "local": "/assets/skills/game-047b7d2cf4da60899e3178f4564e5f0b9fba4b7d71a77802c1f393d92ad28236.png"
+  },
+  {
+    "skillId": "3383",
+    "hero": "泷夜叉姬",
+    "skillName": "残阳无影",
+    "screenshot": "ssr泷夜叉姬.png",
+    "indexHash": "7a27261f1c5af2cb663e16fb1aa00be4",
+    "package": "icon2.wpk",
+    "sha256": "704416f67c768af55677352a37decb20d8fca70476fd43834291a3d992f3f6ed",
+    "local": "/assets/skills/game-704416f67c768af55677352a37decb20d8fca70476fd43834291a3d992f3f6ed.png"
+  },
+  {
+    "skillId": "5691",
+    "hero": "猫川",
+    "skillName": "探温",
+    "screenshot": "ssr猫川.png",
+    "indexHash": "2b27c837bfba079e864b7bcc6fc4af54",
+    "package": "icon2.wpk",
+    "sha256": "912d814483af2d2018541477233784c01406c641ea97efd988903c870a62a4d4",
+    "local": "/assets/skills/game-912d814483af2d2018541477233784c01406c641ea97efd988903c870a62a4d4.png"
+  },
+  {
+    "skillId": "5692",
+    "hero": "猫川",
+    "skillName": "泉涌",
+    "screenshot": "ssr猫川.png",
+    "indexHash": "72f98c33956bd082b529616aa1b3a2ab",
+    "package": "icon2.wpk",
+    "sha256": "9deda47fb1876ca36f38a5a406ce8b74c350a1284cf9b41424bef53ae8656cbd",
+    "local": "/assets/skills/game-9deda47fb1876ca36f38a5a406ce8b74c350a1284cf9b41424bef53ae8656cbd.png"
+  },
+  {
+    "skillId": "5693",
+    "hero": "猫川",
+    "skillName": "洗筋伐髓",
+    "screenshot": "ssr猫川.png",
+    "indexHash": "200cfb966d4733f311915fcff6f81b8b",
+    "package": "icon2.wpk",
+    "sha256": "cfbdda7aa9b0daf9c418cdf1b123e1cf84b9fb4231e272eb8b5dcc0d4bf343f7",
+    "local": "/assets/skills/game-cfbdda7aa9b0daf9c418cdf1b123e1cf84b9fb4231e272eb8b5dcc0d4bf343f7.png"
+  },
+  {
+    "skillId": "3001",
+    "hero": "玉藻前",
+    "skillName": "灵击",
+    "screenshot": "ssr玉藻前.png",
+    "indexHash": "97e9d6d79a1549f3f7e3983ac1a25291",
+    "package": "icon2.wpk",
+    "sha256": "2cfe29d91ffd1e963c03e591a00edbf8429ed1ba15bb347e60f1d3a75e3f2976",
+    "local": "/assets/skills/game-2cfe29d91ffd1e963c03e591a00edbf8429ed1ba15bb347e60f1d3a75e3f2976.png"
+  },
+  {
+    "skillId": "3002",
+    "hero": "玉藻前",
+    "skillName": "狐火",
+    "screenshot": "ssr玉藻前.png",
+    "indexHash": "ac4f17de8837782e6c8839a6e6b3db4d",
+    "package": "icon2.wpk",
+    "sha256": "b62b140f3baefe8484042e4fb1988a38230efb9c8f282895e515538aaec40eb7",
+    "local": "/assets/skills/game-b62b140f3baefe8484042e4fb1988a38230efb9c8f282895e515538aaec40eb7.png"
+  },
+  {
+    "skillId": "3003",
+    "hero": "玉藻前",
+    "skillName": "堕天",
+    "screenshot": "ssr玉藻前.png",
+    "indexHash": "82a37c93d39df7f124e9afe1925f9f10",
+    "package": "icon2.wpk",
+    "sha256": "741ce241d9b20f41ad2141e9995ee1c83f6e8f7f35714b596fa7425be02ba3cb",
+    "local": "/assets/skills/game-741ce241d9b20f41ad2141e9995ee1c83f6e8f7f35714b596fa7425be02ba3cb.png"
+  },
+  {
+    "skillId": "3161",
+    "hero": "白藏主",
+    "skillName": "炎影",
+    "screenshot": "ssr白藏主.png",
+    "indexHash": "02759645fc84b83bd36a3eefdedbd056",
+    "package": "icon2.wpk",
+    "sha256": "83132dc3a4486f9aff85ee7723e1027b38941e0f9443839e2ad78446a64e2aee",
+    "local": "/assets/skills/game-83132dc3a4486f9aff85ee7723e1027b38941e0f9443839e2ad78446a64e2aee.png"
+  },
+  {
+    "skillId": "3162",
+    "hero": "白藏主",
+    "skillName": "守护誓约",
+    "screenshot": "ssr白藏主.png",
+    "indexHash": "620bb0135218ad3de8c9c0f2cab5aea6",
+    "package": "icon2.wpk",
+    "sha256": "00249b96caafe62314801f5a8e9aada6bacb1e8cdf378508c8492234b9631858",
+    "local": "/assets/skills/game-00249b96caafe62314801f5a8e9aada6bacb1e8cdf378508c8492234b9631858.png"
+  },
+  {
+    "skillId": "3163",
+    "hero": "白藏主",
+    "skillName": "梦山狐影",
+    "screenshot": "ssr白藏主.png",
+    "indexHash": "1dd85820c0e5031945087fa461ea07c2",
+    "package": "icon2.wpk",
+    "sha256": "61381a39c81a78e93125f767bdbccf6c5a4900020aeac5485b21866f1d789b4c",
+    "local": "/assets/skills/game-61381a39c81a78e93125f767bdbccf6c5a4900020aeac5485b21866f1d789b4c.png"
+  }
+]

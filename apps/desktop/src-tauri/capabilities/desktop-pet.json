@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desktop-pet",
+  "description": "允许本机桌宠及逢魔查题浮窗接收状态事件并拖动自己的窗口",
+  "windows": ["desktop-pet", "pet-fengmo"],
+  "permissions": ["core:default", "core:window:allow-start-dragging"]
+}

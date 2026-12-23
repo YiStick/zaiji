@@ -1,0 +1,58 @@
+[
+  {
+    "skillId": "6091",
+    "hero": "咲耶",
+    "skillName": "瞬影",
+    "screenshot": "ssr咲耶.png",
+    "sha256": "d16da9c4d1d51be580ce7f919a5113864ab7411e7ed6047c290626af14dd5f2b",
+    "local": "/assets/skills/capture-d16da9c4d1d51be580ce7f919a5113864ab7411e7ed6047c290626af14dd5f2b.png"
+  },
+  {
+    "skillId": "6092",
+    "hero": "咲耶",
+    "skillName": "刹那之花",
+    "screenshot": "ssr咲耶.png",
+    "sha256": "47b777dfcd50bf08235cf668fa7eadef4c587e2c82efddf3fbab825386643042",
+    "local": "/assets/skills/capture-47b777dfcd50bf08235cf668fa7eadef4c587e2c82efddf3fbab825386643042.png"
+  },
+  {
+    "skillId": "6093",
+    "hero": "咲耶",
+    "skillName": "凝结之珀",
+    "screenshot": "ssr咲耶.png",
+    "sha256": "1efd89107c876d1643fda6bcbed4f2b87f572539212761c2fc722821fd905644",
+    "local": "/assets/skills/capture-1efd89107c876d1643fda6bcbed4f2b87f572539212761c2fc722821fd905644.png"
+  },
+  {
+    "skillId": "6081",
+    "hero": "石长姬",
+    "skillName": "叩岩",
+    "screenshot": "ssr石长姬.png",
+    "sha256": "5d561565825d23bc2da38674a9ed05d5c7482f5ff4cc252db533d56065f4e127",
+    "local": "/assets/skills/capture-5d561565825d23bc2da38674a9ed05d5c7482f5ff4cc252db533d56065f4e127.png"
+  },
+  {
+    "skillId": "6082",
+    "hero": "石长姬",
+    "skillName": "磐长纪",
+    "screenshot": "ssr石长姬.png",
+    "sha256": "bbbb8890d37d007b5fb656aad14f074e6fddd5c64593eb684dc936f6be4d5361",
+    "local": "/assets/skills/capture-bbbb8890d37d007b5fb656aad14f074e6fddd5c64593eb684dc936f6be4d5361.png"
+  },
+  {
+    "skillId": "6083",
+    "hero": "石长姬",
+    "skillName": "永恒回响",
+    "screenshot": "ssr石长姬.png",
+    "sha256": "e5b2ca59bc881fb14e97c0ab9edd9e89aedbd30e04ff3162b557c07549e4cb74",
+    "local": "/assets/skills/capture-e5b2ca59bc881fb14e97c0ab9edd9e89aedbd30e04ff3162b557c07549e4cb74.png"
+  },
+  {
+    "skillId": "2553",
+    "hero": "阎魔",
+    "skillName": "怨魂重压",
+    "screenshot": "ssr阎魔.png",
+    "sha256": "a2b4d871f7e1aa63e284a16bb7d5486fe781152584da73fc56a842cbfe513de2",
+    "local": "/assets/skills/capture-a2b4d871f7e1aa63e284a16bb7d5486fe781152584da73fc56a842cbfe513de2.png"
+  }
+]

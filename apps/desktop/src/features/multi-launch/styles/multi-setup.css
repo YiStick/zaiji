@@ -1,0 +1,151 @@
+/* 多开页顶部按可用宽度并排设置入口，表单保留在独立模态框中。 */
+@layer features {
+  .multi-setup-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--z-space-3);
+  }
+
+  .multi-setup-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    justify-content: stretch;
+    gap: var(--z-space-1) var(--z-space-3);
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 68px;
+    margin: 0;
+    padding: var(--z-space-3) var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    text-align: left;
+  }
+
+  .multi-setup-entry:hover {
+    background: var(--z-bg-hover);
+    border-color: var(--z-brand-primary);
+  }
+
+  .multi-setup-entry:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+
+  .multi-setup-entry-label {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--z-space-1) var(--z-space-2);
+    font-size: var(--z-type-body);
+    line-height: var(--leading-heading);
+  }
+
+  .multi-setup-entry-label > small,
+  .multi-setup-entry-summary {
+    min-width: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .multi-setup-entry-summary {
+    grid-row: 2;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .multi-setup-entry-arrow {
+    grid-area: 1 / 2 / 3;
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-card);
+  }
+
+  .multi-page .multi-panel.multi-setup-dialog {
+    margin: auto;
+    padding: 0;
+    border-radius: var(--z-radius-card);
+  }
+
+  .multi-directory input {
+    text-overflow: ellipsis;
+  }
+
+  .multi-setup-dialog .multi-display-options h3,
+  .multi-setup-dialog .multi-game-defaults h3 {
+    width: 100%;
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+  }
+
+  .multi-option-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-1);
+  }
+
+  .multi-game-defaults {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    margin-top: var(--z-space-4);
+    padding: 14px 16px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-recessed);
+  }
+
+  .multi-game-defaults-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-3) 18px;
+  }
+
+  .multi-setup-dialog .multi-game-defaults-note,
+  .multi-setup-dialog .multi-game-defaults-error {
+    margin: 0;
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-body);
+  }
+
+  .multi-setup-dialog .multi-game-defaults-note {
+    color: var(--z-text-2);
+  }
+
+  .multi-setup-dialog .multi-game-defaults-error {
+    color: var(--z-danger-fg);
+  }
+
+  .multi-setup-dialog .multi-size-lock-feedback {
+    width: 100%;
+    margin: 0;
+    order: 1;
+  }
+
+  .multi-setup-dialog .multi-display-options > span:not(.multi-option-item) {
+    order: 2;
+  }
+
+  .multi-size-lock-feedback[role='alert'],
+  .multi-size-lock-feedback [role='alert'] {
+    color: var(--z-danger-fg);
+  }
+
+  @container page (min-width: 560px) {
+    .multi-setup-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container page (min-width: 1040px) {
+    .multi-setup-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

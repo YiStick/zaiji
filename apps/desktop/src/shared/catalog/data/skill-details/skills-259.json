@@ -1,0 +1,153 @@
+[
+  {
+    "heroId": "338",
+    "awakened": true,
+    "id": "3381",
+    "name": "曜断",
+    "type": "普攻",
+    "icon": "/assets/skills/game-66f6ea58448141de9b0d26c758b6230b68602374ba22311227155d337813a3e7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3381:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3381:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3381:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3381:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3381:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "buff:3381:1": {
+        "description": "每层新月祝福提升20%暴击抵抗，回合结束后，其中1层的效果转换为提升20%伤害。",
+        "name": "新月祝福",
+        "references": []
+      }
+    },
+    "baseDescription": "挥舞月曜之刃攻击敌方目标，造成攻击100%伤害。\n战斗开始时获得5层新月祝福。"
+  },
+  {
+    "heroId": "338",
+    "awakened": true,
+    "id": "3382",
+    "name": "月之奥义",
+    "type": "主动",
+    "icon": "/assets/skills/game-047b7d2cf4da60899e3178f4564e5f0b9fba4b7d71a77802c1f393d92ad28236.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:33821:1",
+          "skill:33822:1",
+          "skill:33823:1",
+          "skill:33824:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:33821:1",
+          "skill:33822:1",
+          "skill:33823:1",
+          "skill:33824:1"
+        ],
+        "upgrade": "解锁『飞流』效果，使月之奥义每次攻击时驱散目标1个增益效果，若无可驱散增益则击退目标行动条5%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:33821:1",
+          "skill:33822:1",
+          "skill:33823:1",
+          "skill:33824:1"
+        ],
+        "upgrade": "解锁『风疾』效果，使月之奥义对生命比例低于50%的目标造成的伤害提升30%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:33821:1",
+          "skill:33822:1",
+          "skill:33823:1",
+          "skill:33824:1"
+        ],
+        "upgrade": "解锁『不动』效果，使月之奥义伤害不会触发目标御魂效果，并使自身获得月之庇护1回合，可抵挡1次控制效果"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:33821:1",
+          "skill:33822:1",
+          "skill:33823:1",
+          "skill:33824:1"
+        ],
+        "upgrade": "冷却回合数减1"
+      }
+    ],
+    "effects": {
+      "buff:3382:1": {
+        "description": "可抵挡1次控制效果。",
+        "name": "月之庇护",
+        "references": []
+      },
+      "official-skill:0:33821": {
+        "name": "侵掠",
+        "description": "使月之奥义攻击生命比例高于50%的目标时忽略其180防御。",
+        "upgrades": {}
+      },
+      "official-skill:1:33822": {
+        "name": "飞流",
+        "description": "使月之奥义每次攻击时驱散目标1个增益效果，若无可驱散增益则击退目标行动条5%。",
+        "upgrades": {}
+      },
+      "official-skill:2:33823": {
+        "name": "风疾",
+        "description": "使月之奥义对生命比例低于50%的目标造成的伤害提升30%。",
+        "upgrades": {}
+      },
+      "official-skill:3:33824": {
+        "name": "不动",
+        "description": "使月之奥义伤害不会触发目标御魂效果，并使自身获得月之庇护1回合，可抵挡1次控制效果和放逐。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "切换月之奥义的招式，并为其附加『侵掠』效果，攻击生命比例高于50%的目标时忽略其180防御。\n随技能强化，可解锁『飞流』、『风疾』和『不动』效果。"
+  }
+]

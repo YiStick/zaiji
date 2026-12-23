@@ -1,0 +1,13 @@
+# 只读取绑定所需的角色身份，不遍历御魂和式神库存。
+[package]
+name = "zaiji-identity-agent"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/YiStick/zaiji"
+[lib]
+# 按开源基线统一使用 v1 命名，运行时由客户端按内容哈希隔离副本，不与旧进程冲突。
+name = "zaiji_identity_agent_v1"
+crate-type = ["cdylib"]
+[dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_LibraryLoader"] }

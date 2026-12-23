@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-262",
+    "question": "以下式神中，身上带有面具的是？",
+    "answer": "鸦天狗",
+    "options": [
+      "鸦天狗",
+      "狸猫",
+      "九命猫",
+      "鲤鱼精"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-263",
+    "question": "以下式神中，身上带有面具的是？",
+    "answer": "般若",
+    "options": [
+      "般若",
+      "青蛙瓷器",
+      "山童",
+      "凤凰火"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-264",
+    "question": "以下式神中，人身鱼尾的是？",
+    "answer": "椒图",
+    "options": [
+      "椒图",
+      "金鱼姬",
+      "丑时之女",
+      "童女"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-265",
+    "question": "以下式神中，人身鱼尾的是？",
+    "answer": "鲤鱼精",
+    "options": [
+      "鲤鱼精",
+      "金鱼姬",
+      "雨女",
+      "河童"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-266",
+    "question": "以下式神中，人身蛇尾的是？",
+    "answer": "清姬",
+    "options": [
+      "清姬",
+      "络新妇",
+      "鲤鱼精",
+      "骨女"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-267",
+    "question": "以下式神中，鱼头人身的是？",
+    "answer": "海坊主",
+    "options": [
+      "海坊主",
+      "鲤鱼精",
+      "金鱼姬",
+      "清姬"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-268",
+    "question": "以下式神中，谁的眼睛最少？",
+    "answer": "独眼小僧",
+    "options": [
+      "独眼小僧",
+      "鬼使黑",
+      "武士之灵",
+      "狸猫"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-269",
+    "question": "以下式神中，谁的眼睛最少？",
+    "answer": "山童",
+    "options": [
+      "山童",
+      "鬼使白",
+      "座敷童子",
+      "巫蛊师"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-270",
+    "question": "以下式神中，谁的眼睛最少？",
+    "answer": "天邪鬼黄",
+    "options": [
+      "天邪鬼黄",
+      "蝴蝶精",
+      "跳跳弟弟",
+      "海坊主"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-271",
+    "question": "以下式神中，手持巨大石锤的是？",
+    "answer": "山童",
+    "options": [
+      "山童",
+      "青蛙瓷器",
+      "帚神",
+      "兵俑"
+    ],
+    "correctIndex": 0
+  }
+]

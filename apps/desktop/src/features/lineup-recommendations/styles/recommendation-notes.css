@@ -1,0 +1,159 @@
+/* 注意事项：详情完整展示，卡片默认两行截断并在悬停或聚焦时以不透明主题气泡浮层呈现全文。 */
+@layer features {
+  .recommendation-notes {
+    position: relative;
+    display: grid;
+    gap: var(--z-space-2);
+    margin-top: var(--z-space-4);
+    padding: var(--z-space-4);
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-inline-start: 3px solid var(--z-brand-primary);
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .recommendation-notes[data-overflowing='true'] {
+    cursor: help;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .recommendation-notes[data-overflowing='true']:is(:hover, :focus-within) {
+    border-color: color-mix(in srgb, var(--z-brand-primary) 52%, var(--z-border-default));
+    background: color-mix(in srgb, var(--z-bg-recessed) 70%, var(--z-bg-surface));
+  }
+
+  .recommendation-notes[data-overflowing='true']:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+
+  .recommendation-notes-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+
+  .recommendation-notes h3,
+  .recommendation-notes h4 {
+    margin: 0;
+    font-size: var(--z-type-body);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
+  .recommendation-notes[data-level='3'] h3 {
+    font-size: var(--z-type-card);
+  }
+
+  .recommendation-notes-hint {
+    flex: 0 0 auto;
+    font-size: var(--z-type-badge);
+    line-height: var(--leading-meta);
+    color: var(--z-text-2);
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+
+  .recommendation-notes[data-overflowing='true']:is(:hover, :focus-within)
+    .recommendation-notes-hint {
+    color: var(--z-brand-primary);
+  }
+
+  .recommendation-notes p {
+    margin: 0;
+    font-size: var(--z-type-body);
+    line-height: var(--leading-body);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .recommendation-notes[data-clamped='true'] .recommendation-notes-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--notes-clamp-lines, 2);
+    overflow: hidden;
+  }
+
+  /* 气泡浮层默认不占位，悬停或键盘聚焦时浮于卡片上方/下方，内部支持滚动且不改变文档流高度。 */
+  .recommendation-notes-popover {
+    position: absolute;
+    inset-inline: 0;
+    z-index: var(--z-idx-sticky);
+    display: none;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    padding: var(--z-space-3) var(--z-space-4);
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid color-mix(in srgb, var(--z-brand-primary) 48%, var(--z-border-default));
+    border-inline-start: 3px solid var(--z-brand-primary);
+    border-radius: var(--z-radius-card);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--z-brand-primary) 20%, transparent);
+    cursor: default;
+  }
+
+  .recommendation-notes-popover[data-placement='bottom'] {
+    top: calc(100% + 8px);
+  }
+
+  .recommendation-notes-popover[data-placement='top'] {
+    bottom: calc(100% + 8px);
+  }
+
+  /* 透明悬停桥接区，确保鼠标从摘要平滑移入浮层滚动或复制全文时不闪退。 */
+  .recommendation-notes-popover::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 10px;
+  }
+
+  .recommendation-notes-popover[data-placement='bottom']::before {
+    bottom: 100%;
+  }
+
+  .recommendation-notes-popover[data-placement='top']::before {
+    top: 100%;
+  }
+
+  .recommendation-notes[data-overflowing='true']:is(:hover, :focus-within)
+    .recommendation-notes-popover {
+    display: flex;
+    animation: recommendation-notes-popover-in 0.14s ease;
+  }
+
+  .recommendation-notes-popover-title {
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    line-height: var(--leading-meta);
+  }
+
+  .recommendation-notes-popover-body {
+    max-height: 220px;
+    overflow-y: auto;
+    padding-inline-end: var(--z-space-1);
+  }
+
+  @keyframes recommendation-notes-popover-in {
+    from {
+      opacity: 0;
+      transform: translateY(-3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .recommendation-notes[data-overflowing='true']:is(:hover, :focus-within)
+      .recommendation-notes-popover {
+      animation: none;
+    }
+  }
+}

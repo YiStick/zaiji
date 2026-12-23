@@ -1,0 +1,159 @@
+/* 库存推荐直出合成顺序的列表、步骤卡片外壳与顶部次数区样式。 */
+@layer features {
+  .synthesis-plan-overview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--z-space-2) var(--z-space-4);
+    margin-bottom: var(--z-space-3);
+  }
+
+  .synthesis-plan-overview .section-heading {
+    margin-bottom: 0;
+  }
+
+  .synthesis-step-list {
+    display: grid;
+    gap: var(--z-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .synthesis-step-card {
+    display: grid;
+    gap: var(--z-space-2);
+    min-width: 0;
+    padding: var(--z-space-3) var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+
+  .synthesis-step-card[data-first='true'] {
+    border-inline-start: 3px solid var(--z-brand-primary);
+    background: linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--z-brand-soft-bg) 42%, var(--z-bg-surface)),
+      var(--z-bg-surface) 86%
+    );
+  }
+
+  .synthesis-step-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--z-space-2) var(--z-space-4);
+  }
+
+  .synthesis-step-identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+
+  .synthesis-step-order {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--z-space-2);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .synthesis-step-card[data-first='true'] .synthesis-step-order {
+    background: linear-gradient(110deg, var(--z-brand-btn-bg), var(--z-brand-btn-active));
+    color: var(--z-text-on-brand);
+  }
+
+  .synthesis-step-first-tag {
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+
+  .synthesis-step-purpose-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+
+  .synthesis-step-times {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    text-align: end;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .synthesis-step-times-main {
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+  }
+
+  .synthesis-step-times-main strong {
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-section);
+    line-height: 1.1;
+  }
+
+  .synthesis-step-times-sub {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .synthesis-step-body {
+    display: grid;
+    grid-template-columns: minmax(0, auto) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--z-space-2) var(--z-space-3);
+    min-width: 0;
+  }
+
+  .synthesis-step-recipe {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .synthesis-step-flow-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--z-text-2);
+    font-size: var(--z-type-body);
+    font-weight: 600;
+    user-select: none;
+  }
+
+  @container page (max-width: 899px) {
+    .synthesis-step-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .synthesis-step-flow-arrow {
+      display: none;
+    }
+  }
+
+  @container page (max-width: 480px) {
+    .synthesis-step-card {
+      padding: var(--z-space-3);
+    }
+  }
+}

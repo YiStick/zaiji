@@ -1,0 +1,102 @@
+[
+  {
+    "heroId": "373",
+    "awakened": true,
+    "id": "3731",
+    "name": "赤子",
+    "type": "普攻",
+    "icon": "/assets/skills/game-f1e49a75ece3d7fd0c9993a9fdeec0fd46592597fd1f3cc8a7a02bc353ccb2eb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3731:1"
+        ],
+        "upgrade": "伤害增加至125%，且有50%概率额外获得1层共舞"
+      }
+    ],
+    "effects": {
+      "buff:3731:1": {
+        "description": "上限7层，每层增加自身10%行动条。",
+        "name": "共舞",
+        "references": []
+      }
+    },
+    "baseDescription": "释放1只蝙蝠对敌方目标进行撕咬，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "373",
+    "awakened": true,
+    "id": "3732",
+    "name": "夜之邀约",
+    "type": "被动",
+    "icon": "/assets/skills/game-6c5565a4cbc09c75bf79df03d3b420a263d4098ce57a96926c56f3fbbaef5d50.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3732:1",
+          "tips:17:1",
+          "tips:3732:1",
+          "tips:15:1",
+          "tips:18:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:3732:1": {
+        "description": "上限7层，每层增加自身10%行动条。",
+        "name": "共舞",
+        "references": []
+      },
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "tips:3732:1": {
+        "description": "使召唤位的召唤物视为暂时离场，并使其无法动作、行动条锁定、失去所有技能且无法获得印记和状态。该效果对怪物无效。",
+        "name": "夜幕",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:18:1": {
+        "description": "伤害类型的一种，无视防御，不会暴击。",
+        "name": "真实伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "为了夜刀神的晚宴而落下的永夜之幕。造成伤害时，附带15%吸血。\n每派出1只蝙蝠，自身获得1层共舞。累计获得7层时，若未处于无法动作，消耗当前层数，使敌方召唤物位召唤物进入夜幕，维持2回合；\n若敌方召唤物位无召唤物，则对生命最低的敌方目标造成3段攻击77%的真实伤害。"
+  }
+]

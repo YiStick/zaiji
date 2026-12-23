@@ -1,0 +1,56 @@
+/* 数据档案页保留短页头和紧凑空状态，主要操作始终出现在页头。 */
+@layer features {
+  .archive-page > .page-heading {
+    align-items: center;
+  }
+
+  .archive-page .page-heading-actions {
+    flex: 0 0 auto;
+  }
+
+  .archive-detect {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .archive-empty {
+    padding: var(--panel-padding);
+    color: var(--z-text-2);
+  }
+
+  .archive-empty h2 {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-section);
+  }
+
+  .archive-empty p {
+    margin: var(--z-space-1) 0 0;
+    font-size: var(--z-type-help);
+  }
+
+  .profile-more-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+
+  .profile-more-actions button {
+    min-height: var(--control-compact-min-height);
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-control);
+  }
+
+  @media (max-height: 650px) {
+    .content.page-frame.archive-page {
+      --page-gap: var(--z-space-3);
+      padding-block: var(--z-space-4);
+    }
+
+    .archive-page > .page-heading {
+      gap: var(--z-space-2) var(--z-space-3);
+      padding-block: var(--z-space-3);
+    }
+  }
+}

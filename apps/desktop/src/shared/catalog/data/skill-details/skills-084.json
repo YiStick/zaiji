@@ -1,0 +1,144 @@
+[
+  {
+    "heroId": "252",
+    "awakened": false,
+    "id": "2523",
+    "name": "凤凰业火",
+    "type": "主动",
+    "icon": "/assets/skills/capture-ddacd82966f8ebb965e157c02cadfe784c06776cbdc648e59b4fb5d13f825293.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至104%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至109%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至114%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至119%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "释放凤凰业火攻击敌方全体，造成攻击99%伤害，若暴击，有25%概率获得新的回合。"
+  },
+  {
+    "heroId": "252",
+    "awakened": true,
+    "id": "2521",
+    "name": "凤火",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-c1a84ad0020fe1fbaefc03c56b7e40d3af3328b9f6583e6c535c3474e0ddd954.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      }
+    },
+    "baseDescription": "以妖力凝成凤火弹射向敌方目标，造成攻击100%伤害，有50%基础概率偷取10%暴击，持续2回合。"
+  },
+  {
+    "heroId": "252",
+    "awakened": true,
+    "id": "2523",
+    "name": "凤凰业火",
+    "type": "主动",
+    "icon": "/assets/skills/capture-ddacd82966f8ebb965e157c02cadfe784c06776cbdc648e59b4fb5d13f825293.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至104%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至109%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至114%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至119%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "释放凤凰业火攻击敌方全体，造成攻击99%伤害，若暴击，有25%概率获得新的回合。"
+  }
+]

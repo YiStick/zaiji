@@ -1,0 +1,122 @@
+[
+  {
+    "heroId": "396",
+    "awakened": true,
+    "id": "3961",
+    "name": "蚀骸",
+    "type": "普攻",
+    "icon": "/assets/skills/game-5d13b557390963bf31e694a03a7e3ecb4c675e222d82b103ae7acb28c26d1f5d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至53%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至56%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至59%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至62%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "驱使妖鬼现身，攻击敌方目标2次，每次造成攻击50%的伤害。"
+  },
+  {
+    "heroId": "396",
+    "awakened": true,
+    "id": "3962",
+    "name": "骨锁拥魂",
+    "type": "主动",
+    "icon": "/assets/skills/game-4876e7614d088ba05822a8727504892cbbc0d59045d86b965332ca813f3bf1a0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3961:1",
+          "buff:3962:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3961:1",
+          "buff:3962:1"
+        ],
+        "upgrade": "每层魂网使自身获得20%减伤"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3961:1",
+          "buff:3962:1"
+        ],
+        "upgrade": "失魂强制普攻的基础概率提升至80%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3961:1",
+          "buff:3962:1"
+        ],
+        "upgrade": "每层魂网减伤效果提升至30%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3961:1",
+          "buff:3962:1"
+        ],
+        "upgrade": "施放时自身获得3层魂网"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3961:1": {
+        "description": "上限3层，保持失魂效果并免疫控制，修罗鬼童丸回合结束或受到控制效果时减少1层。",
+        "name": "魂网",
+        "references": []
+      },
+      "buff:3962:1": {
+        "description": "回合开始时，有60%基础概率优先强制普攻随机友方目标，对怪物无效。（最多1名敌方目标可附加此效果）",
+        "name": "失魂",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。狩猎陷阱开启，猎人于罗网之外观望。敌方技能将优先选择修罗鬼童丸以外的目标，自身拥有魂网时失去该效果。\n【施放】对敌方目标附加失魂，自身获得2层魂网。施放时若自身未带有魂网，自身增加40%行动条。"
+  }
+]

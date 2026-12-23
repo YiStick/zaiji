@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "254",
+    "hero": "妖狐",
+    "skillId": "2541",
+    "skillName": "风刃",
+    "screenshot": "sr/sr妖狐.png",
+    "slot": 1,
+    "sha256": "66c7c837aa5d6af3353516c409499f442b831d8927110af89ac4c2cef398124d",
+    "local": "/assets/skills/capture-66c7c837aa5d6af3353516c409499f442b831d8927110af89ac4c2cef398124d.png"
+  },
+  {
+    "heroId": "254",
+    "hero": "妖狐",
+    "skillId": "2542",
+    "skillName": "聚气",
+    "screenshot": "sr/sr妖狐.png",
+    "slot": 2,
+    "sha256": "30fd9394d3f081c39f24ce09a4c85ac2789db65205972a96421abf75ff6c8357",
+    "local": "/assets/skills/capture-30fd9394d3f081c39f24ce09a4c85ac2789db65205972a96421abf75ff6c8357.png"
+  },
+  {
+    "heroId": "254",
+    "hero": "妖狐",
+    "skillId": "2543",
+    "skillName": "狂风刃卷",
+    "screenshot": "sr/sr妖狐.png",
+    "slot": 3,
+    "sha256": "a6683ff46831ed94860ed76d48a0dcbec1473a8ba3c7ab2a801a96b6e515a643",
+    "local": "/assets/skills/capture-a6683ff46831ed94860ed76d48a0dcbec1473a8ba3c7ab2a801a96b6e515a643.png"
+  },
+  {
+    "heroId": "256",
+    "hero": "妖琴师",
+    "skillId": "2561",
+    "skillName": "惊弦",
+    "screenshot": "sr/sr妖琴师.png",
+    "slot": 1,
+    "sha256": "af9d089eefe25210e3024c0534e50a614a6e7a0882bab2ea8de49e9ee349e01c",
+    "local": "/assets/skills/capture-af9d089eefe25210e3024c0534e50a614a6e7a0882bab2ea8de49e9ee349e01c.png"
+  },
+  {
+    "heroId": "256",
+    "hero": "妖琴师",
+    "skillId": "2562",
+    "skillName": "余音",
+    "screenshot": "sr/sr妖琴师.png",
+    "slot": 2,
+    "sha256": "62200750accbc2898dc1feb37072dbf104610a0c9d1341fad1cf70322d4bc354",
+    "local": "/assets/skills/capture-62200750accbc2898dc1feb37072dbf104610a0c9d1341fad1cf70322d4bc354.png"
+  },
+  {
+    "heroId": "256",
+    "hero": "妖琴师",
+    "skillId": "2563",
+    "skillName": "疯魔琴心",
+    "screenshot": "sr/sr妖琴师.png",
+    "slot": 3,
+    "sha256": "607fd3949e765bd908ba50898a8fa327db1c97233466e0ad7f731bb4f92b1ade",
+    "local": "/assets/skills/capture-607fd3949e765bd908ba50898a8fa327db1c97233466e0ad7f731bb4f92b1ade.png"
+  },
+  {
+    "heroId": "262",
+    "hero": "姑获鸟",
+    "skillId": "2621",
+    "skillName": "伞剑",
+    "screenshot": "sr/sr姑获鸟.png",
+    "slot": 1,
+    "sha256": "5c5d03465d3a786d9ca35f7d2c5b11e35a98f0358bda4ba6a71a3c120beb3968",
+    "local": "/assets/skills/capture-5c5d03465d3a786d9ca35f7d2c5b11e35a98f0358bda4ba6a71a3c120beb3968.png"
+  },
+  {
+    "heroId": "262",
+    "hero": "姑获鸟",
+    "skillId": "2622",
+    "skillName": "协战",
+    "screenshot": "sr/sr姑获鸟.png",
+    "slot": 2,
+    "sha256": "908cecc5db169d66fcf937ac17899b20be4426c9535ddd191cab3683354971c9",
+    "local": "/assets/skills/capture-908cecc5db169d66fcf937ac17899b20be4426c9535ddd191cab3683354971c9.png"
+  },
+  {
+    "heroId": "262",
+    "hero": "姑获鸟",
+    "skillId": "2623",
+    "skillName": "天翔鹤斩",
+    "screenshot": "sr/sr姑获鸟.png",
+    "slot": 3,
+    "sha256": "4ee908e900e308449955a31b8d7c10bebcd12154d0aa0a85a00170d4ff30bc11",
+    "local": "/assets/skills/capture-4ee908e900e308449955a31b8d7c10bebcd12154d0aa0a85a00170d4ff30bc11.png"
+  },
+  {
+    "heroId": "215",
+    "hero": "孟婆",
+    "skillId": "2151",
+    "skillName": "药汤",
+    "screenshot": "sr/sr孟婆.png",
+    "slot": 1,
+    "sha256": "296ddf7fc3b444a4cf609c2eea5c3b3e045dc5d65ff069c979772d327de10cb5",
+    "local": "/assets/skills/capture-296ddf7fc3b444a4cf609c2eea5c3b3e045dc5d65ff069c979772d327de10cb5.png"
+  },
+  {
+    "heroId": "215",
+    "hero": "孟婆",
+    "skillId": "2153",
+    "skillName": "天降之物",
+    "screenshot": "sr/sr孟婆.png",
+    "slot": 2,
+    "sha256": "a98e44f1aadb5b6fe7c8c905ff0e0be226b0a0fd99e71b0d3667754cc9a9cc58",
+    "local": "/assets/skills/capture-a98e44f1aadb5b6fe7c8c905ff0e0be226b0a0fd99e71b0d3667754cc9a9cc58.png"
+  },
+  {
+    "heroId": "215",
+    "hero": "孟婆",
+    "skillId": "2152",
+    "skillName": "汤盆冲撞",
+    "screenshot": "sr/sr孟婆.png",
+    "slot": 3,
+    "sha256": "2307c6bd2aa8fe5393c3fca93dca6c8a6347d0b3299b3c9a5ac2bbb9e4bbc687",
+    "local": "/assets/skills/capture-2307c6bd2aa8fe5393c3fca93dca6c8a6347d0b3299b3c9a5ac2bbb9e4bbc687.png"
+  },
+  {
+    "heroId": "290",
+    "hero": "小松丸",
+    "skillId": "2901",
+    "skillName": "松果一击",
+    "screenshot": "sr/sr小松丸.png",
+    "slot": 1,
+    "sha256": "7fb926c6436c0e444174cc361b1a5b61701c67d16286e2549de549c4be3c3658",
+    "local": "/assets/skills/capture-7fb926c6436c0e444174cc361b1a5b61701c67d16286e2549de549c4be3c3658.png"
+  },
+  {
+    "heroId": "290",
+    "hero": "小松丸",
+    "skillId": "2902",
+    "skillName": "胆怯",
+    "screenshot": "sr/sr小松丸.png",
+    "slot": 2,
+    "sha256": "3793b3eab4e05e6c4a111f4d48ece8cf40ab1f96c4f980aed0954b550b8ffd27",
+    "local": "/assets/skills/capture-3793b3eab4e05e6c4a111f4d48ece8cf40ab1f96c4f980aed0954b550b8ffd27.png"
+  },
+  {
+    "heroId": "290",
+    "hero": "小松丸",
+    "skillId": "2903",
+    "skillName": "怒气",
+    "screenshot": "sr/sr小松丸.png",
+    "slot": 3,
+    "sha256": "1c52a6e65e011996398e2515a071bb0bee52e32cdbc391dc01602f5adc535b5a",
+    "local": "/assets/skills/capture-1c52a6e65e011996398e2515a071bb0bee52e32cdbc391dc01602f5adc535b5a.png"
+  },
+  {
+    "heroId": "371",
+    "hero": "川猿",
+    "skillId": "3711",
+    "skillName": "花纸散",
+    "screenshot": "sr/sr川猿.png",
+    "slot": 1,
+    "sha256": "a8c710ac332948aec30d273d5cf1dff5a64131659972391467ef42e1e121c4af",
+    "local": "/assets/skills/capture-a8c710ac332948aec30d273d5cf1dff5a64131659972391467ef42e1e121c4af.png"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "heroId": "553",
+    "skillId": "5531",
+    "skillName": "火拳",
+    "page": "https://www.9game.cn/yys/8632387.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20230822/3/3/9041164622cfd54cbbe509954912e263.jpg",
+    "sha256": "9861b82a7c59652ae763ab39c7b2cd44df62e74b4f20f1084495486dd0fb1350",
+    "local": "/assets/skills/game-9861b82a7c59652ae763ab39c7b2cd44df62e74b4f20f1084495486dd0fb1350.png",
+    "indexHash": "d710be4de7a24f5b49d09314e85d666f",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "553",
+    "skillId": "5533",
+    "skillName": "焰力千钧",
+    "page": "https://www.9game.cn/yys/8632387.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20230822/15/15/493f76705b43a47266258dd8c8fec0ea.jpg",
+    "sha256": "d1116c6c885b3ed19d4c6bb1b7aca0d292554af9fe52ac7ed7af3d38e36dd1ee",
+    "local": "/assets/skills/game-d1116c6c885b3ed19d4c6bb1b7aca0d292554af9fe52ac7ed7af3d38e36dd1ee.png",
+    "indexHash": "80cb70b1f70c1f4d7de37ab5979a1e27",
+    "package": "icon2.wpk"
+  }
+]

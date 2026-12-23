@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "206",
+    "hero": "鲤鱼精",
+    "skillId": "2062",
+    "skillName": "泡泡之盾",
+    "screenshot": "r/r鲤鱼精.png",
+    "slot": 2,
+    "sha256": "ef5ad3f3f287cebcf3a2127cd9aa9e6d44a690a20de5c5843b906674ee04aec0",
+    "local": "/assets/skills/capture-ef5ad3f3f287cebcf3a2127cd9aa9e6d44a690a20de5c5843b906674ee04aec0.png"
+  },
+  {
+    "heroId": "206",
+    "hero": "鲤鱼精",
+    "skillId": "2063",
+    "skillName": "泡泡之牢",
+    "screenshot": "r/r鲤鱼精.png",
+    "slot": 3,
+    "sha256": "61e5a6d6206fe490bbf3b91cb56766ce3f6488fda44ab2504240062633ae192f",
+    "local": "/assets/skills/capture-61e5a6d6206fe490bbf3b91cb56766ce3f6488fda44ab2504240062633ae192f.png"
+  },
+  {
+    "heroId": "218",
+    "hero": "鸦天狗",
+    "skillId": "2181",
+    "skillName": "正义之刺",
+    "screenshot": "r/r鸦天狗.png",
+    "slot": 1,
+    "sha256": "5190fe68f74a059b50a73c49a72fab67484beca68433e8cd6f027edd2b10f4e9",
+    "local": "/assets/skills/capture-5190fe68f74a059b50a73c49a72fab67484beca68433e8cd6f027edd2b10f4e9.png"
+  },
+  {
+    "heroId": "218",
+    "hero": "鸦天狗",
+    "skillId": "2183",
+    "skillName": "群鸦乱舞",
+    "screenshot": "r/r鸦天狗.png",
+    "slot": 2,
+    "sha256": "3d5a71acede1e6c03a68a9f0f95e9ebb178767143e61048cd8d2bfd6d8148084",
+    "local": "/assets/skills/capture-3d5a71acede1e6c03a68a9f0f95e9ebb178767143e61048cd8d2bfd6d8148084.png"
+  },
+  {
+    "heroId": "218",
+    "hero": "鸦天狗",
+    "skillId": "2182",
+    "skillName": "羽清",
+    "screenshot": "r/r鸦天狗.png",
+    "slot": 3,
+    "sha256": "40a06439988bc5029d277eba19a5f90a99e85259788c2197dc1f8e3c88ffbd7f",
+    "local": "/assets/skills/capture-40a06439988bc5029d277eba19a5f90a99e85259788c2197dc1f8e3c88ffbd7f.png"
+  },
+  {
+    "heroId": "403",
+    "hero": "唐纸伞妖",
+    "skillId": "4031",
+    "skillName": "我顶！",
+    "screenshot": "n/n唐纸伞妖.png",
+    "slot": 1,
+    "sha256": "325e8dcdccfc828759faa859a14c16eef2f6dfd9826b493eb4e7db6cf19beb7f",
+    "local": "/assets/skills/capture-325e8dcdccfc828759faa859a14c16eef2f6dfd9826b493eb4e7db6cf19beb7f.png"
+  },
+  {
+    "heroId": "403",
+    "hero": "唐纸伞妖",
+    "skillId": "4032",
+    "skillName": "天旋地转",
+    "screenshot": "n/n唐纸伞妖.png",
+    "slot": 2,
+    "sha256": "3cd46b322717b74d1c5d3208bab9847764d58f78aa3abbb5b4d416acd6c63b5e",
+    "local": "/assets/skills/capture-3cd46b322717b74d1c5d3208bab9847764d58f78aa3abbb5b4d416acd6c63b5e.png"
+  },
+  {
+    "heroId": "404",
+    "hero": "天邪鬼绿",
+    "skillId": "4041",
+    "skillName": "我打",
+    "screenshot": "n/n天邪鬼绿.png",
+    "slot": 1,
+    "sha256": "d2b7451dac32a22148160faff5c076fe31cf5185d924b1235080aba32e715b38",
+    "local": "/assets/skills/capture-d2b7451dac32a22148160faff5c076fe31cf5185d924b1235080aba32e715b38.png"
+  },
+  {
+    "heroId": "404",
+    "hero": "天邪鬼绿",
+    "skillId": "4042",
+    "skillName": "我打打打",
+    "screenshot": "n/n天邪鬼绿.png",
+    "slot": 2,
+    "sha256": "93b72f8ba1d9df2ba009c699bc95fb8805ea331048bc35db059924dd4b1ea995",
+    "local": "/assets/skills/capture-93b72f8ba1d9df2ba009c699bc95fb8805ea331048bc35db059924dd4b1ea995.png"
+  },
+  {
+    "heroId": "405",
+    "hero": "天邪鬼赤",
+    "skillId": "4051",
+    "skillName": "肉弹战车",
+    "screenshot": "n/n天邪鬼赤.png",
+    "slot": 1,
+    "sha256": "bfeada6b6e777dd4fe1241fd688a1e8a6c251b9abc016f9d20aa63ce76e8af86",
+    "local": "/assets/skills/capture-bfeada6b6e777dd4fe1241fd688a1e8a6c251b9abc016f9d20aa63ce76e8af86.png"
+  },
+  {
+    "heroId": "405",
+    "hero": "天邪鬼赤",
+    "skillId": "4052",
+    "skillName": "挑衅",
+    "screenshot": "n/n天邪鬼赤.png",
+    "slot": 2,
+    "sha256": "326eaddf3651e291561a7e98128f392263bec492937b673fee8424cee1ec7723",
+    "local": "/assets/skills/capture-326eaddf3651e291561a7e98128f392263bec492937b673fee8424cee1ec7723.png"
+  },
+  {
+    "heroId": "407",
+    "hero": "天邪鬼青",
+    "skillId": "4071",
+    "skillName": "乱打",
+    "screenshot": "n/n天邪鬼青.png",
+    "slot": 1,
+    "sha256": "c24ce729d11a11960f1ef2a2012d33e319b7b9608c3a5f3609ae499647fa9f3f",
+    "local": "/assets/skills/capture-c24ce729d11a11960f1ef2a2012d33e319b7b9608c3a5f3609ae499647fa9f3f.png"
+  },
+  {
+    "heroId": "407",
+    "hero": "天邪鬼青",
+    "skillId": "4072",
+    "skillName": "低吟",
+    "screenshot": "n/n天邪鬼青.png",
+    "slot": 2,
+    "sha256": "bbb0754c989913a469d83187921e7fc75fe768d41f73e059a83b3cbc7fd07610",
+    "local": "/assets/skills/capture-bbb0754c989913a469d83187921e7fc75fe768d41f73e059a83b3cbc7fd07610.png"
+  },
+  {
+    "heroId": "406",
+    "hero": "天邪鬼黄",
+    "skillId": "4061",
+    "skillName": "咚咚",
+    "screenshot": "n/n天邪鬼黄.png",
+    "slot": 1,
+    "sha256": "aba1e14ff414b33bf69d2564e5fda20a09b87968b18ccb15b775a74fe72ee046",
+    "local": "/assets/skills/capture-aba1e14ff414b33bf69d2564e5fda20a09b87968b18ccb15b775a74fe72ee046.png"
+  },
+  {
+    "heroId": "406",
+    "hero": "天邪鬼黄",
+    "skillId": "4062",
+    "skillName": "锵锵锵",
+    "screenshot": "n/n天邪鬼黄.png",
+    "slot": 2,
+    "sha256": "f04b03b9dd44d5c02beaf2e0de45db4560a65a1c629b32cd97ec2356647b3651",
+    "local": "/assets/skills/capture-f04b03b9dd44d5c02beaf2e0de45db4560a65a1c629b32cd97ec2356647b3651.png"
+  },
+  {
+    "heroId": "401",
+    "hero": "寄生魂",
+    "skillId": "4011",
+    "skillName": "投火",
+    "screenshot": "n/n寄生魂.png",
+    "slot": 1,
+    "sha256": "90a21d001f4e692a9e18706b38f2c2d4e38ab22eba7f46599ef9ef6a4fc5fe36",
+    "local": "/assets/skills/capture-90a21d001f4e692a9e18706b38f2c2d4e38ab22eba7f46599ef9ef6a4fc5fe36.png"
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "3542",
+    "hero": "待宵姑获鸟",
+    "skillName": "墨影",
+    "screenshot": "sp姑获鸟.png",
+    "indexHash": "191c0d9f79f0cacbb1ff942f44e20538",
+    "package": "icon2.wpk",
+    "sha256": "20e49fbdbdba60e086b2697955949850572fa4d6a18ee0a130066fb8fae6ca19",
+    "local": "/assets/skills/game-20e49fbdbdba60e086b2697955949850572fa4d6a18ee0a130066fb8fae6ca19.png"
+  },
+  {
+    "skillId": "3543",
+    "hero": "待宵姑获鸟",
+    "skillName": "墨影剑光",
+    "screenshot": "sp姑获鸟.png",
+    "indexHash": "9a8c77a132bbafe1a35519b1860a2585",
+    "package": "icon2.wpk",
+    "sha256": "c25e9f47a16a08ee284f7eee51c5bd4ba1c741d11bbcf6a980c354833e93abe5",
+    "local": "/assets/skills/game-c25e9f47a16a08ee284f7eee51c5bd4ba1c741d11bbcf6a980c354833e93abe5.png"
+  },
+  {
+    "skillId": "5511",
+    "hero": "寻森小鹿男",
+    "skillName": "林间息",
+    "screenshot": "sp小鹿男.png",
+    "indexHash": "3fedbcb74488064f44e1d9b68bc35d13",
+    "package": "icon2.wpk",
+    "sha256": "856ef5fe6f129c80533cee4e1e93c00c442ae987cca3a3262d82be23fb34dcd6",
+    "local": "/assets/skills/game-856ef5fe6f129c80533cee4e1e93c00c442ae987cca3a3262d82be23fb34dcd6.png"
+  },
+  {
+    "skillId": "5512",
+    "hero": "寻森小鹿男",
+    "skillName": "寻鹿迹",
+    "screenshot": "sp小鹿男.png",
+    "indexHash": "0665ae029257f77e81414dc48a5ef079",
+    "package": "icon2.wpk",
+    "sha256": "05e3139ee3c4ac9a56488be96396ed12521e11fb7ff6446ced291ac9cec10da0",
+    "local": "/assets/skills/game-05e3139ee3c4ac9a56488be96396ed12521e11fb7ff6446ced291ac9cec10da0.png"
+  },
+  {
+    "skillId": "5513",
+    "hero": "寻森小鹿男",
+    "skillName": "森之契",
+    "screenshot": "sp小鹿男.png",
+    "indexHash": "9acb60ea73c7ea8a981840234d0c818f",
+    "package": "icon2.wpk",
+    "sha256": "dac0d6dfaffba43e5085f3d57dc6106c23edf621d032eb0b11c16b8153915eb2",
+    "local": "/assets/skills/game-dac0d6dfaffba43e5085f3d57dc6106c23edf621d032eb0b11c16b8153915eb2.png"
+  },
+  {
+    "skillId": "3771",
+    "hero": "梦寻山兔",
+    "skillName": "忍兔飞踢！",
+    "screenshot": "sp山兔.png",
+    "indexHash": "26b58b1a330cc7c65324ed1dbe69f619",
+    "package": "icon2.wpk",
+    "sha256": "277ba057259d1b07975fc133fcfb2cdc30c94852e61be318091c8a3f8bbeb7c9",
+    "local": "/assets/skills/game-277ba057259d1b07975fc133fcfb2cdc30c94852e61be318091c8a3f8bbeb7c9.png"
+  },
+  {
+    "skillId": "3772",
+    "hero": "梦寻山兔",
+    "skillName": "梦心迷兔阵！",
+    "screenshot": "sp山兔.png",
+    "indexHash": "34331f56ee0605bf1b82af980c88ba56",
+    "package": "icon2.wpk",
+    "sha256": "2db06910a84271e7d48a4ad8bf0d4a7c508455bd23ea095d2080d1116ad162c1",
+    "local": "/assets/skills/game-2db06910a84271e7d48a4ad8bf0d4a7c508455bd23ea095d2080d1116ad162c1.png"
+  },
+  {
+    "skillId": "3773",
+    "hero": "梦寻山兔",
+    "skillName": "狩梦之乱舞！",
+    "screenshot": "sp山兔.png",
+    "indexHash": "901971e32fb2a221e9fb681196bcc62e",
+    "package": "icon2.wpk",
+    "sha256": "386dd6557be6d2a3f539745f3b41551795ce957c85e93f33d2efad3179af4c6d",
+    "local": "/assets/skills/game-386dd6557be6d2a3f539745f3b41551795ce957c85e93f33d2efad3179af4c6d.png"
+  },
+  {
+    "skillId": "3571",
+    "hero": "初翎山风",
+    "skillName": "疾",
+    "screenshot": "sp山风.png",
+    "indexHash": "b9a5dd4aa4ea7ffe6682c6fa4d6c3105",
+    "package": "icon2.wpk",
+    "sha256": "2f40abeab866759bb5cf579f8b965df0c113032023b6a407f4a251b34828f33e",
+    "local": "/assets/skills/game-2f40abeab866759bb5cf579f8b965df0c113032023b6a407f4a251b34828f33e.png"
+  },
+  {
+    "skillId": "3572",
+    "hero": "初翎山风",
+    "skillName": "令",
+    "screenshot": "sp山风.png",
+    "indexHash": "cf52be05cb2ccb35bb488271647baf28",
+    "package": "icon2.wpk",
+    "sha256": "74579eccdc25633b2bd2f52a7e1f4e152f963506990b7611198c6b3ece1361c8",
+    "local": "/assets/skills/game-74579eccdc25633b2bd2f52a7e1f4e152f963506990b7611198c6b3ece1361c8.png"
+  },
+  {
+    "skillId": "3573",
+    "hero": "初翎山风",
+    "skillName": "岚",
+    "screenshot": "sp山风.png",
+    "indexHash": "85c60f2995a96af75ebbf57023fce0d9",
+    "package": "icon2.wpk",
+    "sha256": "c4c4c632c50b6494935b5f8a4d256c5b82d938a50bca19c7565e8f9b38843fa5",
+    "local": "/assets/skills/game-c4c4c632c50b6494935b5f8a4d256c5b82d938a50bca19c7565e8f9b38843fa5.png"
+  },
+  {
+    "skillId": "5651",
+    "hero": "福悦座敷童子",
+    "skillName": "达摩出击",
+    "screenshot": "sp座敷童子.png",
+    "indexHash": "857ae50cc0636cfa6ddd2b78f4993746",
+    "package": "icon2.wpk",
+    "sha256": "76dd65865416519425cb392fc7b7438729c827deaddabff8d9bc75284613da23",
+    "local": "/assets/skills/game-76dd65865416519425cb392fc7b7438729c827deaddabff8d9bc75284613da23.png"
+  },
+  {
+    "skillId": "5652",
+    "hero": "福悦座敷童子",
+    "skillName": "福运积存",
+    "screenshot": "sp座敷童子.png",
+    "indexHash": "b34aed253019b2e79735f368728f40d7",
+    "package": "icon2.wpk",
+    "sha256": "f56e83ae09a97dab33237adba898b6c3cc0b75a8e798beeade339d67ac67462b",
+    "local": "/assets/skills/game-f56e83ae09a97dab33237adba898b6c3cc0b75a8e798beeade339d67ac67462b.png"
+  },
+  {
+    "skillId": "5653",
+    "hero": "福悦座敷童子",
+    "skillName": "魂火除厄",
+    "screenshot": "sp座敷童子.png",
+    "indexHash": "313b496159bb37d50cdb84bd793bdde2",
+    "package": "icon2.wpk",
+    "sha256": "4c8ade16b48c7bdf2c60fe1e9636e19704753daf03b0f375cab1eda29f0cba28",
+    "local": "/assets/skills/game-4c8ade16b48c7bdf2c60fe1e9636e19704753daf03b0f375cab1eda29f0cba28.png"
+  },
+  {
+    "skillId": "3581",
+    "hero": "夜溟彼岸花",
+    "skillName": "落溟",
+    "screenshot": "sp彼岸花.png",
+    "indexHash": "ff8606466c50ef4af69e4ad101bda4f0",
+    "package": "icon2.wpk",
+    "sha256": "cbad18e6448b225cbd9cb37103ec57d35f989da05be57b941ac87d0ebde9d53b",
+    "local": "/assets/skills/game-cbad18e6448b225cbd9cb37103ec57d35f989da05be57b941ac87d0ebde9d53b.png"
+  },
+  {
+    "skillId": "3582",
+    "hero": "夜溟彼岸花",
+    "skillName": "赤色凋零",
+    "screenshot": "sp彼岸花.png",
+    "indexHash": "2c974518844f50551a7515d8fbefb9ab",
+    "package": "icon2.wpk",
+    "sha256": "a8349db36228a21ddd7bc034a8b3d029d1efbf33c364a2760f3098a709f11598",
+    "local": "/assets/skills/game-a8349db36228a21ddd7bc034a8b3d029d1efbf33c364a2760f3098a709f11598.png"
+  },
+  {
+    "skillId": "3583",
+    "hero": "夜溟彼岸花",
+    "skillName": "殛尽黄泉",
+    "screenshot": "sp彼岸花.png",
+    "indexHash": "dd181b6b892f1cb64202124944bc26d8",
+    "package": "icon2.wpk",
+    "sha256": "a39e8165e766b8e3f261efa7f24c9a25833716954ad3e9f5210bfb0c2a50f53c",
+    "local": "/assets/skills/game-a39e8165e766b8e3f261efa7f24c9a25833716954ad3e9f5210bfb0c2a50f53c.png"
+  }
+]

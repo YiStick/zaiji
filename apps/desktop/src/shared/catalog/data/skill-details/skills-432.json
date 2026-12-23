@@ -1,0 +1,122 @@
+[
+  {
+    "heroId": "565",
+    "awakened": true,
+    "id": "5653",
+    "name": "魂火除厄",
+    "type": "主动",
+    "icon": "/assets/skills/game-4c8ade16b48c7bdf2c60fe1e9636e19704753daf03b0f375cab1eda29f0cba28.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:5652:1",
+          "buff:5653:1",
+          "tips:27:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:5652:1",
+          "buff:5653:1",
+          "tips:27:1"
+        ],
+        "upgrade": "福运·守额外提升30%效果抵抗"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:5652:1",
+          "buff:5653:1",
+          "tips:27:1"
+        ],
+        "upgrade": "福运·守伤害降低效果提升至35%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:5652:1",
+          "buff:5653:1",
+          "tips:27:1"
+        ],
+        "upgrade": "福运·守被消耗时，提升目标30%行动条"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:5652:1",
+          "buff:5653:1",
+          "tips:27:1"
+        ],
+        "upgrade": "额外施放『童趣扭蛋』时获得3点鬼火"
+      }
+    ],
+    "effects": {
+      "buff:5652:1": {
+        "description": "上限75层。每获得15层福运，若自身未处于控制效果或放逐，立即施放『童趣扭蛋』：随机获得1种未触发过的基础效果。到达上限后施放『童趣扭蛋』将清空层数。",
+        "name": "福运",
+        "references": []
+      },
+      "buff:5653:1": {
+        "description": "受到超过自身最大生命30%的伤害时消耗，使该伤害降低25%。",
+        "name": "福运·守",
+        "references": []
+      },
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      }
+    },
+    "baseDescription": "额外消耗至多3点鬼火，每消耗1点鬼火提升自身2层福运；\n使全体友方获得福运·守，维持1回合；若自身在施放回合结束时处于可行动状态，立即额外施放1次『童趣扭蛋』。"
+  },
+  {
+    "heroId": "566",
+    "awakened": true,
+    "id": "5661",
+    "name": "礼教",
+    "type": "普攻",
+    "icon": "/assets/skills/game-5298ce4b3d845053227148b2c771eb1a384b3899923e4856931d0961c1a8c654.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "挥动鱼竿钓出金鱼攻击敌方目标，造成攻击100%伤害。"
+  }
+]

@@ -1,0 +1,121 @@
+[
+  {
+    "heroId": "224",
+    "awakened": false,
+    "id": "2243",
+    "name": "天之泪",
+    "type": "主动",
+    "icon": "/assets/skills/capture-f603624d3b41a8b7aa6c7b0f8d63982452d1a3d6742e04c0a2e64fe52d79a298.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "tips:2:1",
+          "buff:2243:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "tips:2:1",
+          "buff:2243:1"
+        ],
+        "upgrade": "额外提升选定目标80%效果抵抗，持续1回合"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "tips:2:1",
+          "buff:2243:1"
+        ],
+        "upgrade": "驱散敌方增益状态数量增至2个"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "tips:2:1",
+          "buff:2243:1"
+        ],
+        "upgrade": "泪之绊减速效果增至20点"
+      }
+    ],
+    "effects": {
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2243:1": {
+        "description": "减速10点。",
+        "name": "泪之绊",
+        "references": []
+      }
+    },
+    "baseDescription": "选定一个友方目标，解除其带有的所有控制效果，并驱散全体友方带有的减益状态或控制效果（每位友方式神最多驱散四个）。\n对敌方全体各驱散1个增益状态，并有100%基础概率为其附加泪之绊，持续2回合。"
+  },
+  {
+    "heroId": "224",
+    "awakened": true,
+    "id": "2241",
+    "name": "泪珠",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-969e7c7f21326df8a39d91f02dddf6ac4fcf1c450d786f64739c355172f5a08b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "将蕴涵妖力的泪珠存在伞中，并在必要时射出泪弹攻击敌方目标，造成攻击100%伤害。"
+  }
+]

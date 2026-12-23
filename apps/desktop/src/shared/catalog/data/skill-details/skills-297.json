@@ -1,0 +1,120 @@
+[
+  {
+    "heroId": "356",
+    "awakened": true,
+    "id": "3563",
+    "name": "海潮入梦",
+    "type": "主动",
+    "icon": "/assets/skills/game-ff217dbb42fdbc54e5a111dd77c49dc605c177ee8f1bdf934db1956af4e08a98.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:3565:1",
+          "skill:3564:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:3565:1",
+          "skill:3564:1"
+        ],
+        "upgrade": "海原贝戟在场时，千姬和海原贝戟受到的伤害降低30%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:3565:1",
+          "skill:3564:1",
+          "buff:3563:1"
+        ],
+        "upgrade": "海原贝戟在场时，友方单位每使用1点鬼火，为海原贝戟叠加1层潮声的概率增至100%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:3565:1",
+          "skill:3564:1",
+          "buff:3563:1"
+        ],
+        "upgrade": "千姬手持海原贝戟时永久免疫控制效果和放逐"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:3565:1",
+          "skill:3564:1",
+          "buff:3563:1"
+        ],
+        "upgrade": "海原贝戟被召唤时，立刻获得3层潮声"
+      }
+    ],
+    "effects": {
+      "tips:3565:1": {
+        "description": "免疫负面状态和控制效果，无法行动，继承千姬100%的防御，生命值是千姬攻击力的550%。\n在场时为友方单位恢复受到伤害30%的生命值。友方单位每使用1点鬼火，有50%的概率使海原贝戟叠加1层潮声。",
+        "name": "海原贝戟",
+        "references": []
+      },
+      "buff:3563:1": {
+        "description": "海原贝戟每叠加7层潮声，获得3点鬼火；并使全体友方伤害永久提升15%，上限5层。",
+        "name": "潮声",
+        "references": []
+      },
+      "official-skill:0:3564": {
+        "name": "永生之汐",
+        "description": "拔出海原贝戟，潮汐奔流，对敌方全体造成攻击120%的伤害。千姬回合开始时获得1层悲歌，根据悲歌层数1~5层，造成的伤害依次增加为攻击的220%、320%、420%、520%、620%。施放后或海原贝戟被击败时，移除悲歌，海原贝戟回到千姬手中，并将技能替换为『海潮入梦』。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "召唤海原贝戟，接受潮汐的祝福。施放后技能替换为『永生之汐』。"
+  },
+  {
+    "heroId": "357",
+    "awakened": true,
+    "id": "3571",
+    "name": "疾",
+    "type": "普攻",
+    "icon": "/assets/skills/game-2f40abeab866759bb5cf579f8b965df0c113032023b6a407f4a251b34828f33e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至42%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至44%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至46%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至50%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "迅速前冲并攻击敌方目标2次，每次造成攻击40%伤害。"
+  }
+]

@@ -1,0 +1,11 @@
+/* 批量读取按钮对齐样式。 */
+@layer base {
+  .batch-read {
+    margin-left: auto;
+  }
+  @media (max-width: 700px) {
+    .batch-read {
+      margin-left: 0;
+    }
+  }
+}

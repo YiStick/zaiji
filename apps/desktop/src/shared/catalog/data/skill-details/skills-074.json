@@ -1,0 +1,146 @@
+[
+  {
+    "heroId": "244",
+    "awakened": false,
+    "id": "2443",
+    "name": "虚无",
+    "type": "主动",
+    "icon": "/assets/skills/capture-20bb1e59c37f6cc217ba1c7d89bc144668247b1328b396a815f6d7a018f53b0b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至216%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至226%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至236%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至246%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "施放虚无符咒，对敌方目标造成攻击206%伤害并无视40%防御。"
+  },
+  {
+    "heroId": "244",
+    "awakened": true,
+    "id": "2441",
+    "name": "重击",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-f91725533ca8ec8dbffe33c61afbd9eca5ec26826e41bcbb41af5e4577354426.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "重击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "244",
+    "awakened": true,
+    "id": "2443",
+    "name": "虚无",
+    "type": "主动",
+    "icon": "/assets/skills/capture-20bb1e59c37f6cc217ba1c7d89bc144668247b1328b396a815f6d7a018f53b0b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至216%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至226%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至236%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至246%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "施放虚无符咒，对敌方目标造成攻击206%伤害并无视40%防御。"
+  },
+  {
+    "heroId": "244",
+    "awakened": true,
+    "id": "2442",
+    "name": "冥火",
+    "type": "被动",
+    "icon": "/assets/skills/capture-63af8ee51fae36be119b42d90a3f1d338d86fea173de24fff9dbe5e4963d560e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      }
+    ],
+    "effects": {},
+    "baseDescription": "造成伤害时，偷取目标40%暴击，持续1回合。\n同时间内只能对一个目标生效。"
+  }
+]

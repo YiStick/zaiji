@@ -1,0 +1,144 @@
+[
+  {
+    "heroId": "330",
+    "awakened": false,
+    "id": "3303",
+    "name": "星火满天",
+    "type": "主动",
+    "icon": "/assets/skills/game-270c9c1a99d43d25d839214337621f09c8ea413b8ea3b0afc7a6bff6ee7e1d46.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "skill:3306:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "skill:3306:1"
+        ],
+        "upgrade": "额外普攻无视200防御并附带30%吸血"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "skill:3306:1"
+        ],
+        "upgrade": "结界存在期间，每点鬼火可增加2%伤害、2%减伤"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "skill:3306:1"
+        ],
+        "upgrade": "额外普攻概率增至100%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "skill:3306:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：施放『星火满天』"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "official-skill:0:3306": {
+        "name": "烬染不夜",
+        "description": "以火焰之舞攻击敌方全体，造成攻击125%伤害。",
+        "upgrades": {
+          "2": "伤害增加至132%",
+          "3": "伤害增加至138%",
+          "4": "伤害增加至144%",
+          "5": "每减少1名存活的友方，消耗鬼火减少1点"
+        }
+      }
+    },
+    "baseDescription": "唯一效果。\n创造存在2回合的星火结界，此期间，友方全体提升10%伤害、25点速度、获得10%减伤。\n结界中的友方，在其回合进行普攻后，有50%概率对同一目标再额外普攻一次，额外普攻不触发攻击者被动，不触发目标的御魂及被动。\n处于离殇姿态时，技能替换为『烬染不夜』，等级随『星火满天』技能强化。"
+  },
+  {
+    "heroId": "330",
+    "awakened": true,
+    "id": "3301",
+    "name": "初舞",
+    "type": "普攻",
+    "icon": "/assets/skills/game-ef32ae0b6bf0cb18602c4ea67eed356cb812b1d7007c48df40f748a7efebcadf.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:3304:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:3304:1"
+        ],
+        "upgrade": "伤害增加至52%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:3304:1"
+        ],
+        "upgrade": "伤害增加至54%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:3304:1"
+        ],
+        "upgrade": "伤害增加至56%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:3304:1"
+        ],
+        "upgrade": "伤害增加至60%"
+      }
+    ],
+    "effects": {
+      "official-skill:0:3304": {
+        "name": "终舞",
+        "description": "舞动火焰，以火蝶攻击敌方目标2次，每次造成攻击62%伤害。",
+        "upgrades": {
+          "2": "伤害增加至64%",
+          "3": "伤害增加至66%",
+          "4": "伤害增加至68%",
+          "5": "伤害增加至72%"
+        }
+      }
+    },
+    "baseDescription": "随音而舞，以蝴蝶攻击敌方目标2次，每次造成攻击50%伤害。\n处于离殇姿态时，技能替换为『终舞』，等级随『初舞』技能强化。"
+  }
+]

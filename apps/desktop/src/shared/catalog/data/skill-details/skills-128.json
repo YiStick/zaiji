@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "277",
+    "awakened": false,
+    "id": "2772",
+    "name": "魂之怒火",
+    "type": "主动",
+    "icon": "/assets/skills/capture-9885903fa962a90a8b29acd218f57d9bbb50f0f0fc8666d4196297a96788cec9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:12:1",
+          "skill:2773:1",
+          "buff:2772:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:12:1",
+          "skill:2773:1",
+          "buff:2772:1"
+        ],
+        "upgrade": "触发概率增至16%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:12:1",
+          "skill:2773:1",
+          "buff:2772:1"
+        ],
+        "upgrade": "触发概率增至20%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:12:1",
+          "skill:2773:1",
+          "buff:2772:1"
+        ],
+        "upgrade": "生命比例每降低30%，触发概率额外提升3%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:12:1",
+          "skill:2773:1",
+          "buff:2772:1"
+        ],
+        "upgrade": "先机：施放「魂之怒火」"
+      }
+    ],
+    "effects": {
+      "tips:12:1": {
+        "description": "伤害类型的一种，不会暴击，不触发御魂「薙魂」。由某些式神的技能转化出现，例如式神椒图的『涓流』技能。",
+        "name": "传导伤害",
+        "references": []
+      },
+      "buff:2772:1": {
+        "description": "受到致命伤害时将剩余1点生命并立即获得攻击135%的护盾，持续2回合",
+        "name": "回魂",
+        "references": []
+      },
+      "skill:2773:1": {
+        "description": "旋转刀刃对敌方全体攻击1次，造成攻击83%伤害；自身生命比例每降低30%，增加1次攻击次数。",
+        "name": "连斩",
+        "references": [],
+        "upgrades": {
+          "2": "伤害增加至87%",
+          "3": "伤害增加至91%",
+          "4": "伤害增加至95%",
+          "5": "伤害增加至99%"
+        }
+      }
+    },
+    "baseDescription": "受到非传导伤害的攻击时，有12%概率免消耗施放一次『连斩』。\n【施放】获得回魂，持续2回合。"
+  },
+  {
+    "heroId": "277",
+    "awakened": false,
+    "id": "2773",
+    "name": "连斩",
+    "type": "主动",
+    "icon": "/assets/skills/capture-8f0d6d539377c0a5a749e0ddc2295cb4ccfeadcc10b3c03c036b9aac26d025c3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至87%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至91%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至95%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至99%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "旋转刀刃对敌方全体攻击1次，造成攻击83%伤害；自身生命比例每降低30%，增加1次攻击次数。"
+  },
+  {
+    "heroId": "277",
+    "awakened": true,
+    "id": "2771",
+    "name": "罪罚·黑",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-ac14d295957b9ac351bae44b6e6793cc8ed614c8f7cc8dc7f50655a12df39f3c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "攻击敌方目标，造成攻击100%伤害，该次伤害波动区间较大。"
+  }
+]

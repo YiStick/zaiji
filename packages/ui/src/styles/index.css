@@ -1,0 +1,21 @@
+/* @zaiji/ui 统一 CSS 层叠管线总入口（reset -> tokens -> base -> styles -> primitives -> patterns -> features）。 */
+@layer reset, tokens, base, styles, primitives, patterns, features;
+
+@import "./fonts-onmyoji.css";
+@import "./tokens-foundation.css";
+@import "./base-reset.css";
+@import "./skins.css";
+@import "./primitives-controls.css";
+@import "./primitives-inputs.css";
+@import "./primitives-toggles.css";
+@import "./primitives-display.css";
+@import "./layout-skeletons.css";
+@import "./patterns-overlays.css";
+@import "./patterns-tour.css";
+@import "./patterns-sortable.css";
+@import "./patterns-fan-menu.css";
+@import "./patterns-nav.css";
+@import "./patterns-data.css";
+@import "./patterns-widgets.css";
+@import "./motion-keyframes.css";
+@import "./motion.css";

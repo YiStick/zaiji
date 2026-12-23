@@ -1,0 +1,42 @@
+/* @zaiji/ui 指针拖拽排序虚线占位槽、浮空跟随层与落地微亮反馈样式（零重排，纯合成层）。 */
+@layer patterns {
+  .z-sortable-item {
+    will-change: transform;
+  }
+
+  .z-sortable-item[data-dragging="true"],
+  .z-sortable-placeholder {
+    border: 2px dashed var(--z-brand-primary);
+    background: var(--z-brand-soft-bg);
+    border-radius: var(--z-radius-recessed);
+    box-shadow: none;
+  }
+
+  .z-sortable-item[data-dragging="true"] > * {
+    opacity: 0.24;
+    pointer-events: none;
+  }
+
+  .z-sortable-overlay {
+    position: fixed;
+    margin: 0;
+    pointer-events: none;
+    z-index: var(--z-idx-popover);
+    border-radius: var(--z-radius-recessed);
+    box-shadow: var(--z-shadow-overlay);
+    will-change: transform, opacity;
+  }
+
+  .z-sortable-item[data-drag-settled="true"] {
+    outline: 2px solid var(--z-brand-soft-border);
+    outline-offset: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .z-sortable-item,
+    .z-sortable-overlay {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

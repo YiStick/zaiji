@@ -1,0 +1,13 @@
+[
+  {
+    "roleId": "10",
+    "skillId": "1026",
+    "name": "狐言·一式",
+    "page": "用户提供的游戏截图",
+    "imageSource": "codex-clipboard-7ae08e79-a0c5-4339-b9af-455e05045f59.png",
+    "indexHash": "0b3e64bd3148b2c6629fbce19c06224c",
+    "package": "icon2.wpk",
+    "sha256": "b6309f6483cedf0d77ce89cfc4377388882dad035c209f52712c1ac02504dfdc",
+    "local": "/assets/skills/game-b6309f6483cedf0d77ce89cfc4377388882dad035c209f52712c1ac02504dfdc.png"
+  }
+]

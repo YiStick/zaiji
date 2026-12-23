@@ -1,0 +1,24 @@
+/* 御魂网格与标题、筛选、分页保持相同的左右留白，避免首末列贴住面板边缘。 */
+@layer features {
+  .account-soul-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--z-space-4);
+    margin-inline: var(--panel-padding);
+  }
+  @container page (min-width: 620px) {
+    .account-soul-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container page (min-width: 940px) {
+    .account-soul-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container page (min-width: 1240px) {
+    .account-soul-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

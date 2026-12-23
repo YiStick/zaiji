@@ -1,0 +1,182 @@
+[
+  {
+    "skillId": "3583",
+    "hero": "夜溟彼岸花",
+    "name": "殛尽黄泉",
+    "url": "https://yys.huijiwiki.com/wiki/%E5%A4%9C%E6%BA%9F%E5%BD%BC%E5%B2%B8%E8%8A%B1",
+    "file": "Skill_358_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/7/72/Skill_358_3.png",
+    "sha256": "c9b92bdf232a27ac23f02a3880197fb647c6ffff704fb9aeefca0ff4c1b4457e",
+    "local": "/assets/skills/wiki-c9b92bdf232a27ac23f02a3880197fb647c6ffff704fb9aeefca0ff4c1b4457e.png"
+  },
+  {
+    "skillId": "3643",
+    "hero": "阿修罗",
+    "name": "炼狱虐杀",
+    "url": "https://yys.huijiwiki.com/wiki/%E9%98%BF%E4%BF%AE%E7%BD%97",
+    "file": "Skill_364_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/8/86/Skill_364_3.png",
+    "sha256": "6e2a3071cbbb6b37729d805eff111cac2ce5c7bc6272b278c39dc162ec1b4760",
+    "local": "/assets/skills/wiki-6e2a3071cbbb6b37729d805eff111cac2ce5c7bc6272b278c39dc162ec1b4760.png"
+  },
+  {
+    "skillId": "3651",
+    "hero": "入内雀",
+    "name": "雀啄",
+    "url": "https://yys.huijiwiki.com/wiki/%E5%85%A5%E5%86%85%E9%9B%80",
+    "file": "Skill_365_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/a/ac/Skill_365_1.png",
+    "sha256": "6b8edd4a4ecc633320481530910e1b00192062b86b8b662a27f2cb2dd9de1fc2",
+    "local": "/assets/skills/wiki-6b8edd4a4ecc633320481530910e1b00192062b86b8b662a27f2cb2dd9de1fc2.png"
+  },
+  {
+    "skillId": "3652",
+    "hero": "入内雀",
+    "name": "附身",
+    "url": "https://yys.huijiwiki.com/wiki/%E5%85%A5%E5%86%85%E9%9B%80",
+    "file": "Skill_365_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/6/67/Skill_365_2.png",
+    "sha256": "b24081272ae34c59e37eefe18e20b1af8131bd43af4a8e549bd071785ffe2114",
+    "local": "/assets/skills/wiki-b24081272ae34c59e37eefe18e20b1af8131bd43af4a8e549bd071785ffe2114.png"
+  },
+  {
+    "skillId": "3653",
+    "hero": "入内雀",
+    "name": "腐化",
+    "url": "https://yys.huijiwiki.com/wiki/%E5%85%A5%E5%86%85%E9%9B%80",
+    "file": "Skill_365_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/8/8e/Skill_365_3.png",
+    "sha256": "005ec04eec8de92b4c677b76efa30949babead1a6bacc15f7810772788400bd2",
+    "local": "/assets/skills/wiki-005ec04eec8de92b4c677b76efa30949babead1a6bacc15f7810772788400bd2.png"
+  },
+  {
+    "skillId": "3672",
+    "hero": "绘世花鸟卷",
+    "name": "墨气常萦",
+    "url": "https://yys.huijiwiki.com/wiki/%E7%BB%98%E4%B8%96%E8%8A%B1%E9%B8%9F%E5%8D%B7",
+    "file": "Skill_367_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/9/9b/Skill_367_2.png",
+    "sha256": "146518acd40b5f236b05412d6ee1fd03e18f8dd84f944bf688c0c378618fc659",
+    "local": "/assets/skills/wiki-146518acd40b5f236b05412d6ee1fd03e18f8dd84f944bf688c0c378618fc659.png"
+  },
+  {
+    "skillId": "3681",
+    "hero": "饴细工",
+    "name": "融芯化火",
+    "url": "https://yys.huijiwiki.com/wiki/%E9%A5%B4%E7%BB%86%E5%B7%A5",
+    "file": "Skill_368_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/8/87/Skill_368_1.png",
+    "sha256": "a5f32bfa7db39fae1fc1457a36689af42ed97d2a395a42484a8f3185d3e13d44",
+    "local": "/assets/skills/wiki-a5f32bfa7db39fae1fc1457a36689af42ed97d2a395a42484a8f3185d3e13d44.png"
+  },
+  {
+    "skillId": "3682",
+    "hero": "饴细工",
+    "name": "苦中作甜",
+    "url": "https://yys.huijiwiki.com/wiki/%E9%A5%B4%E7%BB%86%E5%B7%A5",
+    "file": "Skill_368_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/3/31/Skill_368_2.png",
+    "sha256": "6c7a441401a1e641f85ec3612c64f870e3babb408c28484eaf40f7e75f30423c",
+    "local": "/assets/skills/wiki-6c7a441401a1e641f85ec3612c64f870e3babb408c28484eaf40f7e75f30423c.png"
+  },
+  {
+    "skillId": "3683",
+    "hero": "饴细工",
+    "name": "一物一心",
+    "url": "https://yys.huijiwiki.com/wiki/%E9%A5%B4%E7%BB%86%E5%B7%A5",
+    "file": "Skill_368_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/3/30/Skill_368_3.png",
+    "sha256": "1683c7779f18d247ef61bab4caec7df84471ddbc2427a9dc8edf3b764c3f93c8",
+    "local": "/assets/skills/wiki-1683c7779f18d247ef61bab4caec7df84471ddbc2427a9dc8edf3b764c3f93c8.png"
+  },
+  {
+    "skillId": "3703",
+    "hero": "饭笥",
+    "name": "胃口大开",
+    "url": "https://yys.huijiwiki.com/wiki/%E9%A5%AD%E7%AC%A5",
+    "file": "Skill_370_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/e/e9/Skill_370_3.png",
+    "sha256": "065330090fea6f6c87c0da1953389063fb8bb1294b614b7177023ed436e2eace",
+    "local": "/assets/skills/wiki-065330090fea6f6c87c0da1953389063fb8bb1294b614b7177023ed436e2eace.png"
+  },
+  {
+    "skillId": "3761",
+    "hero": "铃彦姬",
+    "name": "振铃",
+    "url": "https://yys.huijiwiki.com/wiki/%E9%93%83%E5%BD%A6%E5%A7%AC",
+    "file": "Skill_376_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/b/b0/Skill_376_1.png",
+    "sha256": "290daa02b0f6bd7f1ba10c8a50ca363de13bf68600a7a34c7461f6f4f7147da5",
+    "local": "/assets/skills/wiki-290daa02b0f6bd7f1ba10c8a50ca363de13bf68600a7a34c7461f6f4f7147da5.png"
+  },
+  {
+    "skillId": "3762",
+    "hero": "铃彦姬",
+    "name": "铃焰灼心",
+    "url": "https://yys.huijiwiki.com/wiki/%E9%93%83%E5%BD%A6%E5%A7%AC",
+    "file": "Skill_376_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/d/d4/Skill_376_2.png",
+    "sha256": "55b77bc9725dc5d7d84c93569b7037af5b8150d746a4fe029866d25faea97b67",
+    "local": "/assets/skills/wiki-55b77bc9725dc5d7d84c93569b7037af5b8150d746a4fe029866d25faea97b67.png"
+  },
+  {
+    "skillId": "3763",
+    "hero": "铃彦姬",
+    "name": "五山火祭",
+    "url": "https://yys.huijiwiki.com/wiki/%E9%93%83%E5%BD%A6%E5%A7%AC",
+    "file": "Skill_376_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/c/c8/Skill_376_3.png",
+    "sha256": "d32e4467f37a6d19dbb51e8d4d1e845ce80ca11ab20db363a5ed023fbcc74e03",
+    "local": "/assets/skills/wiki-d32e4467f37a6d19dbb51e8d4d1e845ce80ca11ab20db363a5ed023fbcc74e03.png"
+  },
+  {
+    "skillId": "3771",
+    "hero": "梦寻山兔",
+    "name": "忍兔飞踢！",
+    "url": "https://yys.huijiwiki.com/wiki/%E6%A2%A6%E5%AF%BB%E5%B1%B1%E5%85%94",
+    "file": "Skill_377_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/b/be/Skill_377_1.png",
+    "sha256": "afb981c56f666c71c604d02b91ba6992a7c8ba89fd43406f6d56932d0ff25981",
+    "local": "/assets/skills/wiki-afb981c56f666c71c604d02b91ba6992a7c8ba89fd43406f6d56932d0ff25981.png"
+  },
+  {
+    "skillId": "3772",
+    "hero": "梦寻山兔",
+    "name": "梦心迷兔阵！",
+    "url": "https://yys.huijiwiki.com/wiki/%E6%A2%A6%E5%AF%BB%E5%B1%B1%E5%85%94",
+    "file": "Skill_377_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/c/cc/Skill_377_2.png",
+    "sha256": "c6d656d84b4fbb97c207229731fa65a95d9138eaa9116f797e654e575de449c1",
+    "local": "/assets/skills/wiki-c6d656d84b4fbb97c207229731fa65a95d9138eaa9116f797e654e575de449c1.png"
+  },
+  {
+    "skillId": "3773",
+    "hero": "梦寻山兔",
+    "name": "狩梦之乱舞！",
+    "url": "https://yys.huijiwiki.com/wiki/%E6%A2%A6%E5%AF%BB%E5%B1%B1%E5%85%94",
+    "file": "Skill_377_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/b/b4/Skill_377_3.png",
+    "sha256": "9715005a03e2d75762720569ac2210ea80acce25f2c0eedcb3aea10550a92904",
+    "local": "/assets/skills/wiki-9715005a03e2d75762720569ac2210ea80acce25f2c0eedcb3aea10550a92904.png"
+  },
+  {
+    "skillId": "3821",
+    "hero": "灵海蝶",
+    "name": "波缀",
+    "url": "https://yys.huijiwiki.com/wiki/%E7%81%B5%E6%B5%B7%E8%9D%B6",
+    "file": "Skill_382_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/0/08/Skill_382_1.png",
+    "sha256": "aa3b5f4f6cbab94a7f82939e36d1cfbf00a42c710bf2a0b78845b82ce0017c87",
+    "local": "/assets/skills/wiki-aa3b5f4f6cbab94a7f82939e36d1cfbf00a42c710bf2a0b78845b82ce0017c87.png"
+  },
+  {
+    "skillId": "3822",
+    "hero": "灵海蝶",
+    "name": "灵巡",
+    "url": "https://yys.huijiwiki.com/wiki/%E7%81%B5%E6%B5%B7%E8%9D%B6",
+    "file": "Skill_382_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/e/ef/Skill_382_2.png",
+    "sha256": "7aa8116485c36763a8d4ccc775df119d6b4c6cb2be127c946c930138ab6fcbcf",
+    "local": "/assets/skills/wiki-7aa8116485c36763a8d4ccc775df119d6b4c6cb2be127c946c930138ab6fcbcf.png"
+  }
+]

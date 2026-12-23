@@ -1,0 +1,70 @@
+[
+  {
+    "heroId": "331",
+    "awakened": true,
+    "id": "3311",
+    "name": "恨返",
+    "type": "普攻",
+    "icon": "/assets/skills/game-fa22adfc3ea3e8b71f465017b90edb989d4f86c7ada37ba0b3be7adf8889f683.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1"
+        ],
+        "upgrade": "伤害增至105%，开启结界后伤害增至每次84%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1"
+        ],
+        "upgrade": "伤害增至110%，开启结界后伤害增至每次88%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1"
+        ],
+        "upgrade": "伤害增至115%，开启结界后伤害增至每次92%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1"
+        ],
+        "upgrade": "伤害增至125%，开启结界后伤害增至每次100%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3312:1": {
+        "description": "御怨般若的特殊机制，上限9层，每层自身提升10%效果抵抗和5%伤害减免。当达到上限时，解除自身所有控制效果并增加45%行动条。\n开启封印结界时，无法获得仇恨印记。",
+        "name": "仇恨印记",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击敌方目标，造成攻击100%伤害。\n若开启封印结界，则此技能改为攻击敌方目标2次，每次造成攻击80%伤害，15%吸血。\n（唯一效果）获得1层仇恨印记。"
+  }
+]

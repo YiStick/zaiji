@@ -1,0 +1,120 @@
+/* sc-team：整队联合配装工作台、配速顺序轴与成员列表项。 */
+@layer features {
+  .sc-speed-axis {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--sc-border);
+    border-radius: var(--z-radius-card);
+    background: var(--sc-surface);
+    color: var(--z-text-1);
+  }
+
+  .sc-speed-node {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: auto;
+    padding: 5px 10px;
+    border: 1px solid var(--sc-border);
+    border-radius: 9px;
+    background: var(--sc-surface-alt);
+    color: var(--z-text-1);
+    line-height: 1.3;
+    white-space: normal;
+    cursor: pointer;
+  }
+
+  .sc-speed-node.active {
+    border-color: var(--sc-accent);
+    background: var(--sc-accent-soft);
+  }
+
+  .sc-speed-node-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    text-align: left;
+  }
+
+  .sc-speed-node-meta strong {
+    font-size: var(--z-type-meta);
+    color: var(--z-text-1);
+  }
+
+  .sc-speed-node-meta small {
+    font-size: 11px;
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sc-speed-arrow {
+    color: var(--z-text-2);
+    font-weight: 700;
+  }
+
+  /* 成员列表项。 */
+  .sc-team-member-list {
+    display: grid;
+    gap: 6px;
+  }
+
+  .sc-team-member-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--sc-border);
+    border-radius: 8px;
+    background: var(--sc-surface-alt);
+    color: var(--z-text-1);
+  }
+
+  .sc-team-member-item.active {
+    border-color: var(--sc-accent);
+    background: var(--sc-accent-soft);
+  }
+
+  .sc-team-member-select {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--z-text-1);
+    line-height: 1.35;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
+  }
+
+  .sc-team-member-actions {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .sc-icon-btn {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid var(--sc-border);
+    border-radius: 6px;
+    background: var(--sc-surface);
+    color: var(--z-text-1);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .sc-icon-btn:hover:not(:disabled) {
+    border-color: var(--sc-accent);
+    color: var(--sc-accent);
+  }
+}

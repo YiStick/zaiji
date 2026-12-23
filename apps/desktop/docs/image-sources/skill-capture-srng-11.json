@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "223",
+    "hero": "骨女",
+    "skillId": "2232",
+    "skillName": "怨生",
+    "screenshot": "sr/sr骨女.png",
+    "slot": 2,
+    "sha256": "0450bf9b064e3ccec81f8f9eef3b5f5450152403fc691142fa905d0d21792efe",
+    "local": "/assets/skills/capture-0450bf9b064e3ccec81f8f9eef3b5f5450152403fc691142fa905d0d21792efe.png"
+  },
+  {
+    "heroId": "223",
+    "hero": "骨女",
+    "skillId": "2233",
+    "skillName": "一步一息",
+    "screenshot": "sr/sr骨女.png",
+    "slot": 3,
+    "sha256": "6abd320ae1db05cb82f1ac7f646c41ed9b1c6e16cd6d278d4245863411059c5b",
+    "local": "/assets/skills/capture-6abd320ae1db05cb82f1ac7f646c41ed9b1c6e16cd6d278d4245863411059c5b.png"
+  },
+  {
+    "heroId": "210",
+    "hero": "鬼使白",
+    "skillId": "2101",
+    "skillName": "活死人",
+    "screenshot": "sr/sr鬼使白.png",
+    "slot": 1,
+    "sha256": "187fd4243772267451a150a6c34bebbf8755b1b32510af12dde0a1624a784067",
+    "local": "/assets/skills/capture-187fd4243772267451a150a6c34bebbf8755b1b32510af12dde0a1624a784067.png"
+  },
+  {
+    "heroId": "210",
+    "hero": "鬼使白",
+    "skillId": "2102",
+    "skillName": "魂狩",
+    "screenshot": "sr/sr鬼使白.png",
+    "slot": 2,
+    "sha256": "1b1adc877cb258f4dad801cb41efd1a49948bf5b427d196f5df98a7746aeac56",
+    "local": "/assets/skills/capture-1b1adc877cb258f4dad801cb41efd1a49948bf5b427d196f5df98a7746aeac56.png"
+  },
+  {
+    "heroId": "210",
+    "hero": "鬼使白",
+    "skillId": "2103",
+    "skillName": "无常夺命",
+    "screenshot": "sr/sr鬼使白.png",
+    "slot": 3,
+    "sha256": "388cf349a2a0c6b9645be17f5b3593c29df82b2ee9dbde6a4fe0144d298b0164",
+    "local": "/assets/skills/capture-388cf349a2a0c6b9645be17f5b3593c29df82b2ee9dbde6a4fe0144d298b0164.png"
+  },
+  {
+    "heroId": "211",
+    "hero": "鬼使黑",
+    "skillId": "2111",
+    "skillName": "惩戒",
+    "screenshot": "sr/sr鬼使黑.png",
+    "slot": 1,
+    "sha256": "e4112782a3e659a84307ce72aa41d18db88b0cba7d114f4c1a1faf5f89787cbb",
+    "local": "/assets/skills/capture-e4112782a3e659a84307ce72aa41d18db88b0cba7d114f4c1a1faf5f89787cbb.png"
+  },
+  {
+    "heroId": "211",
+    "hero": "鬼使黑",
+    "skillId": "2112",
+    "skillName": "索命",
+    "screenshot": "sr/sr鬼使黑.png",
+    "slot": 2,
+    "sha256": "b9d29e013d35fb9a718d655bb5da1e5280b4e33b9a5da6f8e270d337b4d12dac",
+    "local": "/assets/skills/capture-b9d29e013d35fb9a718d655bb5da1e5280b4e33b9a5da6f8e270d337b4d12dac.png"
+  },
+  {
+    "heroId": "211",
+    "hero": "鬼使黑",
+    "skillId": "2113",
+    "skillName": "死亡宣判",
+    "screenshot": "sr/sr鬼使黑.png",
+    "slot": 3,
+    "sha256": "9af603e1a1f0dbc6d88587d26322c701e8b2fd295153859a71e81b2caaa7f8fb",
+    "local": "/assets/skills/capture-9af603e1a1f0dbc6d88587d26322c701e8b2fd295153859a71e81b2caaa7f8fb.png"
+  },
+  {
+    "heroId": "231",
+    "hero": "鬼女红叶",
+    "skillId": "2311",
+    "skillName": "红枫",
+    "screenshot": "sr/sr鬼女红叶.png",
+    "slot": 1,
+    "sha256": "c0bfb51a6a1f0f6c963560740fa52e7576fe6ea396b452b5f9ea219afc3726c6",
+    "local": "/assets/skills/capture-c0bfb51a6a1f0f6c963560740fa52e7576fe6ea396b452b5f9ea219afc3726c6.png"
+  },
+  {
+    "heroId": "231",
+    "hero": "鬼女红叶",
+    "skillId": "2312",
+    "skillName": "爆炸之咒",
+    "screenshot": "sr/sr鬼女红叶.png",
+    "slot": 2,
+    "sha256": "169c5076f210cbca15d46d0dec00018687439b010bc799661ab86eacdcebf445",
+    "local": "/assets/skills/capture-169c5076f210cbca15d46d0dec00018687439b010bc799661ab86eacdcebf445.png"
+  },
+  {
+    "heroId": "231",
+    "hero": "鬼女红叶",
+    "skillId": "2313",
+    "skillName": "死亡之舞",
+    "screenshot": "sr/sr鬼女红叶.png",
+    "slot": 3,
+    "sha256": "45182cd2274ab095a07ae785469630c15739903c4f6da155ecba9a7852272498",
+    "local": "/assets/skills/capture-45182cd2274ab095a07ae785469630c15739903c4f6da155ecba9a7852272498.png"
+  },
+  {
+    "heroId": "277",
+    "hero": "黑童子",
+    "skillId": "2771",
+    "skillName": "罪罚·黑",
+    "screenshot": "sr/sr黑童子.png",
+    "slot": 1,
+    "sha256": "ac14d295957b9ac351bae44b6e6793cc8ed614c8f7cc8dc7f50655a12df39f3c",
+    "local": "/assets/skills/capture-ac14d295957b9ac351bae44b6e6793cc8ed614c8f7cc8dc7f50655a12df39f3c.png"
+  },
+  {
+    "heroId": "277",
+    "hero": "黑童子",
+    "skillId": "2772",
+    "skillName": "魂之怒火",
+    "screenshot": "sr/sr黑童子.png",
+    "slot": 2,
+    "sha256": "9885903fa962a90a8b29acd218f57d9bbb50f0f0fc8666d4196297a96788cec9",
+    "local": "/assets/skills/capture-9885903fa962a90a8b29acd218f57d9bbb50f0f0fc8666d4196297a96788cec9.png"
+  },
+  {
+    "heroId": "277",
+    "hero": "黑童子",
+    "skillId": "2773",
+    "skillName": "连斩",
+    "screenshot": "sr/sr黑童子.png",
+    "slot": 3,
+    "sha256": "8f0d6d539377c0a5a749e0ddc2295cb4ccfeadcc10b3c03c036b9aac26d025c3",
+    "local": "/assets/skills/capture-8f0d6d539377c0a5a749e0ddc2295cb4ccfeadcc10b3c03c036b9aac26d025c3.png"
+  },
+  {
+    "heroId": "202",
+    "hero": "三尾狐",
+    "skillId": "2021",
+    "skillName": "尾袭",
+    "screenshot": "r/r三尾狐.png",
+    "slot": 1,
+    "sha256": "01fab23c146b1b67e03fdd56580be0bfc1e30e01f99472f9498091dd46646b80",
+    "local": "/assets/skills/capture-01fab23c146b1b67e03fdd56580be0bfc1e30e01f99472f9498091dd46646b80.png"
+  },
+  {
+    "heroId": "202",
+    "hero": "三尾狐",
+    "skillId": "2022",
+    "skillName": "诱惑",
+    "screenshot": "r/r三尾狐.png",
+    "slot": 2,
+    "sha256": "94883fd4c058e5018e7f3d6fb015721f2d8f87f0d113e479f49f1c10629aa950",
+    "local": "/assets/skills/capture-94883fd4c058e5018e7f3d6fb015721f2d8f87f0d113e479f49f1c10629aa950.png"
+  }
+]

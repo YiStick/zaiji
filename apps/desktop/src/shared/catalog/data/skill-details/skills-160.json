@@ -1,0 +1,182 @@
+[
+  {
+    "heroId": "291",
+    "awakened": true,
+    "id": "2912",
+    "name": "云游",
+    "type": "主动",
+    "icon": "/assets/skills/capture-14c8d055c0664242a1f5f849a4f66f1d916cbaf492ba497c6849529e862722a9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "buff:2912:1",
+          "tips:15:1",
+          "tips:7:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "buff:2912:1",
+          "tips:15:1",
+          "tips:7:1"
+        ],
+        "upgrade": "天书·无隙承受伤害改为不超过生命上限12%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "buff:2912:1",
+          "tips:15:1",
+          "tips:7:1"
+        ],
+        "upgrade": "同时对生命比例最低的敌方，免消耗施放『万象之书』（技能等级1）"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "buff:2912:1",
+          "tips:15:1",
+          "tips:7:1"
+        ],
+        "upgrade": "天书·无隙承受伤害改为不超过生命上限9%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "buff:2912:1",
+          "tips:15:1",
+          "tips:7:1"
+        ],
+        "upgrade": "施放时，同时为另一生命比例最低的友方治疗书翁生命上限8%的生命，并使其获得天书·无隙"
+      }
+    ],
+    "effects": {
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "buff:2912:1": {
+        "description": "受到非传导伤害时，承受伤害不超过生命上限15%。",
+        "name": "天书·无隙",
+        "references": [
+          "tips:12:1"
+        ]
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "tips:12:1": {
+        "description": "伤害类型的一种，不会暴击，不触发御魂「薙魂」。由某些式神的技能转化出现，例如式神椒图的『涓流』技能。",
+        "name": "传导伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "为友方目标治疗生命上限8%的生命，驱散或解除其带有的1个控制效果，并使其获得天书·无隙，维持1回合。\n先机：自身获得天书·无隙，维持1回合。"
+  },
+  {
+    "heroId": "291",
+    "awakened": true,
+    "id": "2913",
+    "name": "万象之书",
+    "type": "主动",
+    "icon": "/assets/skills/capture-0e1a3a6cfc1239e7e1ea2348cd67e84b4c676ee2241d45760f9e1e1f8827be36.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:2911:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:2911:1",
+          "tips:15:1"
+        ],
+        "upgrade": "天书·攻心伤害比例增至75%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:2911:1",
+          "tips:15:1"
+        ],
+        "upgrade": "同时对生命比例最低的友方，免消耗施放『云游』（技能等级1）"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:2911:1",
+          "tips:15:1"
+        ],
+        "upgrade": "天书·攻心伤害比例增至100%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:2911:1",
+          "tips:15:1"
+        ],
+        "upgrade": "施放时，同时对另一生命比例最低的敌方造成书翁攻击80%的伤害，并为其附加天书·攻心"
+      }
+    ],
+    "effects": {
+      "buff:2911:1": {
+        "description": "记录所受到的伤害，结算时，造成等同记录值50%的间接伤害（此伤害不超过书翁生命上限1200%）。",
+        "name": "天书·攻心",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "为敌方目标附加天书·攻心，然后对其造成攻击80%伤害，状态维持1回合后结算。"
+  }
+]

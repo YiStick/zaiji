@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "427",
+    "awakened": false,
+    "id": "4272",
+    "name": "呱·血之花海",
+    "type": "主动",
+    "icon": "/assets/skills/capture-dc64e376c4301523e2adf1f4115132055faea66140d3da79c3071eb1b0593f55.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "护盾吸收量增至已损失生命的4%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "护盾吸收量增至已损失生命的6%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "护盾吸收量增至已损失生命的8%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "护盾吸收量增至已损失生命的10%"
+      }
+    ],
+    "effects": {
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      }
+    },
+    "baseDescription": "使自己获得无法驱散的护盾，能吸收2%已损失生命的伤害，持续1回合。"
+  },
+  {
+    "heroId": "428",
+    "awakened": false,
+    "id": "4281",
+    "name": "呱·雪走",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-f9389442400933777209a83107478cb67ffcea9839d00b173babc3feda13d371.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "拔出「呱跑」，对敌方造成攻击100%伤害。"
+  },
+  {
+    "heroId": "428",
+    "awakened": false,
+    "id": "4282",
+    "name": "呱·胧月雪华斩",
+    "type": "主动",
+    "icon": "/assets/skills/capture-dc0de3536d944a4212e0a281b19f2170d8bd85539d82493ea833eaeeed151277.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:101:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:101:1"
+        ],
+        "upgrade": "伤害增加至23%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:101:1"
+        ],
+        "upgrade": "伤害增加至24%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:101:1"
+        ],
+        "upgrade": "伤害增加至25%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:101:1"
+        ],
+        "upgrade": "伤害增加至26%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:101:1": {
+        "description": "无法动作。",
+        "name": "冰冻",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击敌方目标3次，每次造成攻击22%伤害，每段有8%的基础概率让目标冰冻1个回合。"
+  }
+]

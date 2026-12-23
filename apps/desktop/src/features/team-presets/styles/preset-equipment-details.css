@@ -1,0 +1,34 @@
+/* 预设御魂详情采用紧凑数据排版，字号、间距与颜色仍引用公共语义参数。 */
+@layer features {
+  .preset-equipment-tooltip {
+    /* 预设浮层为六件并排查看，保留其紧凑卡片密度。 */
+    --soul-card-padding: var(--z-space-3);
+    width: min(820px, calc(100vw - 32px));
+    padding: var(--z-space-4);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    line-height: var(--leading-heading);
+  }
+  .preset-equipment-tooltip > strong {
+    font-size: var(--z-type-card);
+    font-weight: 600;
+  }
+  .preset-equipment-tooltip:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  .preset-equipment-source,
+  .preset-equipment-full-summary {
+    margin: var(--z-space-1) 0 var(--z-space-3);
+    color: var(--z-text-2);
+    overflow-wrap: anywhere;
+  }
+  .preset-equipment-full-summary {
+    color: var(--z-text-1);
+  }
+  .preset-equipment-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--z-space-3);
+  }
+}

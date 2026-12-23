@@ -1,0 +1,3 @@
+/* multi-window-cards 的样式入口，按原有层叠顺序组合职责模块。 */
+@import './multi-window-cards/window-card-layout.css';
+@import './multi-window-cards/window-card-controls.css';

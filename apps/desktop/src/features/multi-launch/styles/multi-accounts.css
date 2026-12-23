@@ -1,0 +1,140 @@
+/* 账号档案和可选绑定沿用当前主题表单与状态色。 */
+@layer features {
+  .multi-account-form {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .multi-account-form label {
+    flex: 1 1 200px;
+  }
+
+  .multi-account-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .multi-account-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 8px;
+  }
+
+  .multi-account-row strong {
+    color: var(--z-text-1);
+    font-size: 14px;
+  }
+
+  .multi-account-row small {
+    display: block;
+    color: var(--z-text-2);
+    margin-top: 5px;
+    font-size: 12px;
+  }
+
+  .multi-account-binding {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0;
+    color: var(--z-text-2);
+    font-size: 12px;
+  }
+
+  .multi-account-binding > p {
+    margin: 0;
+    color: var(--z-text-1);
+  }
+
+  .multi-account-binding .multi-binding-choice,
+  .multi-binding-source .multi-binding-choice {
+    width: 100%;
+  }
+
+  .multi-account-binding .multi-account-error {
+    color: var(--z-danger-fg);
+  }
+
+  .multi-account-identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .multi-account-identity > small {
+    flex: 1 1 130px;
+    line-height: 1.5;
+  }
+
+  .multi-binding-source {
+    display: grid;
+    gap: 6px;
+    flex: 1 1 240px;
+  }
+
+  .multi-binding-source > span {
+    color: var(--z-text-2);
+    font-size: 12px;
+  }
+
+  .multi-binding-progress {
+    display: grid;
+    gap: 9px;
+    padding: 16px;
+    margin: 12px 0;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    border-radius: 8px;
+  }
+
+  .multi-binding-progress strong {
+    color: var(--z-brand-primary);
+  }
+
+  .multi-binding-progress.is-complete {
+    border-color: var(--z-success-fg);
+  }
+
+  .multi-binding-progress.is-complete strong {
+    color: var(--z-success-fg);
+  }
+
+  .multi-binding-progress > button {
+    justify-self: start;
+  }
+
+  .multi-binding-progress small {
+    color: var(--z-text-2);
+    line-height: 1.6;
+  }
+
+  .multi-binding-drafts > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .multi-binding-drafts span {
+    color: var(--z-text-2);
+    font-size: 12px;
+  }
+
+  .multi-binding-result {
+    padding: 12px;
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 8px;
+  }
+}

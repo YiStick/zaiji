@@ -1,0 +1,112 @@
+[
+  {
+    "uid": "retention-case-07",
+    "equipId": 150006,
+    "suitId": 300024,
+    "strongLevel": 15,
+    "lock": true,
+    "inHero": false,
+    "love": false,
+    "garbage": false,
+    "inPlan": false,
+    "singleAttr": 0,
+    "baseAttrs": {
+      "maxHpAdditionVal": 2052
+    },
+    "randomAttrs": {
+      "attackAdditionVal": 66.53210125785331,
+      "maxHpAdditionRate": 0.05596606047305841,
+      "attackAdditionRate": 0.029724675312678042,
+      "speedAdditionVal": 2.444001925624824
+    },
+    "randomAttrRolls": [
+      [
+        "attackAdditionRate",
+        0.9908225104226014
+      ],
+      [
+        "maxHpAdditionRate",
+        0.8998307119919191
+      ],
+      [
+        "attackAdditionVal",
+        0.8113069669896973
+      ],
+      [
+        "speedAdditionVal",
+        0.8146673085416081
+      ],
+      [
+        "attackAdditionVal",
+        0.8386903077280208
+      ],
+      [
+        "attackAdditionVal",
+        0.8141546237212935
+      ],
+      [
+        "maxHpAdditionRate",
+        0.965704637110028
+      ]
+    ]
+  },
+  {
+    "uid": "retention-case-08",
+    "equipId": 150006,
+    "suitId": 300024,
+    "strongLevel": 15,
+    "lock": true,
+    "inHero": false,
+    "love": false,
+    "garbage": false,
+    "inPlan": false,
+    "singleAttr": 0,
+    "baseAttrs": {
+      "maxHpAdditionVal": 2052
+    },
+    "randomAttrs": {
+      "maxHpAdditionRate": 0.054062615694880405,
+      "attackAdditionRate": 0.07780816432415287,
+      "speedAdditionVal": 7.916111756431926,
+      "critRateAdditionVal": 0.025599944881575666
+    },
+    "randomAttrRolls": [
+      [
+        "maxHpAdditionRate",
+        0.8222706500187452
+      ],
+      [
+        "critRateAdditionVal",
+        0.8533314960525222
+      ],
+      [
+        "attackAdditionRate",
+        0.847549318018379
+      ],
+      [
+        "speedAdditionVal",
+        0.8906371780880703
+      ],
+      [
+        "maxHpAdditionRate",
+        0.9798165398106017
+      ],
+      [
+        "attackAdditionRate",
+        0.8699434029188956
+      ],
+      [
+        "attackAdditionRate",
+        0.8761127565344877
+      ],
+      [
+        "speedAdditionVal",
+        0.8012813664390889
+      ],
+      [
+        "speedAdditionVal",
+        0.9467853742834826
+      ]
+    ]
+  }
+]

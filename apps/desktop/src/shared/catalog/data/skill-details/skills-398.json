@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "424",
+    "awakened": false,
+    "id": "4241",
+    "name": "呱·归鸟",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-1ab0c4833666617c4eed69a2dbc3e1bfacaa90a6effb0b9f85689d56e28c7d31.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用画卷攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "424",
+    "awakened": false,
+    "id": "4242",
+    "name": "呱·花鸟相闻",
+    "type": "主动",
+    "icon": "/assets/skills/capture-9f5e0e43df625f5fa5b52dbc95ab01a7950003fdbf04f503353be50cb6b5f07a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "治疗增至2.5%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "治疗增至3.0%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "治疗增至3.5%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "治疗增至4.0%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "为友方全体治疗生命上限2%的生命。"
+  },
+  {
+    "heroId": "425",
+    "awakened": false,
+    "id": "4251",
+    "name": "呱·蓬莱玉枝",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-382411808c500b4eb16878ba36bbaa41271a0022f2993db3c0aaa918624f9cc7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用蓬莱玉枝召唤灵气攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "425",
+    "awakened": false,
+    "id": "4252",
+    "name": "呱·龙首之玉",
+    "type": "主动",
+    "icon": "/assets/skills/capture-68fd652237a426bd478488ce5276c58a46e1a0db4691c012344dcd3d450f932c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升效果抵抗效果增至2%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升效果抵抗效果增至3%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升效果抵抗效果增至4%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升效果抵抗效果增至5%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "创造存在1回合的幻境，使友方全体提升5%防御、1%效果抵抗。"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "uid": "retention-case-09",
+    "equipId": 150006,
+    "suitId": 300024,
+    "strongLevel": 15,
+    "lock": true,
+    "inHero": false,
+    "love": false,
+    "garbage": false,
+    "inPlan": false,
+    "singleAttr": 0,
+    "baseAttrs": {
+      "maxHpAdditionVal": 2052
+    },
+    "randomAttrs": {
+      "defenseAdditionVal": 8.721315146706308,
+      "defenseAdditionRate": 0.0792571829185001,
+      "speedAdditionVal": 2.809716665373685,
+      "debuffResist": 0.10680647006156221
+    },
+    "randomAttrRolls": [
+      [
+        "defenseAdditionRate",
+        0.8662313007670066
+      ],
+      [
+        "speedAdditionVal",
+        0.9365722217912283
+      ],
+      [
+        "defenseAdditionVal",
+        0.8118991888190813
+      ],
+      [
+        "debuffResist",
+        0.8519531632255248
+      ],
+      [
+        "debuffResist",
+        0.9699772431262714
+      ],
+      [
+        "defenseAdditionRate",
+        0.9161972548281366
+      ],
+      [
+        "debuffResist",
+        0.8482313451872588
+      ],
+      [
+        "defenseAdditionVal",
+        0.9323638405221804
+      ],
+      [
+        "defenseAdditionRate",
+        0.8594775416881939
+      ]
+    ]
+  },
+  {
+    "uid": "retention-case-10",
+    "equipId": 150006,
+    "suitId": 300024,
+    "strongLevel": 15,
+    "lock": true,
+    "inHero": false,
+    "love": false,
+    "garbage": false,
+    "inPlan": false,
+    "singleAttr": 0,
+    "baseAttrs": {
+      "maxHpAdditionVal": 2052
+    },
+    "randomAttrs": {
+      "attackAdditionRate": 0.08129794262025201,
+      "speedAdditionVal": 2.714322559455002,
+      "critRateAdditionVal": 0.02416346013051189,
+      "debuffResist": 0.10889405384545711
+    },
+    "randomAttrRolls": [
+      [
+        "speedAdditionVal",
+        0.9047741864850006
+      ],
+      [
+        "critRateAdditionVal",
+        0.8054486710170631
+      ],
+      [
+        "attackAdditionRate",
+        0.9280380391133946
+      ],
+      [
+        "debuffResist",
+        0.9508898719558638
+      ],
+      [
+        "debuffResist",
+        0.896540769376408
+      ],
+      [
+        "attackAdditionRate",
+        0.8370524872762495
+      ],
+      [
+        "attackAdditionRate",
+        0.9448408942854232
+      ],
+      [
+        "debuffResist",
+        0.8749207048041558
+      ]
+    ]
+  }
+]

@@ -1,0 +1,163 @@
+[
+  {
+    "heroId": "301",
+    "awakened": true,
+    "id": "3011",
+    "name": "降魔杖",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-a64da6ed2fe287e6a3b32108c6a39ad2b3edd3f5aa6bbe0c1010615f46a3a53f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3010:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3010:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3010:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3010:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3010:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:3010:1": {
+        "description": "降低10%效果命中。",
+        "name": "降魔",
+        "references": []
+      }
+    },
+    "baseDescription": "用降魔杖轰出冲击波来攻击敌方目标，造成攻击100%伤害并有100%基础概率附加降魔，持续2回合。"
+  },
+  {
+    "heroId": "301",
+    "awakened": true,
+    "id": "3012",
+    "name": "轮回",
+    "type": "被动",
+    "icon": "/assets/skills/capture-8d7f2c09076e2cafbe1294473cccdc0c7880d929f2c4a8fb071a7d134b121347.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "buff:3012:1",
+          "skill:3013:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "buff:3012:1",
+          "skill:3013:1"
+        ],
+        "upgrade": "伤害增加至143%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "buff:3012:1",
+          "skill:3013:1"
+        ],
+        "upgrade": "击退行动条增至40%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "buff:3012:1",
+          "skill:3013:1"
+        ],
+        "upgrade": "伤害增加至150%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "buff:3012:1",
+          "skill:3013:1"
+        ],
+        "upgrade": "击退行动条增至50%"
+      }
+    ],
+    "effects": {
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "buff:3012:1": {
+        "description": "累计6颗时，消耗全部的佛珠来对敌方全体造成攻击136%伤害，并有30%概率击退30%行动条。",
+        "name": "佛珠",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "skill:3013:1": {
+        "description": "打坐2回合，此期间若自身未处于无法动作：友方在回合开始前，有40%概率（每颗佛珠额外提升10%）驱散1个减益状态或控制效果，每个成功驱散可为其治疗生命上限3%的生命，并消耗1颗佛珠在目标回合后增加其30%行动条；若未成功驱散，则提升目标40%效果抵抗，持续1回合。",
+        "name": "禅意",
+        "references": [
+          "tips:17:1",
+          "buff:3012:1",
+          "tips:3:1"
+        ],
+        "upgrades": {
+          "2": "治疗增至4%",
+          "3": "驱散个数增至2个",
+          "4": "治疗增至5%",
+          "5": "驱散个数增至3个"
+        }
+      }
+    },
+    "baseDescription": "敌方每次行动，若自身未处于无法动作，获得1颗佛珠。\n『禅意』打坐期间，没有佛珠时将立即获得1颗佛珠。"
+  }
+]

@@ -1,0 +1,173 @@
+[
+  {
+    "heroId": "259",
+    "awakened": true,
+    "id": "2592",
+    "name": "生生不息",
+    "type": "被动",
+    "icon": "/assets/skills/game-cd9640e233c046f3ee194c9454e9261515aacb56351921fe4846232913af5690.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2592:1",
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2592:1",
+          "tips:3:1"
+        ],
+        "upgrade": "效果反弹概率增至12%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2592:1",
+          "tips:3:1"
+        ],
+        "upgrade": "效果反弹概率增至14%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2592:1",
+          "tips:3:1"
+        ],
+        "upgrade": "效果反弹概率增至16%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2592:1",
+          "tips:3:1"
+        ],
+        "upgrade": "效果反弹概率增至20%"
+      }
+    ],
+    "effects": {
+      "buff:2592:1": {
+        "description": "汇聚了森林之息，使小鹿男获得了强大力量。",
+        "name": "生生不息",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "回合结束时，若当回合没消耗生生不息则获得1层该状态，上限3层。\n受到控制效果时，有10%概率将该效果反弹给随机敌方。\n敌方施放鬼火技能时，增加20%行动条。"
+  },
+  {
+    "heroId": "260",
+    "awakened": false,
+    "id": "2601",
+    "name": "蛇行击",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-1ae5803dc127ee0d0c376f6933a4ffb8566661ea44cf4399bfe31ed059a5bdab.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:99:1",
+          "buff:2603:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:99:1",
+          "buff:2603:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:99:1",
+          "buff:2603:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至94%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:99:1",
+          "buff:2603:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至98%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:99:1",
+          "buff:2603:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至102%"
+      },
+      {
+        "level": 6,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:99:1",
+          "buff:2603:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至33%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:99:1": {
+        "description": "降低10%速度，受到间接伤害时，视同降低 10点×中毒等级 防御，多个中毒可叠加计算。",
+        "name": "中毒",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "buff:2603:1": {
+        "description": "回合后造成间接伤害。",
+        "name": "焚火",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "鞭打敌方目标，造成攻击86%伤害，并有100%基础概率附加3级中毒，持续5回合；然后对其附加焚火，造成攻击22%间接伤害，持续1回合。"
+  }
+]

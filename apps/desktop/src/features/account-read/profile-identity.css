@@ -1,0 +1,95 @@
+/* 角色档案编号与主玩号切换样式。 */
+@layer features {
+  .profile-seal {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-role-id {
+    --profile-copy-size: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: var(--z-space-6);
+    gap: 0 var(--z-space-2);
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-meta);
+  }
+  .profile-role-id > span:first-child {
+    flex: none;
+  }
+  .profile-role-id .copy-value {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0, auto) var(--profile-copy-size);
+    min-width: 0;
+    gap: var(--z-space-1);
+  }
+  .profile-role-id .copy-value b {
+    min-width: 0;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .profile-role-id .copy-button {
+    position: absolute;
+    grid-column: 2;
+    grid-row: 1;
+    inset-inline-end: 0;
+    top: 50%;
+    width: var(--profile-copy-size);
+    height: var(--profile-copy-size);
+    transform: translateY(-50%);
+  }
+  .profile-role-id .copy-feedback {
+    grid-column: 1 / -1;
+    font-size: var(--z-type-help);
+  }
+  .profile-role-id .copy-feedback:empty {
+    display: none;
+  }
+
+  /* 档案卡片顶部主玩号一键切换按钮，复用当前主题色并区分已设与未设态。 */
+  .profile-primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-1);
+    padding: 3px 9px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 12px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font: inherit;
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .profile-primary-button:hover:not(:disabled) {
+    color: var(--z-brand-primary);
+    background: var(--z-bg-hover);
+    border-color: var(--z-brand-primary);
+  }
+  .profile-primary-button.is-primary {
+    color: var(--z-brand-primary);
+    background: var(--z-brand-soft-bg);
+    border-color: var(--z-brand-soft-border);
+    font-weight: 600;
+  }
+  .profile-primary-button.is-primary:hover:not(:disabled) {
+    background: var(--z-brand-soft-hover);
+    border-color: var(--z-brand-primary);
+  }
+  .profile-primary-button:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  .profile-primary-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "heroId": "212",
+    "awakened": false,
+    "id": "2121",
+    "name": "羽刃",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-c97dc1af7158ee43ee16b7a8976402f715e145347d7b3284664df3e0e21d9c47.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2121:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2121:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2121:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2121:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2121:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2121:1": {
+        "description": "降低10%效果命中。",
+        "name": "障目",
+        "references": []
+      }
+    },
+    "baseDescription": "以妖力硬化自身的羽毛射向敌方目标，造成攻击100%伤害并有100%基础概率附加障目，持续2回合。"
+  },
+  {
+    "heroId": "212",
+    "awakened": false,
+    "id": "2122",
+    "name": "羽衣",
+    "type": "被动",
+    "icon": "/assets/skills/capture-d76d39e2988ad81380ebc5b6a1969abedbe881f8ea5851d54008c1881526510c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "抵挡比例增至3.5%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "抵挡比例增至4%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "抵挡比例增至4.5%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "抵挡比例增至5%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "受到伤害时，抵挡等同生命上限3%的伤害，最多抵挡该次伤害的40%。"
+  },
+  {
+    "heroId": "212",
+    "awakened": false,
+    "id": "2123",
+    "name": "魂之祭献",
+    "type": "主动",
+    "icon": "/assets/skills/capture-17dcc648e0797f37603127dbe8792d06506ab91ab793ee72383d64e476aa5300.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      }
+    ],
+    "effects": {},
+    "baseDescription": "复活友方全体，并为其治疗生命上限30%生命，然后牺牲自身。"
+  }
+]

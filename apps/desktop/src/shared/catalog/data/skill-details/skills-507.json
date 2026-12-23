@@ -1,0 +1,119 @@
+[
+  {
+    "heroId": "606",
+    "awakened": true,
+    "id": "6061",
+    "name": "和音",
+    "type": "普攻",
+    "icon": "/assets/skills/heian-536eda7d9c8ec173d418611bf53535f5f5aa172a1ca6629a6f025776f22316ec.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "光符自敲击的琴键处飞出，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "606",
+    "awakened": true,
+    "id": "6062",
+    "name": "与风言",
+    "type": "被动",
+    "icon": "/assets/skills/heian-8f3de3b5b900f3d675b804737d93fc513ef92da8d922dab669e3447b70d6a489.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6062:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6062:1"
+        ],
+        "upgrade": "敌方回合结束时，言和额外获得1层节律"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6062:1"
+        ],
+        "upgrade": "减伤提升至40%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6062:1"
+        ],
+        "upgrade": "节律上限降至8层"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6062:1"
+        ],
+        "upgrade": "节律到达上限时，若处于控制效果，则提升50%行动条"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:6062:1": {
+        "description": "上限10层。达到上限时，消耗层数并无消耗进行奏乐。",
+        "name": "节律",
+        "references": [
+          "tips:6061:1"
+        ]
+      },
+      "tips:6061:1": {
+        "description": "处于沐之律，施放「浴此沐音」；处于清之律，施放「聆此清音」。",
+        "name": "奏乐",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。韵律伴风长歌，言和获得20%减伤。全体目标回合结束时，言和获得1层节律。"
+  }
+]

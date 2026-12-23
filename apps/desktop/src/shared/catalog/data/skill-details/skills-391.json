@@ -1,0 +1,154 @@
+[
+  {
+    "heroId": "407",
+    "awakened": true,
+    "id": "4071",
+    "name": "乱打",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-c24ce729d11a11960f1ef2a2012d33e319b7b9608c3a5f3609ae499647fa9f3f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至35%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至37%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至39%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至41%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "跳过去用手狠抓敌方目标3次，每次造成攻击33%伤害。"
+  },
+  {
+    "heroId": "407",
+    "awakened": true,
+    "id": "4072",
+    "name": "低吟",
+    "type": "主动",
+    "icon": "/assets/skills/capture-bbb0754c989913a469d83187921e7fc75fe768d41f73e059a83b3cbc7fd07610.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:4072:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:4072:1": {
+        "description": "提升40点速度。",
+        "name": "低吟",
+        "references": []
+      }
+    },
+    "baseDescription": "一边低吟着曲子一边放飞风筝，使友方全体获得低吟，持续1回合。"
+  },
+  {
+    "heroId": "408",
+    "awakened": false,
+    "id": "4081",
+    "name": "蓄力一击",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-84a3601e7a18074de883c8899cf36c7d6c3ff9cefd202fb4a96a330edac2f6a7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "跳起来用力击打敌方目标，造成该目标的攻击100%伤害（不超过帚神自身攻击150%）。"
+  },
+  {
+    "heroId": "408",
+    "awakened": false,
+    "id": "4082",
+    "name": "大扫除",
+    "type": "主动",
+    "icon": "/assets/skills/capture-6137d2718a7f4658d6bfb26f619b34b1dfca6c96b414f6a1c2bac4551bb6e276.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至114%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至131%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "一边清扫地面一边攻击敌方全体，造成攻击109%伤害。"
+  }
+]

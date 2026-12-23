@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "341",
+    "awakened": true,
+    "id": "3411",
+    "name": "焚天",
+    "type": "普攻",
+    "icon": "/assets/skills/game-f93d843f22857603967fb78b26a770fa345cf0f77f05bd4df6c299087a824cd6.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:3414:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:3414:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:3414:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:3414:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:3414:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:18:1": {
+        "description": "伤害类型的一种，无视防御，不会暴击。",
+        "name": "真实伤害",
+        "references": []
+      },
+      "official-skill:0:3414": {
+        "name": "烈焰焚天",
+        "description": "催动巨大的烈焰陨石坠落，猛烈攻击敌方目标，造成攻击196%伤害，并溅射其他敌方，造成等同主目标所受伤害20%的真实伤害，溅射伤害不会触发自身御魂效果。",
+        "upgrades": {
+          "2": "伤害增加至206%，溅射比例增至25%",
+          "3": "伤害增加至216%，溅射比例增至30%",
+          "4": "伤害增加至226%，溅射比例增至35%",
+          "5": "伤害增加至245%，溅射比例增至40%"
+        }
+      }
+    },
+    "baseDescription": "驱动鬼火球攻击敌方目标，造成攻击100%伤害。\n处于鬼王姿态时替换为『烈焰焚天』，等级随『焚天』技能强化。"
+  },
+  {
+    "heroId": "341",
+    "awakened": true,
+    "id": "3412",
+    "name": "红莲",
+    "type": "被动",
+    "icon": "/assets/skills/game-4fa36338fd285caf9c46bd92a722bbc97835ba90379f2d40f76d051d14c62e5a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "buff:3411:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "buff:3411:1"
+        ],
+        "upgrade": "受到治疗减少效果降低至40%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "buff:3411:1"
+        ],
+        "upgrade": "大妖之力使友方全体每损失1%生命，额外提升1%减伤"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "buff:3411:1"
+        ],
+        "upgrade": "受到治疗减少效果降低至30%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "buff:3411:1"
+        ],
+        "upgrade": "自身受大妖之力影响效果加倍"
+      }
+    ],
+    "effects": {
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "buff:3411:1": {
+        "description": "每损失1%生命，提升1%伤害；多个鬼王酒吞童子的大妖之力效果不叠加。",
+        "name": "大妖之力",
+        "references": []
+      }
+    },
+    "baseDescription": "免疫控制效果和放逐，受到治疗效果减少50%。\n使友方全体获得大妖之力。"
+  }
+]

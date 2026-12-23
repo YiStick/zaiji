@@ -1,0 +1,99 @@
+/* @zaiji/ui 输入域原语样式（含 bare 零边框变体与 .z-input-shell > .z-input-el 防双层边框护栏）。 */
+@layer primitives {
+  .z-input-shell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 0 10px;
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-input);
+    border-radius: var(--z-radius-ctrl);
+    color: var(--z-text-1);
+    transition:
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      box-shadow var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .z-input-shell:hover:not([data-disabled="true"]) {
+    border-color: var(--z-border-strong);
+  }
+  .z-input-shell:focus-within {
+    border-color: var(--z-brand-primary);
+    outline: 2px solid var(--z-brand-soft-border);
+    outline-offset: 0;
+  }
+  .z-input-shell[data-invalid="true"] {
+    border-color: var(--z-danger-fg);
+  }
+  .z-input-shell[data-size="sm"] {
+    min-height: 30px;
+    padding: 0 8px;
+  }
+  .z-input-shell[data-size="lg"] {
+    min-height: 40px;
+  }
+  .z-input-shell[data-disabled="true"] {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+  .z-input-shell[data-variant="bare"] {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+  }
+  .z-input-shell[data-variant="bare"]:hover:not([data-disabled="true"]),
+  .z-input-shell[data-variant="bare"]:focus-within {
+    border-color: transparent;
+    box-shadow: none;
+    outline: none;
+  }
+  .z-input-el,
+  .z-textarea-el {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--z-text-1);
+    font-family: inherit;
+    font-size: var(--z-type-control);
+  }
+  .z-input-shell > .z-input-el {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+  }
+  .z-input-shell > .z-input-el:focus,
+  .z-input-shell > .z-input-el:focus-visible {
+    border: 0;
+    box-shadow: none;
+    outline: none;
+  }
+  .z-textarea-el {
+    padding: 8px 10px;
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-input);
+    border-radius: var(--z-radius-ctrl);
+    line-height: 1.5;
+    resize: vertical;
+    transition: border-color var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .z-textarea-el:hover:not(:disabled) {
+    border-color: var(--z-border-strong);
+  }
+  .z-textarea-el:focus {
+    border-color: var(--z-brand-primary);
+    outline: 2px solid var(--z-brand-soft-border);
+  }
+}

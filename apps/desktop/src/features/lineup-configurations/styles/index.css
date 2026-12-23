@@ -1,0 +1,14 @@
+/* 阵容配置工作台样式入口，按层叠顺序组合专业工作台与沉浸一图流模块。 */
+@import './lc-tokens.css';
+@import './lc-controls.css';
+@import './lc-layout.css';
+@import './lc-library.css';
+@import './lc-board-header.css';
+@import './lc-slot-cards.css';
+@import './lc-slot-details.css';
+@import './lc-flow-validation.css';
+@import './lc-inspector.css';
+@import './lc-stat-fields.css';
+@import './lc-immersive.css';
+@import './lc-dialogs.css';
+@import './lc-picker.css';

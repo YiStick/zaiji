@@ -1,0 +1,156 @@
+/* @zaiji/ui 合成层动效系统（浮层入退场、平滑折叠、流光进度条与控件微交互）。 */
+@layer patterns {
+  /* 浮层入退场状态（由 usePresence 驱动 data-state） */
+  .z-backdrop[data-state="entering"],
+  .z-backdrop[data-state="entered"] {
+    animation: zBackdropIn var(--z-motion-enter-dur) var(--z-motion-ease-enter)
+      both;
+  }
+  .z-backdrop[data-state="exiting"] {
+    pointer-events: none;
+    animation: zBackdropOut 200ms var(--z-motion-ease-exit, var(--z-ease-exit))
+      both;
+  }
+
+  .z-dialog-panel[data-state="entering"],
+  .z-dialog-panel[data-state="entered"] {
+    animation: zDialogIn 240ms var(--z-motion-ease-enter, var(--z-ease-enter))
+      both;
+  }
+  .z-dialog-panel[data-state="exiting"] {
+    pointer-events: none;
+    animation: zDialogOut 200ms var(--z-motion-ease-exit, var(--z-ease-exit))
+      both;
+  }
+
+  .z-drawer-panel[data-state="entering"],
+  .z-drawer-panel[data-state="entered"] {
+    animation: zDrawerIn var(--z-motion-enter-dur) var(--z-motion-ease-enter)
+      both;
+  }
+  .z-drawer-panel[data-state="exiting"] {
+    pointer-events: none;
+    animation: zDrawerOut var(--z-motion-exit-dur) var(--z-motion-ease-exit)
+      both;
+  }
+
+  .z-floating-panel[data-state="entering"],
+  .z-floating-panel[data-state="entered"] {
+    animation: zPopoverIn var(--z-motion-enter-dur) var(--z-motion-ease-enter)
+      both;
+  }
+  .z-floating-panel[data-state="exiting"] {
+    pointer-events: none;
+    animation: zPopoverOut var(--z-motion-exit-dur) var(--z-motion-ease-exit)
+      both;
+  }
+
+  .z-tooltip-panel {
+    animation: zTooltipIn var(--z-dur-fast) var(--z-motion-ease-enter) both;
+  }
+
+  .z-toast-item {
+    animation: zToastIn var(--z-motion-enter-dur) var(--z-motion-ease-enter)
+      both;
+  }
+  .z-toast-item[data-state="exiting"] {
+    pointer-events: none;
+    animation: zToastOut var(--z-motion-exit-dur) var(--z-motion-ease-exit) both;
+  }
+
+  /* 零 JS 平滑折叠区域（Collapse / Accordion） */
+  .z-collapse-region {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--z-motion-enter-dur) var(--z-motion-ease-enter),
+      opacity var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .z-collapse-region[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .z-collapse-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .z-collapse-chevron {
+    display: inline-flex;
+    transition: transform var(--z-dur-fast) var(--z-motion-ease-enter);
+  }
+  .z-collapse-chevron[data-open="true"] {
+    transform: rotate(180deg);
+  }
+
+  /* 进度条轨道、平滑伸缩与进行中流光扫过 */
+  .z-progress-track {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--z-bg-recessed);
+    overflow: hidden;
+  }
+  .z-progress-bar {
+    position: relative;
+    height: 100%;
+    border-radius: 999px;
+    overflow: hidden;
+    transform-origin: left center;
+    transition:
+      transform var(--z-dur-slow) var(--z-ease-enter),
+      background-color var(--z-dur-normal) var(--z-ease-standard);
+  }
+  .z-progress-bar[data-active="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 45%) 50%,
+      transparent 100%
+    );
+    animation: zProgressSheen 2.4s var(--z-ease-standard) infinite;
+    pointer-events: none;
+  }
+  .z-progress-bar[data-indeterminate="true"] {
+    width: 42%;
+    animation: zProgressIndeterminate 1.45s var(--z-ease-standard) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .z-dialog-panel,
+    .z-backdrop {
+      animation: none;
+      transform: none;
+    }
+    .z-progress-bar {
+      transition: none;
+    }
+    .z-progress-bar[data-active="true"]::after,
+    .z-progress-bar[data-indeterminate="true"] {
+      animation: none;
+    }
+  }
+
+  /* 内容轻入场与表单校验报错轻抖 */
+  .z-enter-fade-up {
+    animation: zFadeUpIn var(--z-motion-enter-dur) var(--z-motion-ease-enter)
+      both;
+  }
+  .z-shake-invalid {
+    animation: zShakeX 280ms var(--z-ease-standard);
+  }
+
+  /* 窗口边缘实时缩放期间暂停高开销毛玻璃回读与过渡动画，确保顶栏与侧栏严格跟手。 */
+  :root.zaiji-root[data-resizing="true"] body {
+    --z-glass-filter-topbar: none;
+    --z-glass-bg-topbar: var(--z-bg-surface);
+    --z-glass-bg-shell: var(--z-bg-shell);
+    --z-dur-instant: 0ms;
+    --z-dur-fast: 0ms;
+    --z-dur-normal: 0ms;
+    --z-dur-slow: 0ms;
+  }
+}

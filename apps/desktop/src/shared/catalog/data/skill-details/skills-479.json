@@ -1,0 +1,112 @@
+[
+  {
+    "heroId": "592",
+    "awakened": true,
+    "id": "5923",
+    "name": "骄阳长明",
+    "type": "主动",
+    "icon": "/assets/skills/game-57300414bcf398cdab6784ea88d849a8708c35cc1f0377781f302816b5bc84ab.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:28:1",
+          "tips:5923:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:28:1",
+          "tips:5923:1"
+        ],
+        "upgrade": "群体攻击伤害增加至68%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:28:1",
+          "tips:5923:1"
+        ],
+        "upgrade": "群体攻击伤害增加至72%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:28:1",
+          "tips:5923:1"
+        ],
+        "upgrade": "群体攻击伤害增加至76%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:28:1",
+          "tips:5923:1"
+        ],
+        "upgrade": "群体攻击伤害增加至80%；每有1位敌方式神被击败，平将门受到伤害降低7%，固定伤害系数提升5%（至多触发5次）"
+      }
+    ],
+    "effects": {
+      "tips:28:1": {
+        "description": "伤害类型的一种，无视防御，不会暴击，不受增减伤效果影响。",
+        "name": "固定伤害",
+        "references": []
+      },
+      "tips:5923:1": {
+        "description": "每强化3次，平将门立即进入时之隙。",
+        "name": "布都御魂",
+        "references": []
+      }
+    },
+    "baseDescription": "平将门迸发神力，攻击敌方全体3次，每次造成攻击64%伤害；随后对指定敌方目标造成等同于本次攻击造成总伤害（包含被吸收的部分）18%的固定伤害。造成击败时，获得3点鬼火并强化1次布都御魂。"
+  },
+  {
+    "heroId": "593",
+    "awakened": false,
+    "id": "5931",
+    "name": "锋芒前奏",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-4ce38d0092e7791fada1a172dbd81f0d04a6c4a1014dd041baf8b763dde5efef.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "掷出飞刃突袭敌方，造成攻击100%伤害。"
+  }
+]

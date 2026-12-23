@@ -1,0 +1,179 @@
+{
+  "414": {
+    "name": "大天狗呱",
+    "avatar": "/assets/shikigami/414.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·风袭",
+      "呱·羽刃暴风"
+    ]
+  },
+  "415": {
+    "name": "酒吞呱",
+    "avatar": "/assets/shikigami/415.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·鬼葫芦",
+      "呱·狂啸"
+    ]
+  },
+  "416": {
+    "name": "荒川呱",
+    "avatar": "/assets/shikigami/416.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·游鱼",
+      "呱·吞噬"
+    ]
+  },
+  "417": {
+    "name": "阎魔呱",
+    "avatar": "/assets/shikigami/417.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·鬼面",
+      "呱·怨魂重压"
+    ]
+  },
+  "418": {
+    "name": "两面佛呱",
+    "avatar": "/assets/shikigami/418.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·风雷两生",
+      "呱·神罪连击"
+    ]
+  },
+  "419": {
+    "name": "小鹿男呱",
+    "avatar": "/assets/shikigami/419.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·森之力",
+      "呱·鹿角冲撞"
+    ]
+  },
+  "420": {
+    "name": "茨木呱",
+    "avatar": "/assets/shikigami/420.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·黑焰",
+      "呱·地狱之手"
+    ]
+  },
+  "421": {
+    "name": "青行灯呱",
+    "avatar": "/assets/shikigami/421.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·幽光",
+      "呱·吸魂灯"
+    ]
+  },
+  "422": {
+    "name": "妖刀姬呱",
+    "avatar": "/assets/shikigami/422.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·不祥之刃",
+      "呱·杀戮"
+    ]
+  },
+  "423": {
+    "name": "一目连呱",
+    "avatar": "/assets/shikigami/423.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·风符·破",
+      "呱·风神之佑"
+    ]
+  },
+  "424": {
+    "name": "花鸟卷呱",
+    "avatar": "/assets/shikigami/424.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·归鸟",
+      "呱·花鸟相闻"
+    ]
+  },
+  "425": {
+    "name": "辉夜姬呱",
+    "avatar": "/assets/shikigami/425.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·蓬莱玉枝",
+      "呱·龙首之玉"
+    ]
+  },
+  "426": {
+    "name": "荒呱",
+    "avatar": "/assets/shikigami/426.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·星轨",
+      "呱·天罚·星"
+    ]
+  },
+  "427": {
+    "name": "彼岸花呱",
+    "avatar": "/assets/shikigami/427.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·死亡之花",
+      "呱·血之花海"
+    ]
+  },
+  "428": {
+    "name": "雪童子呱",
+    "avatar": "/assets/shikigami/428.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·雪走",
+      "呱·胧月雪华斩"
+    ]
+  },
+  "429": {
+    "name": "玉藻前呱",
+    "avatar": "/assets/shikigami/429.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·灵击",
+      "呱·堕天"
+    ]
+  },
+  "430": {
+    "name": "御馔津呱",
+    "avatar": "/assets/shikigami/430.png",
+    "rarity": "呱",
+    "referenceSkills": [
+      "呱·一矢",
+      "呱·燃爆破魔箭"
+    ]
+  },
+  "433": {
+    "name": "生剥鬼",
+    "avatar": "/assets/shikigami/433.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "扫堂桶"
+    ]
+  },
+  "499": {
+    "name": "鬼武达摩",
+    "avatar": "/assets/shikigami/499.png",
+    "rarity": "素材",
+    "referenceSkills": []
+  },
+  "500": {
+    "name": "神乐&定春",
+    "avatar": "/assets/shikigami/500.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "上吧，定春！",
+      "守护必达",
+      "全力以赴"
+    ]
+  }
+}

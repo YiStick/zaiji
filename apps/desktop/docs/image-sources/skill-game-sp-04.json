@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "3261",
+    "hero": "稻荷神御馔津",
+    "skillName": "狐铃",
+    "screenshot": "sp御馔津.png",
+    "indexHash": "51731b9d9d916438bd1e93ab203dda9b",
+    "package": "icon2.wpk",
+    "sha256": "25f1ba21476c09bee6e8271bf45668692db54d87d028441ed81a125ec35f404b",
+    "local": "/assets/skills/game-25f1ba21476c09bee6e8271bf45668692db54d87d028441ed81a125ec35f404b.png"
+  },
+  {
+    "skillId": "3262",
+    "hero": "稻荷神御馔津",
+    "skillName": "狐狩·日曜界",
+    "screenshot": "sp御馔津.png",
+    "indexHash": "9320e3d68c7bb21f8dd4847d92ff0443",
+    "package": "icon2.wpk",
+    "sha256": "baa03d8b033e666bd4ad494dc1c01e68158fd6deac03eb737901bcae8d0415ab",
+    "local": "/assets/skills/game-baa03d8b033e666bd4ad494dc1c01e68158fd6deac03eb737901bcae8d0415ab.png"
+  },
+  {
+    "skillId": "3263",
+    "hero": "稻荷神御馔津",
+    "skillName": "狐狩·月影界",
+    "screenshot": "sp御馔津.png",
+    "indexHash": "b22a28dbd6fe85ceac2b2ce3c3896c9b",
+    "package": "icon2.wpk",
+    "sha256": "6ad4f6aa23805f6223e57328627eb10d5af6707e372dadd38c452eb2a9da0483",
+    "local": "/assets/skills/game-6ad4f6aa23805f6223e57328627eb10d5af6707e372dadd38c452eb2a9da0483.png"
+  },
+  {
+    "skillId": "5661",
+    "hero": "晨晖惠比寿",
+    "skillName": "礼教",
+    "screenshot": "sp惠比寿.png",
+    "indexHash": "d893e8d4d835ed7cba5d6e985b27b6ad",
+    "package": "icon2.wpk",
+    "sha256": "5298ce4b3d845053227148b2c771eb1a384b3899923e4856931d0961c1a8c654",
+    "local": "/assets/skills/game-5298ce4b3d845053227148b2c771eb1a384b3899923e4856931d0961c1a8c654.png"
+  },
+  {
+    "skillId": "5662",
+    "hero": "晨晖惠比寿",
+    "skillName": "洪福降临",
+    "screenshot": "sp惠比寿.png",
+    "indexHash": "863d5d426e7b4e83b2872c91b85456c2",
+    "package": "icon2.wpk",
+    "sha256": "6beaeea2d803ae6ba6e9f83a1dd785b99de051228f64fcc692911e26d378c955",
+    "local": "/assets/skills/game-6beaeea2d803ae6ba6e9f83a1dd785b99de051228f64fcc692911e26d378c955.png"
+  },
+  {
+    "skillId": "5663",
+    "hero": "晨晖惠比寿",
+    "skillName": "委以重任",
+    "screenshot": "sp惠比寿.png",
+    "indexHash": "4af8eac9c1dd6eaee3f7f359140c891a",
+    "package": "icon2.wpk",
+    "sha256": "20fd585ea3554c881ee307d930e5e651f7a15a7dd706fe145b6444f5b0b6bb2b",
+    "local": "/assets/skills/game-20fd585ea3554c881ee307d930e5e651f7a15a7dd706fe145b6444f5b0b6bb2b.png"
+  },
+  {
+    "skillId": "5801",
+    "hero": "晴思日和坊",
+    "skillName": "轰隆隆",
+    "screenshot": "sp日和坊.png",
+    "indexHash": "5c50b7f1bfb90bb435db3a01bb4f4f9a",
+    "package": "icon2.wpk",
+    "sha256": "29efaef73fac4a05de17e63d5756e871a1a2d83e8a23bb1999dd9ef0c7b7bfae",
+    "local": "/assets/skills/game-29efaef73fac4a05de17e63d5756e871a1a2d83e8a23bb1999dd9ef0c7b7bfae.png"
+  },
+  {
+    "skillId": "5802",
+    "hero": "晴思日和坊",
+    "skillName": "澄空彩虹",
+    "screenshot": "sp日和坊.png",
+    "indexHash": "aef20891af200365bf1d1fdcfe397914",
+    "package": "icon2.wpk",
+    "sha256": "5645f1a8ad7e2fe2efabac7efa12bac0858a5af58e7a88294c1385c7964dea6c",
+    "local": "/assets/skills/game-5645f1a8ad7e2fe2efabac7efa12bac0858a5af58e7a88294c1385c7964dea6c.png"
+  },
+  {
+    "skillId": "5803",
+    "hero": "晴思日和坊",
+    "skillName": "晴日华光",
+    "screenshot": "sp日和坊.png",
+    "indexHash": "5f41becb21fc9708d45b74ad6cc586a3",
+    "package": "icon2.wpk",
+    "sha256": "bbfb5f35db2119594fbd6c80b88a591fe49e844b24d592fac9fa55ecd860d2c3",
+    "local": "/assets/skills/game-bbfb5f35db2119594fbd6c80b88a591fe49e844b24d592fac9fa55ecd860d2c3.png"
+  },
+  {
+    "skillId": "5781",
+    "hero": "神酿星熊童子",
+    "skillName": "小醉怡情",
+    "screenshot": "sp星熊童子.png",
+    "indexHash": "1e3a929da5f1eee04bec753e5539781a",
+    "package": "icon2.wpk",
+    "sha256": "2078d5979638896195ce5b884f9ed22486a425e436d8f8d5e320328aaef8db54",
+    "local": "/assets/skills/game-2078d5979638896195ce5b884f9ed22486a425e436d8f8d5e320328aaef8db54.png"
+  },
+  {
+    "skillId": "5782",
+    "hero": "神酿星熊童子",
+    "skillName": "宾主尽欢",
+    "screenshot": "sp星熊童子.png",
+    "indexHash": "851ea11bbed56c139959566bfe5cc251",
+    "package": "icon2.wpk",
+    "sha256": "d45db817871b6c0e54a19a92e7e11e6a74c3633a8496cf4c8aec6bb69e0dc071",
+    "local": "/assets/skills/game-d45db817871b6c0e54a19a92e7e11e6a74c3633a8496cf4c8aec6bb69e0dc071.png"
+  },
+  {
+    "skillId": "5783",
+    "hero": "神酿星熊童子",
+    "skillName": "饮过三巡",
+    "screenshot": "sp星熊童子.png",
+    "indexHash": "9ada3c473e484976972d05476de2b973",
+    "package": "icon2.wpk",
+    "sha256": "d177f5de866dd0073e05ffafd4c810222353ffcd93623623fa224f59851361b9",
+    "local": "/assets/skills/game-d177f5de866dd0073e05ffafd4c810222353ffcd93623623fa224f59851361b9.png"
+  },
+  {
+    "skillId": "5981",
+    "hero": "灼华桃花妖",
+    "skillName": "回春舞",
+    "screenshot": "sp桃花妖.png",
+    "indexHash": "f7d03fe749cd195bdec7c6484709cb9c",
+    "package": "icon2.wpk",
+    "sha256": "a6bfadf8eeaf1ad7ade7b5117f472ab9ff5094425602b91f20812f0441caa2d5",
+    "local": "/assets/skills/game-a6bfadf8eeaf1ad7ade7b5117f472ab9ff5094425602b91f20812f0441caa2d5.png"
+  },
+  {
+    "skillId": "5982",
+    "hero": "灼华桃花妖",
+    "skillName": "携芳意",
+    "screenshot": "sp桃花妖.png",
+    "indexHash": "af230f0c3b119d7fc78269a6493b36f0",
+    "package": "icon2.wpk",
+    "sha256": "f25cf3a38348f5e6920b35363ed6f0408902e1561039be3cb7d66e7a8626a06b",
+    "local": "/assets/skills/game-f25cf3a38348f5e6920b35363ed6f0408902e1561039be3cb7d66e7a8626a06b.png"
+  },
+  {
+    "skillId": "5983",
+    "hero": "灼华桃花妖",
+    "skillName": "醒时花",
+    "screenshot": "sp桃花妖.png",
+    "indexHash": "325f289528e14f6442e6d08e194ac6a4",
+    "package": "icon2.wpk",
+    "sha256": "0da0029ac8e53118eb54acefe8e4880d4a08f5d2542413fed877c5cf1e012331",
+    "local": "/assets/skills/game-0da0029ac8e53118eb54acefe8e4880d4a08f5d2542413fed877c5cf1e012331.png"
+  },
+  {
+    "skillId": "5841",
+    "hero": "时曜泷夜叉姬",
+    "skillName": "岁痕之断",
+    "screenshot": "sp泷夜叉姬.png",
+    "indexHash": "cb208757539e0f6296cc40dfc48dc229",
+    "package": "icon2.wpk",
+    "sha256": "77ad3e54d6025ba5696f02f6051531e0df49cac795d93a6b99a01fb209807291",
+    "local": "/assets/skills/game-77ad3e54d6025ba5696f02f6051531e0df49cac795d93a6b99a01fb209807291.png"
+  },
+  {
+    "skillId": "5842",
+    "hero": "时曜泷夜叉姬",
+    "skillName": "曜时之旅",
+    "screenshot": "sp泷夜叉姬.png",
+    "indexHash": "bc3d03d24268d7f2d90c62c84e685b90",
+    "package": "icon2.wpk",
+    "sha256": "ea832ef493678aec101ea823532f98ac124ca5a0cb36ebedc52f857f6c97ca7f",
+    "local": "/assets/skills/game-ea832ef493678aec101ea823532f98ac124ca5a0cb36ebedc52f857f6c97ca7f.png"
+  }
+]

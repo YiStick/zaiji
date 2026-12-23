@@ -1,0 +1,24 @@
+/* 客户端页面骨架内提示条、账号条吸顶与业务弹框圆角约束（裸控件交由 @zaiji/ui 统一接管）。 */
+@layer base {
+  .page-frame .notice {
+    overflow-wrap: anywhere;
+  }
+  .page-frame .account-strip {
+    top: var(--topbar-height);
+  }
+  .page-frame .settings-section-heading {
+    margin-bottom: var(--z-space-4);
+  }
+  .archive-dialog,
+  .confirm-dialog,
+  .multi-feedback-dialog {
+    border-radius: var(--z-radius-card);
+  }
+  .app-shell
+    :is(.archive-dialog, .confirm-dialog, .task-progress-dialog, .multi-preview-editor)
+    h2 {
+    font-size: var(--z-type-section);
+    line-height: var(--leading-section);
+    overflow-wrap: anywhere;
+  }
+}

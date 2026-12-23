@@ -1,0 +1,130 @@
+/* 顶栏顺序冲突告警入口按钮与方案顺序冲突弹框卡片样式，全程使用三主题语义令牌。 */
+@layer features {
+  .synthesis-conflict-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    border-color: color-mix(in srgb, var(--z-danger-fg) 48%, var(--z-border-default));
+    background: color-mix(in srgb, var(--z-danger-fg) 10%, var(--z-bg-surface));
+    color: var(--z-danger-fg);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .synthesis-conflict-trigger:hover {
+    background: color-mix(in srgb, var(--z-danger-fg) 16%, var(--z-bg-surface));
+  }
+
+  .synthesis-conflict-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.4em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--z-danger-fg) 18%, var(--z-bg-surface));
+    color: var(--z-danger-fg);
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .z-dialog-panel.synthesis-conflicts-dialog {
+    width: min(760px, 92vw);
+  }
+
+  .synthesis-conflicts-list {
+    display: grid;
+    gap: var(--z-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .synthesis-conflict-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3) var(--z-space-4);
+    min-width: 0;
+    padding: var(--z-space-3) var(--z-space-4);
+    border: 1px solid color-mix(in srgb, var(--z-danger-fg) 32%, var(--z-border-default));
+    border-inline-start: 3px solid var(--z-danger-fg);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+
+  .synthesis-conflict-main {
+    display: grid;
+    gap: var(--z-space-1);
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  .synthesis-conflict-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .synthesis-conflict-material-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--z-space-2);
+    border: 1px solid color-mix(in srgb, var(--z-danger-fg) 32%, var(--z-border-default));
+    border-radius: var(--z-radius-ctrl);
+    background: color-mix(in srgb, var(--z-danger-fg) 10%, var(--z-bg-surface));
+    color: var(--z-danger-fg);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+
+  .synthesis-conflict-pair {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+    overflow-wrap: anywhere;
+  }
+
+  .synthesis-conflict-msg {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+    overflow-wrap: anywhere;
+  }
+
+  .synthesis-conflict-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .synthesis-conflict-jump-btn {
+    min-height: var(--control-compact-min-height);
+    padding: 4px var(--z-space-3);
+    border-color: color-mix(in srgb, var(--z-brand-primary) 40%, var(--z-border-default));
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 700px) {
+    .z-dialog-panel.synthesis-conflicts-dialog {
+      width: calc(100% - 32px);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .synthesis-conflict-card {
+      padding: var(--z-space-3);
+    }
+  }
+}

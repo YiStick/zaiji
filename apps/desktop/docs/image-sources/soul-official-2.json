@@ -1,0 +1,92 @@
+[
+  {
+    "id": 300093,
+    "name": "奉海图",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300093.png",
+    "sha256": "d48e611567413a127b979565fde2644ac2d67c70b6ff7963a9422295a0c66ce5"
+  },
+  {
+    "id": 300094,
+    "name": "八咫镜",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300094.png",
+    "sha256": "562028212f4d7095ac8917ddd03e3f351050d0b6f03a12d0350e1fb97567f9a2"
+  },
+  {
+    "id": 300095,
+    "name": "天羽羽斩",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300095.png",
+    "sha256": "3edfffa70eb37a8a32c24dce7707ddc877f9674ddea364d1cf971ec590a36cd5"
+  },
+  {
+    "id": 300096,
+    "name": "预言星盘",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300096.png",
+    "sha256": "2ed722abc62be306549b963668976d409723df59266fe2a518d749807508fc87"
+  },
+  {
+    "id": 300097,
+    "name": "月之石",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300097.png",
+    "sha256": "26e717baa5f92e7cb5d2c84718e40687ede8458f42e040ea0906eb40d011447f"
+  },
+  {
+    "id": 300098,
+    "name": "纺缘锤",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300098.png",
+    "sha256": "5248c4807ef9b79d557d248b357fd5dc811d97eee5b55267c0abe65e151f9a6d"
+  },
+  {
+    "id": 300099,
+    "name": "稻荷穗箭",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300099.png",
+    "sha256": "6cf13c06ea5938af7c1893c038812956def4efddec294380a3baf6656feec767"
+  },
+  {
+    "id": 300100,
+    "name": "村正",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300100.png",
+    "sha256": "886171822de1e0f1d07b07a8283e4ea85d995753d92244158197266d9c8125dc"
+  },
+  {
+    "id": 300101,
+    "name": "要石",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300101.png",
+    "sha256": "b363660a386e60c7a700f41dd89456b8226fd971c63d8ae25fa32ecb0ce6fe13"
+  },
+  {
+    "id": 300102,
+    "name": "御神木",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300102.png",
+    "sha256": "524d77c812202587d1a2d3c9197ab81343e702764d0fcd156f04d998b181acc8"
+  },
+  {
+    "id": 300103,
+    "name": "见切斩",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300103.png",
+    "sha256": "7e9c833ca0ca2ea6612cb33c00b2e7bb58664a61b611994e1734fe5b6c5dddf2"
+  },
+  {
+    "id": 300104,
+    "name": "罗刹",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300104.png",
+    "sha256": "f229f360c774ba40989b2a9fd609c893a85c68cdbeb8e075d60aa85d853e0688"
+  },
+  {
+    "id": 300105,
+    "name": "神足",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300105.png",
+    "sha256": "cdab23812480ac71e0b7515d42a7fb179cd3ec6a6ad24728ab84e6c0eb15529f"
+  },
+  {
+    "id": 300106,
+    "name": "见谛道",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300106.png",
+    "sha256": "87e9d829dccb13f2b0450370c41fe9a3e84d83fa7b0860e00e9eecf0e54fbfa8"
+  },
+  {
+    "id": 300107,
+    "name": "空蝉",
+    "source": "https://cbg-yys.res.netease.com/game_res/suit/300107.png",
+    "sha256": "d1e6797a2ad991ec55d15c7408cdb241eea3502dfdd0768f64456dd26935b66d"
+  }
+]

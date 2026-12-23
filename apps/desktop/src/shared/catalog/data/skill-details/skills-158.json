@@ -1,0 +1,139 @@
+[
+  {
+    "heroId": "291",
+    "awakened": false,
+    "id": "2911",
+    "name": "墨染",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-1ad009f5525022e8082d5e92bca9473b652cba38363a804707333258e8b4a7d8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用毛笔攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "291",
+    "awakened": false,
+    "id": "2912",
+    "name": "云游",
+    "type": "主动",
+    "icon": "/assets/skills/capture-14c8d055c0664242a1f5f849a4f66f1d916cbaf492ba497c6849529e862722a9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "buff:2912:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "buff:2912:1",
+          "tips:15:1"
+        ],
+        "upgrade": "天书·无隙承受伤害改为不超过生命上限12%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "buff:2912:1",
+          "tips:15:1"
+        ],
+        "upgrade": "同时对生命比例最低的敌方，免消耗施放『万象之书』（技能等级1）"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "buff:2912:1",
+          "tips:15:1"
+        ],
+        "upgrade": "天书·无隙承受伤害改为不超过生命上限9%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "buff:2912:1",
+          "tips:15:1"
+        ],
+        "upgrade": "施放时，同时为另一生命比例最低的友方治疗书翁生命上限8%的生命，并使其获得天书·无隙"
+      }
+    ],
+    "effects": {
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "buff:2912:1": {
+        "description": "受到非传导伤害时，承受伤害不超过生命上限15%。",
+        "name": "天书·无隙",
+        "references": [
+          "tips:12:1"
+        ]
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:12:1": {
+        "description": "伤害类型的一种，不会暴击，不触发御魂「薙魂」。由某些式神的技能转化出现，例如式神椒图的『涓流』技能。",
+        "name": "传导伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "为友方目标治疗生命上限8%的生命，驱散或解除其带有的1个控制效果，并使其获得天书·无隙，维持1回合。"
+  }
+]

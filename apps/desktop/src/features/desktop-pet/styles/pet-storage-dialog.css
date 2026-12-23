@@ -1,0 +1,160 @@
+/* 本地模型空间、自定义存储目录迁移与 GitHub 下载源配置弹框样式。 */
+@layer features {
+  .pet-storage-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pet-storage-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+
+  .pet-storage-row button {
+    min-height: 32px;
+    padding: var(--z-space-1) var(--z-space-2);
+    font-size: var(--z-type-control);
+  }
+
+  .pet-storage-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    padding: var(--z-space-3) var(--z-space-4);
+    margin-bottom: var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+
+  .pet-storage-summary strong {
+    font-size: var(--z-type-card);
+    font-variant-numeric: tabular-nums;
+    color: var(--z-text-1);
+  }
+
+  .pet-storage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+
+  .pet-storage-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .pet-storage-meta strong {
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+  }
+
+  .pet-storage-meta span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pet-source-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    margin-top: var(--z-space-4);
+    padding: var(--z-space-3) var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+
+  .pet-source-form h3 {
+    margin: 0;
+    font-size: var(--z-type-card);
+    color: var(--z-text-1);
+  }
+
+  .pet-source-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-1);
+    font-size: var(--z-type-help);
+    color: var(--z-text-2);
+  }
+
+  .pet-storage-dir {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    padding: var(--z-space-3) var(--z-space-4);
+    margin-bottom: var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+
+  .pet-storage-dir-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+
+  .pet-storage-dir-head h3 {
+    margin: 0;
+    font-size: var(--z-type-card);
+    color: var(--z-text-1);
+  }
+
+  .pet-storage-dir-badge {
+    padding: 2px var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: 999px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+
+  .pet-storage-dir-badge--custom {
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+  }
+
+  .pet-storage-dir-path {
+    margin: 0;
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-input);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  .pet-storage-dir-notice {
+    margin: 0;
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-success-fg);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-success-fg);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+}

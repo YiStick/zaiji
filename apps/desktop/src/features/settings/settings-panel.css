@@ -1,0 +1,140 @@
+/* 设置中心 5 大通用分区共享排版、像素字号预览与绘卷列表样式（严格收拢于 @layer features）。 */
+@layer features {
+  .settings-group-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-4);
+  }
+
+  .settings-row-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+  }
+
+  .settings-row-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-3);
+  }
+
+  .settings-row-label {
+    min-width: 72px;
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+
+  .settings-row-hint {
+    margin: 0;
+    min-height: 18px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: 1.5;
+  }
+
+  .settings-divider {
+    height: 1px;
+    background: var(--z-border-subtle);
+  }
+
+  .settings-sub-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-1);
+  }
+
+  .settings-sub-title {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-group);
+    font-weight: 600;
+  }
+
+  .settings-sub-desc {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: 1.5;
+  }
+
+  .settings-banner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--z-space-2);
+  }
+
+  .settings-banner-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .settings-banner-info {
+    min-width: 0;
+  }
+
+  .settings-banner-name {
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .settings-banner-date {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .settings-banner-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    flex-shrink: 0;
+  }
+
+  .settings-size-pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .settings-font-slider-wrap {
+    flex: 1 1 200px;
+    min-width: 160px;
+    max-width: 280px;
+  }
+
+  .settings-font-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    min-height: 44px;
+  }
+
+  .settings-font-preview-sample {
+    color: var(--z-text-1);
+    font-size: var(--z-font-size-px, 14px);
+    line-height: 1.5;
+  }
+
+  .settings-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .settings-status-note {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: 1.5;
+  }
+}

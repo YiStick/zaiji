@@ -1,0 +1,308 @@
+[
+  {
+    "id": "liushahedi",
+    "name": "流沙河底",
+    "aliases": [
+      "yys流沙河底"
+    ],
+    "avatar": "/assets/creators/liushahedi.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "guild",
+    "roleLabel": "顺位道馆进攻常青树 · 全套方案码",
+    "summary": "道馆领域常青树，每周一至周四晚直播道馆，各版本全套进攻配置、馆主解法与友人帐文字码最全。",
+    "tags": [
+      "道馆",
+      "顺位道馆",
+      "馆主解法",
+      "寮突方案码"
+    ],
+    "activeEvidence": "2024–2026 持续更新 SP惠比寿、SP祸津神、神无月、UR大天狗等版本道馆九阵容码及实战。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "流沙河底",
+        "url": "https://space.bilibili.com/297721993",
+        "note": "4.5万粉，周一至周四晚直播道馆"
+      }
+    },
+    "repoLinks": [
+      {
+        "section": "lineup-recommendations",
+        "label": "已收录 12 条道馆/寮活动阵容"
+      }
+    ]
+  },
+  {
+    "id": "suiqu-xiaoqianmo",
+    "name": "随区小阡陌",
+    "avatar": "/assets/creators/suiqu-xiaoqianmo.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "guild",
+    "roleLabel": "道馆防守实测 · 馆主博 & 大结界师",
+    "summary": "开服老玩家，专攻高胜率道馆防守胜率实测与馆主布防排阵，兼顾挂机进攻思路。",
+    "tags": [
+      "道馆",
+      "道馆防守",
+      "馆主博",
+      "大结界师"
+    ],
+    "activeEvidence": "2024–2026 持续迭代防守方案，2026 年 4–10 月高频更新抗速突与新式神防守配置。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "随区小阡陌",
+        "url": "https://space.bilibili.com/1495996168",
+        "note": "8,163粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "随区小阡陌"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "随区小阡陌",
+        "url": "https://weibo.com/u/7743023317"
+      }
+    }
+  },
+  {
+    "id": "yys-suda",
+    "name": "yys苏打",
+    "avatar": "/assets/creators/yys-suda.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "guild",
+    "roleLabel": "高分段顺位寮 · 攻防拆解 & 方案码",
+    "summary": "深耕高分段顺位寮道馆攻防，动态附一图流配置与高难防守拆解方案，适合高练度冲榜寮。",
+    "tags": [
+      "道馆",
+      "顺位道馆",
+      "防守拆解",
+      "方案码"
+    ],
+    "activeEvidence": "2025–2026 持续产出平将门版本防守解法、祸津神等版本道馆进攻全配置与顺位寮实战。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "yys苏打",
+        "url": "https://space.bilibili.com/34741126"
+      }
+    }
+  },
+  {
+    "id": "amaer",
+    "name": "阿马兒丶",
+    "aliases": [
+      "阿马儿丶"
+    ],
+    "avatar": "/assets/creators/amaer.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "guild",
+    "roleLabel": "顶级顺位寮防守构筑 · 馆主复盘",
+    "summary": "深耕顶级顺位寮防守构筑与馆主实战复盘，攻防结合逻辑清晰，多次分享高连胜防守配置。",
+    "tags": [
+      "道馆",
+      "顺位寮",
+      "道馆防守",
+      "馆主复盘"
+    ],
+    "activeEvidence": "2024–2026 在 B站与 NGA 持续产出多版本顶级防守体系与馆主连胜战报。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "阿马兒丶",
+        "url": "https://space.bilibili.com/353533667"
+      }
+    }
+  },
+  {
+    "id": "darong",
+    "name": "大荣",
+    "aliases": [
+      "是大荣啦"
+    ],
+    "avatar": "/assets/creators/darong.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "guild",
+    "roleLabel": "高赏金寮速刷 · 道馆突破系统教学",
+    "summary": "专注高强度寮道馆人头速刷与低/高配分档进攻方案，配速与防守应对讲解系统清晰。",
+    "tags": [
+      "道馆",
+      "道馆突破",
+      "高赏金寮",
+      "防守应对"
+    ],
+    "activeEvidence": "2024–2026 持续在微博、网易大神与 B站更新道馆突破教学及各版本进攻变阵。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "是大荣啦",
+        "url": "https://space.bilibili.com/324213756",
+        "note": "3,335粉"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "是大荣啦",
+        "url": "https://weibo.com/u/5579232756"
+      }
+    }
+  },
+  {
+    "id": "zaixia-xiaojian",
+    "name": "在下小贱哥哥",
+    "aliases": [
+      "刃小贱"
+    ],
+    "avatar": "/assets/creators/zaixia-xiaojian.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "guild",
+    "secondaryCategories": [
+      "pve",
+      "pvp"
+    ],
+    "roleLabel": "馆主博/大结界师 · 高频平民作业",
+    "summary": "更新频率极高，主打平民向馆主博、大结界师与结界突破保姆级作业，兼顾日常 PVE 与斗技。",
+    "tags": [
+      "道馆",
+      "馆主博",
+      "大结界师",
+      "结界突破"
+    ],
+    "activeEvidence": "2024–2026 在 B站与抖音高频更新顺位寮馆主博成就、攻防与结界突破方案。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "在下小贱哥哥",
+        "url": "https://space.bilibili.com/102859066",
+        "note": "7.4万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "在下小贱哥哥"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "在下小贱哥哥"
+      },
+      "weibo": {
+        "status": "nickname",
+        "handle": "在下小贱哥哥"
+      }
+    },
+    "communityNote": "社区反馈其部分配置在实测稳定性与原创归属上存在讨论，建议结合自身练度与其他攻略交叉核对。"
+  },
+  {
+    "id": "bailan-tuntunshu",
+    "name": "摆烂的囤囤鼠",
+    "aliases": [
+      "摆烂的囤囤鼠本鼠"
+    ],
+    "avatar": "/assets/creators/bailan-tuntunshu.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "guild",
+    "secondaryCategories": [
+      "pvp"
+    ],
+    "roleLabel": "道馆短视频速通 · 馆主突破 & 测评",
+    "summary": "网易大神官方创作团成员，抖音端道馆防守与版本速通短视频热度高，B站同步长视频测评。",
+    "tags": [
+      "道馆",
+      "道馆防守",
+      "馆主突破",
+      "式神测评"
+    ],
+    "activeEvidence": "2024–2025 在抖音高频产出版本道馆防守与馆主突破短视频，并在 B站同步更新长视频。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "摆烂的囤囤鼠本鼠",
+        "url": "https://space.bilibili.com/259801923"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "摆烂的囤囤鼠"
+      }
+    }
+  },
+  {
+    "id": "yys-mengxiang",
+    "name": "yys梦想",
+    "avatar": "/assets/creators/yys-mengxiang.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "guild",
+    "secondaryCategories": [
+      "pve"
+    ],
+    "roleLabel": "毒瘤防守拆解 · 免费全套预设",
+    "summary": "面向中低配与实用党，分享免费全套道馆阵容预设及各版本毒瘤防守应对拆解。",
+    "tags": [
+      "道馆",
+      "防守拆解",
+      "免费预设",
+      "中低配"
+    ],
+    "activeEvidence": "2024–2026 在 B站与抖音持续更新各版本道馆防守环境解析与全套预设。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "yys梦想",
+        "url": "https://space.bilibili.com/151195383",
+        "note": "1.85万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "yys梦想"
+      }
+    }
+  },
+  {
+    "id": "yys-dashenshi",
+    "name": "yys打神石",
+    "avatar": "/assets/creators/yys-dashenshi.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "guild",
+    "roleLabel": "狭间暗域单吃 · 僵尸寮运营与道馆",
+    "summary": "聚焦小寮与僵尸寮生态，专攻单人单吃狭间暗域、四区域通用挂机与高性价比道馆进攻配置。",
+    "tags": [
+      "狭间暗域",
+      "僵尸寮",
+      "道馆",
+      "单吃预设"
+    ],
+    "activeEvidence": "2024–2026 在 B站持续更新僵尸寮狭间暗域单吃预设与道馆通用作业。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "yys打神石",
+        "url": "https://space.bilibili.com/350346569",
+        "note": "383粉"
+      }
+    }
+  },
+  {
+    "id": "guguguguhan",
+    "name": "顾顾顾顾寒丶",
+    "avatar": "/assets/creators/guguguguhan.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "guild",
+    "secondaryCategories": [
+      "pve"
+    ],
+    "roleLabel": "硬核低配速通 · 狭间暗域分域教学",
+    "summary": "硬核低配速通向 UP 主，擅长困难/极难度狭间暗域分区域配速微调、单吃教学与道馆攻略。",
+    "tags": [
+      "狭间暗域",
+      "僵尸寮",
+      "道馆",
+      "低配速通"
+    ],
+    "activeEvidence": "2024–2025 在 B站持续产出僵尸寮单吃狭间暗域分域流程与道馆攻略。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "顾顾顾顾寒丶",
+        "url": "https://space.bilibili.com/258177800",
+        "note": "4,354粉"
+      }
+    }
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "561",
+    "awakened": true,
+    "id": "5613",
+    "name": "泷之决荡",
+    "type": "主动",
+    "icon": "/assets/skills/game-d76235778d4d7f76046276c359535ecc7d4cf1ce1a1737a2f16cef4239bbdcf0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:5613:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:5613:1"
+        ],
+        "upgrade": "决荡时刻伤害不触发敌方的御魂效果"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:5613:1"
+        ],
+        "upgrade": "带有护航的友方施放技能时，泷提升15%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:5613:1"
+        ],
+        "upgrade": "决荡时刻伤害不触发敌方的被动效果"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:5613:1"
+        ],
+        "upgrade": "带有护航的友方施放技能时，消耗的鬼火减少2点"
+      }
+    ],
+    "effects": {
+      "buff:5613:1": {
+        "description": "携带者施放技能消耗鬼火减少1点。若携带者回合内未使用鬼火且泷未处于控制状态，触发决荡时刻，对敌方全体造成初始防御150%真实伤害，该伤害每个回合最多触发1次。",
+        "name": "护航",
+        "references": []
+      }
+    },
+    "baseDescription": "休想对我身旁的船员耍花招。选择1位除自身外友方式神获得护航，持续2回合，最多使1个友方获得护航；并触发决荡时刻，对敌方全体造成初始防御150%真实伤害，不触发自身御魂效果。"
+  },
+  {
+    "heroId": "561",
+    "awakened": true,
+    "id": "5612",
+    "name": "涛泷之佑",
+    "type": "主动",
+    "icon": "/assets/skills/game-b4a817a988f31823064e4c086d48268ffc1a64747c8f213db15af46b5488a3e1.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5611:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5611:1"
+        ],
+        "upgrade": "泷之契能吸收的伤害提升至自身初始生命15%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5611:1"
+        ],
+        "upgrade": "额外获得1层戒备的条件降低至每有40%初始暴击"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5611:1"
+        ],
+        "upgrade": "先机：获得4层戒备"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5611:1"
+        ],
+        "upgrade": "每有1层戒备，决荡时刻伤害系数提升100%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5611:1": {
+        "description": "上限4层。自身未存在泷之契时，移除1层并开启泷之契。友方受到暴击时触发，每层使攻击者的暴击伤害降低40%（降低值不超过攻击者初始暴击伤害的80%），对怪物不生效。",
+        "name": "戒备",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n使自身获得1层戒备，每有50%初始暴击，额外获得1层戒备。"
+  },
+  {
+    "heroId": "562",
+    "awakened": true,
+    "id": "5621",
+    "name": "汐念",
+    "type": "普攻",
+    "icon": "/assets/skills/game-d1efd47c07b2aa7dacc410abb9120c69626501b7fa7003b025dfbab4ba5be7c5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "苍茫云海间，潮汐因歌起，对敌方目标造成攻击100%伤害。"
+  }
+]

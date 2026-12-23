@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "2721",
+    "hero": "一目连",
+    "skillName": "风符·破",
+    "screenshot": "ssr一目连.png",
+    "indexHash": "75762c328d128448142570bfc2ae85aa",
+    "package": "icon2.wpk",
+    "sha256": "640d81ad030d3760536e528bbce82566db023bc2f86f391ae738aedab83b4e55",
+    "local": "/assets/skills/game-640d81ad030d3760536e528bbce82566db023bc2f86f391ae738aedab83b4e55.png"
+  },
+  {
+    "skillId": "2722",
+    "hero": "一目连",
+    "skillName": "风符·护",
+    "screenshot": "ssr一目连.png",
+    "indexHash": "8f3277b14ec0ad342d6f091a1ba914ac",
+    "package": "icon2.wpk",
+    "sha256": "f6b8208d1211745b356febe35caacafeb46db3c3cefb04b23bbad746ae663735",
+    "local": "/assets/skills/game-f6b8208d1211745b356febe35caacafeb46db3c3cefb04b23bbad746ae663735.png"
+  },
+  {
+    "skillId": "2723",
+    "hero": "一目连",
+    "skillName": "风神之佑",
+    "screenshot": "ssr一目连.png",
+    "indexHash": "cfeee7233d22441f38aa69a0bf3b2ce8",
+    "package": "icon2.wpk",
+    "sha256": "4638b0aeca859374ddd3e49669d52b9f55475385dfb075339b0624749378bcf1",
+    "local": "/assets/skills/game-4638b0aeca859374ddd3e49669d52b9f55475385dfb075339b0624749378bcf1.png"
+  },
+  {
+    "skillId": "6041",
+    "hero": "不相狐禅",
+    "skillName": "当骰一击",
+    "screenshot": "ssr不相狐禅.png",
+    "indexHash": "e5db091457c4e97610086416ce314ef7",
+    "package": "icon2.wpk",
+    "sha256": "aced50ee0a711c644e8882fff200a95a998e8cd6c7a7ca2ef08c850738f8abff",
+    "local": "/assets/skills/game-aced50ee0a711c644e8882fff200a95a998e8cd6c7a7ca2ef08c850738f8abff.png"
+  },
+  {
+    "skillId": "6042",
+    "hero": "不相狐禅",
+    "skillName": "时也运也",
+    "screenshot": "ssr不相狐禅.png",
+    "indexHash": "3b38da8c9f4505fb4d03a2461b87ffdc",
+    "package": "icon2.wpk",
+    "sha256": "1197bc06ace1b57851c18e2286aa8975605670d39b742549da34cac4e5e4cff3",
+    "local": "/assets/skills/game-1197bc06ace1b57851c18e2286aa8975605670d39b742549da34cac4e5e4cff3.png"
+  },
+  {
+    "skillId": "6043",
+    "hero": "不相狐禅",
+    "skillName": "狐影戏法",
+    "screenshot": "ssr不相狐禅.png",
+    "indexHash": "5db13b39ce7fb3c1efa6cfbf8bb6d96c",
+    "package": "icon2.wpk",
+    "sha256": "57a95dd66dd2b0a05aa0aa7cda83623857a2ce0ea264058200c0bdc2b913a8d8",
+    "local": "/assets/skills/game-57a95dd66dd2b0a05aa0aa7cda83623857a2ce0ea264058200c0bdc2b913a8d8.png"
+  },
+  {
+    "skillId": "3301",
+    "hero": "不知火",
+    "skillName": "初舞",
+    "screenshot": "ssr不知火.png",
+    "indexHash": "dbbd7ffbcfdfdba32fc16107828fca93",
+    "package": "icon2.wpk",
+    "sha256": "ef32ae0b6bf0cb18602c4ea67eed356cb812b1d7007c48df40f748a7efebcadf",
+    "local": "/assets/skills/game-ef32ae0b6bf0cb18602c4ea67eed356cb812b1d7007c48df40f748a7efebcadf.png"
+  },
+  {
+    "skillId": "3302",
+    "hero": "不知火",
+    "skillName": "离影",
+    "screenshot": "ssr不知火.png",
+    "indexHash": "a276a6140e4ce64e1c6cdff5a77734e2",
+    "package": "icon2.wpk",
+    "sha256": "7d23dd512334935ef8212ce96a5fab4bb8bdb204cb7ab8b0257e3756a8fa9424",
+    "local": "/assets/skills/game-7d23dd512334935ef8212ce96a5fab4bb8bdb204cb7ab8b0257e3756a8fa9424.png"
+  },
+  {
+    "skillId": "3303",
+    "hero": "不知火",
+    "skillName": "星火满天",
+    "screenshot": "ssr不知火.png",
+    "indexHash": "1e6c4620824d4c3a28ac9b2c4b8f1035",
+    "package": "icon2.wpk",
+    "sha256": "270c9c1a99d43d25d839214337621f09c8ea413b8ea3b0afc7a6bff6ee7e1d46",
+    "local": "/assets/skills/game-270c9c1a99d43d25d839214337621f09c8ea413b8ea3b0afc7a6bff6ee7e1d46.png"
+  },
+  {
+    "skillId": "3791",
+    "hero": "不见岳",
+    "skillName": "重峦",
+    "screenshot": "ssr不见岳.png",
+    "indexHash": "a02df0e43054f8f535a5d4be860da3ee",
+    "package": "icon2.wpk",
+    "sha256": "4ef128e3683d7242dfb667cc9eb7fd0294fb36bfca41c65adc0647172e223232",
+    "local": "/assets/skills/game-4ef128e3683d7242dfb667cc9eb7fd0294fb36bfca41c65adc0647172e223232.png"
+  },
+  {
+    "skillId": "3792",
+    "hero": "不见岳",
+    "skillName": "古山之神",
+    "screenshot": "ssr不见岳.png",
+    "indexHash": "6a5534ac85ec9f7ba3f00f970c724641",
+    "package": "icon2.wpk",
+    "sha256": "f71fd9411b2f83c2633e90cb0ac77751bf25c32cf74c33dd253c78240a75462d",
+    "local": "/assets/skills/game-f71fd9411b2f83c2633e90cb0ac77751bf25c32cf74c33dd253c78240a75462d.png"
+  },
+  {
+    "skillId": "3793",
+    "hero": "不见岳",
+    "skillName": "水宿山行",
+    "screenshot": "ssr不见岳.png",
+    "indexHash": "7eab5ea433938bf23bf829b88dbc8968",
+    "package": "icon2.wpk",
+    "sha256": "977b61d89b5bfd90f55072bf558337802e04afb78b5f841c213497c7489477ef",
+    "local": "/assets/skills/game-977b61d89b5bfd90f55072bf558337802e04afb78b5f841c213497c7489477ef.png"
+  },
+  {
+    "skillId": "2581",
+    "hero": "两面佛",
+    "skillName": "风雷两生",
+    "screenshot": "ssr两面佛.png",
+    "indexHash": "1be1d5e204b37bfd2f7ab0e12ad768dc",
+    "package": "icon2.wpk",
+    "sha256": "d916bef1ef7645b6de82c7ffb711b5829c41640bc723aff9e6f2d39165fbe711",
+    "local": "/assets/skills/game-d916bef1ef7645b6de82c7ffb711b5829c41640bc723aff9e6f2d39165fbe711.png"
+  },
+  {
+    "skillId": "2582",
+    "hero": "两面佛",
+    "skillName": "怒目",
+    "screenshot": "ssr两面佛.png",
+    "indexHash": "20c099a3329fa8efb5c89afcac9acb73",
+    "package": "icon2.wpk",
+    "sha256": "416b44d0e98b7e41d9fedeba41bd327af419489d60ca9a49345ad3a9778ad2af",
+    "local": "/assets/skills/game-416b44d0e98b7e41d9fedeba41bd327af419489d60ca9a49345ad3a9778ad2af.png"
+  },
+  {
+    "skillId": "2583",
+    "hero": "两面佛",
+    "skillName": "神罪连击",
+    "screenshot": "ssr两面佛.png",
+    "indexHash": "83e9d4117fbdb3a12bb94e4610d0c958",
+    "package": "icon2.wpk",
+    "sha256": "e7dfc3f08a40beb8577fe0155669b1d3ab64638c5922bc950814d4e6e5b6f60e",
+    "local": "/assets/skills/game-e7dfc3f08a40beb8577fe0155669b1d3ab64638c5922bc950814d4e6e5b6f60e.png"
+  },
+  {
+    "skillId": "3444",
+    "hero": "云外镜",
+    "skillName": "落影",
+    "screenshot": "ssr云外镜.png",
+    "indexHash": "eafb33ce0f6d486f7116c717a26a4925",
+    "package": "icon2.wpk",
+    "sha256": "f42f9a30aa81675435a481995003a0ef8092a3179b2bb0ba518e502505076f64",
+    "local": "/assets/skills/game-f42f9a30aa81675435a481995003a0ef8092a3179b2bb0ba518e502505076f64.png"
+  },
+  {
+    "skillId": "3445",
+    "hero": "云外镜",
+    "skillName": "斗转",
+    "screenshot": "ssr云外镜.png",
+    "indexHash": "f0078ee1fa687e6b5b69afc4c5572963",
+    "package": "icon2.wpk",
+    "sha256": "c8e3e28ac0d1b4448538f1afa9ad4f1c9b17fb963a1a83313f7ddb93ee7be678",
+    "local": "/assets/skills/game-c8e3e28ac0d1b4448538f1afa9ad4f1c9b17fb963a1a83313f7ddb93ee7be678.png"
+  }
+]

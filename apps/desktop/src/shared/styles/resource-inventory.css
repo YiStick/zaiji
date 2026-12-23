@@ -1,0 +1,107 @@
+/* 资源盘点使用与账号数据标题一致的内边距，避免内容贴边。 */
+@layer features {
+  .resource-inventory {
+    padding: 24px 26px 30px;
+  }
+  .resource-inventory h3 {
+    margin: 0;
+  }
+  .resource-inventory > p {
+    margin: 8px 0 0;
+    color: var(--z-text-2);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .resource-group {
+    margin-top: 28px;
+  }
+  .resource-group h4 {
+    margin: 0 0 12px;
+  }
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+    gap: 12px;
+  }
+  .resource-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    min-height: 104px;
+    padding: 16px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 8px;
+    background: var(--z-bg-surface, transparent);
+  }
+  .resource-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  .resource-card-content span,
+  .resource-card-content small {
+    color: var(--z-text-2);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+  .resource-card strong {
+    font-size: 20px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .resource-card .resource-missing {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--z-text-2);
+  }
+  .resource-icon {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+  }
+  .resource-icon-placeholder {
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+  }
+  .resource-summary {
+    margin: 20px 26px 0;
+    color: var(--z-text-2);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .resource-table td:nth-child(2),
+  .resource-table td:nth-child(3) {
+    font-variant-numeric: tabular-nums;
+  }
+  .resource-name-unknown {
+    color: var(--z-text-2);
+  }
+  @media (max-width: 600px) {
+    .resource-inventory {
+      padding: 20px 16px 24px;
+    }
+    .resource-grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+    }
+    .resource-summary {
+      margin-right: 16px;
+      margin-left: 16px;
+    }
+  }
+
+  .timed-resource-note {
+    color: var(--z-text-2);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+  .timed-resource-card {
+    align-items: flex-start;
+  }
+}

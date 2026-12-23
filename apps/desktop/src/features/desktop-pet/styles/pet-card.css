@@ -1,0 +1,188 @@
+/* 式神卡片 4+1 状态样式：使用中、已下载、下载中、未下载与敬请期待。 */
+@layer features {
+  .pet-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    overflow: hidden;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .pet-card:hover {
+    border-color: var(--z-brand-primary);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--z-brand-accent) 14%, transparent);
+  }
+
+  .pet-card--active {
+    border-color: var(--z-brand-primary);
+    box-shadow: 0 0 0 1px var(--z-brand-primary);
+  }
+
+  .pet-card--coming-soon {
+    border-style: dashed;
+    background: var(--z-bg-recessed);
+  }
+
+  .pet-card--coming-soon .pet-card-media img {
+    filter: grayscale(0.45);
+  }
+
+  .pet-card-main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-weight: inherit;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
+  }
+
+  .pet-card-main:hover:not(:disabled) {
+    background: transparent;
+  }
+
+  .pet-card-main:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: -2px;
+  }
+
+  .pet-card-media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(155deg, var(--z-bg-recessed), var(--z-bg-surface));
+    border-bottom: 1px solid var(--z-border-default);
+    overflow: hidden;
+  }
+
+  .pet-card-media img {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+  }
+
+  .pet-card-rarity {
+    position: absolute;
+    top: var(--z-space-2);
+    left: var(--z-space-2);
+    padding: 2px var(--z-space-2);
+    border-radius: 999px;
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+  }
+
+  .pet-card-badge {
+    position: absolute;
+    top: var(--z-space-2);
+    right: var(--z-space-2);
+    padding: 2px var(--z-space-2);
+    border-radius: 999px;
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+  }
+
+  .pet-card-badge--active {
+    border-color: var(--z-success-fg);
+    color: var(--z-success-fg);
+  }
+
+  .pet-card-badge--installed,
+  .pet-card-badge--downloading {
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+  }
+
+  .pet-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-1);
+    padding: var(--z-space-3) var(--z-space-4);
+    min-width: 0;
+  }
+
+  .pet-card-title {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+    overflow-wrap: anywhere;
+  }
+
+  .pet-card-subtitle {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .pet-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+    margin-top: var(--z-space-1);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pet-card-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 var(--z-space-4) var(--z-space-2);
+  }
+
+  .pet-card-progress progress {
+    width: 100%;
+    height: 6px;
+  }
+
+  .pet-card-progress span {
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pet-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--z-space-2);
+    padding: var(--z-space-2) var(--z-space-4) var(--z-space-3);
+    border-top: 1px solid var(--z-border-default);
+  }
+
+  .pet-card-footer button {
+    min-height: 32px;
+    padding: var(--z-space-1) var(--z-space-3);
+    font-size: var(--z-type-control);
+  }
+}

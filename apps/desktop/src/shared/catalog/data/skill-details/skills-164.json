@@ -1,0 +1,143 @@
+[
+  {
+    "heroId": "293",
+    "awakened": false,
+    "id": "2933",
+    "name": "诅咒之眼",
+    "type": "主动",
+    "icon": "/assets/skills/capture-1aa81c93fb04eb706ce05ba8164cd9ed4d0bf0a6bd2eff672d61a17577ad32e2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2933:1",
+          "skill:2934:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2933:1",
+          "skill:2934:1"
+        ],
+        "upgrade": "邪光伤害增加至222%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2933:1",
+          "skill:2934:1"
+        ],
+        "upgrade": "邪光伤害增加至233%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2933:1",
+          "skill:2934:1"
+        ],
+        "upgrade": "邪光伤害增加至244%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "buff:2933:1",
+          "skill:2934:1"
+        ],
+        "upgrade": "消耗鬼火减少1点"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2933:1": {
+        "description": "所有主动技能被替换为邪光。",
+        "name": "凝视状态",
+        "references": []
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      },
+      "official-skill:0:2934": {
+        "name": "邪光",
+        "description": "敌方施放此技能，百目鬼对其造成攻击211%间接伤害，每有1名敌方处于凝视状态，额外对目标造成其生命上限8%间接伤害（总共不超过自身攻击600%），然后解除敌方全体的凝视状态。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "用摄人心魄的鬼眼凝视敌方全体，100%基础概率为其附加凝视状态，持续1回合，使敌方所有主动技能被替换为邪光。"
+  },
+  {
+    "heroId": "293",
+    "awakened": true,
+    "id": "2931",
+    "name": "瞳炎",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-60276cc3b184c751e9eb491c8a218828926f7d5dd0f4b3ecca0196643ef589c1.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2933:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2933:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2933:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2933:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2933:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {
+      "buff:2933:1": {
+        "description": "所有主动技能被替换为邪光。",
+        "name": "凝视状态",
+        "references": []
+      }
+    },
+    "baseDescription": "释放瞳炎攻击敌方目标，造成攻击100%伤害；若目标处于凝视状态，则使状态延长1回合。"
+  }
+]

@@ -1,0 +1,16 @@
+# 月度运势礼包（12 个月月卡）购买次数只读维护探针；不参与正式安装包分发。
+[package]
+name = "zaiji-monthly-fortune-probe"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/YiStick/zaiji"
+
+[workspace]
+
+[lib]
+name = "zaiji_monthly_fortune_probe_v1"
+crate-type = ["cdylib"]
+
+[dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_LibraryLoader"] }

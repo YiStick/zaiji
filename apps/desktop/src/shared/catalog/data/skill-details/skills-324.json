@@ -1,0 +1,144 @@
+[
+  {
+    "heroId": "369",
+    "awakened": true,
+    "id": "3692",
+    "name": "热浪",
+    "type": "被动",
+    "icon": "/assets/skills/game-6028dd3c0b4b929ec150dba9c09d5f6209f6c6dbe7a8cf1403cf2d4664f3ef75.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3694:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3694:1"
+        ],
+        "upgrade": "回合外造成的伤害增加至40%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3694:1"
+        ],
+        "upgrade": "初始暴击伤害最高的友方额外获得30%协战概率"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3694:1"
+        ],
+        "upgrade": "回合外造成的伤害增加至50%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3694:1"
+        ],
+        "upgrade": "初始暴击伤害最高的友方回合内若选择敌方单体目标，食灵使用普攻进行助战"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3694:1": {
+        "description": "吃饱了，干活！不论友方和敌方的3个回合后，若未处于无法动作，发动飨食，对敌方全体造成伤害。",
+        "name": "饱食",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果，用热情与料理激励全体友方，使回合外造成的伤害增加30%。\n每当友方目标进入饱食时，食灵的厨艺受到认可，攻击提升30%，最多叠加5次。"
+  },
+  {
+    "heroId": "369",
+    "awakened": true,
+    "id": "3693",
+    "name": "梦想料理",
+    "type": "主动",
+    "icon": "/assets/skills/game-ad242fada9f678f0a18123829e0e5786ee64060a270f67bad1d53d215ac2e50e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3693:1",
+          "buff:3694:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:3693:1",
+          "buff:3694:1"
+        ],
+        "upgrade": "消耗鬼火减少1点"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:3693:1",
+          "buff:3694:1",
+          "buff:3696:1"
+        ],
+        "upgrade": "友方吃下食物时，获得庇护，持续1个回合"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:3693:1",
+          "buff:3694:1"
+        ],
+        "upgrade": "友方吃下食物时，为全体友方恢复食灵攻击78%的生命"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:3693:1",
+          "buff:3694:1"
+        ],
+        "upgrade": "敌方每有1个目标，飨食额外附加食灵攻击66%的真实伤害"
+      }
+    ],
+    "effects": {
+      "buff:3693:1": {
+        "description": "沉迷美食，无心恋战，回合内造成的伤害减少30%；同时受到的伤害减少40%。",
+        "name": "用餐",
+        "references": []
+      },
+      "buff:3694:1": {
+        "description": "吃饱了，干活！不论友方和敌方的3个回合后，若未处于无法动作，发动飨食，对敌方全体造成伤害。",
+        "name": "饱食",
+        "references": []
+      },
+      "buff:3696:1": {
+        "description": "可抵挡1次控制效果。",
+        "name": "庇护",
+        "references": []
+      }
+    },
+    "baseDescription": "为友方目标准备梦想料理，使其进入用餐状态，持续1个回合；用餐状态的友方目标回合结束后吃下食物，结束用餐并进入饱食。\n无法对自身和已经处于用餐状态的友方目标施放。"
+  }
+]

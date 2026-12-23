@@ -1,0 +1,160 @@
+/* 模式 B（沉浸式一图流画布 + 右侧滑出精调抽屉）专属布局与预览态样式。 */
+@layer features {
+  .lc-immersive-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .lc-cmd-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+  }
+
+  .lc-cmd-left,
+  .lc-cmd-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .lc-root select.lc-lineup-select {
+    width: auto;
+    min-width: 200px;
+    max-width: 280px;
+    font-weight: 700;
+  }
+
+  .lc-preview-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: var(--z-radius-card);
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--z-bg-recessed) 80%, var(--z-bg-surface)),
+      var(--z-brand-soft-bg)
+    );
+    border: 1.5px solid var(--z-brand-primary);
+  }
+
+  .lc-guide-canvas {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 16px;
+    border-radius: 14px;
+    color: var(--z-text-1);
+    background: var(--lc-surface-panel);
+    border: 1.5px solid var(--z-border-default);
+    box-shadow: var(--lc-shadow-panel);
+  }
+
+  .lc-guide-canvas.is-preview {
+    border: 2px solid var(--z-brand-primary);
+    box-shadow: 0 18px 46px color-mix(in srgb, var(--z-brand-accent) 22%, transparent);
+  }
+
+  .lc-canvas-watermark {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-idx-raised);
+    pointer-events: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    place-items: center;
+    transform: rotate(-16deg) scale(1.18);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--z-brand-primary);
+    user-select: none;
+  }
+
+  .lc-canvas-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid color-mix(in srgb, var(--z-brand-primary) 28%, var(--z-border-default));
+  }
+
+  .lc-canvas-kicker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--z-brand-primary);
+  }
+
+  .lc-root .z-input-shell.lc-canvas-title {
+    width: min(440px, 100%);
+    padding: 2px 6px;
+    border: 1px dashed transparent;
+    background: transparent;
+  }
+
+  .lc-root .z-input-shell.lc-canvas-title .z-input-el {
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  .lc-root .z-input-shell.lc-canvas-title:hover,
+  .lc-root .z-input-shell.lc-canvas-title:focus-within {
+    border-color: var(--z-brand-primary);
+    background: var(--z-bg-surface);
+  }
+
+  .lc-canvas-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--z-border-default);
+    font-size: 11.5px;
+    color: var(--z-text-2);
+  }
+
+  /* 右侧滑出精调抽屉：直接承载公共 LineupSlotInspector。 */
+  .lc-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-idx-sticky);
+    background: color-mix(in srgb, var(--z-brand-primary) 32%, transparent);
+  }
+
+  .lc-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-idx-sticky);
+    width: min(392px, 94vw);
+    display: flex;
+    flex-direction: column;
+    background: var(--z-bg-surface);
+    border-left: 1.5px solid var(--z-border-default);
+    box-shadow: -14px 0 38px color-mix(in srgb, var(--z-text-1) 24%, transparent);
+  }
+}

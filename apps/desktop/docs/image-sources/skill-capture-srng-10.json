@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "261",
+    "hero": "镰鼬",
+    "skillId": "2611",
+    "skillName": "胖揍",
+    "screenshot": "sr/sr镰鼬.png",
+    "slot": 1,
+    "sha256": "7d10b4d2f1f2c51526609710df515cd364fb34c47f2b58f97f7f670ca806cccd",
+    "local": "/assets/skills/capture-7d10b4d2f1f2c51526609710df515cd364fb34c47f2b58f97f7f670ca806cccd.png"
+  },
+  {
+    "heroId": "261",
+    "hero": "镰鼬",
+    "skillId": "2613",
+    "skillName": "兄弟之绊",
+    "screenshot": "sr/sr镰鼬.png",
+    "slot": 2,
+    "sha256": "ac0c3a5f3b4ecba3908c086cd309ed34da3e0158fa37f3cc9256ed8beeb86f3f",
+    "local": "/assets/skills/capture-ac0c3a5f3b4ecba3908c086cd309ed34da3e0158fa37f3cc9256ed8beeb86f3f.png"
+  },
+  {
+    "heroId": "261",
+    "hero": "镰鼬",
+    "skillId": "2612",
+    "skillName": "人多势众",
+    "screenshot": "sr/sr镰鼬.png",
+    "slot": 3,
+    "sha256": "bf3b9404af8e25f7901f59282ed8bf3a59b780368e854853699a7637a2ab46b5",
+    "local": "/assets/skills/capture-bf3b9404af8e25f7901f59282ed8bf3a59b780368e854853699a7637a2ab46b5.png"
+  },
+  {
+    "heroId": "201",
+    "hero": "雪女",
+    "skillId": "2011",
+    "skillName": "雪球",
+    "screenshot": "sr/sr雪女.png",
+    "slot": 1,
+    "sha256": "f14387dd16a23a71472398f17f16c418dd038b0a42dae1408eb705427112131a",
+    "local": "/assets/skills/capture-f14387dd16a23a71472398f17f16c418dd038b0a42dae1408eb705427112131a.png"
+  },
+  {
+    "heroId": "201",
+    "hero": "雪女",
+    "skillId": "2013",
+    "skillName": "暴风雪",
+    "screenshot": "sr/sr雪女.png",
+    "slot": 2,
+    "sha256": "f9f8d7411bc8214e6009c239c169a496ce8fde2799ac3ac9482e21587fa43c8f",
+    "local": "/assets/skills/capture-f9f8d7411bc8214e6009c239c169a496ce8fde2799ac3ac9482e21587fa43c8f.png"
+  },
+  {
+    "heroId": "201",
+    "hero": "雪女",
+    "skillId": "2012",
+    "skillName": "冰甲术",
+    "screenshot": "sr/sr雪女.png",
+    "slot": 3,
+    "sha256": "62dc579f3520918d9442e2b968d12f95d5460677d55d1a78a25666f218a3c9eb",
+    "local": "/assets/skills/capture-62dc579f3520918d9442e2b968d12f95d5460677d55d1a78a25666f218a3c9eb.png"
+  },
+  {
+    "heroId": "273",
+    "hero": "青坊主",
+    "skillId": "2731",
+    "skillName": "摩诃",
+    "screenshot": "sr/sr青坊主.png",
+    "slot": 1,
+    "sha256": "a1a6791cf8ead0dcc629baf7eed9a268a53d4a87f43ce364426583f4866ee188",
+    "local": "/assets/skills/capture-a1a6791cf8ead0dcc629baf7eed9a268a53d4a87f43ce364426583f4866ee188.png"
+  },
+  {
+    "heroId": "273",
+    "hero": "青坊主",
+    "skillId": "2732",
+    "skillName": "无量",
+    "screenshot": "sr/sr青坊主.png",
+    "slot": 2,
+    "sha256": "eb06a78e289da07af2cb24a897e933b658b6fb3e64a4513eb502b969a115b3a7",
+    "local": "/assets/skills/capture-eb06a78e289da07af2cb24a897e933b658b6fb3e64a4513eb502b969a115b3a7.png"
+  },
+  {
+    "heroId": "273",
+    "hero": "青坊主",
+    "skillId": "2733",
+    "skillName": "禅心",
+    "screenshot": "sr/sr青坊主.png",
+    "slot": 3,
+    "sha256": "18ce145ad3b63721f9c571750bd6eb74a601314677482e29f821ac470fb5e82b",
+    "local": "/assets/skills/capture-18ce145ad3b63721f9c571750bd6eb74a601314677482e29f821ac470fb5e82b.png"
+  },
+  {
+    "heroId": "349",
+    "hero": "风狸",
+    "skillId": "3491",
+    "skillName": "龙卷·手里剑",
+    "screenshot": "sr/sr风狸.png",
+    "slot": 1,
+    "sha256": "9bdf3f2669c3b44268ce9a3ee670f35de4b0c7f13c27c6d7dc935f611e410851",
+    "local": "/assets/skills/capture-9bdf3f2669c3b44268ce9a3ee670f35de4b0c7f13c27c6d7dc935f611e410851.png"
+  },
+  {
+    "heroId": "349",
+    "hero": "风狸",
+    "skillId": "3492",
+    "skillName": "残影·替身术",
+    "screenshot": "sr/sr风狸.png",
+    "slot": 2,
+    "sha256": "50a4283d983acde93d22fd32d766b251b7dcb9e644b0b97e8ecc984f301d0491",
+    "local": "/assets/skills/capture-50a4283d983acde93d22fd32d766b251b7dcb9e644b0b97e8ecc984f301d0491.png"
+  },
+  {
+    "heroId": "349",
+    "hero": "风狸",
+    "skillId": "3493",
+    "skillName": "风车·雷火弹",
+    "screenshot": "sr/sr风狸.png",
+    "slot": 3,
+    "sha256": "2bc2e4f198adf1bc562a554355bf3a50bb5e800a0f847a5a16d7954ea5d80170",
+    "local": "/assets/skills/capture-2bc2e4f198adf1bc562a554355bf3a50bb5e800a0f847a5a16d7954ea5d80170.png"
+  },
+  {
+    "heroId": "257",
+    "hero": "食梦貘",
+    "skillId": "2571",
+    "skillName": "入眠",
+    "screenshot": "sr/sr食梦貘.png",
+    "slot": 1,
+    "sha256": "84e000a4a770cafd889fb7f8933bd8ef35eb5e34ec64b987e7fa6442f7e682f3",
+    "local": "/assets/skills/capture-84e000a4a770cafd889fb7f8933bd8ef35eb5e34ec64b987e7fa6442f7e682f3.png"
+  },
+  {
+    "heroId": "257",
+    "hero": "食梦貘",
+    "skillId": "2572",
+    "skillName": "沉睡",
+    "screenshot": "sr/sr食梦貘.png",
+    "slot": 2,
+    "sha256": "73e6ee7faa9a60854cce32d527504f61b19b8d11e853fb8f0b09926c72807e55",
+    "local": "/assets/skills/capture-73e6ee7faa9a60854cce32d527504f61b19b8d11e853fb8f0b09926c72807e55.png"
+  },
+  {
+    "heroId": "257",
+    "hero": "食梦貘",
+    "skillId": "2573",
+    "skillName": "食梦者",
+    "screenshot": "sr/sr食梦貘.png",
+    "slot": 3,
+    "sha256": "1d26f822c403429593067d6934797f9a438f7e9db4c4044c00d3147e8d5ceb00",
+    "local": "/assets/skills/capture-1d26f822c403429593067d6934797f9a438f7e9db4c4044c00d3147e8d5ceb00.png"
+  },
+  {
+    "heroId": "223",
+    "hero": "骨女",
+    "skillId": "2231",
+    "skillName": "骨刃",
+    "screenshot": "sr/sr骨女.png",
+    "slot": 1,
+    "sha256": "2c7fd1ae12e8f9814cee7a38800be8b0f774a682680fd1fce7e40fc38406a221",
+    "local": "/assets/skills/capture-2c7fd1ae12e8f9814cee7a38800be8b0f774a682680fd1fce7e40fc38406a221.png"
+  }
+]

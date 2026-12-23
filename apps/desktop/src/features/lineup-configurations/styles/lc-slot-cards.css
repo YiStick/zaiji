@@ -1,0 +1,166 @@
+/* 共享六槽位编排卡片骨架、排序按钮与式神/阴阳师头像头部。 */
+@layer features {
+  .lc-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .lc-slots-grid--immersive {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .lc-slot-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 10px 9px;
+    text-align: left;
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1.5px solid var(--z-border-default);
+    border-radius: 10px;
+    transition:
+      background-color 0.14s ease,
+      border-color 0.14s ease,
+      color 0.14s ease,
+      transform 0.14s ease;
+  }
+
+  .lc-slot-card--immersive {
+    align-items: center;
+    text-align: center;
+    padding: 10px 8px;
+  }
+
+  .lc-slot-card:hover {
+    border-color: var(--z-brand-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--z-brand-accent) 12%, transparent);
+  }
+
+  .lc-slot-card.is-selected {
+    border-color: var(--z-brand-primary);
+    background: linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--z-bg-recessed) 45%, var(--z-bg-surface)),
+      var(--z-bg-surface)
+    );
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--z-brand-primary) 18%, transparent);
+  }
+
+  .lc-slot-card.is-onmyoji {
+    background: linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--z-brand-soft-bg) 55%, var(--z-bg-surface)),
+      var(--z-bg-surface)
+    );
+  }
+
+  .lc-slot-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .lc-slot-order {
+    padding: 2px 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--z-text-on-brand);
+    background: linear-gradient(110deg, var(--z-brand-btn-bg), var(--z-brand-btn-active));
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lc-slot-move-row {
+    display: inline-flex;
+    gap: 2px;
+  }
+
+  .lc-slot-move-btn {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    color: var(--z-text-2);
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-default);
+    border-radius: 5px;
+  }
+
+  .lc-slot-move-btn:hover:not(:disabled) {
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+  }
+
+  .lc-slot-hero-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .lc-slot-card--immersive .lc-slot-hero-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .lc-slot-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--z-border-default);
+    background: var(--z-bg-recessed);
+    flex-shrink: 0;
+  }
+
+  .lc-slot-card--immersive .lc-slot-avatar {
+    width: 58px;
+    height: 58px;
+  }
+
+  .lc-slot-card.is-selected .lc-slot-avatar {
+    border-color: var(--z-brand-primary);
+  }
+
+  .lc-slot-hero-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .lc-slot-hero-name {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--z-text-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lc-slot-card--immersive .lc-slot-hero-name {
+    justify-content: center;
+  }
+
+  .lc-slot-subline {
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--z-text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

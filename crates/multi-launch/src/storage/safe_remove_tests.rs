@@ -1,0 +1,112 @@
+//! 真实 NTFS Junction 金丝雀零穿透清理与路径边界安全测试。
+
+use super::safe_remove_tree;
+use std::{
+    fs,
+    path::{Path, PathBuf},
+    time::{SystemTime, UNIX_EPOCH},
+};
+
+/// 隔离临时沙盒目录，仅在系统 temp 下创建并安全清理自身。
+struct Sandbox(PathBuf);
+
+impl Sandbox {
+    fn new(tag: &str) -> Self {
+        let stamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let root =
+            std::env::temp_dir().join(format!("zaiji-saferm-{tag}-{}-{stamp}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        Self(root)
+    }
+
+    fn path(&self) -> &Path {
+        &self.0
+    }
+}
+
+impl Drop for Sandbox {
+    fn drop(&mut self) {
+        let _ = safe_remove_tree(&self.0, &std::env::temp_dir());
+    }
+}
+
+/// 真实 NTFS Junction（含带尾斜杠、桌面与多级游戏资源联接）清理后外部金丝雀文件 100% 完好。
+#[test]
+fn real_ntfs_junctions_are_unlinked_without_touching_external_canary_files() {
+    let sandbox = Sandbox::new("junction");
+    let canary_game = sandbox.path().join("external-game");
+    let canary_desktop = sandbox.path().join("external-desktop");
+    fs::create_dir_all(canary_game.join("bin")).unwrap();
+    fs::create_dir_all(canary_game.join("Documents/res")).unwrap();
+    fs::create_dir_all(&canary_desktop).unwrap();
+    let game_payload = b"CANARY-GAME-BINARY-BYTES-0123456789";
+    let res_payload = b"CANARY-GAME-RES-BYTES-ABCDEF";
+    let desktop_payload = b"CANARY-USER-DESKTOP-DOCUMENT";
+    fs::write(canary_game.join("bin/onmyoji.exe"), game_payload).unwrap();
+    fs::write(canary_game.join("Documents/res/pack.npk"), res_payload).unwrap();
+    fs::write(canary_desktop.join("important.txt"), desktop_payload).unwrap();
+
+    let accounts_root = sandbox.path().join("multi-accounts");
+    let orphan = accounts_root.join("11111111-1111-4111-8111-111111111111");
+    let profile = orphan.join("profile");
+    let game_dir = profile.join("game");
+    fs::create_dir_all(game_dir.join("Documents")).unwrap();
+    fs::write(game_dir.join("Documents/clientconfig"), b"local-cfg").unwrap();
+
+    // 真实创建模拟账号隔离目录中的 3 处 NTFS Junction。
+    junction::create(&canary_desktop, profile.join("Desktop")).unwrap();
+    junction::create(canary_game.join("bin"), game_dir.join("bin")).unwrap();
+    junction::create(
+        canary_game.join("Documents/res"),
+        game_dir.join("Documents/res"),
+    )
+    .unwrap();
+
+    // 模拟带尾部反斜杠的孤儿目录路径，验证去尾斜杠与零穿透。
+    let trailing = PathBuf::from(format!("{}\\", orphan.display()));
+    safe_remove_tree(&trailing, &accounts_root).unwrap();
+
+    assert!(!orphan.exists());
+    assert_eq!(
+        fs::read(canary_game.join("bin/onmyoji.exe")).unwrap(),
+        game_payload
+    );
+    assert_eq!(
+        fs::read(canary_game.join("Documents/res/pack.npk")).unwrap(),
+        res_payload
+    );
+    assert_eq!(
+        fs::read(canary_desktop.join("important.txt")).unwrap(),
+        desktop_payload
+    );
+}
+
+/// 验证只读普通文件可正常清理，且越出允许父目录或盘符根路径一律硬拒绝。
+#[test]
+fn rejects_boundary_escape_and_clears_readonly_files() {
+    let sandbox = Sandbox::new("boundary");
+    let allowed = sandbox.path().join("allowed");
+    let target = allowed.join("child");
+    let outside = sandbox.path().join("outside");
+    fs::create_dir_all(&target).unwrap();
+    fs::create_dir_all(&outside).unwrap();
+
+    let ro_file = target.join("readonly.txt");
+    fs::write(&ro_file, b"ro").unwrap();
+    let mut perms = fs::metadata(&ro_file).unwrap().permissions();
+    perms.set_readonly(true);
+    fs::set_permissions(&ro_file, perms).unwrap();
+
+    assert!(safe_remove_tree(&outside, &allowed).is_err());
+    assert!(outside.exists());
+    assert!(safe_remove_tree(&target.join(".."), &allowed).is_err());
+    assert!(allowed.exists());
+    assert!(safe_remove_tree(Path::new(r"C:\"), &allowed).is_err());
+    assert!(safe_remove_tree(Path::new("relative/path"), &allowed).is_err());
+
+    safe_remove_tree(&target, &allowed).unwrap();
+    assert!(!target.exists());
+}

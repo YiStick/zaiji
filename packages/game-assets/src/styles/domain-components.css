@@ -1,0 +1,136 @@
+/* @zaiji/game-assets 阴阳师领域组件共享令牌样式（严守 @layer features、零裸色值与合成层动效）。 */
+@import "./role-avatar-switcher.css";
+@import "./skill-display.css";
+@import "./lineup-display.css";
+@import "./realm-card-display.css";
+@import "./soul-editors.css";
+@import "./soul-drop-week-strip.css";
+@import "./monitor-layout-canvas.css";
+@import "./monitor-layout-taskbar.css";
+@import "./monitor-layout-tiles.css";
+@import "./monitor-layout-bezel.css";
+@import "./foster-record-list.css";
+@import "./theme-gallery.css";
+
+@layer features {
+  .z-asset-fallback {
+    display: inline-grid;
+    place-items: center;
+    background: var(--z-bg-recessed);
+    color: var(--z-text-2);
+    border: 1px solid var(--z-border-subtle);
+    font-size: var(--z-type-badge);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  [data-style="obsidian"] .z-game-halo {
+    filter: drop-shadow(0 0 6px var(--z-brand-soft-border));
+  }
+
+  .z-rarity-emblem {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    background: transparent;
+    line-height: 1.15;
+    vertical-align: baseline;
+  }
+
+  .z-rarity-glyph {
+    display: inline-block;
+    padding: 0 2px;
+    font-family: var(--z-font-rarity);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    background-image: var(--z-rarity-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: var(--z-rarity-fg-light);
+    -webkit-text-fill-color: transparent;
+    filter: var(--z-rarity-filter);
+  }
+  .z-rarity-glyph[data-cjk="false"] {
+    transform: skewX(-8deg);
+  }
+  .z-rarity-glyph[data-cjk="true"] {
+    font-family: var(--z-font-rarity);
+    letter-spacing: 0.04em;
+  }
+  [data-style="obsidian"] .z-rarity-glyph,
+  [data-color-scheme="dark"] .z-rarity-glyph,
+  [data-scheme="dark"] .z-rarity-glyph {
+    color: var(--z-rarity-fg-dark);
+  }
+
+  .z-rarity-hero-name {
+    font-family: var(--z-font-game);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--z-rarity-fg-light);
+  }
+  [data-style="obsidian"] .z-rarity-hero-name,
+  [data-color-scheme="dark"] .z-rarity-hero-name,
+  [data-scheme="dark"] .z-rarity-hero-name {
+    color: var(--z-rarity-fg-dark);
+  }
+
+  .z-slot-wheel {
+    position: relative;
+    width: 248px;
+    height: 248px;
+    margin: 0 auto;
+  }
+
+  .z-slot-anchor {
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+
+  .z-slot-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 9999px;
+    border: 1.5px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      transform var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard);
+  }
+
+  .z-slot-btn:hover {
+    transform: scale(1.06);
+    border-color: var(--z-brand-primary);
+  }
+
+  .z-slot-btn[data-active="true"] {
+    border-color: var(--z-brand-primary);
+    background: var(--z-brand-soft-bg);
+  }
+
+  .z-banner-backdrop {
+    position: relative;
+    overflow: hidden;
+    background: var(--z-bg-canvas);
+  }
+
+  .z-banner-drift {
+    transition:
+      transform var(--z-dur-slow) var(--z-ease-standard),
+      opacity var(--z-dur-normal) var(--z-ease-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .z-slot-btn,
+    .z-banner-drift {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

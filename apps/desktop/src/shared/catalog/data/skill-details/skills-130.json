@@ -1,0 +1,112 @@
+[
+  {
+    "heroId": "278",
+    "awakened": false,
+    "id": "2783",
+    "name": "招魂",
+    "type": "主动",
+    "icon": "/assets/skills/capture-1372682e6b814e04f4e3aa7af166c84efb443383aed6c19a0448b52453d46d79.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:2783:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:2783:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害增加至111%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:2783:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害增加至116%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:2783:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害增加至121%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:2783:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害增加至126%"
+      }
+    ],
+    "effects": {
+      "buff:2783:1": {
+        "description": "视为护盾，吸收1次伤害后消失。存在期间，提升40%效果抵抗。",
+        "name": "白之护",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      }
+    },
+    "baseDescription": "使用巨化小鬼攻击敌方全体，造成攻击106%伤害。使友方全体获得白之护，维持1回合。在所有阵亡目标的位置召唤其魂魄，魂魄只能普攻，存在1回合。\n魂魄继承该位置目标100%攻击，在被召唤时立即普攻随机敌方目标。"
+  },
+  {
+    "heroId": "278",
+    "awakened": true,
+    "id": "2781",
+    "name": "罪罚·白",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-cbf58ba753b0924806f9785257fb6d796407e25bf1bd3d42b60e4454df5de19f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "还不熟练地使用鬼火攻击敌方目标，造成攻击100%伤害。"
+  }
+]

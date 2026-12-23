@@ -1,0 +1,178 @@
+/* 角色库存摘要、合成视图及配方表共用应用的布局与主题令牌。 */
+@layer features {
+  .synthesis-page .synthesis-panel {
+    min-width: 0;
+    padding: var(--panel-padding);
+  }
+
+  .synthesis-inventory-overview,
+  .synthesis-workspace-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-4);
+  }
+
+  .synthesis-inventory-overview .section-heading {
+    margin-bottom: 0;
+  }
+
+  .synthesis-inventory-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-3) var(--z-space-6);
+    margin: 0;
+  }
+
+  .synthesis-inventory-metrics dt {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .synthesis-inventory-metrics dd {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .synthesis-inventory-metrics strong {
+    font-size: var(--z-type-section);
+  }
+
+  .synthesis-workspace-bar {
+    position: relative;
+    gap: var(--z-space-2) var(--z-space-4);
+  }
+
+  .synthesis-workspace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+
+  .synthesis-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+
+  .synthesis-tabs button {
+    min-height: var(--control-min-height);
+    padding-inline: var(--z-space-4);
+    border: 1px solid transparent;
+    border-radius: var(--z-radius-ctrl);
+    background: transparent;
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+  }
+
+  .synthesis-tabs button:hover {
+    background: var(--z-bg-hover);
+  }
+
+  .synthesis-tabs button[aria-selected='true'] {
+    border-color: var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+
+  .synthesis-workspace > [role='tabpanel'] {
+    padding-top: var(--z-space-4);
+  }
+
+  .synthesis-view-empty {
+    padding-block: var(--z-space-4);
+  }
+
+  .synthesis-table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .synthesis-table-scroll th,
+  .synthesis-table-scroll td {
+    padding: var(--z-space-2);
+    text-align: start;
+  }
+
+  .synthesis-table-scroll tbody th {
+    background: transparent;
+    color: var(--z-text-1);
+  }
+
+  .synthesis-table-scroll tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .synthesis-table-scroll .synthesis-number {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .synthesis-inventory .realm-card-identity {
+    gap: var(--z-space-1);
+  }
+
+  .synthesis-total,
+  .synthesis-recipe {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .synthesis-recipe,
+  .synthesis-times {
+    font-weight: 600;
+    color: var(--z-text-1);
+  }
+
+  .synthesis-row-note {
+    display: block;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .synthesis-total {
+    display: inline-flex;
+    gap: var(--z-space-1);
+    align-items: baseline;
+    padding: var(--z-space-1) var(--z-space-2);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+  }
+
+  .synthesis-note,
+  .synthesis-empty {
+    margin: var(--z-space-3) 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .synthesis-panel > .synthesis-note:first-child,
+  .synthesis-panel > .section-heading:last-child {
+    margin-block: 0;
+  }
+
+  .synthesis-rules {
+    margin-top: var(--z-space-4);
+    border-top: 1px solid var(--z-border-default);
+    padding-top: var(--z-space-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .synthesis-rules summary {
+    min-height: var(--control-compact-min-height);
+    padding-block: var(--z-space-2);
+    color: var(--z-text-1);
+    cursor: pointer;
+  }
+}

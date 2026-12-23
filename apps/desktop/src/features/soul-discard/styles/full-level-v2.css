@@ -1,0 +1,112 @@
+/* +15 满级整理 v2 顶栏、三主题暖琥珀/轻度靛青/首领固有金语义令牌、5 指标色卡与筛选条样式。 */
+@layer features {
+  .discard-workspace {
+    --discard-amber: color-mix(in srgb, var(--z-warning-fg) 88%, var(--z-text-1));
+    --discard-mild: color-mix(in srgb, var(--z-info-fg) 88%, var(--z-text-1));
+    --discard-innate-ink: var(--z-warning-fg);
+    --discard-innate-badge: var(--z-warning-fg);
+    --discard-innate-border: color-mix(in srgb, var(--z-warning-fg) 48%, transparent);
+    --discard-innate-bg: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--z-warning-fg) 24%, transparent),
+      color-mix(in srgb, var(--z-warning-fg) 8%, transparent)
+    );
+  }
+  .discard-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--z-space-3);
+    margin-bottom: var(--z-space-4);
+  }
+  @media (max-width: 1080px) {
+    .discard-kpi-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 680px) {
+    .discard-kpi-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .discard-kpi-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--z-space-3) var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    min-width: 0;
+  }
+  .discard-kpi-card span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .discard-kpi-card strong {
+    color: var(--z-text-1);
+    font-size: var(--z-type-studio);
+    font-variant-numeric: tabular-nums;
+  }
+  .discard-kpi-card--success {
+    border-color: color-mix(in srgb, var(--z-success-fg) 42%, var(--z-border-default));
+    background: color-mix(in srgb, var(--z-success-fg) 10%, var(--z-bg-surface));
+  }
+  .discard-kpi-card--success strong {
+    color: var(--z-success-fg);
+  }
+  .discard-kpi-card--danger {
+    border-color: color-mix(in srgb, var(--z-danger-fg) 42%, var(--z-border-default));
+    background: color-mix(in srgb, var(--z-danger-fg) 10%, var(--z-bg-surface));
+  }
+  .discard-kpi-card--danger strong {
+    color: var(--z-danger-fg);
+  }
+  .discard-kpi-card--amber {
+    border-color: color-mix(in srgb, var(--discard-amber) 45%, var(--z-border-default));
+    background: color-mix(in srgb, var(--discard-amber) 11%, var(--z-bg-surface));
+  }
+  .discard-kpi-card--amber strong {
+    color: var(--discard-amber);
+  }
+  .discard-kpi-card--mild {
+    border-color: color-mix(in srgb, var(--discard-mild) 45%, var(--z-border-default));
+    background: color-mix(in srgb, var(--discard-mild) 10%, var(--z-bg-surface));
+  }
+  .discard-kpi-card--mild strong {
+    color: var(--discard-mild);
+  }
+  .rule-chip--mild.active {
+    border-color: var(--discard-mild);
+    background: var(--discard-mild);
+    color: var(--z-text-on-brand);
+  }
+  .discard-preset-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--z-space-1) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: 999px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+  }
+  .discard-filter-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+  }
+  .discard-filter-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+  .discard-tab-count {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.9;
+  }
+  .discard-search-field {
+    flex: 1 1 200px;
+  }
+}

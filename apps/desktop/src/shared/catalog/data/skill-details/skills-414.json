@@ -1,0 +1,132 @@
+[
+  {
+    "heroId": "556",
+    "awakened": true,
+    "id": "5561",
+    "name": "神光",
+    "type": "普攻",
+    "icon": "/assets/skills/game-9279c24f14c394d56de99ff842ce805ee0cb283d5f46088516ea0e68fc173459.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "希望不灭，晖光永存。汇聚光辉对敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "556",
+    "awakened": true,
+    "id": "5562",
+    "name": "无灭",
+    "type": "被动",
+    "icon": "/assets/skills/game-408876d698dd41136f7eb2b52d27fe0a5a7faafa383ecb9b59c5b473bbff20c2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5561:1",
+          "buff:5562:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5561:1",
+          "buff:5562:1"
+        ],
+        "upgrade": "伤害系数提升至60%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5561:1",
+          "buff:5562:1"
+        ],
+        "upgrade": "伤害系数提升至65%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5561:1",
+          "buff:5562:1"
+        ],
+        "upgrade": "伤害系数提升至70%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5561:1",
+          "buff:5562:1"
+        ],
+        "upgrade": "自身造成击杀时，提升50%行动条"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      },
+      "buff:5561:1": {
+        "description": "唯一效果。攻击下降15%。立刻提升20%行动条，受到致命伤害时，天照给予目标自身的1点生命。",
+        "name": "天晖",
+        "references": []
+      },
+      "buff:5562:1": {
+        "description": "对天照造成的伤害降低40%，防御下降150点。",
+        "name": "光涤",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。若自身处于可行动状态，携带天晖的友方式神在自身回合内造成技能伤害时，天照以相同形式对相同敌方目标造成此技能伤害系数55%的伤害。\n受到敌方攻击时，为伤害来源附加光涤，持续1个回合。"
+  }
+]

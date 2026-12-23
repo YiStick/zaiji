@@ -1,0 +1,192 @@
+/* 检查器技能微格、双列对齐控件、行动锁名称副标与 3 层计算属性区专属样式（适配 268–392px 窄栏）。 */
+@layer features {
+  .lc-field-row-2 > .lc-check-label {
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    padding: 4px 8px;
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-default);
+    border-radius: 7px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lc-field-row-2 > .lc-btn {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lc-skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lc-skill-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 5px 6px;
+    box-sizing: border-box;
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-default);
+    border-radius: 7px;
+  }
+
+  .lc-skill-cell.is-locked {
+    opacity: 0.78;
+  }
+
+  .lc-skill-cell-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    min-width: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--z-text-1);
+  }
+
+  .lc-skill-cell-cap {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .lc-skill-cell-name {
+    font-size: 10px;
+    color: var(--z-text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :is(.lc-root, .lc-drawer) .lc-skill-cell .z-input-shell {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 28px;
+    height: 28px;
+    padding: 0 4px;
+    box-sizing: border-box;
+  }
+
+  :is(.lc-root, .lc-drawer) .lc-skill-cell .z-input-el {
+    font-size: 12px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lc-skill-lock-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+  }
+
+  .lc-skill-lock-name {
+    font-size: 10.5px;
+    font-weight: 500;
+    opacity: 0.85;
+    max-width: 72px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lc-pill-toggle--warn {
+    color: var(--lc-warn);
+    background: var(--lc-warn-bg);
+    border-color: color-mix(in srgb, var(--lc-warn) 48%, transparent);
+  }
+
+  .lc-pill-toggle--warn.is-active {
+    color: var(--lc-warn);
+    background: var(--lc-warn-bg);
+    border-color: var(--lc-warn);
+    font-weight: 700;
+  }
+
+  .lc-skill-passive-hint {
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--z-text-2);
+    overflow-wrap: anywhere;
+  }
+
+  .lc-formula-bar {
+    padding: 6px 8px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--z-text-2);
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-default);
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+  }
+
+  .lc-crit-quick-row {
+    display: flex;
+    align-items: stretch;
+    gap: 5px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .lc-crit-quick-row .z-input-shell {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .lc-quick-btn {
+    flex-shrink: 0;
+    padding: 0 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-brand-primary) 10%, var(--z-bg-surface));
+    border: 1px solid color-mix(in srgb, var(--z-brand-primary) 34%, var(--z-border-default));
+    border-radius: 7px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .lc-quick-btn:hover {
+    color: var(--z-text-on-brand);
+    background: var(--z-brand-btn-bg);
+    border-color: var(--z-brand-btn-bg);
+  }
+
+  .lc-check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .lc-check-grid .lc-check-label {
+    min-width: 0;
+    padding: 5px 6px;
+    font-size: 11.5px;
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-default);
+    border-radius: 7px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

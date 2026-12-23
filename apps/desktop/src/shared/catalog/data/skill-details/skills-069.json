@@ -1,0 +1,178 @@
+[
+  {
+    "heroId": "238",
+    "awakened": true,
+    "id": "2382",
+    "name": "生花",
+    "type": "被动",
+    "icon": "/assets/skills/capture-20eec363a12efb07a9bd2ff864b3719d340e9df465947bde37847ba3b1950db1.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "治疗增至16%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "治疗增至17%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "治疗增至18%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "治疗增至19%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "受到攻击时，治疗攻击15%的生命。\n单次攻击内最多触发1次。\n当伤害来源的攻击力低于萤草时，萤草受到的伤害降低30%，并对其进行反击（单个回合内限1次，自身回合开始前限5次）。"
+  },
+  {
+    "heroId": "238",
+    "awakened": true,
+    "id": "2383",
+    "name": "治愈之光",
+    "type": "主动",
+    "icon": "/assets/skills/capture-21a6c8200d07065b91b15fe672a48f7260114ce38e8aa3b81b809695caef2c68.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:2384:1",
+          "buff:2383:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:2384:1",
+          "buff:2383:1"
+        ],
+        "upgrade": "治疗增至91%，觉醒后光合作用治疗增至23%攻击"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:2384:1",
+          "buff:2383:1"
+        ],
+        "upgrade": "治疗增至95%，觉醒后光合作用治疗增至24%攻击"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:2384:1",
+          "buff:2383:1"
+        ],
+        "upgrade": "治疗增至99%，觉醒后光合作用治疗增至25%攻击"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:2384:1",
+          "buff:2383:1"
+        ],
+        "upgrade": "治疗增至104%，觉醒后光合作用治疗增至26%攻击；非召唤物友方阵亡时，获得1个祝福种子，跨回目不移除"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:2384:1": {
+        "description": "给予友方后，当萤草受到治疗时，对拥有此状态的友方恢复等量的生命。最多存在5个。",
+        "name": "祝福种子",
+        "references": [
+          "tips:20:1"
+        ]
+      },
+      "buff:2383:1": {
+        "description": "行动后治疗，每回合首次受到的间接伤害将被转化为等量的恢复值。",
+        "name": "光合作用",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n战斗开始时，携带2个祝福种子，每个祝福种子可提升自身60%攻击力。\n【施放】将祝福种子给予友方目标。然后为友方全体治疗攻击87%的生命并使其获得光合作用，持续2回合，每回合治疗攻击22%的生命。"
+  },
+  {
+    "heroId": "241",
+    "awakened": false,
+    "id": "2411",
+    "name": "香气袭人",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-be697b0a7bc9e98a89c707a8a37fbc0caab5d2b6fb27445bf1666352827a9c73.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "扇动翅膀将能乱人心神的花粉吹向敌方目标，造成攻击100%伤害。"
+  }
+]

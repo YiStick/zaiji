@@ -1,0 +1,22 @@
+/* 关闭方式选择沿用 Design System 2.0 令牌，窄窗口下允许操作按钮换行。 */
+@layer features {
+  .close-prompt .close-prompt-note {
+    margin-top: 8px;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+  .close-prompt .close-prompt-remember {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 12px;
+  }
+  .close-prompt .close-prompt-remember-hint {
+    padding-left: 24px;
+    font-size: var(--z-type-help);
+    color: var(--z-text-3);
+  }
+  .close-prompt .confirm-actions {
+    flex-wrap: wrap;
+  }
+}

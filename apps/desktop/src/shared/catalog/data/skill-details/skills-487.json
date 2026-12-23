@@ -1,0 +1,151 @@
+[
+  {
+    "heroId": "597",
+    "awakened": false,
+    "id": "5971",
+    "name": "狐言",
+    "type": "普攻",
+    "icon": "/assets/skills/game-8892c08ffa82e6adcde918dfc27c82dcb362c5faf9dd50f880c5b2b7cf83bf5e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用狐言施法，对敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "597",
+    "awakened": false,
+    "id": "5972",
+    "name": "渡灵",
+    "type": "主动",
+    "icon": "/assets/skills/game-46f0a8dc5ba22d512521fbf1d8ff366f19fbbfc55e1b4527e56b38f4db75b9c9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:5974:1",
+          "buff:5971:1",
+          "buff:5972:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:5974:1",
+          "buff:5971:1",
+          "buff:5972:1",
+          "skill:5974:2"
+        ],
+        "upgrade": "使友方获得3层狐族庇佑"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:5974:1",
+          "buff:5971:1",
+          "buff:5972:1",
+          "skill:5974:3"
+        ],
+        "upgrade": "友方获得狐族庇佑时，提升葛叶75点速度，至多3次，持续1回合"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:5974:1",
+          "buff:5971:1",
+          "buff:5972:1",
+          "skill:5974:4"
+        ],
+        "upgrade": "施放使自身获得1层狐族庇佑，持续1回合"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:5974:1",
+          "buff:5971:1",
+          "buff:5972:1",
+          "skill:5974:5"
+        ],
+        "upgrade": "战斗开始时，获得1层狐族庇佑，持续1回合"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5971:1": {
+        "description": "至多获得3层。携带时解锁「归源术」，可幻化对应层数数量的友方。",
+        "name": "九尾之力",
+        "references": []
+      },
+      "buff:5972:1": {
+        "description": "上限3层。受到伤害、控制效果或放逐时，免疫并移除1层。",
+        "name": "狐族庇佑",
+        "references": []
+      },
+      "tips:5976:1": {
+        "description": "被葛叶守护，为葛叶提升15%速度。无法动作，不可被选中，行动条位置被锁定；免疫伤害、治疗、增益和减益效果。",
+        "name": "幻化",
+        "references": []
+      },
+      "tips:5975:1": {
+        "description": "生命为葛叶初始攻击的225%，生命比例高于50%时，免疫减益和放逐，行动前，获得与幻化人数相等的鬼火。移除九尾之力外的所有状态和印记，将「狐影阵」替换为「终式·破空」。受到致命伤害或所有被幻化的式神解除幻化时，回到普通形态。",
+        "name": "大妖姿态",
+        "references": []
+      },
+      "official-skill:0:5974": {
+        "name": "归源术",
+        "description": "选择友方式神，移除其所有减益，使其进入幻化效果，与之合体为大妖姿态并获得新回合；或选择友方式神解除幻化效果。",
+        "upgrades": {
+          "2": "每幻化1名式神，提升大妖姿态20%生命",
+          "3": "每幻化1名式神，提升大妖姿态20%攻击",
+          "4": "每幻化1名式神，提升大妖姿态20%防御",
+          "5": "每幻化1名式神，提升大妖姿态10%暴击伤害"
+        }
+      }
+    },
+    "baseDescription": "唯一效果。葛叶施放「归源术」外的妖术获得1层九尾之力。\n【施放】使友方目标提升40%行动条，并获得2层狐族庇佑，持续1回合。"
+  }
+]

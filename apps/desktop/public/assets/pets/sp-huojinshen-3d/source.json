@@ -1,0 +1,65 @@
+{
+  "name": "SP 笼梦祸津神 · 初始",
+  "modelName": "sp_huojinshen",
+  "sourceIndex": "Documents/cloudfilesys3/res/model.idx",
+  "meshVertices": 60457,
+  "triangles": 83049,
+  "skeletonNodes": 464,
+  "skinJoints": 424,
+  "submeshes": 11,
+  "bindingSource": "原版高清 mesh 的独立绑定矩阵；skeleton 参考姿势不作为绑定姿势",
+  "inverseBindIdentityMaxError": 7.105427357601002e-15,
+  "resources": [
+    {
+      "index": 439,
+      "md5": "a86df897ef56d80cee7b0241be1ba1d9"
+    },
+    {
+      "index": 580,
+      "md5": "1b9b12084bfbb153f4dd0e1122cb6de1"
+    },
+    {
+      "index": 581,
+      "md5": "943746957e6efce49f5f6dd35625d6a1"
+    },
+    {
+      "index": 885,
+      "md5": "e4238672f1e9357f1e15e1eddd32944c"
+    }
+  ],
+  "textures": [
+    {
+      "gamePath": "model/sp_huojinshen/sp_huojinshen_01.tga",
+      "index": 880,
+      "md5": "52be17f865256be836ad0afebf383e51",
+      "file": "texture-0.png",
+      "sha256": "37cf31d13569af8104e5534c67359e25928ca64c6ac0da5e2c914ff7b2c598d0"
+    },
+    {
+      "gamePath": "model/sp_huojinshen/sp_huojinshen_02.tga",
+      "index": 866,
+      "md5": "f99e494496873940dd659e5a696a7205",
+      "file": "texture-1.png",
+      "sha256": "5e426e1c4db3bd540b0fa345b6b0d8fdb1898d04ef5d44560e877dbe05d8e27a"
+    },
+    {
+      "gamePath": "model/sp_huojinshen/sp_huojinshen_03.tga",
+      "index": 867,
+      "md5": "fa5524d71b5201abc320c8b6ccd669e4",
+      "file": "texture-2.png",
+      "sha256": "83bea5ed4ef90fb7ce698ab055aa08cc7a21e77e383734fdeb4d339fde2120fd"
+    }
+  ],
+  "animationReport": "animations.tsv",
+  "glbSha256": "cd94ab00dec3998c87bfe829f5984368d3e5a74a19499b9e20bb598cd2456fe6",
+  "portrait": {
+    "file": "../sp-huojinshen.png",
+    "source": "相同 GLB 的 idle 原版骨骼姿态透明离线渲染",
+    "sha256": "060dde8069a03ee6c62ddc0fa893e787f279e394df7ebde7497a8496b00ca729"
+  },
+  "animationConfig": {
+    "source": "patch",
+    "index": 1858,
+    "md5": "bb113dcad81c842c7c31afcab5ef7f95"
+  }
+}

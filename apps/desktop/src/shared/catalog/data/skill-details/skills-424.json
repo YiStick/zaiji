@@ -1,0 +1,110 @@
+[
+  {
+    "heroId": "562",
+    "awakened": true,
+    "id": "5622",
+    "name": "鲛人歌",
+    "type": "主动",
+    "icon": "/assets/skills/game-c04bf1ad5f4075ea7de5bea1284ce4b4d8ce5a21ea5360c1052a7b42d46d6fc2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5623:1",
+          "tips:1:1",
+          "tips:3:1",
+          "buff:5621:1",
+          "tips:5622:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5623:1",
+          "tips:1:1",
+          "tips:3:1",
+          "buff:5621:1",
+          "tips:5622:1"
+        ],
+        "upgrade": "共享汐流祝福延长至2个回合"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5623:1",
+          "tips:1:1",
+          "tips:3:1",
+          "buff:5621:1",
+          "tips:5622:1"
+        ],
+        "upgrade": "永夜鲸的存在时间延长至2个回合"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5623:1",
+          "tips:1:1",
+          "tips:3:1",
+          "buff:5621:1",
+          "tips:5622:1"
+        ],
+        "upgrade": "冰眠期间受到伤害时，获得等量护盾，持续1个回合"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5623:1",
+          "tips:1:1",
+          "tips:3:1",
+          "buff:5621:1",
+          "tips:5622:1"
+        ],
+        "upgrade": "携带汐流祝福的目标生命小于80%时，立刻进入冰眠"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5623:1": {
+        "description": "将自身携带的控制效果转化成冰眠；阵亡时，在行动条上召唤1只永夜鲸，存在1个回合。",
+        "name": "汐流祝福",
+        "references": []
+      },
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "buff:5621:1": {
+        "description": "无法动作。回合开始时解除。",
+        "name": "冰眠",
+        "references": []
+      },
+      "tips:5622:1": {
+        "description": "至多存在2只。行动时获得1点鬼火，并为全体友方附加鲸汐千姬攻击98%的护盾。",
+        "name": "永夜鲸",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。战斗开始时，获得汐流祝福：将自身携带的可被驱散或解除的控制效果转化成冰眠；阵亡时，唤来1只永夜鲸，存在1个回合。\n【施放】祝福1个自身外非召唤物的友方目标，与其共享汐流祝福，持续1个回合。"
+  }
+]

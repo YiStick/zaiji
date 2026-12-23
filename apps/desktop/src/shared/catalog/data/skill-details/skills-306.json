@@ -1,0 +1,156 @@
+[
+  {
+    "heroId": "361",
+    "awakened": true,
+    "id": "3612",
+    "name": "搓澡澡",
+    "type": "被动",
+    "icon": "/assets/skills/capture-e1bf9ae07bde382da199cd0cca227ad4764e2d2b0ceed08cd01bf30be6086a63.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "buff:3612:1",
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "buff:3612:1": {
+        "description": "每层降低15%效果抵抗，上限4层。",
+        "name": "霉球",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n垢尝拿起工具做清洁，若自身未处于无法动作且身上的霉球不足4层，每个敌方单位行动回合后，随机驱散1个友方单位的最多3个减益状态或控制效果，之后获得1层霉球印记。\n自身回合结束后，去除身上所有的霉球。"
+  },
+  {
+    "heroId": "361",
+    "awakened": true,
+    "id": "3613",
+    "name": "一篓打尽",
+    "type": "主动",
+    "icon": "/assets/skills/capture-13110be3da33f00a259004fcf1771576f12994c6430eea98dc92c855451107cf.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:3612:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:3612:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害提升至223%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:3612:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害提升至235%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:3612:1",
+          "tips:15:1"
+        ],
+        "upgrade": "伤害提升至247%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:3612:1",
+          "tips:15:1"
+        ],
+        "upgrade": "每层霉球击退该敌方15%行动条"
+      }
+    ],
+    "effects": {
+      "buff:3612:1": {
+        "description": "每层降低15%效果抵抗，上限4层。",
+        "name": "霉球",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      }
+    },
+    "baseDescription": "垢尝将打扫好的污秽倒在敌方身上，对一个敌方目标丢出所有霉球，造成攻击211%伤害，使友方全体增加20%效果抵抗，维持1回合。"
+  },
+  {
+    "heroId": "362",
+    "awakened": true,
+    "id": "3621",
+    "name": "玉响",
+    "type": "普攻",
+    "icon": "/assets/skills/game-1cc6af3c3e67d012a612712017c0976429bbc93b73d0f330b7a506f163ef8d88.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "于掌心凝起冰凌，飞出对敌方目标造成攻击100%伤害。"
+  }
+]

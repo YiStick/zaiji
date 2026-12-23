@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "tests/**/*.ts",
+    "tests/**/*.tsx",
+    "tools/**/*.ts",
+    "tools/**/*.tsx",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "eslint.config.ts"
+  ]
+}

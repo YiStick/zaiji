@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Windows 全仓静态、单测与构建校验
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: 安装 Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: 配置 Rust MSVC 工具链
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: 缓存 Rust 构建依赖
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            apps/desktop/src-tauri -> target
+            crates/multi-launch -> target
+            crates/live-reader -> target
+
+      - name: 安装前端依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 仓库边界与文档链接检查
+        run: pnpm verify:repo
+
+      - name: 纯 Rust 多开核心库检查
+        run: pnpm check:multi-launch
+
+      - name: 构建正式读取组件并检查客户端静态、覆盖率、原生与前端产物
+        run: pnpm check:client
+
+      - name: 独立探针与解包器检查
+        run: pnpm check:probes

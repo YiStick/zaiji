@@ -1,0 +1,172 @@
+[
+  {
+    "heroId": "327",
+    "awakened": true,
+    "id": "3273",
+    "name": "风止·苍龙坠",
+    "type": "主动",
+    "icon": "/assets/skills/game-6a5348008fc629254b3e0e1588f19ad10ca55f4d63ee729e6e571649fc34975a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:3271:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:3271:1"
+        ],
+        "upgrade": "伤害均增加至166%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:3271:1"
+        ],
+        "upgrade": "伤害均增加至174%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:3271:1"
+        ],
+        "upgrade": "施放技能时，会为拥有风盾的友方式神恢复等同于剩余风盾吸收量35%的生命"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:3271:1"
+        ],
+        "upgrade": "施放技能后，重置风盾的持续回合，同时将剩余吸收量不足72%的风盾重置为初始吸收量的72%"
+      }
+    ],
+    "effects": {
+      "tips:3271:1": {
+        "description": "苍风一目连创造的护盾，能吸收一定量伤害（不超过苍风一目连初始攻击的600%），无法驱散。每个存在的风盾使施加者在战斗开始后增加15点速度；当失去时，增加施加者12%行动条。",
+        "name": "风盾",
+        "references": []
+      }
+    },
+    "baseDescription": "神龙直冲云霄，召唤风暴轰击敌方全体，造成攻击158%伤害。\n然后友方全体每拥有一个风盾，便对随机敌方目标造成攻击158%伤害，重复攻击同一目标时，伤害依次递减20%。"
+  },
+  {
+    "heroId": "328",
+    "awakened": true,
+    "id": "3281",
+    "name": "炎刃",
+    "type": "普攻",
+    "icon": "/assets/skills/game-a01c8c4042797483e795a7535bebb1691e0f9d854dfea67b7d7a005dc3c59861.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用大太刀攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "328",
+    "awakened": true,
+    "id": "3282",
+    "name": "穷追不舍",
+    "type": "被动",
+    "icon": "/assets/skills/game-4d26d13d461bb61acffaabff231b392976553116f2e5c31b4c8f6ddd725614c8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3283:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3283:1"
+        ],
+        "upgrade": "对锁定目标造成的伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3283:1"
+        ],
+        "upgrade": "对锁定目标造成的伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3283:1"
+        ],
+        "upgrade": "对锁定目标造成的伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3283:1",
+          "tips:2:1",
+          "tips:19:1"
+        ],
+        "upgrade": "对锁定目标造成伤害时，有100%基础概率附加孤立"
+      }
+    ],
+    "effects": {
+      "buff:3283:1": {
+        "description": "在自身下个回合开始前，消耗此印记，对锁定目标造成攻击100%伤害，且不触发其御魂、被动、无法分担。",
+        "name": "锁定",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:19:1": {
+        "description": "最多只有1个敌方目标被孤立。自身无法被其他友方选中。受到的伤害无法被其他效果所分担、代替承受，例如式神白藏主「梦山狐影」、椒图「涓流」、御魂「薙魂」等。",
+        "name": "孤立",
+        "references": []
+      }
+    },
+    "baseDescription": "回合结束后，锁定当前生命比例最低、非召唤物的敌方目标。\n场上生命比例最低、非召唤物的敌方，其生命比例每低于生命上限1%，自身提升1%伤害、1点速度。"
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "skillId": "3831",
+    "hero": "神堕八岐大蛇",
+    "name": "灵魂惩戒",
+    "url": "https://yys.huijiwiki.com/wiki/%E7%A5%9E%E5%A0%95%E5%85%AB%E5%B2%90%E5%A4%A7%E8%9B%87",
+    "file": "Skill_383_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/5/56/Skill_383_1.png",
+    "sha256": "9cdac4062c8581d25873b1db3b6a9dbfb9c4d9c980515d671ad3521be03ed151",
+    "local": "/assets/skills/wiki-9cdac4062c8581d25873b1db3b6a9dbfb9c4d9c980515d671ad3521be03ed151.png"
+  },
+  {
+    "skillId": "3832",
+    "hero": "神堕八岐大蛇",
+    "name": "神堕之力",
+    "url": "https://yys.huijiwiki.com/wiki/%E7%A5%9E%E5%A0%95%E5%85%AB%E5%B2%90%E5%A4%A7%E8%9B%87",
+    "file": "Skill_383_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/f/ff/Skill_383_2.png",
+    "sha256": "c3e99e9542e69e8b1193e3f6e7d077140415bab12b094ff02ee94e952ef6e86b",
+    "local": "/assets/skills/wiki-c3e99e9542e69e8b1193e3f6e7d077140415bab12b094ff02ee94e952ef6e86b.png"
+  },
+  {
+    "skillId": "3841",
+    "hero": "粉婆婆",
+    "name": "颊之色·雪",
+    "url": "https://yys.huijiwiki.com/wiki/%E7%B2%89%E5%A9%86%E5%A9%86",
+    "file": "Skill_384_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/3/39/Skill_384_1.png",
+    "sha256": "065e86572f641ef784de903ec04444df4cb7461be44534a39e59cd6598811b97",
+    "local": "/assets/skills/wiki-065e86572f641ef784de903ec04444df4cb7461be44534a39e59cd6598811b97.png"
+  },
+  {
+    "skillId": "3842",
+    "hero": "粉婆婆",
+    "name": "眸之色·嫣",
+    "url": "https://yys.huijiwiki.com/wiki/%E7%B2%89%E5%A9%86%E5%A9%86",
+    "file": "Skill_384_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/3/39/Skill_384_2.png",
+    "sha256": "2cb0bdb49d9a06f9ccd127e50973634d20fc0ed9b09678702b272d98e035d1a5",
+    "local": "/assets/skills/wiki-2cb0bdb49d9a06f9ccd127e50973634d20fc0ed9b09678702b272d98e035d1a5.png"
+  },
+  {
+    "skillId": "3843",
+    "hero": "粉婆婆",
+    "name": "唇之色·赤",
+    "url": "https://yys.huijiwiki.com/wiki/%E7%B2%89%E5%A9%86%E5%A9%86",
+    "file": "Skill_384_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/3/3f/Skill_384_3.png",
+    "sha256": "d31ce52cd345894bc80ba9da76081ff01a023c61c6baf022e9e2cfbda50d4815",
+    "local": "/assets/skills/wiki-d31ce52cd345894bc80ba9da76081ff01a023c61c6baf022e9e2cfbda50d4815.png"
+  },
+  {
+    "skillId": "3851",
+    "hero": "大夜摩天阎魔",
+    "name": "亡者裁决",
+    "url": "https://yys.huijiwiki.com/wiki/%E5%A4%A7%E5%A4%9C%E6%91%A9%E5%A4%A9%E9%98%8E%E9%AD%94",
+    "file": "Skill_385_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/6/6e/Skill_385_1.png",
+    "sha256": "b539d0b221b01686ff8a88f7d4d2d29fbcbfadc4327944bd5490f83920500fe1",
+    "local": "/assets/skills/wiki-b539d0b221b01686ff8a88f7d4d2d29fbcbfadc4327944bd5490f83920500fe1.png"
+  },
+  {
+    "skillId": "3852",
+    "hero": "大夜摩天阎魔",
+    "name": "轮回之簿",
+    "url": "https://yys.huijiwiki.com/wiki/%E5%A4%A7%E5%A4%9C%E6%91%A9%E5%A4%A9%E9%98%8E%E9%AD%94",
+    "file": "Skill_385_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/2/2e/Skill_385_2.png",
+    "sha256": "c5013405c9e286e2844445590dc733e97e101fa0f52744301a016ace1f2a0112",
+    "local": "/assets/skills/wiki-c5013405c9e286e2844445590dc733e97e101fa0f52744301a016ace1f2a0112.png"
+  },
+  {
+    "skillId": "3853",
+    "hero": "大夜摩天阎魔",
+    "name": "安魂鬼域",
+    "url": "https://yys.huijiwiki.com/wiki/%E5%A4%A7%E5%A4%9C%E6%91%A9%E5%A4%A9%E9%98%8E%E9%AD%94",
+    "file": "Skill_385_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/0/02/Skill_385_3.png",
+    "sha256": "65ba7dde8c370c8a238ad7806203dbc775f403c0f20e8cbab7d6c7e55295156e",
+    "local": "/assets/skills/wiki-65ba7dde8c370c8a238ad7806203dbc775f403c0f20e8cbab7d6c7e55295156e.png"
+  },
+  {
+    "skillId": "3881",
+    "hero": "心狩鬼女红叶",
+    "name": "乌翎",
+    "url": "https://yys.huijiwiki.com/wiki/%E5%BF%83%E7%8B%A9%E9%AC%BC%E5%A5%B3%E7%BA%A2%E5%8F%B6",
+    "file": "Skill_388_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/5/52/Skill_388_1.png",
+    "sha256": "e9dcdab0e277ccb46972b36b5b7f4f831ffa0618ae322c4be0c4c7de0a08ff91",
+    "local": "/assets/skills/wiki-e9dcdab0e277ccb46972b36b5b7f4f831ffa0618ae322c4be0c4c7de0a08ff91.png"
+  },
+  {
+    "skillId": "3893",
+    "hero": "须佐之男",
+    "name": "天雷万象",
+    "url": "https://yys.huijiwiki.com/wiki/%E9%A1%BB%E4%BD%90%E4%B9%8B%E7%94%B7",
+    "file": "Skill_389_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/d/dc/Skill_389_3.png",
+    "sha256": "bf2c013883c23b1c1d8b0d1a9d9f863ad2746b15044ccb03070cdc5d860f4e56",
+    "local": "/assets/skills/wiki-bf2c013883c23b1c1d8b0d1a9d9f863ad2746b15044ccb03070cdc5d860f4e56.png"
+  },
+  {
+    "skillId": "3951",
+    "hero": "流光追月神",
+    "name": "流明",
+    "url": "https://yys.huijiwiki.com/wiki/%E6%B5%81%E5%85%89%E8%BF%BD%E6%9C%88%E7%A5%9E",
+    "file": "Skill_395_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/1/1e/Skill_395_1.png",
+    "sha256": "cfa71c32c9a1fa6762a1ec2969ee712fd79179455e2423cf9088be68f2366ca3",
+    "local": "/assets/skills/wiki-cfa71c32c9a1fa6762a1ec2969ee712fd79179455e2423cf9088be68f2366ca3.png"
+  },
+  {
+    "skillId": "3953",
+    "hero": "流光追月神",
+    "name": "飞彩凝辉",
+    "url": "https://yys.huijiwiki.com/wiki/%E6%B5%81%E5%85%89%E8%BF%BD%E6%9C%88%E7%A5%9E",
+    "file": "Skill_395_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/5/51/Skill_395_3.png",
+    "sha256": "0bfc18c2400bf6c8d55046b3bb6752f287103056829ade35cbe31d6b93f25dfc",
+    "local": "/assets/skills/wiki-0bfc18c2400bf6c8d55046b3bb6752f287103056829ade35cbe31d6b93f25dfc.png"
+  },
+  {
+    "skillId": "3961",
+    "hero": "修罗鬼童丸",
+    "name": "蚀骸",
+    "url": "https://yys.huijiwiki.com/wiki/%E4%BF%AE%E7%BD%97%E9%AC%BC%E7%AB%A5%E4%B8%B8",
+    "file": "Skill_396_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/1/17/Skill_396_1.png",
+    "sha256": "c8418585e0d9e375e51b46a4d1da1bea9c41cc50779555c9528e92a51e9b2c02",
+    "local": "/assets/skills/wiki-c8418585e0d9e375e51b46a4d1da1bea9c41cc50779555c9528e92a51e9b2c02.png"
+  },
+  {
+    "skillId": "3962",
+    "hero": "修罗鬼童丸",
+    "name": "骨锁拥魂",
+    "url": "https://yys.huijiwiki.com/wiki/%E4%BF%AE%E7%BD%97%E9%AC%BC%E7%AB%A5%E4%B8%B8",
+    "file": "Skill_396_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/9/9d/Skill_396_2.png",
+    "sha256": "49ff24228d9d969cc59b8df1d7f47155591efe718650168d4a9a90712ced265e",
+    "local": "/assets/skills/wiki-49ff24228d9d969cc59b8df1d7f47155591efe718650168d4a9a90712ced265e.png"
+  },
+  {
+    "skillId": "3963",
+    "hero": "修罗鬼童丸",
+    "name": "迷迹鬼城",
+    "url": "https://yys.huijiwiki.com/wiki/%E4%BF%AE%E7%BD%97%E9%AC%BC%E7%AB%A5%E4%B8%B8",
+    "file": "Skill_396_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/7/7c/Skill_396_3.png",
+    "sha256": "439e2e4fa8b2263a2d6a4100540a02ec60496b5670c831deb6c3d6d8d2e4c1a9",
+    "local": "/assets/skills/wiki-439e2e4fa8b2263a2d6a4100540a02ec60496b5670c831deb6c3d6d8d2e4c1a9.png"
+  },
+  {
+    "skillId": "5521",
+    "hero": "慧明灯",
+    "name": "净秽",
+    "url": "https://yys.huijiwiki.com/wiki/%E6%85%A7%E6%98%8E%E7%81%AF",
+    "file": "Skill_552_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/4/47/Skill_552_1.png",
+    "sha256": "1d7431b19673392f2ac4c87f524bbaebfa76d05f84b9c25aaaf5e57bb9e3496e",
+    "local": "/assets/skills/wiki-1d7431b19673392f2ac4c87f524bbaebfa76d05f84b9c25aaaf5e57bb9e3496e.png"
+  },
+  {
+    "skillId": "5522",
+    "hero": "慧明灯",
+    "name": "业回",
+    "url": "https://yys.huijiwiki.com/wiki/%E6%85%A7%E6%98%8E%E7%81%AF",
+    "file": "Skill_552_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/f/f3/Skill_552_2.png",
+    "sha256": "00c578a0b4a3b8f54896e8b0517e129618d5dc8f5d9c8353669ea704461e8229",
+    "local": "/assets/skills/wiki-00c578a0b4a3b8f54896e8b0517e129618d5dc8f5d9c8353669ea704461e8229.png"
+  },
+  {
+    "skillId": "5523",
+    "hero": "慧明灯",
+    "name": "正念",
+    "url": "https://yys.huijiwiki.com/wiki/%E6%85%A7%E6%98%8E%E7%81%AF",
+    "file": "Skill_552_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/a/a5/Skill_552_3.png",
+    "sha256": "c49ae59b6793447f1d7d6345633ee28b0738c222a58e56d25d9cb0206082ae33",
+    "local": "/assets/skills/wiki-c49ae59b6793447f1d7d6345633ee28b0738c222a58e56d25d9cb0206082ae33.png"
+  }
+]

@@ -1,0 +1,177 @@
+{
+  "200": {
+    "name": "桃花妖",
+    "avatar": "/assets/shikigami/200.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "花舞",
+      "花之馨息",
+      "桃华灼灼"
+    ]
+  },
+  "201": {
+    "name": "雪女",
+    "avatar": "/assets/shikigami/201.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "雪球",
+      "暴风雪"
+    ]
+  },
+  "202": {
+    "name": "三尾狐",
+    "avatar": "/assets/shikigami/202.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "尾袭",
+      "诱惑",
+      "红颜怒发"
+    ]
+  },
+  "203": {
+    "name": "灯笼鬼",
+    "avatar": "/assets/shikigami/203.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "舔",
+      "笼中火",
+      "大鬼笼"
+    ]
+  },
+  "205": {
+    "name": "座敷童子",
+    "avatar": "/assets/shikigami/205.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "魂之火",
+      "祸福相生"
+    ]
+  },
+  "206": {
+    "name": "鲤鱼精",
+    "avatar": "/assets/shikigami/206.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "尾鞭",
+      "泡泡之盾",
+      "泡泡之牢"
+    ]
+  },
+  "207": {
+    "name": "九命猫",
+    "avatar": "/assets/shikigami/207.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "猫爪",
+      "报复"
+    ]
+  },
+  "208": {
+    "name": "狸猫",
+    "avatar": "/assets/shikigami/208.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "妖酒壶",
+      "醉倒",
+      "烈焰之酒"
+    ]
+  },
+  "209": {
+    "name": "河童",
+    "avatar": "/assets/shikigami/209.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "水流弹",
+      "清流",
+      "大河之歌"
+    ]
+  },
+  "210": {
+    "name": "鬼使白",
+    "avatar": "/assets/shikigami/210.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "活死人",
+      "魂狩",
+      "无常夺命"
+    ]
+  },
+  "211": {
+    "name": "鬼使黑",
+    "avatar": "/assets/shikigami/211.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "惩戒",
+      "索命",
+      "死亡宣判"
+    ]
+  },
+  "212": {
+    "name": "童男",
+    "avatar": "/assets/shikigami/212.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "羽刃",
+      "羽衣",
+      "魂之祭献"
+    ]
+  },
+  "213": {
+    "name": "童女",
+    "avatar": "/assets/shikigami/213.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "羽刺",
+      "羽衣",
+      "命之祭献"
+    ]
+  },
+  "214": {
+    "name": "饿鬼",
+    "avatar": "/assets/shikigami/214.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "臭馒头",
+      "盗窃",
+      "饥不择食"
+    ]
+  },
+  "215": {
+    "name": "孟婆",
+    "avatar": "/assets/shikigami/215.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "药汤",
+      "天降之物"
+    ]
+  },
+  "216": {
+    "name": "巫蛊师",
+    "avatar": "/assets/shikigami/216.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "施蛊",
+      "迷魂蛊",
+      "魔蛊毒爆"
+    ]
+  },
+  "217": {
+    "name": "大天狗",
+    "avatar": "/assets/shikigami/217.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "风袭",
+      "钢铁之羽",
+      "羽刃暴风"
+    ]
+  },
+  "218": {
+    "name": "鸦天狗",
+    "avatar": "/assets/shikigami/218.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "正义之刺",
+      "群鸦乱舞"
+    ]
+  }
+}

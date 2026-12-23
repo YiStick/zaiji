@@ -1,0 +1,26 @@
+// 桌崽窗口、形象、模型管理、受限协议与鼠标交互：经 lib.rs 重新导出，保持 crate::模块名 路径不变。
+pub(crate) mod desktop_pet;
+pub(crate) mod desktop_pet_drag;
+pub(crate) mod pet_builtin_model;
+pub(crate) mod pet_catalog_fetch;
+pub(crate) mod pet_character;
+pub(crate) mod pet_fengmo_follow;
+pub(crate) mod pet_fengmo_sync;
+pub(crate) mod pet_fengmo_window;
+pub(crate) mod pet_model_archive;
+pub(crate) mod pet_model_dev_import;
+pub(crate) mod pet_model_dir;
+pub(crate) mod pet_model_download;
+pub(crate) mod pet_model_download_guard;
+pub(crate) mod pet_model_download_stream;
+pub(crate) mod pet_model_migrate;
+pub(crate) mod pet_model_path_check;
+pub(crate) mod pet_model_protocol;
+pub(crate) mod pet_model_staging;
+pub(crate) mod pet_model_store;
+pub(crate) mod pet_pointer;
+pub(crate) mod pet_position;
+pub(crate) mod pet_position_math;
+pub(crate) mod pet_position_store;
+pub(crate) mod pet_render_precision;
+pub(crate) mod pet_startup_guard;

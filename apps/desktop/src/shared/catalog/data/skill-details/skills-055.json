@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "230",
+    "awakened": true,
+    "id": "2303",
+    "name": "石像冲击",
+    "type": "主动",
+    "icon": "/assets/skills/capture-72b130490e69a8962d8e0ccd2c294eb1eb2b25b8e2eb5613bc9e7f8e3500776f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至171%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至179%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至187%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至195%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:108:1": {
+        "description": "无法被驱散，无法动作。",
+        "name": "眩晕",
+        "references": []
+      }
+    },
+    "baseDescription": "往前冲锋，以石菩萨猛击敌方目标，造成攻击163%伤害，并有25%基础概率使其眩晕，持续1回合。"
+  },
+  {
+    "heroId": "230",
+    "awakened": true,
+    "id": "2302",
+    "name": "金刚经",
+    "type": "被动",
+    "icon": "/assets/skills/capture-fae5ed151a4e0a81be75f5931f5a5900d0753f5f7e5383a88a3b9e67bcecf366.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2302:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2302:1"
+        ],
+        "upgrade": "金刚经提升效果抵抗效果增至15%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2302:1"
+        ],
+        "upgrade": "金刚经反伤效果增至15%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2302:1"
+        ],
+        "upgrade": "金刚经提升效果抵抗效果增至20%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2302:1"
+        ],
+        "upgrade": "金刚经反伤效果增至20%"
+      }
+    ],
+    "effects": {
+      "buff:2302:1": {
+        "description": "提升10%效果抵抗、10%反伤。",
+        "name": "金刚经",
+        "references": []
+      }
+    },
+    "baseDescription": "受到伤害时，使友方全体获得金刚经，持续1回合。"
+  },
+  {
+    "heroId": "231",
+    "awakened": false,
+    "id": "2311",
+    "name": "红枫",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-c0bfb51a6a1f0f6c963560740fa52e7576fe6ea396b452b5f9ea219afc3726c6.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "发射枫叶攻击敌方目标，造成攻击100%伤害。"
+  }
+]

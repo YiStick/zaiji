@@ -1,0 +1,16 @@
+{
+  "heroId": 611,
+  "name": "大天狗·高天铁羽",
+  "source": "<game-root>/Documents/cloudfilesys3/res/ui.idx",
+  "index": 13,
+  "hash": "46f53a154dece4a1cd41476b6d4f6473",
+  "package": "ui2.wpk",
+  "sha256": "c1e2e10fa2ab85adb57cec830214c3f30aceab04e503ddcd6d1e8974e30fddab",
+  "dimensions": [
+    1160,
+    1160
+  ],
+  "matchedAgainst": "yys-tujian/sp/ur大天狗.png",
+  "officialReference": "https://www.taptap.cn/moment/861620542963190519",
+  "scope": "原版二维透明立绘；未转换游戏三维模型或骨骼动作"
+}

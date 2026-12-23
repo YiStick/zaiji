@@ -1,0 +1,683 @@
+{
+  "lineup-6682995e": {
+    "source": "B站 BV1dy421b7A7（lalala真）",
+    "taLongCode": "#TA#eJxdjz9Lw0AYxt87856pCg52ctLNvxSCk3TIIP0ADkKxagW3uhT8AMHFwSV3Z/+YpY4i6iBOcTknkVA3dydLvoWXeGnTHLxw/Ibn9zxXBGm3P0erIISNArFzxsqki7ZtI1IVDOkWWyMSEXuEEF/yA+7ALYjIrUP6IrflpR+NnhsGfZ/8s5Q2fww9dQ2UHDgIQhWnSitIa6JArdiHomEFYJJnYiK3PZ0HBDidB13ZyVVWqpDl5rMansFHqthNJdXo9vT6Ot8pdDsfr3/cM0gF+baZoe1nBgFMArO0BFIJuUgkViopaclSsn/cMFvbzEKlhFnW0Wchp+BTYF+wWFu3wtH1U9x7rcShiMNBJfa835e32AtGN/czd/bHwsbh8cPmsrNafe+zy9Jw9/MP2A6CwQ==",
+    "onmyoji": {
+      "names": [
+        "晴明"
+      ],
+      "hunling": {
+        "name": "镇墓兽",
+        "detail": "6星 Lv.20 · 3灭 / 3星"
+      }
+    },
+    "members": [
+      {
+        "memberName": "天照",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "隐念",
+          "土蜘蛛"
+        ],
+        "soulText": "隐念·土蜘蛛",
+        "mainStats": "攻攻暴/爆",
+        "speed": "135-138",
+        "loadoutDetail": "指标：伤害输出；全队最高攻击；满暴击；攻击 ≥3886"
+      },
+      {
+        "memberName": "帝释天",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "贝吹坊"
+        ],
+        "soulText": "贝吹坊",
+        "mainStats": "攻攻攻/暴",
+        "speed": ">138",
+        "loadoutDetail": "指标：最高攻击；全队最高攻击；满暴击"
+      },
+      {
+        "memberName": "鲸汐千姬",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "攻攻暴/爆",
+        "speed": "114-119",
+        "loadoutDetail": "指标：伤害输出；满暴击"
+      },
+      {
+        "memberName": "伊邪那美",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "元兴寺",
+          "荒骷髅"
+        ],
+        "soulText": "元兴寺·荒骷髅",
+        "mainStats": "攻/生·任·暴/爆",
+        "speed": ">140",
+        "loadoutDetail": "指标：伤害输出；满暴击；攻击 3618-8500"
+      },
+      {
+        "memberName": "因幡辉夜姬",
+        "skills": "技能 4/5/5",
+        "souls": [
+          "火灵"
+        ],
+        "soulText": "火灵",
+        "mainStats": "任任爆",
+        "speed": "113-128",
+        "loadoutDetail": "指标：最高爆伤"
+      }
+    ]
+  },
+  "lineup-f78c8fda": {
+    "source": "B站 BV1QXkxBcEGd 置顶评论（流沙河底）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDi8mGYdIkDtZJrKxTU9hEGKeysrJycDAdmHWWKYBNg3EykDudkZFxwuSJBhONGGYyTDrtEMkABqcdsh3ADKDQQRuo0FXGzcZAABI7USU5c+bMWacdzno3wNTFO0DVxR+AGMIweSLDRIZJjEwMBw6A7NQC28kIspMTaKcwA3YrYcYdgAoXCsCMm8zAzjYViFlZJjExHphwgAFoqC7CI0xAQyMnRgNNhZhw1gdqwlcnD5ipGROgYhkL4I5knsgykYFhAjPIuBCQcSxg41iBxkUxYDFtizEsGDIaYKZNQDKNAWQa2HFeCMfxwEzD6mNk879ciDlz5sxZkFg0LEhj4bExswIqtKptJigKgKHCzsYAwqCAnsDNwHaOYcbTYpabis+7176cvkX/5a5JL3fN13/Z0PBs026FJzt6n3VOfr503st9M5kXcBzn0YqOW6UtZaRoc3AGWxPnWauTABtmo7Q=",
+    "onmyoji": {
+      "names": [
+        "晴明"
+      ],
+      "hunling": {
+        "name": "镇墓兽",
+        "detail": "6星 Lv.20 · 3灭 / 2星"
+      }
+    },
+    "members": [
+      {
+        "memberName": "平将门",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "狂骨",
+          "土蜘蛛"
+        ],
+        "soulText": "狂骨·土蜘蛛",
+        "mainStats": "攻攻暴/爆",
+        "speed": "125-127",
+        "loadoutDetail": "指标：伤害输出；满暴击；攻击 ≥8824；生命 12532.2-14999"
+      },
+      {
+        "memberName": "纺愿缘结神",
+        "skills": "技能 5/1/5",
+        "souls": [
+          "火灵"
+        ],
+        "soulText": "火灵",
+        "mainStats": "任任爆/暴",
+        "speed": ">127",
+        "loadoutDetail": "指标：最高爆伤；满暴击"
+      },
+      {
+        "memberName": "伊邪那美",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "元兴寺",
+          "夜荒魂"
+        ],
+        "soulText": "元兴寺·夜荒魂",
+        "mainStats": "速命攻",
+        "speed": "196.5-197",
+        "loadoutDetail": "指标：最高命中；生命 15000-87076.5"
+      },
+      {
+        "memberName": "神无月",
+        "skills": "技能 4/5/5",
+        "souls": [
+          "钓瓶火"
+        ],
+        "soulText": "钓瓶火",
+        "mainStats": "速攻攻",
+        "speed": "196-196.5",
+        "loadoutDetail": "指标：最高攻击；生命 15000-88899.2"
+      },
+      {
+        "memberName": "云间不见岳",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "钓瓶火"
+        ],
+        "soulText": "钓瓶火",
+        "mainStats": "任任暴/爆",
+        "speed": "109-117",
+        "loadoutDetail": "指标：防御输出；满暴击；生命 15000-85253.8；防御 1630-3395.3"
+      }
+    ]
+  },
+  "lineup-7fd95d77": {
+    "source": "B站 BV14zZHBEEWV（为有闲时梦）",
+    "taLongCode": "#TA#eJyFkTFIQkEYx787vderHIRaanMLIxDdwuHRFNZWi1m5NAhN0hJODwMbWt69V+o5iENBCE05BcVzqtAXLUHNFvL22rt73ntCCB13cPw4/r/7vu8UEVytz+A0mKZKTEIuDpR5VCWqqhKC7YaDtpQlZIUJqSGEDIsmaBIYmD0tC97qaYead+Gom5boDd2m+BLsqbTAGGv0NGdD99/lNfkub49CwKJAwUQYDJs7cVw4CRJOwp1zMFnphTmbEv403yUqJiQqRQOlLlEx6itNUPi2AGHbsIFbVzyrVynm1izNce1fydq6H1kwJCu0gipCNEwBRnHb48aJInZgQlon5fep4H9Qxo7SIEjLjD8X8dP+bcn3626/33cEy/k93wvGxY4laleYmBFY1pQC4niTmAXlBepfR+GP2EA3hmc3bq0z0KnLLj/vKsOrpvvA3JN7Vy8Pz69DLfUxEs/tt5cXk7F0t66Up53V518S/K74",
+    "onmyoji": {
+      "names": [
+        "晴明"
+      ],
+      "hunling": {
+        "name": "镇墓兽",
+        "detail": "6星 Lv.20 · 3灭 / 3星"
+      }
+    },
+    "members": [
+      {
+        "memberName": "烬天玉藻前",
+        "skills": "技能 4/5/5",
+        "souls": [
+          "狂骨",
+          "土蜘蛛"
+        ],
+        "soulText": "狂骨·土蜘蛛",
+        "mainStats": "攻攻暴/爆",
+        "speed": "125-127",
+        "loadoutDetail": "指标：伤害输出；满暴击；攻击 ≥8824；生命 12532.2-14999"
+      },
+      {
+        "memberName": "纺愿缘结神",
+        "skills": "技能 5/1/5",
+        "souls": [
+          "火灵"
+        ],
+        "soulText": "火灵",
+        "mainStats": "攻/生·攻/生·任",
+        "speed": ">126",
+        "loadoutDetail": "指标：最高攻击；满暴击；生命 15000-88557.5；爆伤 275-417%"
+      },
+      {
+        "memberName": "伊邪那美",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "元兴寺",
+          "夜荒魂"
+        ],
+        "soulText": "元兴寺·夜荒魂",
+        "mainStats": "速命攻",
+        "speed": "196.5-197",
+        "loadoutDetail": "指标：最高命中；生命 15000-87076.5"
+      },
+      {
+        "memberName": "神无月",
+        "skills": "技能 4/5/5",
+        "souls": [
+          "钓瓶火"
+        ],
+        "soulText": "钓瓶火",
+        "mainStats": "速攻攻",
+        "speed": "196-196.5",
+        "loadoutDetail": "指标：最高攻击；生命 15000-88899.2"
+      },
+      {
+        "memberName": "云间不见岳",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "钓瓶火"
+        ],
+        "soulText": "钓瓶火",
+        "mainStats": "任任暴/爆",
+        "speed": "109-117",
+        "loadoutDetail": "指标：防御输出；满暴击；生命 15000-85253.8；防御 1630-3395.3"
+      }
+    ]
+  },
+  "lineup-5b0ad65c": {
+    "source": "B站 BV17ZpJ6yE85（魷魚的葉洄老師）",
+    "taLongCode": "#TA#eJxNkD1PwzAQhu8c26EqogNMbGx8bIDEhzJkggWJGRAVQWydKv4AYula2w00ZWGskJjYkTshVBUxwMA/gH/BOXYoHiz75Oe599xBwW76DZaA1rHQkcgv5IIwQojIDiYsY3PoLreIrGvUIUAB5dLjtHVVnsZp+93XwKhI8Rxiicx260D8vlxGgxyJrxF/XPLEjpLAfjw/bdDyxiwN1cxWxh7ZIqfkQpGUOemZk/pQSNIttUlWwo8g4K20yvjX5/P8qyiKga82q4ehoUsOCjTFtnUaG9vTDpw6zP8f+9QGOFgINjKGXMYcBO0IlBNdzu3p8DFZDgAs/ZAfpvolBPkGjb0VPvy+6/w89nYuo/uZl9nVk+bD2uL6UjLqy+vaZPf1F22PaWM=",
+    "onmyoji": {
+      "names": [
+        "源赖光"
+      ],
+      "action": "锁五技能",
+      "hunling": {
+        "name": "镇墓兽",
+        "detail": "6星 Lv.20 · 3血契"
+      }
+    },
+    "members": [
+      {
+        "memberName": "咲耶",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "遗念火"
+        ],
+        "soulText": "遗念火",
+        "mainStats": "速命任",
+        "speed": ">220",
+        "loadoutDetail": "2星 Lv.14；指标：最高命中"
+      },
+      {
+        "memberName": "卑弥呼",
+        "skills": "技能 1/4/1",
+        "souls": [
+          "钓瓶火"
+        ],
+        "soulText": "钓瓶火",
+        "mainStats": "任任爆",
+        "speed": "138-142",
+        "loadoutDetail": "指标：最高爆伤；攻击 ≥8824"
+      },
+      {
+        "memberName": "石长姬",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "片叶之苇",
+          "荒骷髅"
+        ],
+        "soulText": "片叶之苇·荒骷髅",
+        "mainStats": "攻攻暴/爆",
+        "speed": "120-138",
+        "loadoutDetail": "指标：伤害输出；满暴击；攻击 ≥8824"
+      },
+      {
+        "memberName": "食灵",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "火灵"
+        ],
+        "soulText": "火灵",
+        "speed": "119-120",
+        "loadoutDetail": "指标：最高生命"
+      },
+      {
+        "memberName": "龙吟铃鹿御前",
+        "skills": "技能 1/4/1",
+        "souls": [
+          "涂佛"
+        ],
+        "soulText": "涂佛",
+        "mainStats": "速任任",
+        "loadoutDetail": "指标：最高速度"
+      }
+    ]
+  },
+  "lineup-9b5c69d3": {
+    "source": "B站 BV17ZpJ6yE85（魷魚的葉洄老師）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDi8mGYdIkDtZJrKxTU9hEGCezsrIyHZh1limRiQ/Mmc7IyDRh8kR/BoaZDGAw6bRDdgOYddqh8AJEjGHyROaJLFMZ2NkYmQ5M4GYA6ndn02CczMjCCNTPCdQfhaw//gBUfwIDTP8UoF5mkAEsrBOBRjCBjEgAGQFxAiPQCPOJJkAzgNojGaDasx1gJh60gQpdTbo5c+bMWRDROJhCqIUgdzJMZJgEdOQBbqAnGQsRNrAAbRBGdmQszJFxcEdOZmNnmMrGzsLACiQZGYDuZAS50wLhVXagKT4MDAeA4QHxDCxMGBnYzjHwu2myrHwxu/3l2imGBsXMCziO82hFx63SljJStDk4g62J86zVSQAdvWMK",
+    "onmyoji": {
+      "names": [
+        "晴明"
+      ],
+      "hunling": {
+        "name": "镇墓兽",
+        "detail": "6星 Lv.20 · 3灭"
+      }
+    },
+    "members": [
+      {
+        "memberName": "咲耶",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "遗念火"
+        ],
+        "soulText": "遗念火",
+        "mainStats": "速命任",
+        "speed": ">220",
+        "loadoutDetail": "2星 Lv.14；指标：最高命中"
+      },
+      {
+        "memberName": "卑弥呼",
+        "skills": "技能 1/4/1",
+        "souls": [
+          "钓瓶火"
+        ],
+        "soulText": "钓瓶火",
+        "mainStats": "任任爆",
+        "speed": "127-128",
+        "loadoutDetail": "指标：最高爆伤"
+      },
+      {
+        "memberName": "石长姬",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "片叶之苇",
+          "荒骷髅"
+        ],
+        "soulText": "片叶之苇·荒骷髅",
+        "mainStats": "攻攻暴/爆",
+        "speed": "120-127",
+        "loadoutDetail": "指标：伤害输出；满暴击；攻击 ≥8824"
+      },
+      {
+        "memberName": "食灵",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "火灵"
+        ],
+        "soulText": "火灵",
+        "speed": "119-120",
+        "loadoutDetail": "指标：最高生命"
+      },
+      {
+        "memberName": "龙吟铃鹿御前",
+        "skills": "技能 1/4/1",
+        "souls": [
+          "涂佛"
+        ],
+        "soulText": "涂佛",
+        "mainStats": "速任任",
+        "loadoutDetail": "指标：最高速度"
+      }
+    ]
+  },
+  "lineup-6d30e26f": {
+    "source": "公开阵容库（原作者 支持酱油66）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDn8mGYdIkFtZJzKxTU9hEWCezsLAwHZh1lsmfTYNxMiMj63RGRsYDkyfKTzRimMkw6bRDJAMYnHbIXsAAA0DhOJhwIUx48kSGiQyTGJkOHGAGmsdYDTaPFWQe24EDM+EaYw5ANcYxwDWyg+ABIAC6IxKkjxmsj2nC5IlME30ZEJqjGzA1M0xkmcjAMJHpAAPQ1lCYrQyMLEDdwhPNkHU74LSaEWS1LsLJINdMnsg8lYGdjYUVRAL9NYGJge0cw4ynJSzLXsxuf7l2CvOupMycTBB+v2fWy9nbX85pe7pk+bNZO5/vnc5xnEcrOm6VtpSRos3BGWxNnGetTgIASFhtjA==",
+    "onmyoji": {
+      "names": [
+        "源赖光"
+      ],
+      "hunling": {
+        "name": "镇墓兽",
+        "detail": "6星 Lv.20 · 3神策"
+      }
+    },
+    "members": [
+      {
+        "memberName": "雪御前",
+        "skills": "技能 1/1/5",
+        "souls": [
+          "镇墓兽",
+          "土蜘蛛"
+        ],
+        "soulText": "镇墓兽·土蜘蛛",
+        "mainStats": "攻攻暴/爆",
+        "speed": ">120",
+        "loadoutDetail": "指标：伤害输出；满暴击"
+      },
+      {
+        "memberName": "不见岳",
+        "skills": "技能 1/5/5",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "防防防",
+        "speed": "115-120",
+        "loadoutDetail": "指标：最高防御"
+      },
+      {
+        "memberName": "思金神",
+        "skills": "技能 3/5/5",
+        "souls": [
+          "雪幽魂",
+          "鬼灵歌伎"
+        ],
+        "soulText": "雪幽魂·鬼灵歌伎",
+        "mainStats": "攻命攻",
+        "speed": "110-120",
+        "loadoutDetail": "指标：最高命中；全队最高攻击"
+      },
+      {
+        "memberName": "鬼王酒吞童子",
+        "skills": "技能 1/5/5",
+        "souls": [
+          "火灵",
+          "蜃气楼"
+        ],
+        "soulText": "火灵·蜃气楼",
+        "mainStats": "防防防",
+        "speed": "109-120",
+        "loadoutDetail": "指标：最高生命"
+      },
+      {
+        "memberName": "伊邪那美",
+        "skills": "技能 1/5/5",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "速任任",
+        "loadoutDetail": "指标：最高速度"
+      }
+    ]
+  },
+  "lineup-0ee69a99": {
+    "source": "B站 BV1iEibB8EKs 置顶评论（流沙河底）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDn8mGYdIkdtZJzKwHmA7MOsvkzqbBOJmVlWU6IyP7gQMHJk9knsrAzsbKAiIZmQ5MYGIAKtKBKGIFKmKcMHmiNAPDTIZJpx3CDzCAwGmH7AYGGAAKJ8KECw9ABSdPZABCpgMHmEFW6iJMYwKaJoxuWg6KaVAe0LQJcNOYJ7JMZGSYcADoNsYSkGksYNM4gaYpYbiNARlMnsg2kW0SE1QzUwCqx2QxNDvAnLEJJrRlC7Lrpj6ACq9qmwkEs4AWsE9kn8TIxAAMTLZzDPxumixrn+xY9XxVo/7T9euAFPMCjuM8WtFxq7SljBRtDs5ga+I8a3USAPkBcLg=",
+    "onmyoji": {
+      "names": [
+        "源赖光"
+      ]
+    },
+    "members": [
+      {
+        "memberName": "卑弥呼",
+        "skills": "技能 5/5/4",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "速任任",
+        "loadoutDetail": "指标：最高速度"
+      },
+      {
+        "memberName": "天照",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "阴摩罗"
+        ],
+        "soulText": "阴摩罗",
+        "mainStats": "攻攻爆",
+        "speed": ">142",
+        "loadoutDetail": "指标：伤害输出；暴击 ≥95%"
+      },
+      {
+        "memberName": "伊邪那美",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "火灵"
+        ],
+        "soulText": "火灵",
+        "mainStats": "速命暴",
+        "speed": ">228",
+        "loadoutDetail": "指标：最高命中；暴击 ≥95%"
+      },
+      {
+        "memberName": "因幡辉夜姬",
+        "skills": "技能 4/5/5",
+        "souls": [
+          "蚌精"
+        ],
+        "soulText": "蚌精",
+        "mainStats": "生生爆/暴",
+        "loadoutDetail": "指标：最高爆伤；暴击 ≥95%"
+      },
+      {
+        "memberName": "平将门",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "伤魂鸟"
+        ],
+        "soulText": "伤魂鸟",
+        "mainStats": "防防暴/爆",
+        "loadoutDetail": "指标：伤害输出；暴击 ≥95%；攻击 4800-5300；防御 1400-3395.3"
+      }
+    ]
+  },
+  "lineup-97ecd365": {
+    "source": "公开阵容库（原作者 流沙河底）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDn8mGYdIkdtZJzKwHDhyYdZYpgU2DcTIrK+t0Rkb2CZMnyjEwzGSYdNoh/AADCJx2yHZgQAKTJzJPZJjIeGAiEzPDrLOM1QjNbEDjJk9kB8EDEw4AJZn0EZKMQJNl8ZgMFE5ggAoXNsDtYpvIMImR6QDYoYwlIONYwMZxAo0TZmA4AFLBNpHpwAQmkH26BOzLaUC2LxNu3wRkv4HtYz7Ado6B302TZbWp+fNdy5+vany+YAvzAo7jPFrRcau0pYwUbQ7OYGviPGt1EgDQuV2w",
+    "onmyoji": {
+      "names": [
+        "源赖光"
+      ]
+    },
+    "members": [
+      {
+        "memberName": "石长姬",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "破势"
+        ],
+        "soulText": "破势",
+        "mainStats": "速攻暴",
+        "loadoutDetail": "指标：最高速度；暴击 ≥95%"
+      },
+      {
+        "memberName": "不见岳",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "防防防",
+        "loadoutDetail": "指标：最高防御"
+      },
+      {
+        "memberName": "本真三尾狐",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "伤魂鸟"
+        ],
+        "soulText": "伤魂鸟",
+        "mainStats": "生攻暴/爆",
+        "speed": ">128",
+        "loadoutDetail": "指标：伤害输出；暴击 ≥95%"
+      },
+      {
+        "memberName": "因幡辉夜姬",
+        "skills": "技能 4/5/5",
+        "souls": [
+          "火灵"
+        ],
+        "soulText": "火灵",
+        "mainStats": "生生爆",
+        "loadoutDetail": "指标：最高爆伤"
+      },
+      {
+        "memberName": "伊邪那美",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "伤魂鸟"
+        ],
+        "soulText": "伤魂鸟",
+        "mainStats": "速攻暴/爆",
+        "speed": ">200",
+        "loadoutDetail": "指标：伤害输出；暴击 ≥95%"
+      }
+    ]
+  },
+  "lineup-fdcfa857": {
+    "source": "B站 BV1xUa46TEhW 置顶评论（爱の邂逅ベ）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDl8mGYdIkFtZJrKwHmA7MOssUz6bBOJmVlXU6IyPrhMkTLRkYZjKAwaTTDgkPwKzTDokNEDGGyRMZQPDAhAMMQL3+CL2MQL1hIL1AbZEMUG3ZCxhgYBLckNMOhQuQTZvEyMRwgBnkFHeQcYwsjEDj2A8cODB5IvNUBnY2FlYQCVQ0gQlkZyTCTpaJ7JMnShNyMBsIMoAdzJiL0MwFdLAShoMVGJAAWC/IeRMYGdjOMcx4msmy4fnuyc+n9jxf1fh8wRZDAz0D5pt1T/unQ0VnrXvRtORp14JnU3Y/bd/9dO/Gp5N73+/pebF++7PFDc/mL305e9XTfQufdvY+m7H+6YRlTyc0P+3Y8LR16dO21pezG17ObHmxazVQ/cu5857u2PGyvffFssb3exrxczmO82hFlgjfjPnj5K4RL5zEedbqJABOubf1",
+    "onmyoji": {
+      "names": [
+        "源博雅"
+      ]
+    },
+    "members": [
+      {
+        "memberName": "百羽凤凰火",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "油赤子"
+        ],
+        "soulText": "油赤子",
+        "mainStats": "攻攻攻",
+        "speed": "135-140",
+        "loadoutDetail": "指标：最高攻击"
+      },
+      {
+        "memberName": "雪御前",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "隐念"
+        ],
+        "soulText": "隐念",
+        "mainStats": "攻攻暴/爆",
+        "speed": ">140",
+        "loadoutDetail": "指标：伤害输出；满暴击"
+      },
+      {
+        "memberName": "卑弥呼",
+        "skills": "技能 1/4/1",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "速任任",
+        "loadoutDetail": "指标：最高速度"
+      },
+      {
+        "memberName": "思金神",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "阴摩罗"
+        ],
+        "soulText": "阴摩罗·防御两件",
+        "mainStats": "生生生",
+        "speed": "135-140",
+        "loadoutDetail": "指标：最高生命"
+      },
+      {
+        "memberName": "入内雀",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "蚌精"
+        ],
+        "soulText": "蚌精",
+        "mainStats": "生生暴/爆",
+        "loadoutDetail": "指标：治疗量；满暴击"
+      }
+    ]
+  },
+  "lineup-aaa46296": {
+    "source": "公开阵容库（原作者 流沙河底）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDm8mGYeIkbtYDTAdmnWXyZ9NgnMzKyjqdkZFxwuSJ5gwMMxkmnXaIZACD0w7ZCxhgACicqAAVLoQJT57IMJFhEiPTgQPMIOPcEcaxHzhwYPJE5qkM7GwsrCCSkYlhAhPDrLOMGUiKgHZaMjCAFE5iZwMiqJISkBIWsBLOAwdmIhzwAOqAJAW4A9iAkOkAWB+TLsJoLqDRSujeyWlA9k4SzDtJCcimgbwzgZmB7RwDv5smy5qXjZNfLmt72TD/2Y5W5gUcx3m0IkuEb8b8cXLXiBdO4jxrdRIAmW9ZTg==",
+    "onmyoji": {
+      "names": [
+        "神乐"
+      ]
+    },
+    "members": [
+      {
+        "memberName": "雪御前",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "片叶之苇"
+        ],
+        "soulText": "片叶之苇",
+        "mainStats": "攻攻暴/爆",
+        "speed": ">137",
+        "loadoutDetail": "指标：伤害输出；满暴击"
+      },
+      {
+        "memberName": "卑弥呼",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "速任任",
+        "loadoutDetail": "指标：最高速度"
+      },
+      {
+        "memberName": "灶门祢豆子",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "油赤子"
+        ],
+        "soulText": "油赤子",
+        "mainStats": "速·防/生·防/生",
+        "loadoutDetail": "指标：最高速度"
+      },
+      {
+        "memberName": "因幡辉夜姬",
+        "skills": "技能 4/5/5",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "生生爆",
+        "speed": "143-145",
+        "loadoutDetail": "指标：最高爆伤"
+      },
+      {
+        "memberName": "伊邪那美",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "蚌精"
+        ],
+        "soulText": "蚌精",
+        "mainStats": "生生暴/爆",
+        "speed": "145-147",
+        "loadoutDetail": "指标：治疗量；满暴击"
+      }
+    ]
+  }
+}

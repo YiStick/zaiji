@@ -1,0 +1,153 @@
+[
+  {
+    "heroId": "331",
+    "awakened": true,
+    "id": "3313",
+    "name": "予愿必还",
+    "type": "主动",
+    "icon": "/assets/skills/game-2508f4ad9f778552c98244a43e60493199f58d8339cb25da279283566607d1e5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1"
+        ],
+        "upgrade": "伤害增至74%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1"
+        ],
+        "upgrade": "伤害增至77%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1"
+        ],
+        "upgrade": "伤害增至80%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1"
+        ],
+        "upgrade": "每有一个非召唤物、且生命比例低于50%的友方，便对1个随机敌方目标造成攻击80%伤害"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3312:1": {
+        "description": "御怨般若的特殊机制，上限9层，每层自身提升10%效果抵抗和5%伤害减免。当达到上限时，解除自身所有控制效果并增加45%行动条。\n开启封印结界时，无法获得仇恨印记。",
+        "name": "仇恨印记",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击敌方目标3次，每次造成攻击72%伤害。然后攻击敌方全体1次（若开启封印结界，再增加1次），每次造成攻击72%伤害。\n（唯一效果）获得3层仇恨印记。"
+  },
+  {
+    "heroId": "332",
+    "awakened": false,
+    "id": "3321",
+    "name": "鲸骨·驻",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-ef0c8ce3df1d1723d7b87067a72031ca5bc6c1a02321317a4219c61c9d8b347c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:3320:1",
+          "tips:18:1",
+          "skill:3324:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:3320:1",
+          "tips:18:1",
+          "skill:3324:1"
+        ],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:3320:1",
+          "tips:18:1",
+          "skill:3324:1"
+        ],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:3320:1",
+          "tips:18:1",
+          "skill:3324:1"
+        ],
+        "upgrade": "伤害增加至95%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:3320:1",
+          "tips:18:1",
+          "skill:3324:1"
+        ],
+        "upgrade": "伤害增加至100%"
+      }
+    ],
+    "effects": {
+      "tips:3320:1": {
+        "description": "久次良的特殊机制，减少单个回合内40%受到的暴击伤害，受到暴击伤害后，于回合结束时消失。",
+        "name": "骨盾",
+        "references": []
+      },
+      "tips:18:1": {
+        "description": "伤害类型的一种，无视防御，不会暴击。",
+        "name": "真实伤害",
+        "references": []
+      },
+      "official-skill:0:3324": {
+        "name": "鲸骨·开",
+        "description": "以破军之力劈向目标，造成攻击80%的伤害。",
+        "upgrades": {
+          "2": "伤害增加至85%",
+          "3": "伤害增加至90%",
+          "4": "伤害增加至95%",
+          "5": "伤害增加至100%，若暴击则必定双重暴击。"
+        }
+      }
+    },
+    "baseDescription": "自身回合攻击前，为友方全体施加骨盾，随后使用骨刃斩向目标，造成攻击80%的伤害。\n若施加骨盾时友方全体均已拥有骨盾，则攻击时会额外造成敌方生命上限10%的真实伤害（不超过攻击120%）。\n处于进攻姿态时，技能替换为「鲸骨·开」，等级随「鲸骨·驻」技能强化。"
+  }
+]

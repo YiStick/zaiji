@@ -1,0 +1,30 @@
+# 固定维护工具版本；py37 是格式器的语法下限，不代表游戏宿主版本。
+required-version = "==0.17.3"
+target-version = "py37"
+line-length = 100
+extend-exclude = ["target*", "realm-card-export-v1"]
+# 以下名称由真实 Rust 拼接清单的前置片段或 reader-context 注入，拼写仍受检查。
+builtins = [
+  "__reader_root__", "__probe_root__", "string_types", "numeric_types", "scalar", "entry", "field",
+  "total_sign_days", "skill_levels", "guiwu_sign_days", "attributes", "random_attr_rolls",
+  "read_resources", "read_honors", "read_collected_hero_ids", "read_player_avatar",
+  "read_team_presets", "selected_skill_ids",
+  "saved_soul_plans", "preset_uid",
+  "_zaiji_realm_snapshotter", "_zaiji_realm_code_summary", "_zaiji_read_foster_reward",
+  "_zaiji_sum_foster_rewards",
+  "read_foster_income", "read_foster_records", "read_activity_calendar", "read_workbench",
+  "resolve_active_scopes", "read_profile_domain", "read_presets_domain", "read_shikigami_domain",
+  "read_souls_domain", "read_resources_domain", "read_realm_domain", "read_cosmetics_domain",
+  "read_activity_domain",
+  "_zaiji_activity_public_value", "_zaiji_activity_public_rows",
+  "is_finite", "is_number", "read_pair", "build_pair", "to_game_value", "to_lat_lng", "same_pair", "get_original", "keep_original", "clear_original", "sync_server",
+  "valid_coordinate", "valid_restore_pair", "matches_target", "DEFAULT_ORDER",
+]
+
+[lint]
+# 检查无效语句、未使用导入和未声明名称，不自动升级宿主语法。
+select = ["E4", "E7", "E9", "F"]
+
+[format]
+quote-style = "single"
+line-ending = "lf"

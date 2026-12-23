@@ -1,0 +1,160 @@
+[
+  {
+    "heroId": "309",
+    "awakened": true,
+    "id": "3091",
+    "name": "蛇卒·毒牙",
+    "type": "普攻",
+    "icon": "/assets/skills/game-8b40963c983282c2ae628c3678782d14971e0d39a71f51d069294fe93006b783.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "命令身后的蛇突袭敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "309",
+    "awakened": true,
+    "id": "3092",
+    "name": "蛇之影",
+    "type": "被动",
+    "icon": "/assets/skills/game-851f333ded9317de4e9094fbdc82edf3a92f24598d9b350b59e43ed08cd2acbf.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3092:1",
+          "tips:12:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:3092:1": {
+        "description": "每层降低8%防御。",
+        "name": "蛇之影",
+        "references": []
+      },
+      "tips:12:1": {
+        "description": "伤害类型的一种，不会暴击，不触发御魂「薙魂」。由某些式神的技能转化出现，例如式神椒图的『涓流』技能。",
+        "name": "传导伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击时，有100%基础概率为敌方附加1层蛇之影，上限3层，持续3回合。\n自身及友方受到非传导伤害时，有25%概率反击敌方，单次攻击内最多触发1次。"
+  },
+  {
+    "heroId": "309",
+    "awakened": true,
+    "id": "3093",
+    "name": "蛇卒·狂暴",
+    "type": "主动",
+    "icon": "/assets/skills/game-50593e17af29577a0b2b44c83caebefd70748b6987c4785f37f6de07e986eba3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3092:1",
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3092:1",
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至189%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3092:1",
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至198%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3092:1",
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至207%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3092:1",
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至216%"
+      }
+    ],
+    "effects": {
+      "buff:3092:1": {
+        "description": "每层降低8%防御。",
+        "name": "蛇之影",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:108:1": {
+        "description": "无法被驱散，无法动作。",
+        "name": "眩晕",
+        "references": []
+      }
+    },
+    "baseDescription": "召唤蛇之力攻击敌方目标，造成攻击180%伤害（每层蛇之影额外提升40%），对有3层蛇之影的敌方有100%基础概率使其眩晕1回合。"
+  }
+]

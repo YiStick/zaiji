@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "251",
+    "hero": "判官",
+    "skillId": "2512",
+    "skillName": "无情",
+    "screenshot": "sr/sr判官.png",
+    "slot": 3,
+    "sha256": "771ba13f9e01fd0b4558159a8f1ed8653a8399551759317458044248fd876fe8",
+    "local": "/assets/skills/capture-771ba13f9e01fd0b4558159a8f1ed8653a8399551759317458044248fd876fe8.png"
+  },
+  {
+    "heroId": "324",
+    "hero": "化鲸",
+    "skillId": "3241",
+    "skillName": "水袭",
+    "screenshot": "sr/sr化鲸.png",
+    "slot": 1,
+    "sha256": "e81482be10d2ce7e8f1ab6d9a3cf3c1d6f64e6de902defecadbb47fe7116280f",
+    "local": "/assets/skills/capture-e81482be10d2ce7e8f1ab6d9a3cf3c1d6f64e6de902defecadbb47fe7116280f.png"
+  },
+  {
+    "heroId": "324",
+    "hero": "化鲸",
+    "skillId": "3242",
+    "skillName": "齿甲",
+    "screenshot": "sr/sr化鲸.png",
+    "slot": 2,
+    "sha256": "35c4dd09ec8e40d3b73c16d08b3e1fcc9ae7e931e5771f88e4c0768b2ad16a8e",
+    "local": "/assets/skills/capture-35c4dd09ec8e40d3b73c16d08b3e1fcc9ae7e931e5771f88e4c0768b2ad16a8e.png"
+  },
+  {
+    "heroId": "324",
+    "hero": "化鲸",
+    "skillId": "3243",
+    "skillName": "体甲",
+    "screenshot": "sr/sr化鲸.png",
+    "slot": 3,
+    "sha256": "116df6a48f045ac46e0a25ac8e9427f0a4d9a8b85b63af9e72d18300272b7545",
+    "local": "/assets/skills/capture-116df6a48f045ac46e0a25ac8e9427f0a4d9a8b85b63af9e72d18300272b7545.png"
+  },
+  {
+    "heroId": "287",
+    "hero": "匣中少女",
+    "skillId": "2871",
+    "skillName": "流光",
+    "screenshot": "sr/sr匣中少女.png",
+    "slot": 1,
+    "sha256": "e28c60f0da6f689318a96f5f06e565b9662be57eb8f2f70267b2dea2144a7215",
+    "local": "/assets/skills/capture-e28c60f0da6f689318a96f5f06e565b9662be57eb8f2f70267b2dea2144a7215.png"
+  },
+  {
+    "heroId": "287",
+    "hero": "匣中少女",
+    "skillId": "2872",
+    "skillName": "溢彩",
+    "screenshot": "sr/sr匣中少女.png",
+    "slot": 2,
+    "sha256": "4bfe60b69c74471eeeff19bc25bc2f96a2b901cd0a983f17e5a1f7eff771cb2e",
+    "local": "/assets/skills/capture-4bfe60b69c74471eeeff19bc25bc2f96a2b901cd0a983f17e5a1f7eff771cb2e.png"
+  },
+  {
+    "heroId": "287",
+    "hero": "匣中少女",
+    "skillId": "2873",
+    "skillName": "回梦",
+    "screenshot": "sr/sr匣中少女.png",
+    "slot": 3,
+    "sha256": "e1e105986b6430748149c67a8d5b3d0f4b34c9b6d06125d0eea437a996be0bfd",
+    "local": "/assets/skills/capture-e1e105986b6430748149c67a8d5b3d0f4b34c9b6d06125d0eea437a996be0bfd.png"
+  },
+  {
+    "heroId": "253",
+    "hero": "吸血姬",
+    "skillId": "2531",
+    "skillName": "血袭",
+    "screenshot": "sr/sr吸血姬.png",
+    "slot": 1,
+    "sha256": "613a89354bf305c63303a5bb8f51050eea78d8b62b2a2c9b78086f2b1997aa7a",
+    "local": "/assets/skills/capture-613a89354bf305c63303a5bb8f51050eea78d8b62b2a2c9b78086f2b1997aa7a.png"
+  },
+  {
+    "heroId": "253",
+    "hero": "吸血姬",
+    "skillId": "2532",
+    "skillName": "血怒",
+    "screenshot": "sr/sr吸血姬.png",
+    "slot": 2,
+    "sha256": "bcd8bd5c15391fda8e3b8983d8d7ad8ea1aaed6453659d0e3f06242cc9c3f0c2",
+    "local": "/assets/skills/capture-bcd8bd5c15391fda8e3b8983d8d7ad8ea1aaed6453659d0e3f06242cc9c3f0c2.png"
+  },
+  {
+    "heroId": "253",
+    "hero": "吸血姬",
+    "skillId": "2533",
+    "skillName": "鲜血之拥",
+    "screenshot": "sr/sr吸血姬.png",
+    "slot": 3,
+    "sha256": "5290a61a4d535960f7782111b6cf312a68950b14a1cf6d032e9d842cd0a73b3b",
+    "local": "/assets/skills/capture-5290a61a4d535960f7782111b6cf312a68950b14a1cf6d032e9d842cd0a73b3b.png"
+  },
+  {
+    "heroId": "276",
+    "hero": "夜叉",
+    "skillId": "2761",
+    "skillName": "屠戮",
+    "screenshot": "sr/sr夜叉.png",
+    "slot": 1,
+    "sha256": "aef30bbb4a7011081ad575b21347acda1542e7306a8e5fd76ae1e6bb0247fd1b",
+    "local": "/assets/skills/capture-aef30bbb4a7011081ad575b21347acda1542e7306a8e5fd76ae1e6bb0247fd1b.png"
+  },
+  {
+    "heroId": "276",
+    "hero": "夜叉",
+    "skillId": "2763",
+    "skillName": "黄泉之海",
+    "screenshot": "sr/sr夜叉.png",
+    "slot": 2,
+    "sha256": "691d1af94fead2ee7c3aaea693cbb1d9e95e3b7cb5ad4711ea45a457643b5f3a",
+    "local": "/assets/skills/capture-691d1af94fead2ee7c3aaea693cbb1d9e95e3b7cb5ad4711ea45a457643b5f3a.png"
+  },
+  {
+    "heroId": "276",
+    "hero": "夜叉",
+    "skillId": "2762",
+    "skillName": "鬼魅",
+    "screenshot": "sr/sr夜叉.png",
+    "slot": 3,
+    "sha256": "2117c00a9d45259ebe1d69f426e092da87fb9f6458f3c5b12d07383c3323cef9",
+    "local": "/assets/skills/capture-2117c00a9d45259ebe1d69f426e092da87fb9f6458f3c5b12d07383c3323cef9.png"
+  },
+  {
+    "heroId": "398",
+    "hero": "天逆每",
+    "skillId": "3981",
+    "skillName": "惧中人",
+    "screenshot": "sr/sr天逆每.png",
+    "slot": 1,
+    "sha256": "6fc3751edde116e49790ee8fbb0c858cee1b1e32cac77fa67b7e7386109ecb1d",
+    "local": "/assets/skills/capture-6fc3751edde116e49790ee8fbb0c858cee1b1e32cac77fa67b7e7386109ecb1d.png"
+  },
+  {
+    "heroId": "398",
+    "hero": "天逆每",
+    "skillId": "3982",
+    "skillName": "惧影随",
+    "screenshot": "sr/sr天逆每.png",
+    "slot": 2,
+    "sha256": "333abd45e2d764f379ae1660e375dfbccc4324505c87c02f8861f0d1b0ce78d9",
+    "local": "/assets/skills/capture-333abd45e2d764f379ae1660e375dfbccc4324505c87c02f8861f0d1b0ce78d9.png"
+  },
+  {
+    "heroId": "398",
+    "hero": "天逆每",
+    "skillId": "3983",
+    "skillName": "惧刃之风",
+    "screenshot": "sr/sr天逆每.png",
+    "slot": 3,
+    "sha256": "42924d0cd268db06200f0da5d08773e8fd8348971e611c51a0eb3cad96f0e591",
+    "local": "/assets/skills/capture-42924d0cd268db06200f0da5d08773e8fd8348971e611c51a0eb3cad96f0e591.png"
+  }
+]

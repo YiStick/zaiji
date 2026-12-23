@@ -1,0 +1,158 @@
+[
+  {
+    "heroId": "345",
+    "awakened": false,
+    "id": "3453",
+    "name": "修罗骸锁",
+    "type": "主动",
+    "icon": "/assets/skills/game-c1cac0550959c1777818b4a0c45610ce9ad2dbf21fe14ab6617c70fb3570facc.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3452:1",
+          "buff:3454:1",
+          "buff:3451:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3452:1",
+          "buff:3454:1",
+          "buff:3451:1"
+        ],
+        "upgrade": "伤害增加至75%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3452:1",
+          "buff:3454:1",
+          "buff:3451:1"
+        ],
+        "upgrade": "伤害增加至80%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3452:1",
+          "buff:3454:1",
+          "buff:3451:1"
+        ],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3452:1",
+          "buff:3454:1",
+          "buff:3451:1"
+        ],
+        "upgrade": "先机：进入隐匿"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3452:1": {
+        "description": "无法受到改变行动条和加速效果，造成伤害时对其他带有骸之锁的目标造成攻击60%伤害并重置骸之锁回合。友方普攻骸之锁目标时，鬼童丸协战。",
+        "name": "骸之锁",
+        "references": []
+      },
+      "buff:3454:1": {
+        "description": "鬼童丸的特殊状态，敌方技能将优先选择鬼童丸以外的目标，持续3回合，隐匿状态下，鬼童丸受到伤害降低20%，攻击将额外造成攻击的33%的真实伤害，隐匿状态在鬼童丸回合内攻击后解除。",
+        "name": "隐匿",
+        "references": []
+      },
+      "buff:3451:1": {
+        "description": "提升20点速度，30%伤害，可叠加，上限3层。",
+        "name": "狂",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n鬼童丸攻击敌方目标3次，每次造成攻击70%伤害并附加骸之锁，持续2回合，并进入隐匿，回合结束后获得1层狂，若已经处于隐匿，则无法再次获得隐匿。"
+  },
+  {
+    "heroId": "345",
+    "awakened": true,
+    "id": "3451",
+    "name": "降诛",
+    "type": "普攻",
+    "icon": "/assets/skills/game-6c43ad4bf388e819f941a14d3e7482a13732ad816d208f89f7d9362a17580693.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3452:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3452:1"
+        ],
+        "upgrade": "伤害增加至53%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3452:1"
+        ],
+        "upgrade": "伤害增加至56%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3452:1"
+        ],
+        "upgrade": "伤害增加至59%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3452:1"
+        ],
+        "upgrade": "攻击骸之锁目标，回合结束后获得1层狂"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3452:1": {
+        "description": "无法受到改变行动条和加速效果，造成伤害时对其他带有骸之锁的目标造成攻击60%伤害并重置骸之锁回合。友方普攻骸之锁目标时，鬼童丸协战。",
+        "name": "骸之锁",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n用锁链攻击敌方目标2次，每次造成攻击50%伤害，有100%概率附加骸之锁，持续2回合；若敌方已有骸之锁则概率降至30%。敌方获得单体行动条提升或加速效果时，鬼童丸对其施放「降诛」（回合开始前，该效果和骸之锁额外触发的「降诛」至多施放5次，若敌方已获得「骸之锁」则不会再次触发）。"
+  }
+]

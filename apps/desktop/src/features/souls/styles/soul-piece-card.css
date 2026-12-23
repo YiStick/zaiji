@@ -1,0 +1,94 @@
+/* 所有业务共用的御魂卡片，普通与首领共用身份区，固定属性独立于主副属性。 */
+@layer features {
+  .soul-piece-card {
+    min-width: 0;
+    /* 默认增加内容两侧呼吸空间；浮层可显式采用紧凑密度，仍复用同一组件。 */
+    padding: var(--soul-card-padding, var(--z-space-4));
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-recessed);
+    color: var(--z-text-1);
+    overflow-wrap: anywhere;
+  }
+  .soul-piece-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--z-space-2);
+    margin-bottom: var(--z-space-2);
+  }
+  .soul-piece-heading .soul-icon-frame {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .soul-piece-heading .soul-icon {
+    width: 30px;
+    height: 30px;
+    background: var(--z-bg-surface);
+  }
+  .soul-piece-caption {
+    flex: 1;
+    min-width: 0;
+  }
+  .soul-piece-position,
+  .soul-piece-star {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .soul-piece-star {
+    display: block;
+    color: var(--z-brand-primary);
+  }
+  .soul-piece-heading h3 {
+    margin: 0;
+    font-size: var(--z-type-card);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+  .soul-piece-level {
+    margin-left: auto;
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .soul-piece-attributes {
+    display: grid;
+    gap: var(--z-space-2);
+  }
+  .soul-piece-attributes h4 {
+    margin: 0 0 var(--z-space-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+  .soul-piece-card .soul-stats {
+    min-width: 0;
+    gap: var(--z-space-1);
+    font-size: var(--z-type-control);
+    line-height: var(--leading-heading);
+  }
+  .soul-piece-card .soul-stat {
+    gap: var(--z-space-2);
+    padding: 0;
+    background: transparent;
+  }
+  .soul-piece-card .soul-stat-value {
+    min-width: 0;
+    align-items: baseline;
+    gap: var(--z-space-2);
+  }
+  .soul-piece-card .soul-stat-value > span:last-child {
+    white-space: nowrap;
+  }
+  .soul-piece-card .soul-roll-count {
+    align-self: flex-start;
+    min-width: 2em;
+    padding-inline: var(--z-space-1);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+  .soul-piece-card > p {
+    color: var(--z-text-2);
+  }
+}

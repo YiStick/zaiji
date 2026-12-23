@@ -1,0 +1,79 @@
+[package]
+name = "zaiji-multi-launch"
+version = "0.1.0"
+edition = "2024"
+authors = ["Zaiji Contributors"]
+license = "MIT"
+repository = "https://github.com/YiStick/zaiji"
+description = "崽记多开窗口调度、布局与账号进程托管纯 Rust 核心库"
+
+[lib]
+name = "zaiji_multi_launch"
+path = "src/lib.rs"
+
+[features]
+default = []
+# 启用在交互桌面上创建真实可见/最大化 Win32 窗口的集成测试（使用 pnpm test:multi-launch:desktop 串行验证）。
+win32-desktop-tests = []
+
+[dependencies]
+# 序列化与反序列化多开状态、布局参数与诊断结构。
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 启动前仅定位并更新独立 neox.xml 的窗口尺寸属性。
+quick-xml = "0.42.0"
+# 目录联接用于只读共享官方资源与桌面兼容入口。
+junction = "2.1.0"
+# 原生 Win32 窗口、进程、DPI、事件钩子及性能采集接口（含 ProcessStatus 预启）。
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Memory",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+# Windows COM 音频会话控制与 DXGI 显存采集接口（含 Dxgi 预启）。
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dxgi",
+    "Win32_Media_Audio",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+] }
+
+[dev-dependencies]
+# 测试期补充 Win32 Job Object 接口，用于真实作业脱离与受限作业降级验证。
+windows-sys = { version = "0.61", features = ["Win32_System_JobObjects"] }
+
+# 独立开发与测试提速优化（仅影响 dev/test，不改变 release 产物配置）；
+# 作为路径依赖被 apps/desktop/src-tauri 链接时，Cargo 自动沿用桌面端根清单的 [profile.dev]。
+[profile.dev]
+# 仅生成行号表调试信息：保留完整源码路径与精确行号堆栈，显著减小 PDB 体积与 MSVC 增量链接耗时。
+debug = "line-tables-only"
+
+# 第三方依赖一次性中度优化缓存，加速开发态与单测期外部依赖执行。
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# 独立发布构建（如离线/夹具性能基准）的裁剪与符号剥离优化（仅作用于 release，不影响 dev/test）；
+# 作为路径依赖被 apps/desktop/src-tauri 链接时，Cargo 自动沿用桌面端根清单的 [profile.release]。
+[profile.release]
+# 合并为单个代码生成单元，最大化跨模块内联与死代码消除。
+codegen-units = 1
+# 启用 ThinLTO：保留绝大部分跨 crate 死代码裁剪收益，同时兼顾独立 release 基准编译速度。
+lto = "thin"
+# 体积与布局吞吐兼顾优化；纯库 crate 保持默认 unwind，避免影响外部宿主或异常边界。
+opt-level = "s"
+# 剥离发布产物调试符号，缩减独立示例与基准可执行文件体积。
+strip = "symbols"

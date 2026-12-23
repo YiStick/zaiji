@@ -1,0 +1,182 @@
+[
+  {
+    "heroId": "550",
+    "awakened": true,
+    "id": "5501",
+    "name": "流羽风",
+    "type": "普攻",
+    "icon": "/assets/skills/game-e75fac6bd7db4a2194ea9b95e52bef7b0df04ef85464633cbbef8b2f9bf13687.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:114:1",
+          "buff:5504:1",
+          "skill:5504:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:114:1",
+          "buff:5504:1",
+          "skill:5504:1"
+        ],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:114:1",
+          "buff:5504:1",
+          "skill:5504:1"
+        ],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:114:1",
+          "buff:5504:1",
+          "skill:5504:1"
+        ],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:114:1",
+          "buff:5504:1",
+          "skill:5504:1"
+        ],
+        "upgrade": "伤害提升至125%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:114:1": {
+        "description": "无法普攻，式神所佩戴御魂效果失效，被驱散时降低目标20%普攻伤害，持续1回合。",
+        "name": "缴械",
+        "references": []
+      },
+      "buff:5504:1": {
+        "description": "无法获得孔雀翎。暴击提升40%，效果命中提升75%。",
+        "name": "开屏",
+        "references": []
+      },
+      "official-skill:0:5504": {
+        "name": "流羽斩",
+        "description": "将羽扇化剑，造成攻击150%伤害，并有100%基础概率施加缴械，持续1回合。",
+        "upgrades": {
+          "2": "伤害提升至160%",
+          "3": "伤害提升至170%",
+          "4": "伤害提升至180%",
+          "5": "伤害提升至200%"
+        }
+      }
+    },
+    "baseDescription": "唤出如风之羽，造成攻击100%伤害，并有30%基础概率施加缴械。处于开屏姿态时替换为『流羽斩』，等级随『流羽风』技能强化。"
+  },
+  {
+    "heroId": "550",
+    "awakened": true,
+    "id": "5502",
+    "name": "羽化",
+    "type": "被动",
+    "icon": "/assets/skills/game-1ebb41aa71c99ddababd69702ca994670e7600c0d4b950f03aeac0ec9d6264bd.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5503:1",
+          "buff:5504:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5503:1",
+          "buff:5504:1",
+          "tips:3:1"
+        ],
+        "upgrade": "进入开屏姿态时，移除自身所有减益；若移除了控制效果，则开屏持续时间降至1回合"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5503:1",
+          "buff:5504:1",
+          "tips:3:1"
+        ],
+        "upgrade": "处于开屏姿态时，自身回合内免疫减益与伤害"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5503:1",
+          "buff:5504:1",
+          "tips:3:1"
+        ],
+        "upgrade": "获得孔雀翎时，驱散友方全体1个负面状态"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5503:1",
+          "buff:5504:1",
+          "tips:3:1"
+        ],
+        "upgrade": "处于开屏姿态时，自身每拥有1%效果命中，提升1%攻击"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5503:1": {
+        "description": "上限5层。每层提升自身15%效果命中，到达上限提升自身50%速度。",
+        "name": "孔雀翎",
+        "references": []
+      },
+      "buff:5504:1": {
+        "description": "无法获得孔雀翎。暴击提升40%，效果命中提升75%。",
+        "name": "开屏",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。战斗开始时与自身回合结束后，获得1层孔雀翎。自身回合开始时，若孔雀翎层数到达5层，消耗全部层数进入开屏姿态，持续3回合，持续时间结束时获得1层孔雀翎。"
+  }
+]

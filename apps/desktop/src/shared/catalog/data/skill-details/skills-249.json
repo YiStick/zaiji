@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "333",
+    "awakened": true,
+    "id": "3332",
+    "name": "覆土之术",
+    "type": "被动",
+    "icon": "/assets/skills/game-0fcc0c124b1e373b0853ef4fb14597c79fc4fbbc688df04b8ad99b58e0eb9eee.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3332:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3332:1"
+        ],
+        "upgrade": "覆土之力减伤效果增至25%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3332:1"
+        ],
+        "upgrade": "覆土之力减伤效果增至30%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3332:1"
+        ],
+        "upgrade": "覆土之力减伤效果增至35%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3332:1"
+        ],
+        "upgrade": "覆土之力减伤效果增至40%"
+      }
+    ],
+    "effects": {
+      "buff:3332:1": {
+        "description": "受到的伤害下降20%",
+        "name": "覆土之力",
+        "references": []
+      }
+    },
+    "baseDescription": "战斗开始时，大岳丸召唤覆土之力守护自身。"
+  },
+  {
+    "heroId": "333",
+    "awakened": true,
+    "id": "3333",
+    "name": "无尽剑狱",
+    "type": "主动",
+    "icon": "/assets/skills/game-4f51f515d61a219ab7a2aee5932a124a6d2f41fbaa21be05323c8e8af815acf5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3334:1",
+          "tips:109:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3334:1",
+          "tips:109:1"
+        ],
+        "upgrade": "石浪伤害增加至299%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3334:1",
+          "tips:109:1"
+        ],
+        "upgrade": "石浪伤害增加至312%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3334:1",
+          "tips:109:1"
+        ],
+        "upgrade": "剑狱关闭时，行动条提升增加至70%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3334:1",
+          "tips:109:1"
+        ],
+        "upgrade": "石浪造成总伤害的12%（累积不超过大岳丸攻击600%），将额外附加在落石伤害中"
+      }
+    ],
+    "effects": {
+      "buff:3334:1": {
+        "description": "石浪每攻击1个目标，伤害降低10%。大岳丸死亡或被放逐目标之外的敌方全部死亡时，剑狱即刻关闭。\n若施放时只有1名敌方、或目标免疫控制效果，则不开启剑狱，但石浪将对其造成双倍伤害。",
+        "name": "无尽剑狱",
+        "references": []
+      },
+      "tips:109:1": {
+        "description": "无法动作，不可被选中，行动条位置被锁定，被动技能及配戴御魂效果失效，免疫伤害、治疗、增益及减益效果。",
+        "name": "放逐",
+        "references": []
+      }
+    },
+    "baseDescription": "以无尽剑狱放逐敌方目标，并获得目标初始攻击和防御的30%（获得属性不超过自身初始攻击和防御50%），直至大岳丸下一个回合结束，接着召唤汹涌的石浪对敌方全体造成攻击285%伤害。\n剑狱关闭时，悬浮的巨石坠落对被放逐目标造成攻击358%伤害，该伤害无法分担、不触发目标的御魂及被动，同时提升大岳丸自身行动条40%，失去额外属性。\n无尽剑狱存在时，无法施放此技能。"
+  },
+  {
+    "heroId": "334",
+    "awakened": true,
+    "id": "3341",
+    "name": "川息",
+    "type": "普攻",
+    "icon": "/assets/skills/game-cc5cd549fd6b24fcca2994e9b0a7a78a6f90b236b3268dc7800c73b161a06df0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "驭水而成激流攻击敌方目标，造成攻击100%伤害。"
+  }
+]

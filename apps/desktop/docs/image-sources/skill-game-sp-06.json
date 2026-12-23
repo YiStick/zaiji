@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "5792",
+    "hero": "瑶音紧那罗",
+    "skillName": "与世同奏",
+    "screenshot": "sp紧那罗.png",
+    "indexHash": "23951b1584f2a01efbcf730798577294",
+    "package": "icon2.wpk",
+    "sha256": "8a3c3ce1bc7b95aa75a3d71bee2c4c2899f96572dced337a81e98947e6ae86d1",
+    "local": "/assets/skills/game-8a3c3ce1bc7b95aa75a3d71bee2c4c2899f96572dced337a81e98947e6ae86d1.png"
+  },
+  {
+    "skillId": "5793",
+    "hero": "瑶音紧那罗",
+    "skillName": "世间之曲",
+    "screenshot": "sp紧那罗.png",
+    "indexHash": "8b0db4d5dcf50621490e4291eb7232ed",
+    "package": "icon2.wpk",
+    "sha256": "72c5e64643123cf4b59dd1f2b5bcaee7f912d85bac975a74a082040e406639ed",
+    "local": "/assets/skills/game-72c5e64643123cf4b59dd1f2b5bcaee7f912d85bac975a74a082040e406639ed.png"
+  },
+  {
+    "skillId": "3881",
+    "hero": "心狩鬼女红叶",
+    "skillName": "乌翎",
+    "screenshot": "sp红叶.png",
+    "indexHash": "9a226704f26c4a0acb79968464cfbedb",
+    "package": "icon2.wpk",
+    "sha256": "b132ced279482ec97aaa9a36cb2deac8159958366c99fa080c87b295ef412def",
+    "local": "/assets/skills/game-b132ced279482ec97aaa9a36cb2deac8159958366c99fa080c87b295ef412def.png"
+  },
+  {
+    "skillId": "3882",
+    "hero": "心狩鬼女红叶",
+    "skillName": "经霜",
+    "screenshot": "sp红叶.png",
+    "indexHash": "f9440afec062fcd45187692dded6eee8",
+    "package": "icon2.wpk",
+    "sha256": "a3694d124514e89515e623d4405429d51a94ee12112619a88799aeab0331d941",
+    "local": "/assets/skills/game-a3694d124514e89515e623d4405429d51a94ee12112619a88799aeab0331d941.png"
+  },
+  {
+    "skillId": "3883",
+    "hero": "心狩鬼女红叶",
+    "skillName": "枫起之舞",
+    "screenshot": "sp红叶.png",
+    "indexHash": "023b0f7a5d482f51e0837f1f636e6d01",
+    "package": "icon2.wpk",
+    "sha256": "61b1da4cd2710a2391b598c0f179f09fa5a4cf7f4b4b891d79c42a7c87921a8d",
+    "local": "/assets/skills/game-61b1da4cd2710a2391b598c0f179f09fa5a4cf7f4b4b891d79c42a7c87921a8d.png"
+  },
+  {
+    "skillId": "5541",
+    "hero": "纺愿缘结神",
+    "skillName": "纺缘",
+    "screenshot": "sp缘结神.png",
+    "indexHash": "0f4633548c39afb32a1243ba170f4382",
+    "package": "icon2.wpk",
+    "sha256": "d14c53157b2a91e479466c62af9b4fe2aebb73a5be115b211bf3fdf9b58bbabb",
+    "local": "/assets/skills/game-d14c53157b2a91e479466c62af9b4fe2aebb73a5be115b211bf3fdf9b58bbabb.png"
+  },
+  {
+    "skillId": "5542",
+    "hero": "纺愿缘结神",
+    "skillName": "守缘刃",
+    "screenshot": "sp缘结神.png",
+    "indexHash": "15bc43a0c1aa3bdfd7b42a9f2c77bd2c",
+    "package": "icon2.wpk",
+    "sha256": "27525301ba317574e782de374bb637d271a76a08b5fdd0ebbb6101c4eb6087fd",
+    "local": "/assets/skills/game-27525301ba317574e782de374bb637d271a76a08b5fdd0ebbb6101c4eb6087fd.png"
+  },
+  {
+    "skillId": "3311",
+    "hero": "御怨般若",
+    "skillName": "恨返",
+    "screenshot": "sp般若.png",
+    "indexHash": "eec08517d4ca668e823cfadc6702bce7",
+    "package": "icon2.wpk",
+    "sha256": "fa22adfc3ea3e8b71f465017b90edb989d4f86c7ada37ba0b3be7adf8889f683",
+    "local": "/assets/skills/game-fa22adfc3ea3e8b71f465017b90edb989d4f86c7ada37ba0b3be7adf8889f683.png"
+  },
+  {
+    "skillId": "3312",
+    "hero": "御怨般若",
+    "skillName": "积重难返",
+    "screenshot": "sp般若.png",
+    "indexHash": "c52a0919a8d3fd4b7618670a94eff52d",
+    "package": "icon2.wpk",
+    "sha256": "08d96262da4421bbc4874e3d650f465d7c7ded7643386f8ff4d7cc6b8bf233e9",
+    "local": "/assets/skills/game-08d96262da4421bbc4874e3d650f465d7c7ded7643386f8ff4d7cc6b8bf233e9.png"
+  },
+  {
+    "skillId": "3313",
+    "hero": "御怨般若",
+    "skillName": "予愿必还",
+    "screenshot": "sp般若.png",
+    "indexHash": "58383032f9c4fb050896547e2f980191",
+    "package": "icon2.wpk",
+    "sha256": "2508f4ad9f778552c98244a43e60493199f58d8339cb25da279283566607d1e5",
+    "local": "/assets/skills/game-2508f4ad9f778552c98244a43e60493199f58d8339cb25da279283566607d1e5.png"
+  },
+  {
+    "skillId": "3671",
+    "hero": "绘世花鸟卷",
+    "skillName": "寒梅裁雪",
+    "screenshot": "sp花鸟卷.png",
+    "indexHash": "c1327e584b939c74395de177efa12f21",
+    "package": "icon2.wpk",
+    "sha256": "7f2e95c2f7312295793b18c234f9a644c1a136235a4a0acd321105d3de3add9d",
+    "local": "/assets/skills/game-7f2e95c2f7312295793b18c234f9a644c1a136235a4a0acd321105d3de3add9d.png"
+  },
+  {
+    "skillId": "3672",
+    "hero": "绘世花鸟卷",
+    "skillName": "墨气常萦",
+    "screenshot": "sp花鸟卷.png",
+    "indexHash": "8eca3d0fb9a5bdf7c1df4efca79b5505",
+    "package": "icon2.wpk",
+    "sha256": "6666e4155674c27d2d5a57bdc37f6e56212c701bd9bf8a8a9e3ccc235800c8fe",
+    "local": "/assets/skills/game-6666e4155674c27d2d5a57bdc37f6e56212c701bd9bf8a8a9e3ccc235800c8fe.png"
+  },
+  {
+    "skillId": "3673",
+    "hero": "绘世花鸟卷",
+    "skillName": "绘梦浮生",
+    "screenshot": "sp花鸟卷.png",
+    "indexHash": "204ea95f4a2971b70600a5ad444a9e26",
+    "package": "icon2.wpk",
+    "sha256": "26f26e59b78c816380006ac57a3cb282c1e34a99e57417cc46b6e55995973134",
+    "local": "/assets/skills/game-26f26e59b78c816380006ac57a3cb282c1e34a99e57417cc46b6e55995973134.png"
+  },
+  {
+    "skillId": "3221",
+    "hero": "炼狱茨木童子",
+    "skillName": "鬼爪",
+    "screenshot": "sp茨木童子.png",
+    "indexHash": "df166612670f1ee67aa6eabac63013a2",
+    "package": "icon2.wpk",
+    "sha256": "51ef4ea0d904d6bf502d10d359667c00506130a331a1eafc8cb7a5f5669b9ee6",
+    "local": "/assets/skills/game-51ef4ea0d904d6bf502d10d359667c00506130a331a1eafc8cb7a5f5669b9ee6.png"
+  },
+  {
+    "skillId": "3222",
+    "hero": "炼狱茨木童子",
+    "skillName": "狂意",
+    "screenshot": "sp茨木童子.png",
+    "indexHash": "753546b732aa4d2463e4ae453d1454de",
+    "package": "icon2.wpk",
+    "sha256": "9b60228252080294c5f0a7f34e2cb17855017be81fea82cea419a8efc519d104",
+    "local": "/assets/skills/game-9b60228252080294c5f0a7f34e2cb17855017be81fea82cea419a8efc519d104.png"
+  },
+  {
+    "skillId": "3223",
+    "hero": "炼狱茨木童子",
+    "skillName": "炼狱之门",
+    "screenshot": "sp茨木童子.png",
+    "indexHash": "6945a86ba6b8b8118eac19d15e66ed2c",
+    "package": "icon2.wpk",
+    "sha256": "e26c34a2a4d6088272753600b4359d594d3020436d0d0e7aa927e101aa0d8fae",
+    "local": "/assets/skills/game-e26c34a2a4d6088272753600b4359d594d3020436d0d0e7aa927e101aa0d8fae.png"
+  },
+  {
+    "skillId": "3901",
+    "hero": "神启荒",
+    "skillName": "陨星",
+    "screenshot": "sp荒.png",
+    "indexHash": "608ba9b53c926732b365948429ca5d4c",
+    "package": "icon2.wpk",
+    "sha256": "e62291f725bf5443abe97bc4a207b5a4a14607584b30f5ea4d2fdc81ac3c0e63",
+    "local": "/assets/skills/game-e62291f725bf5443abe97bc4a207b5a4a14607584b30f5ea4d2fdc81ac3c0e63.png"
+  }
+]

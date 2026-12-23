@@ -1,0 +1,154 @@
+[
+  {
+    "heroId": "552",
+    "awakened": true,
+    "id": "5521",
+    "name": "净秽",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-1d7431b19673392f2ac4c87f524bbaebfa76d05f84b9c25aaaf5e57bb9e3496e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "慧灯破诸暗，对敌方目标造成100%伤害。"
+  },
+  {
+    "heroId": "552",
+    "awakened": true,
+    "id": "5522",
+    "name": "业回",
+    "type": "被动",
+    "icon": "/assets/skills/wiki-00c578a0b4a3b8f54896e8b0517e129618d5dc8f5d9c8353669ea704461e8229.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:5522:1",
+          "tips:27:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:5522:1": {
+        "description": "上限3层，每层降低5%攻击。",
+        "name": "业障",
+        "references": []
+      },
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      }
+    },
+    "baseDescription": "受到敌方目标伤害时，为其附加1层业障。除自身外的非召唤物友方目标受到单体伤害时，若自身处于可行动状态，则有50%概率代替友方承受50%的伤害，并为自身和生命比例最低的非召唤物友方目标治疗自身生命上限6%的生命。"
+  },
+  {
+    "heroId": "552",
+    "awakened": true,
+    "id": "5523",
+    "name": "正念",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-c49ae59b6793447f1d7d6345633ee28b0738c222a58e56d25d9cb0206082ae33.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:5523:1",
+          "buff:5522:1",
+          "tips:115:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:5523:1",
+          "buff:5522:1",
+          "tips:115:1"
+        ],
+        "upgrade": "防御提升至30%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:5523:1",
+          "buff:5522:1",
+          "tips:115:1"
+        ],
+        "upgrade": "防御提升至40%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:5523:1",
+          "buff:5522:1",
+          "tips:115:1"
+        ],
+        "upgrade": "召唤明识灯时，驱散全体友方式神带有的1个减益状态或控制效果。"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:5523:1",
+          "buff:5522:1",
+          "tips:115:1"
+        ],
+        "upgrade": "召唤明识灯时，驱散全体友方式神带有的2个减益状态或控制效果。"
+      }
+    ],
+    "effects": {
+      "tips:5523:1": {
+        "description": "免疫减益和控制效果，继承慧明灯45%生命值，100%防御，在场时，降低慧明灯的速度40点。被移除时返还2点鬼火。",
+        "name": "明识灯",
+        "references": []
+      },
+      "buff:5522:1": {
+        "description": "上限3层，每层降低5%攻击。",
+        "name": "业障",
+        "references": []
+      },
+      "tips:115:1": {
+        "description": "无法被驱散，无法动作。",
+        "name": "拘魂",
+        "references": []
+      }
+    },
+    "baseDescription": "身清心宁灯火明，慧明灯诵读经文，召唤明识灯，明识灯在场时，提升除召唤物外友方目标20%防御，并使携带3层业障的敌方陷入拘魂。回合开始时，收回明识灯并移除业障。"
+  }
+]

@@ -1,0 +1,111 @@
+/* @zaiji/ui 标准漫游式引导 Tour 样式（--z-idx-tour: 650，纯合成层位移与脉冲）。 */
+@keyframes zTourPulseRing {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.52;
+  }
+}
+
+@layer patterns {
+  .z-tour-cutout {
+    transition: opacity var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .z-tour-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border: 1.5px solid var(--z-brand-primary);
+    box-shadow:
+      0 0 0 2px var(--z-brand-primary),
+      0 0 14px 2px var(--z-brand-soft-border);
+    animation: zTourPulseRing 2.2s ease-in-out infinite;
+    transition:
+      transform 260ms var(--z-ease-enter),
+      opacity var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .zaiji-root[data-style="obsidian"] .z-tour-ring {
+    border-color: var(--z-accent-solid);
+  }
+  .zaiji-root[data-style="journal"] .z-tour-ring {
+    border: 2px dashed var(--z-brand-primary);
+    outline: 2px solid var(--z-bg-surface);
+    outline-offset: 2px;
+  }
+
+  .z-tour-popover {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 336px;
+    max-width: calc(100vw - 24px);
+    will-change: transform, opacity;
+    contain: layout style;
+    background: var(--z-glass-bg-popover);
+    backdrop-filter: blur(var(--z-glass-blur-popover)) saturate(145%);
+    color: var(--z-text-1);
+    border: 1px solid var(--z-glass-border);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-overlay);
+    transition:
+      transform 260ms var(--z-ease-enter),
+      opacity var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .zaiji-root[data-style="obsidian"] .z-tour-popover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12px;
+    right: 12px;
+    height: 1px;
+    background: var(--z-obsidian-top-glow);
+    pointer-events: none;
+  }
+
+  .z-tour-arrow {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--z-bg-overlay);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+  .z-tour-arrow[data-side="top"] {
+    top: -5.5px;
+    border-top: 1px solid var(--z-border-default);
+    border-left: 1px solid var(--z-border-default);
+  }
+  .z-tour-arrow[data-side="bottom"] {
+    bottom: -5.5px;
+    border-bottom: 1px solid var(--z-border-default);
+    border-right: 1px solid var(--z-border-default);
+  }
+  .z-tour-arrow[data-side="left"] {
+    left: -5.5px;
+    border-bottom: 1px solid var(--z-border-default);
+    border-left: 1px solid var(--z-border-default);
+  }
+  .z-tour-arrow[data-side="right"] {
+    right: -5.5px;
+    border-top: 1px solid var(--z-border-default);
+    border-right: 1px solid var(--z-border-default);
+  }
+
+  .z-tour-dot {
+    width: 16px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    cursor: pointer;
+    transform-origin: center;
+    transition:
+      transform 200ms var(--z-ease-enter),
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      opacity var(--z-dur-fast) var(--z-ease-standard);
+  }
+}

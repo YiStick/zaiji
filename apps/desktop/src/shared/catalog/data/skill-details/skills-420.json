@@ -1,0 +1,118 @@
+[
+  {
+    "heroId": "558",
+    "awakened": true,
+    "id": "5582",
+    "name": "断予尾",
+    "type": "被动",
+    "icon": "/assets/skills/capture-baefebedb4847cc02c258e7c46d5f2ff12dd5754b764d39bda9afd4477ebf87f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:5583:1",
+          "tips:5581:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:5583:1",
+          "tips:5581:1"
+        ],
+        "upgrade": "回到战场时，恢复25%最大生命值"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:5583:1",
+          "tips:5581:1"
+        ],
+        "upgrade": "受到行动条击退效果时遁离概率提升为100%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:5583:1",
+          "tips:5581:1",
+          "tips:3:1"
+        ],
+        "upgrade": "受到控制效果时，对造成控制的式神施加盗取。若遁离未处于冷却，则会移除自身减益并遁离战场。"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:5583:1",
+          "tips:5581:1"
+        ],
+        "upgrade": "若受到的伤害超过自身生命上限30%，对造成伤害的敌方式神施加盗取；若遁离未处于冷却，则会遁离战场"
+      }
+    ],
+    "effects": {
+      "buff:5583:1": {
+        "description": "盗取目标初始御魂4件套效果，持续2回合，目标御魂效果失效。盗人神最多可盗取2种御魂4件套效果，自身存在相同御魂效果时仅生效一个。对怪物不生效。",
+        "name": "盗取",
+        "references": []
+      },
+      "tips:5581:1": {
+        "description": "移除自身减益，留下尾巴并离开战场。遁离时免疫伤害、增益效果、减益效果、控制效果、放逐和行动条改变效果，并会在下一次行动时回到战场，冷却2回合。\n若战场上仅剩下盗人神，则无法遁离，已遁离的盗人神会提前回到战场。",
+        "name": "遁离",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "烛火摇曳，明灭之间又不见了踪影。自身受到行动条击退效果时，会对造成此效果的式神施加盗取，持续2回合。并有50%的概率遁离战场，持续到下次行动。"
+  },
+  {
+    "heroId": "559",
+    "awakened": true,
+    "id": "5591",
+    "name": "摄心",
+    "type": "普攻",
+    "icon": "/assets/skills/game-e6f31380b11c1df5330a45ce5c625365ed19fd78e2024776a7a075b542dd41bb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以狐妖之力吸取目标的生命，造成攻击100%伤害。"
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "heroId": "393",
+    "awakened": true,
+    "id": "3933",
+    "name": "万法皆空",
+    "type": "主动",
+    "icon": "/assets/skills/game-06217171583c62cc2d1cad6c860618f797bad043cd17af4b66deeae017391cc9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3931:1",
+          "tips:3933:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3931:1",
+          "tips:3933:1"
+        ],
+        "upgrade": "神镜庇佑的效果抵抗增加至60%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3931:1",
+          "tips:3933:1"
+        ],
+        "upgrade": "翻转后最低生命比例不低于20%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3931:1",
+          "tips:3933:1"
+        ],
+        "upgrade": "神镜庇佑的护盾量转化为生命的比例增加至50%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3931:1",
+          "tips:3933:1"
+        ],
+        "upgrade": "神镜庇佑的护盾量转化为生命的比例增加至75%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3931:1": {
+        "description": "护盾，不可驱散。提升30%效果抵抗。消失时为携带者恢复剩余护盾量25%的生命；并为禅心云外镜自身提升10点速度，持续1个回合。",
+        "name": "神镜庇佑",
+        "references": [
+          "tips:20:1"
+        ]
+      },
+      "tips:3933:1": {
+        "description": "当前生命与已损失生命互换。",
+        "name": "翻转",
+        "references": []
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n阴阳轮转，生生不息，扣除全体非召唤物的友方目标当前生命50%的血量，使其获得等量于最大生命50%的神镜庇佑。禅心云外镜2个回合后翻转全体非召唤物的友方目标的生命并移除神镜庇佑。技能冷却期间，为全体非召唤物的友方目标提升25%速度。"
+  },
+  {
+    "heroId": "394",
+    "awakened": false,
+    "id": "3941",
+    "name": "空亡",
+    "type": "普攻",
+    "icon": "/assets/skills/game-a2fdd5131cf85559b40143ad2896e5d9e201a387925451d0abb5a90a3b1d03f3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:3942:1"
+        ],
+        "upgrade": "伤害增加至125%，若虚假之月存在，为其恢复10%生命"
+      }
+    ],
+    "effects": {
+      "tips:3942:1": {
+        "description": "免疫减益和控制效果，继承月读45%生命值，100%防御和100%速度。行动时为全体敌方附加2层惑星。自身受到转移所造成的伤害和群体伤害降低50%，受到致命伤害时会在目标行动后阵亡。在场时，月读攻击怪物忽略其100防御。",
+        "name": "虚假之月",
+        "references": []
+      }
+    },
+    "baseDescription": "凝聚谎言之力的一击，造成攻击100%伤害。"
+  }
+]

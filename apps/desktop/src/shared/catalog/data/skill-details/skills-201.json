@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "312",
+    "awakened": true,
+    "id": "3122",
+    "name": "鬼刃·罗城门",
+    "type": "被动",
+    "icon": "/assets/skills/game-5c4fdb263ede9e6baa36241dbba1a00d731f8c8d9cf7e949044bd66b2ecb0f2e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "战斗开始时获得随机1把佩刀的效果"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "战斗开始时获得随机2把佩刀的效果"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "战斗开始时获得3把佩刀的效果"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "每激活一把佩刀的效果，提升15%攻击"
+      }
+    ],
+    "effects": {
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击后，若目标生命低于85%，对其追加1次斩击，造成攻击125%伤害。然后该目标生命若还低于65%，再追加1次对敌方全体的斩击，造成攻击125%伤害。\n追加的斩击无视护盾、无法分担、不触发目标的御魂及被动，并使自身提升50%效果抵抗，持续1回合。"
+  },
+  {
+    "heroId": "312",
+    "awakened": true,
+    "id": "3123",
+    "name": "鬼影闪",
+    "type": "主动",
+    "icon": "/assets/skills/game-b8ec41ea92b60a71577753e966326296e4ba3de889f5138c57cdf8aea20d8e1e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:3121:1",
+          "tips:3122:1",
+          "tips:3123:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:3121:1",
+          "tips:3122:1",
+          "tips:3123:1"
+        ],
+        "upgrade": "伤害增加至84%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:3121:1",
+          "tips:3122:1",
+          "tips:3123:1"
+        ],
+        "upgrade": "伤害增加至88%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:3121:1",
+          "tips:3122:1",
+          "tips:3123:1"
+        ],
+        "upgrade": "伤害增加至92%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:3121:1",
+          "tips:3122:1",
+          "tips:3123:1"
+        ],
+        "upgrade": "伤害增加至100%"
+      }
+    ],
+    "effects": {
+      "tips:3121:1": {
+        "description": "获得20%协战概率，持续1回合。",
+        "name": "髭切",
+        "references": []
+      },
+      "tips:3122:1": {
+        "description": "受到的伤害降低50%，触发3次后移除。",
+        "name": "友切",
+        "references": []
+      },
+      "tips:3123:1": {
+        "description": "阴阳师击杀非召唤物目标后，对敌方生命比例最低目标施放「鬼斩」，随后移除该佩刀效果。",
+        "name": "狮子之子",
+        "references": []
+      }
+    },
+    "baseDescription": "同时拔出髭切、友切、狮子之子三把佩刀，攻击敌方目标3次，每次造成攻击80%伤害并激活三把佩刀的效果。"
+  }
+]

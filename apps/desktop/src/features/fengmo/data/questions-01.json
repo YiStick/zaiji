@@ -1,0 +1,127 @@
+[
+  {
+    "id": "builtin-1",
+    "question": "吸血姬的乳名叫什么？",
+    "answer": "幸子"
+  },
+  {
+    "id": "builtin-2",
+    "question": "吸血姬讨厌下列哪些东西？",
+    "answer": "阳光"
+  },
+  {
+    "id": "builtin-3",
+    "question": "吸血姬最喜欢的美食是？",
+    "answer": "紫苏牛肉"
+  },
+  {
+    "id": "builtin-4",
+    "question": "蝙蝠是什么种类的动物？",
+    "answer": "哺乳动物"
+  },
+  {
+    "id": "builtin-5",
+    "question": "蝙蝠依靠什么在飞行时定位？",
+    "answer": "超声波"
+  },
+  {
+    "id": "builtin-6",
+    "question": "山童最喜欢吃的食物是什么？",
+    "answer": "饭团"
+  },
+  {
+    "id": "builtin-7",
+    "question": "以下式神中，曾因连累过朋友而感到自责的是？",
+    "answer": "狸猫"
+  },
+  {
+    "id": "builtin-8",
+    "question": "面灵气的善面不能为友方提供哪种效果？",
+    "answer": "速度"
+  },
+  {
+    "id": "builtin-9",
+    "question": "以上式神中，额头上没有犄角的是？",
+    "answer": "椒图"
+  },
+  {
+    "id": "builtin-10",
+    "question": "缘结神共能赐予友方式神几种缘结？",
+    "answer": "4"
+  },
+  {
+    "id": "builtin-11",
+    "question": "紧那罗能弹奏几种律音？",
+    "answer": "5"
+  },
+  {
+    "id": "builtin-12",
+    "question": "数珠最多能获得多少个佛珠？",
+    "answer": "6"
+  },
+  {
+    "id": "builtin-13",
+    "question": "地震鲶在什么地区附近出现？",
+    "answer": "稻荷神社"
+  },
+  {
+    "id": "builtin-14",
+    "question": "荒骷髅在什么地区附近出现？",
+    "answer": "三途川"
+  },
+  {
+    "id": "builtin-15",
+    "question": "土蜘蛛在什么地区附近出现？",
+    "answer": "青之森"
+  },
+  {
+    "id": "builtin-16",
+    "question": "百鬼夜行中，非鬼王SP式神每次可以提供多少碎片？",
+    "answer": "1片"
+  },
+  {
+    "id": "builtin-17",
+    "question": "百鬼夜行中，非鬼王SSR式神每次可以提供多少碎片？",
+    "answer": "1片"
+  },
+  {
+    "id": "builtin-18",
+    "question": "百鬼夜行中，非鬼王呱太式神每次可以提供多少碎片？",
+    "answer": "1片"
+  },
+  {
+    "id": "builtin-19",
+    "question": "百鬼夜行中，非鬼王SR式神每次可以提供多少碎片？",
+    "answer": "2片"
+  },
+  {
+    "id": "builtin-20",
+    "question": "百鬼夜行中，非鬼王R式神每次可以提供多少碎片？",
+    "answer": "3片"
+  },
+  {
+    "id": "builtin-21",
+    "question": "以下呱太中，谁是天然黑擅长补刀？",
+    "answer": "辉夜姬呱"
+  },
+  {
+    "id": "builtin-22",
+    "question": "茨木呱的妹妹是谁？",
+    "answer": "辉夜姬呱"
+  },
+  {
+    "id": "builtin-23",
+    "question": "传记中，捉弄大天狗呱，让他往两颊上抹淤泥的是",
+    "answer": "辉夜姬呱"
+  },
+  {
+    "id": "builtin-24",
+    "question": "一目连呱把谁当做妹妹来照顾？",
+    "answer": "妖刀姬呱"
+  },
+  {
+    "id": "builtin-25",
+    "question": "以下呱太中，谁最怕黑？",
+    "answer": "妖刀姬呱"
+  }
+]

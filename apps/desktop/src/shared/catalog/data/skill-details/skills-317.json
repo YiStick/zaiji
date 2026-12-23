@@ -1,0 +1,118 @@
+[
+  {
+    "heroId": "365",
+    "awakened": true,
+    "id": "3653",
+    "name": "腐化",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-005ec04eec8de92b4c677b76efa30949babead1a6bacc15f7810772788400bd2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3651:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3651:1"
+        ],
+        "upgrade": "友方每有一个单位获得腐血提升自身10点速度"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3651:1"
+        ],
+        "upgrade": "友方每有一个单位获得腐血提升自身20%效果抵抗"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3651:1"
+        ],
+        "upgrade": "腐血效果提升至入内雀防御2000%的生命上限"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3651:1"
+        ],
+        "upgrade": "友方每有一个单位获得腐血自身受到的伤害降低10%"
+      }
+    ],
+    "effects": {
+      "buff:3651:1": {
+        "description": "无法被治疗、恢复，受到伤害后优先消耗腐血，每点腐血可以吸收3点伤害。具有腐血的单位降低10%暴击，提升25%伤害。",
+        "name": "腐血",
+        "references": []
+      }
+    },
+    "baseDescription": "扣除友方目标入内雀初始防御1000%的生命上限，并获得等量腐血（不超过目标生命上限50%）。\n无法对拥有腐血的友方进行施放。"
+  },
+  {
+    "heroId": "366",
+    "awakened": true,
+    "id": "3661",
+    "name": "存湮",
+    "type": "普攻",
+    "icon": "/assets/skills/game-c7fd25c43b055a0adc134dc2263e966949dd5b8f45eb6d66fa1547587ab8d164.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "破碎的面具飞出，对敌方目标造成攻击100%的间接伤害。"
+  }
+]

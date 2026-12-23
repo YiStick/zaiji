@@ -1,0 +1,155 @@
+[
+  {
+    "heroId": "379",
+    "awakened": true,
+    "id": "3792",
+    "name": "古山之神",
+    "type": "被动",
+    "icon": "/assets/skills/game-f71fd9411b2f83c2633e90cb0ac77751bf25c32cf74c33dd253c78240a75462d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3798:1",
+          "buff:3792:1",
+          "buff:3796:1",
+          "buff:3793:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3798:1",
+          "buff:3792:1",
+          "buff:3796:1",
+          "buff:3793:1"
+        ],
+        "upgrade": "自身回合开始时随机获得1层峦纹·云或峦纹·山"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3798:1",
+          "buff:3792:1",
+          "buff:3796:1",
+          "buff:3793:1",
+          "tips:3:1"
+        ],
+        "upgrade": "每消耗1层峦纹·山则驱散随机友方目标的1个减益或控制效果，优先驱散控制效果"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3798:1",
+          "buff:3792:1",
+          "buff:3796:1",
+          "buff:3793:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机获得1层峦纹·云和1层峦纹·山"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3798:1",
+          "buff:3792:1",
+          "buff:3796:1",
+          "buff:3793:1",
+          "tips:7:1"
+        ],
+        "upgrade": "非暴击伤害提升持续回合增至2回合"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3798:1": {
+        "description": "攻击增加不见岳初始防御的200%（增加值不超过自身初始攻击的40%），持续1回合。",
+        "name": "峦纹·云衣",
+        "references": []
+      },
+      "buff:3792:1": {
+        "description": "上限5层，普攻时消耗所有层数，每消耗1层使全体友方造成的非暴击伤害提升3%，最多提升15%（不超过不见岳初始防御的6000%），持续1回合。重复触发时叠加并刷新持续时间。",
+        "name": "峦纹·云",
+        "references": []
+      },
+      "buff:3796:1": {
+        "description": "能吸收不见岳初始防御350%伤害的护盾并提升30%效果抵抗，持续1回合。",
+        "name": "峦纹·山色",
+        "references": []
+      },
+      "buff:3793:1": {
+        "description": "上限5层，普攻时消耗所有层数，每消耗1层为全体友方治疗不见岳初始防御100%的生命。",
+        "name": "峦纹·山",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n在山行结界中，每当友方获得峦纹·云衣，获得1层峦纹·云；每当友方获得峦纹·山色，获得1层峦纹·山。"
+  },
+  {
+    "heroId": "382",
+    "awakened": false,
+    "id": "3821",
+    "name": "波缀",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-aa3b5f4f6cbab94a7f82939e36d1cfbf00a42c710bf2a0b78845b82ce0017c87.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "海灵跃出，对敌方目标造成攻击100%的伤害。"
+  }
+]

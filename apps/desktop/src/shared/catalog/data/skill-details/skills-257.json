@@ -1,0 +1,99 @@
+[
+  {
+    "heroId": "337",
+    "awakened": true,
+    "id": "3372",
+    "name": "虚化",
+    "type": "主动",
+    "icon": "/assets/skills/baike-e60b130780f189ad48871fb0bfe30ac5c57b8553842ad98fe640f21cf1717c7c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "buff:3372:1",
+          "buff:3374:1",
+          "buff:3379:1",
+          "skill:3376:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "buff:3372:1": {
+        "description": "凝聚4层后虚化。",
+        "name": "灵压",
+        "references": []
+      },
+      "buff:3374:1": {
+        "description": "提升100%伤害，减伤40%。",
+        "name": "虚化",
+        "references": []
+      },
+      "buff:3379:1": {
+        "description": "提升100%伤害，减伤80%，免疫控制效果。\n反击效果提升为：非自身的友方受到伤害时，以无消耗的『月牙天冲』反击伤害来源，每回合最多触发1次。\n在使用4次『天锁斩月』或『月牙天冲』后，解除虚化。",
+        "name": "二阶虚化",
+        "references": []
+      },
+      "tips:25:1": {
+        "description": "增益状态、增益印记、减益状态、减益印记与通用印记。",
+        "name": "状态和印记",
+        "references": []
+      },
+      "official-skill:0:3376": {
+        "name": "最后的月牙天冲",
+        "description": "受到致命伤害时，免疫该次伤害并移除自身所有状态和印记，获得新的回合，行动时选择一名敌方目标，无消耗施放，对其造成攻击600%伤害，此伤害不触发目标的御魂、被动，且无法被分担。\n自身在技能发动后阵亡且无法复活。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "生命比例低于40%的非自身的友方受到伤害时，反击伤害来源，每回合最多触发1次。\n回合开始时，若自身未处于无法动作，凝聚1层灵压，每有一名非自身的友方生命值低于40%，额外凝聚1层。4层时将进入虚化。\n【施放】虚化时可施放，转为二阶虚化。\n首次凝聚1层灵压时，解锁『最后的月牙天冲』。"
+  },
+  {
+    "heroId": "338",
+    "awakened": false,
+    "id": "3381",
+    "name": "曜断",
+    "type": "普攻",
+    "icon": "/assets/skills/game-66f6ea58448141de9b0d26c758b6230b68602374ba22311227155d337813a3e7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "挥舞月曜之刃攻击敌方目标，造成攻击100%伤害。"
+  }
+]

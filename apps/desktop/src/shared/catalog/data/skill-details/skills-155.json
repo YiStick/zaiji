@@ -1,0 +1,172 @@
+[
+  {
+    "heroId": "289",
+    "awakened": true,
+    "id": "2893",
+    "name": "守护之心",
+    "type": "主动",
+    "icon": "/assets/skills/capture-fed81a9356f8fa7ae59c4c4a4740551eb2ac07304c11c818c2a880b5f8020108.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:101:1",
+          "tips:102:1",
+          "tips:1:1",
+          "tips:107:1",
+          "tips:108:1",
+          "tips:112:1",
+          "buff:2892:1",
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:101:1",
+          "tips:102:1",
+          "tips:1:1",
+          "tips:107:1",
+          "tips:108:1",
+          "tips:112:1",
+          "buff:2892:1",
+          "tips:3:1"
+        ],
+        "upgrade": "增加行动条效果增至15%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:101:1",
+          "tips:102:1",
+          "tips:1:1",
+          "tips:107:1",
+          "tips:108:1",
+          "tips:112:1",
+          "buff:2892:1",
+          "tips:3:1"
+        ],
+        "upgrade": "增加行动条效果增至20%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:101:1",
+          "tips:102:1",
+          "tips:1:1",
+          "tips:107:1",
+          "tips:108:1",
+          "tips:112:1",
+          "buff:2892:1",
+          "tips:3:1"
+        ],
+        "upgrade": "增加行动条效果增至25%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:101:1",
+          "tips:102:1",
+          "tips:1:1",
+          "tips:107:1",
+          "tips:108:1",
+          "tips:112:1",
+          "buff:2892:1",
+          "tips:3:1"
+        ],
+        "upgrade": "增加行动条效果增至30%"
+      }
+    ],
+    "effects": {
+      "tips:101:1": {
+        "description": "无法动作。",
+        "name": "冰冻",
+        "references": []
+      },
+      "tips:102:1": {
+        "description": "无法动作，受到伤害时自动移除此效果。",
+        "name": "沉睡",
+        "references": []
+      },
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      },
+      "tips:107:1": {
+        "description": "无法被驱散，无法动作，式神被动技能失效。",
+        "name": "变形",
+        "references": []
+      },
+      "tips:108:1": {
+        "description": "无法被驱散，无法动作。",
+        "name": "眩晕",
+        "references": []
+      },
+      "tips:112:1": {
+        "description": "无法动作、速度降低20点。",
+        "name": "深度冰冻",
+        "references": []
+      },
+      "buff:2892:1": {
+        "description": "每层提升20%效果抵抗。",
+        "name": "胡萝卜",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "对随机非召唤物的友方目标，驱散其带有的冰冻、沉睡或解除其带有的变形、眩晕和深度冰冻，并增加10%行动条。之后消耗所有胡萝卜，每消耗1层可额外使另一个随机非召唤物的友方目标也增加行动条，若没有胡萝卜则技能无法施放。\n对带有控制效果的友方将改为增加双倍行动条。"
+  },
+  {
+    "heroId": "290",
+    "awakened": false,
+    "id": "2901",
+    "name": "松果一击",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-7fb926c6436c0e444174cc361b1a5b61701c67d16286e2549de549c4be3c3658.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "扔出一个大大的松果砸向敌方目标，造成攻击100%伤害。"
+  }
+]

@@ -1,0 +1,40 @@
+/* 全局庭院绘卷氛围容器：静置于操作界面之下并随三风格画布色自然晕染。 */
+@import './scene-atmosphere.css';
+
+@layer base {
+  .main-area {
+    position: relative;
+    isolation: isolate;
+    background: var(--z-bg-canvas);
+  }
+
+  .scene-background {
+    position: fixed;
+    inset: 0 0 0 var(--sidebar-width, 216px);
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--z-bg-canvas);
+    transition: left var(--z-dur-normal) var(--z-ease-standard);
+  }
+
+  .scene-background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      var(--z-bg-aura),
+      linear-gradient(
+        105deg,
+        color-mix(in srgb, var(--z-bg-canvas) 92%, transparent) 0%,
+        color-mix(in srgb, var(--z-bg-canvas) 82%, transparent) 55%,
+        color-mix(in srgb, var(--z-bg-canvas) 72%, transparent) 100%
+      ),
+      linear-gradient(
+        0deg,
+        var(--z-bg-canvas) 0%,
+        color-mix(in srgb, var(--z-bg-canvas) 76%, transparent) 58%,
+        color-mix(in srgb, var(--z-bg-canvas) 64%, transparent) 100%
+      );
+  }
+}

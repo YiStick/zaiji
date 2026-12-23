@@ -1,0 +1,174 @@
+[
+  {
+    "heroId": "205",
+    "awakened": true,
+    "id": "2054",
+    "name": "祸福相生",
+    "type": "主动",
+    "icon": "/assets/skills/capture-35b8a58c2077f0c08513db0fea3434190b3abf7eebf7757e176045f6d19e9027.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "获得鬼火增至3"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "牺牲生命减至20%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "福祸相生，所有的好运都伴随着代价。\n牺牲30%当前生命，获得2点鬼火。"
+  },
+  {
+    "heroId": "205",
+    "awakened": true,
+    "id": "2052",
+    "name": "福运昌隆",
+    "type": "被动",
+    "icon": "/assets/skills/capture-4e7fdeac4ec27dead7fd47bce17238f105173162494094253799ae2f8377dce4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:7:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:7:1"
+        ],
+        "upgrade": "获得鬼火增至2"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:7:1"
+        ],
+        "upgrade": "获得鬼火增至3"
+      }
+    ],
+    "effects": {
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "先机：获得1点鬼火。"
+  },
+  {
+    "heroId": "206",
+    "awakened": false,
+    "id": "2061",
+    "name": "尾鞭",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-bcca1f006b228e5384bd0cd6db025ec818712776bfaf23be8b8890c1d09e8b34.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "驱散1个增益状态"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "挥起鱼尾攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "206",
+    "awakened": false,
+    "id": "2062",
+    "name": "泡泡之盾",
+    "type": "主动",
+    "icon": "/assets/skills/capture-ef5ad3f3f287cebcf3a2127cd9aa9e6d44a690a20de5c5843b906674ee04aec0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "护盾吸收量增至14%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "护盾吸收量增至16%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "护盾吸收量增至18%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrade": "护盾存在时获得50%间接伤害减免"
+      }
+    ],
+    "effects": {
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      }
+    },
+    "baseDescription": "将泡泡化为能量守护，使非召唤物的友方全体获得护盾，能吸收12％生命上限的伤害，持续2回合。"
+  }
+]

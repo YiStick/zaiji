@@ -1,0 +1,127 @@
+[
+  {
+    "id": "builtin-401",
+    "question": "不存在任何扣除鬼火上限的情况下，鬼火的上限数是?",
+    "answer": "8"
+  },
+  {
+    "id": "builtin-402",
+    "question": "不考虑御魂与技能，斗技战斗开始时的鬼火数是?",
+    "answer": "4"
+  },
+  {
+    "id": "builtin-403",
+    "question": "鬼火行动条的格数是?",
+    "answer": "5"
+  },
+  {
+    "id": "builtin-404",
+    "question": "鬼火行动条第二次推进到5格时,获得的鬼火数是?",
+    "answer": "4"
+  },
+  {
+    "id": "builtin-405",
+    "question": "鬼火行动条第三次推进到5格时,获得的鬼火数是?",
+    "answer": "5"
+  },
+  {
+    "id": "builtin-406",
+    "question": "鬼火行动条首次推进到5格时，获得的鬼火数是?",
+    "answer": "3"
+  },
+  {
+    "id": "builtin-407",
+    "question": "以下哪个式神没有获得鬼火的能力?",
+    "answer": "追月神"
+  },
+  {
+    "id": "builtin-408",
+    "question": "以下哪个式神有获得鬼火的能力?",
+    "answer": "缘结神"
+  },
+  {
+    "id": "builtin-409",
+    "question": "以下哪个式神有加快推进鬼火行动条的能力?",
+    "answer": "追月神"
+  },
+  {
+    "id": "builtin-410",
+    "question": "御魂「蚌精」的四件套可能触发的效果是?",
+    "answer": "获得护盾"
+  },
+  {
+    "id": "builtin-411",
+    "question": "御魂「贝吹坊」的四件套可能触发的效果是?",
+    "answer": "抵挡伤害"
+  },
+  {
+    "id": "builtin-412",
+    "question": "御魂「兵主部」的两件要可能触发的效果是?",
+    "answer": "攻击加成"
+  },
+  {
+    "id": "builtin-413",
+    "question": "御魂「出世螺」的四件套可能触发的效果是?",
+    "answer": "恢复生命"
+  },
+  {
+    "id": "builtin-414",
+    "question": "御魂「地藏像」的四件套可能触发的效果是?",
+    "answer": "获得护盾"
+  },
+  {
+    "id": "builtin-415",
+    "question": "御魂「返魂香」的四件套可能触发的效果是?",
+    "answer": "眩晕伤害者"
+  },
+  {
+    "id": "builtin-416",
+    "question": "御魂「共潜」的四件套可能触发的效果是?",
+    "answer": "驱散负面状态"
+  },
+  {
+    "id": "builtin-417",
+    "question": "御魂「海月火玉」的四件套可能触发的效果是?",
+    "answer": "伤害提升"
+  },
+  {
+    "id": "builtin-418",
+    "question": "御魂「轮入道」的四件套可能触发的效果是?",
+    "answer": "获得额外行动机会"
+  },
+  {
+    "id": "builtin-419",
+    "question": "御魂「木魅」的四件套可能触发的效果是?",
+    "answer": "削减鬼火"
+  },
+  {
+    "id": "builtin-420",
+    "question": "御魂「青女房」的两件套可能触发的效果是?",
+    "answer": "暴击加成"
+  },
+  {
+    "id": "builtin-421",
+    "question": "御魂「日女日时」的四件套可能触发的效果是?",
+    "answer": "击退行动条"
+  },
+  {
+    "id": "builtin-422",
+    "question": "御魂「雜魂」的四件套可能触发的效果是?",
+    "answer": "分担伤害"
+  },
+  {
+    "id": "builtin-423",
+    "question": "御魂「涂佛」的两件套可能触发的效果是?",
+    "answer": "生命加成"
+  },
+  {
+    "id": "builtin-424",
+    "question": "御魂「招财猫」的四件套可能触发的效果是?",
+    "answer": "获得鬼火"
+  },
+  {
+    "id": "builtin-425",
+    "question": "御魂「珍珠」的四件套可能触发的效果是?",
+    "answer": "使被治疗目标获得护盾"
+  }
+]

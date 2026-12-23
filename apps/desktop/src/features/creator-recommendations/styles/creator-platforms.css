@@ -1,0 +1,45 @@
+/* 博主名片底部已入驻平台彩色图标外链样式：纯图标点击即跳浏览器，区分实线直链与虚线搜索。 */
+@layer features {
+  .cr-plat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .cr-plat-icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    text-decoration: none;
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 9px;
+    cursor: pointer;
+    transition:
+      transform 0.14s ease,
+      border-color 0.14s ease,
+      background-color 0.14s ease,
+      box-shadow 0.14s ease;
+  }
+  .cr-plat-icon-link--verified {
+    border-color: color-mix(in srgb, var(--z-brand-primary) 34%, var(--z-border-default));
+  }
+  .cr-plat-icon-link--search {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--cr-warn) 52%, var(--z-border-default));
+  }
+  .cr-plat-icon-link:hover {
+    transform: translateY(-1px);
+    border-style: solid;
+    border-color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-brand-primary) 10%, var(--z-bg-surface));
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--z-brand-primary) 14%, transparent);
+  }
+  .cr-plat-icon-link:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "342",
+    "awakened": true,
+    "id": "3421",
+    "name": "听咱一言",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-417b5efb82d6f3d95de0804f73a5eaee6087c9a794d8ef71522c2042b99a0874.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:103:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:103:1"
+        ],
+        "upgrade": "立即进行普攻的概率增至50%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:103:1"
+        ],
+        "upgrade": "立即进行普攻的概率增至60%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:103:1"
+        ],
+        "upgrade": "立即进行普攻的概率增至80%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:103:1"
+        ],
+        "upgrade": "立即进行普攻的概率增至100%"
+      }
+    ],
+    "effects": {
+      "tips:103:1": {
+        "description": "被混乱的敌方在行动时，强制使用普攻攻击场上随机目标。",
+        "name": "混乱",
+        "references": []
+      }
+    },
+    "baseDescription": "用言语攻击敌方目标，造成攻击100%的伤害。若攻击后目标带有混乱，则有40%概率使其立即进行一次普攻。"
+  },
+  {
+    "heroId": "342",
+    "awakened": true,
+    "id": "3422",
+    "name": "刀下留人",
+    "type": "被动",
+    "icon": "/assets/skills/capture-276e2fc90869cd32662c7cb5ec599d6cc1250f528ea5cd1f7820c1c9e0c86b15.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:103:1",
+          "tips:17:1",
+          "tips:24:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:103:1",
+          "tips:17:1",
+          "tips:24:1"
+        ],
+        "upgrade": "闪避概率增至30%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:103:1",
+          "tips:17:1",
+          "tips:24:1"
+        ],
+        "upgrade": "闪避概率增至35%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:103:1",
+          "tips:17:1",
+          "tips:24:1"
+        ],
+        "upgrade": "闪避概率增至40%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:103:1",
+          "tips:17:1",
+          "tips:24:1"
+        ],
+        "upgrade": "闪避概率增至45%"
+      }
+    ],
+    "effects": {
+      "tips:103:1": {
+        "description": "被混乱的敌方在行动时，强制使用普攻攻击场上随机目标。",
+        "name": "混乱",
+        "references": []
+      },
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "tips:24:1": {
+        "description": "免疫该次所有伤害，若为普攻，则包含协战及邀战（同时也包含普攻附带的减益状态与控制效果）。",
+        "name": "闪避",
+        "references": []
+      }
+    },
+    "baseDescription": "免疫混乱。\n被普攻时，若自身未处于无法动作，有25%概率闪避，并驱使碗中酒鬼混乱普攻者，持续1回合。\n场上任一目标带有的混乱消失时，使自身增加10%行动条；若该混乱是因为被驱散而消失，改为使自身增加20%行动条。"
+  }
+]

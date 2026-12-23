@@ -1,0 +1,121 @@
+/* 窄成员列以图标和件数为主；套装名称只在能完整阅读的宽列展开。 */
+@layer features {
+  .preset-equipment-summary {
+    display: grid;
+    gap: var(--z-space-1);
+    width: 100%;
+    min-width: 0;
+  }
+  /* 只保留一排图标的基础高度，多套组合按实际内容自然增长。 */
+  .preset-equipment-sets {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    gap: var(--z-space-1);
+    min-height: 24px;
+  }
+  .preset-equipment-set {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    max-width: 100%;
+    min-width: 0;
+  }
+  .preset-equipment-icon {
+    position: relative;
+    display: inline-grid;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+  }
+  .preset-suit-image {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  .preset-equipment-count {
+    position: absolute;
+    inset: auto 0 0 auto;
+    min-width: 1em;
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .preset-equipment-set-name {
+    display: none;
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-body);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .preset-equipment-pattern,
+  .preset-equipment-attributes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--z-space-1);
+  }
+  .preset-equipment-pattern {
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .preset-equipment-pattern > span {
+    white-space: nowrap;
+  }
+  .preset-equipment-attributes {
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+  }
+  .preset-equipment-attribute {
+    display: grid;
+    gap: 0;
+    min-width: 1em;
+    white-space: nowrap;
+  }
+  .preset-equipment-position {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+  .preset-equipment-status {
+    padding-inline: var(--z-space-1);
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-body);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .preset-equipment-description {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* 足以容纳三个完整字段时，将号位与属性同行显示；窄列仍保持上下对应。 */
+  @container preset-equipment (min-width: 88px) {
+    .preset-equipment-attribute {
+      grid-auto-flow: column;
+      align-items: baseline;
+      gap: var(--z-space-1);
+    }
+  }
+  @container preset-equipment (min-width: 128px) {
+    .preset-equipment-sets {
+      flex-direction: column;
+      gap: var(--z-space-1);
+    }
+    .preset-equipment-set-name {
+      display: inline;
+    }
+  }
+}

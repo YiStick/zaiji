@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "365",
+    "awakened": true,
+    "id": "3651",
+    "name": "雀啄",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-6b8edd4a4ecc633320481530910e1b00192062b86b8b662a27f2cb2dd9de1fc2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "额外伤害增加至60%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "额外伤害增加至70%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "额外伤害增加至80%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "额外伤害增加至90%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "役使麻雀进行攻击，对目标造成攻击50%的伤害并额外造成自身防御50%的真实伤害，40%概率协战。"
+  },
+  {
+    "heroId": "365",
+    "awakened": true,
+    "id": "3652",
+    "name": "附身",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-b24081272ae34c59e37eefe18e20b1af8131bd43af4a8e549bd071785ffe2114.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:7:1",
+          "tips:3652:1",
+          "buff:3651:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:7:1",
+          "tips:3652:1",
+          "buff:3651:1"
+        ],
+        "upgrade": "附身单位会获得入内雀的初始防御（最多不超过该单位自身初始防御100%）"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:7:1",
+          "tips:3652:1",
+          "buff:3651:1"
+        ],
+        "upgrade": "入内雀获得附身单位的初始攻击（最多不超过自身初始攻击100%）"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:7:1",
+          "tips:3652:1",
+          "buff:3651:1"
+        ],
+        "upgrade": "附身被消耗时，入内雀协战概率提升至100%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:7:1",
+          "tips:3652:1",
+          "buff:3651:1",
+          "tips:1:1"
+        ],
+        "upgrade": "附身被消耗时，附身单位驱散或解除所有控制，增加100%行动条"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "tips:3652:1": {
+        "description": "入内雀特殊机制，同一时间只能附身1个目标。附身被消耗后消失。\n附身单位会获得入内雀的初始防御，最多不超过该单位自身初始防御50%。\n入内雀获得附身单位的初始攻击，最多不超过自身初始攻击50%。",
+        "name": "附身",
+        "references": []
+      },
+      "buff:3651:1": {
+        "description": "无法被治疗、恢复，受到伤害后优先消耗腐血，每点腐血可以吸收3点伤害。具有腐血的单位降低10%暴击，提升25%伤害。",
+        "name": "腐血",
+        "references": []
+      },
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n先机：附身友方攻击力最高的单位。\n附身单位受到致命伤害时，免疫该次伤害并消耗附身，扣除当前生命上限到1点，获得扣除生命上限等量的腐血（不超过入内雀初始防御4000%），之后无法再获得腐血。\n【施放】转移附身到另外一个友方单位。"
+  }
+]

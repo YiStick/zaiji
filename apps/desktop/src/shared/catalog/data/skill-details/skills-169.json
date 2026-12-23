@@ -1,0 +1,122 @@
+[
+  {
+    "heroId": "296",
+    "awakened": false,
+    "id": "2961",
+    "name": "风",
+    "type": "普攻",
+    "icon": "/assets/skills/game-14e67a510583188d30cc626231dad615fea5fcd55bec9761d4e8e23a67b1ba6e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至80%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至84%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至87%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至95%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "迅速前冲并攻击敌方目标2次，每次造成攻击76%伤害。当目标血量低于35%时，必定暴击。"
+  },
+  {
+    "heroId": "296",
+    "awakened": false,
+    "id": "2962",
+    "name": "烈",
+    "type": "被动",
+    "icon": "/assets/skills/game-ba2f9d65cd75d63a8eff13777b88f963907191b4902aed5c6110bb3bd8846586.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "tips:27:1",
+          "buff:2962:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "tips:27:1",
+          "buff:2962:1"
+        ],
+        "upgrade": "困兽提升攻击效果增至15%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "tips:27:1",
+          "buff:2962:1"
+        ],
+        "upgrade": "困兽提升攻击效果增至20%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "tips:27:1",
+          "buff:2962:1"
+        ],
+        "upgrade": "困兽提升攻击效果增至25%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "tips:27:1",
+          "buff:2962:1"
+        ],
+        "upgrade": "若任一敌方生命比例低于35%，则增加行动条效果增至70%"
+      }
+    ],
+    "effects": {
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      },
+      "buff:2962:1": {
+        "description": "提升10%攻击，50%效果抵抗。",
+        "name": "困兽",
+        "references": []
+      }
+    },
+    "baseDescription": "自身控制效果结束，且处于可行动状态时，增加35%行动条，及获得困兽，持续1回合。"
+  }
+]

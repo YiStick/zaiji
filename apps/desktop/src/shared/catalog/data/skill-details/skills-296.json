@@ -1,0 +1,126 @@
+[
+  {
+    "heroId": "356",
+    "awakened": true,
+    "id": "3561",
+    "name": "千汐",
+    "type": "普攻",
+    "icon": "/assets/skills/game-3afc6e4008fb13fcba914257cfcaad938d67452e2fbdb274003742a9847088ec.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3563:1"
+        ],
+        "upgrade": "伤害增加至125%，若海原贝戟存在，增加1层潮声"
+      }
+    ],
+    "effects": {
+      "buff:3563:1": {
+        "description": "海原贝戟每叠加7层潮声，获得3点鬼火；并使全体友方伤害永久提升15%，上限5层。",
+        "name": "潮声",
+        "references": []
+      }
+    },
+    "baseDescription": "水浪飞溅，对敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "356",
+    "awakened": true,
+    "id": "3562",
+    "name": "汐梦",
+    "type": "主动",
+    "icon": "/assets/skills/game-09d5edd3f009e910abe4c973b4a55aef3446c39e54aa5c5a3e990dd25085036c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:3562:1",
+          "tips:3565:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:3562:1",
+          "tips:3565:1"
+        ],
+        "upgrade": "伤害增加至185%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:3562:1",
+          "tips:3565:1"
+        ],
+        "upgrade": "伤害增加至198%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:3562:1",
+          "tips:3565:1"
+        ],
+        "upgrade": "伤害增加至211%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:3562:1",
+          "tips:3565:1",
+          "tips:112:1"
+        ],
+        "upgrade": "若带有汐梦的敌方行动后鬼火为0，则深度冰冻1个回合"
+      }
+    ],
+    "effects": {
+      "buff:3562:1": {
+        "description": "行动后消耗，扣除3点鬼火，对怪物不生效。",
+        "name": "汐梦",
+        "references": []
+      },
+      "tips:3565:1": {
+        "description": "免疫负面状态和控制效果，无法行动，继承千姬100%的防御，生命值是千姬攻击力的550%。\n在场时为友方单位恢复受到伤害30%的生命值。友方单位每使用1点鬼火，有50%的概率使海原贝戟叠加1层潮声。",
+        "name": "海原贝戟",
+        "references": []
+      },
+      "tips:112:1": {
+        "description": "无法动作、速度降低20点。",
+        "name": "深度冰冻",
+        "references": []
+      }
+    },
+    "baseDescription": "在潮汐中前行，非召唤物的敌方回合结束后，千姬增加10%的行动条。\n对敌方目标造成攻击172%伤害，若海原贝戟在场，额外附加汐梦。"
+  }
+]

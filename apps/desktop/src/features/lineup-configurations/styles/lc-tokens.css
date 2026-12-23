@@ -1,0 +1,74 @@
+/* 阵容配置局部语义色与严格全局样式防泄漏复位（纯 Design System 2.0 语义令牌）。 */
+@layer features {
+  .lc-root,
+  .lc-dialog,
+  .lc-drawer {
+    --lc-font-mono: var(--z-font-mono);
+    --lc-surface-panel:
+      radial-gradient(circle at 98% 0%, var(--z-brand-soft-bg), transparent 34%),
+      linear-gradient(
+        135deg,
+        var(--z-bg-surface),
+        color-mix(in srgb, var(--z-bg-recessed) 34%, var(--z-bg-surface))
+      );
+    --lc-shadow-panel:
+      0 8px 24px color-mix(in srgb, var(--z-brand-accent) 11%, transparent),
+      inset 0 1px var(--z-text-on-brand);
+    --lc-ok: var(--z-success-fg);
+    --lc-ok-bg: var(--z-success-bg);
+    --lc-warn: var(--z-warning-fg);
+    --lc-warn-bg: var(--z-warning-bg);
+    --lc-err: var(--z-danger-fg);
+    --lc-err-bg: var(--z-danger-bg);
+    --lc-ext: var(--z-brand-primary);
+    --lc-ext-bg: var(--z-brand-soft-bg);
+    color: var(--z-text-1);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .lc-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 原生滑块与 select/textarea 兜底样式；<Input>/<NumberInput> 内部 .z-input-el 严格交由 @zaiji/ui 承载。 */
+  :is(.lc-root, .lc-dialog, .lc-drawer) input[type='range'] {
+    width: 84px;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    accent-color: var(--z-brand-primary);
+  }
+
+  :is(.lc-root, .lc-dialog, .lc-drawer) :is(select, textarea):not(.z-input-el) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 32px;
+    padding: 5px 9px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 7px;
+    outline: none;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  :is(.lc-root, .lc-dialog, .lc-drawer) textarea {
+    resize: vertical;
+  }
+
+  :is(.lc-root, .lc-dialog, .lc-drawer) :is(select, textarea):not(.z-input-el):focus {
+    border-color: var(--z-brand-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--z-brand-primary) 15%, transparent);
+  }
+}

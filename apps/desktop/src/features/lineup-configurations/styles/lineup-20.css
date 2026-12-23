@@ -1,0 +1,24 @@
+/* 阵容配置工作台 Design System 2.0 语义令牌样式（模式切换、面板与 8px 扫码白静区）。 */
+@layer features {
+  .lc-page-frame .lc-panel,
+  .lc-page-frame .lc-card,
+  .lc-page-frame .lc-slot-card {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    color: var(--z-text-1);
+  }
+
+  .lc-page-frame .lc-mode-switch {
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .lc-page-frame .lc-mode-btn.is-active {
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+}

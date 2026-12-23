@@ -1,0 +1,137 @@
+[
+  {
+    "heroId": "335",
+    "awakened": false,
+    "id": "3353",
+    "name": "螺螺锤",
+    "type": "主动",
+    "icon": "/assets/skills/capture-66dcc97c555623c48ef82a8c53b8747a012f3844d1e1e3f3fc884d01eb77424a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3351:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3351:1"
+        ],
+        "upgrade": "伤害增至147%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3351:1"
+        ],
+        "upgrade": "伤害增至154%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3351:1"
+        ],
+        "upgrade": "伤害增至161%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3351:1",
+          "buff:3353:1"
+        ],
+        "upgrade": "眩晕时也可以获得『蟹壳』，眩晕解除时获得『来劲了』，持续1回合"
+      }
+    ],
+    "effects": {
+      "buff:3351:1": {
+        "description": "使目标晕眩1回合。",
+        "name": "眩晕",
+        "references": []
+      },
+      "buff:3353:1": {
+        "description": "解除消失后，额外提升40%暴击伤害。",
+        "name": "来劲了",
+        "references": []
+      }
+    },
+    "baseDescription": "用尽全力抡起背后的螺螺锤砸向敌人，攻击敌方全体2次，每次造成攻击140%的伤害。抬起锤子时用力过猛，不小心敲到了自己脑壳，眩晕1回合。"
+  },
+  {
+    "heroId": "335",
+    "awakened": true,
+    "id": "3351",
+    "name": "左钳接右拳",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-1a0c34547d827d735e9bfe5caf9884de6e5c593e5d5fc75e46f594af337fabc9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:3353:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:3353:1"
+        ],
+        "upgrade": "伤害增至53%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:3353:1"
+        ],
+        "upgrade": "伤害增至55%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:3353:1"
+        ],
+        "upgrade": "伤害增至57%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:3353:1"
+        ],
+        "upgrade": "伤害增至63%"
+      }
+    ],
+    "effects": {
+      "buff:3351:1": {
+        "description": "使目标晕眩1回合。",
+        "name": "眩晕",
+        "references": []
+      },
+      "skill:3353:1": {
+        "description": "用尽全力抡起背后的螺螺锤砸向敌人，攻击敌方全体2次，每次造成攻击140%的伤害。抬起锤子时用力过猛，不小心敲到了自己脑壳，眩晕1回合。",
+        "name": "螺螺锤",
+        "references": [
+          "buff:3351:1"
+        ],
+        "upgrades": {
+          "2": "伤害增至147%",
+          "3": "伤害增至154%",
+          "4": "伤害增至161%",
+          "5": "眩晕时也可以获得『蟹壳』，眩晕解除时获得『来劲了』，持续1回合"
+        }
+      }
+    },
+    "baseDescription": "使用蟹钳和拳头攻击敌方目标2次，造成攻击50%的伤害，若在自身回合则提升30速度，持续1回合，并使下一次释放『螺螺锤』时不会锤晕自己。"
+  }
+]

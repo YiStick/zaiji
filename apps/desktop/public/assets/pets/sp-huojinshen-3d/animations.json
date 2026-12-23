@@ -1,0 +1,112 @@
+[
+  {
+    "name": "win",
+    "rawIndex": 134,
+    "rawMd5": "03eb4744744b4ab100106a08dce1273a",
+    "referenceIndex": 179,
+    "referenceMd5": "a69d867b89a1c3c686de93163aab587c",
+    "firstPoseError": 4.053973601259031e-09,
+    "frames": 79,
+    "fps": 30.0,
+    "duration": 2.6
+  },
+  {
+    "name": "touch_head",
+    "rawIndex": 181,
+    "rawMd5": "154c71a19f94e245fce0978aca79e254",
+    "referenceIndex": 71,
+    "referenceMd5": "317b30fee727fa08ebd586589ac20066",
+    "firstPoseError": 1.0901892721904005e-08,
+    "frames": 201,
+    "fps": 30.0,
+    "duration": 6.666666666666667
+  },
+  {
+    "name": "watch",
+    "rawIndex": 380,
+    "rawMd5": "e75dde638b08d8bdc05e5680c4646b66",
+    "referenceIndex": 472,
+    "referenceMd5": "f6b8a74921f68957a189f48a4f1853f2",
+    "firstPoseError": 3.2240827785301462e-09,
+    "frames": 61,
+    "fps": 30.0,
+    "duration": 2.0
+  },
+  {
+    "name": "touch_leg",
+    "rawIndex": 468,
+    "rawMd5": "007c5087037f3a5bdfd53ab126e6ec30",
+    "referenceIndex": 297,
+    "referenceMd5": "090a2258f97d30b6992deec57fe649a6",
+    "firstPoseError": 7.0587971023883256e-09,
+    "frames": 184,
+    "fps": 30.0,
+    "duration": 6.1
+  },
+  {
+    "name": "book2",
+    "rawIndex": 877,
+    "rawMd5": "926c67ae05da55b801a80b174a05f52f",
+    "referenceIndex": 905,
+    "referenceMd5": "c9fd0ef6de11388de496f5aa54a0ed32",
+    "firstPoseError": 9.244341292458103e-09,
+    "frames": 274,
+    "fps": 30.0,
+    "duration": 9.1
+  },
+  {
+    "name": "idle",
+    "rawIndex": 879,
+    "rawMd5": "37460dbe3661e2cdb02430ad9703ce57",
+    "referenceIndex": 897,
+    "referenceMd5": "0e60bc4df2420baef6c84cb816988256",
+    "firstPoseError": 4.964287647624133e-09,
+    "frames": 121,
+    "fps": 30.0,
+    "duration": 4.0
+  },
+  {
+    "name": "walk",
+    "rawIndex": 886,
+    "rawMd5": "87c318d123851eb201381a8d4305d986",
+    "referenceIndex": 873,
+    "referenceMd5": "a27a366b804fa2c0da5e5a0da7234b1c",
+    "firstPoseError": 5.629258836847839e-09,
+    "frames": 45,
+    "fps": 30.0,
+    "duration": 1.4666666666666666
+  },
+  {
+    "name": "born_show",
+    "rawIndex": 894,
+    "rawMd5": "f5b860ef2bae2ed5343aeafcaae176a8",
+    "referenceIndex": 900,
+    "referenceMd5": "bbc2bfbccdfeee83b3778b54b54fee47",
+    "firstPoseError": 6.661062812440832e-09,
+    "frames": 194,
+    "fps": 30.0,
+    "duration": 6.433333333333334
+  },
+  {
+    "name": "pose",
+    "rawIndex": 895,
+    "rawMd5": "0cbaf6617abf30da69b80536fb4ccd2c",
+    "referenceIndex": 902,
+    "referenceMd5": "80ad26bed9db2305327e35dfb423a1a6",
+    "firstPoseError": 5.590715002057323e-09,
+    "frames": 201,
+    "fps": 30.0,
+    "duration": 6.666666666666667
+  },
+  {
+    "name": "book",
+    "rawIndex": 903,
+    "rawMd5": "6d7b8f4bc775c6c8aab41b6ea36d1add",
+    "referenceIndex": 888,
+    "referenceMd5": "801223ffb1424f26425b4567339ccb06",
+    "firstPoseError": 8.834174280991647e-09,
+    "frames": 209,
+    "fps": 30.0,
+    "duration": 6.933333333333334
+  }
+]

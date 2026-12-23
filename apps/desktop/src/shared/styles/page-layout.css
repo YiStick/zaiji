@@ -1,0 +1,90 @@
+/* 页面骨架和密度统一维护：对齐 @zaiji/ui PageContainer 与开放式 PageHeader，消除多余嵌套边框。 */
+@layer base {
+  .content.page-frame {
+    --page-gap: var(--z-gap-section);
+    --panel-padding: var(--z-pad-card);
+    width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: var(--z-gap-section) var(--z-pad-page-x);
+    container: page / inline-size;
+  }
+  .page-frame.page--workspace {
+    --page-gap: var(--z-gap-grid);
+    --panel-padding: var(--z-pad-card);
+  }
+  .page-frame > .page-heading,
+  .page-frame > .z-page-header {
+    margin: 0 0 var(--page-gap);
+    padding: 0 0 14px;
+    border-bottom: 1px solid var(--z-border-subtle);
+  }
+  .page-frame > .z-page-header[data-variant='studio-bar'] {
+    padding: 8px 14px;
+    border: 1px solid var(--z-glass-border);
+  }
+  .page-heading-copy,
+  .section-heading-copy {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+  .page-heading-actions,
+  .section-heading-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .page-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-gap);
+    min-width: 0;
+  }
+  .page-body > :where(.panel, .empty-reading, .notice, .quiz-content) {
+    margin-block: 0;
+  }
+  .section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .page-frame .panel {
+    border-radius: var(--z-radius-card);
+  }
+  .page-frame .settings-section {
+    padding: var(--panel-padding);
+  }
+  .page-frame .settings-section + .settings-section {
+    margin-top: 0;
+  }
+  .page-frame .data-heading.section-heading {
+    margin-bottom: 0;
+  }
+  .page-heading-decoration {
+    flex: 0 0 auto;
+  }
+  @media (max-width: 960px) {
+    .content.page-frame {
+      padding-inline: var(--z-pad-page-x-narrow);
+    }
+  }
+  @media (max-width: 700px) {
+    .page-heading-actions {
+      flex-basis: 100%;
+    }
+    .page-heading-decoration {
+      display: none;
+    }
+  }
+  @media (max-height: 600px) {
+    .page-frame .account-strip,
+    .page-frame .quiz-detail {
+      position: static;
+      max-height: none;
+    }
+  }
+}

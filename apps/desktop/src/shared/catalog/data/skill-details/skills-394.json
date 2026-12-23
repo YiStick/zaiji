@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "416",
+    "awakened": true,
+    "id": "4162",
+    "name": "呱·吞噬",
+    "type": "主动",
+    "icon": "/assets/skills/capture-0f939c522b6b46f21f4c292d557058faf787039cab9bb347efe760887ef42ca7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至70%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至72%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至76%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至80%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以黑色妖力凝成鱼群攻击敌方目标2次，每次造成攻击66%伤害。"
+  },
+  {
+    "heroId": "417",
+    "awakened": false,
+    "id": "4171",
+    "name": "呱·鬼面",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-ee6183b687360eb9641f30961da5a09528b22f11a2d9e9813347bccbe81c06c7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "召唤鬼面攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "417",
+    "awakened": false,
+    "id": "4172",
+    "name": "呱·怨魂重压",
+    "type": "主动",
+    "icon": "/assets/skills/capture-450e518a651ee1e40c7d5778de3910c9cf6f602d73bea275eda272c002fc6b59.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至111%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至116%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至122%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至127%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "唤出亡灵攻击敌方目标，造成攻击105%伤害。"
+  },
+  {
+    "heroId": "418",
+    "awakened": true,
+    "id": "4181",
+    "name": "呱·风雷两生",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-1fac22ddd813e15b5cdd723e2ce392321854b92050d04ab6254dde8d8aca8630.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "随机用雷神或风神攻击敌方目标，造成攻击100%伤害。"
+  }
+]

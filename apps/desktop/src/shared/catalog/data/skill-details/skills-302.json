@@ -1,0 +1,163 @@
+[
+  {
+    "heroId": "359",
+    "awakened": true,
+    "id": "3591",
+    "name": "壹之型·水面斩击",
+    "type": "普攻",
+    "icon": "/assets/skills/game-3bb2b37a86f15f99767df3bfb21b05ffbd28ac9d7cce59d54e3e6d97e34f578f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:3592:1",
+          "skill:3595:1",
+          "skill:3597:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:3592:1",
+          "skill:3595:1",
+          "skill:3597:1"
+        ],
+        "upgrade": "『壹之型·水面斩击』伤害增加至100%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:3592:1",
+          "skill:3595:1",
+          "skill:3597:1"
+        ],
+        "upgrade": "解锁『贰之型·水车』"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:3595:1",
+          "skill:3592:1",
+          "skill:3597:1"
+        ],
+        "upgrade": "解锁『伍之型·旱天的慈雨』"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:3597:1",
+          "skill:3592:1",
+          "skill:3595:1"
+        ],
+        "upgrade": "解锁『柒之型·雫波纹突』"
+      }
+    ],
+    "effects": {
+      "buff:3591:1": {
+        "description": "每层提高『生生流转』30%的末次伤害，9层时解锁『火之神神乐』。",
+        "name": "全集中",
+        "references": []
+      },
+      "official-skill:0:3592": {
+        "name": "贰之型·水车",
+        "description": "在炭治郎受到伤害时，若炭治郎未处于无法动作的状态则有30%的概率使用水车，降低70%的伤害，反击伤害来源，造成攻击60%伤害并额外获得1层全集中。炭治郎血量每下降20%，水车触发概率提高20%。",
+        "upgrades": {}
+      },
+      "official-skill:1:3595": {
+        "name": "伍之型·旱天的慈雨",
+        "description": "对敌方造成攻击100%伤害，若敌方生命值小于30%，伤害提高40%。",
+        "upgrades": {}
+      },
+      "official-skill:2:3597": {
+        "name": "柒之型·雫波纹突",
+        "description": "对敌方造成攻击100%伤害，若敌方生命值高于70%，伤害提高40%。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "对敌方造成攻击90%伤害，炭治郎会根据敌方的状态使用最适合的技能。"
+  },
+  {
+    "heroId": "359",
+    "awakened": true,
+    "id": "3593",
+    "name": "叁之型·流流舞",
+    "type": "主动",
+    "icon": "/assets/skills/game-120db8648daf7b6c68c42a12d444388fca02ee9cd7fe89971304b1f78fccc856.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "skill:3594:1",
+          "skill:3596:1",
+          "skill:3598:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "skill:3594:1",
+          "skill:3596:1",
+          "skill:3598:1"
+        ],
+        "upgrade": "解锁『肆之型·打击之潮』"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "skill:3596:1",
+          "skill:3594:1",
+          "skill:3598:1"
+        ],
+        "upgrade": "解锁『陆之型·扭转旋涡』"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "skill:3598:1",
+          "skill:3594:1",
+          "skill:3596:1"
+        ],
+        "upgrade": "解锁『捌之型·滝壶』"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "skill:3594:1",
+          "skill:3596:1",
+          "skill:3598:1"
+        ],
+        "upgrade": "解锁『玖之型·水流飞沫·乱』炭治郎获得30%的暴击抵抗，非召唤物的单位回合结束后，炭治郎增加3%的行动条"
+      }
+    ],
+    "effects": {
+      "official-skill:0:3594": {
+        "name": "肆之型·打击之潮",
+        "description": "在探索战斗中，回合开始前对敌方全体单位造成攻击210%伤害。",
+        "upgrades": {}
+      },
+      "official-skill:1:3596": {
+        "name": "陆之型·扭转旋涡",
+        "description": "在炭治郎自身回合前，若附带控制效果，则会使用扭转漩涡解除所有控制状态，并获得一个新的回合。",
+        "upgrades": {}
+      },
+      "official-skill:2:3598": {
+        "name": "捌之型·滝壶",
+        "description": "若敌方数量为3或者以下时，使用滝壶替代流流舞，对敌方全体造成4次攻击75%伤害。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "攻击敌方群体3次，每次造成攻击75%伤害。"
+  }
+]

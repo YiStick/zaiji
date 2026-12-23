@@ -1,0 +1,160 @@
+[
+  {
+    "heroId": "550",
+    "awakened": true,
+    "id": "5503",
+    "name": "迷离之境",
+    "type": "主动",
+    "icon": "/assets/skills/game-363b247db9f709e08a6670d057a684c75a6f6d85e6a9834c1e3724237ac0bc60.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5503:1",
+          "buff:5504:1",
+          "skill:5505:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5503:1",
+          "buff:5504:1",
+          "skill:5505:1",
+          "tips:114:1"
+        ],
+        "upgrade": "施放时有40%基础概率为敌方全体施加缴械，持续1回合"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5503:1",
+          "buff:5504:1",
+          "skill:5505:1",
+          "tips:114:1",
+          "tips:2:1"
+        ],
+        "upgrade": "结界中生命最低的非召唤物友方受到伤害时，有40%基础概率为伤害来源施加缴械，持续1回合"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5503:1",
+          "buff:5504:1",
+          "skill:5505:1",
+          "tips:114:1",
+          "tips:2:1"
+        ],
+        "upgrade": "结界中自身受到的伤害降低30%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5503:1",
+          "buff:5504:1",
+          "skill:5505:1",
+          "tips:114:1",
+          "tips:2:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：创造2回合的雀羽结界"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5503:1": {
+        "description": "上限5层。每层提升自身15%效果命中，到达上限提升自身50%速度。",
+        "name": "孔雀翎",
+        "references": []
+      },
+      "buff:5504:1": {
+        "description": "无法获得孔雀翎。暴击提升40%，效果命中提升75%。",
+        "name": "开屏",
+        "references": []
+      },
+      "tips:114:1": {
+        "description": "无法普攻，式神所佩戴御魂效果失效，被驱散时降低目标20%普攻伤害，持续1回合。",
+        "name": "缴械",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "official-skill:0:5505": {
+        "name": "雀舞斩棘",
+        "description": "攻击敌方全体目标4次，每次造成攻击45%伤害；追加2次斩击，造成攻击45%伤害。攻击时有100%基础概率施加缴械，持续2回合。进入开屏姿态后，首次施放攻击次数加倍。",
+        "upgrades": {
+          "2": "追加的斩击伤害提升至50%",
+          "3": "追加的斩击伤害提升至55%",
+          "4": "追加的斩击伤害提升至60%",
+          "5": "追加的斩击无视240点防御"
+        }
+      }
+    },
+    "baseDescription": "唯一效果。创造2回合的雀羽结界并获得1层孔雀翎，结界中敌方效果抵抗降低30%，造成单体伤害降低30%。处于开屏姿态时替换为『雀舞斩棘』，等级随『迷离之境』技能强化。"
+  },
+  {
+    "heroId": "551",
+    "awakened": true,
+    "id": "5511",
+    "name": "林间息",
+    "type": "普攻",
+    "icon": "/assets/skills/game-856ef5fe6f129c80533cee4e1e93c00c442ae987cca3a3262d82be23fb34dcd6.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "挥舞手中的枝杖，飞出流萤对敌方目标造成攻击100%伤害。"
+  }
+]

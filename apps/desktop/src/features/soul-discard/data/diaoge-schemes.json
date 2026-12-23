@@ -1,0 +1,40 @@
+[
+  {
+    "id": "diaoge-discard",
+    "author": "抖音吊哥",
+    "version": "视频版",
+    "kind": "discard",
+    "tier": "通用",
+    "recommendation": "一扫光基础弃置码（1 条规则：一扫光切记强化码恢复），须搭配强化码立即恢复需要保留的胚子。",
+    "published": "2026-11-27",
+    "checked": "2026-11-27",
+    "scope": "仅限未锁定 0–2 级御魂胚子，执行弃置后务必使用配套强化码恢复目标御魂；与崽记 +15 满级整理独立使用。",
+    "source": "https://www.douyin.com/search/%E9%98%B4%E9%98%B3%E5%B8%88%E5%90%8A%E5%93%A5%E5%BE%A1%E9%AD%82",
+    "sourceImage": "local-upload:media_1795792990281_98fe2ed1.jpg",
+    "sourceImageSha256": "12d78d3b7c6d8be118ed271d7ca40a1e7ec96f0461b5326096e66f7cb793c3b0",
+    "image": "/assets/soul-schemes/diaoge-discard.png",
+    "payload": "eNpzDbaaG8HhYspwMVtw8UGtiwxyT3Y0POtc/bS182lH+4t1G57u2fW0Z9rzBY3PGhc9XdLLwG7PAAJMACqCG0c",
+    "captureSource": "video-frame",
+    "platform": "douyin",
+    "note": "由用户从抖音「吊哥」近期御魂整理视频中截图提取并经双解码验真；具体原视频发布日以作者主页为准。游戏内导入尚未实测。"
+  },
+  {
+    "id": "diaoge-enhance",
+    "author": "抖音吊哥",
+    "version": "视频版",
+    "kind": "enhance",
+    "tier": "通用",
+    "recommendation": "60 条全覆盖强化恢复方案（含 18 速胚子、头尾脚、输出双暴、防御输出、生命/抵抗/命中及首领御魂，内嵌署名「抖音吊哥18速胚子」）。",
+    "published": "2026-11-27",
+    "checked": "2026-11-27",
+    "scope": "搭配抖音吊哥弃置码恢复并标记待强化胚子，覆盖 2/3/4 腿极速与多场景有效胚子；与崽记 +15 满级整理独立使用。",
+    "source": "https://www.douyin.com/search/%E9%98%B4%E9%98%B3%E5%B8%88%E5%90%8A%E5%93%A5%E5%BE%A1%E9%AD%82",
+    "sourceImage": "local-upload:media_1795792996700_86096f47.jpg",
+    "sourceImageSha256": "114a6b508335a81c16fd6e4c5e3f31fb84d28cc1247649548f9efd4dc4b6c54b",
+    "image": "/assets/soul-schemes/diaoge-enhance.png",
+    "payload": "eNp1lk1sE0cUx59nt91ZCwkbTJIDyO4FUgmrwknTD7VrhARnql4iIQRnLogbl1TD2iRmAYUQk1RW2yQVjnJopKoN1CXERkIcUO5Aq0pcshv70lNaVart9M3MOtnZdS/Wrv+/ed9+47Nfnrh95cXmMjt54U15cuBqLJlzp39psQX3yXJ2u7zgzmyYm5fsMcua7p6khOpAmEaCkFded6fWTTgTY9bRYls3yLBOAAqHc6Peg5mR5s1Gtlmcc3+sN4sVMOL0KAAjqVH8/tTIh1u19ebyjax794FXWTMBzjO2qEPMOEIBgGipEc7lRv8Piw/rALY2KAMVMEaFb4htPX1o/j7+96dW47dulqbHDYiXtENJFeXmVIjaKuRO34lC4GiHEhLijHSIWTNicJkQLeFH7t1d8pxHnjPPU08BY0EFj2/VVrlyADJMG5CkW51HTfie2cB3M3MaruVTz7op+hEaXwSNDsiTConv5ntfwLmvDiy2dUFmQNOTwpvs0XZpkhdl1Jt42dj9o5M30tePEShpyV41sJ1+Nye9iVv1TrnzgWAoUxjfzv1zO7frnVe7ggEaslNZ43Yee51/G7tvd/OSsX1Gqr4dlcHSBhk/nsd/BhiCLT/i3lxpFVakzD9Fm0DKjjYUlGVEAQKoow1IIuBJjAzX0wDxiAV82CewJCU1hD3ClzHC1tc/ufUlPgAB++bspZ26tfqWD9I/3FEh6YPN+qw79UTOJH7DwafWxmsOvnknQ+0QKNOJguD0BTE4cza985lVne++z0ESAXmZ5LArFrFYfWMUFjmIFgVIeIxDYbAcSDzIlqIsvirsXu7IHtyrpnwwb5xlKevd590MzfOsQYsdlD9IRPCBF2bz4v0x6zjfW/lxI0MA99YY7i2ZZLbXzQy9DEAVSQ6MlCiop0S3hYRLLmywJ6EiJYlnZRVMwA1hFYvtGM0M4zMpJIKQX3wF4gOSSKmWfC7lTdTqf5XbhjTmqNx+MxWONzPM+b0Mcpd5LxOHW8tzre8nsdqtVdvPnO9lsHTWpunrOEMsTMnSKRTQCCVLpVJg96GwQyGqFKZkmiEqbkdtYQKh6IkdzTHskeDWiuYYiYv2oyIeKfSjwtFTHpdbq22XV3JiFe6NRuDi46NBBveX2CfeD0tbNdasl9zVe2DwuaUIjHjfLvEbqlLcrn6X9b655Vanmo1fTXYGNBgC0I3P0TllaOrhmrykc8oZeWXTZyR56mPeXIE0CxXhhdIhdKShxE9P30GgJ/G/CigNes5ca+Fn957jzlaFhR4g/IL2H50wCJI",
+    "captureSource": "video-frame",
+    "platform": "douyin",
+    "note": "由用户从抖音「吊哥」近期御魂整理视频中截图提取并经双解码验真；具体原视频发布日以作者主页为准。游戏内导入尚未实测。"
+  }
+]

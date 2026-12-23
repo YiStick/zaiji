@@ -1,0 +1,61 @@
+/* 工作台页签贴合内容，选中与未选中共享尺寸和文字基线。 */
+@layer features {
+  .wb-card-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+    padding: var(--z-space-2) var(--panel-padding);
+    border-bottom: 1px solid var(--z-border-default);
+  }
+  .wb-card-tabs > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--z-space-1) var(--z-space-2);
+    min-width: 0;
+    min-height: var(--control-min-height);
+    border: 1px solid transparent;
+    border-radius: var(--z-radius-ctrl);
+    padding: var(--z-space-1) var(--z-space-3);
+    color: var(--z-text-2);
+    background: transparent;
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+  .wb-card-tabs > button > span {
+    min-width: 2.5ch;
+    padding-inline: var(--z-space-1);
+    border-radius: var(--z-space-1);
+    background: var(--z-bg-surface);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-meta);
+  }
+  .wb-card-tabs > button[aria-selected='true'] {
+    color: var(--z-brand-primary);
+    border-color: var(--z-border-default);
+    background: color-mix(in srgb, var(--z-brand-primary) 8%, var(--z-bg-surface));
+  }
+  .wb-card-tabs > button[aria-selected='true'] > span {
+    background: color-mix(in srgb, var(--z-brand-primary) 10%, transparent);
+  }
+  .wb-card-tabs > button:not([aria-selected='true']):hover {
+    background: var(--z-bg-hover);
+    color: var(--z-text-1);
+  }
+  .wb-card-tabs > button:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  @container page (max-width: 600px) {
+    .wb-card-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wb-card-tabs > button {
+      padding-inline: var(--z-space-2);
+    }
+  }
+}

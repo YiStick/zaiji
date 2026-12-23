@@ -1,0 +1,140 @@
+[
+  {
+    "heroId": "286",
+    "awakened": true,
+    "id": "2863",
+    "name": "千羽风之舞",
+    "type": "主动",
+    "icon": "/assets/skills/capture-36e3cb60f745ca1a0621a6d9c9ca9897c6473d5d7e6cb0ed527bc98975b8691d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:2862:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:2862:1"
+        ],
+        "upgrade": "首次伤害增加至63%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:2862:1"
+        ],
+        "upgrade": "首次伤害增加至66%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:2862:1"
+        ],
+        "upgrade": "首次伤害增加至69%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:2862:1"
+        ],
+        "upgrade": "首次伤害增加至72%"
+      }
+    ],
+    "effects": {
+      "buff:2862:1": {
+        "description": "若附加至敌方，造成减疗、易伤效果根据层数增至6%、18%、36%。",
+        "name": "黄金羽",
+        "references": []
+      }
+    },
+    "baseDescription": "飞于空中冲入敌阵攻击敌方全体，造成60%伤害，自身每有1层黄金羽额外对敌方全体造成1次攻击36%伤害。同时对带有黄金羽的敌人，造成目标黄金羽层数次攻击40%伤害，之后消耗所有层数。"
+  },
+  {
+    "heroId": "287",
+    "awakened": false,
+    "id": "2871",
+    "name": "流光",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-e28c60f0da6f689318a96f5f06e565b9662be57eb8f2f70267b2dea2144a7215.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "从宝匣中引出一道流光，攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "287",
+    "awakened": false,
+    "id": "2872",
+    "name": "溢彩",
+    "type": "被动",
+    "icon": "/assets/skills/capture-4bfe60b69c74471eeeff19bc25bc2f96a2b901cd0a983f17e5a1f7eff771cb2e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:6:1",
+          "tips:200:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "tips:200:1": {
+        "description": "包含以下5种，提升10%攻击、20%防御、10%暴击伤害、10点速度、10%效果抵抗。",
+        "name": "随机增益",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n友方回合开始前，使其获得护盾，能吸收匣中少女8％生命上限的伤害，持续2回合。同时获得1个随机增益效果，持续2回合。"
+  }
+]

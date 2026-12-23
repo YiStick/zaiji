@@ -1,0 +1,15 @@
+/* 数字精度控件在筛选栏、计算表单和结果区保持同一文字和控件尺度。 */
+@layer features {
+  .number-precision {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    color: var(--z-text-2);
+    font-size: var(--z-type-control);
+    white-space: nowrap;
+  }
+
+  .number-precision-menu {
+    min-width: 72px;
+  }
+}

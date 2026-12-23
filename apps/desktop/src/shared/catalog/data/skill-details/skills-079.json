@@ -1,0 +1,164 @@
+[
+  {
+    "heroId": "248",
+    "awakened": true,
+    "id": "2483",
+    "name": "吞噬",
+    "type": "主动",
+    "icon": "/assets/skills/game-50763b72a4abf6bb783836bc4a4e2785c069c7d4d9d537dad47729135c63bdb3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:19:1",
+          "tips:2483:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:19:1",
+          "tips:2483:1"
+        ],
+        "upgrade": "第二次伤害增加至226%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:19:1",
+          "tips:2483:1"
+        ],
+        "upgrade": "第二次伤害增加至241%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:19:1",
+          "tips:2483:1"
+        ],
+        "upgrade": "第二次伤害增加至256%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:19:1",
+          "tips:2483:1"
+        ],
+        "upgrade": "第二次伤害增加至270%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:19:1": {
+        "description": "最多只有1个敌方目标被孤立。自身无法被其他友方选中。受到的伤害无法被其他效果所分担、代替承受，例如式神白藏主「梦山狐影」、椒图「涓流」、御魂「薙魂」等。",
+        "name": "孤立",
+        "references": []
+      },
+      "tips:2483:1": {
+        "description": "施放「吞噬」时，额外对生命最低的2个敌方目标追击2次，每次造成攻击100%伤害。",
+        "name": "君临",
+        "references": []
+      }
+    },
+    "baseDescription": "以黑色妖力凝成鱼群攻击敌方目标2次，首次造成攻击53%伤害并有100%基础概率附加孤立，持续2回合。第二次造成攻击211%伤害。施放后进入君临，维持2回合。"
+  },
+  {
+    "heroId": "249",
+    "awakened": false,
+    "id": "2491",
+    "name": "棒打",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-200265b159ab0ae61c417167d4749df7b1fa4f90141b2a41ba4643bd311d7798.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "挥舞着手中的狼牙棒跳过去敲打敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "249",
+    "awakened": false,
+    "id": "2493",
+    "name": "棒球炸弹",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-d304bcea9356be56e7728adf437375b6e0e95e69bda5a01238d0c91535b4b63b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至139%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至146%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至153%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至160%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用狼牙棒向敌方打出炸弹球，爆炸对敌方全体造成攻击132%伤害。"
+  }
+]

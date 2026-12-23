@@ -1,0 +1,160 @@
+[
+  {
+    "heroId": "243",
+    "awakened": true,
+    "id": "2431",
+    "name": "碎岩",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-b3917b925d8e9184cfb9183f26cfbd8cbf05902a6b8328bcfa7cbe0c6f3d7930.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "一把举起沉重的石锤，高高跃起然后重重地砸向敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "243",
+    "awakened": true,
+    "id": "2432",
+    "name": "怪力",
+    "type": "被动",
+    "icon": "/assets/skills/capture-0da37923280edf469f4a3e217ff9ce73c492b7d8d740cb871bc14783b4220563.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:108:1": {
+        "description": "无法被驱散，无法动作。",
+        "name": "眩晕",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击时，8%基础概率使目标眩晕，持续1回合。"
+  },
+  {
+    "heroId": "243",
+    "awakened": true,
+    "id": "2433",
+    "name": "崩山",
+    "type": "主动",
+    "icon": "/assets/skills/capture-cf4ed6e3dc6dbdf273cebf402518b1bff8d9cc99c999201ed2ea6d14b718c532.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至37%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至39%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至41%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至43%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "抄起石锤跳入敌阵，使出怪力猛轰敌方全体3次，每次造成攻击35%伤害。"
+  },
+  {
+    "heroId": "244",
+    "awakened": false,
+    "id": "2441",
+    "name": "重击",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-f91725533ca8ec8dbffe33c61afbd9eca5ec26826e41bcbb41af5e4577354426.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "重击敌方目标，造成攻击100%伤害。"
+  }
+]

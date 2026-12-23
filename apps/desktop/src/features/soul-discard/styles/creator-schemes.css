@@ -1,0 +1,81 @@
+/* 博主方案使用两列、直显二维码和独立作者标签；窄容器降为一列以保留扫码尺寸。 */
+@layer features {
+  .discard-author-tabs,
+  .discard-source-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+  .discard-author-tabs {
+    margin-bottom: var(--z-space-4);
+  }
+  .discard-scheme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--z-space-4);
+    margin-top: var(--z-space-4);
+  }
+  .discard-scheme .section-heading {
+    align-items: center;
+  }
+  .discard-tier {
+    --discard-tier-color: var(--z-text-2);
+    display: inline-flex;
+    align-items: center;
+    padding: var(--z-space-1) var(--z-space-3);
+    color: var(--discard-tier-color);
+    background: color-mix(in srgb, var(--discard-tier-color) 12%, var(--z-bg-surface));
+    border: 1px solid color-mix(in srgb, var(--discard-tier-color) 40%, var(--z-bg-surface));
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .discard-tier--beginner {
+    --discard-tier-color: var(--proficiency-beginner);
+  }
+  .discard-tier--intermediate {
+    --discard-tier-color: var(--proficiency-intermediate);
+  }
+  .discard-tier--advanced {
+    --discard-tier-color: var(--proficiency-advanced);
+  }
+  .discard-scheme-code {
+    display: grid;
+    place-items: center;
+    min-height: 280px;
+    margin-block: var(--z-space-3);
+  }
+  .discard-scheme-code .discard-qr {
+    width: min(100%, 300px);
+    margin: 0;
+  }
+  .discard-save-code,
+  .discard-source-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--z-space-2);
+    min-height: 40px;
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    font-size: var(--z-type-control);
+    text-decoration: none;
+  }
+  .discard-source-link:hover,
+  .discard-save-code:hover {
+    background: var(--z-bg-hover);
+    border-color: var(--z-brand-primary);
+  }
+  .discard-source-link svg {
+    flex-shrink: 0;
+  }
+  @container page (max-width: 680px) {
+    .discard-scheme-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

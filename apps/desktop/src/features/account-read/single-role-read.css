@@ -1,0 +1,145 @@
+/* 单角色原地读取弹框样式，复用共享语义颜色与弹框间距体系。 */
+@layer features {
+  .single-role-read-dialog .detail-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+  }
+  .single-role-read-dialog :is(.detail-dialog-header, .detail-dialog-footer) {
+    padding-block: var(--z-space-3);
+  }
+  .single-role-read-dialog :is(.detail-dialog-header, .detail-dialog-footer) button {
+    min-height: var(--control-compact-min-height);
+    padding: var(--z-space-1) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-control);
+  }
+
+  .single-role-target,
+  .single-role-client-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    padding: var(--z-space-2) var(--z-space-3);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+  }
+  .single-role-target {
+    padding-block: var(--z-space-3);
+  }
+  .single-role-target-main {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .single-role-target-info,
+  .single-role-client-main {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .single-role-target-info strong {
+    font-size: var(--z-type-body);
+  }
+  .single-role-target-meta,
+  .single-role-client-main small {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    overflow-wrap: anywhere;
+  }
+
+  .single-role-badge {
+    flex: 0 0 auto;
+    padding: 2px var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    white-space: nowrap;
+  }
+  .single-role-badge[data-state='reading'],
+  .single-role-badge[data-state='scanning'] {
+    border-color: color-mix(in srgb, var(--z-brand-primary) 45%, var(--z-border-default));
+    color: var(--z-brand-primary);
+  }
+  .single-role-badge[data-state='success'] {
+    border-color: color-mix(in srgb, var(--z-success-fg) 45%, var(--z-border-default));
+    color: var(--z-success-fg);
+  }
+  .single-role-badge[data-state='failed'],
+  .single-role-badge[data-state='scan-error'] {
+    border-color: color-mix(in srgb, var(--z-danger-fg) 45%, var(--z-border-default));
+    color: var(--z-danger-fg);
+  }
+
+  .single-role-preview-note,
+  .single-role-footer-hint,
+  .single-role-picker-hint {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .single-role-empty {
+    padding: var(--z-space-3);
+    background: var(--z-bg-surface);
+    border-radius: var(--z-radius-ctrl);
+    color: var(--z-text-1);
+  }
+  .single-role-picker,
+  .single-role-client-list {
+    display: grid;
+    gap: var(--z-space-2);
+  }
+
+  .single-role-client-list {
+    max-block-size: clamp(8rem, 42dvh, 20rem);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+  .single-role-client-btn {
+    width: 100%;
+    height: auto;
+    white-space: normal;
+    text-align: left;
+    cursor: pointer;
+  }
+  .single-role-client-btn:hover:not(:disabled) {
+    border-color: var(--z-brand-primary);
+  }
+  .single-role-client-action {
+    flex: 0 0 auto;
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+
+  .single-role-empty p,
+  .single-role-error p {
+    margin: var(--z-space-1) 0 0;
+  }
+  .single-role-empty p,
+  .single-role-error-hint {
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .single-role-read-dialog .single-role-error {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .single-role-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    align-items: center;
+    gap: var(--z-space-2);
+    margin-inline-start: auto;
+  }
+}

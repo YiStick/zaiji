@@ -1,0 +1,92 @@
+[
+  {
+    "id": "builtin-hunwang-18s",
+    "title": "魂王 18-19S 速刷（双配档位）",
+    "category": "souls",
+    "difficulty": 4,
+    "author": "山风保护协会会长 · 整理：大肾2023",
+    "summary": "日常高效率魂王挂饼阵容，支持高配 18-19s 与亲民 22s 双档位切换。",
+    "starred": true,
+    "activeVariantId": "builtin-hunwang-v1",
+    "variants": [
+      {
+        "id": "builtin-hunwang-v1",
+        "name": "高配速刷 18-19s",
+        "tag": "主力推荐",
+        "officialShortCode": "|TA|1d7e6e0066d320381e65f3a643f0eb68",
+        "preferredCopyTrack": "short",
+        "hunlingId": 100,
+        "slots": [
+          ["slot-1", 591, [5, 5, 5], "auto", "4+2", "300086", "300077", ["attackRate", "attackRate", "critDamage"], 1, [146, 152], 100, { "attackFlat": 840 }, [556], "1速先手压血，隐念歌伎极限伤害面板"],
+          ["slot-2", 579, [5, 5, 5], "auto", "4+2", "300083", "300052", ["attackRate", "attackRate", "critDamage"], 1, [140, 145], 100, { "attackFlat": 840 }, [364], "紧跟雪御前收割，海月荒骷髅"],
+          ["slot-3", 601, [5, 5, 5], "s3", "4+2", "300030", "300052", ["attackRate", "attackRate", "critDamage"], 1, [130, 138], 100, { "attackFlat": 840 }, [389], "收尾主力，秒不掉优先提升思金神面板"],
+          ["slot-4", 379, [1, 5, 5], "s3", "broken", "300076", null, ["defenseRate", "defenseRate", "defenseRate"], 11, [111, 119], null, {}, [369], "尾速极限防御增伤"],
+          ["slot-5", 594, [1, 5, 5], "s2", "broken", "300019", null, ["attackRate", "attackRate", "attackRate"], 9, [121, 126], null, {}, [372], "火灵打火+增伤，锁二省动画"]
+        ],
+        "relations": [
+          { "id": "rel-1", "leftSlotId": "slot-1", "rightSlotId": "slot-2", "stat": "speed", "operator": "gt", "label": "雪御前 > 瑶音紧那罗" },
+          { "id": "rel-2", "leftSlotId": "slot-2", "rightSlotId": "slot-3", "stat": "speed", "operator": "gt", "label": "瑶音紧那罗 > 思金神" }
+        ],
+        "flowSteps": [
+          { "id": "f-1", "wave": "开局先机", "actorSlotId": "slot-5", "action": "先机增伤", "targetMark": "全自动", "condition": "开局", "detail": "火灵满火开局，不见岳先机展开防御转攻结界。" },
+          { "id": "f-2", "wave": "P1 一回目", "actorSlotId": "slot-1", "action": "妖术群攻", "targetMark": "全自动", "condition": "P1", "detail": "雪御前压血后瑶音紧那罗清场。" },
+          { "id": "f-3", "wave": "P3 鬼王", "actorSlotId": "slot-3", "action": "锁三收尾", "targetMark": "红标主怪", "condition": "P3", "detail": "思金神吃满增伤收尾鬼王，总耗时约 18-19 秒。" }
+        ]
+      },
+      {
+        "id": "builtin-hunwang-v2",
+        "name": "中配稳过 22s",
+        "tag": "亲民推荐",
+        "officialShortCode": "|TA|e9b62014e89aacd080d1fd7524f65ce1",
+        "preferredCopyTrack": "short",
+        "hunlingId": 101,
+        "slots": [
+          ["slot-1", 556, [5, 5, 5], "auto", "4+2", "300083", "300077", ["attackRate", "attackRate", "critDamage"], 1, [145, 152], 100, { "critDamage": 120 }, [591], "天照一速群攻压血并拉条"],
+          ["slot-2", 579, [5, 5, 5], "auto", "4+2", "300030", "300052", ["attackRate", "attackRate", "critDamage"], 1, [136, 143], 100, { "critDamage": 120 }, [364], "破荒二速补刀清场"],
+          ["slot-3", 379, [1, 5, 5], "s3", "broken", "300076", null, ["defenseRate", "defenseRate", "defenseRate"], 11, [111, 118], null, {}, [], "涂佛极限防御增伤"],
+          ["slot-4", 372, [1, 5, 5], "s2", "broken", "300019", null, ["attackRate", "attackRate", "critDamage"], 8, [119, 122], null, {}, [356], "火灵打火+高爆伤，锁二"],
+          ["slot-5", 594, [1, 5, 5], "s2", "broken", "300010", null, ["attackRate", "attackRate", "attackRate"], 9, [123, 126], null, {}, [], "招财先机增伤，锁二"]
+        ],
+        "relations": [
+          { "id": "rel-m1", "leftSlotId": "slot-1", "rightSlotId": "slot-2", "stat": "speed", "operator": "gt", "label": "天照 > 瑶音紧那罗" }
+        ],
+        "flowSteps": [
+          { "id": "fm-1", "wave": "P1-P3 全程", "actorSlotId": "slot-1", "action": "全自动妖术", "targetMark": "全自动", "condition": "全程", "detail": "火灵契灵+因幡愿力不断火，约 22 秒稳过。" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "builtin-tower-10s",
+    "title": "活动爬塔 · 千因须阿照 10S",
+    "category": "event",
+    "difficulty": 3,
+    "author": "崽记内置范例",
+    "summary": "活动通用爆伤速刷模板，双群攻压血配合尾速须佐单体收尾。",
+    "starred": false,
+    "activeVariantId": "builtin-tower-v1",
+    "variants": [
+      {
+        "id": "builtin-tower-v1",
+        "name": "通用顶配 10s",
+        "tag": "活动主力",
+        "officialShortCode": "",
+        "preferredCopyTrack": "long",
+        "hunlingId": 100,
+        "slots": [
+          ["slot-1", 356, [5, 5, 5], "s3", "broken", "300076", null, ["speed", "attackRate", "attackRate"], 7, [158, 175], null, {}, [369], "一速涂佛插锤增伤"],
+          ["slot-2", 372, [1, 5, 5], "s2", "broken", "300019", null, ["attackRate", "attackRate", "critDamage"], 8, [145, 156], null, {}, [280], "火灵极限爆伤，锁二提供愿力"],
+          ["slot-3", 556, [5, 5, 5], "auto", "4+2", "300083", "300077", ["attackRate", "attackRate", "critDamage"], 1, [136, 144], 100, { "critDamage": 120 }, [591], "海月歌伎压血线，攻击全队最高"],
+          ["slot-4", 364, [5, 5, 5], "auto", "4+2", "300086", "300052", ["attackRate", "attackRate", "critDamage"], 1, [130, 135], 100, { "critDamage": 120 }, [579], "隐念荒骷髅清小怪"],
+          ["slot-5", 389, [5, 5, 5], "auto", "4+2", "300048", "300052", ["attackRate", "attackRate", "critDamage"], 1, [114, 126], 100, { "critDamage": 120 }, [601], "尾速狂荒天威精准收尾主怪"]
+        ],
+        "relations": [
+          { "id": "t-rel-1", "leftSlotId": "slot-3", "rightSlotId": "slot-4", "stat": "attack", "operator": "gt", "label": "天照攻击 > 阿修罗攻击" }
+        ],
+        "flowSteps": [
+          { "id": "tf-1", "wave": "开局", "actorSlotId": "slot-1", "action": "插锤增伤", "targetMark": "绿标天照", "condition": "首回合", "detail": "千姬插锤 → 因幡加爆伤 → 双群攻清场 → 尾速须佐收尾。" }
+        ]
+      }
+    ]
+  }
+]

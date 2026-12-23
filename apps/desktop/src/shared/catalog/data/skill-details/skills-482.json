@@ -1,0 +1,102 @@
+[
+  {
+    "heroId": "594",
+    "awakened": true,
+    "id": "5943",
+    "name": "梦引之声",
+    "type": "主动",
+    "icon": "/assets/skills/game-7314332585cd104a374a5e453c42e7383fd43f350b370dbe452511f03dcd2125.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "选中目标治疗量提升至30%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "施放时额外提升友方全体20%的伤害，持续1回合"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:5942:1"
+        ],
+        "upgrade": "使选中目标获得治疗量50%的梦茧，持续2回合"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:5942:1",
+          "tips:11:1"
+        ],
+        "upgrade": "先机：唯一效果，对初始攻击最高的友方式神施放"
+      }
+    ],
+    "effects": {
+      "buff:5942:1": {
+        "description": "上限2层，能够吸收一定量伤害，无法被驱散，携带者造成伤害提升10%。",
+        "name": "梦茧",
+        "references": []
+      },
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      }
+    },
+    "baseDescription": "梦引蝴蝶精在梦之间隙开启舞台，歌唱起舞。歌声治疗友方全体最大生命15%的生命，对选中目标，改为20%。"
+  },
+  {
+    "heroId": "595",
+    "awakened": true,
+    "id": "5951",
+    "name": "驭我之名",
+    "type": "普攻",
+    "icon": "/assets/skills/game-ddb07423909a28d39818ad7affcb0150ad5abcf96f43f88ecc2db8bd64555ec3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "凝聚妖力贯穿敌方，造成攻击100%伤害。"
+  }
+]

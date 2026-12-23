@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "350",
+    "hero": "蝎女",
+    "skillId": "3503",
+    "skillName": "百蝎之毒",
+    "screenshot": "sr/sr蝎女.png",
+    "slot": 3,
+    "sha256": "eaa37518b485338e99db34925d959a10532e920ce4be705a6eda45454b256e2a",
+    "local": "/assets/skills/capture-eaa37518b485338e99db34925d959a10532e920ce4be705a6eda45454b256e2a.png"
+  },
+  {
+    "heroId": "335",
+    "hero": "蟹姬",
+    "skillId": "3351",
+    "skillName": "左钳接右拳",
+    "screenshot": "sr/sr蟹姬.png",
+    "slot": 1,
+    "sha256": "1a0c34547d827d735e9bfe5caf9884de6e5c593e5d5fc75e46f594af337fabc9",
+    "local": "/assets/skills/capture-1a0c34547d827d735e9bfe5caf9884de6e5c593e5d5fc75e46f594af337fabc9.png"
+  },
+  {
+    "heroId": "335",
+    "hero": "蟹姬",
+    "skillId": "3352",
+    "skillName": "这下有劲了",
+    "screenshot": "sr/sr蟹姬.png",
+    "slot": 2,
+    "sha256": "898ad9045ce0f336482dbad1ae433d7212e4252dd165d114f10f075c7dd07fa8",
+    "local": "/assets/skills/capture-898ad9045ce0f336482dbad1ae433d7212e4252dd165d114f10f075c7dd07fa8.png"
+  },
+  {
+    "heroId": "335",
+    "hero": "蟹姬",
+    "skillId": "3353",
+    "skillName": "螺螺锤",
+    "screenshot": "sr/sr蟹姬.png",
+    "slot": 3,
+    "sha256": "66dcc97c555623c48ef82a8c53b8747a012f3844d1e1e3f3fc884d01eb77424a",
+    "local": "/assets/skills/capture-66dcc97c555623c48ef82a8c53b8747a012f3844d1e1e3f3fc884d01eb77424a.png"
+  },
+  {
+    "heroId": "233",
+    "hero": "跳跳哥哥",
+    "skillId": "2331",
+    "skillName": "棺击",
+    "screenshot": "sr/sr跳跳哥哥.png",
+    "slot": 1,
+    "sha256": "a42440c891c99408341bcc00f215a7e90f24391013a08086080c78eb12e68c54",
+    "local": "/assets/skills/capture-a42440c891c99408341bcc00f215a7e90f24391013a08086080c78eb12e68c54.png"
+  },
+  {
+    "heroId": "233",
+    "hero": "跳跳哥哥",
+    "skillId": "2333",
+    "skillName": "死而复生",
+    "screenshot": "sr/sr跳跳哥哥.png",
+    "slot": 2,
+    "sha256": "25f38fe560ebd1e58863dde71c9bc55d1ea39ddda711e8485122d3c984bc8fa5",
+    "local": "/assets/skills/capture-25f38fe560ebd1e58863dde71c9bc55d1ea39ddda711e8485122d3c984bc8fa5.png"
+  },
+  {
+    "heroId": "233",
+    "hero": "跳跳哥哥",
+    "skillId": "2332",
+    "skillName": "不弃",
+    "screenshot": "sr/sr跳跳哥哥.png",
+    "slot": 3,
+    "sha256": "34b168759e1ceee9f47cff3878971e61e08ef97714489988245d0427ee24d691",
+    "local": "/assets/skills/capture-34b168759e1ceee9f47cff3878971e61e08ef97714489988245d0427ee24d691.png"
+  },
+  {
+    "heroId": "378",
+    "hero": "迦楼罗",
+    "skillId": "3781",
+    "skillName": "化生戟",
+    "screenshot": "sr/sr迦楼罗.png",
+    "slot": 1,
+    "sha256": "96916ee737fdaaab4015e9cba9c360732447c73fa989be381f95a19c1e71f1f6",
+    "local": "/assets/skills/capture-96916ee737fdaaab4015e9cba9c360732447c73fa989be381f95a19c1e71f1f6.png"
+  },
+  {
+    "heroId": "378",
+    "hero": "迦楼罗",
+    "skillId": "3782",
+    "skillName": "天衣妙翅",
+    "screenshot": "sr/sr迦楼罗.png",
+    "slot": 2,
+    "sha256": "76d25f440549baab9378cd2a83a5510df8a39af92433bd4a7097caff96a48923",
+    "local": "/assets/skills/capture-76d25f440549baab9378cd2a83a5510df8a39af92433bd4a7097caff96a48923.png"
+  },
+  {
+    "heroId": "378",
+    "hero": "迦楼罗",
+    "skillId": "3783",
+    "skillName": "龙息炽羽",
+    "screenshot": "sr/sr迦楼罗.png",
+    "slot": 3,
+    "sha256": "c327e8be57ca3ce1be82364f5bb2c4e5b2a6641e31afcee62713430a3f8bdd0f",
+    "local": "/assets/skills/capture-c327e8be57ca3ce1be82364f5bb2c4e5b2a6641e31afcee62713430a3f8bdd0f.png"
+  },
+  {
+    "heroId": "295",
+    "hero": "追月神",
+    "skillId": "2951",
+    "skillName": "邀月",
+    "screenshot": "sr/sr追月神.png",
+    "slot": 1,
+    "sha256": "549ec3d5aa347280ed842c760baaba3936596041c0cb0d0879604cea6c5bfcaa",
+    "local": "/assets/skills/capture-549ec3d5aa347280ed842c760baaba3936596041c0cb0d0879604cea6c5bfcaa.png"
+  },
+  {
+    "heroId": "295",
+    "hero": "追月神",
+    "skillId": "2953",
+    "skillName": "清辉月华",
+    "screenshot": "sr/sr追月神.png",
+    "slot": 2,
+    "sha256": "0ed5e381ef876406784468189a852c8c39944030e345e2326df5b820aefa7161",
+    "local": "/assets/skills/capture-0ed5e381ef876406784468189a852c8c39944030e345e2326df5b820aefa7161.png"
+  },
+  {
+    "heroId": "295",
+    "hero": "追月神",
+    "skillId": "2952",
+    "skillName": "明月潮生",
+    "screenshot": "sr/sr追月神.png",
+    "slot": 3,
+    "sha256": "372d92b4ae2399dba7f4307905297be3aab47ca3c388d4d0ac61058f2137256a",
+    "local": "/assets/skills/capture-372d92b4ae2399dba7f4307905297be3aab47ca3c388d4d0ac61058f2137256a.png"
+  },
+  {
+    "heroId": "282",
+    "hero": "金鱼姬",
+    "skillId": "2821",
+    "skillName": "扇舞",
+    "screenshot": "sr/sr金鱼姬.png",
+    "slot": 1,
+    "sha256": "87aaac580397ebe2f1fadd7e8c08fc2bb6958034e022588fbfd8cc9c621cd915",
+    "local": "/assets/skills/capture-87aaac580397ebe2f1fadd7e8c08fc2bb6958034e022588fbfd8cc9c621cd915.png"
+  },
+  {
+    "heroId": "282",
+    "hero": "金鱼姬",
+    "skillId": "2822",
+    "skillName": "金鱼·反击",
+    "screenshot": "sr/sr金鱼姬.png",
+    "slot": 2,
+    "sha256": "5a5fdfad2dd43be4c360b2f1dfd88ce7e998f26391e251301177e1939ac55d16",
+    "local": "/assets/skills/capture-5a5fdfad2dd43be4c360b2f1dfd88ce7e998f26391e251301177e1939ac55d16.png"
+  },
+  {
+    "heroId": "282",
+    "hero": "金鱼姬",
+    "skillId": "2823",
+    "skillName": "金鱼·助阵",
+    "screenshot": "sr/sr金鱼姬.png",
+    "slot": 3,
+    "sha256": "8acb8b990cdb8fc9e929f63f890593ad902c978678b1f98fba24978e89a42fd0",
+    "local": "/assets/skills/capture-8acb8b990cdb8fc9e929f63f890593ad902c978678b1f98fba24978e89a42fd0.png"
+  }
+]

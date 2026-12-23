@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "278",
+    "hero": "白童子",
+    "skillId": "2783",
+    "skillName": "招魂",
+    "screenshot": "sr/sr白童子.png",
+    "slot": 2,
+    "sha256": "1372682e6b814e04f4e3aa7af166c84efb443383aed6c19a0448b52453d46d79",
+    "local": "/assets/skills/capture-1372682e6b814e04f4e3aa7af166c84efb443383aed6c19a0448b52453d46d79.png"
+  },
+  {
+    "heroId": "278",
+    "hero": "白童子",
+    "skillId": "2782",
+    "skillName": "不灭",
+    "screenshot": "sr/sr白童子.png",
+    "slot": 3,
+    "sha256": "5cf9a1e1b7101a829ce3d0b97d0b2d689efe10bb03cb35556a718e9f870efe30",
+    "local": "/assets/skills/capture-5cf9a1e1b7101a829ce3d0b97d0b2d689efe10bb03cb35556a718e9f870efe30.png"
+  },
+  {
+    "heroId": "293",
+    "hero": "百目鬼",
+    "skillId": "2931",
+    "skillName": "瞳炎",
+    "screenshot": "sr/sr百目鬼.png",
+    "slot": 1,
+    "sha256": "60276cc3b184c751e9eb491c8a218828926f7d5dd0f4b3ecca0196643ef589c1",
+    "local": "/assets/skills/capture-60276cc3b184c751e9eb491c8a218828926f7d5dd0f4b3ecca0196643ef589c1.png"
+  },
+  {
+    "heroId": "293",
+    "hero": "百目鬼",
+    "skillId": "2932",
+    "skillName": "鬼眸",
+    "screenshot": "sr/sr百目鬼.png",
+    "slot": 2,
+    "sha256": "273818b977ab17246dda1b84ee64d11738a122fa7b116665585853131d6253fb",
+    "local": "/assets/skills/capture-273818b977ab17246dda1b84ee64d11738a122fa7b116665585853131d6253fb.png"
+  },
+  {
+    "heroId": "293",
+    "hero": "百目鬼",
+    "skillId": "2933",
+    "skillName": "诅咒之眼",
+    "screenshot": "sr/sr百目鬼.png",
+    "slot": 3,
+    "sha256": "1aa81c93fb04eb706ce05ba8164cd9ed4d0bf0a6bd2eff672d61a17577ad32e2",
+    "local": "/assets/skills/capture-1aa81c93fb04eb706ce05ba8164cd9ed4d0bf0a6bd2eff672d61a17577ad32e2.png"
+  },
+  {
+    "heroId": "558",
+    "hero": "盗人神",
+    "skillId": "5581",
+    "skillName": "攻无备",
+    "screenshot": "sr/sr盗人神.png",
+    "slot": 1,
+    "sha256": "b83162a92f24307736e577a8d16d77cf9c454770af14842cef63eaee9c956289",
+    "local": "/assets/skills/capture-b83162a92f24307736e577a8d16d77cf9c454770af14842cef63eaee9c956289.png"
+  },
+  {
+    "heroId": "558",
+    "hero": "盗人神",
+    "skillId": "5583",
+    "skillName": "盗亦有道",
+    "screenshot": "sr/sr盗人神.png",
+    "slot": 2,
+    "sha256": "2bd3f6d63ca9c1f6821864608f4f45de0c06eff43e5cfa6f29bc92ff405aaf05",
+    "local": "/assets/skills/capture-2bd3f6d63ca9c1f6821864608f4f45de0c06eff43e5cfa6f29bc92ff405aaf05.png"
+  },
+  {
+    "heroId": "558",
+    "hero": "盗人神",
+    "skillId": "5582",
+    "skillName": "断予尾",
+    "screenshot": "sr/sr盗人神.png",
+    "slot": 3,
+    "sha256": "baefebedb4847cc02c258e7c46d5f2ff12dd5754b764d39bda9afd4477ebf87f",
+    "local": "/assets/skills/capture-baefebedb4847cc02c258e7c46d5f2ff12dd5754b764d39bda9afd4477ebf87f.png"
+  },
+  {
+    "heroId": "270",
+    "hero": "络新妇",
+    "skillId": "2701",
+    "skillName": "毒针",
+    "screenshot": "sr/sr络新妇.png",
+    "slot": 1,
+    "sha256": "7e5e14b68f89543ac0db0f5091bbb6175383a079565c92392dad86999173c3b9",
+    "local": "/assets/skills/capture-7e5e14b68f89543ac0db0f5091bbb6175383a079565c92392dad86999173c3b9.png"
+  },
+  {
+    "heroId": "270",
+    "hero": "络新妇",
+    "skillId": "2702",
+    "skillName": "蜘蛛印记",
+    "screenshot": "sr/sr络新妇.png",
+    "slot": 2,
+    "sha256": "0cb87694e9a5b55b2d6cbe5ee6360a8839ff6e5883b82d883c15a2374fd1a6d0",
+    "local": "/assets/skills/capture-0cb87694e9a5b55b2d6cbe5ee6360a8839ff6e5883b82d883c15a2374fd1a6d0.png"
+  },
+  {
+    "heroId": "270",
+    "hero": "络新妇",
+    "skillId": "2703",
+    "skillName": "噬心食髓",
+    "screenshot": "sr/sr络新妇.png",
+    "slot": 3,
+    "sha256": "3900b7b6300746a24b857f8832cc69812db14d3b53dffbca49c1c9cbea340738",
+    "local": "/assets/skills/capture-3900b7b6300746a24b857f8832cc69812db14d3b53dffbca49c1c9cbea340738.png"
+  },
+  {
+    "heroId": "271",
+    "hero": "般若",
+    "skillId": "2711",
+    "skillName": "鬼之假面",
+    "screenshot": "sr/sr般若.png",
+    "slot": 1,
+    "sha256": "d4a9d62daf7579e6a4b01ca6b9cc39b21f96ae548bd5f14ac7cdb27cc567472d",
+    "local": "/assets/skills/capture-d4a9d62daf7579e6a4b01ca6b9cc39b21f96ae548bd5f14ac7cdb27cc567472d.png"
+  },
+  {
+    "heroId": "271",
+    "hero": "般若",
+    "skillId": "2712",
+    "skillName": "嫉恨之心",
+    "screenshot": "sr/sr般若.png",
+    "slot": 2,
+    "sha256": "e5a57551a487823154d9e83b0d43486f6002ced4087c1dcb9a845cf80c67bfd0",
+    "local": "/assets/skills/capture-e5a57551a487823154d9e83b0d43486f6002ced4087c1dcb9a845cf80c67bfd0.png"
+  },
+  {
+    "heroId": "271",
+    "hero": "般若",
+    "skillId": "2713",
+    "skillName": "鬼袭",
+    "screenshot": "sr/sr般若.png",
+    "slot": 3,
+    "sha256": "f5ea15dc17625376fee76b20bfa6a8b1d60725e3e1a84cfe03c4902308338df9",
+    "local": "/assets/skills/capture-f5ea15dc17625376fee76b20bfa6a8b1d60725e3e1a84cfe03c4902308338df9.png"
+  },
+  {
+    "heroId": "350",
+    "hero": "蝎女",
+    "skillId": "3501",
+    "skillName": "蝎刺",
+    "screenshot": "sr/sr蝎女.png",
+    "slot": 1,
+    "sha256": "65cd4f509b55cfaea3faa47a0fa5ec51ebf1679207d7772b62f6e74076d677c8",
+    "local": "/assets/skills/capture-65cd4f509b55cfaea3faa47a0fa5ec51ebf1679207d7772b62f6e74076d677c8.png"
+  },
+  {
+    "heroId": "350",
+    "hero": "蝎女",
+    "skillId": "3502",
+    "skillName": "以毒攻毒",
+    "screenshot": "sr/sr蝎女.png",
+    "slot": 2,
+    "sha256": "97a13a6f32785df663632aef16fcd2e0c8aa8680d977da186dd80486546d7014",
+    "local": "/assets/skills/capture-97a13a6f32785df663632aef16fcd2e0c8aa8680d977da186dd80486546d7014.png"
+  }
+]

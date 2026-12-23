@@ -1,0 +1,136 @@
+/* archive-history：维护该组视觉职责及响应式规则。 */
+/* 历史与成长回顾弹框沿用角色档案的主题配色。 */
+
+@layer base {
+  .archive-dialog {
+    --z-dialog-width: min(1120px, 92vw);
+    width: min(1120px, 92vw);
+    max-height: 90vh;
+  }
+
+  .growth-content .section-kicker {
+    color: var(--z-brand-primary);
+  }
+
+  .archive-dialog-note {
+    margin: 12px 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: 1.5;
+  }
+
+  .history-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 28px 12px;
+  }
+
+  .history-toolbar > div {
+    display: flex;
+    gap: 8px;
+  }
+
+  .history-records {
+    max-height: 55vh;
+    overflow: auto;
+    padding: 0 28px 20px;
+  }
+
+  .history-record {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid var(--z-border-default);
+    border-radius: 8px;
+    background: var(--z-bg-recessed);
+  }
+
+  .history-record-info {
+    flex: 1;
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .history-record-info span,
+  .growth-record small,
+  .growth-topic small {
+    display: block;
+    color: var(--z-text-2);
+    font-size: 12px;
+  }
+
+  .growth-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.4fr);
+    gap: 20px;
+    padding: 24px 28px;
+  }
+
+  .growth-selection,
+  .growth-content {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 10px;
+    background: var(--z-bg-recessed);
+  }
+
+  .growth-selection h3,
+  .growth-content h3 {
+    margin: 0 0 10px;
+    font-size: var(--z-type-card);
+  }
+
+  .growth-selection p,
+  .growth-content p {
+    color: var(--z-text-2);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .growth-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+  }
+
+  .growth-section-heading span {
+    color: var(--z-brand-primary);
+  }
+
+  .growth-records {
+    display: grid;
+    gap: 8px;
+    max-height: 48vh;
+    overflow: auto;
+  }
+
+  .growth-record,
+  .growth-topic {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 8px;
+    background: var(--z-bg-surface);
+    cursor: pointer;
+  }
+
+  .growth-record.chosen,
+  .growth-topic.chosen {
+    border-color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-brand-soft-border) 32%, var(--z-bg-surface));
+  }
+
+  .growth-record small,
+  .growth-topic small {
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+}

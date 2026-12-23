@@ -1,0 +1,154 @@
+[
+  {
+    "heroId": "351",
+    "awakened": false,
+    "id": "3513",
+    "name": "万羽浪行",
+    "type": "主动",
+    "icon": "/assets/skills/game-e265304c0cd2ae77c25f87969f8eeaa4a2948e98747631ee42913b820a29155f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 4,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 4,
+        "references": [],
+        "upgrade": "伤害增加至47%"
+      },
+      {
+        "level": 3,
+        "cost": 4,
+        "references": [],
+        "upgrade": "伤害增加至50%"
+      },
+      {
+        "level": 4,
+        "cost": 4,
+        "references": [],
+        "upgrade": "伤害增加至53%"
+      },
+      {
+        "level": 5,
+        "cost": 4,
+        "references": [],
+        "upgrade": "友方全体每消耗1点鬼火，自身增加2%攻击和防御，上限50层"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "汇聚两把武器之力，将『逐影』借由『冥弓』射出，攻击敌方全体5次，每次造成攻击44%伤害，攻击附带10%吸血。"
+  },
+  {
+    "heroId": "351",
+    "awakened": true,
+    "id": "3511",
+    "name": "逐影",
+    "type": "普攻",
+    "icon": "/assets/skills/game-f56fe7b813bbfb0bf619614d6579f7f6d93b68ed461c9e2a883da8894265d1f5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以白刃『逐影』攻击，对敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "351",
+    "awakened": true,
+    "id": "3512",
+    "name": "麓魂·极",
+    "type": "主动",
+    "icon": "/assets/skills/game-f48aef8a2553fb789effbcc60051a5f0fd1b830aed746ddbcf27e74c74967a86.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:3512:1",
+          "buff:3511:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:3512:1",
+          "buff:3511:1"
+        ],
+        "upgrade": "施放后友方全体增加10%行动条"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:3512:1",
+          "buff:3511:1"
+        ],
+        "upgrade": "义理之心持续期间，自身提升50%效果抵抗"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:3512:1",
+          "buff:3511:1"
+        ],
+        "upgrade": "义理之心持续期间，自身提升100%暴击抵抗"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:3512:1",
+          "buff:3511:1"
+        ],
+        "upgrade": "进入义理之心时，使攻击目标立刻获得新的回合，若其未处于无法动作，则强制使用普攻攻击铃鹿御前（该效果对召唤物和怪物无效）"
+      }
+    ],
+    "effects": {
+      "buff:3512:1": {
+        "description": "唯一效果。获得可吸收攻击115%伤害的护盾，期间敌方技能无法选择自身以外的友方目标；护盾最多承受5次攻击；护盾被击破时此状态提前解除。",
+        "name": "义理之心",
+        "references": []
+      },
+      "buff:3511:1": {
+        "description": "减少受到伤害的60%，单次伤害减免量不超过自身攻击力40%，在承受1次攻击后被击碎。",
+        "name": "麓障",
+        "references": []
+      }
+    },
+    "baseDescription": "挥动『冥弓』攻击，对敌方目标造成攻击211%伤害，之后进入义理之心，持续至下个回合开始；为友方全体附加麓障，持续1回合。"
+  }
+]

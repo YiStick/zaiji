@@ -1,0 +1,120 @@
+/* 契灵实例卡片及术印图标，随可用宽度调整列数。 */
+@layer features {
+  .hunling-tools {
+    flex-wrap: wrap;
+  }
+  .hunling-tools .filters {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .hunling-tools .filters select,
+  .hunling-tools .filters input {
+    max-width: 100%;
+  }
+  .hunling-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+    gap: 14px;
+    margin: 0 26px;
+  }
+  .hunling-card {
+    min-width: 0;
+    padding: 12px;
+    overflow: hidden;
+    border: 1px solid var(--z-border-default);
+    border-radius: 10px;
+    background: var(--z-bg-surface, transparent);
+  }
+  .hunling-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 176px;
+  }
+  .hunling-art {
+    position: absolute;
+    inset: -8px 0 -8px auto;
+    width: min(64%, 240px);
+    pointer-events: none;
+  }
+  .hunling-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+  .hunling-identity {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    max-width: 56%;
+    padding: 6px;
+    overflow-wrap: anywhere;
+  }
+  .hunling-heading strong {
+    font-size: 15px;
+  }
+  .hunling-details,
+  .hunling-empty {
+    color: var(--z-text-2);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .hunling-details {
+    display: grid;
+    gap: 2px;
+    margin: 6px 0 0;
+  }
+  .hunling-details div {
+    display: flex;
+    gap: 5px;
+  }
+  .hunling-details dt {
+    flex: none;
+  }
+  .hunling-details dd {
+    min-width: 0;
+    margin: 0;
+  }
+  .hunling-mark-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--z-text-2);
+  }
+  .hunling-marks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .hunling-mark {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 5px 6px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 7px;
+    font-size: 12px;
+  }
+  .hunling-mark img,
+  .hunling-mark-placeholder {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+  .hunling-mark span {
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 600px) {
+    .hunling-grid {
+      margin: 0 16px;
+    }
+  }
+}

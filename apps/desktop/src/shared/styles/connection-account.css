@@ -1,0 +1,65 @@
+/* 客户端连接动作、提示条与账号概览条基础样式（纯中性/品牌语义令牌，按钮视觉交由 @zaiji/ui Button）。 */
+@layer base {
+  .connection-actions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin-top: 21px;
+  }
+  .notice {
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+    padding: 12px 14px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--z-text-1);
+  }
+  .notice.error {
+    color: var(--z-danger-fg);
+    background: var(--z-danger-bg);
+    border-color: var(--z-danger-bd);
+  }
+  .client-list {
+    margin-top: 18px;
+    border-top: 1px solid var(--z-border-subtle);
+  }
+  .account-strip {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 18px;
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-default);
+    padding: 17px 20px;
+    border-radius: var(--z-radius-recessed);
+  }
+  .account-name strong {
+    display: inline-block;
+    margin: 6px 8px 0 0;
+    font-size: 15px;
+  }
+  .account-name span {
+    font-size: 11px;
+    color: var(--z-text-2);
+  }
+  .account-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--z-text-2);
+  }
+  .account-meta b {
+    display: block;
+    margin-top: 4px;
+    color: var(--z-text-1);
+    font-weight: 500;
+  }
+  .read-badge {
+    font-size: 11px;
+    color: var(--z-text-2);
+    white-space: nowrap;
+  }
+}

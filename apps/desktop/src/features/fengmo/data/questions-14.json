@@ -1,0 +1,127 @@
+[
+  {
+    "id": "builtin-326",
+    "question": "不携带任何御魂的间魔能附加哪种控制效果?",
+    "answer": "沉默"
+  },
+  {
+    "id": "builtin-327",
+    "question": "不携带任何御魂的御津不能附加哪种效果?",
+    "answer": "变形"
+  },
+  {
+    "id": "builtin-328",
+    "question": "不知火星火结界存在回合数是?",
+    "answer": "2"
+  },
+  {
+    "id": "builtin-329",
+    "question": "苍风一目连的「风盾」护盾值与自身的哪个属性相关?",
+    "answer": "攻击"
+  },
+  {
+    "id": "builtin-330",
+    "question": "蝉冰雪女施放「永冬」技能会给目标附加以下哪种状态?",
+    "answer": "霜冻"
+  },
+  {
+    "id": "builtin-331",
+    "question": "待宵姑获鸟可为队友附加「羽念]印记的层数上限是?",
+    "answer": "5"
+  },
+  {
+    "id": "builtin-332",
+    "question": "当夜溟彼岸花处于「沉眠」状态中，会有以下哪种效果?",
+    "answer": "其余选项皆对"
+  },
+  {
+    "id": "builtin-333",
+    "question": "敌方被百目鬼附加凝视状态后，主动技能会被替换为以下哪个技能?",
+    "answer": "邪光"
+  },
+  {
+    "id": "builtin-334",
+    "question": "缚骨清姬的蛇灵会对带有哪种状态的目标进行攻击?",
+    "answer": "怨"
+  },
+  {
+    "id": "builtin-335",
+    "question": "鬼切攻击后，最多会追加多少次对敌方全体的斩击?",
+    "answer": "1"
+  },
+  {
+    "id": "builtin-336",
+    "question": "鬼童丸获得几层狂时会进入修罗状态?",
+    "answer": "3"
+  },
+  {
+    "id": "builtin-337",
+    "question": "鬼童丸在修罗状态下,总共能施放几次「猎魂狂杀」?",
+    "answer": "3"
+  },
+  {
+    "id": "builtin-338",
+    "question": "辉夜姬的幻境是由哪个技能创造的?",
+    "answer": "龙首之玉"
+  },
+  {
+    "id": "builtin-339",
+    "question": "辉夜姬的普攻技能叫做?",
+    "answer": "蓬莱玉枝"
+  },
+  {
+    "id": "builtin-340",
+    "question": "紧那罗共能弹奏几种律音?",
+    "answer": "5"
+  },
+  {
+    "id": "builtin-341",
+    "question": "烬天玉藻前施放「焚天九尾」进行多少次攻击?",
+    "answer": "9"
+  },
+  {
+    "id": "builtin-342",
+    "question": "久次良施放「方圆之备」，使友方全体获得什么效果?",
+    "answer": "获得护盾"
+  },
+  {
+    "id": "builtin-343",
+    "question": "久次良施放「鱼鳞之备」，使友方全体获得什么效果?",
+    "answer": "增加行动条"
+  },
+  {
+    "id": "builtin-344",
+    "question": "酒吞童子「狂气」最多可获得几层?",
+    "answer": "4"
+  },
+  {
+    "id": "builtin-345",
+    "question": "两面佛攻击时，风神对敌方会造成以下哪种效果?",
+    "answer": "造成间接伤害"
+  },
+  {
+    "id": "builtin-346",
+    "question": "聆海金鱼姬的被动护盾吸收伤害量与其哪个属性有关?",
+    "answer": "攻击"
+  },
+  {
+    "id": "builtin-347",
+    "question": "聆海金鱼姬对友方单位的治疗与自身的哪个属性有关?",
+    "answer": "攻击"
+  },
+  {
+    "id": "builtin-348",
+    "question": "聆海金鱼姬获得「凝神」印记的层数上限是?",
+    "answer": "8"
+  },
+  {
+    "id": "builtin-349",
+    "question": "泷夜叉姬的月之奥义最多总计有多少种附加效果?",
+    "answer": "4"
+  },
+  {
+    "id": "builtin-350",
+    "question": "泷夜叉姬在战斗开始时能提升以下哪种属性100% ?",
+    "answer": "暴击抵抗"
+  }
+]

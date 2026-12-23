@@ -1,0 +1,32 @@
+[
+  {
+    "skillId": "5931",
+    "hero": "妖刀姬·绯夜猎刃",
+    "name": "锋芒前奏",
+    "url": "https://yys.huijiwiki.com/wiki/%E5%A6%96%E5%88%80%E5%A7%AC%C2%B7%E7%BB%AF%E5%A4%9C%E7%8C%8E%E5%88%83",
+    "file": "Skill_593_1.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/0/01/Skill_593_1.png",
+    "sha256": "4ce38d0092e7791fada1a172dbd81f0d04a6c4a1014dd041baf8b763dde5efef",
+    "local": "/assets/skills/wiki-4ce38d0092e7791fada1a172dbd81f0d04a6c4a1014dd041baf8b763dde5efef.png"
+  },
+  {
+    "skillId": "5932",
+    "hero": "妖刀姬·绯夜猎刃",
+    "name": "霞光小调",
+    "url": "https://yys.huijiwiki.com/wiki/%E5%A6%96%E5%88%80%E5%A7%AC%C2%B7%E7%BB%AF%E5%A4%9C%E7%8C%8E%E5%88%83",
+    "file": "Skill_593_2.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/e/ea/Skill_593_2.png",
+    "sha256": "99e35684402762c349265b60c8651729b5a180df56ea9d6f4be47c05559c4032",
+    "local": "/assets/skills/wiki-99e35684402762c349265b60c8651729b5a180df56ea9d6f4be47c05559c4032.png"
+  },
+  {
+    "skillId": "5933",
+    "hero": "妖刀姬·绯夜猎刃",
+    "name": "午夜猎歌",
+    "url": "https://yys.huijiwiki.com/wiki/%E5%A6%96%E5%88%80%E5%A7%AC%C2%B7%E7%BB%AF%E5%A4%9C%E7%8C%8E%E5%88%83",
+    "file": "Skill_593_3.png",
+    "source": "https://huiji-public.huijistatic.com/yys/uploads/6/6a/Skill_593_3.png",
+    "sha256": "878f04e41570da0e99d2edcda2044255a6b09fda852bf154a3ba2402f3eb41f9",
+    "local": "/assets/skills/wiki-878f04e41570da0e99d2edcda2044255a6b09fda852bf154a3ba2402f3eb41f9.png"
+  }
+]

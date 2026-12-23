@@ -1,0 +1,132 @@
+/* 虚拟定位页面：按操作台页面类型使用共享间距、圆角、字号和控件高度变量。
+   地图铺满舞台，搜索与应用面板浮在地图上；页面容器 ≥ 720 时应用面板悬浮在右侧，更窄时落到地图下方。 */
+@layer features {
+  .location-stage {
+    position: relative;
+    display: grid;
+    gap: var(--z-space-4);
+    min-width: 0;
+  }
+  .location-map-wrap {
+    position: relative;
+    min-width: 0;
+    height: clamp(360px, 60vh, 560px);
+    border-radius: var(--z-radius-card);
+    overflow: hidden;
+  }
+  /* 浮层使用不透明面板表面，圆角与内边距沿用面板参数。 */
+  .location-float {
+    display: grid;
+    gap: var(--z-space-3);
+    min-width: 0;
+    padding: var(--z-space-4);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    box-shadow: 0 2px 12px color-mix(in srgb, var(--z-text-1) 20%, transparent);
+  }
+  .location-search-float {
+    position: absolute;
+    top: var(--z-space-3);
+    right: var(--z-space-3);
+    left: var(--z-space-3);
+    z-index: var(--z-idx-dialog);
+  }
+  .location-pin-card {
+    position: absolute;
+    right: var(--z-space-3);
+    bottom: var(--z-space-3);
+    left: calc(var(--z-space-8) + var(--z-space-5));
+    z-index: var(--z-idx-dialog);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .location-pin-card div {
+    display: grid;
+    gap: var(--z-space-1);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .location-pin-card strong {
+    font-size: var(--z-type-card);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+  .location-pin-card small {
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+    color: var(--z-text-2);
+  }
+  .location-apply {
+    align-content: start;
+    container: location-aside / inline-size;
+    padding: var(--panel-padding);
+  }
+  /* 桌面视口下一屏铺满：主内容区按剩余视口高度伸展，避免外层出现垂直滚动条。 */
+  @media (min-width: 936px) and (min-height: 600px) {
+    .main-area:has(> main > .location-page) {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .main-area:has(> main > .location-page) > main {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .content.page-frame.location-page {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      width: 100%;
+      min-height: 0;
+      padding-block: var(--z-space-4);
+    }
+    .location-page > .page-heading {
+      flex: 0 0 auto;
+      margin-bottom: var(--z-space-3);
+      padding-block: var(--z-space-3);
+    }
+    .location-page > .page-heading .page-description {
+      max-width: none;
+      margin-top: var(--z-space-1);
+    }
+    .location-page > .page-body {
+      flex: 1 1 0;
+      min-height: 0;
+    }
+    .location-page .location-stage {
+      flex: 1 1 0;
+      height: 100%;
+      min-height: 0;
+    }
+  }
+  @container page (min-width: 720px) {
+    .location-stage {
+      height: clamp(460px, calc(100vh - 200px), 860px);
+    }
+    .location-map-wrap {
+      position: absolute;
+      inset: 0;
+      height: auto;
+    }
+    .location-search-float {
+      right: auto;
+      width: min(760px, calc(100% - 360px));
+    }
+    .location-pin-card {
+      right: calc(300px + var(--z-space-6));
+    }
+    .location-apply {
+      position: absolute;
+      top: var(--z-space-3);
+      right: var(--z-space-3);
+      z-index: var(--z-idx-dialog);
+      width: 300px;
+      max-height: calc(100% - var(--z-space-3) - var(--z-space-6));
+      overflow-y: auto;
+    }
+  }
+}

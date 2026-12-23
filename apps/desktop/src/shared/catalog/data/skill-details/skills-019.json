@@ -1,0 +1,150 @@
+[
+  {
+    "heroId": "211",
+    "awakened": true,
+    "id": "2111",
+    "name": "惩戒",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-e4112782a3e659a84307ce72aa41d18db88b0cba7d114f4c1a1faf5f89787cbb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:2112:1",
+          "skill:2114:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:2112:1",
+          "skill:2114:2"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:2112:1",
+          "skill:2114:3"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:2112:1",
+          "skill:2114:4"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:2112:1",
+          "skill:2114:5"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "official-skill:0:2114": {
+        "name": "追魂",
+        "description": "对敌方目标挥舞镰刀进行2次追击，额外提升50%暴击，每次造成攻击100%伤害，等级随「惩戒」技能强化。",
+        "upgrades": {
+          "2": "伤害增加至105%",
+          "3": "伤害增加至110%",
+          "4": "伤害增加至115%",
+          "5": "伤害增加至125%"
+        }
+      },
+      "skill:2112:1": {
+        "description": "击败敌方时，获得新的回合。",
+        "name": "索命",
+        "references": [],
+        "upgrades": {}
+      },
+      "skill:2111:1": {
+        "description": "持巨大的黑镰惩戒敌方目标，造成攻击100%伤害。\n处于『索命』获得的新回合里时，『惩戒』将替换为『追魂』。",
+        "name": "惩戒",
+        "references": [
+          "skill:2112:1",
+          "skill:2114:1"
+        ],
+        "upgrades": {
+          "2": "伤害增加至105%",
+          "3": "伤害增加至110%",
+          "4": "伤害增加至115%",
+          "5": "伤害增加至125%"
+        }
+      }
+    },
+    "baseDescription": "持巨大的黑镰惩戒敌方目标，造成攻击100%伤害。\n处于『索命』获得的新回合里时，『惩戒』将替换为『追魂』。"
+  },
+  {
+    "heroId": "211",
+    "awakened": true,
+    "id": "2112",
+    "name": "索命",
+    "type": "被动",
+    "icon": "/assets/skills/capture-b9d29e013d35fb9a718d655bb5da1e5280b4e33b9a5da6f8e270d337b4d12dac.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      }
+    ],
+    "effects": {},
+    "baseDescription": "击败敌方时，获得新的回合。"
+  },
+  {
+    "heroId": "211",
+    "awakened": true,
+    "id": "2113",
+    "name": "死亡宣判",
+    "type": "主动",
+    "icon": "/assets/skills/capture-9af603e1a1f0dbc6d88587d26322c701e8b2fd295153859a71e81b2caaa7f8fb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至111%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至117%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至122%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至128%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "挥舞镰刀攻击敌方全体，造成攻击106%伤害。对生命比例高于40%的敌方，暴击和伤害提升50%；反之伤害降低50%。"
+  }
+]

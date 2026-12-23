@@ -1,0 +1,146 @@
+[
+  {
+    "heroId": "247",
+    "awakened": false,
+    "id": "2473",
+    "name": "巨浪",
+    "type": "主动",
+    "icon": "/assets/skills/capture-c875784db6cfb48b08e9c6c042669e62494b2bb1dc3be4d6586e8ce2217aa3fb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至36%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至39%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至42%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至45%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用妖力汇聚身边的水流，形成波涛汹涌的巨大海浪席卷敌方全体，攻击3次，每次造成攻击33%伤害。"
+  },
+  {
+    "heroId": "247",
+    "awakened": true,
+    "id": "2471",
+    "name": "水龙卷",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-12d9023ccab68b8603a277e7e65c59063623812329b2784dd585f79b62c831b6.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以妖力升腾身边的水流，形成水流龙卷攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "247",
+    "awakened": true,
+    "id": "2472",
+    "name": "祝福之水",
+    "type": "被动",
+    "icon": "/assets/skills/capture-0a5755720e0c3cd32e09e8668c9c1ceb3b9090bbd96a10279091e02f69b66265.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用技能或普攻造成伤害时，为生命比例最低的非召唤物友方治疗，治疗等同该次伤害100%的生命。\n在一次行动内重复治疗同个目标时，治疗依次递减15%。"
+  },
+  {
+    "heroId": "247",
+    "awakened": true,
+    "id": "2473",
+    "name": "巨浪",
+    "type": "主动",
+    "icon": "/assets/skills/capture-c875784db6cfb48b08e9c6c042669e62494b2bb1dc3be4d6586e8ce2217aa3fb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至36%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至39%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至42%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至45%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用妖力汇聚身边的水流，形成波涛汹涌的巨大海浪席卷敌方全体，攻击3次，每次造成攻击33%伤害。"
+  }
+]

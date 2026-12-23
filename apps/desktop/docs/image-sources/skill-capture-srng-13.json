@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "361",
+    "hero": "垢尝",
+    "skillId": "3611",
+    "skillName": "脏兮兮",
+    "screenshot": "r/r垢尝.png",
+    "slot": 1,
+    "sha256": "9cd5be322dc6898593633be1cdadf7439627849513cdbe11399ce25c62ffaec0",
+    "local": "/assets/skills/capture-9cd5be322dc6898593633be1cdadf7439627849513cdbe11399ce25c62ffaec0.png"
+  },
+  {
+    "heroId": "361",
+    "hero": "垢尝",
+    "skillId": "3612",
+    "skillName": "搓澡澡",
+    "screenshot": "r/r垢尝.png",
+    "slot": 2,
+    "sha256": "e1bf9ae07bde382da199cd0cca227ad4764e2d2b0ceed08cd01bf30be6086a63",
+    "local": "/assets/skills/capture-e1bf9ae07bde382da199cd0cca227ad4764e2d2b0ceed08cd01bf30be6086a63.png"
+  },
+  {
+    "heroId": "361",
+    "hero": "垢尝",
+    "skillId": "3613",
+    "skillName": "一篓打尽",
+    "screenshot": "r/r垢尝.png",
+    "slot": 3,
+    "sha256": "13110be3da33f00a259004fcf1771576f12994c6430eea98dc92c855451107cf",
+    "local": "/assets/skills/capture-13110be3da33f00a259004fcf1771576f12994c6430eea98dc92c855451107cf.png"
+  },
+  {
+    "heroId": "323",
+    "hero": "天井下",
+    "skillId": "3231",
+    "skillName": "扔石头",
+    "screenshot": "r/r天井下.png",
+    "slot": 1,
+    "sha256": "a7da5570088f8d281dbac3e01b577c0d222c48902554026e5463ba9c94b653f4",
+    "local": "/assets/skills/capture-a7da5570088f8d281dbac3e01b577c0d222c48902554026e5463ba9c94b653f4.png"
+  },
+  {
+    "heroId": "323",
+    "hero": "天井下",
+    "skillId": "3232",
+    "skillName": "遮雨",
+    "screenshot": "r/r天井下.png",
+    "slot": 2,
+    "sha256": "d29c871a9dac71841a37596366646172ae4cb7d58cc9109d71b47cf27f9bfd89",
+    "local": "/assets/skills/capture-d29c871a9dac71841a37596366646172ae4cb7d58cc9109d71b47cf27f9bfd89.png"
+  },
+  {
+    "heroId": "323",
+    "hero": "天井下",
+    "skillId": "3233",
+    "skillName": "再会之音",
+    "screenshot": "r/r天井下.png",
+    "slot": 3,
+    "sha256": "3cd832f312289797916ea8efae37831ffe5d6f7ff479cb521214cfd3e382b472",
+    "local": "/assets/skills/capture-3cd832f312289797916ea8efae37831ffe5d6f7ff479cb521214cfd3e382b472.png"
+  },
+  {
+    "heroId": "302",
+    "hero": "小袖之手",
+    "skillId": "3021",
+    "skillName": "绵里藏针",
+    "screenshot": "r/r小袖之手.png",
+    "slot": 1,
+    "sha256": "00ab2b860d9df535fc2671d052ce3d84a891bc4700d6695bb5f632e8588e1829",
+    "local": "/assets/skills/capture-00ab2b860d9df535fc2671d052ce3d84a891bc4700d6695bb5f632e8588e1829.png"
+  },
+  {
+    "heroId": "302",
+    "hero": "小袖之手",
+    "skillId": "3022",
+    "skillName": "丝缕相连",
+    "screenshot": "r/r小袖之手.png",
+    "slot": 2,
+    "sha256": "e93614f90a82175a4ef1993e2764ce7eaf7ba8a839563a0b2762b03180bd8949",
+    "local": "/assets/skills/capture-e93614f90a82175a4ef1993e2764ce7eaf7ba8a839563a0b2762b03180bd8949.png"
+  },
+  {
+    "heroId": "302",
+    "hero": "小袖之手",
+    "skillId": "3023",
+    "skillName": "穿针引线",
+    "screenshot": "r/r小袖之手.png",
+    "slot": 3,
+    "sha256": "b16e0606b15d7d9aef38696069f336e1bf5188a02f819fbca64b282cc8675c4f",
+    "local": "/assets/skills/capture-b16e0606b15d7d9aef38696069f336e1bf5188a02f819fbca64b282cc8675c4f.png"
+  },
+  {
+    "heroId": "237",
+    "hero": "山兔",
+    "skillId": "2371",
+    "skillName": "谁还不听话",
+    "screenshot": "r/r山兔.png",
+    "slot": 1,
+    "sha256": "49df51b3f47873cd431a180ecd353f3f4c2938d3f5375280896d223067332cd0",
+    "local": "/assets/skills/capture-49df51b3f47873cd431a180ecd353f3f4c2938d3f5375280896d223067332cd0.png"
+  },
+  {
+    "heroId": "237",
+    "hero": "山兔",
+    "skillId": "2373",
+    "skillName": "幸运套环",
+    "screenshot": "r/r山兔.png",
+    "slot": 2,
+    "sha256": "2be2cc762594f3815d716b5dbd8fd3d248707a857f57881ed71625f192c5b740",
+    "local": "/assets/skills/capture-2be2cc762594f3815d716b5dbd8fd3d248707a857f57881ed71625f192c5b740.png"
+  },
+  {
+    "heroId": "237",
+    "hero": "山兔",
+    "skillId": "2372",
+    "skillName": "兔子舞",
+    "screenshot": "r/r山兔.png",
+    "slot": 3,
+    "sha256": "b25f79911089e249cc00556c107d6d32e9313f02d23426a98ed23a0f336b7f84",
+    "local": "/assets/skills/capture-b25f79911089e249cc00556c107d6d32e9313f02d23426a98ed23a0f336b7f84.png"
+  },
+  {
+    "heroId": "243",
+    "hero": "山童",
+    "skillId": "2431",
+    "skillName": "碎岩",
+    "screenshot": "r/r山童.png",
+    "slot": 1,
+    "sha256": "b3917b925d8e9184cfb9183f26cfbd8cbf05902a6b8328bcfa7cbe0c6f3d7930",
+    "local": "/assets/skills/capture-b3917b925d8e9184cfb9183f26cfbd8cbf05902a6b8328bcfa7cbe0c6f3d7930.png"
+  },
+  {
+    "heroId": "243",
+    "hero": "山童",
+    "skillId": "2432",
+    "skillName": "怪力",
+    "screenshot": "r/r山童.png",
+    "slot": 2,
+    "sha256": "0da37923280edf469f4a3e217ff9ce73c492b7d8d740cb871bc14783b4220563",
+    "local": "/assets/skills/capture-0da37923280edf469f4a3e217ff9ce73c492b7d8d740cb871bc14783b4220563.png"
+  },
+  {
+    "heroId": "243",
+    "hero": "山童",
+    "skillId": "2433",
+    "skillName": "崩山",
+    "screenshot": "r/r山童.png",
+    "slot": 3,
+    "sha256": "cf4ed6e3dc6dbdf273cebf402518b1bff8d9cc99c999201ed2ea6d14b718c532",
+    "local": "/assets/skills/capture-cf4ed6e3dc6dbdf273cebf402518b1bff8d9cc99c999201ed2ea6d14b718c532.png"
+  },
+  {
+    "heroId": "216",
+    "hero": "巫蛊师",
+    "skillId": "2161",
+    "skillName": "施蛊",
+    "screenshot": "r/r巫蛊师.png",
+    "slot": 1,
+    "sha256": "76eebd2548cbe0fc8e6c8ab5c57d27fb60b0136a1e3806e7e7337d3d6ad4dc94",
+    "local": "/assets/skills/capture-76eebd2548cbe0fc8e6c8ab5c57d27fb60b0136a1e3806e7e7337d3d6ad4dc94.png"
+  }
+]

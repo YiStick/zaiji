@@ -1,0 +1,124 @@
+/* 2 列式神流派卡片、ON/OFF 胶囊开关、代表式神徽标与有效副属性芯片样式。 */
+@layer features {
+  .rule-archetype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: var(--z-space-3);
+  }
+  .rule-flow-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    padding: var(--z-space-3) var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    min-width: 0;
+  }
+  .rule-flow-card--disabled {
+    opacity: 0.65;
+  }
+  .rule-flow-head,
+  .rule-flow-title,
+  .rule-flow-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+  .rule-tier-tag {
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--z-border-default);
+    font-size: var(--z-type-badge);
+    color: var(--z-text-2);
+  }
+  .rule-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .rule-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    min-width: 1px;
+    min-height: 1px;
+  }
+  .rule-switch-track {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+  }
+  .rule-switch input:checked + .rule-switch-track {
+    border-color: var(--z-brand-btn-bg);
+    background: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+  }
+  .rule-switch input:focus-visible + .rule-switch-track {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  .rule-hero-row,
+  .rule-stat-chips,
+  .rule-archetype-sets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rule-hero-chip {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+  }
+  .rule-flow-slots {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-meta);
+  }
+  .rule-stat-chip {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--z-brand-primary) 10%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+  .rule-set-jump-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 999px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    cursor: pointer;
+  }
+  .rule-set-jump-chip:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  .rule-set-mini-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+}

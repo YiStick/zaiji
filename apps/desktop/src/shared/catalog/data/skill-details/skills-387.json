@@ -1,0 +1,150 @@
+[
+  {
+    "heroId": "399",
+    "awakened": true,
+    "id": "3991",
+    "name": "言动",
+    "type": "普攻",
+    "icon": "/assets/skills/game-2974988d2f9825746d2e4ee7fd7cf18735ce741294b517778aaba062b7607379.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": "伤害提升至125%，有20%基础概率沉默敌方目标，持续1个回合"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:104:1": {
+        "description": "无法施放技能。",
+        "name": "沉默",
+        "references": []
+      }
+    },
+    "baseDescription": "心本无形，言现善恶，以言中所蕴含的力量攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "399",
+    "awakened": true,
+    "id": "3992",
+    "name": "语罪",
+    "type": "被动",
+    "icon": "/assets/skills/game-1186a4d12582ae6e14e7127aee982156399f04f601c78d57620f5f3dc89b812d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:104:1",
+          "tips:11:1",
+          "buff:3991:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:104:1",
+          "tips:11:1",
+          "buff:3991:1",
+          "buff:3997:1"
+        ],
+        "upgrade": "施放言现时，增加能吸收自身最大生命14%的言盾，持续2个回合"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:104:1",
+          "tips:11:1",
+          "buff:3991:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：获得3层墨灵"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:104:1",
+          "tips:11:1",
+          "buff:3991:1",
+          "tips:7:1"
+        ],
+        "upgrade": "施放言现造成伤害增加至96%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:104:1",
+          "tips:11:1",
+          "buff:3991:1",
+          "tips:7:1"
+        ],
+        "upgrade": "施放言现造成伤害增加至115%"
+      }
+    ],
+    "effects": {
+      "tips:104:1": {
+        "description": "无法施放技能。",
+        "name": "沉默",
+        "references": []
+      },
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3991:1": {
+        "description": "上限8层，每层增加8%效果抵抗和6%的减伤。每获得8层，若未处于无法动作，消耗所有层数，施放言现，对全体敌方目标造成攻击87%的伤害，并使敌方获得2点义火。",
+        "name": "墨灵",
+        "references": []
+      },
+      "buff:3997:1": {
+        "description": "能吸收一定量伤害，无法被驱散，持续2回合。",
+        "name": "言盾",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "言海沉默不语，却注视一切，免疫沉默。\n唯一效果。战斗开始后，首次使敌方获得义火时，额外增加1点。战斗开始后，敌方每次获得大于3点鬼火时，言灵增加2层墨灵。非召唤物的敌方目标回合结束时，言灵增加1层墨灵。"
+  }
+]

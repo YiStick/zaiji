@@ -1,0 +1,165 @@
+[
+  {
+    "heroId": "270",
+    "awakened": true,
+    "id": "2701",
+    "name": "毒针",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-7e5e14b68f89543ac0db0f5091bbb6175383a079565c92392dad86999173c3b9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "跳至敌方目标面前攻击，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "270",
+    "awakened": true,
+    "id": "2702",
+    "name": "蜘蛛印记",
+    "type": "被动",
+    "icon": "/assets/skills/capture-0cb87694e9a5b55b2d6cbe5ee6360a8839ff6e5883b82d883c15a2374fd1a6d0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2702:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2702:1": {
+        "description": "施放鬼火技能时，受到络新妇攻击100%间接伤害，并且降低20点速度，持续1回合。",
+        "name": "蛛印",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击时，60%基础概率为目标附加蛛印，持续2回合。"
+  },
+  {
+    "heroId": "270",
+    "awakened": true,
+    "id": "2703",
+    "name": "噬心食髓",
+    "type": "主动",
+    "icon": "/assets/skills/capture-3900b7b6300746a24b857f8832cc69812db14d3b53dffbca49c1c9cbea340738.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至76%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至80%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:108:1"
+        ],
+        "upgrade": "伤害增加至83%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:108:1",
+          "buff:2703:1",
+          "tips:5:1"
+        ],
+        "upgrade": "对未被眩晕的目标附加噬心毒液，回合后造成攻击136%间接伤害，持续1回合。若其速度属性低于络新妇，每1点速度差，提升1%间接伤害，最高提升50%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:108:1": {
+        "description": "无法被驱散，无法动作。",
+        "name": "眩晕",
+        "references": []
+      },
+      "buff:2703:1": {
+        "description": "回合后，受到络新妇攻击136%间接伤害。",
+        "name": "噬心毒液",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "释放蜘蛛群攻击敌方全体，造成攻击72%伤害，并有15%基础概率使其眩晕1回合。\n若其速度属性低于络新妇，每3点速度差，提升1%基础概率。"
+  }
+]

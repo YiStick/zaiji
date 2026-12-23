@@ -1,0 +1,148 @@
+[
+  {
+    "heroId": "585",
+    "awakened": false,
+    "id": "5852",
+    "name": "花吻烈魂",
+    "type": "主动",
+    "icon": "/assets/skills/game-9fe96891009432c310e033b9b4a01afc43a7718257d5586b6fa9d51728325fb8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5852:1",
+          "tips:21:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5852:1",
+          "tips:21:1"
+        ],
+        "upgrade": "伤害分担比例提升至45%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5852:1",
+          "tips:21:1"
+        ],
+        "upgrade": "血色之花免疫致命伤害时，携带者额外获得等同于荒骷髅失去生命总量的平氏铁壁"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5852:1",
+          "tips:21:1"
+        ],
+        "upgrade": "伤害分担比例提升至50%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5852:1",
+          "tips:21:1"
+        ],
+        "upgrade": "血色之花携带者回合结束时，荒骷髅立即进入时之隙（荒骷髅每个回合开始前至多触发1次）"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5852:1": {
+        "description": "自身外友方携带者受到伤害时，荒骷髅以失去生命的形式分担伤害的40%，携带者免疫首次受到的致命伤害。",
+        "name": "血色之花",
+        "references": []
+      },
+      "tips:21:1": {
+        "description": "区别于受到伤害，失去生命不会暴击，无法被护盾吸收，不触发受到伤害相关效果。",
+        "name": "失去",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。荒骷髅于战场上点燃花海，战斗开始时，使攻击最高的友方式神获得血色之花。荒骷髅失去生命时，不会阵亡。\n【施放】转移血色之花至友方非召唤物目标。"
+  },
+  {
+    "heroId": "585",
+    "awakened": false,
+    "id": "5853",
+    "name": "黄泉战旗",
+    "type": "主动",
+    "icon": "/assets/skills/game-18601908926c81c4da29ee4c499dfc0260f4f3f69c5965f1600bf2feeeb783d7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:21:1",
+          "tips:18:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:21:1",
+          "tips:18:1"
+        ],
+        "upgrade": "第二次伤害提升至已损失生命的25%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:21:1",
+          "tips:18:1"
+        ],
+        "upgrade": "在时之隙施放，鬼火消耗减少2点"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:21:1",
+          "tips:18:1"
+        ],
+        "upgrade": "第二次伤害提升至已损失生命的30%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:21:1",
+          "tips:18:1"
+        ],
+        "upgrade": "敌方式神阵亡时，自身最大生命值提升基础值的35%并恢复等量生命"
+      }
+    ],
+    "effects": {
+      "tips:21:1": {
+        "description": "区别于受到伤害，失去生命不会暴击，无法被护盾吸收，不触发受到伤害相关效果。",
+        "name": "失去",
+        "references": []
+      },
+      "tips:18:1": {
+        "description": "伤害类型的一种，无视防御，不会暴击。",
+        "name": "真实伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "荒骷髅立起战旗，舍命一击，失去30%最大生命并攻击目标2次，依次造成自身已损失生命8%、20%的真实伤害（两次伤害均不超过自身初始攻击的1200%）。"
+  }
+]

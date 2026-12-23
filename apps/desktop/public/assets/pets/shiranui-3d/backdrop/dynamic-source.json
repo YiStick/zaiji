@@ -1,0 +1,102 @@
+{
+  "waterFlow": {
+    "file": "water-flow.glb",
+    "vertices": 178,
+    "triangles": 290,
+    "sha256": "60ad3f1d36b2e5f118ec38b49cc27f11dc79f89725155a68a8c86e2a47ea56d4"
+  },
+  "resources": [
+    {
+      "path": "fx/s1_buzhihuo/book2_5.sfx",
+      "archive": "base/fx.idx",
+      "index": 25299,
+      "md5": "2cf81ae44285758921f1557c9b212ee5"
+    },
+    {
+      "path": "fx/model/show/buzhihuo/sk_yueliang03.gim",
+      "archive": "base/fx_model.idx",
+      "index": 32445,
+      "md5": "0a5fafbc986f3be7b650c02641acfb0e"
+    },
+    {
+      "path": "fx/model/show/buzhihuo/sk_yueliang03.mtg",
+      "archive": "base/fx_model.idx",
+      "index": 47227,
+      "md5": "431f1a4b316d519588cdc6c69421390d"
+    },
+    {
+      "path": "fx/texture/noise/sk_mask002_1.png",
+      "archive": "base/fx_texture.idx",
+      "index": 30132,
+      "md5": "17e693bfaf79fd1f7b522a641bdda415",
+      "file": "flow-mask.png",
+      "width": 128,
+      "height": 128,
+      "sha256": "e9470b5a7e8ba55a3cc2deff92ca3d3716b678c969ec60ce2714ece2e8691eff"
+    },
+    {
+      "path": "fx/texture/noise/noise_11_b.png",
+      "archive": "base/fx_texture.idx",
+      "index": 39771,
+      "md5": "6e7aa8681e2dfeaa51b6d372914ba84b",
+      "file": "flow-noise-a.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "828fc6d0345962144589cb11bfde9288ffb7285f5f777b7c634a66e6eb63d90c"
+    },
+    {
+      "path": "fx/texture/noise/sk_noise_01.tga",
+      "archive": "base/fx_texture.idx",
+      "index": 39357,
+      "md5": "4fdbba9a6f245372467d27a7b50c52fa",
+      "file": "flow-noise-b.png",
+      "width": 128,
+      "height": 128,
+      "sha256": "7e6a17d3f63bd158150cbe6a2c6f92c18af5d079f379263793ff424dc1750e72"
+    },
+    {
+      "path": "shader/turbulence_model.fx",
+      "archive": "base/shader.idx",
+      "index": 5587,
+      "md5": "e1b9231b65c8a379c7f99033e487d307"
+    },
+    {
+      "path": "fx/model/show/buzhihuo/sk_yueliang02.mesh",
+      "archive": "base/fx_model.idx",
+      "index": 31093,
+      "md5": "8b629d0eab798846131d89169cea7e53"
+    },
+    {
+      "path": "fx/texture/show/trail/trail_sk_11.png",
+      "archive": "base/fx_texture.idx",
+      "index": 31782,
+      "md5": "06e87dbfa7043759f3cbd194b31428e7",
+      "file": "light-streak.png",
+      "width": 128,
+      "height": 128,
+      "sha256": "8fac4f13e1e6a0a99dc6987141703eb255716e923317a372204fd25c345f26be"
+    },
+    {
+      "path": "fx/s1_buzhihuo/book2_1.sfx",
+      "archive": "base/fx.idx",
+      "index": 10828,
+      "md5": "af4ffd4f4598448b7e3b566921ac29fe"
+    },
+    {
+      "path": "fx/texture/show/object/buzhihuo_deng_r.spr",
+      "archive": "base/fx_texture.idx",
+      "index": 24444,
+      "md5": "aca1a5f9267964c52ccd376f877b323b"
+    },
+    {
+      "path": "fx/texture/show/object/buzhihuo_deng_r.png",
+      "archive": "base/fx_texture.idx",
+      "index": 36515,
+      "md5": "3287ee8a3ffbcb91f9fafba986ef179e",
+      "file": "lantern-sprites.png",
+      "width": 128,
+      "height": 128,
+      "sha256": "192155371186c8eb693b9992e89001a971be016e4ecb3d60582deb5ea22ed524"
+    }
+  ]
+}

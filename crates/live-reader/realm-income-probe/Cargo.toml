@@ -1,0 +1,14 @@
+# 寄养未领取收益的独立维护探针；复用读取器 target，不分发到客户端。
+[package]
+name = "zaiji-realm-income-probe"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/YiStick/zaiji"
+
+[lib]
+name = "zaiji_realm_income_probe_v5"
+crate-type = ["cdylib"]
+
+[dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_LibraryLoader"] }

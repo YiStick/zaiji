@@ -1,0 +1,110 @@
+/* Design System 2.0 客户端全局外壳与结构绑定样式（纯 --z-* 令牌、零裸色值、零 !important）。 */
+@layer styles {
+  :root.zaiji-root:not([data-window]) body {
+    background-color: var(--z-bg-canvas);
+    background-image: var(--z-bg-aura);
+    color: var(--z-text-1);
+    font-family: var(--z-font-sans);
+  }
+
+  .zaiji-root .main-area {
+    background-color: var(--z-bg-canvas);
+    background-image: var(--z-bg-aura);
+    color: var(--z-text-1);
+  }
+
+  .zaiji-root .app-topbar {
+    z-index: var(--z-idx-sticky);
+    background: var(--z-glass-bg-topbar);
+    backdrop-filter: var(--z-glass-filter-topbar);
+    border-bottom: 1px solid var(--z-border-subtle);
+    color: var(--z-text-1);
+  }
+
+  .zaiji-root .app-shell {
+    --sidebar-width: 216px;
+  }
+
+  .zaiji-root .z-sidebar-shell {
+    flex: 0 0 var(--sidebar-width);
+    width: var(--sidebar-width);
+    z-index: var(--z-idx-sidebar);
+    background: var(--z-bg-shell);
+    border-right: 1px solid var(--z-border-subtle);
+    color: var(--z-text-1);
+  }
+
+  @media (max-width: 1180px) {
+    .zaiji-root .app-shell {
+      --sidebar-width: 176px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .zaiji-root .app-shell {
+      --sidebar-width: 68px;
+    }
+
+    .zaiji-root .z-sidebar-shell .brand,
+    .zaiji-root .z-sidebar-shell .sidebar-footer {
+      justify-content: center;
+      padding-inline: 8px;
+    }
+
+    .zaiji-root .z-sidebar-shell .brand-copy,
+    .zaiji-root .z-sidebar-shell .sidebar-footer-copy {
+      display: none;
+    }
+  }
+
+  .zaiji-root .app-shell[data-sidebar-collapsed='true'] {
+    --sidebar-width: 68px;
+  }
+
+  .zaiji-root .z-sidebar-shell[data-collapsed='true'] {
+    flex-basis: 68px;
+    width: 68px;
+  }
+
+  .zaiji-root .z-sidebar-shell[data-collapsed='true'] .brand-copy,
+  .zaiji-root .z-sidebar-shell[data-collapsed='true'] .sidebar-footer-copy {
+    display: none;
+  }
+
+  .zaiji-root .z-sidebar-shell[data-collapsed='true'] .brand,
+  .zaiji-root .z-sidebar-shell[data-collapsed='true'] .sidebar-footer {
+    justify-content: center;
+    padding-inline: 8px;
+  }
+
+  .zaiji-root .panel {
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+  }
+
+  .app-shell .primary {
+    background: var(--z-brand-btn-bg);
+    border-color: var(--z-brand-primary);
+    color: var(--z-text-on-brand);
+  }
+
+  .app-shell .fragment-filter.active {
+    background: var(--z-brand-soft-bg);
+    border-color: var(--z-brand-soft-border);
+    color: var(--z-brand-primary);
+  }
+
+  .app-shell th {
+    background: var(--z-bg-recessed);
+    color: var(--z-text-1);
+    border-color: var(--z-border-subtle);
+  }
+
+  .app-shell td {
+    color: var(--z-text-1);
+    border-color: var(--z-border-subtle);
+  }
+}

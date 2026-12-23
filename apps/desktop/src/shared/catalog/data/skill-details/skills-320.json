@@ -1,0 +1,137 @@
+[
+  {
+    "heroId": "367",
+    "awakened": true,
+    "id": "3673",
+    "name": "绘梦浮生",
+    "type": "主动",
+    "icon": "/assets/skills/game-26f26e59b78c816380006ac57a3cb282c1e34a99e57417cc46b6e55995973134.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:15:1",
+          "tips:3673:1",
+          "buff:3674:1",
+          "skill:3674:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:15:1",
+          "tips:3673:1",
+          "buff:3674:1",
+          "skill:3674:1"
+        ],
+        "upgrade": "『浮生画影』伤害传导比例提升至15%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:15:1",
+          "tips:3673:1",
+          "buff:3674:1",
+          "skill:3674:1"
+        ],
+        "upgrade": "『浮生画影』存在时，全体友方造成的群体伤害提升10%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:15:1",
+          "tips:3673:1",
+          "buff:3674:1",
+          "skill:3674:1"
+        ],
+        "upgrade": "『浮生画影』伤害传导比例提升至20%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:15:1",
+          "tips:3673:1",
+          "buff:3674:1",
+          "skill:3674:1"
+        ],
+        "upgrade": "『浮生画影』存在时，全体友方造成的群体伤害提升增至20%"
+      }
+    ],
+    "effects": {
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:3673:1": {
+        "description": "免疫伤害、负面状态和控制效果，无法行动，造成的单次伤害不超过绘世花鸟卷生命上限的1200%。",
+        "name": "浮生画影",
+        "references": []
+      },
+      "buff:3674:1": {
+        "description": "每当有其他敌方目标受到非传导伤害时，『浮生画影』会对目标造成此伤害10%的传导伤害。",
+        "name": "逐墨",
+        "references": []
+      },
+      "official-skill:0:3674": {
+        "name": "繁花坠露",
+        "description": "对自身以外的非召唤物友方目标施放，为其治疗8%生命上限的生命，且会额外弹射2次，\n优先治疗生命比例最低的友方；治疗暴击时『浮生画影』会对处于自身施加逐墨印记的敌方目标造成治疗量20%的传导伤害，当目标为怪物时造成治疗量100%的传导伤害。",
+        "upgrades": {
+          "2": "治疗量增至生命上限的10%",
+          "3": "弹射次数增至3",
+          "4": "治疗量增至生命上限的12%",
+          "5": "弹射次数增至4"
+        }
+      }
+    },
+    "baseDescription": "召唤维持4回合的浮生画影将敌方场地卷入画境中并选择一个非召唤物敌方目标施加逐墨。\n当『浮生画影』存在时替换为『繁花坠露』，等级随『绘梦浮生』强化。"
+  },
+  {
+    "heroId": "368",
+    "awakened": false,
+    "id": "3681",
+    "name": "融芯化火",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-a5f32bfa7db39fae1fc1457a36689af42ed97d2a395a42484a8f3185d3e13d44.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "捏塑出炽热的糖龙攻击敌方目标，造成攻击100%伤害。"
+  }
+]

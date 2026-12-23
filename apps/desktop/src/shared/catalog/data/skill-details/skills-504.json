@@ -1,0 +1,169 @@
+[
+  {
+    "heroId": "604",
+    "awakened": true,
+    "id": "6043",
+    "name": "狐影戏法",
+    "type": "主动",
+    "icon": "/assets/skills/game-57a95dd66dd2b0a05aa0aa7cda83623857a2ce0ea264058200c0bdc2b913a8d8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "狐影伤害分别提升至275%和24%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "造成伤害不触发敌方的御魂和被动"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "狐影伤害分别提升至300%和30%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:6042:1"
+        ],
+        "upgrade": "若存在运势骰子施放技能鬼火消耗减少1点"
+      }
+    ],
+    "effects": {
+      "buff:6042:1": {
+        "description": "交换除速度外的所有属性，交换获得的属性不超过自身初始属性的350%。自身不会受此效果影响。被附加此效果的目标行动前，友方全体恢复等同于不相狐禅初始攻击98%的生命值；行动后，敌方全体失去等同于不相狐禅初始攻击78%的生命值（该效果至下次不相狐禅行动前至多触发3次）。",
+        "name": "运势骰子",
+        "references": []
+      }
+    },
+    "baseDescription": "狐影断运，命定吉凶。召出法阵攻击全体1次，然后指挥狐影攻击指定敌方目标1次（若被法阵击败则转移对生命最低的目标施放）。施放时若攻击的600%高于生命，则分别造成攻击100%和265%的伤害，否则分别造成生命上限10%和21%的伤害（造成的伤害不超过初始攻击的1600%）。"
+  },
+  {
+    "heroId": "605",
+    "awakened": false,
+    "id": "6051",
+    "name": "扬音",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-8f3617df347326176745b785e57f75c7fbe783c3bf41161475ade8c6ae9e43d4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "洛天依一展歌喉，对敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "605",
+    "awakened": false,
+    "id": "6052",
+    "name": "我心共鸣",
+    "type": "被动",
+    "icon": "/assets/skills/wiki-3ac283eedcf0835ca9ca90ebc532dcfeba40751c03eec2e6a62cd6bf10eb0e6d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6051:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6051:1"
+        ],
+        "upgrade": "共鸣恢复生命值提升至10%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6051:1"
+        ],
+        "upgrade": "共鸣恢复生命值提升至12%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6051:1"
+        ],
+        "upgrade": "共鸣恢复生命值提升至15%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6051:1"
+        ],
+        "upgrade": "全体友方提升30%暴击伤害"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:6051:1": {
+        "description": "上限5层。任意非召唤物友方受到超过最大生命10%的伤害时，失去1层，为其恢复洛天依生命上限8%的生命（每个友方每回合至多受到1次共鸣）。",
+        "name": "共鸣",
+        "references": [
+          "tips:20:1"
+        ]
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      }
+    },
+    "baseDescription": "快和洛天依一起歌唱~\n唯一效果。歌声起，战斗和回合开始时，获得5层共鸣。"
+  }
+]

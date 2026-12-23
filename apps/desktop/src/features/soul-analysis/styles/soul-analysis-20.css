@@ -1,0 +1,37 @@
+/* 御魂分析页 Design System 2.0 语义令牌样式（KPI 卡片、六维/十一维雷达与抽屉表面）。 */
+@layer features {
+  .soul-analysis-page .sa-panel,
+  .soul-analysis-page .sa-kpi-card {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    padding: var(--z-pad-card);
+    color: var(--z-text-1);
+  }
+
+  .soul-analysis-page .sa-subcard,
+  .soul-analysis-page .sa-kpi-mini {
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+    color: var(--z-text-1);
+  }
+
+  .soul-analysis-page .sa-underline-tray {
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+  }
+
+  .soul-analysis-page .sa-underline-tab.is-active {
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+    box-shadow: inset 0 -2px 0 var(--z-brand-primary);
+  }
+
+  .soul-analysis-page .sa-num {
+    font-family: var(--z-font-numeric);
+    font-variant-numeric: tabular-nums;
+  }
+}

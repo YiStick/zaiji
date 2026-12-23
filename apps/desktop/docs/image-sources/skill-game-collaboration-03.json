@@ -1,0 +1,167 @@
+[
+  {
+    "heroId": "294",
+    "skillId": "2941",
+    "skillName": "弥弥切丸",
+    "page": "https://www.dailiantong.com/news/content_266652.html",
+    "imageSource": "https://images.kinginfo.com/uploads/20240115/img_65a4a3884ba2331.png",
+    "sha256": "7ed8ee594e59a146e1648b182a9246cf3da9ef00d6074a8bde76379e410917ce",
+    "local": "/assets/skills/game-7ed8ee594e59a146e1648b182a9246cf3da9ef00d6074a8bde76379e410917ce.png",
+    "indexHash": "d9a16e4d2528af3545d25dc8f1348fa7",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "294",
+    "skillId": "2942",
+    "skillName": "镜花水月",
+    "page": "https://www.dailiantong.com/news/content_266652.html",
+    "imageSource": "https://images.kinginfo.com/uploads/20240115/img_65a4a38852cc232.png",
+    "sha256": "a84c8ff504c493d19bea55a9f876d505706e0910d1440cefd599f0f2c8c2b7e8",
+    "local": "/assets/skills/game-a84c8ff504c493d19bea55a9f876d505706e0910d1440cefd599f0f2c8c2b7e8.png",
+    "indexHash": "db2de346d255bfb954d13b2a2e2ea93f",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "294",
+    "skillId": "2943",
+    "skillName": "百鬼夜行",
+    "page": "https://www.dailiantong.com/news/content_266652.html",
+    "imageSource": "https://images.kinginfo.com/uploads/20240115/img_65a4a3885ad8b33.png",
+    "sha256": "f88736c0e234d2baaa0d828d19cfccc33c5f8430a9efdb93de36a45c26b20d74",
+    "local": "/assets/skills/game-f88736c0e234d2baaa0d828d19cfccc33c5f8430a9efdb93de36a45c26b20d74.png",
+    "indexHash": "597ed3adf82c662903bec2ede802c160",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "308",
+    "skillId": "3081",
+    "skillName": "锤击",
+    "page": "https://www.dailiantong.com/news/content_265234.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240110/3/19/a7a55776a473c2b44250a6750fad6115.jpg",
+    "sha256": "7b95b9df37e7553177f00b810a60c27a8cb2c2b302b39eb1d02b7e2341dd8cfa",
+    "local": "/assets/skills/game-7b95b9df37e7553177f00b810a60c27a8cb2c2b302b39eb1d02b7e2341dd8cfa.png",
+    "indexHash": "b4411e8d76316785cc8c919fef11c6ce",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "308",
+    "skillId": "3082",
+    "skillName": "掌控",
+    "page": "https://www.dailiantong.com/news/content_265234.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240110/11/27/0dd6865689b3a51d8fe507790ab8aee0.jpg",
+    "sha256": "df1cd59f40b9039b351190f8b1e3fd7a48987325b40b8e57463eddb730faac7f",
+    "local": "/assets/skills/game-df1cd59f40b9039b351190f8b1e3fd7a48987325b40b8e57463eddb730faac7f.png",
+    "indexHash": "d98de476c689b151edaf83bcdc0dd6ec",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "308",
+    "skillId": "3083",
+    "skillName": "地狱之鬼",
+    "page": "https://www.dailiantong.com/news/content_265234.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240110/3/19/0128cd49ab442ff8387eaa44ff870277.jpg",
+    "sha256": "6291f4a185ca100ad8e4795e45d2225c0967415fc9bd8c9cfff12ab5f39d1c8c",
+    "local": "/assets/skills/game-6291f4a185ca100ad8e4795e45d2225c0967415fc9bd8c9cfff12ab5f39d1c8c.png",
+    "indexHash": "53e52c2fab6359655e3e05790f1dd225",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "337",
+    "skillId": "3373",
+    "skillName": "月牙天冲",
+    "page": "https://shouyou.3dmgame.com/gl/488582.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0105/1704447416315.png",
+    "sha256": "247b23cefd63c469c7fc6b14aececcb0b88a3720010a4ff2bbec65802de87eb3",
+    "local": "/assets/skills/game-247b23cefd63c469c7fc6b14aececcb0b88a3720010a4ff2bbec65802de87eb3.png",
+    "indexHash": "3865bb0c9cd08e35874be3fed8d72b3c",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "359",
+    "skillId": "3591",
+    "skillName": "壹之型·水面斩击",
+    "page": "https://shouyou.3dmgame.com/gl/490686.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0123/1705994490335.jpg",
+    "sha256": "3bb2b37a86f15f99767df3bfb21b05ffbd28ac9d7cce59d54e3e6d97e34f578f",
+    "local": "/assets/skills/game-3bb2b37a86f15f99767df3bfb21b05ffbd28ac9d7cce59d54e3e6d97e34f578f.png",
+    "indexHash": "319921fcee77798d1e68aa1762ccb61c",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "359",
+    "skillId": "3593",
+    "skillName": "叁之型·流流舞",
+    "page": "https://shouyou.3dmgame.com/gl/490686.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0123/1705994490955.jpg",
+    "sha256": "120db8648daf7b6c68c42a12d444388fca02ee9cd7fe89971304b1f78fccc856",
+    "local": "/assets/skills/game-120db8648daf7b6c68c42a12d444388fca02ee9cd7fe89971304b1f78fccc856.png",
+    "indexHash": "a995c30ff530e56b80208f2a02f72443",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "359",
+    "skillId": "35910",
+    "skillName": "拾之型·生生流转",
+    "page": "https://shouyou.3dmgame.com/gl/490686.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0123/1705994490336.jpg",
+    "sha256": "8bd583ce3ebed30cd3dab3022ecbf50f557cf0ee7172554c217d899a772d3983",
+    "local": "/assets/skills/game-8bd583ce3ebed30cd3dab3022ecbf50f557cf0ee7172554c217d899a772d3983.png",
+    "indexHash": "605736e633f2c01175db7577c0e2ec98",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "360",
+    "skillId": "3601",
+    "skillName": "腿踢",
+    "page": "https://www.dailiantong.com/news/content_268738.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240123/9/25/652a9a7e5bc494141f0771a9650a22d6.jpg",
+    "sha256": "564917691ce6b29e73f5533af726f46d62578f970e92ee6ee05204ce4ba6287b",
+    "local": "/assets/skills/game-564917691ce6b29e73f5533af726f46d62578f970e92ee6ee05204ce4ba6287b.png",
+    "indexHash": "ec1c355cc7c915a1d23b2df02ebdca80",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "360",
+    "skillId": "3602",
+    "skillName": "血鬼术·爆血",
+    "page": "用户提供的阴阳师游戏截图（2026-10-30）",
+    "sha256": "b0d0d292798666de627661bbbcfc5c31755d9d08882404a995fcfa18d99e9c64",
+    "local": "/assets/skills/game-b0d0d292798666de627661bbbcfc5c31755d9d08882404a995fcfa18d99e9c64.png",
+    "indexHash": "294f8d7f699abb10f10020e083a460a0",
+    "package": "icon2.wpk",
+    "screenshot": "evidence/nezuko-skills.png"
+  },
+  {
+    "heroId": "360",
+    "skillId": "3603",
+    "skillName": "鬼化",
+    "page": "用户提供的阴阳师游戏截图（2026-10-30）",
+    "sha256": "8c311e5d2e5fe87533653394401a60401982e7c1f51c7dbcb60fee2463a1058a",
+    "local": "/assets/skills/game-8c311e5d2e5fe87533653394401a60401982e7c1f51c7dbcb60fee2463a1058a.png",
+    "indexHash": "57806667d00342202af4fc01d58889cf",
+    "package": "icon2.wpk",
+    "screenshot": "evidence/nezuko-skills.png"
+  },
+  {
+    "heroId": "373",
+    "skillId": "3731",
+    "skillName": "赤子",
+    "page": "https://shouyou.3dmgame.com/gl/490543.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0122/1705913746173.jpg",
+    "sha256": "f1e49a75ece3d7fd0c9993a9fdeec0fd46592597fd1f3cc8a7a02bc353ccb2eb",
+    "local": "/assets/skills/game-f1e49a75ece3d7fd0c9993a9fdeec0fd46592597fd1f3cc8a7a02bc353ccb2eb.png",
+    "indexHash": "e2361d1839c04573405f34d90311ae9b",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "373",
+    "skillId": "3732",
+    "skillName": "夜之邀约",
+    "page": "https://shouyou.3dmgame.com/gl/490543.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0122/1705913746413.jpg",
+    "sha256": "6c5565a4cbc09c75bf79df03d3b420a263d4098ce57a96926c56f3fbbaef5d50",
+    "local": "/assets/skills/game-6c5565a4cbc09c75bf79df03d3b420a263d4098ce57a96926c56f3fbbaef5d50.png",
+    "indexHash": "c98c04b9b3baaf517ecea011ac1103cc",
+    "package": "icon2.wpk"
+  }
+]

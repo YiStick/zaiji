@@ -1,0 +1,113 @@
+/* 账号选择器与弹出列表，使用主题控件色并保留键盘焦点。 */
+@layer base {
+  .account-switcher {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    color: var(--z-text-2);
+    font-size: 11px;
+  }
+  .choice-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 230px;
+    max-width: 100%;
+    min-width: 140px;
+    padding: 8px 10px;
+    border: 1px solid var(--z-border-input);
+    border-radius: 7px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    text-align: left;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .choice-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .choice-label > span:last-child {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .choice-icon {
+    display: block;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .choice-trigger:hover,
+  .choice-trigger[aria-expanded='true'] {
+    background: var(--z-bg-hover);
+    border-color: var(--z-brand-accent);
+  }
+  .choice-trigger:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  .choice-chevron {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+  }
+  .choice-chevron::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid var(--z-brand-primary);
+    border-bottom: 1.5px solid var(--z-brand-primary);
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .choice-menu {
+    position: fixed;
+    z-index: var(--z-idx-sticky);
+    overflow-y: auto;
+    padding: 5px;
+    border: 1px solid var(--z-border-input);
+    border-radius: 9px;
+    background: var(--z-bg-surface);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--z-brand-primary) 18%, transparent);
+    color: var(--z-text-1);
+    font-size: 12px;
+  }
+  .choice-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    padding: 9px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .choice-option[data-active='true'] {
+    background: var(--z-bg-hover);
+  }
+  .choice-option[aria-selected='true'] {
+    color: var(--z-brand-primary);
+    background: var(--z-brand-soft-bg);
+    font-weight: 600;
+  }
+  .choice-option[aria-selected='true'][data-active='true'] {
+    background: var(--z-bg-hover);
+  }
+  @media (max-width: 950px) {
+    .account-switcher {
+      width: 100%;
+    }
+    .choice-trigger {
+      width: 100%;
+    }
+  }
+}

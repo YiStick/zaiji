@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "390",
+    "awakened": true,
+    "id": "3902",
+    "name": "星罗云布",
+    "type": "主动",
+    "icon": "/assets/skills/game-b52705f4b9b01dfe1f6b8a8d77f93b2ff61e6dbf7c1b3087736f3a0ef1309939.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3903:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3903:1"
+        ],
+        "upgrade": "幻境中触发星爆使下次星爆伤害提升25%，最多提升至75%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3903:1"
+        ],
+        "upgrade": "幻境中自身受到的伤害降低40%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3903:1"
+        ],
+        "upgrade": "先机：施放「星罗云布」"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3903:1"
+        ],
+        "upgrade": "星爆不触发敌方被动"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3903:1": {
+        "description": "上限6层。回合开始时，若自身处于控制状态且星辰之力不小于3层时，消耗3层解除或驱散所有控制效果。",
+        "name": "星辰之力",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n创造命运星河幻境，在幻境中敌方目标回合开始时进行预言判定，若非阴阳师的敌方不消耗鬼火，则触发星爆，对敌方全体造成攻击72%的间接伤害，并恢复自身生命上限8%的生命；友方受到的普通攻击伤害降低20%。每次触发星爆时荒获得1层星辰之力，触发6次星爆后幻境结束。幻境结束时神启荒增加30%的行动条。"
+  },
+  {
+    "heroId": "390",
+    "awakened": true,
+    "id": "3903",
+    "name": "星流霆击",
+    "type": "主动",
+    "icon": "/assets/skills/game-ccd5e1a68220b845ebaf128f0f26e0858cd44f83439e05c32cf0e85a8fa964ac.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3903:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3903:1"
+        ],
+        "upgrade": "伤害增加至139%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3903:1"
+        ],
+        "upgrade": "额外伤害增加至68%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3903:1"
+        ],
+        "upgrade": "在「命运星河」幻境中施放该技能时增加3次幻境的触发次数，触发次数不超过6次"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3903:1"
+        ],
+        "upgrade": "额外伤害无视御魂效果"
+      }
+    ],
+    "effects": {
+      "buff:3903:1": {
+        "description": "上限6层。回合开始时，若自身处于控制状态且星辰之力不小于3层时，消耗3层解除或驱散所有控制效果。",
+        "name": "星辰之力",
+        "references": []
+      }
+    },
+    "baseDescription": "操纵星体释放星云黑洞，对敌方全体造成攻击127%伤害，每有1层星辰之力额外对敌方全体造成1次攻击56%伤害，并消耗所有星辰之力。"
+  },
+  {
+    "heroId": "391",
+    "awakened": false,
+    "id": "3911",
+    "name": "御香引",
+    "type": "普攻",
+    "icon": "/assets/skills/game-b90ed33655cb01e4a279fa90f390022703e937c5ab1e2a3e0f65917a0c26eabb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "香气化刃击中敌方而后消散，造成攻击100%伤害。"
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "316",
+    "awakened": true,
+    "id": "3162",
+    "name": "守护誓约",
+    "type": "被动",
+    "icon": "/assets/skills/game-00249b96caafe62314801f5a8e9aada6bacb1e8cdf378508c8492234b9631858.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3162:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3162:1"
+        ],
+        "upgrade": "狐影·守吸收效果增至30%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3162:1"
+        ],
+        "upgrade": "狐影·守被击破时，若白藏主未受到控制，则反击伤害来源，造成生命上限10%伤害，并有100%基础概率使其降低30%暴击，持续1回合（该效果不可叠加）；多个狐影·守同时被击破时，伤害不累加"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3162:1"
+        ],
+        "upgrade": "狐影·守吸收效果增至40%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3162:1"
+        ],
+        "upgrade": "自身永久提升60点速度、60%效果抵抗，每个友方拥有的狐影·守，使此效果降低10点速度和10%效果抵抗"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3162:1": {
+        "description": "受到伤害时，吸收其中的20%，吸收总量等同白藏主生命上限10%。",
+        "name": "狐影·守",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n回合结束后，使其他友方获得狐影·守，维持至下个回合开始。"
+  },
+  {
+    "heroId": "316",
+    "awakened": true,
+    "id": "3163",
+    "name": "梦山狐影",
+    "type": "主动",
+    "icon": "/assets/skills/game-61381a39c81a78e93125f767bdbccf6c5a4900020aeac5485b21866f1d789b4c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:5:1",
+          "tips:27:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:5:1",
+          "tips:27:1"
+        ],
+        "upgrade": "伤害降低增至40%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:5:1",
+          "tips:27:1"
+        ],
+        "upgrade": "伤害降低增至45%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:5:1",
+          "tips:27:1"
+        ],
+        "upgrade": "伤害降低增至50%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:5:1",
+          "tips:27:1"
+        ],
+        "upgrade": "存在时间增至2回合"
+      }
+    ],
+    "effects": {
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      },
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      }
+    },
+    "baseDescription": "开启存在1回合的狐影结界，任何友方受到单体伤害和间接伤害时，使该次伤害降低35%。\n在每个回合（不论敌我）开始时，选定生命比例最低的友方目标，若自身处于可行动状态，则可在该回合内代替该友方承受所有伤害。"
+  }
+]

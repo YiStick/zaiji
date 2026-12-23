@@ -1,0 +1,130 @@
+[
+  {
+    "heroId": "565",
+    "awakened": true,
+    "id": "5652",
+    "name": "福运积存",
+    "type": "被动",
+    "icon": "/assets/skills/game-f56e83ae09a97dab33237adba898b6c3cc0b75a8e798beeade339d67ac67462b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5652:1",
+          "skill:56521:1",
+          "skill:56522:1",
+          "skill:56523:1",
+          "skill:56524:1",
+          "skill:56525:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5652:1",
+          "skill:56521:1",
+          "skill:56522:1",
+          "skill:56523:1",
+          "skill:56524:1",
+          "skill:56525:1"
+        ],
+        "upgrade": "自身初始效果抵抗高于50%时，『大吉达摩』效果优先触发；否则『招福达摩』效果优先触发"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5652:1",
+          "skill:56521:1",
+          "skill:56522:1",
+          "skill:56523:1",
+          "skill:56524:1",
+          "skill:56525:1"
+        ],
+        "upgrade": "『童趣扭蛋』解锁稀有效果：『御行达摩』"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5652:1",
+          "skill:56521:1",
+          "skill:56522:1",
+          "skill:56523:1",
+          "skill:56524:1",
+          "skill:56525:1"
+        ],
+        "upgrade": "『童趣扭蛋』解锁超稀有效果：『福运达摩』"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5652:1",
+          "skill:56521:1",
+          "skill:56522:1",
+          "skill:56523:1",
+          "skill:56524:1",
+          "skill:56525:1"
+        ],
+        "upgrade": "福运到达上限时施放『童趣扭蛋』将必定获得『福运达摩』"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5652:1": {
+        "description": "上限75层。每获得15层福运，若自身未处于控制效果或放逐，立即施放『童趣扭蛋』：随机获得1种未触发过的基础效果。到达上限后施放『童趣扭蛋』将清空层数。",
+        "name": "福运",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:107:1": {
+        "description": "无法被驱散，无法动作，式神被动技能失效。",
+        "name": "变形",
+        "references": []
+      },
+      "official-skill:0:56521": {
+        "name": "童趣扭蛋·招福达摩",
+        "description": "基础效果。提升全体友方目标30%减伤，持续2回合。",
+        "upgrades": {}
+      },
+      "official-skill:1:56522": {
+        "name": "童趣扭蛋·奉为达摩",
+        "description": "基础效果。提升全体友方目标15%伤害与减伤，持续2回合。",
+        "upgrades": {}
+      },
+      "official-skill:2:56523": {
+        "name": "童趣扭蛋·大吉达摩",
+        "description": "基础效果。为全体友方目标提升自身60%初始效果抵抗，持续2回合，期间友方触发效果抵抗时提升30%行动条（限1次）。",
+        "upgrades": {}
+      },
+      "official-skill:3:56524": {
+        "name": "童趣扭蛋·御行达摩",
+        "description": "稀有效果，出现概率9%。立即获得全部基础效果且额外提升全体友方30%伤害，持续2回合。",
+        "upgrades": {}
+      },
+      "official-skill:4:56525": {
+        "name": "童趣扭蛋·福运达摩",
+        "description": "超稀有效果，出现概率1%。立即获得稀有效果并额外有100%基础概率使全体敌方目标变形2回合。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果。\n今天的扭蛋运势如何呢？其他友方目标每消耗1点鬼火，自身获得1层福运。"
+  }
+]

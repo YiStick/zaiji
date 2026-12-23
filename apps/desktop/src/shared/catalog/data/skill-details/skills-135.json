@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "280",
+    "awakened": true,
+    "id": "2803",
+    "name": "龙首之玉",
+    "type": "主动",
+    "icon": "/assets/skills/game-1b5c13bdd14e0dc9d306596e1314b40f1e74989c732a9a3644598d67a113ad3a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升防御效果增至20%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升效果抵抗效果增至15%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升防御效果增至25%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升效果抵抗效果增至20%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "创造存在2回合的幻境，使友方全体提升15%防御、10%效果抵抗，且在回合开始前有67%概率获得1点鬼火。\n幻境中，施放技能所需鬼火不足时，仍可消耗剩余全部鬼火施放；每次触发该效果，辉夜姬牺牲消耗鬼火数差值×5%当前生命，并使幻境的持续时间减少1回合。\n幻境中施放龙首之玉消耗鬼火减少1点。"
+  },
+  {
+    "heroId": "281",
+    "awakened": false,
+    "id": "2811",
+    "name": "蹂躏",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-b75b0db28af9079ae888c1b8b8e3126a6eeebde63ecbcb6dbdc3af13e43d3285.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "将烟雾小鬼踢向敌方目标，烟雾小鬼爆炸造成攻击100%伤害。"
+  },
+  {
+    "heroId": "281",
+    "awakened": false,
+    "id": "2812",
+    "name": "扑朔迷离",
+    "type": "被动",
+    "icon": "/assets/skills/capture-051cdd9351a6818575da418797aee8d2f6a2583bb0449673761af7b0378fd314.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "触发概率增至35%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "降低伤害效果，增至25%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "触发概率增至40%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "降低伤害效果，增至30%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "受到伤害时，有30%概率使该次伤害降低20%。"
+  },
+  {
+    "heroId": "281",
+    "awakened": false,
+    "id": "2813",
+    "name": "烟之鬼",
+    "type": "主动",
+    "icon": "/assets/skills/capture-dc52afeead55ff5cded6a566e8082dc446da2a1b72bfb4a3448a4790b4fc2f48.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "前5次伤害增至20%，最后全体伤害增至46%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "前5次伤害增至21%，最后全体伤害增至48%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "前5次伤害增至22%，最后全体伤害增至51%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "前5次伤害增至23%，最后全体伤害增至53%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "酣畅攻击敌方目标5次，每次造成攻击19%伤害，最后对敌方全体造成攻击44%伤害；前5次攻击的每次暴击，都会使最后的伤害提升30%。"
+  }
+]

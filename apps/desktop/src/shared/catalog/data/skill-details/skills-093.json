@@ -1,0 +1,140 @@
+[
+  {
+    "heroId": "257",
+    "awakened": true,
+    "id": "2573",
+    "name": "食梦者",
+    "type": "主动",
+    "icon": "/assets/skills/capture-1d26f822c403429593067d6934797f9a438f7e9db4c4044c00d3147e8d5ceb00.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:102:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:102:1"
+        ],
+        "upgrade": "沉睡的基础概率增至35%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:102:1"
+        ],
+        "upgrade": "沉睡的基础概率增至40%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:102:1"
+        ],
+        "upgrade": "沉睡的基础概率增至45%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:102:1"
+        ],
+        "upgrade": "沉睡的基础概率增至50%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:102:1": {
+        "description": "无法动作，受到伤害时自动移除此效果。",
+        "name": "沉睡",
+        "references": []
+      }
+    },
+    "baseDescription": "潜入敌人梦中，使敌方全体有30%基础概率沉睡，持续1~2回合。"
+  },
+  {
+    "heroId": "258",
+    "awakened": true,
+    "id": "2581",
+    "name": "风雷两生",
+    "type": "普攻",
+    "icon": "/assets/skills/game-d916bef1ef7645b6de82c7ffb711b5829c41640bc723aff9e6f2d39165fbe711.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2584:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2584:1",
+          "tips:5:1"
+        ],
+        "upgrade": "雷神伤害增至105%；风神伤害增至27%，间接伤害增至132%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2584:1",
+          "tips:5:1"
+        ],
+        "upgrade": "雷神伤害增至110%；风神伤害增至28%，间接伤害增至138%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2584:1",
+          "tips:5:1"
+        ],
+        "upgrade": "雷神伤害增至115%；风神伤害增至29%，间接伤害增至144%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2584:1",
+          "tips:5:1"
+        ],
+        "upgrade": "雷神伤害增至125%；风神伤害增至32%，间接伤害增至157%"
+      }
+    ],
+    "effects": {
+      "buff:2584:1": {
+        "description": "回合后造成间接伤害。",
+        "name": "风怒状态",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "随机用一面攻击敌方目标。雷神造成攻击100%伤害；风神造成攻击25%伤害并附加风怒状态，造成攻击125%间接伤害，持续1回合。"
+  }
+]

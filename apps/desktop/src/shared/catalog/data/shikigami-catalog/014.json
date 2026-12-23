@@ -1,0 +1,182 @@
+{
+  "569": {
+    "name": "猫川",
+    "avatar": "/assets/shikigami/569.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "探温",
+      "泉涌",
+      "洗筋伐髓"
+    ]
+  },
+  "570": {
+    "name": "祸津神",
+    "avatar": "/assets/shikigami/570.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "低语",
+      "祷言",
+      "祸咒"
+    ]
+  },
+  "571": {
+    "name": "湍津姬",
+    "avatar": "/assets/shikigami/571.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "帆流",
+      "暗鲨",
+      "猛鲨起浪"
+    ]
+  },
+  "572": {
+    "name": "遥念烟烟罗",
+    "avatar": "/assets/shikigami/572.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "烟华",
+      "如影  ",
+      "夜幕华彩"
+    ]
+  },
+  "573": {
+    "name": "龙珏",
+    "avatar": "/assets/shikigami/573.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "龙叱",
+      "龙息之力",
+      "飞龙行道"
+    ]
+  },
+  "574": {
+    "name": "心友犬神",
+    "avatar": "/assets/shikigami/574.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "天心斩",
+      "残心·雀守",
+      "浪客归刀"
+    ]
+  },
+  "575": {
+    "name": "封阳君",
+    "avatar": "/assets/shikigami/575.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "封阳刀法",
+      "龙韬豹略",
+      "望月星河"
+    ]
+  },
+  "576": {
+    "name": "夏目&猫老师",
+    "avatar": "/assets/shikigami/576.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "疗愈",
+      "猫老师的守护",
+      "疗愈的药草"
+    ]
+  },
+  "577": {
+    "name": "鬼金羊",
+    "avatar": "/assets/shikigami/577.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "金羊奇袭",
+      "宿影暗渡",
+      "鬼宿奇惊·长星"
+    ]
+  },
+  "578": {
+    "name": "神酿星熊童子",
+    "avatar": "/assets/shikigami/578.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "小醉怡情",
+      "宾主尽欢",
+      "饮过三巡"
+    ]
+  },
+  "579": {
+    "name": "瑶音紧那罗",
+    "avatar": "/assets/shikigami/579.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "浴音而生",
+      "与世同奏",
+      "世间之曲"
+    ]
+  },
+  "580": {
+    "name": "晴思日和坊",
+    "avatar": "/assets/shikigami/580.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "轰隆隆",
+      "澄空彩虹",
+      "晴日华光"
+    ]
+  },
+  "581": {
+    "name": "歌留多",
+    "avatar": "/assets/shikigami/581.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "青短",
+      "猪鹿蝶",
+      "五光斩"
+    ]
+  },
+  "582": {
+    "name": "巡音流歌",
+    "avatar": "/assets/shikigami/582.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "管弦奏",
+      "和音回响",
+      "律动巡游"
+    ]
+  },
+  "583": {
+    "name": "卑弥呼",
+    "avatar": "/assets/shikigami/583.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "时汐之晷",
+      "溯回时隙",
+      "日耀时辉"
+    ]
+  },
+  "584": {
+    "name": "时曜泷夜叉姬",
+    "avatar": "/assets/shikigami/584.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "岁痕之断",
+      "曜时之旅",
+      "烬时之斩"
+    ]
+  },
+  "585": {
+    "name": "荒骷髅",
+    "avatar": "/assets/shikigami/585.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "骸袭",
+      "花吻烈魂",
+      "黄泉战旗"
+    ]
+  },
+  "586": {
+    "name": "云间不见岳",
+    "avatar": "/assets/shikigami/586.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "巍峨",
+      "炎崖",
+      "归山之路"
+    ]
+  }
+}

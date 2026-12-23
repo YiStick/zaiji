@@ -1,0 +1,122 @@
+/* 弹框公共布局：页签、官方阵容码、二维码预览、字段对照表与一图流导出控件。 */
+@layer features {
+  .lc-dialog-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lc-tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .lc-tab-pill {
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--z-text-2);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 8px;
+  }
+
+  .lc-tab-pill.is-active {
+    color: var(--z-text-on-brand);
+    border-color: var(--z-brand-btn-bg);
+    background: linear-gradient(110deg, var(--z-brand-btn-bg), var(--z-brand-btn-active));
+  }
+
+  .lc-code-box {
+    width: 100%;
+    max-height: 82px;
+    overflow-y: auto;
+    padding: 9px 10px;
+    font-family: var(--lc-font-mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--z-text-1);
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-default);
+    border-radius: 8px;
+    word-break: break-all;
+  }
+
+  .lc-qr-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .lc-qr-canvas-box {
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .lc-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .lc-matrix th,
+  .lc-matrix td {
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--z-border-default);
+    text-align: left;
+    white-space: normal;
+    color: var(--z-text-1);
+  }
+
+  .lc-matrix th {
+    background: var(--z-bg-recessed);
+    color: var(--z-text-2);
+    font-weight: 700;
+  }
+
+  .lc-export-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-default);
+    border-radius: 9px;
+  }
+
+  .lc-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--z-text-1);
+    white-space: nowrap;
+  }
+
+  .lc-export-canvas-wrap {
+    width: 100%;
+    overflow-x: auto;
+    padding: 8px;
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-default);
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .lc-export-canvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--z-text-1) 14%, transparent);
+  }
+}

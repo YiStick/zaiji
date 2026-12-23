@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.asset-cache/
+.*-dist*/
+target*/
+src-tauri/target/
+src-tauri/gen/
+src/shared/catalog/data/
+public/assets/
+pnpm-lock.yaml

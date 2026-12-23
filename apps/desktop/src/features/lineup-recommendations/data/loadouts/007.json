@@ -1,0 +1,693 @@
+{
+  "lineup-f691e940": {
+    "source": "公开阵容库（原作者 大肾2023）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDm8mGYdIkFtZJ3KxTM9hEmCcwH5h1ljGYTYNxMisr63RGRtYJkyeqTPRlmMkw6bRDJAMYnHbIdmCAAaBwggJUuLABKjh5IsNEhkkMjAwHDgDNYwpBmMcyYTJQfiZcbwHMyAIFmN5JbMxT2RhYWdiBJBMj+4EJBxiAZkSCzGCBu8kA7CaYKdENUFMSGJBdMJGBAaLZC+EALqBmJQbc/gGJTy+Aiq9qmwkEs0BuYgchRiaIaxirEQaygX10YPJEdhAEybOdY5hZ6Miy/unSic8bt76c1PF06WZDk2LmBRzHebSi41ZpSxkp2hycwdbEedbqJACVYmcb",
+    "onmyoji": {
+      "names": [
+        "神乐"
+      ],
+      "hunling": {
+        "name": "针女",
+        "detail": "6星 Lv.20"
+      }
+    },
+    "members": [
+      {
+        "memberName": "烬天玉藻前",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "针女",
+          "鬼灵歌伎"
+        ],
+        "soulText": "针女·鬼灵歌伎",
+        "mainStats": "攻攻攻/暴",
+        "speed": ">129",
+        "loadoutDetail": "指标：最高攻击；满暴击"
+      },
+      {
+        "memberName": "神无月",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "生/速·任·任",
+        "speed": "256-258",
+        "loadoutDetail": "指标：最高生命"
+      },
+      {
+        "memberName": "思金神",
+        "skills": "技能 4/5/5",
+        "souls": [
+          "狂骨",
+          "鬼灵歌伎"
+        ],
+        "soulText": "狂骨·鬼灵歌伎",
+        "mainStats": "攻攻攻",
+        "speed": "110-128",
+        "loadoutDetail": "指标：最高攻击"
+      },
+      {
+        "memberName": "云间不见岳",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "蚌精"
+        ],
+        "soulText": "蚌精",
+        "mainStats": "生/防·生/防·暴/爆",
+        "loadoutDetail": "指标：治疗量；满暴击；防御 1500-3395.3"
+      },
+      {
+        "memberName": "不见岳",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "防防防",
+        "loadoutDetail": "指标：最高防御"
+      }
+    ]
+  },
+  "lineup-0c2e350a": {
+    "source": "公开阵容库（原作者 大肾2023）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDm8mGYdIkFtZJ3KxTM9hEmCcwH5h1ljGYTYNxMisr63RGRtYJkyeqTPRlmMkw6bRDJAMYnHbIdmCAAaBwggJUuLABKjh5IsNEhkkMjAwHDgDNYwpBmMcyYTJQfiZcbwHMyAIFmN5JbMxT2RhYWdiBJBMj+4EJBxiAbspGmMEFdJMSA7qTYPohTloAc5IDkrET2SYxMjGAzWPyImQewosg8ekFUPFVbTOBYBbIPHYQYmSCOrAaYSAb2JMHJk9kB0GQPNs5hpmFjizrny6d+Lxx68tJHU+XbjY0DWZewHGcRys6bpW2lJGizcEZbE2cZ61OAgCC92o9",
+    "onmyoji": {
+      "names": [
+        "神乐"
+      ],
+      "hunling": {
+        "name": "针女",
+        "detail": "6星 Lv.20"
+      }
+    },
+    "members": [
+      {
+        "memberName": "烬天玉藻前",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "针女",
+          "鬼灵歌伎"
+        ],
+        "soulText": "针女·鬼灵歌伎",
+        "mainStats": "攻攻攻/暴",
+        "speed": ">129",
+        "loadoutDetail": "指标：最高攻击；满暴击"
+      },
+      {
+        "memberName": "神无月",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "生/速·任·任",
+        "speed": "256-258",
+        "loadoutDetail": "指标：最高生命"
+      },
+      {
+        "memberName": "帝释天",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "蚌精"
+        ],
+        "soulText": "蚌精",
+        "mainStats": "生/速·生·暴/爆",
+        "speed": ">133",
+        "loadoutDetail": "指标：治疗量；满暴击"
+      },
+      {
+        "memberName": "云间不见岳",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "蚌精"
+        ],
+        "soulText": "蚌精",
+        "mainStats": "生/防·生/防·暴/爆",
+        "loadoutDetail": "指标：治疗量；满暴击；防御 1500-3395.3"
+      },
+      {
+        "memberName": "不见岳",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "防防防",
+        "loadoutDetail": "指标：最高防御"
+      }
+    ]
+  },
+  "lineup-f552378d": {
+    "source": "B站 BV1K8RMBTEev（来自新大陆）",
+    "taLongCode": "#TA#eJx1j61OQzEYhr+vpz+QLSFY1HBkIGCSTFRzB8sSBAknBMwWDAIBGATmtN1gQ00tAczCFZSJATkZigvA7RpwtNCOg+BVzZv0eZ/vEhm57i2ROmhNmU5Yd58Dzay9nZIGX0PDGLtBJJlRBKAPoHM5sOCTy9EBhLi2eRbatBJKY4ALRbsgOBKbWXDMjQLTOqaqeWhApBHRthGhEkUVWM1JySnhyT9KwSSX74+T1MV34+Whf+by5XC+sAdxoRUXOsm3ZQeElyw5SaR+hePflehYCYTWR9ExHGm9Jdn5tSwbRGHAE9znRpw/klCIUUIJ/TPP36B/+knvZlfZ7Pxha/M4GSw8l6vN3fv1ldpq/anHLxan269fDzVwBg==",
+    "onmyoji": {
+      "names": [
+        "源赖光"
+      ],
+      "hunling": {
+        "name": "火灵"
+      }
+    },
+    "members": [
+      {
+        "memberName": "思金神",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "雪幽魂"
+        ],
+        "soulText": "雪幽魂",
+        "mainStats": "任命任",
+        "speed": "110-177",
+        "loadoutDetail": "指标：最高命中；攻击 2144-4200"
+      },
+      {
+        "memberName": "天照",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "雪幽魂",
+          "土蜘蛛"
+        ],
+        "soulText": "雪幽魂·土蜘蛛",
+        "mainStats": "速命攻",
+        "speed": ">180",
+        "loadoutDetail": "指标：最高命中；全队最高速度 / 全队最高攻击"
+      },
+      {
+        "memberName": "铃彦姬",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "雪幽魂"
+        ],
+        "soulText": "雪幽魂",
+        "mainStats": "任命任",
+        "speed": ">144",
+        "loadoutDetail": "指标：最高命中；攻击 ≥4200；生命 9251.3-12500"
+      },
+      {
+        "memberName": "清姬",
+        "skills": "技能 6/1/5",
+        "souls": [
+          "雪幽魂"
+        ],
+        "soulText": "雪幽魂",
+        "mainStats": "速命任",
+        "speed": ">177",
+        "loadoutDetail": "指标：最高命中"
+      },
+      {
+        "memberName": "云间不见岳",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件·暴击两件×2·防御两件",
+        "mainStats": "防防暴/爆",
+        "loadoutDetail": "指标：防御输出；满暴击"
+      }
+    ]
+  },
+  "lineup-1fe58e06": {
+    "source": "公开阵容库（原作者 美術館デートP）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDm8mGYeIkbtapWWxcTFNZ2ZiZmZkOzDrL2MqmwTiZlZV1OiMj44TJE8MYGGYyTDrtEMkABqcdshsYYAAonNQAFU5WgAk1J0CFVu4+AwRnp4A49h8gWiZPZJjIMImR6QAQAC3LhlnGwMgFtExpYjK6bQrItkEtOe1Q6AAVnDyJmW0iG8jACUwMQAOrwQYyglzPBjQwCuR6TN0NcN3szBPZJ7IfmHCAYdaZJwjHsAD1mk80QdKcBtOcdgCmeSLzZAZWlklsEO1nGUsg+pmBdnMCvQc0nA2IJjKBpNnOMcys+cmy8nn3hOeNqw3Ni5kXcBzn0YqOW6UtZaRoc3AGWxPnWauTAG6Kbos=",
+    "onmyoji": {
+      "names": [
+        "神乐"
+      ],
+      "hunling": {
+        "name": "月魔兔",
+        "detail": "6星 Lv.10 · 3疾风 / 1炼狱 / 1唐伞"
+      }
+    },
+    "members": [
+      {
+        "memberName": "须佐之男",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "隐念"
+        ],
+        "soulText": "隐念",
+        "mainStats": "攻攻暴/爆",
+        "speed": "148-153",
+        "loadoutDetail": "指标：伤害输出；满暴击；防御 620-3293.9"
+      },
+      {
+        "memberName": "帝释天",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "蚌精",
+          "稻荷穗箭"
+        ],
+        "soulText": "蚌精·稻荷穗箭",
+        "mainStats": "速/生·生·暴/爆",
+        "speed": ">153",
+        "loadoutDetail": "指标：治疗量；满暴击"
+      },
+      {
+        "memberName": "不见岳",
+        "skills": "技能 5/1/5",
+        "souls": [
+          "钓瓶火"
+        ],
+        "soulText": "钓瓶火",
+        "mainStats": "防/速·防·防",
+        "speed": ">153",
+        "loadoutDetail": "指标：最高防御"
+      },
+      {
+        "memberName": "丑时之女",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "片叶之苇",
+          "荒骷髅"
+        ],
+        "soulText": "片叶之苇·荒骷髅",
+        "mainStats": "速任生/防",
+        "speed": "177-182",
+        "loadoutDetail": "指标：最高生命"
+      },
+      {
+        "memberName": "因幡辉夜姬",
+        "skills": "技能 5/5/3",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "防/生·防/生·爆",
+        "loadoutDetail": "指标：最高爆伤"
+      }
+    ]
+  },
+  "lineup-01d2765d": {
+    "source": "B站 BV1gzgLzMEmT",
+    "taLongCode": "#TA#eJxtj01IG0EYhr/Z7MwqFHoRD15Mb6LU2E0qKkJTEEHwJgi1paAoCiIoBs9RkCgWmf2JxhwkHgT/8CIRdSNuTyKp3r2J7iR6ipfencnuxh98hxmGl3memUkgLK2kPkqdoOsy1gM4OUxq8IosE1wlS3b6Ei2RBmRgjFcBIWpoA5oKa8Cj56NX3WID+ej/WBC8buLG66ai4MbQAgYQxeQT2RRxpxR+44R3lFZfmOe1kr5QEgWEFqhip/85vhAhzIW1WsQ1lp2Dts9nKjyIAdQWr2l9hmUO98ML9pfPehLOipuToBAZmwQUyZWg+WeJ+FK9kHD+B3j8eBz8CK1fe34w898eKwfKz9ORBLZtkytYG1mUs2xTK85mi7O7Yt06YPtptWU6cL3nHGmF1UPneIltHhRMiyWs2/Wk2tYeaY6UcusPG5ZzSit95MtX3v55SGXZ/nHhhN4ndu7i9F21e+YzM0xmbLvrXVwLjsViQZ7J6Y5QaIhv1HBzuQjOhLp6R9u+T/SUcgtsIcOWreL2SSGTY3TZOT0rmlul3GLV+YfGn793murUT51/U2Su+rLj4gkSYOI0",
+    "onmyoji": {
+      "names": [
+        "源赖光"
+      ],
+      "hunling": {
+        "name": "镇墓兽",
+        "detail": "6星 Lv.20 · 3神策 / 1鬼胄 / 1血契 / 1无畏"
+      }
+    },
+    "members": [
+      {
+        "memberName": "流光追月神",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "钓瓶火",
+          "土蜘蛛"
+        ],
+        "soulText": "钓瓶火·土蜘蛛",
+        "mainStats": "速任任",
+        "speed": ">239",
+        "loadoutDetail": "指标：伤害输出；生命 15500-87874"
+      },
+      {
+        "memberName": "初音未来",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "钓瓶火"
+        ],
+        "soulText": "钓瓶火",
+        "mainStats": "速任任",
+        "speed": ">239",
+        "loadoutDetail": "指标：伤害输出；生命 15500-89013.2"
+      },
+      {
+        "memberName": "丑时之女",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "心眼",
+          "荒骷髅"
+        ],
+        "soulText": "心眼·荒骷髅",
+        "mainStats": "攻攻攻",
+        "speed": ">142",
+        "loadoutDetail": "指标：最高攻击"
+      },
+      {
+        "memberName": "晨晖惠比寿",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "隐念"
+        ],
+        "soulText": "隐念",
+        "speed": "115-142",
+        "loadoutDetail": "指标：最高生命"
+      },
+      {
+        "memberName": "须佐之男",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "镇墓兽"
+        ],
+        "soulText": "镇墓兽",
+        "mainStats": "攻攻暴/爆",
+        "speed": "112-115",
+        "loadoutDetail": "指标：伤害输出；满暴击"
+      }
+    ]
+  },
+  "lineup-2cc53ca0": {
+    "source": "公开阵容库（原作者 lucuesc）",
+    "taLongCode": "#TA#eJxrZ2RlmjZDgMmaYdIkJtZJzKxTs9gYWKewsLCwHTgw6yyTM5sG42RWVtbpjIyMEyZPNJhoxDCTYdJph0gGMDjtkP0AzAAKrTxwBgjOnnY4OIUBCoCiMQegCuMdoIKTJzJMZJjEyHTgANiGEIQNPEAbohjQLWBgQDIuEyZcaAA3jnkiO9A4hgkHGIDGuYONY2HCaZwDsnHpMNdlJGA1jrEQ1f8+OFw3Ce7r0w5XOiVnzpw5CyIaD1MIMx/ufQaw9xnjQBawsIAs4ARaIAyyAGZkFMx10EAEap7MwM42FYhZWCcyHQA6ke0cw8zcGJY1T5dOfN649eWyaS8XtTEv4DjOoxUdt0pbykjR5uAMtibOs1YnAW+PgfQ=",
+    "onmyoji": {
+      "names": [
+        "藤原道长"
+      ],
+      "hunling": {
+        "name": "月魔兔",
+        "detail": "3神策 / 1鬼胄"
+      }
+    },
+    "members": [
+      {
+        "memberName": "瑶音紧那罗",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "狂骨",
+          "土蜘蛛"
+        ],
+        "soulText": "狂骨·土蜘蛛",
+        "mainStats": "攻攻暴/爆",
+        "speed": "115-125",
+        "loadoutDetail": "指标：伤害输出；满暴击；攻击 3296.4-9000"
+      },
+      {
+        "memberName": "神无月",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "钓瓶火"
+        ],
+        "soulText": "钓瓶火",
+        "mainStats": "速防暴/爆",
+        "speed": ">200",
+        "loadoutDetail": "指标：防御输出；满暴击"
+      },
+      {
+        "memberName": "卑弥呼",
+        "skills": "技能 5/4/2",
+        "souls": [
+          "钓瓶火"
+        ],
+        "soulText": "钓瓶火",
+        "mainStats": "速防暴/爆",
+        "speed": "190-195",
+        "loadoutDetail": "指标：防御输出；满暴击"
+      },
+      {
+        "memberName": "食灵",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "涂佛"
+        ],
+        "soulText": "涂佛",
+        "mainStats": "攻攻暴/爆",
+        "speed": "124-128",
+        "loadoutDetail": "指标：伤害输出；满暴击；攻击 ≥9000"
+      },
+      {
+        "memberName": "蝎女",
+        "skills": "技能 4/4/5",
+        "souls": [
+          "火灵"
+        ],
+        "soulText": "火灵",
+        "mainStats": "任任爆",
+        "speed": "107-115",
+        "loadoutDetail": "指标：最高爆伤"
+      }
+    ]
+  },
+  "lineup-d908abe5": {
+    "source": "公开阵容库（整理 大肾2023）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDn8mGYdIkFtZJzKwHDhyYdZZRh02DcTITE8t0RkbGCZMnmk80YZjJMOm0QyQDGJx2yG4AM4BCBzKgQlduQsTAookHoKKFBlDByRMZJjJMYmRimMgEsoLJGWQFKysrbisewAxbeeAMEJyF24Vq4AGQk8+8ABvHCDKOBWicMAPQNJj+GJhjEhB62UCQYcIBBqBv5zKJMEwBKX3MCHIN0Dy4YyHBgV8B2zkGfjdNls3P+hY937JI+1nTmhdb+5/NaXi6fzXzAo7jPFrRcau0pYwUbQ7OYGviPGt1EgC5tHPW",
+    "onmyoji": {
+      "names": [
+        "源赖光"
+      ]
+    },
+    "members": [
+      {
+        "memberName": "玉藻前",
+        "skills": "技能 2/2/4",
+        "souls": [
+          "片叶之苇",
+          "荒骷髅"
+        ],
+        "soulText": "片叶之苇·荒骷髅",
+        "mainStats": "攻攻暴/爆",
+        "speed": ">142",
+        "loadoutDetail": "指标：伤害输出；全队最高攻击；满暴击；攻击 ≥8400"
+      },
+      {
+        "memberName": "瑶音紧那罗",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "片叶之苇",
+          "荒骷髅"
+        ],
+        "soulText": "片叶之苇·荒骷髅",
+        "mainStats": "攻攻暴/爆",
+        "loadoutDetail": "指标：伤害输出；满暴击；攻击 3296.4-8400"
+      },
+      {
+        "memberName": "铁鼠",
+        "skills": "技能 5/1/5",
+        "souls": [
+          "火灵"
+        ],
+        "soulText": "火灵",
+        "mainStats": "生生生",
+        "speed": "115-128",
+        "loadoutDetail": "指标：最高生命"
+      },
+      {
+        "memberName": "大吉达摩",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "攻攻暴/爆",
+        "loadoutDetail": "2星 Lv.20；指标：伤害输出"
+      },
+      {
+        "memberName": "大吉达摩",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "攻攻暴/爆",
+        "loadoutDetail": "2星 Lv.20；指标：伤害输出"
+      }
+    ]
+  },
+  "lineup-09b32e00": {
+    "source": "公开阵容库（整理 大肾2023）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDn8mGYdIkdtZJzKwHDhyYdZYpgU2DcTIrK+t0RkbGCZMnyk00YZjJMOm0QyQDGJx2yHZggAGgcOIBqHDhBajg5IkMExkmMTIdmHCAAWieP6p5whN90c1bwIAEJk9kButmALuGcQ6LLMMUkE1vGUEGAAVhxjMSrUAKjwK2cwz8bposa5/1LXq+ZZH2s6Y1L7b2My/gOM6jFR23SlvKSNHm4Ay2Js6zVicB0wJdtA==",
+    "onmyoji": {
+      "names": [
+        "源赖光"
+      ]
+    },
+    "members": [
+      {
+        "memberName": "石长姬",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "破势",
+          "荒骷髅"
+        ],
+        "soulText": "破势·荒骷髅",
+        "mainStats": "攻攻暴/爆",
+        "speed": ">142",
+        "loadoutDetail": "指标：伤害输出；满暴击"
+      },
+      {
+        "memberName": "雪御前",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "火灵",
+          "鬼灵歌伎"
+        ],
+        "soulText": "火灵·鬼灵歌伎",
+        "mainStats": "速攻暴/爆",
+        "loadoutDetail": "指标：伤害输出；满暴击"
+      },
+      {
+        "memberName": "奉为达摩",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "攻攻暴/爆",
+        "loadoutDetail": "4星 Lv.29；指标：伤害输出"
+      },
+      {
+        "memberName": "奉为达摩",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "攻攻暴/爆",
+        "loadoutDetail": "4星 Lv.29；指标：伤害输出"
+      },
+      {
+        "memberName": "奉为达摩",
+        "souls": [
+          "散件"
+        ],
+        "soulText": "散件",
+        "mainStats": "攻攻暴/爆",
+        "loadoutDetail": "4星 Lv.26；指标：伤害输出"
+      }
+    ]
+  },
+  "lineup-7bcc1717": {
+    "source": "公开阵容库（原作者 清欢又被占用）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDn8mGYdIkdtZJzKxTU9lEWCexsR04MOsskzubBuNkRlbW6YyMrBMmT7ScaMowkwEMJp12yFEAs047FB6AiDFMnsg8kWEiw4GJTAcYZp1l7ADpZgXrZgTqlp9ownBgMkjBJEYmhgNgC/QRStiASoTBFgDNVmGAmq3FgAwmT2QHQYYJIPOZvFE0M0wyNUNyXeJhYxAAuq4Bq2ZdVJtjgTYfgKkAuo3tHMOMpxUsW1/Onfe0b9aLWT3PN+17NmfNy4ZZz6esYF7AcZxHKzpulbaUkaLNwRlsTZxnrU4CAFpyYsE=",
+    "onmyoji": {
+      "names": [
+        "源赖光"
+      ],
+      "hunling": {
+        "name": "火灵",
+        "detail": "6星 Lv.20 · 2鬼胄"
+      }
+    },
+    "members": [
+      {
+        "memberName": "卑弥呼",
+        "skills": "技能 1/5/5",
+        "souls": [
+          "油赤子",
+          "地震鲶"
+        ],
+        "soulText": "油赤子·地震鲶",
+        "mainStats": "速攻攻",
+        "speed": ">225",
+        "loadoutDetail": "指标：最高攻击；全队最高攻击"
+      },
+      {
+        "memberName": "季",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "镇墓兽",
+          "荒骷髅"
+        ],
+        "soulText": "镇墓兽·荒骷髅",
+        "mainStats": "攻攻暴/爆",
+        "loadoutDetail": "指标：伤害输出"
+      },
+      {
+        "memberName": "本真三尾狐",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "火灵",
+          "地震鲶"
+        ],
+        "soulText": "火灵·地震鲶",
+        "mainStats": "防防防",
+        "loadoutDetail": "指标：最高防御；暴击 10-13%"
+      },
+      {
+        "memberName": "木之本樱",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "地震鲶",
+          "蜃气楼"
+        ],
+        "soulText": "地震鲶·蜃气楼",
+        "mainStats": "防防防",
+        "speed": ">142.1",
+        "loadoutDetail": "指标：最高防御"
+      },
+      {
+        "memberName": "伊邪那美",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "奉海图",
+          "地震鲶"
+        ],
+        "soulText": "奉海图·地震鲶",
+        "mainStats": "防防防",
+        "loadoutDetail": "指标：最高防御"
+      }
+    ]
+  },
+  "lineup-96db0171": {
+    "source": "公开阵容库（原作者 查查尔）",
+    "taLongCode": "#TA#eJxrZ2RlmjaDh8mGYdIkJtZJzKxTU9lEWCYcODDrLGMHmwbjZFZW1umMjIwTJk80mOjLMJMBDCaddshqALNOOxRugIgxTJ7IPJFhEiPTgQPsIN3dCN1sQN1RE02RdTtAdUONgehmn8jOMIEZqJlJH1WzMIrmmANQzQkP4JrZIZpB7mbyRtXMiV1z/AGsmnVRNDOg6I1lgFnMgKmX7RzDjKcVLDeVns7Z8HLNnscNjc/mNULYNS+nznm6fM2zOWteNsx6PmUF8wKO4zxa0XGrtKWMFG0OzmBr4jxrdRIA9911mw==",
+    "onmyoji": {
+      "names": [
+        "八百比丘尼"
+      ],
+      "hunling": {
+        "name": "火灵",
+        "detail": "6星 Lv.20"
+      }
+    },
+    "members": [
+      {
+        "memberName": "季",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "狂骨",
+          "鬼灵歌伎"
+        ],
+        "soulText": "狂骨·鬼灵歌伎",
+        "mainStats": "速攻暴/爆",
+        "speed": ">212",
+        "loadoutDetail": "指标：伤害输出"
+      },
+      {
+        "memberName": "流光追月神",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "钓瓶火",
+          "地震鲶"
+        ],
+        "soulText": "钓瓶火·地震鲶",
+        "mainStats": "速防防",
+        "speed": "210-212",
+        "loadoutDetail": "指标：最高防御"
+      },
+      {
+        "memberName": "本真三尾狐",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "火灵",
+          "地震鲶"
+        ],
+        "soulText": "火灵·地震鲶",
+        "mainStats": "防防防",
+        "speed": "115-135",
+        "loadoutDetail": "指标：最高防御"
+      },
+      {
+        "memberName": "木之本樱",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "被服",
+          "地震鲶"
+        ],
+        "soulText": "被服·地震鲶",
+        "mainStats": "防防防",
+        "speed": "115-127",
+        "loadoutDetail": "指标：最高防御"
+      },
+      {
+        "memberName": "伊邪那美",
+        "skills": "技能 5/5/5",
+        "souls": [
+          "地震鲶"
+        ],
+        "soulText": "地震鲶",
+        "mainStats": "防防防",
+        "speed": "116-128",
+        "loadoutDetail": "指标：最高防御"
+      }
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "392": {
+    "name": "季",
+    "avatar": "/assets/shikigami/392.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "四色堇",
+      "华落四时生",
+      "弥天叶唳"
+    ]
+  },
+  "393": {
+    "name": "禅心云外镜",
+    "avatar": "/assets/shikigami/393.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "水无垠",
+      "心净明",
+      "万法皆空"
+    ]
+  },
+  "394": {
+    "name": "月读",
+    "avatar": "/assets/shikigami/394.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "空亡",
+      "虚诞月落",
+      "月烬天极"
+    ]
+  },
+  "395": {
+    "name": "流光追月神",
+    "avatar": "/assets/shikigami/395.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "流明",
+      "绮罗舞",
+      "飞彩凝辉"
+    ]
+  },
+  "396": {
+    "name": "修罗鬼童丸",
+    "avatar": "/assets/shikigami/396.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "蚀骸",
+      "骨锁拥魂",
+      "迷迹鬼城"
+    ]
+  },
+  "397": {
+    "name": "坂田银时",
+    "avatar": "/assets/shikigami/397.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "洞爷湖斩击",
+      "糖分",
+      "银白之魂"
+    ]
+  },
+  "398": {
+    "name": "天逆每",
+    "avatar": "/assets/shikigami/398.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "惧中人",
+      "惧影随",
+      "惧刃之风"
+    ]
+  },
+  "399": {
+    "name": "言灵",
+    "avatar": "/assets/shikigami/399.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "言动",
+      "语罪",
+      "真言奥秘"
+    ]
+  },
+  "400": {
+    "name": "盗墓小鬼",
+    "avatar": "/assets/shikigami/400.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "不祥黑火"
+    ]
+  },
+  "401": {
+    "name": "寄生魂",
+    "avatar": "/assets/shikigami/401.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "投火"
+    ]
+  },
+  "403": {
+    "name": "唐纸伞妖",
+    "avatar": "/assets/shikigami/403.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "我顶！",
+      "天旋地转"
+    ]
+  },
+  "404": {
+    "name": "天邪鬼绿",
+    "avatar": "/assets/shikigami/404.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "我打",
+      "我打打打"
+    ]
+  },
+  "405": {
+    "name": "天邪鬼赤",
+    "avatar": "/assets/shikigami/405.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "肉弹战车",
+      "挑衅"
+    ]
+  },
+  "406": {
+    "name": "天邪鬼黄",
+    "avatar": "/assets/shikigami/406.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "咚咚",
+      "锵锵锵"
+    ]
+  },
+  "407": {
+    "name": "天邪鬼青",
+    "avatar": "/assets/shikigami/407.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "乱打",
+      "低吟"
+    ]
+  },
+  "408": {
+    "name": "帚神",
+    "avatar": "/assets/shikigami/408.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "蓄力一击",
+      "大扫除"
+    ]
+  },
+  "409": {
+    "name": "涂壁",
+    "avatar": "/assets/shikigami/409.png",
+    "rarity": "N",
+    "referenceSkills": [
+      "地震",
+      "坚壁"
+    ]
+  },
+  "410": {
+    "name": "招福达摩",
+    "avatar": "/assets/shikigami/410.png",
+    "rarity": "素材",
+    "referenceSkills": []
+  },
+  "411": {
+    "name": "御行达摩",
+    "avatar": "/assets/shikigami/411.png",
+    "rarity": "素材",
+    "referenceSkills": []
+  },
+  "412": {
+    "name": "奉为达摩",
+    "avatar": "/assets/shikigami/412.png",
+    "rarity": "素材",
+    "referenceSkills": []
+  },
+  "413": {
+    "name": "大吉达摩",
+    "avatar": "/assets/shikigami/413.png",
+    "rarity": "素材",
+    "referenceSkills": []
+  }
+}

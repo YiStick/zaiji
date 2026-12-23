@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "591",
+    "awakened": true,
+    "id": "5911",
+    "name": "雪立·裁",
+    "type": "普攻",
+    "icon": "/assets/skills/game-72c013be4a237a027c05bf61f200ee574ea7f295cd01f663fd0c62d2b925022d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "此刃出，雪立止！飞身攻击，对敌方造成攻击100%伤害。"
+  },
+  {
+    "heroId": "591",
+    "awakened": true,
+    "id": "5912",
+    "name": "龙胆·绽",
+    "type": "主动",
+    "icon": "/assets/skills/game-4d38cc285df1a661c9b41217caf3f9f91779986f772fc6f31cb53e273726421f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:5913:1",
+          "tips:5911:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:5913:1",
+          "tips:5911:1"
+        ],
+        "upgrade": "龙胆蓝璃生命提升至初始攻击的280%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:5913:1",
+          "tips:5911:1"
+        ],
+        "upgrade": "龙胆蓝璃生命提升至初始攻击的320%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:5913:1",
+          "tips:5911:1"
+        ],
+        "upgrade": "龙胆蓝璃生命提升至初始攻击的360%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:5913:1",
+          "tips:5911:1"
+        ],
+        "upgrade": "战斗开始时，召唤龙胆蓝璃"
+      }
+    ],
+    "effects": {
+      "buff:5913:1": {
+        "description": "最多可叠加3层。施放「千雪·斩」时，消耗2层，将下次刀光进化成雪爆，对敌方全体造成攻击88%伤害。",
+        "name": "巫灵雪刃",
+        "references": []
+      },
+      "tips:5911:1": {
+        "description": "免疫负面状态和控制效果。生命为雪御前初始攻击的240%，被召唤时，继承雪御前的暴击、暴击伤害、防御和95%的速度；被重复召唤时，生命上限提升初始攻击的39%（至多3次），并恢复全部生命。",
+        "name": "龙胆蓝璃",
+        "references": []
+      }
+    },
+    "baseDescription": "剑刃承风雪，此花系归途。每次单体攻击时，获得1层巫灵雪刃。击败非召唤物敌方目标时，在其行动条处召唤龙胆蓝璃。龙胆蓝璃行动时，飞出璃刃，对敌方生命最低的目标造成龙胆蓝璃当前生命上限50%的伤害。龙胆蓝璃在场时，雪御前免疫受到的伤害。\n【施放】召唤龙胆蓝璃。"
+  },
+  {
+    "heroId": "591",
+    "awakened": true,
+    "id": "5913",
+    "name": "千雪·斩",
+    "type": "主动",
+    "icon": "/assets/skills/game-fa49dd263186054ead3790f3c830ae1c1728a0006f7e69bf985d486c22cda2db.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "刀光伤害提升至攻击27%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:5913:1"
+        ],
+        "upgrade": "巫灵雪刃雪爆伤害提升至攻击108%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "指定敌方受到的雪爆伤害提升50%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "若击败目标，指定血量最少的敌方继续攻击"
+      }
+    ],
+    "effects": {
+      "buff:5913:1": {
+        "description": "最多可叠加3层。施放「千雪·斩」时，消耗2层，将下次刀光进化成雪爆，对敌方全体造成攻击88%伤害。",
+        "name": "巫灵雪刃",
+        "references": []
+      }
+    },
+    "baseDescription": "此刃所向，万障皆空！斩出9段刀光攻击指定敌方目标。每段刀光造成攻击18%伤害。"
+  }
+]

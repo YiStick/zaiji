@@ -1,0 +1,152 @@
+[
+  {
+    "skillId": "3701",
+    "hero": "饭笥",
+    "skillName": "寻味飞扑",
+    "screenshot": "ssr饭饲.png",
+    "indexHash": "914d289ca2f32a000f4207b7eee203e8",
+    "package": "icon2.wpk",
+    "sha256": "ce8a952bfdcc1d229a3c7e721682c92e573ec5c2bfde4d21e919fafcca00e496",
+    "local": "/assets/skills/game-ce8a952bfdcc1d229a3c7e721682c92e573ec5c2bfde4d21e919fafcca00e496.png"
+  },
+  {
+    "skillId": "3702",
+    "hero": "饭笥",
+    "skillName": "蓄食待发",
+    "screenshot": "ssr饭饲.png",
+    "indexHash": "e073363ecbc0fe062d96fc11cfabaaf7",
+    "package": "icon2.wpk",
+    "sha256": "c7f7fc95581170a10ddce4ec06386de678098ac9c90a4fc2111b7a095c8458e5",
+    "local": "/assets/skills/game-c7f7fc95581170a10ddce4ec06386de678098ac9c90a4fc2111b7a095c8458e5.png"
+  },
+  {
+    "skillId": "3703",
+    "hero": "饭笥",
+    "skillName": "胃口大开",
+    "screenshot": "ssr饭饲.png",
+    "indexHash": "94437d680359018f5218314eaddfb823",
+    "package": "icon2.wpk",
+    "sha256": "750b04b822e50ec9605b14a35f42c5f286106edb7a09d76ba8344cbb32e90f48",
+    "local": "/assets/skills/game-750b04b822e50ec9605b14a35f42c5f286106edb7a09d76ba8344cbb32e90f48.png"
+  },
+  {
+    "skillId": "3121",
+    "hero": "鬼切",
+    "skillName": "鬼斩",
+    "screenshot": "ssr鬼切.png",
+    "indexHash": "9ace4d97e3cc74c8463f4550f8298c8b",
+    "package": "icon2.wpk",
+    "sha256": "7cdc2a5d2d68fd3f73da1415939632635269b65f2f70466f26d0e9ab1873d8e5",
+    "local": "/assets/skills/game-7cdc2a5d2d68fd3f73da1415939632635269b65f2f70466f26d0e9ab1873d8e5.png"
+  },
+  {
+    "skillId": "3122",
+    "hero": "鬼切",
+    "skillName": "鬼刃·罗城门",
+    "screenshot": "ssr鬼切.png",
+    "indexHash": "3aa5c7041c4890d173fe0f65746ea24c",
+    "package": "icon2.wpk",
+    "sha256": "5c4fdb263ede9e6baa36241dbba1a00d731f8c8d9cf7e949044bd66b2ecb0f2e",
+    "local": "/assets/skills/game-5c4fdb263ede9e6baa36241dbba1a00d731f8c8d9cf7e949044bd66b2ecb0f2e.png"
+  },
+  {
+    "skillId": "3123",
+    "hero": "鬼切",
+    "skillName": "鬼影闪",
+    "screenshot": "ssr鬼切.png",
+    "indexHash": "f3cbaa7a9d14f85d9fb3aa9578f39f2d",
+    "package": "icon2.wpk",
+    "sha256": "b8ec41ea92b60a71577753e966326296e4ba3de889f5138c57cdf8aea20d8e1e",
+    "local": "/assets/skills/game-b8ec41ea92b60a71577753e966326296e4ba3de889f5138c57cdf8aea20d8e1e.png"
+  },
+  {
+    "skillId": "3451",
+    "hero": "鬼童丸",
+    "skillName": "降诛",
+    "screenshot": "ssr鬼童丸.png",
+    "indexHash": "146a502176a88a9a7a00fc9a053ac9d8",
+    "package": "icon2.wpk",
+    "sha256": "6c43ad4bf388e819f941a14d3e7482a13732ad816d208f89f7d9362a17580693",
+    "local": "/assets/skills/game-6c43ad4bf388e819f941a14d3e7482a13732ad816d208f89f7d9362a17580693.png"
+  },
+  {
+    "skillId": "3452",
+    "hero": "鬼童丸",
+    "skillName": "残月鬼衣",
+    "screenshot": "ssr鬼童丸.png",
+    "indexHash": "4a2762e347b129893b65c7a8b2308bef",
+    "package": "icon2.wpk",
+    "sha256": "69305480a9b2addfff3d360bd5801a45feb19b8c0001fa26e5452ebe088e024e",
+    "local": "/assets/skills/game-69305480a9b2addfff3d360bd5801a45feb19b8c0001fa26e5452ebe088e024e.png"
+  },
+  {
+    "skillId": "3453",
+    "hero": "鬼童丸",
+    "skillName": "修罗骸锁",
+    "screenshot": "ssr鬼童丸.png",
+    "indexHash": "47bd3794a47100169bf819b09313733a",
+    "package": "icon2.wpk",
+    "sha256": "c1cac0550959c1777818b4a0c45610ce9ad2dbf21fe14ab6617c70fb3570facc",
+    "local": "/assets/skills/game-c1cac0550959c1777818b4a0c45610ce9ad2dbf21fe14ab6617c70fb3570facc.png"
+  },
+  {
+    "skillId": "5771",
+    "hero": "鬼金羊",
+    "skillName": "金羊奇袭",
+    "screenshot": "ssr鬼金羊.png",
+    "indexHash": "e2668e872d0ccad7e7c1c7547790e056",
+    "package": "icon2.wpk",
+    "sha256": "6ba5e3ff77655dfd8535729e760a76628add61d7df5b71d5633e535e07cf222e",
+    "local": "/assets/skills/game-6ba5e3ff77655dfd8535729e760a76628add61d7df5b71d5633e535e07cf222e.png"
+  },
+  {
+    "skillId": "5772",
+    "hero": "鬼金羊",
+    "skillName": "宿影暗渡",
+    "screenshot": "ssr鬼金羊.png",
+    "indexHash": "b39179c0467a77bf9f7765b755e22528",
+    "package": "icon2.wpk",
+    "sha256": "3ddf4729786c450108a4d4c3a5bffd1200deb8fdc577641823dba049039c3995",
+    "local": "/assets/skills/game-3ddf4729786c450108a4d4c3a5bffd1200deb8fdc577641823dba049039c3995.png"
+  },
+  {
+    "skillId": "5773",
+    "hero": "鬼金羊",
+    "skillName": "鬼宿奇惊·长星",
+    "screenshot": "ssr鬼金羊.png",
+    "indexHash": "1faefdfe3a6ada4114ef66ac007906e8",
+    "package": "icon2.wpk",
+    "sha256": "87cc0ed256c8ce8d4efb81ee75cb98d817836f611bda7b600f8f719aac11d3b7",
+    "local": "/assets/skills/game-87cc0ed256c8ce8d4efb81ee75cb98d817836f611bda7b600f8f719aac11d3b7.png"
+  },
+  {
+    "skillId": "5731",
+    "hero": "龙珏",
+    "skillName": "龙叱",
+    "screenshot": "ssr龙珏.png",
+    "indexHash": "3261bd40154885f32a2e0be3d2877677",
+    "package": "icon2.wpk",
+    "sha256": "727c8d1550d3d619101d3a2996b4d857a801c6d30d9c6da69b08563e948bc625",
+    "local": "/assets/skills/game-727c8d1550d3d619101d3a2996b4d857a801c6d30d9c6da69b08563e948bc625.png"
+  },
+  {
+    "skillId": "5732",
+    "hero": "龙珏",
+    "skillName": "龙息之力",
+    "screenshot": "ssr龙珏.png",
+    "indexHash": "5eba40b91db24a932612b31e80b4c221",
+    "package": "icon2.wpk",
+    "sha256": "947ccc0346bebfd5bbf5f1bc2e2f443a5d9049bfa56177b5b068b7ce7b3750da",
+    "local": "/assets/skills/game-947ccc0346bebfd5bbf5f1bc2e2f443a5d9049bfa56177b5b068b7ce7b3750da.png"
+  },
+  {
+    "skillId": "5733",
+    "hero": "龙珏",
+    "skillName": "飞龙行道",
+    "screenshot": "ssr龙珏.png",
+    "indexHash": "e36b0759fc40c9f5ac64da15f8ecf367",
+    "package": "icon2.wpk",
+    "sha256": "dee39af232776836a5e61d5262fe0f3a8186b0112b93a287f248d5512c6e27b8",
+    "local": "/assets/skills/game-dee39af232776836a5e61d5262fe0f3a8186b0112b93a287f248d5512c6e27b8.png"
+  }
+]

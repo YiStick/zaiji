@@ -1,0 +1,195 @@
+/* @zaiji/ui 基础设计令牌、静态保底色值与四档密度/同心圆角预设（仅挂载 :root 防嵌套 .zaiji-root 遮蔽内联编译变量）。 */
+@layer reset, tokens, base, styles, primitives, patterns, features;
+
+@layer tokens {
+  :root {
+    --z-font-sans:
+      "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI",
+      "Microsoft YaHei", system-ui, sans-serif;
+    --z-font-numeric:
+      "ZaijiInterNum", "Inter", "Segoe UI Variable Display", "SF Pro Display",
+      var(--z-font-sans);
+    --z-font-display:
+      "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun",
+      serif;
+    --z-font-serif:
+      "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun",
+      serif;
+    --z-font-game:
+      "ZaijiOnmyojiUI", "FZBeiWeiKaiShu-S19", "方正北魏楷书_GBK",
+      "ZaijiOnmyojiDisplay", "Tianshi-Yanti", "田氏颜体大字库", "STKaiti",
+      "华文楷体", "FZLiBian-S02S", "Noto Serif SC", serif;
+    --z-font-rarity:
+      "ZaijiOnmyojiDisplay", "Tianshi-Yanti", "田氏颜体大字库",
+      "ZaijiOnmyojiUI", "FZBeiWeiKaiShu-S19", "方正北魏楷书_GBK", "Cinzel",
+      "Georgia", serif;
+    --z-font-mono:
+      "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", "Consolas", monospace;
+    --z-font-rounded:
+      "FZZhunYuan-M02S", "YouYuan", "Hiragino Maru Gothic ProN", "PingFang SC",
+      var(--z-font-sans);
+    --z-font-scale: 1;
+    --z-font-size-px: 14px;
+    --z-type-kpi: 1.75rem;
+    --z-type-page: 1.625rem;
+    --z-type-studio: 1.25rem;
+    --z-type-section: 1.125rem;
+    --z-type-card: 0.9375rem;
+    --z-type-group: 0.875rem;
+    --z-type-body: 0.875rem;
+    --z-type-control: 0.8125rem;
+    --z-type-data: 0.8125rem;
+    --z-type-help: 0.8125rem;
+    --z-type-meta: 0.75rem;
+    --z-type-badge: 0.6875rem;
+    --z-space-1: 4px;
+    --z-space-2: 8px;
+    --z-space-3: 12px;
+    --z-space-4: 16px;
+    --z-space-5: 20px;
+    --z-space-6: 24px;
+    --z-space-7: 32px;
+    --z-space-8: 40px;
+    --z-idx-base: 0;
+    --z-idx-raised: 10;
+    --z-idx-sticky: 100;
+    --z-idx-sidebar: 200;
+    --z-idx-drawer: 400;
+    --z-idx-dialog: 500;
+    --z-idx-popover: 600;
+    --z-idx-tour: 650;
+    --z-idx-tooltip: 700;
+    --z-idx-toast: 800;
+    --z-dur-instant: 80ms;
+    --z-dur-fast: 150ms;
+    --z-dur-normal: 220ms;
+    --z-dur-slow: 320ms;
+    --z-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --z-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+    --z-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --z-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --z-motion-enter-dur: 220ms;
+    --z-motion-exit-dur: 160ms;
+    --z-motion-ease-enter: var(--z-ease-enter);
+    --z-motion-ease-exit: var(--z-ease-exit);
+    --z-dialog-origin-x: 50%;
+    --z-dialog-origin-y: 50%;
+    --z-bg-canvas: #f3f5f9;
+    --z-bg-shell: #f8f9fc;
+    --z-bg-surface: #ffffff;
+    --z-bg-elevated: #ffffff;
+    --z-bg-recessed: #eef1f6;
+    --z-bg-overlay: #ffffff;
+    --z-bg-hover: #f1f4f9;
+    --z-bg-active: #e6eefc;
+    --z-row-stripe: #f9fafc;
+    --z-bg-aura: none;
+    --z-surface-gradient: none;
+    --z-text-1: #141923;
+    --z-text-2: #434d5c;
+    --z-text-3: #525c6d;
+    --z-text-on-brand: #ffffff;
+    --z-btn-primary-fg: #ffffff;
+    --z-brand-primary: #1d4ed8;
+    --z-brand-btn-bg: #1d4ed8;
+    --z-brand-btn-hover: #1e40af;
+    --z-brand-btn-active: #1e3a8a;
+    --z-brand-accent: #0ea5e9;
+    --z-brand-rgb: 29 78 216;
+    --z-brand-gradient: linear-gradient(125deg, #1d4ed8 0%, #0369a1 100%);
+    --z-brand-line: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 100%);
+    --z-brand-soft-bg: #eff4ff;
+    --z-brand-soft-hover: #e1ebff;
+    --z-brand-soft-border: #bfd4fe;
+    --z-brand-glow: rgb(29 78 216 / 18%);
+    --z-accent-fg: #0369a1;
+    --z-accent-solid: #0ea5e9;
+    --z-accent-btn-bg: #0ea5e9;
+    --z-accent-btn-fg: #10141e;
+    --z-accent-soft-bg: #eef8ff;
+    --z-accent-soft-border: #bae0fd;
+    --z-btn-secondary-hover: #f1f4f9;
+    --z-danger-btn-bg: #b82635;
+    --z-danger-btn-fg: #ffffff;
+    --z-btn-danger-hover: #9e1f2d;
+    --z-border-subtle: #e5e9f0;
+    --z-border-default: #d5dce6;
+    --z-border-strong: #b6c0cf;
+    --z-border-input: #7c8799;
+    --z-border-card: 1px solid #d5dce6;
+    --z-card-lip: transparent;
+    --z-shadow-rgb: 15 23 42;
+    --z-shadow-card:
+      0 1px 2px rgb(15 23 42 / 4%), 0 4px 12px rgb(15 23 42 / 5%);
+    --z-shadow-overlay:
+      0 12px 32px rgb(15 23 42 / 12%), 0 2px 6px rgb(15 23 42 / 6%);
+    --z-obsidian-top-glow: none;
+    --z-scrollbar-thumb: rgb(15 23 42 / 22%);
+    --z-icon-stroke: 1.75;
+    --z-glass-blur-topbar: 16px;
+    --z-glass-filter-topbar: blur(var(--z-glass-blur-topbar)) saturate(145%);
+    --z-glass-blur-popover: 18px;
+    --z-glass-bg-shell: rgb(248 249 252 / 82%);
+    --z-glass-bg-topbar: rgb(255 255 255 / 84%);
+    --z-glass-bg-popover: rgb(255 255 255 / 92%);
+    --z-glass-border: #e5e9f0;
+    --z-scrim-bg: rgb(15 18 28 / 48%);
+    --z-qr-quiet-bg: #ffffff;
+    --z-success-fg: #146c53;
+    --z-success-bg: #e6f7f1;
+    --z-success-bd: #9be0c8;
+    --z-warning-fg: #965607;
+    --z-warning-bg: #fef5e6;
+    --z-warning-bd: #f5ce8c;
+    --z-danger-fg: #b82635;
+    --z-danger-bg: #fdecee;
+    --z-danger-bd: #f7b2ba;
+    --z-info-fg: #1d5bb8;
+    --z-info-bg: #ebf3fe;
+    --z-info-bd: #adc9fa;
+    --z-chart-1: #3b5ccc;
+    --z-chart-2: #149e7a;
+    --z-chart-3: #d98218;
+    --z-chart-4: #d13d5c;
+    --z-chart-5: #7e4fd6;
+    --z-chart-6: #1687b8;
+    --z-chart-7: #d95d39;
+    --z-chart-8: #659b28;
+    --z-pad-page-x: 32px;
+    --z-pad-page-x-narrow: 16px;
+    --z-gap-section: 20px;
+    --z-pad-card: 20px;
+    --z-pad-recessed: 14px;
+    --z-gap-grid: 16px;
+    --z-gap-form: 14px;
+    --z-radius-card: 12px;
+    --z-radius-recessed: 9px;
+    --z-radius-ctrl: 8px;
+    --z-radius-pill: 999px;
+  }
+
+  .zaiji-root[data-density="dense"] {
+    --z-pad-page-x: 16px;
+    --z-gap-section: 12px;
+    --z-pad-card: 12px;
+    --z-pad-recessed: 8px;
+    --z-gap-grid: 8px;
+    --z-gap-form: 8px;
+  }
+  .zaiji-root[data-density="compact"] {
+    --z-pad-page-x: 24px;
+    --z-gap-section: 16px;
+    --z-pad-card: 16px;
+    --z-pad-recessed: 10px;
+    --z-gap-grid: 12px;
+    --z-gap-form: 10px;
+  }
+  .zaiji-root[data-density="spacious"] {
+    --z-pad-page-x: 40px;
+    --z-gap-section: 28px;
+    --z-pad-card: 24px;
+    --z-pad-recessed: 16px;
+    --z-gap-grid: 20px;
+    --z-gap-form: 16px;
+  }
+}

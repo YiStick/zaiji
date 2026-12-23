@@ -1,0 +1,173 @@
+/* 顶栏缺失方案入口按钮与宽幅缺失方案卡片弹框样式，全程使用三主题语义令牌。 */
+@layer features {
+  .synthesis-missing-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    white-space: nowrap;
+  }
+
+  .synthesis-missing-trigger[data-has-missing='true'] {
+    border-color: color-mix(in srgb, var(--z-brand-primary) 48%, var(--z-border-default));
+    background: color-mix(in srgb, var(--z-bg-recessed) 52%, var(--z-bg-surface));
+    color: var(--z-text-1);
+    font-weight: 600;
+  }
+
+  .synthesis-missing-trigger[data-has-missing='true']:hover {
+    background: color-mix(in srgb, var(--z-bg-recessed) 76%, var(--z-bg-surface));
+  }
+
+  .synthesis-missing-trigger:disabled {
+    opacity: 0.62;
+    color: var(--z-text-2);
+    cursor: default;
+  }
+
+  .synthesis-missing-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.4em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--z-brand-primary) 18%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .z-dialog-panel.synthesis-missing-dialog {
+    width: min(920px, 92vw);
+  }
+
+  .synthesis-missing-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2) var(--z-space-4);
+    margin-bottom: var(--z-space-4);
+  }
+
+  .synthesis-missing-summary-text {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .synthesis-missing-list {
+    display: grid;
+    gap: var(--z-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .synthesis-missing-card {
+    display: grid;
+    gap: var(--z-space-3);
+    min-width: 0;
+    padding: var(--z-space-3) var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+
+  .synthesis-missing-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2) var(--z-space-4);
+  }
+
+  .synthesis-missing-pool {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .synthesis-missing-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2) var(--z-space-3);
+  }
+
+  .synthesis-missing-times {
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .synthesis-missing-times strong {
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-section);
+    line-height: 1.1;
+  }
+
+  .synthesis-missing-action-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-compact-min-height);
+    padding: 2px var(--z-space-3);
+    border: 1px solid color-mix(in srgb, var(--z-brand-primary) 34%, var(--z-border-default));
+    border-radius: var(--z-radius-ctrl);
+    background: color-mix(in srgb, var(--z-bg-recessed) 44%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .synthesis-missing-edit-btn {
+    min-height: var(--control-compact-min-height);
+    padding: 4px var(--z-space-3);
+    border-color: color-mix(in srgb, var(--z-brand-primary) 44%, var(--z-border-default));
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+
+  .synthesis-missing-recipe {
+    min-width: 0;
+  }
+
+  .synthesis-missing-recipe .rc-slot-list[data-variant='compact'] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .synthesis-missing-recipe .rc-slot-item {
+    flex: 0 0 auto;
+  }
+
+  @media (max-width: 700px) {
+    .z-dialog-panel.synthesis-missing-dialog {
+      width: calc(100% - 32px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .synthesis-missing-dialog .synthesis-step-info {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .synthesis-missing-card {
+      padding: var(--z-space-3);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .synthesis-missing-recipe .rc-slot-list[data-variant='compact'] {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+  }
+}

@@ -1,0 +1,70 @@
+/* MonitorLayoutCanvas 四向等比任务栏安全避让带（零最小高度撑破，窄带自动隐藏裁切文案）。 */
+@layer features {
+  .z-monitor-reserved-summary {
+    color: var(--z-text-3);
+    font-size: var(--z-type-meta);
+  }
+
+  .z-monitor-taskbar-band {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    z-index: var(--z-idx-base);
+    overflow: hidden;
+  }
+
+  .z-monitor-taskbar-band[data-taskbar-edge="bottom"],
+  .z-monitor-taskbar-band[data-taskbar-edge="top"] {
+    inset-inline: 0;
+    padding-inline: var(--z-space-2);
+    container: taskbar-h / size;
+  }
+
+  .z-monitor-taskbar-band[data-taskbar-edge="bottom"] {
+    border-top: 1px solid var(--z-border-default);
+  }
+
+  .z-monitor-taskbar-band[data-taskbar-edge="top"] {
+    border-bottom: 1px solid var(--z-border-default);
+  }
+
+  .z-monitor-taskbar-band[data-taskbar-edge="left"],
+  .z-monitor-taskbar-band[data-taskbar-edge="right"] {
+    padding-block: var(--z-space-2);
+    writing-mode: vertical-rl;
+    container: taskbar-v / size;
+  }
+
+  .z-monitor-taskbar-band[data-taskbar-edge="left"] {
+    border-right: 1px solid var(--z-border-default);
+  }
+
+  .z-monitor-taskbar-band[data-taskbar-edge="right"] {
+    border-left: 1px solid var(--z-border-default);
+  }
+
+  .z-monitor-taskbar-band-label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  @container taskbar-h (max-height: 13px) {
+    .z-monitor-taskbar-band-label {
+      visibility: hidden;
+    }
+  }
+
+  @container taskbar-v (max-width: 13px) {
+    .z-monitor-taskbar-band-label {
+      visibility: hidden;
+    }
+  }
+}

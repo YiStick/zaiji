@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "323",
+    "awakened": true,
+    "id": "3231",
+    "name": "扔石头",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-a7da5570088f8d281dbac3e01b577c0d222c48902554026e5463ba9c94b653f4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "向敌方目标扔出石头，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "323",
+    "awakened": true,
+    "id": "3232",
+    "name": "遮雨",
+    "type": "被动",
+    "icon": "/assets/skills/capture-d29c871a9dac71841a37596366646172ae4cb7d58cc9109d71b47cf27f9bfd89.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "提升效果抵抗增至15%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "提升效果抵抗增至20%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "提升效果抵抗增至25%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "非召唤物的友方回合开始时，治疗等同其生命上限5%的生命"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n妖怪屋散发出神奇的灵力，使非召唤物的友方全体提升10%效果抵抗，自身提升双倍。"
+  },
+  {
+    "heroId": "323",
+    "awakened": true,
+    "id": "3233",
+    "name": "再会之音",
+    "type": "主动",
+    "icon": "/assets/skills/capture-3cd832f312289797916ea8efae37831ffe5d6f7ff479cb521214cfd3e382b472.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3233:1",
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3233:1",
+          "tips:3:1"
+        ],
+        "upgrade": "提升伤害效果增至15%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3233:1",
+          "tips:3:1"
+        ],
+        "upgrade": "友方消耗欢愉标记时，使其额外增加25%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3233:1",
+          "tips:3:1"
+        ],
+        "upgrade": "提升伤害效果增至20%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3233:1",
+          "tips:3:1"
+        ],
+        "upgrade": "获得欢愉标记增至3层"
+      }
+    ],
+    "effects": {
+      "buff:3233:1": {
+        "description": "其他友方回合结束时，消耗1层并获得1点鬼火。",
+        "name": "欢愉标记",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "妖怪屋在平常时候处于迷梦状态，拥有欢愉标记时免疫控制效果，妖怪屋将保持清醒。清醒状态时使友方全体提升10%伤害，自身提升75%效果抵抗。\n回合开始时，天井下暂时唤醒身下的妖怪屋，使其保持清醒状态直到回合结束。\n【施放】自身获得2层欢愉标记，持续1回合。"
+  }
+]

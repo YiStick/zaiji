@@ -1,0 +1,154 @@
+[
+  {
+    "heroId": "382",
+    "awakened": false,
+    "id": "3822",
+    "name": "灵巡",
+    "type": "被动",
+    "icon": "/assets/skills/wiki-7aa8116485c36763a8d4ccc775df119d6b4c6cb2be127c946c930138ab6fcbcf.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3822:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3822:2"
+        ],
+        "upgrade": "海灵的随机触发效果种类增加封印效果"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3822:3"
+        ],
+        "upgrade": "海灵的随机触发效果种类增加冰冻效果"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3822:3"
+        ],
+        "upgrade": "附着海灵的友方数量增加至2个"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3822:3"
+        ],
+        "upgrade": "先机：为自身附着海灵，维持1回合"
+      }
+    ],
+    "effects": {
+      "buff:3822:1": {
+        "description": "受到敌方攻击时生效1次，生效3次后消失，单个回合内受到同一敌方多次攻击只生效1次。生效时有80%基础概率使攻击者随机触发降低攻击30%、降低25%速度、降低30%防御中的1个效果，持续1回合。",
+        "name": "海灵",
+        "references": []
+      },
+      "buff:3822:2": {
+        "description": "受到敌方攻击时生效1次，生效3次后消失，单个回合内受到同一敌方多次攻击只生效1次。生效时有80%基础概率使攻击者随机触发降低攻击30%、降低25%速度、降低30%防御、封印中的1个效果，持续1回合。",
+        "name": "海灵",
+        "references": []
+      },
+      "buff:3822:3": {
+        "description": "受到敌方攻击时生效1次，生效3次后消失，单个回合内受到同一敌方多次攻击只生效1次。生效时有80%基础概率使攻击者随机触发降低攻击30%、降低25%速度、降低30%防御、封印、冰冻中的1个效果，持续1回合。",
+        "name": "海灵",
+        "references": []
+      }
+    },
+    "baseDescription": "海灵徘徊，回合结束时，为随机1个非召唤物友方目标附着海灵，维持1回合。"
+  },
+  {
+    "heroId": "382",
+    "awakened": false,
+    "id": "3823",
+    "name": "海心落",
+    "type": "主动",
+    "icon": "/assets/skills/capture-2dc17dc894701f94181802f4c1553f218597f7a464d4170bcf6620e106a287fc.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "治疗的生命上限增加至14%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "治疗时额外为自身治疗生命上限16%的生命"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "治疗的生命上限增加至16%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "治疗时额外使目标增加20%防御，持续2回合"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "凝聚海洋的力量，为2个生命比例最低的非召唤物友方目标治疗生命上限12%的生命。回合开始前，场上附着海灵的友方数量每存在一个，本次治疗量增加10%。"
+  },
+  {
+    "heroId": "382",
+    "awakened": true,
+    "id": "3821",
+    "name": "波缀",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-aa3b5f4f6cbab94a7f82939e36d1cfbf00a42c710bf2a0b78845b82ce0017c87.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "海灵跃出，对敌方目标造成攻击100%的伤害。"
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "heroId": "371",
+    "awakened": true,
+    "id": "3712",
+    "name": "猿形毕露",
+    "type": "被动",
+    "icon": "/assets/skills/capture-e896c29fb6ff5ccadf231c61dcee626c42db95192f6289ef634c0564b8861281.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "普攻降低敌方目标20%效果抵抗"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "普攻额外附加20%易伤效果"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "普攻降低敌方目标40%效果抵抗"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "普攻额外附加40%易伤效果"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "当川猿无法变幻形态时解锁该技能。普攻额外降低敌方目标10%效果抵抗，持续2回合。"
+  },
+  {
+    "heroId": "372",
+    "awakened": true,
+    "id": "3721",
+    "name": "琉璃光",
+    "type": "普攻",
+    "icon": "/assets/skills/game-8818523d41fcce69ea63ff266f7a1c7f00103dd85e9fd992e9653341f7cc7fff.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "撷月光凝成琉璃，对敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "372",
+    "awakened": true,
+    "id": "3722",
+    "name": "愿满夜",
+    "type": "主动",
+    "icon": "/assets/skills/game-72c2cf3e0ca9468e9d9d2e34379ddd667aacd98d789880368a5a86169bfa3b9c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3722:1",
+          "buff:3723:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3722:1",
+          "buff:3723:1"
+        ],
+        "upgrade": "幻境中御魂产生的鬼火优先转化为等量愿力"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3722:1",
+          "buff:3723:1"
+        ],
+        "upgrade": "幻境中自身回合开始时获得3点愿力"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3722:1",
+          "buff:3723:1"
+        ],
+        "upgrade": "幻境效果增加为2回合"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:3722:1",
+          "buff:3723:1"
+        ],
+        "upgrade": "先机：施放「愿满夜」"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3722:1": {
+        "description": "最多储存8点。当友方目标施放技能鬼火不足时，可使用等量愿力代替。",
+        "name": "愿力",
+        "references": []
+      },
+      "buff:3723:1": {
+        "description": "获得因幡辉夜姬暴击伤害和防御属性的30%，最多获得不超过120%暴击伤害和200防御。",
+        "name": "愿佑",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n创造存在1回合的幻境并获得3点愿力。幻境中自身效果抵抗增加80%，除自身外的友方式神施放技能时，获得愿佑，维持1回合。"
+  }
+]

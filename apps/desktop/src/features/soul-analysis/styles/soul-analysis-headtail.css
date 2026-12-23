@@ -1,0 +1,129 @@
+/* 板块一顶部「头 / 命中尾 / 抵抗尾（满速）」卡片计数条与满速御魂芯片列表样式。 */
+@layer features {
+  .sa-kpi-card--headtail {
+    justify-content: flex-start;
+  }
+  .sa-kpi-triple {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--z-space-2);
+  }
+  .sa-kpi-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: auto;
+    padding: var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    text-align: center;
+    white-space: normal;
+    line-height: 1.3;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .sa-kpi-mini:hover:not(:disabled) {
+    border-color: var(--z-brand-primary);
+    background: var(--z-bg-hover);
+  }
+  .sa-kpi-mini:disabled {
+    cursor: default;
+  }
+  .sa-kpi-mini-label {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: 1.3;
+  }
+  .sa-kpi-mini-val {
+    font-size: var(--z-type-section);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .sa-kpi-mini-val--hit {
+    color: var(--z-brand-primary);
+    font-weight: 700;
+  }
+  .sa-kpi-mini-val--zero {
+    color: var(--z-text-2);
+    font-weight: 600;
+  }
+  .sa-headtail-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    max-height: 140px;
+    overflow-y: auto;
+    padding-right: 2px;
+    min-width: 0;
+  }
+  .sa-headtail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .sa-headtail-tag {
+    flex: 0 0 auto;
+    min-width: 44px;
+    padding: 3px var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: 6px;
+    background: var(--z-bg-hover);
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .sa-headtail-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .sa-headtail-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: auto;
+    max-width: 100%;
+    padding: 3px 8px 3px 5px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 999px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: 1.3;
+    white-space: normal;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .sa-headtail-chip:hover {
+    border-color: var(--z-brand-primary);
+    background: var(--z-bg-hover);
+  }
+  .sa-headtail-chip-name {
+    color: var(--z-text-1);
+    font-weight: 500;
+  }
+  .sa-headtail-chip-val {
+    color: var(--z-brand-primary);
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .sa-headtail-empty {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    padding: var(--z-space-1) 0;
+  }
+}

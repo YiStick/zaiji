@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "287",
+    "awakened": false,
+    "id": "2873",
+    "name": "回梦",
+    "type": "主动",
+    "icon": "/assets/skills/capture-e1e105986b6430748149c67a8d5b3d0f4b34c9b6d06125d0eea437a996be0bfd.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:15:1",
+          "tips:20:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:15:1",
+          "tips:20:1"
+        ],
+        "upgrade": "触发比例增至40%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:15:1",
+          "tips:20:1"
+        ],
+        "upgrade": "触发比例增至50%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:15:1",
+          "tips:20:1"
+        ],
+        "upgrade": "触发比例增至60%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:15:1",
+          "tips:20:1"
+        ],
+        "upgrade": "冷却回合数减1"
+      }
+    ],
+    "effects": {
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      }
+    },
+    "baseDescription": "使用宝匣的力量，记录友方全体的当前生命，维持2回合后生效。\n生效时，若友方当前生命低于记录值的30%，则恢复至30%。\n被记录的友方受到伤害时，若会因该次伤害而阵亡，则免疫该次伤害并立即生效。"
+  },
+  {
+    "heroId": "287",
+    "awakened": true,
+    "id": "2871",
+    "name": "流光",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-e28c60f0da6f689318a96f5f06e565b9662be57eb8f2f70267b2dea2144a7215.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "从宝匣中引出一道流光，攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "287",
+    "awakened": true,
+    "id": "2872",
+    "name": "溢彩",
+    "type": "被动",
+    "icon": "/assets/skills/capture-4bfe60b69c74471eeeff19bc25bc2f96a2b901cd0a983f17e5a1f7eff771cb2e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:6:1",
+          "tips:200:1",
+          "tips:2:1",
+          "tips:201:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "tips:200:1": {
+        "description": "包含以下5种，提升10%攻击、20%防御、10%暴击伤害、10点速度、10%效果抵抗。",
+        "name": "随机增益",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:201:1": {
+        "description": "包含以下5种，降低10%攻击、20%防御、10%暴击伤害、10点速度、10%效果抵抗。",
+        "name": "随机减益",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n友方行动前，使其获得护盾，能吸收匣中少女8％生命上限的伤害，持续2回合。同时获得1个随机增益效果，持续2回合。\n受到攻击时，有100%基础概率为攻击者附加1个随机减益效果，持续1回合。"
+  }
+]

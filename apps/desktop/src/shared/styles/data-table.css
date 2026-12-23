@@ -1,0 +1,91 @@
+/* 数据面板、分页容器与空读取状态布局样式（已移除裸控件覆盖与状态令牌误用）。 */
+@layer base {
+  .data-panel {
+    margin-top: 18px;
+    overflow: hidden;
+  }
+  .data-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding: var(--panel-padding) var(--panel-padding) var(--z-space-4);
+  }
+  .dataset-tools {
+    padding: 16px var(--panel-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .dataset-tools p {
+    font-size: 11px;
+    color: var(--z-text-2);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 500px;
+  }
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .table-wrap {
+    overflow: auto;
+    margin: 0 var(--panel-padding);
+  }
+  .hero-avatar {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 4px;
+    vertical-align: middle;
+    background: var(--z-bg-recessed);
+  }
+  .empty-table {
+    text-align: center;
+    color: var(--z-text-2);
+    padding: 28px;
+    font-size: 12px;
+  }
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 17px var(--panel-padding);
+    font-size: 11px;
+    color: var(--z-text-2);
+  }
+  .card-page-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pagination div {
+    display: flex;
+    gap: 8px;
+  }
+  .empty-reading {
+    border: 1px dashed var(--z-border-default);
+    background: var(--z-bg-recessed);
+    border-radius: var(--z-radius-recessed);
+    min-height: 240px;
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .empty-emblem {
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--z-text-2);
+    font-size: var(--panel-padding);
+  }
+}

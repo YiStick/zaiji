@@ -1,0 +1,124 @@
+/* sc-forms：左侧表单基础控件、式神头像与稀有度胶囊及基础面板网格。 */
+@layer features {
+  .sc-root label {
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+  }
+
+  .sc-field {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+
+  .sc-hero-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .sc-hero-avatar {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    border: 1px solid var(--sc-border);
+    object-fit: cover;
+    background: var(--sc-surface-alt);
+  }
+
+  .sc-hero-avatar-fallback {
+    display: grid;
+    place-items: center;
+    color: var(--z-text-2);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .sc-hero-meta {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  .sc-rarity-fieldset {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .sc-rarity-fieldset legend {
+    margin-bottom: 4px;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+
+  .sc-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .sc-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 27px;
+    padding: 3px 9px;
+    border: 1px solid var(--sc-border);
+    border-radius: 999px;
+    background: var(--sc-field-bg);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+
+  .sc-pill-btn.active {
+    background: var(--z-brand-btn-bg);
+    border-color: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+  }
+
+  .sc-pill-btn:hover:not(.active) {
+    border-color: var(--sc-accent);
+    background: var(--sc-accent-soft);
+  }
+
+  .sc-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .sc-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .sc-base-fieldset {
+    margin: 10px 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .sc-base-fieldset legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

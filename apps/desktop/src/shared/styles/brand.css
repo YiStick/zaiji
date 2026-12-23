@@ -1,0 +1,18 @@
+/* 崽记品牌图标使用独立图像，不再叠加旧文字徽章的主题边框与底色。 */
+@layer base {
+  .brand-mark.brand-icon {
+    display: block;
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    writing-mode: horizontal-tb;
+  }
+  .brand-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "action": "touch_head",
+    "bone": "biped_bone144",
+    "headBone": "bip01 head",
+    "firstFrame": 65,
+    "lastFrame": 170,
+    "referenceFrame": 64,
+    "returnFrame": 171,
+    "returnBlendFrames": 8,
+    "scope": "本机回放补齐佩戴挂接；沿用原版头盔网格和佩戴边界姿态，不声称复原游戏专用挂点脚本。"
+  }
+]

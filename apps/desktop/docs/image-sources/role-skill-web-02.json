@@ -1,0 +1,56 @@
+[
+  {
+    "roleId": "13",
+    "skillId": "1303",
+    "name": "诛邪箭",
+    "page": "https://www.acgnla.com/renwu/41.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611151946327.png",
+    "sha256": "394c73b37de57df6a31d361ceef71325a6ede8c208f98ced2efd88b33a9316b7",
+    "local": "/assets/skills/role-394c73b37de57df6a31d361ceef71325a6ede8c208f98ced2efd88b33a9316b7.png"
+  },
+  {
+    "roleId": "13",
+    "skillId": "1304",
+    "name": "秘术·豹眼",
+    "page": "https://www.acgnla.com/renwu/41.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611152012514.png",
+    "sha256": "c7cf05b03a80f1e5400eacff2ab4624b192bf9613cb1b3de117c38bc40f3e838",
+    "local": "/assets/skills/role-c7cf05b03a80f1e5400eacff2ab4624b192bf9613cb1b3de117c38bc40f3e838.png"
+  },
+  {
+    "roleId": "13",
+    "skillId": "1305",
+    "name": "秘术·影分身",
+    "page": "https://www.acgnla.com/renwu/41.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611152034509.png",
+    "sha256": "df7fc99fb114fdfb42784fa4e8ef4aeb72b94f6b54fb8189696c1b31fc2803b5",
+    "local": "/assets/skills/role-df7fc99fb114fdfb42784fa4e8ef4aeb72b94f6b54fb8189696c1b31fc2803b5.png"
+  },
+  {
+    "roleId": "13",
+    "skillId": "9031",
+    "name": "秘术·豹袭",
+    "page": "https://www.acgnla.com/renwu/41.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-24061115210ab.png",
+    "sha256": "4c18d6af544730b0779566b94ff72fafc79ee5c4e788c8e70cf39708beeedb82",
+    "local": "/assets/skills/role-4c18d6af544730b0779566b94ff72fafc79ee5c4e788c8e70cf39708beeedb82.png"
+  },
+  {
+    "roleId": "13",
+    "skillId": "9032",
+    "name": "悲声哀嚎",
+    "page": "https://www.acgnla.com/renwu/41.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611152135146.png",
+    "sha256": "96c4b68f162c7d4f6e81e5f8bb41c1e856b48c3e8f2f9bb9c922b3662453826a",
+    "local": "/assets/skills/role-96c4b68f162c7d4f6e81e5f8bb41c1e856b48c3e8f2f9bb9c922b3662453826a.png"
+  },
+  {
+    "roleId": "13",
+    "skillId": "9033",
+    "name": "秘术·穷追",
+    "page": "https://www.acgnla.com/renwu/41.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611152203262.png",
+    "sha256": "42ad1d9d47a463e154ee069006f52ea39119d847760eee5d53e314ac530ff7e1",
+    "local": "/assets/skills/role-42ad1d9d47a463e154ee069006f52ea39119d847760eee5d53e314ac530ff7e1.png"
+  }
+]

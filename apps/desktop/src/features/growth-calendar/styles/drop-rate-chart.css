@@ -1,0 +1,133 @@
+/* 版本 B 常驻魂本对比图图例、基准说明头与各魂本行容器。 */
+@layer features {
+  .dr-chart-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .dr-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dr-legend-swatch {
+    width: 14px;
+    height: 8px;
+    border-radius: 999px;
+  }
+
+  .dr-legend-swatch--cart {
+    background: var(--dr-track-cart);
+  }
+
+  .dr-legend-swatch--normal {
+    background: var(--dr-track-normal);
+  }
+
+  .dr-legend-line {
+    width: 16px;
+    height: 0;
+    border-top: 2px dashed var(--z-success-fg);
+  }
+
+  .dr-dual-chart-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    padding: 14px 16px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 10px;
+    background: var(--z-bg-surface);
+  }
+
+  .dr-benchmark-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+    padding: 7px 10px;
+    border: 1px dashed color-mix(in srgb, var(--z-success-fg) 38%, transparent);
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--z-success-fg) 9%, var(--z-bg-surface));
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+  }
+
+  .dr-benchmark-header strong {
+    color: var(--z-success-fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dr-dungeon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dr-track-row {
+    display: grid;
+    grid-template-columns: 164px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--z-border-default) 68%, transparent);
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--z-bg-surface) 58%, var(--z-bg-surface));
+    transition:
+      border-color 0.16s ease,
+      opacity 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  .dr-track-row--highlighted {
+    border-color: var(--z-brand-primary);
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--z-bg-recessed) 70%, var(--z-bg-surface)),
+      var(--z-bg-surface)
+    );
+    box-shadow: 0 2px 12px color-mix(in srgb, var(--z-brand-primary) 12%, transparent);
+  }
+
+  .dr-track-row--muted {
+    opacity: 0.52;
+  }
+
+  .dr-track-row--muted:hover {
+    opacity: 0.92;
+  }
+
+  .dr-track-name h3 {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+    font-weight: 700;
+  }
+
+  .dr-track-name p {
+    margin: 3px 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    line-height: 1.4;
+  }
+
+  @container page (max-width: 1060px) {
+    .dr-track-row {
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+
+  @container page (max-width: 680px) {
+    .dr-track-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

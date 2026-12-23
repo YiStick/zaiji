@@ -1,0 +1,38 @@
+/* 可复制字段的图标按钮与反馈提示（纯 2.0 语义令牌）。 */
+@layer base {
+  .copy-value {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--z-radius-ctrl);
+    color: var(--z-text-2);
+    background: transparent;
+    transition:
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      color var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .copy-button:hover:not(:disabled) {
+    color: var(--z-brand-primary);
+    background: var(--z-brand-soft-bg);
+    border-color: var(--z-brand-soft-border);
+  }
+  .copy-button:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  .copy-feedback {
+    color: var(--z-success-fg);
+    font-size: var(--z-type-meta);
+  }
+}

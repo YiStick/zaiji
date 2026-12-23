@@ -1,0 +1,193 @@
+/* 式神推荐卡片网格、头像与技能说明块样式，随容器宽度响应列数。 */
+@layer features {
+  .shikigami-rec-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--z-space-5);
+  }
+
+  @container page (min-width: 760px) {
+    .shikigami-rec-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container page (min-width: 1180px) {
+    .shikigami-rec-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .shikigami-rec-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    min-width: 0;
+    padding: var(--z-space-5);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--z-brand-primary) 6%, transparent);
+  }
+
+  .shikigami-rec-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+  }
+
+  .shikigami-rec-identity {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--z-space-3);
+    min-width: 0;
+  }
+
+  .shikigami-rec-avatar-wrap {
+    position: relative;
+    flex: none;
+  }
+
+  .shikigami-rec-avatar {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+  }
+
+  .shikigami-rec-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-1);
+    min-width: 0;
+  }
+
+  .shikigami-rec-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .shikigami-rec-name {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+    overflow-wrap: anywhere;
+  }
+
+  .shikigami-rec-usage {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex: none;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shikigami-rec-usage-rate {
+    color: var(--z-brand-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: var(--leading-section);
+  }
+
+  .shikigami-rec-usage-sub {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .shikigami-rec-skill-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    padding: var(--z-space-3);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .shikigami-rec-skill-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+
+  .shikigami-rec-skill-patterns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shikigami-rec-pattern-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-1);
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+
+  .shikigami-rec-skill-meta {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shikigami-rec-skill-summary {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .shikigami-rec-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-1);
+  }
+
+  .shikigami-rec-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    margin-top: auto;
+    padding-top: var(--z-space-3);
+    border-top: 1px solid var(--z-border-default);
+  }
+
+  .shikigami-rec-sample {
+    flex: 1 1 150px;
+    min-width: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 700px) {
+    .shikigami-rec-card {
+      padding: var(--z-space-4);
+    }
+  }
+}

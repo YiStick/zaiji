@@ -1,0 +1,13 @@
+# 虚拟定位桥接库：只改写游戏进程内缓存的定位属性，不遍历资产和后台状态。
+[package]
+name = "zaiji-location-agent"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/YiStick/zaiji"
+[lib]
+# 文件名带版本，便于游戏仍加载旧版时并存更新。
+name = "zaiji_location_agent_v1"
+crate-type = ["cdylib"]
+[dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_LibraryLoader"] }

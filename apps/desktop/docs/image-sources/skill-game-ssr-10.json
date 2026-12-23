@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "5912",
+    "hero": "雪御前",
+    "skillName": "龙胆·绽",
+    "screenshot": "ssr雪御前.png",
+    "indexHash": "a8c79418af04526aa80b06807c7dc211",
+    "package": "icon2.wpk",
+    "sha256": "4d38cc285df1a661c9b41217caf3f9f91779986f772fc6f31cb53e273726421f",
+    "local": "/assets/skills/game-4d38cc285df1a661c9b41217caf3f9f91779986f772fc6f31cb53e273726421f.png"
+  },
+  {
+    "skillId": "5913",
+    "hero": "雪御前",
+    "skillName": "千雪·斩",
+    "screenshot": "ssr雪御前.png",
+    "indexHash": "8e7d95060c6fc8375b19fee03dfa226b",
+    "package": "icon2.wpk",
+    "sha256": "fa49dd263186054ead3790f3c830ae1c1728a0006f7e69bf985d486c22cda2db",
+    "local": "/assets/skills/game-fa49dd263186054ead3790f3c830ae1c1728a0006f7e69bf985d486c22cda2db.png"
+  },
+  {
+    "skillId": "2921",
+    "hero": "雪童子",
+    "skillName": "雪走",
+    "screenshot": "ssr雪童子.png",
+    "indexHash": "63cbe30d12d0168e85634dd7217caa27",
+    "package": "icon2.wpk",
+    "sha256": "a40013811026c1725dbf7a153500c636b8ae5f5e78291d5ca3666a4a904b6ea5",
+    "local": "/assets/skills/game-a40013811026c1725dbf7a153500c636b8ae5f5e78291d5ca3666a4a904b6ea5.png"
+  },
+  {
+    "skillId": "2922",
+    "hero": "雪童子",
+    "skillName": "霜天之织",
+    "screenshot": "ssr雪童子.png",
+    "indexHash": "dc6d256aa6426efe536d63aef2405361",
+    "package": "icon2.wpk",
+    "sha256": "93360f1b51247cf0a37f2078170b3c0783e2391b4c37c1b7af979c113b070051",
+    "local": "/assets/skills/game-93360f1b51247cf0a37f2078170b3c0783e2391b4c37c1b7af979c113b070051.png"
+  },
+  {
+    "skillId": "2923",
+    "hero": "雪童子",
+    "skillName": "胧月雪华斩",
+    "screenshot": "ssr雪童子.png",
+    "indexHash": "2768336eb83fbacc8e024baac03200fc",
+    "package": "icon2.wpk",
+    "sha256": "124b1999a0ca28ed42af0e36a0cda1ba7824cdb5d066693724eb3527406b2ef1",
+    "local": "/assets/skills/game-124b1999a0ca28ed42af0e36a0cda1ba7824cdb5d066693724eb3527406b2ef1.png"
+  },
+  {
+    "skillId": "2661",
+    "hero": "青行灯",
+    "skillName": "幽光",
+    "screenshot": "ssr青行灯.png",
+    "indexHash": "31f6853d51242b50e89b0783d726630a",
+    "package": "icon2.wpk",
+    "sha256": "94f4556843269683ff3804c9fff0b7f48a355502afd104abc12eda3ec620e735",
+    "local": "/assets/skills/game-94f4556843269683ff3804c9fff0b7f48a355502afd104abc12eda3ec620e735.png"
+  },
+  {
+    "skillId": "2662",
+    "hero": "青行灯",
+    "skillName": "明灯",
+    "screenshot": "ssr青行灯.png",
+    "indexHash": "338d188a1f45fc420f8c46e11dbe5157",
+    "package": "icon2.wpk",
+    "sha256": "576cfe84660e7d9e89d042f4b6a1eb3da9b96f3474cc5abf55c46d9044a41bc3",
+    "local": "/assets/skills/game-576cfe84660e7d9e89d042f4b6a1eb3da9b96f3474cc5abf55c46d9044a41bc3.png"
+  },
+  {
+    "skillId": "2663",
+    "hero": "青行灯",
+    "skillName": "吸魂灯",
+    "screenshot": "ssr青行灯.png",
+    "indexHash": "b30a5cc989646c28b572a12760606cda",
+    "package": "icon2.wpk",
+    "sha256": "fd2d44c0de070f1f4d52c4a45eee507fcb0b3b310b802634367192a55ad83813",
+    "local": "/assets/skills/game-fd2d44c0de070f1f4d52c4a45eee507fcb0b3b310b802634367192a55ad83813.png"
+  },
+  {
+    "skillId": "3111",
+    "hero": "面灵气",
+    "skillName": "注灵",
+    "screenshot": "ssr面灵气.png",
+    "indexHash": "12f6d4007b9dba8709b8bd4da076f755",
+    "package": "icon2.wpk",
+    "sha256": "679fc41b7361a9e7cc473ec22414e90cda7078db4eab5580e3ec8a251c216588",
+    "local": "/assets/skills/game-679fc41b7361a9e7cc473ec22414e90cda7078db4eab5580e3ec8a251c216588.png"
+  },
+  {
+    "skillId": "3112",
+    "hero": "面灵气",
+    "skillName": "轮回之面",
+    "screenshot": "ssr面灵气.png",
+    "indexHash": "ddc8e8c6af8d6b62ff0fff518ef9ef1e",
+    "package": "icon2.wpk",
+    "sha256": "4f2d066e83346c275b3a9b465b711c0b9dabbd6b3510914b9af58d02916c736b",
+    "local": "/assets/skills/game-4f2d066e83346c275b3a9b465b711c0b9dabbd6b3510914b9af58d02916c736b.png"
+  },
+  {
+    "skillId": "3113",
+    "hero": "面灵气",
+    "skillName": "禁断之面",
+    "screenshot": "ssr面灵气.png",
+    "indexHash": "2d934647ec0a40572efa1c5f1798de57",
+    "package": "icon2.wpk",
+    "sha256": "7f33062c80020ab92b0618c24d71b885ef6349a561b320d65fa6aea4a94b5977",
+    "local": "/assets/skills/game-7f33062c80020ab92b0618c24d71b885ef6349a561b320d65fa6aea4a94b5977.png"
+  },
+  {
+    "skillId": "3891",
+    "hero": "须佐之男",
+    "skillName": "雷霆式",
+    "screenshot": "ssr须佐之男.png",
+    "indexHash": "cc2ee9b892fbefa1b9d68fe456a1e1d0",
+    "package": "icon2.wpk",
+    "sha256": "12b2456fc02a16d624406dc397a10fa992845cfee94786081eace2951593b98e",
+    "local": "/assets/skills/game-12b2456fc02a16d624406dc397a10fa992845cfee94786081eace2951593b98e.png"
+  },
+  {
+    "skillId": "3892",
+    "hero": "须佐之男",
+    "skillName": "神之领域",
+    "screenshot": "ssr须佐之男.png",
+    "indexHash": "c34f1f24a71b4422d6f59a13bebbf6db",
+    "package": "icon2.wpk",
+    "sha256": "9526712ef87eff44735f6c7ca3983a0af41b75619228b1df28a2cc3a00e54067",
+    "local": "/assets/skills/game-9526712ef87eff44735f6c7ca3983a0af41b75619228b1df28a2cc3a00e54067.png"
+  },
+  {
+    "skillId": "3893",
+    "hero": "须佐之男",
+    "skillName": "天雷万象",
+    "screenshot": "ssr须佐之男.png",
+    "indexHash": "bedeb9608c513c977069d7354e397989",
+    "package": "icon2.wpk",
+    "sha256": "688ab4e461dd06f8840184313b672d39246f87aa2a5b62a20b030da47ff87a0f",
+    "local": "/assets/skills/game-688ab4e461dd06f8840184313b672d39246f87aa2a5b62a20b030da47ff87a0f.png"
+  },
+  {
+    "skillId": "3691",
+    "hero": "食灵",
+    "skillName": "开锅",
+    "screenshot": "ssr食灵.png",
+    "indexHash": "8581884f37846da41ca02b773e5ae21f",
+    "package": "icon2.wpk",
+    "sha256": "b6cee7831fd8fc6f5f0db79686857a0bb0f0dc3597e2d94cec1c884be11f2e4b",
+    "local": "/assets/skills/game-b6cee7831fd8fc6f5f0db79686857a0bb0f0dc3597e2d94cec1c884be11f2e4b.png"
+  },
+  {
+    "skillId": "3692",
+    "hero": "食灵",
+    "skillName": "热浪",
+    "screenshot": "ssr食灵.png",
+    "indexHash": "b4b1b9422c68da9c03b5bae63e74d0f2",
+    "package": "icon2.wpk",
+    "sha256": "6028dd3c0b4b929ec150dba9c09d5f6209f6c6dbe7a8cf1403cf2d4664f3ef75",
+    "local": "/assets/skills/game-6028dd3c0b4b929ec150dba9c09d5f6209f6c6dbe7a8cf1403cf2d4664f3ef75.png"
+  },
+  {
+    "skillId": "3693",
+    "hero": "食灵",
+    "skillName": "梦想料理",
+    "screenshot": "ssr食灵.png",
+    "indexHash": "0af3418fe6ab6cebd34a78ccc6cd16a8",
+    "package": "icon2.wpk",
+    "sha256": "ad242fada9f678f0a18123829e0e5786ee64060a270f67bad1d53d215ac2e50e",
+    "local": "/assets/skills/game-ad242fada9f678f0a18123829e0e5786ee64060a270f67bad1d53d215ac2e50e.png"
+  }
+]

@@ -1,0 +1,171 @@
+/* @zaiji/game-assets 主题配色画廊与双变体（detailed / compact）样式（@layer features，零裸色值、零几何跳动）。 */
+
+@layer features {
+  .z-theme-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .z-theme-gallery-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .z-theme-gallery-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .z-theme-gallery-title {
+    font-weight: 600;
+    color: var(--z-text-1);
+  }
+
+  .z-theme-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 336px), 1fr));
+    gap: 12px;
+  }
+
+  .z-theme-gallery-grid[data-variant="compact"] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 276px), 1fr));
+  }
+
+  .z-theme-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 主题卡片选中态：顶部 3px 品牌渐变强调条 + 明确品牌双环，彻底告别微弱 1px 细边。 */
+  .z-theme-card[data-selected="true"] {
+    border-color: var(--z-brand-primary);
+    background-color: color-mix(
+      in srgb,
+      var(--z-bg-surface) 90%,
+      var(--z-brand-soft-bg)
+    );
+    box-shadow:
+      0 0 0 1.5px var(--z-brand-primary),
+      0 0 0 4px var(--z-brand-glow),
+      var(--z-shadow-card);
+  }
+
+  .z-theme-card[data-selected="true"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: var(--z-radius-card) var(--z-radius-card) 0 0;
+    background: var(--z-brand-line);
+    opacity: 1;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .z-theme-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .z-theme-card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .z-theme-card-active-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: var(--z-radius-pill);
+    background: var(--z-brand-btn-bg);
+    color: var(--z-btn-primary-fg);
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px var(--z-brand-glow);
+  }
+
+  /* 精简用户态（compact）主题卡：固定顶行高度与单行截断，三风格切换 CLS = 0.0000。 */
+  .z-theme-card[data-variant="compact"] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: var(--z-pad-recessed) var(--z-pad-card);
+  }
+
+  .z-theme-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+  }
+
+  .z-theme-card-title-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .z-theme-card-name {
+    font-size: var(--z-type-card);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--z-text-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .z-theme-card-tag {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .z-theme-card-meta {
+    font-size: var(--z-type-meta);
+    line-height: 1.4;
+    min-height: 1.4em;
+    color: var(--z-text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .z-theme-card-ribbon {
+    display: flex;
+    align-items: stretch;
+    height: 14px;
+    border-radius: var(--z-radius-pill);
+    overflow: hidden;
+    border: 1px solid var(--z-border-subtle);
+    background: var(--z-bg-recessed);
+    box-shadow: inset 0 1px 0 var(--z-glass-border);
+  }
+
+  .z-theme-card-ribbon-stop {
+    min-width: 0;
+  }
+
+  .z-theme-card-ribbon-stop + .z-theme-card-ribbon-stop {
+    border-left: 1px solid var(--z-border-subtle);
+  }
+}

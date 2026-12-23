@@ -1,0 +1,158 @@
+[
+  {
+    "heroId": "303",
+    "awakened": true,
+    "id": "3033",
+    "name": "神之一手",
+    "type": "主动",
+    "icon": "/assets/skills/capture-7b96bde32057573f83ccf869a74c603c5096b8722b72378ef28a60abc2e8c37e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至44%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至46%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至48%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至51%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "投出棋子攻击9次，首次攻击敌方目标，余下次数攻击随机敌方，每次造成攻击42%伤害。"
+  },
+  {
+    "heroId": "304",
+    "awakened": false,
+    "id": "3041",
+    "name": "一矢",
+    "type": "普攻",
+    "icon": "/assets/skills/game-0abdc23a265bfa6231a562686a3d7192b68de731009cc7af799d28cf70fb29c5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "tips:105:1",
+          "tips:106:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "tips:105:1",
+          "tips:106:1"
+        ],
+        "upgrade": "伤害增加至84%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "tips:105:1",
+          "tips:106:1"
+        ],
+        "upgrade": "伤害增加至88%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "tips:105:1",
+          "tips:106:1"
+        ],
+        "upgrade": "伤害增加至92%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "tips:105:1",
+          "tips:106:1"
+        ],
+        "upgrade": "伤害增加至100%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:104:1": {
+        "description": "无法施放技能。",
+        "name": "沉默",
+        "references": []
+      },
+      "tips:105:1": {
+        "description": "式神所配戴御魂效果失效。",
+        "name": "封印",
+        "references": []
+      },
+      "tips:106:1": {
+        "description": "式神被动技能失效。",
+        "name": "压制",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击敌方目标，造成攻击80%伤害。\n敌方行动后，有5%概率对其施放『一矢·封魔』，造成等同『一矢』伤害，并有100%基础概率使其沉默、封印、压制、减疗75%，且不触发其御魂及被动。"
+  },
+  {
+    "heroId": "304",
+    "awakened": false,
+    "id": "3042",
+    "name": "狐狩界",
+    "type": "主动",
+    "icon": "/assets/skills/game-0ad95bd4cfb36682ca4be3a6b6170842628592bb9a7b5bcc4a39a4e77971d580.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3041:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:3041:1": {
+        "description": "每层使友方全体提升3%防御、2%伤害、1点速度。",
+        "name": "灵符",
+        "references": []
+      }
+    },
+    "baseDescription": "创造存在1回合的结界，使『一矢·封魔』的施放概率提升至40%，且在施放时将获得4层灵符，上限12层。"
+  }
+]

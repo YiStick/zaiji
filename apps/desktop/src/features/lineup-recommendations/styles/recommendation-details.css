@@ -1,0 +1,134 @@
+/* 详情中的业务排版；弹框表面、关闭和滚动由共享组件负责。 */
+@layer features {
+  .recommendation-detail-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-4);
+    margin-bottom: var(--z-space-6);
+  }
+  .recommendation-detail-intro h3 {
+    margin: 0;
+    font-size: var(--z-type-section);
+    line-height: var(--leading-heading);
+  }
+  .recommendation-detail-section {
+    display: grid;
+    gap: var(--z-space-3);
+    margin-top: var(--z-space-6);
+    padding-top: var(--z-space-6);
+    border-top: 1px solid var(--z-border-default);
+  }
+  .recommendation-detail-section h3,
+  .recommendation-detail-section label {
+    margin: 0;
+    font-size: var(--z-type-card);
+    font-weight: 600;
+  }
+  .recommendation-detail-section p {
+    margin: 0;
+    line-height: var(--leading-body);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .recommendation-detail-section textarea {
+    width: 100%;
+    min-width: 0;
+    padding: var(--z-space-3);
+    resize: vertical;
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-input);
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-help);
+  }
+  .recommendation-detail-section textarea:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 1px;
+  }
+
+  .recommendation-detail-members {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--z-space-3);
+  }
+
+  .recommendation-detail-member {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    padding: var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+
+  .recommendation-detail-member-head {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-3);
+    min-width: 0;
+  }
+
+  .recommendation-detail-avatar {
+    width: 44px;
+    height: 44px;
+    flex: none;
+  }
+
+  .recommendation-detail-member-title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-1);
+    min-width: 0;
+  }
+
+  .recommendation-detail-member-title strong {
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+    line-height: var(--leading-heading);
+  }
+
+  .recommendation-detail-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-1);
+  }
+
+  .recommendation-detail-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .recommendation-detail-pill.is-accent {
+    border-color: color-mix(in srgb, var(--z-brand-primary) 45%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+
+  .recommendation-detail-loadout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .recommendation-detail-note {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+    overflow-wrap: anywhere;
+  }
+}

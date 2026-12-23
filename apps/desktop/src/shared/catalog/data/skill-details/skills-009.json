@@ -1,0 +1,154 @@
+[
+  {
+    "heroId": "206",
+    "awakened": true,
+    "id": "2063",
+    "name": "泡泡之牢",
+    "type": "主动",
+    "icon": "/assets/skills/capture-61e5a6d6206fe490bbf3b91cb56766ce3f6488fda44ab2504240062633ae192f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:110:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:110:1"
+        ],
+        "upgrade": "对被禁锢的敌方，在回合后造成攻击50%伤害"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:110:1"
+        ],
+        "upgrade": "禁锢吸收量增至165%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:110:1"
+        ],
+        "upgrade": "造成伤害增加至63%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:110:1"
+        ],
+        "upgrade": "禁锢吸收量增至180%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:110:1": {
+        "description": "被禁锢的敌方行动时只能使用普攻，敌方造成足够伤害可以打破禁锢。",
+        "name": "禁锢",
+        "references": []
+      }
+    },
+    "baseDescription": "将泡泡化作牢笼，有100%基础概率将敌方目标禁锢，禁锢能吸收攻击150%伤害，并降低20%暴击，持续2回合。"
+  },
+  {
+    "heroId": "207",
+    "awakened": false,
+    "id": "2071",
+    "name": "猫爪",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-a7bd4bf0df7f481b1968dae55fe5a3d671879a064de9fc18bad5d1894de9fcf3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "伸出利爪狠抓敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "207",
+    "awakened": false,
+    "id": "2073",
+    "name": "报复",
+    "type": "主动",
+    "icon": "/assets/skills/capture-e317b0a8ac97f86784a5a4d66395f7062372ae8eafca9b466b7775ca2a56a82c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至77%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至81%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至89%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "张牙舞爪，仿佛有发泄不完的怨恨，攻击敌方目标3次，每次造成攻击73%伤害。"
+  }
+]

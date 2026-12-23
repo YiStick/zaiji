@@ -1,0 +1,122 @@
+[
+  {
+    "heroId": "208",
+    "awakened": false,
+    "id": "2083",
+    "name": "烈焰之酒",
+    "type": "主动",
+    "icon": "/assets/skills/capture-bba84eb9d06d567b486b75f98649dc213572c53492090c39e127cdebf5d179e0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至14%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至16%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至18%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至20%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "喝下一口妖酒，治疗生命上限18%的生命，再喷出妖火攻击敌方全体，造成等同自身当前生命12%伤害。"
+  },
+  {
+    "heroId": "208",
+    "awakened": true,
+    "id": "2081",
+    "name": "妖酒壶",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-d24de022cd23283d57e47b378c75b2544126db71360c994deac2e681a35e3dc4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2081:1",
+          "tips:2:1",
+          "tips:111:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2081:1",
+          "tips:2:1",
+          "tips:111:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2081:1",
+          "tips:2:1",
+          "tips:111:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2081:1",
+          "tips:2:1",
+          "tips:111:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2081:1",
+          "tips:2:1",
+          "tips:111:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {
+      "buff:2081:1": {
+        "description": "醉人的妖酒气息，可以被『烈焰之酒』技能点燃。",
+        "name": "酒气",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:111:1": {
+        "description": "视为嘲讽，但无法被驱散。被挑衅的敌方在行动时，强制使用普攻攻击挑衅的来源目标。",
+        "name": "挑衅",
+        "references": []
+      }
+    },
+    "baseDescription": "用酒壶狠狠地砸敌方目标的脑门，造成攻击100%伤害并附加1层酒气，上限5层，持续至战斗结束。此外还有50%基础概率对其挑衅，持续1回合。"
+  }
+]

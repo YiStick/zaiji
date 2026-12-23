@@ -1,0 +1,103 @@
+/* 工作台预览复用应用尺寸和语义色；本文件只维护页面组合与概览。 */
+@layer features {
+  .wb-page {
+    color: var(--z-text-1);
+  }
+  .wb-context {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--z-space-3);
+    padding: var(--z-space-4) var(--panel-padding);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    font-size: var(--z-type-body);
+  }
+  .wb-feedback {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .wb-context[role='alert'] {
+    color: var(--z-danger-fg);
+  }
+  .wb-overview,
+  .wb-panel,
+  .wb-workspace {
+    min-width: 0;
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+  }
+  .wb-overview {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--z-space-4) var(--z-space-6);
+    padding: var(--z-space-4) var(--panel-padding);
+  }
+  .wb-date {
+    display: grid;
+    gap: var(--z-space-1);
+  }
+  .wb-date strong {
+    font-size: var(--z-type-card);
+  }
+  .wb-date span,
+  .wb-summary dt {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .wb-summary {
+    flex: 1 1 400px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--z-space-3);
+    margin: 0;
+  }
+  .wb-summary > div {
+    min-width: 0;
+    border-left: 1px solid var(--z-border-default);
+    padding-left: var(--z-space-4);
+  }
+  .wb-summary dd {
+    margin: var(--z-space-1) 0 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-studio);
+    font-weight: 700;
+    line-height: var(--leading-heading);
+    font-variant-numeric: tabular-nums;
+  }
+  .wb-summary dd span {
+    font-size: var(--z-type-meta);
+    font-weight: 400;
+    color: var(--z-text-2);
+  }
+  .wb-panel {
+    padding: var(--panel-padding);
+  }
+  .wb-badge {
+    display: inline-flex;
+    padding: var(--z-space-1) var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    color: var(--z-text-2);
+    background: var(--z-bg-surface);
+    font-size: var(--z-type-meta);
+  }
+  .wb-workspace > .wb-tab-panel > .wb-panel {
+    border: 0;
+    border-radius: 0 0 var(--z-radius-card) var(--z-radius-card);
+    background: transparent;
+  }
+  .wb-workspace > .wb-card-tabs {
+    border-radius: var(--z-radius-card) var(--z-radius-card) 0 0;
+  }
+  @container page (max-width: 480px) {
+    .wb-summary {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

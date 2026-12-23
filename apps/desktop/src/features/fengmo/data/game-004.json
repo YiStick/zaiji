@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-31",
+    "question": "通过参加「百鬼夜行」，可能获得什么？",
+    "answer": "式神碎片",
+    "options": [
+      "式神碎片",
+      "勾玉",
+      "金币",
+      "式神皮肤"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-32",
+    "question": "觉醒材料有几种？",
+    "answer": "4",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "5"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-33",
+    "question": "进行结界突破需要消耗的道具是？",
+    "answer": "结界挑战券",
+    "options": [
+      "结界挑战券",
+      "勾玉",
+      "金币",
+      "破碎的符咒"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-34",
+    "question": "召唤新式神需要消耗的道具是？",
+    "answer": "神秘的符咒",
+    "options": [
+      "神秘的符咒",
+      "大吉达摩",
+      "金币",
+      "勋章"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-35",
+    "question": "可以为式神提供大量经验的道具是？",
+    "answer": "招福达摩",
+    "options": [
+      "招福达摩",
+      "御魂",
+      "式神皮肤",
+      "勾玉"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-36",
+    "question": "式神满足以下哪个条件，才可以升星？",
+    "answer": "达到当前最大等级",
+    "options": [
+      "达到当前最大等级",
+      "觉醒",
+      "完成全部传记",
+      "全部技能满级"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-37",
+    "question": "以下哪些内容不可以在「图鉴」查看？",
+    "answer": "式神等级",
+    "options": [
+      "式神等级",
+      "式神图鉴",
+      "御魂图鉴",
+      "地域收集"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-38",
+    "question": "通过「阴阳术」，不能做到的是？",
+    "answer": "升级式神",
+    "options": [
+      "升级式神",
+      "更换阴阳师",
+      "查看阴阳师传记",
+      "更换阴阳师的装备技能"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-39",
+    "question": "技能「钱即正义」消耗几点鬼火？",
+    "answer": "2",
+    "options": [
+      "2",
+      "0",
+      "1",
+      "3"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-40",
+    "question": "挑战石距副本，需要消耗多少体力？",
+    "answer": "30",
+    "options": [
+      "30",
+      "20",
+      "10",
+      "40"
+    ],
+    "correctIndex": 0
+  }
+]

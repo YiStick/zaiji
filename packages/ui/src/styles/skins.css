@@ -1,0 +1,154 @@
+/* @zaiji/ui 三大设计风格（现代科技风 / 极简暗色风 / 平安京手账）标准化皮肤质感与触感规则。 */
+@layer styles {
+  /* 共用 L2 内容主卡与 L1 内凹槽基础骨架 */
+  .z-card {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    background-color: var(--z-bg-surface);
+    background-image: var(--z-surface-gradient);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    padding: var(--z-pad-card);
+    contain: style;
+    transition:
+      transform var(--z-dur-fast) var(--z-motion-ease-enter),
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      background-color var(--z-dur-normal) var(--z-ease-standard),
+      box-shadow var(--z-dur-fast) var(--z-ease-standard);
+  }
+
+  .z-card-interactive {
+    will-change: transform;
+  }
+
+  .z-card[data-selected="true"] {
+    border-color: var(--z-brand-primary);
+    background-color: color-mix(
+      in srgb,
+      var(--z-brand-soft-bg) 36%,
+      var(--z-bg-surface)
+    );
+    box-shadow:
+      0 0 0 1.5px var(--z-brand-primary),
+      0 0 0 4px var(--z-brand-glow),
+      var(--z-shadow-card);
+  }
+
+  .zaiji-root[data-style="glass"]
+    .z-card-interactive[data-selected="true"]:hover,
+  .zaiji-root[data-style="obsidian"]
+    .z-card-interactive[data-selected="true"]:hover,
+  .zaiji-root[data-style="journal"]
+    .z-card-interactive[data-selected="true"]:hover {
+    border-color: var(--z-brand-primary);
+    box-shadow:
+      0 0 0 1.5px var(--z-brand-primary),
+      0 0 0 5px var(--z-brand-glow),
+      var(--z-shadow-card);
+  }
+
+  .z-recessed {
+    min-width: 0;
+    max-width: 100%;
+    background-color: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+    padding: var(--z-pad-recessed);
+  }
+
+  /* ==================== 风格一：glass · 现代科技风（Linear / Stripe / Apple 净白精密质感） ==================== */
+  .zaiji-root[data-style="glass"] .z-card-interactive:hover {
+    transform: translateY(-1.5px);
+    border-color: var(--z-border-strong);
+    box-shadow:
+      0 2px 4px rgb(var(--z-shadow-rgb) / 5%),
+      0 10px 24px rgb(var(--z-shadow-rgb) / 8%),
+      0 0 0 1px var(--z-brand-soft-border);
+  }
+  .zaiji-root[data-style="glass"] .z-card-interactive:active {
+    transform: translateY(0) scale(0.992);
+  }
+
+  /* ==================== 风格二：obsidian · 极简暗色风（Linear Dark / Vercel Geist / Raycast） ==================== */
+  .zaiji-root[data-style="obsidian"] {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .zaiji-root[data-style="obsidian"] .z-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12px;
+    right: 12px;
+    height: 1px;
+    background: var(--z-obsidian-top-glow);
+    opacity: 0.85;
+    pointer-events: none;
+    transition: opacity var(--z-dur-fast) var(--z-ease-standard);
+  }
+
+  .zaiji-root[data-style="obsidian"] .z-card-interactive:hover {
+    transform: translateY(-1px);
+    border-color: var(--z-border-strong);
+    box-shadow:
+      0 2px 6px rgb(0 0 0 / 40%),
+      0 12px 28px rgb(0 0 0 / 42%),
+      inset 0 1px 0 rgb(255 255 255 / 12%);
+  }
+  .zaiji-root[data-style="obsidian"] .z-card-interactive:hover::before {
+    opacity: 1;
+  }
+  .zaiji-root[data-style="obsidian"] .z-card-interactive:active {
+    transform: scale(0.992);
+  }
+
+  .zaiji-root[data-style="obsidian"] .z-card[data-ornament="corner"]::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: calc(var(--z-radius-card) - 5px);
+    pointer-events: none;
+    background:
+      linear-gradient(to right, var(--z-border-strong) 8px, transparent 8px) 0
+        0 / 10px 1px no-repeat,
+      linear-gradient(to bottom, var(--z-border-strong) 8px, transparent 8px) 0
+        0 / 1px 10px no-repeat,
+      linear-gradient(to left, var(--z-border-strong) 8px, transparent 8px) 100%
+        100% / 10px 1px no-repeat,
+      linear-gradient(to top, var(--z-border-strong) 8px, transparent 8px) 100%
+        100% / 1px 10px no-repeat;
+    opacity: 0.45;
+  }
+
+  .zaiji-root[data-style="obsidian"] .z-platform-icon[data-platform="douyin"],
+  .zaiji-root[data-style="obsidian"] .z-brand-halo {
+    filter: drop-shadow(0 0 6px rgb(255 255 255 / 22%));
+  }
+
+  /* ==================== 风格三：journal · 平安京手账（Notion / Craft / Hobonichi 精装纸墨） ==================== */
+  .zaiji-root[data-style="journal"] .z-card-interactive {
+    box-shadow:
+      0 1px 0 var(--z-card-lip),
+      0 4px 12px rgb(var(--z-shadow-rgb) / 5%);
+  }
+  .zaiji-root[data-style="journal"] .z-card-interactive:hover {
+    transform: translateY(-1.5px);
+    border-color: var(--z-border-strong);
+    box-shadow:
+      0 2px 0 var(--z-card-lip),
+      0 10px 22px rgb(var(--z-shadow-rgb) / 8%);
+  }
+  .zaiji-root[data-style="journal"] .z-card-interactive:active {
+    transform: translateY(0) scale(0.992);
+    box-shadow:
+      0 1px 0 var(--z-card-lip),
+      0 2px 6px rgb(var(--z-shadow-rgb) / 5%);
+  }
+
+  .zaiji-root[data-style="journal"] .z-stamp-font {
+    font-family: var(--z-font-rounded);
+  }
+}

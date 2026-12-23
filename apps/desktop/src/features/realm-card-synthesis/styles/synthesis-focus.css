@@ -1,0 +1,80 @@
+/* 游戏内方案详情焦点卡样式，图标与槽位排版已统一抽离至 shared/components/realm-card。 */
+@layer features {
+  .synthesis-focus {
+    min-width: 0;
+    padding: var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--z-bg-recessed) 72%, var(--z-bg-surface)),
+      var(--z-bg-surface) 88%
+    );
+  }
+
+  .synthesis-focus .section-heading {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: var(--z-space-2);
+    margin-bottom: var(--z-space-3);
+  }
+
+  .synthesis-focus .section-kicker {
+    margin-bottom: var(--z-space-1);
+    color: var(--z-brand-primary);
+  }
+
+  .synthesis-focus .section-title {
+    font-size: var(--z-type-studio);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .synthesis-focus-count {
+    display: grid;
+    justify-items: end;
+    gap: var(--z-space-1);
+    padding: var(--z-space-1) var(--z-space-3);
+    border-inline-start: 1px solid var(--z-border-default);
+    color: var(--z-text-2);
+    line-height: var(--leading-meta);
+    text-align: end;
+    white-space: nowrap;
+    font-size: var(--z-type-meta);
+  }
+
+  .synthesis-focus-count strong {
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-page);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .synthesis-focus-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--z-space-1) var(--z-space-4);
+    margin-top: var(--z-space-2);
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+
+  .synthesis-focus-foot p {
+    margin: 0;
+  }
+
+  @container page (max-width: 480px) {
+    .synthesis-focus {
+      padding: var(--z-space-2);
+    }
+
+    .synthesis-focus .section-title {
+      font-size: var(--z-type-section);
+    }
+
+    .synthesis-focus-count {
+      padding-inline: var(--z-space-2) var(--z-space-1);
+    }
+  }
+}

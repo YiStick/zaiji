@@ -1,0 +1,142 @@
+[
+  {
+    "heroId": "593",
+    "awakened": false,
+    "id": "5932",
+    "name": "霞光小调",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-99e35684402762c349265b60c8651729b5a180df56ea9d6f4be47c05559c4032.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5931:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5931:1"
+        ],
+        "upgrade": "处于悬赏的目标生命低于90%时，自身提升60点速度"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5931:1",
+          "tips:19:1"
+        ],
+        "upgrade": "悬赏存在时，自身造成伤害视同孤立"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5931:1",
+          "tips:19:1"
+        ],
+        "upgrade": "处于悬赏的目标生命低于60%时，『追猎新章』受到伤害降低效果与免疫控制概率加倍"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5931:1",
+          "tips:19:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：对敌方速度最快的非召唤物目标施放"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5931:1": {
+        "description": "敌方场上至多存在1个，存在时妖刀姬·绯夜猎刃攻击无视50%防御。携带者回合结束后，妖刀姬·绯夜猎刃提升30%行动条（妖刀姬·绯夜猎刃每个回合开始前限1次）。",
+        "name": "悬赏",
+        "references": []
+      },
+      "tips:19:1": {
+        "description": "最多只有1个敌方目标被孤立。自身无法被其他友方选中。受到的伤害无法被其他效果所分担、代替承受，例如式神白藏主「梦山狐影」、椒图「涓流」、御魂「薙魂」等。",
+        "name": "孤立",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。为指定敌方目标施加悬赏。"
+  },
+  {
+    "heroId": "593",
+    "awakened": false,
+    "id": "5933",
+    "name": "午夜猎歌",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-878f04e41570da0e99d2edcda2044255a6b09fda852bf154a3ba2402f3eb41f9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:5931:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:5931:1"
+        ],
+        "upgrade": "伤害提升至55%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:5931:1"
+        ],
+        "upgrade": "每当敌方非召唤物目标被击败时，伤害系数提升10%，至多提升50%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:5931:1"
+        ],
+        "upgrade": "伤害提升至60%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:5931:1"
+        ],
+        "upgrade": "每当敌方非召唤物目标被击败时，对生命最低的其他敌方无消耗施放（自身每个回合开始前限1次）"
+      }
+    ],
+    "effects": {
+      "buff:5931:1": {
+        "description": "敌方场上至多存在1个，存在时妖刀姬·绯夜猎刃攻击无视50%防御。携带者回合结束后，妖刀姬·绯夜猎刃提升30%行动条（妖刀姬·绯夜猎刃每个回合开始前限1次）。",
+        "name": "悬赏",
+        "references": []
+      }
+    },
+    "baseDescription": "妖刀姬·绯夜猎刃奏响午夜的猎歌。攻击敌方目标6次，每次造成攻击50%伤害。 若悬赏存在，则额外攻击处于悬赏的目标，伤害系数减半。"
+  }
+]

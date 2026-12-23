@@ -1,0 +1,124 @@
+[
+  {
+    "heroId": "315",
+    "awakened": true,
+    "id": "3151",
+    "name": "风缠",
+    "type": "普攻",
+    "icon": "/assets/skills/game-01028ab5bfe441ddb50314ba2a0371c4926da0a83ad16a1c514410b1988d0e5b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "聚风形成旋转羽刃攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "315",
+    "awakened": true,
+    "id": "3152",
+    "name": "幼羽",
+    "type": "被动",
+    "icon": "/assets/skills/game-c700b924b1c2ebd49bee5ce248ddcc20b0b54d56c2ae861ef684a701f26e1170.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "buff:3152:1",
+          "buff:3153:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "buff:3152:1": {
+        "description": "提升100%速度。",
+        "name": "穿云",
+        "references": []
+      },
+      "buff:3153:1": {
+        "description": "提升1点速度。",
+        "name": "逐风",
+        "references": []
+      }
+    },
+    "baseDescription": "施放技能进行攻击时，若对同一目标重复造成伤害，则技能伤害逐次递增10%。\n承受控制效果时，获得穿云，持续2回合。造成伤害时，获得逐风，上限80层；每获得40层逐风，施放『羽刃之风』鬼火消耗减少1点。"
+  },
+  {
+    "heroId": "315",
+    "awakened": true,
+    "id": "3153",
+    "name": "羽刃之风",
+    "type": "主动",
+    "icon": "/assets/skills/game-410f126fa9649b0fd7dab8737591d94e5b64572bcdba1994d42dfc992e2a8a70.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至42%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至44%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至50%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "唯一效果，每有1名非召唤物的敌方阵亡，初始攻击次数增加2次，最多增加4次。"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "召唤飓风形成羽刃旋涡攻击敌方目标5次，每次造成攻击40%伤害，并根据其他敌方数量，分裂出至多2个小型飓风，随机攻击其他敌方目标，每个造成攻击40%伤害。"
+  }
+]

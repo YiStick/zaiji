@@ -1,0 +1,110 @@
+/* sc-topbar：御魂计算顶部模式切换条、操作按钮组与阵容配置接收提示条。 */
+@layer features {
+  .sc-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    padding: 10px var(--z-space-4);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--z-radius-card);
+    background: var(--sc-surface);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--z-bg-shell) 8%, transparent);
+    color: var(--z-text-1);
+  }
+
+  .sc-mode-tabs {
+    display: inline-flex;
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--sc-border);
+    border-radius: 10px;
+    background: var(--sc-surface-alt);
+  }
+
+  .sc-mode-tab {
+    min-height: 32px;
+    padding: 5px 14px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+
+  .sc-mode-tab:hover {
+    background: color-mix(in srgb, var(--sc-accent) 10%, transparent);
+  }
+
+  .sc-mode-tab.active {
+    background: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+    border-color: var(--z-brand-btn-bg);
+  }
+
+  .sc-topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+    margin-left: auto;
+  }
+
+  .sc-topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .sc-topbar-actions .primary {
+    min-width: 112px;
+  }
+
+  .sc-topbar-actions .outline {
+    color: var(--z-text-1);
+    white-space: nowrap;
+  }
+
+  .sc-handoff-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    padding: 10px var(--z-space-4);
+    border: 1px solid var(--sc-accent);
+    border-radius: var(--z-radius-card);
+    background: var(--sc-accent-soft);
+    color: var(--z-text-1);
+  }
+
+  .sc-handoff-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .sc-handoff-copy strong {
+    font-size: var(--z-type-body);
+    color: var(--z-text-1);
+  }
+
+  .sc-handoff-copy span {
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+
+  .sc-handoff-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+}

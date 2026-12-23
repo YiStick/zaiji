@@ -1,0 +1,37 @@
+/* 结界卡合成 Design System 2.0 语义令牌样式（零裸色值，兼容三风格与纯实底省电模式）。 */
+@layer features {
+  .synthesis-page .synthesis-panel {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+  }
+
+  .synthesis-page .synthesis-goal-bar,
+  .synthesis-page .synthesis-step-item {
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+  }
+
+  .synthesis-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .synthesis-lab-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .synthesis-lab-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+}

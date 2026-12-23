@@ -1,0 +1,166 @@
+/* sc-results：右侧结果工作台进度条、Top N 候选切换、基线对比与精准面板总览条。 */
+@layer features {
+  .sc-progress-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    padding: 12px 16px;
+    border: 1px solid var(--sc-accent);
+    border-radius: var(--z-radius-card);
+    background: var(--sc-accent-soft);
+    color: var(--z-text-1);
+  }
+
+  .sc-progress-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sc-candidate-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sc-cand-tab {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    height: auto;
+    padding: 5px 10px;
+    border: 1px solid var(--sc-border);
+    border-radius: 8px;
+    background: var(--sc-surface-alt);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: 1.35;
+    white-space: normal;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .sc-cand-tab strong {
+    font-weight: 700;
+  }
+
+  .sc-cand-tab.active {
+    background: var(--z-brand-btn-bg);
+    border-color: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+  }
+
+  .sc-compare-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--sc-border);
+    border-radius: 8px;
+    background: var(--sc-surface-alt);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+  }
+
+  .sc-compare-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sc-delta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sc-delta-pos {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--sc-ok-bg);
+    color: var(--sc-ok-ink);
+    font-weight: 600;
+  }
+
+  .sc-delta-neg {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--sc-warn-bg);
+    color: var(--sc-warn-ink);
+    font-weight: 600;
+  }
+
+  .sc-overview {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--sc-border);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--sc-surface-alt) 60%, var(--sc-surface));
+    color: var(--z-text-1);
+  }
+
+  .sc-overview-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .sc-score-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .sc-score-label {
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+
+  .sc-score-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--sc-accent);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .sc-set-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sc-set-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border: 1px solid var(--sc-border);
+    border-radius: 999px;
+    background: var(--sc-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+
+  .sc-set-badge.boss {
+    border-color: var(--sc-accent);
+    background: var(--sc-accent-soft);
+  }
+}

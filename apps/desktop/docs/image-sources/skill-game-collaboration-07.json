@@ -1,0 +1,35 @@
+[
+  {
+    "heroId": "386",
+    "skillId": "3861",
+    "skillName": "壹之型·霹雳一闪",
+    "page": "https://www.9game.cn/yys/6962668.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20220817/11/11/d5941a9a031b725defeb6e577a0cccee.jpg",
+    "sha256": "91dbe4df2867ccefd02a17b81e09538e967d814eaa83f5091c2834208f86eb29",
+    "local": "/assets/skills/game-91dbe4df2867ccefd02a17b81e09538e967d814eaa83f5091c2834208f86eb29.png",
+    "indexHash": "cb73185b4577c4e5a704b5e90a3fa790",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "386",
+    "skillId": "3862",
+    "skillName": "善逸沉睡",
+    "page": "https://www.9game.cn/yys/6962668.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20220817/1/1/b29ca106d4699683944e1962a43453ae.jpg",
+    "sha256": "53f364fd7dd9053efca001c70fcec73090424795753491ac466c463c1dbe6125",
+    "local": "/assets/skills/game-53f364fd7dd9053efca001c70fcec73090424795753491ac466c463c1dbe6125.png",
+    "indexHash": "99353870ce9d5db83d0bf0dff4c99091",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "386",
+    "skillId": "3863",
+    "skillName": "壹之型·霹雳一闪·六连",
+    "page": "https://www.9game.cn/yys/6962668.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20220817/11/11/44b66a285e56b1be7f1ff2493823fa34.jpg",
+    "sha256": "62f019c3d5a17df49706ace24e0c6abb1380f03c2b80870149348dc1a17aa335",
+    "local": "/assets/skills/game-62f019c3d5a17df49706ace24e0c6abb1380f03c2b80870149348dc1a17aa335.png",
+    "indexHash": "c75e2ae71ddcde2c780b3fea95053d78",
+    "package": "icon2.wpk"
+  }
+]

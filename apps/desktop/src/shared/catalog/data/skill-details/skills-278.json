@@ -1,0 +1,153 @@
+[
+  {
+    "heroId": "347",
+    "awakened": false,
+    "id": "3472",
+    "name": "绯色花月",
+    "type": "被动",
+    "icon": "/assets/skills/game-460b0b2ddc4d623411ddcee7cf3ee52ed9a3b3cea29753444cd9141622e66c16.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3470:1",
+          "buff:34726:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3470:1": {
+        "description": "上限7层，每层缘使施放神赐良缘时，额外提升友方全体5%的伤害和治疗生命上限1%的生命值。",
+        "name": "缘",
+        "references": []
+      },
+      "buff:34726:1": {
+        "description": "积累至5层时，消耗全部驱散或解除自身所有控制效果，击退敌方全体25%行动条。每次结缘成功时减少2层。",
+        "name": "生气了",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n其他友方回合开始前，赐予其4种随机缘结之一，若其获得的缘结与上一个行动的其他友方相同，则结缘成功，立刻获得1点鬼火，同时缘结神获得1层缘。若不相同，则结缘失败，缘结神获得1层生气了。"
+  },
+  {
+    "heroId": "347",
+    "awakened": false,
+    "id": "3473",
+    "name": "神赐良缘",
+    "type": "主动",
+    "icon": "/assets/skills/game-6af910c66d9cbac8d8d0e35e27d730c0ee681ee5140c928072e20e5f733eeee7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:14:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:14:1"
+        ],
+        "upgrade": "若拥有至少1层缘，鼓舞时溢出治疗量的50%转化为护盾，持续1回合"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:14:1"
+        ],
+        "upgrade": "若拥有至少3层缘，鼓舞时额外使友方全体提升30点速度，维持1回合"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:3475:1"
+        ],
+        "upgrade": "若拥有7层缘，祝福其他友方时额外使其获得再续前缘，并使自身获得庇护"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:3475:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：获得庇护"
+      }
+    ],
+    "effects": {
+      "tips:14:1": {
+        "description": "可抵挡单次技能当中的所有控制效果和放逐。",
+        "name": "庇护",
+        "references": []
+      },
+      "buff:3475:1": {
+        "description": "回合结束后，获得1个新的回合，且施放技能消耗鬼火减少3点。",
+        "name": "再续前缘",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "祝福1个友方目标，使其获得庇护，同时鼓舞非召唤物的友方全体，提升40%的伤害，并治疗非召唤物的友方全体生命上限9%的生命值，维持1回合。"
+  },
+  {
+    "heroId": "347",
+    "awakened": true,
+    "id": "3471",
+    "name": "月下花",
+    "type": "普攻",
+    "icon": "/assets/skills/game-174f21c932de04ab2c87a9a5dd3f728f6b5a23f4dff665c393844dc0f46b4ff5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "额外增加自身20%行动条"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "这就是神愤之缘！用月下花敲向......召出结缘之印毁天灭地般地砸向敌人，造成攻击100%伤害。"
+  }
+]

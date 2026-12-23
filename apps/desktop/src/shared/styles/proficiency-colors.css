@@ -1,0 +1,8 @@
+/* 练度等级使用稳定语义色，三种主题均保留新手、中、高的相同辨识顺序。 */
+@layer base {
+  .app-shell {
+    --proficiency-beginner: var(--z-success-fg);
+    --proficiency-intermediate: var(--z-info-fg);
+    --proficiency-advanced: var(--z-brand-primary);
+  }
+}

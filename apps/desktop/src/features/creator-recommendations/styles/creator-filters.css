@@ -1,0 +1,90 @@
+/* 博主筛选控制台样式：锁定各行高度与重置槽位，防止切换赛道/平台时触发换行或页面抖动。 */
+@layer features {
+  .cr-filters-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    padding: var(--z-pad-card);
+  }
+  .cr-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 32px;
+    gap: var(--z-space-2) var(--z-space-3);
+  }
+  .cr-filter-row--between {
+    justify-content: space-between;
+  }
+  .cr-filter-row--scenes {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  .cr-category-group,
+  .cr-row-actions,
+  .cr-inline-group,
+  .cr-pill-group,
+  .cr-search-sort {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .cr-inline-group--grow {
+    flex: 1 1 auto;
+  }
+  .cr-reset-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 84px;
+    min-height: 30px;
+    flex-shrink: 0;
+  }
+  .cr-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 10px;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    cursor: pointer;
+  }
+  .cr-group-label {
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    color: var(--z-text-2);
+    white-space: nowrap;
+    line-height: 28px;
+  }
+  .cr-search-box {
+    position: relative;
+    width: min(300px, 100%);
+    min-width: 200px;
+    flex: 1 1 220px;
+  }
+  .cr-sort-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+    white-space: nowrap;
+  }
+  .cr-root .cr-sort-select {
+    min-width: 148px;
+  }
+  @media (max-width: 720px) {
+    .cr-filter-row--scenes {
+      flex-wrap: wrap;
+    }
+    .cr-reset-slot {
+      min-width: 0;
+    }
+  }
+}

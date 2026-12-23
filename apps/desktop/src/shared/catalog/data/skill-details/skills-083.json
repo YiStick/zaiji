@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "251",
+    "awakened": true,
+    "id": "2513",
+    "name": "死亡宣告",
+    "type": "主动",
+    "icon": "/assets/skills/capture-b977022047e8e1a3d0fdca7a4dcc2735ab76ce06b6d1b971149c514bf6302124.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:2514:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:2514:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增至105%，间接伤害增至105%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:2514:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增至110%，间接伤害增至110%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:2514:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增至115%，间接伤害增至115%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:2514:1",
+          "tips:5:1"
+        ],
+        "upgrade": "伤害增至125%，间接伤害增至125%"
+      }
+    ],
+    "effects": {
+      "buff:2514:1": {
+        "description": "根据『死亡宣告』造成的伤害，吸收等量的治疗，吸满后自动移除。",
+        "name": "死亡裁决",
+        "references": []
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "发出生死判决攻击敌方全体，造成攻击100%伤害并附加死亡裁决，持续1回合，未被移除时，在目标回合开始前造成攻击100%间接伤害。"
+  },
+  {
+    "heroId": "251",
+    "awakened": true,
+    "id": "2512",
+    "name": "无情",
+    "type": "被动",
+    "icon": "/assets/skills/capture-771ba13f9e01fd0b4558159a8f1ed8653a8399551759317458044248fd876fe8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "对被复活的目标，伤害提升增至20%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "对被复活的目标，伤害提升增至30%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "对被复活的目标，伤害提升增至40%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "造成伤害时，若判官暴击超过100%，每超出1%，提升暴击伤害的1%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "造成伤害时，目标生命比例每降低1%，提升1%暴击；对被复活的目标，伤害提升10%。"
+  },
+  {
+    "heroId": "252",
+    "awakened": false,
+    "id": "2521",
+    "name": "凤火",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-c1a84ad0020fe1fbaefc03c56b7e40d3af3328b9f6583e6c535c3474e0ddd954.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      }
+    },
+    "baseDescription": "以妖力凝成凤火弹射向敌方目标，造成攻击100%伤害，有50%基础概率偷取10%暴击，持续2回合。"
+  }
+]

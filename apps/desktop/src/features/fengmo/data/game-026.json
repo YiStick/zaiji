@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-252",
+    "question": "传记中，饿鬼的姐姐每天吃什么？",
+    "answer": "树根",
+    "options": [
+      "树根",
+      "地瓜",
+      "树皮",
+      "饭团"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-253",
+    "question": "以下式神中，有兄弟或姐妹是谁？",
+    "answer": "童男",
+    "options": [
+      "童男",
+      "狸猫",
+      "座敷童子",
+      "雨女"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-254",
+    "question": "以下式神中，有兄弟或姐妹是谁？",
+    "answer": "童女",
+    "options": [
+      "童女",
+      "雪童子",
+      "一目连",
+      "荒"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-255",
+    "question": "以下式神中，有兄弟或姐妹是谁？",
+    "answer": "跳跳哥哥",
+    "options": [
+      "跳跳哥哥",
+      "雪女",
+      "荒川之主",
+      "独眼小僧"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-256",
+    "question": "以下式神中，有兄弟或姐妹是谁？",
+    "answer": "跳跳妹妹",
+    "options": [
+      "跳跳妹妹",
+      "犬神",
+      "兵俑",
+      "古笼火"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-257",
+    "question": "以下式神中，有兄弟或姐妹是谁？",
+    "answer": "跳跳弟弟",
+    "options": [
+      "跳跳弟弟",
+      "椒图",
+      "铁鼠",
+      "万年竹"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-258",
+    "question": "御行达摩的眼睛是怎样的？",
+    "answer": "左黑右白",
+    "options": [
+      "左黑右白",
+      "左白右黑",
+      "都是黑色",
+      "都是白色"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-259",
+    "question": "招福达摩的眼睛是怎样的？",
+    "answer": "都是白色",
+    "options": [
+      "都是白色",
+      "左黑右白",
+      "左白右黑",
+      "都是黑色"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-260",
+    "question": "奉为达摩的眼睛是怎样的？",
+    "answer": "都是黑色",
+    "options": [
+      "都是黑色",
+      "都是白色",
+      "左黑右白",
+      "左白右黑"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-261",
+    "question": "以下式神中，戴着面具、手持长刀的是？",
+    "answer": "鸦天狗",
+    "options": [
+      "鸦天狗",
+      "姑获鸟",
+      "大天狗",
+      "首无"
+    ],
+    "correctIndex": 0
+  }
+]

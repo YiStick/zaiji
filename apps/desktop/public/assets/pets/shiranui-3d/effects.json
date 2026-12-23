@@ -1,0 +1,53 @@
+{
+  "scope": "使用原版动作、孔明灯、月光、双层扰动水面、连续波纹、细光、独立飞蝶和标注，在透明桌面中按固定取景合成特效与倒影",
+  "danceBackdrop": "backdrop/source.json",
+  "book2Butterfly": "butterfly/butterfly-source.json",
+  "modelGimIndex": 67449,
+  "butterfly": {
+    "primitive": 0,
+    "sourceName": "s1_buzhihuo_hudie",
+    "seedVertex": 60,
+    "sourceTriangles": 8,
+    "texture": "texture-0.png",
+    "instances": 8,
+    "motion": "待机两只轻蝶，起舞八只环绕。蝶舞由独立原版飞蝶接管"
+  },
+  "sparks": {
+    "count": 64,
+    "source": "桌宠自绘 GPU 微光，无独立位图"
+  },
+  "emitter": {
+    "capacity": 96,
+    "source": "桌宠自绘星火精灵；独立出生、速度、阻尼、寿命与淡入淡出",
+    "lifetimeSeconds": [0.9, 2.2],
+    "eventSource": "原版命名 trackgroup 的 Annotation",
+    "events": {
+      "book": [0.00089333334, 0.54091334],
+      "book2": [0.90635997, 1.0062],
+      "born": [0.00089333334, 2.24718, 2.2480733],
+      "touch_leg": [0.36263332, 2.1761835]
+    }
+  },
+  "ribbons": {
+    "source": "桌宠扇骨历史轨迹，非原版贴图拖尾",
+    "sockets": ["biped_bone117", "biped_bone139"],
+    "offsets": [[1.0355, 0.1699, 0.0142], [0.0637, -0.1104, -0.0043]],
+    "samplesPerFan": 20,
+    "lifetimeSeconds": 0.48
+  },
+  "danceCues": {
+    "book": {
+      "reference": "base-53757.trackgroup",
+      "startEvent": "fx_book02",
+      "start": 0.54091334,
+      "restoreEvent": "fx_idle",
+      "restore": 3.6121936
+    },
+    "book2": {
+      "reference": "base-53697.trackgroup",
+      "startEvent": "fx_book3",
+      "start": 0.90635997
+    }
+  },
+  "hitTesting": "只采样主模型，倒影、灯群、水面与飞蝶在采样后合成"
+}

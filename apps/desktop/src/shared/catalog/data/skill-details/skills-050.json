@@ -1,0 +1,130 @@
+[
+  {
+    "heroId": "227",
+    "awakened": true,
+    "id": "2271",
+    "name": "挥斩",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-220e5f6dbf1d59c8c8ba40d81d4bb0df17952600c2ad0d8a7e01b3b0d9642184.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至340%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至380%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至420%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:100:1"
+        ],
+        "upgrade": "回合内施放时，有30%基础概率对目标施加嘲讽，持续1回合"
+      }
+    ],
+    "effects": {
+      "tips:100:1": {
+        "description": "被嘲讽的敌方在行动时，强制使用普攻攻击嘲讽的来源目标。",
+        "name": "嘲讽",
+        "references": []
+      }
+    },
+    "baseDescription": "挥舞长刀斩击敌方目标，造成防御300%伤害，回合外施放时，伤害提升200%（伤害至多不超过初始攻击的400%）。"
+  },
+  {
+    "heroId": "227",
+    "awakened": true,
+    "id": "2272",
+    "name": "坚甲",
+    "type": "被动",
+    "icon": "/assets/skills/capture-0db2510aa5d6d7652fc8bf57803cc89e9f2f6cc2884707ca02e36b22782ff94d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "tips:2277:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "tips:2277:1"
+        ],
+        "upgrade": "防御提升增至12%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "tips:2277:1"
+        ],
+        "upgrade": "每回合首次受到敌方普攻时，反击目标来源"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "tips:2277:1"
+        ],
+        "upgrade": "提升防御效果共享全体友方"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "tips:2277:1"
+        ],
+        "upgrade": "友方受到敌方普攻时，兵俑承担65%伤害（期间不触发自身御魂）"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "tips:2277:1": {
+        "description": "防御提升100%，无法暴击，免疫行动条改变。",
+        "name": "石化",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。生命比例每降低20%，提升8%防御。若处于无法动作，进入石化并获得100点速度，持续2回合。"
+  }
+]

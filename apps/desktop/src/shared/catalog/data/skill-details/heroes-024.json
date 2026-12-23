@@ -1,0 +1,194 @@
+[
+  {
+    "heroId": "257",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "2571",
+        "name": "入眠"
+      },
+      {
+        "id": "2572",
+        "name": "沉睡"
+      },
+      {
+        "id": "2573",
+        "name": "食梦者"
+      }
+    ]
+  },
+  {
+    "heroId": "244",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "2441",
+        "name": "重击"
+      },
+      {
+        "id": "2443",
+        "name": "虚无"
+      },
+      {
+        "id": "2442",
+        "name": "冥火"
+      }
+    ]
+  },
+  {
+    "heroId": "403",
+    "awakened": false,
+    "skills": [
+      {
+        "id": "4031",
+        "name": "我顶！"
+      },
+      {
+        "id": "4032",
+        "name": "天旋地转"
+      }
+    ]
+  },
+  {
+    "heroId": "200",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "2001",
+        "name": "花舞"
+      },
+      {
+        "id": "2002",
+        "name": "花之馨息"
+      },
+      {
+        "id": "2003",
+        "name": "桃华灼灼"
+      }
+    ]
+  },
+  {
+    "heroId": "245",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "2451",
+        "name": "头槌"
+      },
+      {
+        "id": "2453",
+        "name": "鬼火球"
+      }
+    ]
+  },
+  {
+    "heroId": "405",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "4051",
+        "name": "肉弹战车"
+      },
+      {
+        "id": "4052",
+        "name": "挑衅"
+      }
+    ]
+  },
+  {
+    "heroId": "406",
+    "awakened": false,
+    "skills": [
+      {
+        "id": "4061",
+        "name": "咚咚"
+      },
+      {
+        "id": "4062",
+        "name": "锵锵锵"
+      }
+    ]
+  },
+  {
+    "heroId": "404",
+    "awakened": false,
+    "skills": [
+      {
+        "id": "4041",
+        "name": "我打"
+      },
+      {
+        "id": "4042",
+        "name": "我打打打"
+      }
+    ]
+  },
+  {
+    "heroId": "407",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "4071",
+        "name": "乱打"
+      },
+      {
+        "id": "4072",
+        "name": "低吟"
+      }
+    ]
+  },
+  {
+    "heroId": "225",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "2251",
+        "name": "直拳"
+      },
+      {
+        "id": "2253",
+        "name": "毒气喷泉"
+      },
+      {
+        "id": "2252",
+        "name": "驱逐"
+      }
+    ]
+  },
+  {
+    "heroId": "233",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "2331",
+        "name": "棺击"
+      },
+      {
+        "id": "2333",
+        "name": "死而复生"
+      },
+      {
+        "id": "2332",
+        "name": "不弃"
+      }
+    ]
+  },
+  {
+    "heroId": "226",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "2261",
+        "name": "坏人走开"
+      },
+      {
+        "id": "2262",
+        "name": "不玩了啦"
+      },
+      {
+        "id": "2263",
+        "name": "汪汪出击"
+      }
+    ]
+  }
+]

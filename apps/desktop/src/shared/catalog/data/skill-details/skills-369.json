@@ -1,0 +1,112 @@
+[
+  {
+    "heroId": "391",
+    "awakened": true,
+    "id": "3913",
+    "name": "菩提愿",
+    "type": "主动",
+    "icon": "/assets/skills/game-02f9a5191cd6f3c5c83043587772e7e60a1090a76524fe12264a9bdce795c390.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:5:1",
+          "buff:3913:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:5:1",
+          "buff:3913:1"
+        ],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:5:1",
+          "buff:3913:1"
+        ],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:5:1",
+          "buff:3913:1"
+        ],
+        "upgrade": "伤害增加至95%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:5:1",
+          "buff:3913:1"
+        ],
+        "upgrade": "伤害增加至100%，与战斗开始时相比，每少一个敌方，伤害提升12%，最多提升60%"
+      }
+    ],
+    "effects": {
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      },
+      "buff:3913:1": {
+        "description": "每次获得时，永久降低携带者5%基础防御，此效果可叠加5层。累计3层时，消耗当前层数转化成失神并对敌方目标造成攻击231%间接伤害。",
+        "name": "缚魂香",
+        "references": []
+      }
+    },
+    "baseDescription": "己身承恶，赠长梦一场。对敌方全体造成攻击80%间接伤害。「明香境」中施放「菩提愿」对怪物必定附加缚魂香。"
+  },
+  {
+    "heroId": "392",
+    "awakened": false,
+    "id": "3921",
+    "name": "四色堇",
+    "type": "普攻",
+    "icon": "/assets/skills/game-e415238c0749bcc36d49f6c5539e4f672a8853f669c0ffd5a5397827fe66f113.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "四色堇击中敌方后飞散，造成攻击100%伤害。"
+  }
+]

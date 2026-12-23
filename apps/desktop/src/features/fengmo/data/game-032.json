@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-312",
+    "question": "百鬼夜行中，非鬼王R级式神每次可以提供多少碎片？",
+    "answer": "3片",
+    "options": [
+      "3片",
+      "4片",
+      "2片",
+      "1片"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-313",
+    "question": "百鬼夜行中，非鬼王SR级式神每次可以提供多少碎片？",
+    "answer": "2片",
+    "options": [
+      "2片",
+      "3片",
+      "4片",
+      "1片"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-314",
+    "question": "百鬼夜行中，非鬼王SSR级式神每次可以提供多少碎片？",
+    "answer": "1片",
+    "options": [
+      "1片",
+      "2片",
+      "3片",
+      "4片"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-315",
+    "question": "以下式神中，会吃人的是？",
+    "answer": "小松丸",
+    "options": [
+      "小松丸",
+      "辉夜姬",
+      "荒",
+      "阎魔"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-316",
+    "question": "以下式神中，谁是荒川之主口中的小矮子？",
+    "answer": "金鱼姬",
+    "options": [
+      "金鱼姬",
+      "辉夜姬",
+      "河童",
+      "青蛙瓷器"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-317",
+    "question": "以下式神中，谁从小就是孤儿？",
+    "answer": "小鹿男",
+    "options": [
+      "小鹿男",
+      "饿鬼",
+      "鸩",
+      "镰鼬"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-318",
+    "question": "以下式神中，以面色鲜红的形象出现的是？",
+    "answer": "提灯小僧",
+    "options": [
+      "提灯小僧",
+      "帚神",
+      "盗墓小鬼",
+      "唐纸伞妖"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-319",
+    "question": "以下式神中，可以为人们带来财富的是？",
+    "answer": "其余选项皆对",
+    "options": [
+      "其余选项皆对",
+      "铁鼠",
+      "惠比寿",
+      "座敷童子"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-320",
+    "question": "以下式神中，额头上没有犄角的是？",
+    "answer": "椒图",
+    "options": [
+      "椒图",
+      "桃花妖",
+      "妖琴师",
+      "座敷童子"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-321",
+    "question": "以下式神中，以僧人形象登场的是？",
+    "answer": "其余选项皆对",
+    "options": [
+      "其余选项皆对",
+      "独眼小僧",
+      "青坊主",
+      "铁鼠"
+    ],
+    "correctIndex": 0
+  }
+]

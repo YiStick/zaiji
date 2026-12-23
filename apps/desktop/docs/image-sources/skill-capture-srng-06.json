@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "342",
+    "hero": "星熊童子",
+    "skillId": "3423",
+    "skillName": "敌在酒碗处！",
+    "screenshot": "sr/sr星熊童子.png",
+    "slot": 3,
+    "sha256": "0aead09c33d44a346e53d73ebf64f3c4e1912ddaa2adde6dc8f21cfc44d3eee3",
+    "local": "/assets/skills/capture-0aead09c33d44a346e53d73ebf64f3c4e1912ddaa2adde6dc8f21cfc44d3eee3.png"
+  },
+  {
+    "heroId": "200",
+    "hero": "桃花妖",
+    "skillId": "2001",
+    "skillName": "花舞",
+    "screenshot": "sr/sr桃花妖.png",
+    "slot": 1,
+    "sha256": "7da5c00b2e46a07bb5dcdb107fad51a963736aaca9ee55b105561586d8ab72e4",
+    "local": "/assets/skills/capture-7da5c00b2e46a07bb5dcdb107fad51a963736aaca9ee55b105561586d8ab72e4.png"
+  },
+  {
+    "heroId": "200",
+    "hero": "桃花妖",
+    "skillId": "2002",
+    "skillName": "花之馨息",
+    "screenshot": "sr/sr桃花妖.png",
+    "slot": 2,
+    "sha256": "76ef3dbe2d9401b1600d62a0ea6e01b826fb7c3933f255ab3a2a3516c9994e6b",
+    "local": "/assets/skills/capture-76ef3dbe2d9401b1600d62a0ea6e01b826fb7c3933f255ab3a2a3516c9994e6b.png"
+  },
+  {
+    "heroId": "200",
+    "hero": "桃花妖",
+    "skillId": "2003",
+    "skillName": "桃华灼灼",
+    "screenshot": "sr/sr桃花妖.png",
+    "slot": 3,
+    "sha256": "e08377b3862a9f8190e17c23a8f71ee116b88bea0a6169be949ae0f5b44ce976",
+    "local": "/assets/skills/capture-e08377b3862a9f8190e17c23a8f71ee116b88bea0a6169be949ae0f5b44ce976.png"
+  },
+  {
+    "heroId": "267",
+    "hero": "樱花妖",
+    "skillId": "2671",
+    "skillName": "樱落",
+    "screenshot": "sr/sr樱花妖.png",
+    "slot": 1,
+    "sha256": "651d0102a8efb8ed5fd112be996e5176e549070072b710abe274a1f544618c68",
+    "local": "/assets/skills/capture-651d0102a8efb8ed5fd112be996e5176e549070072b710abe274a1f544618c68.png"
+  },
+  {
+    "heroId": "267",
+    "hero": "樱花妖",
+    "skillId": "2672",
+    "skillName": "复苏",
+    "screenshot": "sr/sr樱花妖.png",
+    "slot": 2,
+    "sha256": "9cbb7ec4a9e71a85f9ad44d0987fd5db4b6292d492bed3ce59d5beace7f613a0",
+    "local": "/assets/skills/capture-9cbb7ec4a9e71a85f9ad44d0987fd5db4b6292d492bed3ce59d5beace7f613a0.png"
+  },
+  {
+    "heroId": "267",
+    "hero": "樱花妖",
+    "skillId": "2673",
+    "skillName": "樱吹雪",
+    "screenshot": "sr/sr樱花妖.png",
+    "slot": 3,
+    "sha256": "c88bdf1565454021d27dbc7a8b09ebcd7b9a30f47ec33b1d88fe6b22d019612f",
+    "local": "/assets/skills/capture-c88bdf1565454021d27dbc7a8b09ebcd7b9a30f47ec33b1d88fe6b22d019612f.png"
+  },
+  {
+    "heroId": "247",
+    "hero": "海坊主",
+    "skillId": "2471",
+    "skillName": "水龙卷",
+    "screenshot": "sr/sr海坊主.png",
+    "slot": 1,
+    "sha256": "12d9023ccab68b8603a277e7e65c59063623812329b2784dd585f79b62c831b6",
+    "local": "/assets/skills/capture-12d9023ccab68b8603a277e7e65c59063623812329b2784dd585f79b62c831b6.png"
+  },
+  {
+    "heroId": "247",
+    "hero": "海坊主",
+    "skillId": "2472",
+    "skillName": "祝福之水",
+    "screenshot": "sr/sr海坊主.png",
+    "slot": 2,
+    "sha256": "0a5755720e0c3cd32e09e8668c9c1ceb3b9090bbd96a10279091e02f69b66265",
+    "local": "/assets/skills/capture-0a5755720e0c3cd32e09e8668c9c1ceb3b9090bbd96a10279091e02f69b66265.png"
+  },
+  {
+    "heroId": "247",
+    "hero": "海坊主",
+    "skillId": "2473",
+    "skillName": "巨浪",
+    "screenshot": "sr/sr海坊主.png",
+    "slot": 3,
+    "sha256": "c875784db6cfb48b08e9c6c042669e62494b2bb1dc3be4d6586e8ce2217aa3fb",
+    "local": "/assets/skills/capture-c875784db6cfb48b08e9c6c042669e62494b2bb1dc3be4d6586e8ce2217aa3fb.png"
+  },
+  {
+    "heroId": "329",
+    "hero": "海忍",
+    "skillId": "3291",
+    "skillName": "影出",
+    "screenshot": "sr/sr海忍.png",
+    "slot": 1,
+    "sha256": "6c588cd645e7a150610e2a514f2908342b1a1fb6c6f3d83ee337fc1ff65c34c6",
+    "local": "/assets/skills/capture-6c588cd645e7a150610e2a514f2908342b1a1fb6c6f3d83ee337fc1ff65c34c6.png"
+  },
+  {
+    "heroId": "329",
+    "hero": "海忍",
+    "skillId": "3292",
+    "skillName": "影回",
+    "screenshot": "sr/sr海忍.png",
+    "slot": 2,
+    "sha256": "4bf95d19b650ddc42c1656e150515d84025ccb9e10e5a16994f4c0de0e9e5519",
+    "local": "/assets/skills/capture-4bf95d19b650ddc42c1656e150515d84025ccb9e10e5a16994f4c0de0e9e5519.png"
+  },
+  {
+    "heroId": "329",
+    "hero": "海忍",
+    "skillId": "3293",
+    "skillName": "潜影",
+    "screenshot": "sr/sr海忍.png",
+    "slot": 3,
+    "sha256": "ae083ea4cfce1857d459fcc9ff4a82049fe46fe5f581e9f6393cc53fea7cd9fc",
+    "local": "/assets/skills/capture-ae083ea4cfce1857d459fcc9ff4a82049fe46fe5f581e9f6393cc53fea7cd9fc.png"
+  },
+  {
+    "heroId": "260",
+    "hero": "清姬",
+    "skillId": "2601",
+    "skillName": "蛇行击",
+    "screenshot": "sr/sr清姬.png",
+    "slot": 1,
+    "sha256": "1ae5803dc127ee0d0c376f6933a4ffb8566661ea44cf4399bfe31ed059a5bdab",
+    "local": "/assets/skills/capture-1ae5803dc127ee0d0c376f6933a4ffb8566661ea44cf4399bfe31ed059a5bdab.png"
+  },
+  {
+    "heroId": "260",
+    "hero": "清姬",
+    "skillId": "2602",
+    "skillName": "淬毒",
+    "screenshot": "sr/sr清姬.png",
+    "slot": 2,
+    "sha256": "9fe01ca3b7812f2c723cabe215ae2d307d9aa3db26dc5d767338c7ec746ddf8d",
+    "local": "/assets/skills/capture-9fe01ca3b7812f2c723cabe215ae2d307d9aa3db26dc5d767338c7ec746ddf8d.png"
+  },
+  {
+    "heroId": "260",
+    "hero": "清姬",
+    "skillId": "2603",
+    "skillName": "焚身之火",
+    "screenshot": "sr/sr清姬.png",
+    "slot": 3,
+    "sha256": "9c397062e47894196669e2ae6864b55260bdbfacd576a8840e5cc2d3338268e3",
+    "local": "/assets/skills/capture-9c397062e47894196669e2ae6864b55260bdbfacd576a8840e5cc2d3338268e3.png"
+  }
+]

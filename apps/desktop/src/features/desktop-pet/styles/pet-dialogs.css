@@ -1,0 +1,56 @@
+/* 右键菜单设置与桌崽弹框共用条目、开关与提示文本样式。 */
+@layer features {
+  .pet-menu-settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pet-menu-settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+
+  .pet-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    font-size: var(--z-type-body);
+    color: var(--z-text-1);
+    cursor: pointer;
+  }
+
+  .pet-menu-order {
+    display: inline-flex;
+    gap: var(--z-space-1);
+  }
+
+  .pet-menu-order button {
+    min-height: 32px;
+    padding: var(--z-space-1) var(--z-space-2);
+    font-size: var(--z-type-control);
+  }
+
+  .pet-dialog-note {
+    margin: var(--z-space-2) 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .pet-dialog-error {
+    margin: var(--z-space-2) 0 0;
+    color: var(--z-danger-fg);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+}

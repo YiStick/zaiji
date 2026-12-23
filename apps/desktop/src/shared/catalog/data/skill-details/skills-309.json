@@ -1,0 +1,94 @@
+[
+  {
+    "heroId": "363",
+    "awakened": false,
+    "id": "3633",
+    "name": "刹那莲华绽放",
+    "type": "主动",
+    "icon": "/assets/skills/game-65deaf7243876680cf5babe0d268cb1ea768d96497fbaf0ca6d63e8f2aa9573c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至145%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至152%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至159%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:1:1"
+        ],
+        "upgrade": "施加的金莲消失时，驱散或解除自身控制效果，免消耗施放1次不触发敌方全体御魂及被动的『刹那莲华绽放』，但伤害和恢复降低40%"
+      }
+    ],
+    "effects": {
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      }
+    },
+    "baseDescription": "万盛莲花于刹那间绽放！攻击敌方全体，造成攻击138%伤害，并为自身和另一生命比例最低的友方恢复攻击100%的生命。"
+  },
+  {
+    "heroId": "363",
+    "awakened": true,
+    "id": "3631",
+    "name": "天诛",
+    "type": "普攻",
+    "icon": "/assets/skills/game-9d0c267183f7ea349771dc372d4ca86df6e3319094c0463eb05ff7efb4cb00ba.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "燃尽圣莲攻击敌方目标，造成攻击100%伤害。"
+  }
+]

@@ -1,0 +1,136 @@
+[
+  {
+    "heroId": "209",
+    "awakened": true,
+    "id": "2091",
+    "name": "水流弹",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-ec6e9e010a0043b3f83d72a3052ff92755d60b103fb1b824159b1b65732caedb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至79%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至83%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至87%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至91%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "将水流压缩成水弹攻击敌方目标，造成攻击75%伤害。"
+  },
+  {
+    "heroId": "209",
+    "awakened": true,
+    "id": "2092",
+    "name": "清流",
+    "type": "被动",
+    "icon": "/assets/skills/capture-8f6555c49e1e95b706a0b4ac9412f41b50a15070825721c0a606b3d86a730a76.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2092:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2092:1"
+        ],
+        "upgrade": "滋润提升攻击效果增至20%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2092:1"
+        ],
+        "upgrade": "滋润提升攻击效果增至25%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2092:1"
+        ],
+        "upgrade": "滋润提升攻击效果增至30%"
+      }
+    ],
+    "effects": {
+      "buff:2092:1": {
+        "description": "每层提升15%攻击。",
+        "name": "滋润",
+        "references": []
+      }
+    },
+    "baseDescription": "清流的滋润使妖力提升。行动结束时，获得1层滋润，上限4层。"
+  },
+  {
+    "heroId": "209",
+    "awakened": true,
+    "id": "2093",
+    "name": "大河之歌",
+    "type": "主动",
+    "icon": "/assets/skills/capture-f8b748e1e618486c490deacd55f28a7547bff4d48bcc5a8d62a7dd7485e5b521.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至100%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至104%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至108%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至112%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以大河之水形成的巨大水弹攻击敌方全体，造成攻击96%伤害，对生命比例低于40%的敌方额外造成20%伤害。"
+  }
+]

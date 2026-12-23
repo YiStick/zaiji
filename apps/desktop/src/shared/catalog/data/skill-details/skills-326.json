@@ -1,0 +1,180 @@
+[
+  {
+    "heroId": "370",
+    "awakened": true,
+    "id": "3701",
+    "name": "寻味飞扑",
+    "type": "普攻",
+    "icon": "/assets/skills/game-ce8a952bfdcc1d229a3c7e721682c92e573ec5c2bfde4d21e919fafcca00e496.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "驱使小猪「五花」冲向敌方目标，造成攻击100%的伤害"
+  },
+  {
+    "heroId": "370",
+    "awakened": true,
+    "id": "3702",
+    "name": "蓄食待发",
+    "type": "主动",
+    "icon": "/assets/skills/game-c7f7fc95581170a10ddce4ec06386de678098ac9c90a4fc2111b7a095c8458e5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:7:1",
+          "buff:3702:1",
+          "tips:17:1",
+          "buff:3704:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "buff:3702:1": {
+        "description": "上限10层，每层增加10%攻击和5%暴击伤害，低于6层时无法协战与被邀战，跨回目不移除。",
+        "name": "储备粮",
+        "references": []
+      },
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "buff:3704:1": {
+        "description": "在非召唤物的敌方回合结束后也可获得1层储备粮。",
+        "name": "食欲大增",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n先机获得7层储备粮，每场战斗只生效1次。每当非召唤物的友方回合结束后，若自身未处于无法动作，获得1层储备粮。\n【施放】获得2层储备粮，提升其他友方速度30点，并使自身进入食欲大增状态，持续1回合。"
+  },
+  {
+    "heroId": "370",
+    "awakened": true,
+    "id": "3703",
+    "name": "胃口大开",
+    "type": "主动",
+    "icon": "/assets/skills/game-750b04b822e50ec9605b14a35f42c5f286106edb7a09d76ba8344cbb32e90f48.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3702:1",
+          "skill:3704:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3702:1",
+          "skill:3704:1"
+        ],
+        "upgrade": "首次伤害增加至110%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3702:1",
+          "skill:3704:1"
+        ],
+        "upgrade": "首次伤害增加至120%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3702:1",
+          "skill:3704:1"
+        ],
+        "upgrade": "首次伤害增加至130%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3702:1",
+          "skill:3704:1"
+        ],
+        "upgrade": "首次伤害增加至150%"
+      }
+    ],
+    "effects": {
+      "buff:3702:1": {
+        "description": "上限10层，每层增加10%攻击和5%暴击伤害，低于6层时无法协战与被邀战，跨回目不移除。",
+        "name": "储备粮",
+        "references": []
+      },
+      "official-skill:0:3704": {
+        "name": "胃口大开·吞食天地",
+        "description": "强化版『胃口大开』，等级随『胃口大开』技能强化。当储备粮达到10层时立即无消耗施放，若此时处于控制状态，则先消耗5层储备粮驱散或解除自身所有控制效果。\n攻击敌方生命最高的目标1次造成攻击180%的伤害，并将等同于本次伤害40%的真实伤害平均分配给敌方其他目标，随后攻击9次，每次对随机敌方目标造成攻击33%的伤害。攻击后消耗全部储备粮。",
+        "upgrades": {
+          "2": "首次伤害增加至200%",
+          "3": "造成的真实伤害增加至首次伤害的60%",
+          "4": "首次伤害增加至230%",
+          "5": "造成的真实伤害增加至首次伤害的80%"
+        }
+      },
+      "skill:3703:1": {
+        "description": "当储备粮达到6层时解锁。攻击敌方生命最高的目标1次造成攻击100%的伤害，随后攻击8次，每次对随机敌方目标造成攻击33%的伤害。攻击后消耗4层储备粮。",
+        "name": "胃口大开",
+        "references": [
+          "buff:3702:1"
+        ],
+        "upgrades": {
+          "2": "首次伤害增加至110%",
+          "3": "首次伤害增加至120%",
+          "4": "首次伤害增加至130%",
+          "5": "首次伤害增加至150%"
+        }
+      }
+    },
+    "baseDescription": "当储备粮达到6层时解锁。攻击敌方生命最高的目标1次造成攻击100%的伤害，随后攻击8次，每次对随机敌方目标造成攻击33%的伤害。攻击后消耗4层储备粮。"
+  }
+]

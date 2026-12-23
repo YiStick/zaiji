@@ -1,0 +1,176 @@
+[
+  {
+    "heroId": "218",
+    "awakened": false,
+    "id": "2183",
+    "name": "群鸦乱舞",
+    "type": "主动",
+    "icon": "/assets/skills/capture-3d5a71acede1e6c03a68a9f0f95e9ebb178767143e61048cd8d2bfd6d8148084.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "伤害增加至131%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "邀战概率增至40%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "伤害增加至143%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "邀战概率增至50%"
+      }
+    ],
+    "effects": {
+      "tips:10:1": {
+        "description": "被邀战的友方，将使用普攻攻击同个敌方目标。",
+        "name": "邀战",
+        "references": []
+      }
+    },
+    "baseDescription": "以妖力召集黑鸦，对每个敌方按生命比例由低至高逐个攻击，每次造成攻击119%伤害并有30%概率邀战初始攻击最高的友方。与战斗开始时相比，每少一个敌方，伤害提升20%，最多提升100%。"
+  },
+  {
+    "heroId": "218",
+    "awakened": true,
+    "id": "2181",
+    "name": "正义之刺",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-5190fe68f74a059b50a73c49a72fab67484beca68433e8cd6f027edd2b10f4e9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "邀战概率增至40%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "伤害增加至100%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "邀战概率增至50%"
+      }
+    ],
+    "effects": {
+      "tips:10:1": {
+        "description": "被邀战的友方，将使用普攻攻击同个敌方目标。",
+        "name": "邀战",
+        "references": []
+      }
+    },
+    "baseDescription": "疾闪攻击敌方目标，造成攻击80%伤害。有30%概率邀战除自身外的初始攻击最高的友方。"
+  },
+  {
+    "heroId": "218",
+    "awakened": true,
+    "id": "2183",
+    "name": "群鸦乱舞",
+    "type": "主动",
+    "icon": "/assets/skills/capture-3d5a71acede1e6c03a68a9f0f95e9ebb178767143e61048cd8d2bfd6d8148084.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "伤害增加至131%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "邀战概率增至40%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "伤害增加至143%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "邀战概率增至50%"
+      }
+    ],
+    "effects": {
+      "tips:10:1": {
+        "description": "被邀战的友方，将使用普攻攻击同个敌方目标。",
+        "name": "邀战",
+        "references": []
+      }
+    },
+    "baseDescription": "以妖力召集黑鸦，对每个敌方按生命比例由低至高逐个攻击，每次造成攻击119%伤害并有30%概率邀战初始攻击最高的友方。与战斗开始时相比，每少一个敌方，伤害提升20%，最多提升100%。"
+  }
+]

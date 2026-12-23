@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "213",
+    "awakened": false,
+    "id": "2131",
+    "name": "羽刺",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-1e0695d70feec0cfc207df9f6e04bd2c6a4e9a7250e18992a676be963d95d113.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2131:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2131:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2131:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2131:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2131:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {
+      "buff:2131:1": {
+        "description": "提升10%效果抵抗。",
+        "name": "羽护",
+        "references": []
+      }
+    },
+    "baseDescription": "以妖力硬化自身的羽毛射向敌方目标，造成攻击100%伤害，并获得羽护，持续1回合。"
+  },
+  {
+    "heroId": "213",
+    "awakened": false,
+    "id": "2132",
+    "name": "羽衣",
+    "type": "被动",
+    "icon": "/assets/skills/capture-c7e2956f0c5c166dd5c3767800fcd8cb7d8a793b8ccf198e65232fb18a5b17f6.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "抵挡比例增至3.5%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "抵挡比例增至4%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "抵挡比例增至4.5%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "抵挡比例增至5%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "受到伤害时，抵挡等同生命上限3%的伤害，最多抵挡该次伤害的40%。"
+  },
+  {
+    "heroId": "213",
+    "awakened": false,
+    "id": "2133",
+    "name": "命之祭献",
+    "type": "主动",
+    "icon": "/assets/skills/capture-5cbc334e4713908900894c36b398930d2a1f6f0b32db9f630880e1c40af6ed4c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 1,
+        "references": [],
+        "upgrade": "治疗增至15%"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [],
+        "upgrade": "治疗增至20%"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [],
+        "upgrade": "牺牲生命减至20%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "牺牲30%当前生命，为除自身外的友方全体治疗生命上限10%生命。\n若自身生命比例低于30%，同时治疗自身。"
+  }
+]

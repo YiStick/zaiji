@@ -1,0 +1,148 @@
+/* 日期轴只在本区域内部横向滚动；最窄日期列随字体增长，行名保持可见。 */
+@layer features {
+  .vcal-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+  }
+  .vcal-sheet {
+    position: relative;
+    --vcal-label-width: 11.5rem;
+    --vcal-day-width: 2rem;
+    min-width: calc(var(--vcal-label-width) + var(--vcal-days) * var(--vcal-day-width));
+  }
+  .vcal-axis,
+  .vcal-row {
+    display: grid;
+    grid-template-columns: var(--vcal-label-width) minmax(0, 1fr);
+  }
+  .vcal-axis {
+    background: var(--z-bg-surface);
+  }
+  .vcal-months,
+  .vcal-dates,
+  .vcal-track {
+    display: grid;
+    grid-template-columns: repeat(var(--vcal-days), minmax(0, 1fr));
+  }
+  .vcal-corner,
+  .vcal-row-label {
+    position: sticky;
+    left: 0;
+    z-index: var(--z-idx-raised);
+    min-width: 0;
+    border-right: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+  }
+  .vcal-corner {
+    display: grid;
+    align-content: center;
+    gap: var(--z-space-1);
+    padding: var(--z-space-3);
+  }
+  .vcal-corner strong {
+    font-size: var(--z-type-control);
+  }
+  .vcal-corner > span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .vcal-months > strong {
+    min-width: 0;
+    padding: var(--z-space-2) var(--z-space-3);
+    border-right: 1px solid var(--z-border-default);
+    border-bottom: 1px solid var(--z-border-default);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+  .vcal-date {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-height: 48px;
+    padding-block: var(--z-space-1);
+    border-right: 1px solid var(--z-border-default);
+    font-size: var(--z-type-control);
+  }
+  .vcal-date > span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .vcal-date[data-weekend='true'] {
+    background: var(--z-bg-hover);
+  }
+  .vcal-date.vcal-date--today {
+    color: var(--z-text-on-brand);
+    background: var(--z-brand-btn-bg);
+  }
+  .vcal-date.vcal-date--today > span {
+    color: inherit;
+  }
+  .vcal-row {
+    border-top: 1px solid var(--z-border-default);
+  }
+  .vcal-row-label {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--z-space-1);
+    height: auto;
+    min-height: 52px;
+    padding: var(--z-space-1) var(--z-space-3);
+    border-block: 0;
+    border-left: 0;
+    border-radius: 0;
+    text-align: left;
+    color: var(--z-text-1);
+    font-weight: inherit;
+    line-height: var(--leading-meta);
+    white-space: normal;
+  }
+  .vcal-row-label > strong {
+    font-size: var(--z-type-control);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .vcal-row-label > span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .vcal-row-label i {
+    margin-inline: var(--z-space-1);
+    font-style: normal;
+  }
+  .vcal-row-label em {
+    font-style: normal;
+  }
+  .vcal-row-label em[data-ending='true'] {
+    color: var(--z-danger-fg);
+  }
+  .vcal-row-label:hover,
+  .vcal-row[data-selected='true'] .vcal-row-label {
+    background: var(--z-bg-hover);
+  }
+  .vcal-track {
+    position: relative;
+    align-items: stretch;
+    min-width: 0;
+    background-image: linear-gradient(
+      to right,
+      transparent calc(100% - 1px),
+      var(--z-border-default) 1px
+    );
+    background-size: calc(100% / var(--vcal-days)) 100%;
+  }
+  .vcal-today-line {
+    grid-row: 1;
+    border-left: 2px dashed var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-brand-primary) 7%, transparent);
+    pointer-events: none;
+  }
+  .vcal-empty {
+    margin: 0;
+    padding: var(--z-space-6);
+    color: var(--z-text-2);
+    font-size: var(--z-type-body);
+  }
+}

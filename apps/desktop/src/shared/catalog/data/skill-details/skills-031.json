@@ -1,0 +1,182 @@
+[
+  {
+    "heroId": "217",
+    "awakened": true,
+    "id": "2172",
+    "name": "钢铁之羽",
+    "type": "被动",
+    "icon": "/assets/skills/game-63c4eca3f34f69ea879b9ee3512b0ae74a3ec842c65bf7c6bbeaf8c37abf89d3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:14:1",
+          "buff:2173:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:14:1",
+          "buff:2173:1"
+        ],
+        "upgrade": "雄姿英发上限30层。"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:14:1",
+          "buff:2173:1"
+        ],
+        "upgrade": "雄姿英发上限50层。"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:14:1",
+          "buff:2173:1"
+        ],
+        "upgrade": "雄姿英发上限80层。"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:14:1",
+          "buff:2173:1",
+          "skill:2173:1"
+        ],
+        "upgrade": "庇护抵挡控制效果后，无消耗施放『羽刃暴风』。"
+      }
+    ],
+    "effects": {
+      "tips:14:1": {
+        "description": "可抵挡单次技能当中的所有控制效果和放逐。",
+        "name": "庇护",
+        "references": []
+      },
+      "buff:2173:1": {
+        "description": "每层提升1%伤害。",
+        "name": "雄姿英发",
+        "references": []
+      },
+      "skill:2173:1": {
+        "description": "召唤飓风形成大型的羽刃旋涡攻击敌方全体4次，每次造成攻击65%的伤害。每命中1名敌方目标，增加1层雄姿英发并增加自身5%行动条，单次攻击最多触发6次。",
+        "name": "羽刃暴风",
+        "references": [],
+        "upgrades": {
+          "2": "伤害增加至67%。",
+          "3": "伤害增加至69%。",
+          "4": "伤害增加至71%。",
+          "5": "伤害增加至75%。"
+        }
+      }
+    },
+    "baseDescription": "战斗开始及回合结束时，获得庇护。\n造成伤害时，有50%概率获得雄姿英发，上限10层，持续至回目结束。"
+  },
+  {
+    "heroId": "217",
+    "awakened": true,
+    "id": "2173",
+    "name": "羽刃暴风",
+    "type": "主动",
+    "icon": "/assets/skills/game-6a1f4b546a7e1d413cbf094965b759f4f3876e755fac1c11647073527f138c62.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至67%。"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至69%。"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至71%。"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至75%。"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "召唤飓风形成大型的羽刃旋涡攻击敌方全体4次，每次造成攻击65%的伤害。每命中1名敌方目标，增加1层雄姿英发并增加自身5%行动条，单次攻击最多触发6次。"
+  },
+  {
+    "heroId": "218",
+    "awakened": false,
+    "id": "2181",
+    "name": "正义之刺",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-5190fe68f74a059b50a73c49a72fab67484beca68433e8cd6f027edd2b10f4e9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "邀战概率增至40%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "伤害增加至100%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:10:1"
+        ],
+        "upgrade": "邀战概率增至50%"
+      }
+    ],
+    "effects": {
+      "tips:10:1": {
+        "description": "被邀战的友方，将使用普攻攻击同个敌方目标。",
+        "name": "邀战",
+        "references": []
+      }
+    },
+    "baseDescription": "疾闪攻击敌方目标，造成攻击80%伤害。有30%概率邀战除自身外的初始攻击最高的友方。"
+  }
+]

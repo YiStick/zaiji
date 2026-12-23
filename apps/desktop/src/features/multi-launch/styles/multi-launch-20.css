@@ -1,0 +1,24 @@
+/* 游戏多开 Design System 2.0 语义令牌样式（零裸色值，兼容三风格与纯实底省电模式）。 */
+@layer features {
+  .multi-page .multi-20-controls {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .multi-page .multi-setup-grid > *,
+  .multi-page .multi-sidebar,
+  .multi-page .window-card {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+  }
+
+  .multi-20-drawer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}

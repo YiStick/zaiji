@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "246",
+    "awakened": false,
+    "id": "2462",
+    "name": "鼓舞",
+    "type": "主动",
+    "icon": "/assets/skills/capture-49463d7617bf8dfd4e75fd7837996df907b29ff74f187a2a42c96934c077bc32.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:2462:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:2462:1"
+        ],
+        "upgrade": "提升暴击效果增至8%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:2462:1"
+        ],
+        "upgrade": "提升速度效果增至10点"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:2462:1"
+        ],
+        "upgrade": "提升暴击效果增至11%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:2462:1"
+        ],
+        "upgrade": "提升速度效果增至15点"
+      }
+    ],
+    "effects": {
+      "buff:2462:1": {
+        "description": "提升5点速度和5%暴击。",
+        "name": "鼓舞",
+        "references": []
+      }
+    },
+    "baseDescription": "敲起手中的鼓，激昂战阵士气，使友方全体获得鼓舞，持续2回合。"
+  },
+  {
+    "heroId": "246",
+    "awakened": false,
+    "id": "2463",
+    "name": "风鼓雷",
+    "type": "主动",
+    "icon": "/assets/skills/capture-47dbb8f6a28d7540a2991deb4f6f18c52b68160e7ca2ebac8af29b7f9aeb18bc.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至63%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至66%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至69%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至72%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "击鼓召唤雷云，降下数道闪电攻击敌方全体2次，每次造成攻击60%伤害并有30%概率击退100%行动条。"
+  },
+  {
+    "heroId": "247",
+    "awakened": false,
+    "id": "2471",
+    "name": "水龙卷",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-12d9023ccab68b8603a277e7e65c59063623812329b2784dd585f79b62c831b6.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以妖力升腾身边的水流，形成水流龙卷攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "247",
+    "awakened": false,
+    "id": "2472",
+    "name": "祝福之水",
+    "type": "被动",
+    "icon": "/assets/skills/capture-0a5755720e0c3cd32e09e8668c9c1ceb3b9090bbd96a10279091e02f69b66265.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用技能或普攻造成伤害时，为生命比例最低的非召唤物友方治疗，治疗等同该次伤害60%的生命。\n在一次行动内重复治疗同个目标时，治疗依次递减15%。"
+  }
+]

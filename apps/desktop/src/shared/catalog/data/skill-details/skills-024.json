@@ -1,0 +1,128 @@
+[
+  {
+    "heroId": "214",
+    "awakened": false,
+    "id": "2141",
+    "name": "臭馒头",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-90eb49dce87f8c367b0d88ce16b1efe4797f387200ba191cdc0e96702d1210c5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2141:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2141:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2141:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2141:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2141:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2141:1": {
+        "description": "提升『饥不择食』吞食概率。",
+        "name": "馒头",
+        "references": []
+      }
+    },
+    "baseDescription": "把腐臭的馒头扔向敌方目标，造成攻击100%伤害并有20%概率偷取1个增益状态，然后有30%基础概率获得1层馒头，上限4层。"
+  },
+  {
+    "heroId": "214",
+    "awakened": false,
+    "id": "2142",
+    "name": "盗窃",
+    "type": "被动",
+    "icon": "/assets/skills/capture-e1a41f5a6953610f8504b3d61da48d77d279b94ea0b53713bdd76ff9ed100d6c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:9:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:9:1"
+        ],
+        "upgrade": "触发概率增至15%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:9:1"
+        ],
+        "upgrade": "触发概率增至20%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:9:1"
+        ],
+        "upgrade": "触发概率增至25%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:9:1"
+        ],
+        "upgrade": "触发概率增至30%"
+      }
+    ],
+    "effects": {
+      "tips:9:1": {
+        "description": "当友方使用普攻攻击敌方目标时，一起使用普攻攻击同个敌方目标。",
+        "name": "协战",
+        "references": []
+      }
+    },
+    "baseDescription": "10%概率协战。"
+  }
+]

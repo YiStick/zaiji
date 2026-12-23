@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "3902",
+    "hero": "神启荒",
+    "skillName": "星罗云布",
+    "screenshot": "sp荒.png",
+    "indexHash": "14d98e8446a69198860557c11a60ef9b",
+    "package": "icon2.wpk",
+    "sha256": "b52705f4b9b01dfe1f6b8a8d77f93b2ff61e6dbf7c1b3087736f3a0ef1309939",
+    "local": "/assets/skills/game-b52705f4b9b01dfe1f6b8a8d77f93b2ff61e6dbf7c1b3087736f3a0ef1309939.png"
+  },
+  {
+    "skillId": "3903",
+    "hero": "神启荒",
+    "skillName": "星流霆击",
+    "screenshot": "sp荒.png",
+    "indexHash": "d822b9b3ec5a5237d7e43a1bd65bcbe9",
+    "package": "icon2.wpk",
+    "sha256": "ccd5e1a68220b845ebaf128f0f26e0858cd44f83439e05c32cf0e85a8fa964ac",
+    "local": "/assets/skills/game-ccd5e1a68220b845ebaf128f0f26e0858cd44f83439e05c32cf0e85a8fa964ac.png"
+  },
+  {
+    "skillId": "3341",
+    "hero": "骁浪荒川之主",
+    "skillName": "川息",
+    "screenshot": "sp荒川之主.png",
+    "indexHash": "5b4aa4cbba15affe99def1f9b041015a",
+    "package": "icon2.wpk",
+    "sha256": "cc5cd549fd6b24fcca2994e9b0a7a78a6f90b236b3268dc7800c73b161a06df0",
+    "local": "/assets/skills/game-cc5cd549fd6b24fcca2994e9b0a7a78a6f90b236b3268dc7800c73b161a06df0.png"
+  },
+  {
+    "skillId": "3342",
+    "hero": "骁浪荒川之主",
+    "skillName": "川怒",
+    "screenshot": "sp荒川之主.png",
+    "indexHash": "20f079f8c741878d384ff0f9499b4b19",
+    "package": "icon2.wpk",
+    "sha256": "0ead2bead5998e1d0451970adb1a05bf33da80ad86fdeea4b07e70741fd85ad4",
+    "local": "/assets/skills/game-0ead2bead5998e1d0451970adb1a05bf33da80ad86fdeea4b07e70741fd85ad4.png"
+  },
+  {
+    "skillId": "3343",
+    "hero": "骁浪荒川之主",
+    "skillName": "骁浪海作斩",
+    "screenshot": "sp荒川之主.png",
+    "indexHash": "66eb2be0469514367401c3d5b86aa2f2",
+    "package": "icon2.wpk",
+    "sha256": "23233a0013810dd50757da34d62eaf77e2f91437b26a55297c4558419d0caedf",
+    "local": "/assets/skills/game-23233a0013810dd50757da34d62eaf77e2f91437b26a55297c4558419d0caedf.png"
+  },
+  {
+    "skillId": "5551",
+    "hero": "渺念萤草",
+    "skillName": "流光之箭",
+    "screenshot": "sp萤草.png",
+    "indexHash": "32764ece729173dd48eb0efee1f7df89",
+    "package": "icon2.wpk",
+    "sha256": "fa8d77d7014e3e24ac188448492453e38557cc64fd9937bc4ed37f173ad8fad4",
+    "local": "/assets/skills/game-fa8d77d7014e3e24ac188448492453e38557cc64fd9937bc4ed37f173ad8fad4.png"
+  },
+  {
+    "skillId": "5552",
+    "hero": "渺念萤草",
+    "skillName": "渺渺一旅",
+    "screenshot": "sp萤草.png",
+    "indexHash": "d9d30d9c825d9024ed13fc674d02fc3b",
+    "package": "icon2.wpk",
+    "sha256": "2aacbf6a4ca9b943c6f6f3d8881b625607b64421e51a646155dea3c66f843c7c",
+    "local": "/assets/skills/game-2aacbf6a4ca9b943c6f6f3d8881b625607b64421e51a646155dea3c66f843c7c.png"
+  },
+  {
+    "skillId": "5553",
+    "hero": "渺念萤草",
+    "skillName": "萤光落世",
+    "screenshot": "sp萤草.png",
+    "indexHash": "027a61b1a3ed093efc78215de57c7383",
+    "package": "icon2.wpk",
+    "sha256": "8f9c4856b6c9fc227b6bd5fe031d369700cd925ac70298a44af2aa092abbe229",
+    "local": "/assets/skills/game-8f9c4856b6c9fc227b6bd5fe031d369700cd925ac70298a44af2aa092abbe229.png"
+  },
+  {
+    "skillId": "5941",
+    "hero": "梦引蝴蝶精",
+    "skillName": "摇铃",
+    "screenshot": "sp蝴蝶精.png",
+    "indexHash": "77c22dcd583f9e35d152bd2f582ed1fb",
+    "package": "icon2.wpk",
+    "sha256": "96afa2236df62258aaa09621de1a031f2b4303cb74f54ee06902533a0a02731b",
+    "local": "/assets/skills/game-96afa2236df62258aaa09621de1a031f2b4303cb74f54ee06902533a0a02731b.png"
+  },
+  {
+    "skillId": "5942",
+    "hero": "梦引蝴蝶精",
+    "skillName": "灵梦",
+    "screenshot": "sp蝴蝶精.png",
+    "indexHash": "fc41a6f0f05aab7516ad45513d777e5a",
+    "package": "icon2.wpk",
+    "sha256": "bda1eede8ea24e369579a09f60e1f2bb8c6ae58b8d142f409d764376d9b77d6b",
+    "local": "/assets/skills/game-bda1eede8ea24e369579a09f60e1f2bb8c6ae58b8d142f409d764376d9b77d6b.png"
+  },
+  {
+    "skillId": "5943",
+    "hero": "梦引蝴蝶精",
+    "skillName": "梦引之声",
+    "screenshot": "sp蝴蝶精.png",
+    "indexHash": "ee3ae5e00fa33f66e1d6d62442903955",
+    "package": "icon2.wpk",
+    "sha256": "7314332585cd104a374a5e453c42e7383fd43f350b370dbe452511f03dcd2125",
+    "local": "/assets/skills/game-7314332585cd104a374a5e453c42e7383fd43f350b370dbe452511f03dcd2125.png"
+  },
+  {
+    "skillId": "3721",
+    "hero": "因幡辉夜姬",
+    "skillName": "琉璃光",
+    "screenshot": "sp辉夜姬.png",
+    "indexHash": "e7a312618d6f724ee1c71f3e8db3dbda",
+    "package": "icon2.wpk",
+    "sha256": "8818523d41fcce69ea63ff266f7a1c7f00103dd85e9fd992e9653341f7cc7fff",
+    "local": "/assets/skills/game-8818523d41fcce69ea63ff266f7a1c7f00103dd85e9fd992e9653341f7cc7fff.png"
+  },
+  {
+    "skillId": "3722",
+    "hero": "因幡辉夜姬",
+    "skillName": "愿满夜",
+    "screenshot": "sp辉夜姬.png",
+    "indexHash": "219e2035ac9e46d991a37df257535661",
+    "package": "icon2.wpk",
+    "sha256": "72c2cf3e0ca9468e9d9d2e34379ddd667aacd98d789880368a5a86169bfa3b9c",
+    "local": "/assets/skills/game-72c2cf3e0ca9468e9d9d2e34379ddd667aacd98d789880368a5a86169bfa3b9c.png"
+  },
+  {
+    "skillId": "3723",
+    "hero": "因幡辉夜姬",
+    "skillName": "寂光映月",
+    "screenshot": "sp辉夜姬.png",
+    "indexHash": "049ac06400dd217e7604e1f012eeac97",
+    "package": "icon2.wpk",
+    "sha256": "5a1ad6f68cb0378937e8e3d23f3b4a93755cea232184827d625f76368faa8a1f",
+    "local": "/assets/skills/game-5a1ad6f68cb0378937e8e3d23f3b4a93755cea232184827d625f76368faa8a1f.png"
+  },
+  {
+    "skillId": "3951",
+    "hero": "流光追月神",
+    "skillName": "流明",
+    "screenshot": "sp追月神.png",
+    "indexHash": "94017d6105a1b5917740ce204e26e49f",
+    "package": "icon2.wpk",
+    "sha256": "802c5227fdbf2f297b214cdd3141077a239fd46ad4fc69077f4b8f47e166b728",
+    "local": "/assets/skills/game-802c5227fdbf2f297b214cdd3141077a239fd46ad4fc69077f4b8f47e166b728.png"
+  },
+  {
+    "skillId": "3952",
+    "hero": "流光追月神",
+    "skillName": "绮罗舞",
+    "screenshot": "sp追月神.png",
+    "indexHash": "b21392b194be5e34acbb5b461d7ce749",
+    "package": "icon2.wpk",
+    "sha256": "827e579b09bf7cb121c681f357a8da14d696b6c9257a1760c6892035c35e9885",
+    "local": "/assets/skills/game-827e579b09bf7cb121c681f357a8da14d696b6c9257a1760c6892035c35e9885.png"
+  },
+  {
+    "skillId": "3953",
+    "hero": "流光追月神",
+    "skillName": "飞彩凝辉",
+    "screenshot": "sp追月神.png",
+    "indexHash": "0edacc3b9fc26a5905d9c2386f82717c",
+    "package": "icon2.wpk",
+    "sha256": "6f8f16b7ef9ff1f053dfc3b7333f4772f1b77d11bc59798f5fa542f7de2fe1b3",
+    "local": "/assets/skills/game-6f8f16b7ef9ff1f053dfc3b7333f4772f1b77d11bc59798f5fa542f7de2fe1b3.png"
+  }
+]

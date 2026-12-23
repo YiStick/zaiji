@@ -1,0 +1,38 @@
+[
+  {
+    "heroId": "336",
+    "hero": "露琪亚",
+    "skillId": "3361",
+    "skillName": "袖白雪",
+    "page": "https://www.9game.cn/yys/8540754.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20230810/12/12/4233b2dfd112299e6c61d2d7ef8b37e9.jpg",
+    "indexHash": "4bd1f8051704cc471f7c1269e576cb98",
+    "package": "icon2.wpk",
+    "sha256": "649cbfba6c7d762fee55170095c41a82052962ac4a64564f1f2bc9d4e38c7bb2",
+    "local": "/assets/skills/game-649cbfba6c7d762fee55170095c41a82052962ac4a64564f1f2bc9d4e38c7bb2.png"
+  },
+  {
+    "heroId": "336",
+    "hero": "露琪亚",
+    "skillId": "3362",
+    "skillName": "三舞·白刀",
+    "page": "https://www.9game.cn/yys/8540754.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20230810/7/7/36ed23c4205ba0e83a8df100140680dd.jpg",
+    "indexHash": "b43184548a75ec249ea8bd948ea32983",
+    "package": "icon2.wpk",
+    "sha256": "769ffaf9089c4681aab17f25d50d7517cc1a8608c12df4405c49cf4ce957e9e0",
+    "local": "/assets/skills/game-769ffaf9089c4681aab17f25d50d7517cc1a8608c12df4405c49cf4ce957e9e0.png"
+  },
+  {
+    "heroId": "336",
+    "hero": "露琪亚",
+    "skillId": "3363",
+    "skillName": "初舞·月白",
+    "page": "https://www.9game.cn/yys/8540754.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20230810/11/27/2e783eb377c86b7feb53e5aed23d0dbd.jpg",
+    "indexHash": "797cd1d990d0674c4f35d7350141dabc",
+    "package": "icon2.wpk",
+    "sha256": "f6f754d4955aad52f683c41309f8371c98ba7875fafece977db79df8784598f3",
+    "local": "/assets/skills/game-f6f754d4955aad52f683c41309f8371c98ba7875fafece977db79df8784598f3.png"
+  }
+]

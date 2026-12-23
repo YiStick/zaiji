@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "349",
+    "awakened": true,
+    "id": "3491",
+    "name": "龙卷·手里剑",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-9bdf3f2669c3b44268ce9a3ee670f35de4b0c7f13c27c6d7dc935f611e410851.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3491:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3491:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3491:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3491:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3491:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "buff:3491:1": {
+        "description": "提升30点速度。",
+        "name": "奔袭",
+        "references": []
+      }
+    },
+    "baseDescription": "使用短刃，对敌方目标造成攻击100%伤害，自身获得奔袭，持续1回合。"
+  },
+  {
+    "heroId": "349",
+    "awakened": true,
+    "id": "3492",
+    "name": "残影·替身术",
+    "type": "被动",
+    "icon": "/assets/skills/capture-50a4283d983acde93d22fd32d766b251b7dcb9e644b0b97e8ecc984f301d0491.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "tips:24:1",
+          "tips:3492:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "tips:24:1",
+          "tips:3492:1"
+        ],
+        "upgrade": "闪避概率增至20%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "tips:24:1",
+          "tips:3492:1"
+        ],
+        "upgrade": "闪避概率增至30%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "tips:24:1",
+          "tips:3492:1"
+        ],
+        "upgrade": "闪避概率增至40%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:17:1",
+          "tips:24:1",
+          "tips:3492:1"
+        ],
+        "upgrade": "提升暴击抵抗增至100%"
+      }
+    ],
+    "effects": {
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "tips:24:1": {
+        "description": "免疫该次所有伤害，若为普攻，则包含协战及邀战（同时也包含普攻附带的减益状态与控制效果）。",
+        "name": "闪避",
+        "references": []
+      },
+      "tips:3492:1": {
+        "description": "风狸的特殊机制，造成伤害时（含雷火弹伤害），对攻击力低于自身的单位忽略300点防御；反之自身降低80%暴击。",
+        "name": "欺软怕硬",
+        "references": []
+      }
+    },
+    "baseDescription": "被普攻时，若自身未处于无法动作，有10%概率闪避，若闪避成功，则提升自身40%暴击抵抗，持续2回合。\n攻击目标时，风狸欺软怕硬。"
+  }
+]

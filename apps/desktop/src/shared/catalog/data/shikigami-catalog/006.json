@@ -1,0 +1,180 @@
+{
+  "298": {
+    "name": "薰",
+    "avatar": "/assets/shikigami/298.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "干扰投掷",
+      "温柔的守护"
+    ]
+  },
+  "300": {
+    "name": "玉藻前",
+    "avatar": "/assets/shikigami/300.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "灵击",
+      "狐火",
+      "堕天"
+    ]
+  },
+  "301": {
+    "name": "数珠",
+    "avatar": "/assets/shikigami/301.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "降魔杖",
+      "轮回",
+      "禅意"
+    ]
+  },
+  "302": {
+    "name": "小袖之手",
+    "avatar": "/assets/shikigami/302.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "绵里藏针",
+      "丝缕相连",
+      "穿针引线"
+    ]
+  },
+  "303": {
+    "name": "弈",
+    "avatar": "/assets/shikigami/303.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "征子",
+      "气合",
+      "神之一手"
+    ]
+  },
+  "304": {
+    "name": "御馔津",
+    "avatar": "/assets/shikigami/304.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "一矢",
+      "狐狩界",
+      "燃爆·破魔箭"
+    ]
+  },
+  "305": {
+    "name": "卖药郎",
+    "avatar": "/assets/shikigami/305.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "释物之形",
+      "道物之真理",
+      "退魔"
+    ]
+  },
+  "306": {
+    "name": "虫师",
+    "avatar": "/assets/shikigami/306.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "虫之舞",
+      "虫之痕",
+      "虫之护"
+    ]
+  },
+  "307": {
+    "name": "猫掌柜",
+    "avatar": "/assets/shikigami/307.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "猫猫召来",
+      "猫合战",
+      "猫猫乱斗"
+    ]
+  },
+  "308": {
+    "name": "鬼灯",
+    "avatar": "/assets/shikigami/308.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "锤击",
+      "掌控",
+      "地狱之鬼"
+    ]
+  },
+  "309": {
+    "name": "阿香",
+    "avatar": "/assets/shikigami/309.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "蛇卒·毒牙",
+      "蛇之影",
+      "蛇卒·狂暴"
+    ]
+  },
+  "310": {
+    "name": "蜜桃&芥子",
+    "avatar": "/assets/shikigami/310.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "兔狱卒·叱责",
+      "蜜桃·地狱偶像"
+    ]
+  },
+  "311": {
+    "name": "面灵气",
+    "avatar": "/assets/shikigami/311.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "注灵",
+      "轮回之面",
+      "禁断之面"
+    ]
+  },
+  "312": {
+    "name": "鬼切",
+    "avatar": "/assets/shikigami/312.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "鬼斩",
+      "鬼刃·罗城门",
+      "鬼影闪"
+    ]
+  },
+  "313": {
+    "name": "犬夜叉",
+    "avatar": "/assets/shikigami/313.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "风之伤",
+      "爆流破",
+      "铁碎牙"
+    ]
+  },
+  "314": {
+    "name": "杀生丸",
+    "avatar": "/assets/shikigami/314.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "毒华爪",
+      "天生牙结界",
+      "冥道残月破"
+    ]
+  },
+  "315": {
+    "name": "少羽大天狗",
+    "avatar": "/assets/shikigami/315.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "风缠",
+      "幼羽",
+      "羽刃之风"
+    ]
+  },
+  "316": {
+    "name": "白藏主",
+    "avatar": "/assets/shikigami/316.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "炎影",
+      "守护誓约",
+      "梦山狐影"
+    ]
+  }
+}

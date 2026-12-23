@@ -1,0 +1,13 @@
+/* 客户端应用级行高与控件布局尺寸常量（颜色、字号、间距与圆角已全部收口至 @zaiji/ui --z-* 令牌）。 */
+@layer tokens {
+  :root {
+    --leading-page: 1.35;
+    --leading-section: 1.4;
+    --leading-heading: 1.5;
+    --leading-body: 1.6;
+    --leading-meta: 1.5;
+    --control-min-height: 40px;
+    --control-compact-min-height: 36px;
+    --topbar-height: 57px;
+  }
+}

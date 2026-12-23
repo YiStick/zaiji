@@ -1,0 +1,148 @@
+[
+  {
+    "heroId": "208",
+    "awakened": false,
+    "id": "2081",
+    "name": "妖酒壶",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-d24de022cd23283d57e47b378c75b2544126db71360c994deac2e681a35e3dc4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2081:1",
+          "tips:2:1",
+          "tips:111:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2081:1",
+          "tips:2:1",
+          "tips:111:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2081:1",
+          "tips:2:1",
+          "tips:111:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2081:1",
+          "tips:2:1",
+          "tips:111:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2081:1",
+          "tips:2:1",
+          "tips:111:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {
+      "buff:2081:1": {
+        "description": "醉人的妖酒气息，可以被『烈焰之酒』技能点燃。",
+        "name": "酒气",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:111:1": {
+        "description": "视为嘲讽，但无法被驱散。被挑衅的敌方在行动时，强制使用普攻攻击挑衅的来源目标。",
+        "name": "挑衅",
+        "references": []
+      }
+    },
+    "baseDescription": "用酒壶狠狠地砸敌方目标的脑门，造成攻击100%伤害并附加1层酒气，上限5层，持续至战斗结束。此外还有50%基础概率对其挑衅，持续1回合。"
+  },
+  {
+    "heroId": "208",
+    "awakened": false,
+    "id": "2082",
+    "name": "醉倒",
+    "type": "被动",
+    "icon": "/assets/skills/capture-b231f85066d30ed1d45ceb1560abf3bafa223d38c86336d21a991f38cffefb6e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:20:1",
+          "buff:2081:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:20:1",
+          "buff:2081:1"
+        ],
+        "upgrade": "恢复增至8%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:20:1",
+          "buff:2081:1"
+        ],
+        "upgrade": "被吵醒时，将增加自身30%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:20:1",
+          "buff:2081:1"
+        ],
+        "upgrade": "醉倒概率增至40%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:20:1",
+          "buff:2081:1"
+        ],
+        "upgrade": "被吵醒时，改为对敌方全体附上1层酒气"
+      }
+    ],
+    "effects": {
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "buff:2081:1": {
+        "description": "醉人的妖酒气息，可以被『烈焰之酒』技能点燃。",
+        "name": "酒气",
+        "references": []
+      }
+    },
+    "baseDescription": "回合结束时，有20%概率醉倒，直至下回合醒来并恢复生命上限6%的生命。\n醉倒时若被攻击，有50%概率被吵醒，并为攻击者附上1层酒气，上限5层，持续至战斗结束。"
+  }
+]

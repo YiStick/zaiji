@@ -1,0 +1,83 @@
+/* multi-toolbar：维护该组视觉职责及响应式规则。 */
+/* 多开操作台：卡片内批量操作、窗口筛选及排列定位。 */
+@layer features {
+  .multi-page .multi-toolbar {
+    margin-top: 0;
+    padding: 10px 12px;
+    border-radius: var(--z-radius-recessed);
+    background: var(--z-bg-recessed);
+  }
+
+  .multi-toolbar-selection {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+
+  .multi-toolbar-counts {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--z-text-2);
+  }
+
+  .multi-toolbar-counts strong {
+    font-size: 14px;
+    color: var(--z-brand-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .multi-toolbar-counts strong > span {
+    color: var(--z-text-2);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .multi-page .multi-select-actions button {
+    padding: 4px 6px;
+    min-height: 36px;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .multi-toolbar .multi-batch-actions {
+    margin-left: auto;
+  }
+
+  .multi-settings-shortcut {
+    display: none;
+    color: var(--z-brand-primary);
+    font-size: 12px;
+    text-underline-offset: 3px;
+  }
+
+  .multi-settings-shortcut:focus-visible,
+  .multi-page summary:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 3px;
+  }
+
+  .multi-sidebar {
+    min-width: 0;
+    scroll-margin-top: calc(var(--topbar-height) + var(--z-space-4));
+  }
+
+  .multi-list-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+    margin-top: 18px;
+  }
+
+  .multi-window-search {
+    flex: 1 1 180px;
+  }
+
+  .multi-list-filters > .multi-filter-field {
+    flex: 0 1 140px;
+  }
+}

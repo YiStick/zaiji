@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "326",
+    "awakened": true,
+    "id": "3262",
+    "name": "狐狩·日曜界",
+    "type": "主动",
+    "icon": "/assets/skills/game-baa03d8b033e666bd4ad494dc1c01e68158fd6deac03eb737901bcae8d0415ab.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:3:1"
+        ],
+        "upgrade": "友方增加行动条时，40%概率驱散其带有的1个减益状态或控制效果"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:3:1"
+        ],
+        "upgrade": "驱散概率增至60%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:3:1"
+        ],
+        "upgrade": "驱散概率增至100%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "tips:3:1"
+        ],
+        "upgrade": "增加行动条效果增至25%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n创造存在1回合的日曜结界，此期间，友方全体提升20点速度、20%效果抵抗。\n每当友方回合结束后，使行动条最前端的另一友方增加20%行动条。"
+  },
+  {
+    "heroId": "326",
+    "awakened": true,
+    "id": "3263",
+    "name": "狐狩·月影界",
+    "type": "主动",
+    "icon": "/assets/skills/game-6ad4f6aa23805f6223e57328627eb10d5af6707e372dadd38c452eb2a9da0483.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "skill:3261:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "skill:3261:1"
+        ],
+        "upgrade": "提升攻击、防御效果增至25%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "skill:3261:1"
+        ],
+        "upgrade": "结界期间，自身额外提升30点速度、30%效果抵抗"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "skill:3261:1"
+        ],
+        "upgrade": "提升攻击、防御效果增至30%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "skill:3261:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：施放『狐狩·月影界』"
+      }
+    ],
+    "effects": {
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:104:1": {
+        "description": "无法施放技能。",
+        "name": "沉默",
+        "references": []
+      },
+      "tips:105:1": {
+        "description": "式神所配戴御魂效果失效。",
+        "name": "封印",
+        "references": []
+      },
+      "tips:106:1": {
+        "description": "式神被动技能失效。",
+        "name": "压制",
+        "references": []
+      },
+      "tips:117:1": {
+        "description": "无法被驱散，无法受到改变行动条的效果。",
+        "name": "缚足",
+        "references": []
+      },
+      "skill:3261:1": {
+        "description": "摇响赐福的铃铛，派出随机1只狐狸攻击敌方目标，造成攻击80%伤害，并有50%基础概率为其附加沉默、封印、压制、缚足其中之一，持续1回合。",
+        "name": "狐铃",
+        "references": [
+          "tips:2:1",
+          "tips:104:1",
+          "tips:105:1",
+          "tips:106:1",
+          "tips:117:1"
+        ],
+        "upgrades": {
+          "2": "伤害增加至85%",
+          "3": "伤害增加至90%",
+          "4": "伤害增加至95%",
+          "5": "基础概率增至100%"
+        }
+      }
+    },
+    "baseDescription": "创造存在1回合的月影结界，此期间，友方全体提升20%攻击、20%防御。\n敌方回合结束后，使用『狐铃』攻击该敌方，不触发其御魂及被动，并且附带的减益效果持续时间增至2回合。"
+  }
+]

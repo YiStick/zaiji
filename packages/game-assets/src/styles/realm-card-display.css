@@ -1,0 +1,198 @@
+/* 结界卡原版图标、图文标识与纯展示三槽配方样式（严守 @layer features）。 */
+@layer features {
+  .realm-card-icon-img {
+    flex: 0 0 auto;
+    object-fit: contain;
+    vertical-align: middle;
+  }
+  .realm-card-icon-img[data-size="sm"] {
+    width: 20px;
+    height: 20px;
+  }
+  .realm-card-icon-img[data-size="md"] {
+    width: 28px;
+    height: 28px;
+  }
+  .realm-card-icon-img[data-size="lg"] {
+    width: 42px;
+    height: 42px;
+  }
+  .realm-card-icon-missing {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    color: var(--z-text-2);
+    line-height: 1;
+  }
+  .realm-card-icon-missing[data-size="sm"] {
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+  }
+  .realm-card-icon-missing[data-size="md"] {
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+  }
+  .realm-card-icon-missing[data-size="lg"] {
+    width: 42px;
+    height: 42px;
+    font-size: 24px;
+  }
+  .realm-card-identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .realm-card-identity[data-size="md"] {
+    gap: var(--z-space-2);
+  }
+  .realm-card-identity[data-size="sm"] {
+    gap: var(--z-space-1);
+  }
+  .rc-recipe-slots {
+    min-width: 0;
+  }
+  .rc-slot-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rc-slot-list[data-variant="compact"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--z-space-1) var(--z-space-2);
+  }
+  .rc-slot-item {
+    min-width: 0;
+  }
+  .rc-slot-list[data-variant="compact"] .rc-slot-item {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+  .rc-slot-plus {
+    color: var(--z-text-2);
+    font-size: var(--z-type-body);
+    font-weight: 600;
+    user-select: none;
+  }
+  .rc-slot-card {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    min-width: 0;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    text-align: center;
+  }
+  .rc-slot-card[data-base="true"] {
+    border-color: color-mix(
+      in srgb,
+      var(--z-brand-primary) 60%,
+      var(--z-bg-surface)
+    );
+  }
+  .rc-slot-list[data-variant="compact"] .rc-slot-card {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    padding: var(--z-space-1) var(--z-space-2);
+    text-align: start;
+  }
+  .rc-slot-list[data-variant="detailed"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--z-space-2);
+  }
+  .rc-slot-list[data-variant="detailed"] .rc-slot-card {
+    padding: var(--z-space-2);
+  }
+  .rc-slot-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--z-space-1);
+    width: 100%;
+    color: var(--z-text-1);
+  }
+  .rc-slot-heading span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .rc-slot-star {
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .rc-slot-base-tag {
+    display: inline-block;
+    padding: 0 var(--z-space-1);
+    border-radius: var(--z-space-1);
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-badge);
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .rc-slot-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rc-slot-list[data-variant="compact"] .rc-slot-icons {
+    flex: 0 0 auto;
+  }
+  .rc-slot-list[data-variant="compact"]
+    .rc-slot-icons
+    .realm-card-icon-img
+    + .realm-card-icon-img {
+    margin-inline-start: -8px;
+  }
+  .rc-slot-list[data-variant="detailed"] .rc-slot-icons {
+    width: 100%;
+    margin-block: var(--z-space-1);
+  }
+  .rc-slot-copy {
+    display: grid;
+    gap: 1px;
+    min-width: 0;
+  }
+  .rc-slot-top {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-1);
+  }
+  .rc-slot-caption {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta, 1.4);
+    overflow-wrap: anywhere;
+  }
+  .rc-slot-options {
+    margin-top: var(--z-space-2);
+  }
+  .rc-slot-options-list {
+    display: grid;
+    gap: var(--z-space-1);
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .rc-slot-options-list > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--z-space-2);
+  }
+  .rc-slot-options-list dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}

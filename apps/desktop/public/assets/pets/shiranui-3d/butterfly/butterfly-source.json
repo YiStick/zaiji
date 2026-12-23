@@ -1,0 +1,116 @@
+{
+  "glbSha256": "1944971989c1302f666c5955d3de6ec81754bdfaf410e149336de9fcc110986c",
+  "textureSha256": "877acc0332b18974d2a02b49d377f165cc0b7d39ae0a28ef67fb5aa61b551816",
+  "resources": [
+    {
+      "key": 8816415653195172685,
+      "md5": "7806e943d00ab6061709f3ec40bde0fa",
+      "size": 360,
+      "path": "fx/model/buzhihuo/hudie_1_b.gim",
+      "category": "fx_model",
+      "source": "base",
+      "index": 61219,
+      "extension": "gim"
+    },
+    {
+      "key": 2898265627151789779,
+      "md5": "1614ec9a623e4572f19750a097da54d7",
+      "size": 336,
+      "path": "fx/model/buzhihuo/hudie_1_b.mesh",
+      "category": "fx_model",
+      "source": "base",
+      "index": 61156,
+      "extension": "mesh"
+    },
+    {
+      "key": 13763478408568131985,
+      "md5": "612868a3c651ea4e562d02823e312e71",
+      "size": 654,
+      "path": "fx/model/buzhihuo/hudie_1_b.mtg",
+      "category": "fx_model",
+      "source": "base",
+      "index": 61149,
+      "extension": "mtl"
+    },
+    {
+      "key": 9219019366773669671,
+      "md5": "9f945438e4e318e86b2058458dada516",
+      "size": 3253,
+      "path": "fx/texture/object/buzhihuo_obj_b_1.png",
+      "category": "fx_texture",
+      "source": "base",
+      "index": 39987,
+      "extension": "dds"
+    },
+    {
+      "key": 7960498713180804929,
+      "md5": "f74ecba34d3cc8217e57e24d2561f353",
+      "size": 913,
+      "path": "fx/s1_buzhihuo/book2_2.sfx",
+      "category": "fx",
+      "source": "base",
+      "index": 20656,
+      "extension": "dat"
+    },
+    {
+      "key": 12337097443492165818,
+      "md5": "d8861bd50aeb4d76192e53fb43bca8ea",
+      "size": 17884,
+      "path": "fx/texture/object/buzhihuo_obj_w_4.png",
+      "category": "fx_texture",
+      "source": "base",
+      "index": 13126,
+      "extension": "dds"
+    },
+    {
+      "key": 4710089357861755164,
+      "md5": "de68748ffadbbed9817b899a37c3ace6",
+      "size": 242,
+      "path": "fx/model/buzhihuo/hudie_1_b_8f736b.skeleton",
+      "category": "fx_model",
+      "source": "base",
+      "index": 61187,
+      "extension": "skeleton"
+    },
+    {
+      "key": 1871336451355346101,
+      "md5": "39f1e390eabcfb19ff15f775e914bedd",
+      "size": 148,
+      "path": "fx/model/buzhihuo/hudie_1_b_8f736b.animconfig",
+      "category": "fx_model",
+      "source": "base",
+      "index": 61222,
+      "extension": "animconfig"
+    },
+    {
+      "key": 11596039129911460098,
+      "md5": "4a07c66b6c76b5505ccf547dc893faa8",
+      "size": 536,
+      "path": "fx/model/buzhihuo/animations_hudie_1_b_8f736b/animation_01.animation",
+      "category": "fx_model",
+      "source": "base",
+      "index": 61160,
+      "extension": "trackgroup"
+    },
+    {
+      "key": 2491805401406646203,
+      "md5": "da08186a54ac916ecbf6c1686195059e",
+      "size": 368,
+      "path": "fx/model/buzhihuo/animations_hudie_1_b_8f736b/animation_01.rawanimation",
+      "category": "fx_model",
+      "source": "base",
+      "index": 61321,
+      "extension": "rawanimation"
+    },
+    {
+      "key": 12829453487873436728,
+      "md5": "cf343bcc9a534b83cbb6aa7a634b1646",
+      "size": 1341,
+      "path": "fx/s1_buzhihuo/book2_3.sfx",
+      "category": "fx",
+      "source": "base",
+      "index": 11109,
+      "extension": "sfx"
+    }
+  ]
+}

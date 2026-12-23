@@ -1,0 +1,135 @@
+/* 全局顶栏与当前角色统一排版，采用 Design System 2.0 语义令牌，高度允许换行且不裁切文字。 */
+@layer base {
+  .app-topbar {
+    min-height: 54px;
+    height: auto;
+    gap: 10px 16px;
+    flex-wrap: wrap;
+    padding-block: 8px;
+    font-size: var(--z-type-control);
+  }
+  .app-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .app-topbar-leading {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+  .app-breadcrumbs {
+    min-width: 0;
+  }
+  .app-breadcrumbs ol {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: var(--z-type-meta);
+  }
+  .app-breadcrumbs li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--z-text-2);
+  }
+  .app-breadcrumbs li[aria-current='page'] {
+    color: var(--z-text-1);
+    font-weight: 600;
+  }
+  .app-breadcrumbs .breadcrumb-divider {
+    margin-inline: 6px;
+    color: var(--z-text-3);
+  }
+  .app-topbar-context {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+    gap: 8px 14px;
+    margin-left: auto;
+  }
+  .app-topbar .top-status {
+    font-size: var(--z-type-meta);
+  }
+  .app-topbar-actions {
+    flex: 0 0 auto;
+  }
+  .role-switcher {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    gap: 8px;
+  }
+  .role-switcher-label {
+    flex: 0 0 auto;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+  .role-switcher .choice-trigger {
+    width: clamp(180px, 24vw, 320px);
+    min-width: 0;
+    min-height: 34px;
+    padding: 5px 10px;
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-control);
+    line-height: 1.3;
+  }
+  /* 顶栏一键主玩星标按钮，紧凑尺寸且与当前风格语义自适应。 */
+  .role-primary-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--z-border-input);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-3);
+    cursor: pointer;
+    transition:
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      color var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .role-primary-toggle:hover:not(:disabled) {
+    background: var(--z-bg-hover);
+    border-color: var(--z-border-strong);
+    color: var(--z-brand-primary);
+  }
+  .role-primary-toggle.is-primary {
+    color: var(--z-brand-primary);
+    background: var(--z-brand-soft-bg);
+    border-color: var(--z-brand-soft-border);
+  }
+  .role-primary-toggle.is-primary:hover:not(:disabled) {
+    border-color: var(--z-brand-primary);
+  }
+  .role-primary-toggle:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  .role-primary-toggle:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .topbar-refresh-button {
+    white-space: nowrap;
+  }
+  @media (max-width: 700px) {
+    .role-switcher-label {
+      display: none;
+    }
+    .role-switcher .choice-trigger {
+      width: 220px;
+    }
+  }
+}

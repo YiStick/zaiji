@@ -1,0 +1,11 @@
+[package]
+name = "zaiji-unpacker"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/YiStick/zaiji"
+publish = false
+
+[workspace]
+
+[dependencies]

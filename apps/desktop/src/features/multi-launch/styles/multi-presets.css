@@ -1,0 +1,158 @@
+/* 多开方案管理弹框与方案编辑表单样式，遵循三主题语义变量与 workspace 密度。 */
+@layer features {
+  .multi-presets-manager {
+    display: grid;
+    gap: var(--z-space-3);
+  }
+
+  .multi-presets-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+
+  .multi-presets-summary {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .multi-presets-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+
+  .multi-presets-list {
+    display: grid;
+    gap: var(--z-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .multi-preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2) var(--z-space-3);
+    padding: var(--z-space-3);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    min-width: 0;
+    transition:
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      box-shadow var(--z-dur-fast) var(--z-ease-standard);
+  }
+
+  .multi-preset-row.is-selectable {
+    cursor: pointer;
+  }
+
+  .multi-preset-row.is-selectable:hover {
+    border-color: var(--z-border-default);
+    background: var(--z-bg-hover);
+  }
+
+  .multi-preset-row.is-active {
+    border-color: var(--z-brand-primary);
+    background: var(--z-brand-soft-bg);
+    box-shadow:
+      inset 3px 0 0 var(--z-brand-primary),
+      0 0 0 1px color-mix(in srgb, var(--z-brand-primary) 16%, transparent);
+  }
+
+  .multi-preset-row-info {
+    display: grid;
+    gap: var(--z-space-1);
+    flex: 1 1 220px;
+    min-width: 0;
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .multi-preset-row-info:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+
+  .multi-preset-row-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+
+  .multi-preset-row-title strong {
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+  }
+
+  .multi-preset-row.is-active .multi-preset-row-title strong {
+    color: var(--z-brand-primary);
+  }
+
+  .multi-preset-tag {
+    padding: 1px var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .multi-preset-tag.is-current {
+    border-color: var(--z-brand-primary);
+    color: var(--z-text-1);
+  }
+
+  .multi-preset-row-meta {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .multi-preset-row-desc {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+  }
+
+  .multi-preset-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .multi-preset-form {
+    display: grid;
+    gap: var(--z-space-3);
+  }
+
+  .multi-preset-form label {
+    display: grid;
+    gap: var(--z-space-1);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+  }
+
+  .multi-preset-hint {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-body);
+  }
+
+  .multi-preset-dialog-actions {
+    display: flex;
+    justify-content: end;
+    gap: var(--z-space-2);
+  }
+}

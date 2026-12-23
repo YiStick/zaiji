@@ -1,0 +1,19 @@
+{
+  "bosses": [
+    { "id": "tsuchigumo", "name": "土蜘蛛", "weekday": 5, "extremeSupported": true },
+    { "id": "oboroguruma", "name": "胧车", "weekday": 6, "extremeSupported": true },
+    { "id": "gashadokuro", "name": "荒骷髅", "weekday": 7, "extremeSupported": true },
+    { "id": "namazu", "name": "地震鲶", "weekday": 1, "extremeSupported": true },
+    { "id": "shinkirou", "name": "蜃气楼", "weekday": 2, "extremeSupported": true },
+    { "id": "songstress", "name": "鬼灵歌伎", "weekday": 3, "extremeSupported": false }
+  ],
+  "extremeTraits": [
+    { "id": "trait-1", "name": "雷鸣", "summary": "行动后引落落雷" },
+    { "id": "trait-2", "name": "灼魂", "summary": "累计损耗鬼火上限" },
+    { "id": "trait-3", "name": "凝霜", "summary": "降低目标行动条效率" },
+    { "id": "trait-4", "name": "瘴雾", "summary": "削减受治疗效果" },
+    { "id": "trait-5", "name": "狂怒", "summary": "低血量阶段伤害提升" },
+    { "id": "trait-6", "name": "坚甲", "summary": "首回合承受群体减伤" },
+    { "id": "trait-7", "name": "破魔", "summary": "无视部分护盾吸收" }
+  ]
+}

@@ -1,0 +1,92 @@
+/* 右上 5 项核心判定参数条、视图切换胶囊与联合搜索框样式。 */
+@layer features {
+  .rule-policy-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+  }
+  .rule-policy-header,
+  .rule-browser-head,
+  .rule-browser-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+  }
+  .rule-name-inline {
+    min-width: 180px;
+    max-width: 260px;
+  }
+  .rule-param-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: var(--z-space-2);
+  }
+  .rule-param-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+    min-width: 0;
+  }
+  .rule-param-pill .z-input-shell,
+  .rule-param-pill select {
+    min-height: 34px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rule-policy-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-4);
+  }
+  .rule-view-switch {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 999px;
+    background: var(--z-bg-surface);
+  }
+  .rule-view-btn {
+    min-height: 32px;
+    padding: 0 var(--z-space-3);
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--z-text-2);
+    font-size: var(--z-type-control);
+    cursor: pointer;
+  }
+  .rule-view-btn.active {
+    background: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+    font-weight: 600;
+  }
+  .rule-view-btn:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  .rule-unified-search {
+    min-width: 240px;
+    flex: 1 1 260px;
+    min-height: 36px;
+  }
+  .rule-policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: var(--z-space-3);
+  }
+  .rule-policy-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-1);
+    font-size: var(--z-type-control);
+    color: var(--z-text-1);
+    min-width: 0;
+  }
+}

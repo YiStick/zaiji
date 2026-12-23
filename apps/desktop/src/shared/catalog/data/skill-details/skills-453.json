@@ -1,0 +1,140 @@
+[
+  {
+    "heroId": "578",
+    "awakened": true,
+    "id": "5781",
+    "name": "小醉怡情",
+    "type": "普攻",
+    "icon": "/assets/skills/game-2078d5979638896195ce5b884f9ed22486a425e436d8f8d5e320328aaef8db54.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:103:1"
+        ],
+        "upgrade": "伤害增加至120%，有40%基础概率施加混乱"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:103:1": {
+        "description": "被混乱的敌方在行动时，强制使用普攻攻击场上随机目标。",
+        "name": "混乱",
+        "references": []
+      }
+    },
+    "baseDescription": "掷出酒碗砸向敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "578",
+    "awakened": true,
+    "id": "5782",
+    "name": "宾主尽欢",
+    "type": "主动",
+    "icon": "/assets/skills/game-d45db817871b6c0e54a19a92e7e11e6a74c3633a8496cf4c8aec6bb69e0dc071.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:3:1",
+          "tips:2:1",
+          "tips:105:1"
+        ],
+        "upgrade": "有100%基础概率对指定敌方目标施加封印，持续2回合"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:3:1",
+          "tips:2:1",
+          "tips:105:1"
+        ],
+        "upgrade": "额外驱散指定敌方目标2个增益效果"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:3:1",
+          "tips:2:1",
+          "tips:105:1"
+        ],
+        "upgrade": "使1个被混乱的非召唤物敌方（攻击高者优先）也普攻指定目标"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:3:1",
+          "tips:2:1",
+          "tips:105:1",
+          "buff:5784:1"
+        ],
+        "upgrade": "施放时为友方全体施加豪胆，持续2回合"
+      }
+    ],
+    "effects": {
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:105:1": {
+        "description": "式神所配戴御魂效果失效。",
+        "name": "封印",
+        "references": []
+      },
+      "buff:5784:1": {
+        "description": "被施加混乱时消耗并立即驱散。",
+        "name": "豪胆",
+        "references": []
+      }
+    },
+    "baseDescription": "驱使攻击最高的其他非召唤物友方目标普攻指定敌方目标，施放时驱散友方全体1个减益状态（优先驱散控制效果）。"
+  }
+]

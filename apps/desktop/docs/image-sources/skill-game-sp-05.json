@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "5843",
+    "hero": "时曜泷夜叉姬",
+    "skillName": "烬时之斩",
+    "screenshot": "sp泷夜叉姬.png",
+    "indexHash": "3d6a3cf26b79fb93f684ab2478b8e8c6",
+    "package": "icon2.wpk",
+    "sha256": "5a2327b647fbe84f48096b8a8959d74d8e2f8153d5aa4d914b2f3891576eb6c9",
+    "local": "/assets/skills/game-5a2327b647fbe84f48096b8a8959d74d8e2f8153d5aa4d914b2f3891576eb6c9.png"
+  },
+  {
+    "skillId": "3521",
+    "hero": "缚骨清姬",
+    "skillName": "缠心",
+    "screenshot": "sp清姬.png",
+    "indexHash": "6bcb07a95d2486c5040c338d9f2f741e",
+    "package": "icon2.wpk",
+    "sha256": "0a8e49667ca4769ae37269df4a91edd0761383f1e93c4e9eb00641efec71f002",
+    "local": "/assets/skills/game-0a8e49667ca4769ae37269df4a91edd0761383f1e93c4e9eb00641efec71f002.png"
+  },
+  {
+    "skillId": "3522",
+    "hero": "缚骨清姬",
+    "skillName": "蚀骨",
+    "screenshot": "sp清姬.png",
+    "indexHash": "43efaf2e05bf2f07078989e530c8206e",
+    "package": "icon2.wpk",
+    "sha256": "39d46deb2252b796fa2ed6d83ce82c96f9e79d972aa41eefcb8a099e76c08999",
+    "local": "/assets/skills/game-39d46deb2252b796fa2ed6d83ce82c96f9e79d972aa41eefcb8a099e76c08999.png"
+  },
+  {
+    "skillId": "3523",
+    "hero": "缚骨清姬",
+    "skillName": "降蛊之瞳",
+    "screenshot": "sp清姬.png",
+    "indexHash": "312aa532c1250fdde233d6d951044d32",
+    "package": "icon2.wpk",
+    "sha256": "550681c11d2659236be55901036c4b5c870565217db1a9847a54b263a4bc742f",
+    "local": "/assets/skills/game-550681c11d2659236be55901036c4b5c870565217db1a9847a54b263a4bc742f.png"
+  },
+  {
+    "skillId": "5721",
+    "hero": "遥念烟烟罗",
+    "skillName": "烟华",
+    "screenshot": "sp烟烟罗.png",
+    "indexHash": "3ce38e188596af8d119fc931788e8d48",
+    "package": "icon2.wpk",
+    "sha256": "d2c70ee43a95969f16585ad70a99d24a3c847ce8c14ac3780543c40522d73ce3",
+    "local": "/assets/skills/game-d2c70ee43a95969f16585ad70a99d24a3c847ce8c14ac3780543c40522d73ce3.png"
+  },
+  {
+    "skillId": "5722",
+    "hero": "遥念烟烟罗",
+    "skillName": "如影  ",
+    "screenshot": "sp烟烟罗.png",
+    "indexHash": "03e51ac442d99c4e53f2b8c31acad8f0",
+    "package": "icon2.wpk",
+    "sha256": "358d1afeb8d816c69029ba964d3d3bc4e25feb1aa1f2624d54ebae157c90fa90",
+    "local": "/assets/skills/game-358d1afeb8d816c69029ba964d3d3bc4e25feb1aa1f2624d54ebae157c90fa90.png"
+  },
+  {
+    "skillId": "5723",
+    "hero": "遥念烟烟罗",
+    "skillName": "夜幕华彩",
+    "screenshot": "sp烟烟罗.png",
+    "indexHash": "5438ff8a462e9f6aa3e087364d07152b",
+    "package": "icon2.wpk",
+    "sha256": "3fc9fc00d131fef1ca2e3dcafece0c4d4f2c4e74ce0b6a40a14f1df121a7c55e",
+    "local": "/assets/skills/game-3fc9fc00d131fef1ca2e3dcafece0c4d4f2c4e74ce0b6a40a14f1df121a7c55e.png"
+  },
+  {
+    "skillId": "5741",
+    "hero": "心友犬神",
+    "skillName": "天心斩",
+    "screenshot": "sp犬神.png",
+    "indexHash": "1f2a92fa0e62625f82f040bd2a35f435",
+    "package": "icon2.wpk",
+    "sha256": "f73d4a1f808a56ec083f5ec7ab9a0d8f0ee92e31566d5e7dbfaf12966a4b61e7",
+    "local": "/assets/skills/game-f73d4a1f808a56ec083f5ec7ab9a0d8f0ee92e31566d5e7dbfaf12966a4b61e7.png"
+  },
+  {
+    "skillId": "5742",
+    "hero": "心友犬神",
+    "skillName": "残心·雀守",
+    "screenshot": "sp犬神.png",
+    "indexHash": "52304caad598686b01717358e9236b9f",
+    "package": "icon2.wpk",
+    "sha256": "0bed5b04d40e1065d7ad443ded361c14731d8991c8dd40d64c039695963a72df",
+    "local": "/assets/skills/game-0bed5b04d40e1065d7ad443ded361c14731d8991c8dd40d64c039695963a72df.png"
+  },
+  {
+    "skillId": "5743",
+    "hero": "心友犬神",
+    "skillName": "浪客归刀",
+    "screenshot": "sp犬神.png",
+    "indexHash": "c9d6219c5b18a0bbd3775f9b48939e43",
+    "package": "icon2.wpk",
+    "sha256": "a4ff6688f08c1f72462b2a54b1c9c9894c9ec6302ddd3380e90c62af8bcac1c4",
+    "local": "/assets/skills/game-a4ff6688f08c1f72462b2a54b1c9c9894c9ec6302ddd3380e90c62af8bcac1c4.png"
+  },
+  {
+    "skillId": "3391",
+    "hero": "烬天玉藻前",
+    "skillName": "灵冲",
+    "screenshot": "sp玉藻前.png",
+    "indexHash": "8c85862c99a5ef36bae6822d46499a49",
+    "package": "icon2.wpk",
+    "sha256": "01a926400d905b6cb2f9479ec75be704cc42091a528d9bb6111a984f12b26be0",
+    "local": "/assets/skills/game-01a926400d905b6cb2f9479ec75be704cc42091a528d9bb6111a984f12b26be0.png"
+  },
+  {
+    "skillId": "3392",
+    "hero": "烬天玉藻前",
+    "skillName": "噬魂",
+    "screenshot": "sp玉藻前.png",
+    "indexHash": "77cde1cad6f8b8b8afa58488b2a13f7e",
+    "package": "icon2.wpk",
+    "sha256": "ae1aae5fcd77908c2580b22465ffb9a89d092f0250b7c2050f2653500f8f67e6",
+    "local": "/assets/skills/game-ae1aae5fcd77908c2580b22465ffb9a89d092f0250b7c2050f2653500f8f67e6.png"
+  },
+  {
+    "skillId": "3393",
+    "hero": "烬天玉藻前",
+    "skillName": "焚天九尾",
+    "screenshot": "sp玉藻前.png",
+    "indexHash": "9700582db6bf0d510ca50e09405bb540",
+    "package": "icon2.wpk",
+    "sha256": "22f949bd9f92c859eb471844e208e5308d15796ccad5cfb8508abcfc6a763f78",
+    "local": "/assets/skills/game-22f949bd9f92c859eb471844e208e5308d15796ccad5cfb8508abcfc6a763f78.png"
+  },
+  {
+    "skillId": "5951",
+    "hero": "梦山白藏主",
+    "skillName": "驭我之名",
+    "screenshot": "sp白藏主.png",
+    "indexHash": "de186f07e65527f6cf2c9591880fe46e",
+    "package": "icon2.wpk",
+    "sha256": "ddb07423909a28d39818ad7affcb0150ad5abcf96f43f88ecc2db8bd64555ec3",
+    "local": "/assets/skills/game-ddb07423909a28d39818ad7affcb0150ad5abcf96f43f88ecc2db8bd64555ec3.png"
+  },
+  {
+    "skillId": "5952",
+    "hero": "梦山白藏主",
+    "skillName": "白狐咒",
+    "screenshot": "sp白藏主.png",
+    "indexHash": "e231ed05044c43933ed36a095eb43821",
+    "package": "icon2.wpk",
+    "sha256": "9a2ecdb8dcea2f902f2ffd772c2c5cc324848980abfa6d1824e38c97ed9aa92c",
+    "local": "/assets/skills/game-9a2ecdb8dcea2f902f2ffd772c2c5cc324848980abfa6d1824e38c97ed9aa92c.png"
+  },
+  {
+    "skillId": "5953",
+    "hero": "梦山白藏主",
+    "skillName": "斩梦刀 ",
+    "screenshot": "sp白藏主.png",
+    "indexHash": "0d1e36a48a158e73be023ca9e3fc09f1",
+    "package": "icon2.wpk",
+    "sha256": "3158496770f287349e45fb2991755f1cf04b11df08e2cdcfb434a63d79e11feb",
+    "local": "/assets/skills/game-3158496770f287349e45fb2991755f1cf04b11df08e2cdcfb434a63d79e11feb.png"
+  },
+  {
+    "skillId": "5791",
+    "hero": "瑶音紧那罗",
+    "skillName": "浴音而生",
+    "screenshot": "sp紧那罗.png",
+    "indexHash": "d893c8133d96c09a2ddc68959a1c3d4d",
+    "package": "icon2.wpk",
+    "sha256": "609698f8bb8b40a449c9e8a3dd0b6092b55faac882e0e5877d53d7071f2b2687",
+    "local": "/assets/skills/game-609698f8bb8b40a449c9e8a3dd0b6092b55faac882e0e5877d53d7071f2b2687.png"
+  }
+]

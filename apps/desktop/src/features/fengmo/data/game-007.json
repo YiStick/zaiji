@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-62",
+    "question": "查看番外的入口是？",
+    "answer": "平安百物语",
+    "options": [
+      "平安百物语",
+      "前尘忆梦",
+      "式神录",
+      "町中"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-63",
+    "question": "以下式神中，哪一位是可爱的男孩子？",
+    "answer": "般若",
+    "options": [
+      "般若",
+      "鲤鱼精",
+      "辉夜姬",
+      "跳跳妹妹"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-64",
+    "question": "以下式神中，哪一位生活在三途川边？",
+    "answer": "彼岸花",
+    "options": [
+      "彼岸花",
+      "花鸟卷",
+      "荒",
+      "妖刀姬"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-65",
+    "question": "以下式神中，谁曾是一位僧人？",
+    "answer": "青坊主",
+    "options": [
+      "青坊主",
+      "夜叉",
+      "清姬",
+      "骨女"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-66",
+    "question": "以下式神中，擅长舞蹈的是？",
+    "answer": "樱花妖",
+    "options": [
+      "樱花妖",
+      "巫蛊师",
+      "阎魔",
+      "黑童子"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-67",
+    "question": "以下式神中，喜欢讲故事的是？",
+    "answer": "青行灯",
+    "options": [
+      "青行灯",
+      "灯笼鬼",
+      "跳跳妹妹",
+      "萤草"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-68",
+    "question": "以下式神中，从画中而生的是？",
+    "answer": "花鸟卷",
+    "options": [
+      "花鸟卷",
+      "唐纸伞妖",
+      "铁鼠",
+      "狸猫"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-69",
+    "question": "以下式神中，沉默寡言的是？",
+    "answer": "黑童子",
+    "options": [
+      "黑童子",
+      "镰鼬",
+      "金鱼姬",
+      "孟婆"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-70",
+    "question": "以下式神中，哪一位是可爱的女孩子？",
+    "answer": "座敷童子",
+    "options": [
+      "座敷童子",
+      "般若",
+      "童男",
+      "食发鬼"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-71",
+    "question": "以下式神中，没有翅膀的是？",
+    "answer": "山童",
+    "options": [
+      "山童",
+      "以津真天",
+      "鸦天狗",
+      "姑获鸟"
+    ],
+    "correctIndex": 0
+  }
+]

@@ -1,0 +1,182 @@
+{
+  "219": {
+    "name": "酒吞童子",
+    "avatar": "/assets/shikigami/219.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "鬼葫芦",
+      "狂气",
+      "狂啸"
+    ]
+  },
+  "220": {
+    "name": "犬神",
+    "avatar": "/assets/shikigami/220.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "心斩",
+      "心剑乱舞"
+    ]
+  },
+  "221": {
+    "name": "食发鬼",
+    "avatar": "/assets/shikigami/221.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "发鞭",
+      "迷烟",
+      "真实之颜"
+    ]
+  },
+  "222": {
+    "name": "武士之灵",
+    "avatar": "/assets/shikigami/222.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "武士之心",
+      "不甘之怒"
+    ]
+  },
+  "223": {
+    "name": "骨女",
+    "avatar": "/assets/shikigami/223.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "骨刃",
+      "怨生",
+      "一步一息"
+    ]
+  },
+  "224": {
+    "name": "雨女",
+    "avatar": "/assets/shikigami/224.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "泪珠",
+      "天之泪"
+    ]
+  },
+  "225": {
+    "name": "跳跳弟弟",
+    "avatar": "/assets/shikigami/225.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "直拳",
+      "毒气喷泉"
+    ]
+  },
+  "226": {
+    "name": "跳跳妹妹",
+    "avatar": "/assets/shikigami/226.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "坏人走开",
+      "不玩了啦",
+      "汪汪出击"
+    ]
+  },
+  "227": {
+    "name": "兵俑",
+    "avatar": "/assets/shikigami/227.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "挥斩",
+      "坚甲",
+      "坚不可破"
+    ]
+  },
+  "228": {
+    "name": "丑时之女",
+    "avatar": "/assets/shikigami/228.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "咒锥",
+      "咒火",
+      "草人替身"
+    ]
+  },
+  "230": {
+    "name": "独眼小僧",
+    "avatar": "/assets/shikigami/230.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "投石",
+      "石像冲击"
+    ]
+  },
+  "231": {
+    "name": "鬼女红叶",
+    "avatar": "/assets/shikigami/231.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "红枫",
+      "爆炸之咒",
+      "死亡之舞"
+    ]
+  },
+  "232": {
+    "name": "铁鼠",
+    "avatar": "/assets/shikigami/232.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "钱响叮当",
+      "钱即正义"
+    ]
+  },
+  "233": {
+    "name": "跳跳哥哥",
+    "avatar": "/assets/shikigami/233.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "棺击",
+      "死而复生"
+    ]
+  },
+  "234": {
+    "name": "椒图",
+    "avatar": "/assets/shikigami/234.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "水花弹",
+      "润物无声",
+      "涓流"
+    ]
+  },
+  "236": {
+    "name": "管狐",
+    "avatar": "/assets/shikigami/236.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "竹管投掷",
+      "爆轰炮"
+    ]
+  },
+  "237": {
+    "name": "山兔",
+    "avatar": "/assets/shikigami/237.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "谁还不听话",
+      "幸运套环"
+    ]
+  },
+  "238": {
+    "name": "萤草",
+    "avatar": "/assets/shikigami/238.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "吸取",
+      "生花",
+      "治愈之光"
+    ]
+  },
+  "241": {
+    "name": "蝴蝶精",
+    "avatar": "/assets/shikigami/241.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "香气袭人",
+      "祈愿之舞"
+    ]
+  }
+}

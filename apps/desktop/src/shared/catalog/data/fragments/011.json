@@ -1,0 +1,152 @@
+[
+  {
+    "heroId": 578,
+    "bookId": 425781,
+    "shardId": 435781,
+    "required": 60
+  },
+  {
+    "heroId": 579,
+    "bookId": 425791,
+    "shardId": 435791,
+    "required": 60
+  },
+  {
+    "heroId": 580,
+    "bookId": 425801,
+    "shardId": 435801,
+    "required": 60
+  },
+  {
+    "heroId": 581,
+    "bookId": 425811,
+    "shardId": 435811,
+    "required": 50
+  },
+  {
+    "heroId": 582,
+    "bookId": 425821,
+    "shardId": 435821,
+    "required": 50
+  },
+  {
+    "heroId": 583,
+    "bookId": 425831,
+    "shardId": 435831,
+    "required": 50
+  },
+  {
+    "heroId": 584,
+    "bookId": 425841,
+    "shardId": 435841,
+    "required": 60
+  },
+  {
+    "heroId": 585,
+    "bookId": 425851,
+    "shardId": 435851,
+    "required": 50
+  },
+  {
+    "heroId": 586,
+    "bookId": 425861,
+    "shardId": 435861,
+    "required": 60
+  },
+  {
+    "heroId": 587,
+    "bookId": 425871,
+    "shardId": 435871,
+    "required": 50
+  },
+  {
+    "heroId": 588,
+    "bookId": 425881,
+    "shardId": 435881,
+    "required": 50
+  },
+  {
+    "heroId": 590,
+    "bookId": 425901,
+    "shardId": 435901,
+    "required": 60
+  },
+  {
+    "heroId": 591,
+    "bookId": 425911,
+    "shardId": 435911,
+    "required": 50
+  },
+  {
+    "heroId": 592,
+    "bookId": 425921,
+    "shardId": 435921,
+    "required": 50
+  },
+  {
+    "heroId": 593,
+    "bookId": 425931,
+    "shardId": 435931,
+    "required": 60
+  },
+  {
+    "heroId": 594,
+    "bookId": 425941,
+    "shardId": 435941,
+    "required": 60
+  },
+  {
+    "heroId": 595,
+    "bookId": 425951,
+    "shardId": 435951,
+    "required": 60
+  },
+  {
+    "heroId": 596,
+    "bookId": 425961,
+    "shardId": 435961,
+    "required": 50
+  },
+  {
+    "heroId": 597,
+    "bookId": 425971,
+    "shardId": 435971,
+    "required": 50
+  },
+  {
+    "heroId": 598,
+    "bookId": 425981,
+    "shardId": 435981,
+    "required": 60
+  },
+  {
+    "heroId": 599,
+    "bookId": 425991,
+    "shardId": 435991,
+    "required": 60
+  },
+  {
+    "heroId": 600,
+    "bookId": 426001,
+    "shardId": 436001,
+    "required": 50
+  },
+  {
+    "heroId": 601,
+    "bookId": 426011,
+    "shardId": 436011,
+    "required": 50
+  },
+  {
+    "heroId": 602,
+    "bookId": 426021,
+    "shardId": 436021,
+    "required": 60
+  },
+  {
+    "heroId": 603,
+    "bookId": 426031,
+    "shardId": 436031,
+    "required": 50
+  }
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "heroId": "561",
+    "awakened": false,
+    "id": "5611",
+    "name": "湍刃",
+    "type": "普攻",
+    "icon": "/assets/skills/game-80c4a810bb6b5c918a5c3cf1f58c858618a15495049eaa150c51c8cf5570be4d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "无尽湍流之上，召唤湍刃对敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "561",
+    "awakened": false,
+    "id": "5613",
+    "name": "泷之决荡",
+    "type": "主动",
+    "icon": "/assets/skills/game-d76235778d4d7f76046276c359535ecc7d4cf1ce1a1737a2f16cef4239bbdcf0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:5613:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:5613:1"
+        ],
+        "upgrade": "决荡时刻伤害不触发敌方的御魂效果"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:5613:1"
+        ],
+        "upgrade": "带有护航的友方施放技能时，泷提升15%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:5613:1"
+        ],
+        "upgrade": "决荡时刻伤害不触发敌方的被动效果"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:5613:1"
+        ],
+        "upgrade": "带有护航的友方施放技能时，消耗的鬼火减少2点"
+      }
+    ],
+    "effects": {
+      "buff:5613:1": {
+        "description": "携带者施放技能消耗鬼火减少1点。若携带者回合内未使用鬼火且泷未处于控制状态，触发决荡时刻，对敌方全体造成初始防御150%真实伤害，该伤害每个回合最多触发1次。",
+        "name": "护航",
+        "references": []
+      }
+    },
+    "baseDescription": "休想对我身旁的船员耍花招。选择1位除自身外友方式神获得护航，持续2回合，最多使1个友方获得护航；并触发决荡时刻，对敌方全体造成初始防御150%真实伤害，不触发自身御魂效果。"
+  },
+  {
+    "heroId": "561",
+    "awakened": true,
+    "id": "5611",
+    "name": "湍刃",
+    "type": "普攻",
+    "icon": "/assets/skills/game-80c4a810bb6b5c918a5c3cf1f58c858618a15495049eaa150c51c8cf5570be4d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "无尽湍流之上，召唤湍刃对敌方目标造成攻击100%伤害。"
+  }
+]

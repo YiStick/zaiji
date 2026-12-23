@@ -1,0 +1,150 @@
+[
+  {
+    "heroId": "262",
+    "awakened": true,
+    "id": "2622",
+    "name": "协战",
+    "type": "被动",
+    "icon": "/assets/skills/capture-908cecc5db169d66fcf937ac17899b20be4426c9535ddd191cab3683354971c9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:9:1",
+          "buff:2622:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:9:1": {
+        "description": "当友方使用普攻攻击敌方目标时，一起使用普攻攻击同个敌方目标。",
+        "name": "协战",
+        "references": []
+      },
+      "buff:2622:1": {
+        "description": "提升100%伤害，协战概率提升至60%。",
+        "name": "羽初",
+        "references": []
+      }
+    },
+    "baseDescription": "30%概率协战。\n若自身总攻击是友方非召唤物单位中最高时，自身获得羽初。\n姑获鸟出战并获得胜利的战斗，获得的经验奖励提升9%。"
+  },
+  {
+    "heroId": "262",
+    "awakened": true,
+    "id": "2623",
+    "name": "天翔鹤斩",
+    "type": "主动",
+    "icon": "/assets/skills/capture-4ee908e900e308449955a31b8d7c10bebcd12154d0aa0a85a00170d4ff30bc11.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "全体伤害增至35%，劈斩伤害增至93%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "全体伤害增至37%，劈斩伤害增至98%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "全体伤害增至39%，劈斩伤害增至103%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "全体伤害增至41%，劈斩伤害增至108%。若目标生命值低于60%或是最后1个目标，则劈斩伤害提升至200%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以伞为剑，划出凌冽的剑气攻击敌方全体3次，每次造成攻击33%伤害，最后对敌方目标劈斩造成攻击88%伤害。"
+  },
+  {
+    "heroId": "263",
+    "awakened": false,
+    "id": "2631",
+    "name": "意外袭击",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-7b34d12b0f7048c26710d1baf6c1fba8a4ef2a1360bd118cffb638e6b2e922f2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "低头问好时，头上的妖灵乘机攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "263",
+    "awakened": false,
+    "id": "2632",
+    "name": "恐惧",
+    "type": "被动",
+    "icon": "/assets/skills/capture-9d1126d2a48e85686ccd66109a82d86832ec7077f9c545ddbc3812ab5f7679d2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2632:1",
+          "tips:7:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:2632:1": {
+        "description": "每层可使『歉意』增加1次攻击次数。",
+        "name": "妖气弹",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "在友方行动时，有40%概率使自身获得1层妖气弹，上限6层。\n先机：获得4层妖气弹。"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "heroId": "572",
+    "awakened": true,
+    "id": "5721",
+    "name": "烟华",
+    "type": "普攻",
+    "icon": "/assets/skills/game-d2c70ee43a95969f16585ad70a99d24a3c847ce8c14ac3780543c40522d73ce3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "烟雾中绽开的一朵花焰。攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "572",
+    "awakened": true,
+    "id": "5722",
+    "name": "如影  ",
+    "type": "主动",
+    "icon": "/assets/skills/game-358d1afeb8d816c69029ba964d3d3bc4e25feb1aa1f2624d54ebae157c90fa90.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5722:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5722:1"
+        ],
+        "upgrade": "施放时获得的护盾提升至最大生命的22%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5722:1"
+        ],
+        "upgrade": "烟雾无形下非召唤物的友方全体在受到伤害时，获得等量于受到伤害15%的护盾，持续2回合"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5722:1"
+        ],
+        "upgrade": "施放时获得的护盾提升至最大生命的25%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:27:1",
+          "buff:5722:1"
+        ],
+        "upgrade": "先机：进入烟雾无形"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      },
+      "buff:5722:1": {
+        "description": "可抵挡敌方单次技能当中的所有控制效果、减益、伤害，抵挡之后移除并增加15%行动条。",
+        "name": "烟雾无形",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。受到敌方伤害时，若自身处于可行动状态，则进入烟雾无形（自身回合开始前限2次）。\n【施放】立刻进入烟雾无形。使非召唤物的友方全体获得等量于最大生命19%的护盾，持续2回合。"
+  }
+]

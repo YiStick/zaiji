@@ -1,0 +1,153 @@
+/* 游戏方案保留上下顺序，右侧展示所选配方，窄窗口回落为单列。 */
+@layer features {
+  .synthesis-game-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--z-space-1) var(--z-space-3);
+    margin-block-end: var(--z-space-3);
+  }
+
+  .synthesis-game-source {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .synthesis-game-layout {
+    display: grid;
+    grid-template-columns: minmax(190px, 1fr) minmax(0, 2.6fr);
+    align-items: start;
+    gap: var(--z-space-5);
+  }
+
+  .synthesis-scheme-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .synthesis-scheme-list {
+    display: grid;
+    gap: var(--z-space-2);
+    max-height: 360px;
+    overflow: auto;
+    padding: var(--z-space-1);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .synthesis-scheme-list button {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--z-space-2);
+    width: 100%;
+    height: auto;
+    min-height: var(--control-min-height);
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid transparent;
+    border-radius: var(--z-radius-ctrl);
+    background: transparent;
+    color: var(--z-text-1);
+    line-height: var(--leading-body);
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .synthesis-scheme-list button:hover {
+    background: var(--z-bg-hover);
+  }
+
+  .synthesis-scheme-list button[aria-pressed='true'] {
+    border-color: var(--z-border-default);
+    background: var(--z-bg-surface);
+  }
+
+  .synthesis-scheme-order {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .synthesis-game-detail {
+    min-width: 0;
+  }
+
+  .synthesis-game-detail .section-title {
+    overflow-wrap: anywhere;
+  }
+
+  .synthesis-advice {
+    margin-top: var(--z-space-4);
+    padding: var(--z-space-3) var(--z-space-4);
+    border-inline-start: 2px solid var(--z-brand-primary);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .synthesis-advice[data-review='true'] {
+    border-inline-start-color: var(--z-danger-fg);
+  }
+
+  .synthesis-advice h3 {
+    margin: 0;
+    font-size: var(--z-type-card);
+  }
+
+  .synthesis-advice p,
+  .synthesis-advice ul {
+    margin: var(--z-space-1) 0 0;
+  }
+
+  .synthesis-advice ul {
+    padding-inline-start: var(--z-space-4);
+  }
+
+  .synthesis-import {
+    display: grid;
+    gap: var(--z-space-2);
+    color: var(--z-text-1);
+  }
+
+  .synthesis-import p {
+    margin: 0 0 var(--z-space-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .synthesis-import textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: var(--z-space-2);
+    border: 1px solid var(--z-border-input);
+    border-radius: var(--z-radius-ctrl);
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    resize: vertical;
+  }
+
+  .synthesis-import textarea:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 1px;
+  }
+
+  .synthesis-import .synthesis-import-error {
+    color: var(--z-danger-fg);
+  }
+
+  @container page (max-width: 680px) {
+    .synthesis-game-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .synthesis-scheme-list {
+      max-height: 180px;
+    }
+  }
+}

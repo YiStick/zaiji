@@ -1,0 +1,140 @@
+[
+  {
+    "heroId": "288",
+    "awakened": true,
+    "id": "2881",
+    "name": "死亡之花",
+    "type": "普攻",
+    "icon": "/assets/skills/game-73767a6a6616e8338829da07eed507fa21e192e914ebb2aed524de1906e41396.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用殷红的花瓣攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "288",
+    "awakened": true,
+    "id": "2882",
+    "name": "赤团华",
+    "type": "被动",
+    "icon": "/assets/skills/game-c6b264194e2566b9c86abb333ecfd7a2edd5ceaf24e26009f5dc9d8147b55932.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:2883:1",
+          "tips:6:1",
+          "tips:7:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:2883:1",
+          "tips:6:1",
+          "tips:7:1"
+        ],
+        "upgrade": "每层花海伤害增加至41%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:2883:1",
+          "tips:6:1",
+          "tips:7:1"
+        ],
+        "upgrade": "每层花海伤害增加至43%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:2883:1",
+          "tips:6:1",
+          "tips:7:1"
+        ],
+        "upgrade": "每层花海伤害增加至45%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:2883:1",
+          "tips:6:1",
+          "tips:7:1"
+        ],
+        "upgrade": "每层花海伤害增加至48%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "skill:2883:1": {
+        "description": "获得2层花海，若生命比例低于50%，再获得1层花海。\n若生命比例低于75%，获得不可驱散的护盾，能吸收20%已损失生命的伤害，持续2回合。",
+        "name": "血之花海",
+        "references": [
+          "tips:6:1"
+        ],
+        "upgrades": {
+          "2": "护盾吸收量增至已损失生命的22%",
+          "3": "护盾吸收量增至已损失生命的24%",
+          "4": "护盾吸收量增至已损失生命的26%",
+          "5": "护盾吸收量增至已损失生命的28%"
+        }
+      }
+    },
+    "baseDescription": "唯一效果。\n花海中的敌方，在回合开始时，每层花海对其造成攻击39%伤害。\n自身生命比例100%、75%、50%、25%时，花海上限为3、4、5、6层；回合开始时自动减少1层花海，最少不低于1层。\n生命比例每降低25%，获得1层花海及『血之花海』的护盾。\n先机：创造3层花海，包围敌方全体。"
+  }
+]

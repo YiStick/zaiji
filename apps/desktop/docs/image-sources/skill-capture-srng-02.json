@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "317",
+    "hero": "人面树",
+    "skillId": "3172",
+    "skillName": "灾厄花",
+    "screenshot": "sr/sr人面树.png",
+    "slot": 2,
+    "sha256": "07df2dad4a9249ba11e25f7b108fcfc562a9ebc89870b724daca2fa2e7229fd8",
+    "local": "/assets/skills/capture-07df2dad4a9249ba11e25f7b108fcfc562a9ebc89870b724daca2fa2e7229fd8.png"
+  },
+  {
+    "heroId": "317",
+    "hero": "人面树",
+    "skillId": "3173",
+    "skillName": "祸根",
+    "screenshot": "sr/sr人面树.png",
+    "slot": 3,
+    "sha256": "f5d7550d0cfc7ba9d01125eb2ff1e61d15db3438c4304efb10ae2def1d57e322",
+    "local": "/assets/skills/capture-f5d7550d0cfc7ba9d01125eb2ff1e61d15db3438c4304efb10ae2def1d57e322.png"
+  },
+  {
+    "heroId": "286",
+    "hero": "以津真天",
+    "skillId": "2861",
+    "skillName": "风之舞",
+    "screenshot": "sr/sr以津真天.png",
+    "slot": 1,
+    "sha256": "0e85dfd1599e1fcda4062a374ba4f728ed1b97ea83cac795ae94e182390833b9",
+    "local": "/assets/skills/capture-0e85dfd1599e1fcda4062a374ba4f728ed1b97ea83cac795ae94e182390833b9.png"
+  },
+  {
+    "heroId": "286",
+    "hero": "以津真天",
+    "skillId": "2862",
+    "skillName": "黄金羽",
+    "screenshot": "sr/sr以津真天.png",
+    "slot": 2,
+    "sha256": "5d5dfec7e431d56240b5ba770ab99a17087b990a1c6635eefa06e34ca7c88c6e",
+    "local": "/assets/skills/capture-5d5dfec7e431d56240b5ba770ab99a17087b990a1c6635eefa06e34ca7c88c6e.png"
+  },
+  {
+    "heroId": "286",
+    "hero": "以津真天",
+    "skillId": "2863",
+    "skillName": "千羽风之舞",
+    "screenshot": "sr/sr以津真天.png",
+    "slot": 3,
+    "sha256": "36e3cb60f745ca1a0621a6d9c9ca9897c6473d5d7e6cb0ed527bc98975b8691d",
+    "local": "/assets/skills/capture-36e3cb60f745ca1a0621a6d9c9ca9897c6473d5d7e6cb0ed527bc98975b8691d.png"
+  },
+  {
+    "heroId": "242",
+    "hero": "傀儡师",
+    "skillId": "2421",
+    "skillName": "傀儡·出击",
+    "screenshot": "sr/sr傀儡师.png",
+    "slot": 1,
+    "sha256": "58af5588153fd040bce0579af56b29bb44e72121be6f0316fa77e8de59a7900e",
+    "local": "/assets/skills/capture-58af5588153fd040bce0579af56b29bb44e72121be6f0316fa77e8de59a7900e.png"
+  },
+  {
+    "heroId": "242",
+    "hero": "傀儡师",
+    "skillId": "2423",
+    "skillName": "傀儡·爆发",
+    "screenshot": "sr/sr傀儡师.png",
+    "slot": 2,
+    "sha256": "0058adaacae461cf8ce53001360315fed84844db1ec69496780347d0a91da5f7",
+    "local": "/assets/skills/capture-0058adaacae461cf8ce53001360315fed84844db1ec69496780347d0a91da5f7.png"
+  },
+  {
+    "heroId": "242",
+    "hero": "傀儡师",
+    "skillId": "2422",
+    "skillName": "傀儡·追击",
+    "screenshot": "sr/sr傀儡师.png",
+    "slot": 3,
+    "sha256": "98d31a71f3e7ac87b482a886b3031ba077a81e44b1737c30b94e6619059fc1b2",
+    "local": "/assets/skills/capture-98d31a71f3e7ac87b482a886b3031ba077a81e44b1737c30b94e6619059fc1b2.png"
+  },
+  {
+    "heroId": "321",
+    "hero": "入殓师",
+    "skillId": "3211",
+    "skillName": "葬仪",
+    "screenshot": "sr/sr入殓师.png",
+    "slot": 1,
+    "sha256": "3e1b3a055128281548205020a80822d78704a974038edfa01aff4681c8b1177e",
+    "local": "/assets/skills/capture-3e1b3a055128281548205020a80822d78704a974038edfa01aff4681c8b1177e.png"
+  },
+  {
+    "heroId": "321",
+    "hero": "入殓师",
+    "skillId": "3212",
+    "skillName": "离魂",
+    "screenshot": "sr/sr入殓师.png",
+    "slot": 2,
+    "sha256": "25f61949693b84f975a81b75ddf976ecef2c10968a919e63a492620c4ef701c4",
+    "local": "/assets/skills/capture-25f61949693b84f975a81b75ddf976ecef2c10968a919e63a492620c4ef701c4.png"
+  },
+  {
+    "heroId": "321",
+    "hero": "入殓师",
+    "skillId": "3213",
+    "skillName": "荼蘼盛放之棺",
+    "screenshot": "sr/sr入殓师.png",
+    "slot": 3,
+    "sha256": "43bdeeed0ceeae0c8b26138299a88a3b944d73fb4e2bfeae3974977405bef8db",
+    "local": "/assets/skills/capture-43bdeeed0ceeae0c8b26138299a88a3b944d73fb4e2bfeae3974977405bef8db.png"
+  },
+  {
+    "heroId": "252",
+    "hero": "凤凰火",
+    "skillId": "2521",
+    "skillName": "凤火",
+    "screenshot": "sr/sr凤凰火.png",
+    "slot": 1,
+    "sha256": "c1a84ad0020fe1fbaefc03c56b7e40d3af3328b9f6583e6c535c3474e0ddd954",
+    "local": "/assets/skills/capture-c1a84ad0020fe1fbaefc03c56b7e40d3af3328b9f6583e6c535c3474e0ddd954.png"
+  },
+  {
+    "heroId": "252",
+    "hero": "凤凰火",
+    "skillId": "2523",
+    "skillName": "凤凰业火",
+    "screenshot": "sr/sr凤凰火.png",
+    "slot": 2,
+    "sha256": "ddacd82966f8ebb965e157c02cadfe784c06776cbdc648e59b4fb5d13f825293",
+    "local": "/assets/skills/capture-ddacd82966f8ebb965e157c02cadfe784c06776cbdc648e59b4fb5d13f825293.png"
+  },
+  {
+    "heroId": "252",
+    "hero": "凤凰火",
+    "skillId": "2522",
+    "skillName": "烈焰",
+    "screenshot": "sr/sr凤凰火.png",
+    "slot": 3,
+    "sha256": "f96a06e26d74bd18b48b95c45955545c540448358d89c87604b5136868ddc57d",
+    "local": "/assets/skills/capture-f96a06e26d74bd18b48b95c45955545c540448358d89c87604b5136868ddc57d.png"
+  },
+  {
+    "heroId": "251",
+    "hero": "判官",
+    "skillId": "2511",
+    "skillName": "墨笔夺魂",
+    "screenshot": "sr/sr判官.png",
+    "slot": 1,
+    "sha256": "7dbca21a82fbfee45111e5a24697494aaddb880cba50e71cbe1dc05f6e19cc6f",
+    "local": "/assets/skills/capture-7dbca21a82fbfee45111e5a24697494aaddb880cba50e71cbe1dc05f6e19cc6f.png"
+  },
+  {
+    "heroId": "251",
+    "hero": "判官",
+    "skillId": "2513",
+    "skillName": "死亡宣告",
+    "screenshot": "sr/sr判官.png",
+    "slot": 2,
+    "sha256": "b977022047e8e1a3d0fdca7a4dcc2735ab76ce06b6d1b971149c514bf6302124",
+    "local": "/assets/skills/capture-b977022047e8e1a3d0fdca7a4dcc2735ab76ce06b6d1b971149c514bf6302124.png"
+  }
+]

@@ -1,0 +1,136 @@
+[
+  {
+    "heroId": "384",
+    "awakened": false,
+    "id": "3841",
+    "name": "颊之色·雪",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-065e86572f641ef784de903ec04444df4cb7461be44534a39e59cd6598811b97.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至95%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3843:1"
+        ],
+        "upgrade": "伤害增加至100%，攻击附加1层粉妆"
+      }
+    ],
+    "effects": {
+      "buff:3843:1": {
+        "description": "上限7层，持续2回合。回合开始前每层造成攻击45%的间接伤害，满7层时，回合结束后减少5层并有100%基础概率封印御魂效果，持续1回合。",
+        "name": "粉妆",
+        "references": []
+      }
+    },
+    "baseDescription": "甩出粉盒攻击敌方目标，造成攻击80%伤害。"
+  },
+  {
+    "heroId": "384",
+    "awakened": false,
+    "id": "3842",
+    "name": "眸之色·嫣",
+    "type": "被动",
+    "icon": "/assets/skills/wiki-2cb0bdb49d9a06f9ccd127e50973634d20fc0ed9b09678702b272d98e035d1a5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3843:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:3843:1": {
+        "description": "上限7层，持续2回合。回合开始前每层造成攻击45%的间接伤害，满7层时，回合结束后减少5层并有100%基础概率封印御魂效果，持续1回合。",
+        "name": "粉妆",
+        "references": []
+      }
+    },
+    "baseDescription": "带有粉妆的目标每受到生命回复和行动条增加效果时，额外附加1层粉妆，每次最多附加2层粉妆。"
+  },
+  {
+    "heroId": "384",
+    "awakened": false,
+    "id": "3843",
+    "name": "唇之色·赤",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-d31ce52cd345894bc80ba9da76081ff01a023c61c6baf022e9e2cfbda50d4815.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3843:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3843:1"
+        ],
+        "upgrade": "粉婆婆受到普通攻击时，移除敌方全体1层粉妆"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3843:1"
+        ],
+        "upgrade": "若目标拥有4层以上的粉妆时，每层粉妆造成伤害时忽视30点防御"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3843:1"
+        ],
+        "upgrade": "拥有7层粉妆的目标回合结束后，粉婆婆恢复自身最大生命8%的血量"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:3843:1"
+        ],
+        "upgrade": "鬼火消耗减少1点"
+      }
+    ],
+    "effects": {
+      "buff:3843:1": {
+        "description": "上限7层，持续2回合。回合开始前每层造成攻击45%的间接伤害，满7层时，回合结束后减少5层并有100%基础概率封印御魂效果，持续1回合。",
+        "name": "粉妆",
+        "references": []
+      }
+    },
+    "baseDescription": "对敌方全体附加3层粉妆，回合开始前每层造成攻击45%的间接伤害，持续2回合。粉婆婆受到普通攻击时，移除敌方全体3层粉妆。"
+  }
+]

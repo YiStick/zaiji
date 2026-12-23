@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "228",
+    "awakened": false,
+    "id": "2282",
+    "name": "咒火",
+    "type": "被动",
+    "icon": "/assets/skills/capture-cdcd389733abcf1666d0bcf176d4f9fe5616bc3b233072923a49f80fa7376a48.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2282:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2282:1"
+        ],
+        "upgrade": "咒火易伤效果增至10%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2282:1"
+        ],
+        "upgrade": "基础概率增至30%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2282:1"
+        ],
+        "upgrade": "咒火易伤效果增至15%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2282:1"
+        ],
+        "upgrade": "基础概率增至40%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2282:1": {
+        "description": "5%易伤。",
+        "name": "咒火",
+        "references": []
+      }
+    },
+    "baseDescription": "行动结束时，有20%基础概率对随机敌人附加咒火，持续2回合。"
+  },
+  {
+    "heroId": "228",
+    "awakened": false,
+    "id": "2283",
+    "name": "草人替身",
+    "type": "主动",
+    "icon": "/assets/skills/capture-fc19b6949903859aee7c3a72bd55e78d012b20fae4fb9bd3e8e20a2d0d8c79e2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:12:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:12:1"
+        ],
+        "upgrade": "继承生命值增至15%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:12:1"
+        ],
+        "upgrade": "继承生命值增至20%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:12:1"
+        ],
+        "upgrade": "继承生命值增至25%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:12:1"
+        ],
+        "upgrade": "继承生命值增至30%"
+      }
+    ],
+    "effects": {
+      "tips:12:1": {
+        "description": "伤害类型的一种，不会暴击，不触发御魂「薙魂」。由某些式神的技能转化出现，例如式神椒图的『涓流』技能。",
+        "name": "传导伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "召唤诅咒草人连接敌方目标，当草人受到伤害时，对被连接目标造成等量传导伤害，草人存在3回合。\n草人继承目标10%生命、80%防御。"
+  },
+  {
+    "heroId": "228",
+    "awakened": true,
+    "id": "2281",
+    "name": "咒锥",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-e697c1fbf65297b00e5844c44545c2a1dc1cd291ad915753598fabe3ea0dac85.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "钉打稻草人，在其背后生成咒术阵，向敌方目标射出咒锥，造成攻击100%伤害。"
+  }
+]

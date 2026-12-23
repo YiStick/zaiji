@@ -1,0 +1,33 @@
+/* 客户端 Design System 2.0 样式总入口：统一 7 层级顺序并挂载 @zaiji/ui 与业务结构样式。 */
+@layer reset, tokens, base, styles, primitives, patterns, features;
+
+@import '@zaiji/ui/styles/index.css';
+@import '@zaiji/game-assets/styles/domain-components.css';
+
+@import './ui-tokens.css';
+@import './base-navigation.css';
+@import './layout-headers.css';
+@import './connection-account.css';
+@import './data-table.css';
+@import './empty-responsive.css';
+@import './copy-value.css';
+@import './batch-reading.css';
+@import './account-switcher.css';
+@import './fragment-grid.css';
+@import './fragment-filters.css';
+@import './soul-display.css';
+@import './scene-background.css';
+@import './navigation-submenu.css';
+@import './account-profiles.css';
+@import './archive-dialog.css';
+@import './asset-sticky.css';
+@import './scrollbars.css';
+@import './theme-controls.css';
+@import './brand.css';
+@import './typography.css';
+@import './page-layout.css';
+@import './ui-controls.css';
+@import './proficiency-colors.css';
+@import './app-topbar.css';
+
+@import './zaiji-shell-20.css';

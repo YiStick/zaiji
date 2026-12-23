@@ -1,0 +1,150 @@
+[
+  {
+    "heroId": "405",
+    "awakened": true,
+    "id": "4051",
+    "name": "肉弹战车",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-bfeada6b6e777dd4fe1241fd688a1e8a6c251b9abc016f9d20aa63ce76e8af86.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "团成一团，滚过去撞击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "405",
+    "awakened": true,
+    "id": "4052",
+    "name": "挑衅",
+    "type": "主动",
+    "icon": "/assets/skills/capture-326eaddf3651e291561a7e98128f392263bec492937b673fee8424cee1ec7723.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "tips:111:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:111:1": {
+        "description": "视为嘲讽，但无法被驱散。被挑衅的敌方在行动时，强制使用普攻攻击挑衅的来源目标。",
+        "name": "挑衅",
+        "references": []
+      }
+    },
+    "baseDescription": "转身朝敌方目标拍打屁股，有100%基础概率对其挑衅，并使其提升20%伤害，40%易伤。"
+  },
+  {
+    "heroId": "406",
+    "awakened": false,
+    "id": "4061",
+    "name": "咚咚",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-aba1e14ff414b33bf69d2564e5fda20a09b87968b18ccb15b775a74fe72ee046.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "扔出两只鼓槌攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "406",
+    "awakened": false,
+    "id": "4062",
+    "name": "锵锵锵",
+    "type": "主动",
+    "icon": "/assets/skills/capture-f04b03b9dd44d5c02beaf2e0de45db4560a65a1c629b32cd97ec2356647b3651.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:4062:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:4062:1": {
+        "description": "提升15%暴击。",
+        "name": "锵锵锵",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      }
+    },
+    "baseDescription": "打起鼓来鼓舞友方全体，使友方全体获得锵锵锵，维持1回合。"
+  }
+]

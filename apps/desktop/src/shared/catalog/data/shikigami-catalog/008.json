@@ -1,0 +1,181 @@
+{
+  "335": {
+    "name": "蟹姬",
+    "avatar": "/assets/shikigami/335.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "左钳接右拳",
+      "这下有劲了",
+      "螺螺锤"
+    ]
+  },
+  "336": {
+    "name": "露琪亚",
+    "avatar": "/assets/shikigami/336.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "袖白雪",
+      "三舞·白刀",
+      "初舞·月白"
+    ]
+  },
+  "337": {
+    "name": "黑崎一护",
+    "avatar": "/assets/shikigami/337.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "斩月",
+      "月牙天冲"
+    ]
+  },
+  "338": {
+    "name": "泷夜叉姬",
+    "avatar": "/assets/shikigami/338.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "曜断",
+      "月之奥义",
+      "残阳无影"
+    ]
+  },
+  "339": {
+    "name": "烬天玉藻前",
+    "avatar": "/assets/shikigami/339.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "灵冲",
+      "噬魂",
+      "焚天九尾"
+    ]
+  },
+  "340": {
+    "name": "纸舞",
+    "avatar": "/assets/shikigami/340.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "纸燕",
+      "落纸",
+      "纸刃翩跹"
+    ]
+  },
+  "341": {
+    "name": "鬼王酒吞童子",
+    "avatar": "/assets/shikigami/341.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "焚天",
+      "红莲",
+      "天火怒焱"
+    ]
+  },
+  "342": {
+    "name": "星熊童子",
+    "avatar": "/assets/shikigami/342.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "听咱一言",
+      "刀下留人",
+      "敌在酒碗处！"
+    ]
+  },
+  "343": {
+    "name": "天剑韧心鬼切",
+    "avatar": "/assets/shikigami/343.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "无剑",
+      "真剑·韧心",
+      "天剑·断恶斩"
+    ]
+  },
+  "344": {
+    "name": "云外镜",
+    "avatar": "/assets/shikigami/344.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "落影",
+      "斗转",
+      "云岸净空"
+    ]
+  },
+  "345": {
+    "name": "鬼童丸",
+    "avatar": "/assets/shikigami/345.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "降诛",
+      "残月鬼衣",
+      "修罗骸锁"
+    ]
+  },
+  "346": {
+    "name": "聆海金鱼姬",
+    "avatar": "/assets/shikigami/346.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "川流",
+      "凌波",
+      "灵鱼抱蕊"
+    ]
+  },
+  "347": {
+    "name": "缘结神",
+    "avatar": "/assets/shikigami/347.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "月下花",
+      "绯色花月",
+      "神赐良缘"
+    ]
+  },
+  "348": {
+    "name": "浮世青行灯",
+    "avatar": "/assets/shikigami/348.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "浮光",
+      "茕灯焕夜",
+      "告死暝灯"
+    ]
+  },
+  "349": {
+    "name": "风狸",
+    "avatar": "/assets/shikigami/349.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "龙卷·手里剑",
+      "残影·替身术",
+      "风车·雷火弹"
+    ]
+  },
+  "350": {
+    "name": "蝎女",
+    "avatar": "/assets/shikigami/350.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "蝎刺",
+      "以毒攻毒",
+      "百蝎之毒"
+    ]
+  },
+  "351": {
+    "name": "铃鹿御前",
+    "avatar": "/assets/shikigami/351.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "逐影",
+      "麓魂·极",
+      "万羽浪行"
+    ]
+  },
+  "352": {
+    "name": "缚骨清姬",
+    "avatar": "/assets/shikigami/352.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "缠心",
+      "蚀骨",
+      "降蛊之瞳"
+    ]
+  }
+}

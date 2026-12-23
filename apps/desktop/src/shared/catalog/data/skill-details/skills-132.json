@@ -1,0 +1,160 @@
+[
+  {
+    "heroId": "279",
+    "awakened": false,
+    "id": "2793",
+    "name": "花鸟相闻",
+    "type": "主动",
+    "icon": "/assets/skills/game-b0819e4966871cb5fa772b8481153e6126381d219a4c3a62f05d2dd36e117209.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:2793:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:2793:1"
+        ],
+        "upgrade": "治疗增至10%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:2793:1"
+        ],
+        "upgrade": "芬芳依序治疗增至9%、8%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:2793:1"
+        ],
+        "upgrade": "治疗增至12%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:2793:1"
+        ],
+        "upgrade": "芬芳依序治疗增至11%、10%"
+      }
+    ],
+    "effects": {
+      "buff:2793:1": {
+        "description": "行动前治疗。",
+        "name": "芬芳",
+        "references": []
+      }
+    },
+    "baseDescription": "为友方全体治疗生命上限8%的生命，并使之获得芬芳，持续2回合，依序治疗生命上限7%、6%的生命。"
+  },
+  {
+    "heroId": "279",
+    "awakened": true,
+    "id": "2791",
+    "name": "归鸟",
+    "type": "普攻",
+    "icon": "/assets/skills/game-ec228338d5b9b48fafc18406056e429e30b26304c866298e22362e0fe0ea9342.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "治疗概率增至60%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "治疗概率增至70%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "治疗概率增至80%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "飞鸟上限增至3只"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使唤身旁的所有飞鸟攻击敌方目标，根据拥有的飞鸟数量来决定攻击次数，每次造成攻击40%伤害，并有50%概率为生命比例最低的友方治疗10%生命上限的生命。\n回合开始或没有飞鸟时，补充1只飞鸟，上限2只。\n进行反击将消耗1只飞鸟。"
+  },
+  {
+    "heroId": "279",
+    "awakened": true,
+    "id": "2793",
+    "name": "花鸟相闻",
+    "type": "主动",
+    "icon": "/assets/skills/game-b0819e4966871cb5fa772b8481153e6126381d219a4c3a62f05d2dd36e117209.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:2793:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:2793:1"
+        ],
+        "upgrade": "治疗增至10%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:2793:1"
+        ],
+        "upgrade": "芬芳依序治疗增至9%、8%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:2793:1"
+        ],
+        "upgrade": "治疗增至12%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:2793:1"
+        ],
+        "upgrade": "芬芳依序治疗增至11%、10%"
+      }
+    ],
+    "effects": {
+      "buff:2793:1": {
+        "description": "行动前治疗。",
+        "name": "芬芳",
+        "references": []
+      }
+    },
+    "baseDescription": "为友方全体治疗生命上限8%的生命，并使之获得芬芳，持续2回合，依序治疗生命上限7%、6%的生命。"
+  }
+]

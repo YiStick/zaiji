@@ -1,0 +1,91 @@
+/* sc-team-results：跨成员约束编辑器、整队防抢占结果摘要卡与空态盒。 */
+@layer features {
+  /* 跨成员约束行。 */
+  .sc-relation-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .sc-relation-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid var(--sc-border);
+    border-radius: 8px;
+    background: var(--sc-surface-alt);
+  }
+
+  .sc-relation-op {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px 72px 30px;
+    gap: 6px;
+    align-items: center;
+  }
+
+  /* 整队结果摘要卡网格。 */
+  .sc-team-result-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+  }
+
+  .sc-team-result-card {
+    display: grid;
+    gap: 4px;
+    height: auto;
+    padding: 9px 10px;
+    border: 1px solid var(--sc-border);
+    border-radius: 9px;
+    background: var(--sc-surface-alt);
+    color: var(--z-text-1);
+    line-height: 1.35;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
+  }
+
+  .sc-team-result-card.active {
+    border-color: var(--sc-accent);
+    background: var(--sc-accent-soft);
+  }
+
+  .sc-team-result-card strong {
+    font-size: var(--z-type-control);
+    color: var(--z-text-1);
+  }
+
+  .sc-team-result-card small {
+    font-size: 11px;
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sc-empty-box {
+    display: grid;
+    place-items: center;
+    gap: 8px;
+    min-height: 220px;
+    padding: 24px;
+    border: 1px dashed var(--sc-border);
+    border-radius: var(--z-radius-card);
+    background: var(--sc-surface);
+    color: var(--z-text-1);
+    text-align: center;
+  }
+
+  .sc-empty-box h3 {
+    margin: 0;
+    font-size: var(--z-type-card);
+    color: var(--z-text-1);
+  }
+
+  .sc-empty-box p {
+    margin: 0;
+    max-width: 46ch;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+}

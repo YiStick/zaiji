@@ -1,0 +1,112 @@
+[
+  {
+    "uid": "retention-case-11",
+    "equipId": 150006,
+    "suitId": 300024,
+    "strongLevel": 15,
+    "lock": true,
+    "inHero": false,
+    "love": false,
+    "garbage": false,
+    "inPlan": false,
+    "singleAttr": 0,
+    "baseAttrs": {
+      "maxHpAdditionVal": 2052
+    },
+    "randomAttrs": {
+      "defenseAdditionVal": 9.23404155693394,
+      "attackAdditionRate": 0.08853263506306197,
+      "speedAdditionVal": 8.30536378492036,
+      "critRateAdditionVal": 0.026022644073351038
+    },
+    "randomAttrRolls": [
+      [
+        "defenseAdditionVal",
+        0.9172314715274328
+      ],
+      [
+        "critRateAdditionVal",
+        0.8674214691117013
+      ],
+      [
+        "attackAdditionRate",
+        0.9837791713145072
+      ],
+      [
+        "speedAdditionVal",
+        0.988642781701178
+      ],
+      [
+        "attackAdditionRate",
+        0.976037375218159
+      ],
+      [
+        "attackAdditionRate",
+        0.9912712889027333
+      ],
+      [
+        "speedAdditionVal",
+        0.8692997612745196
+      ],
+      [
+        "speedAdditionVal",
+        0.910512051997755
+      ],
+      [
+        "defenseAdditionVal",
+        0.9295768398593555
+      ]
+    ]
+  },
+  {
+    "uid": "retention-case-12",
+    "equipId": 150006,
+    "suitId": 300024,
+    "strongLevel": 15,
+    "lock": true,
+    "inHero": false,
+    "love": false,
+    "garbage": false,
+    "inPlan": false,
+    "singleAttr": 0,
+    "baseAttrs": {
+      "maxHpAdditionVal": 2052
+    },
+    "randomAttrs": {
+      "defenseAdditionVal": 9.916893583281286,
+      "maxHpAdditionRate": 0.02543249876096966,
+      "critRateAdditionVal": 0.02837597675539339,
+      "critPowerAdditionVal": 0.10942802574863465
+    },
+    "randomAttrRolls": [
+      [
+        "defenseAdditionVal",
+        0.9903416081337112
+      ],
+      [
+        "critRateAdditionVal",
+        0.9458658918464464
+      ],
+      [
+        "critPowerAdditionVal",
+        0.9210038983112326
+      ],
+      [
+        "maxHpAdditionRate",
+        0.8477499586989887
+      ],
+      [
+        "defenseAdditionVal",
+        0.9930371085225458
+      ],
+      [
+        "critPowerAdditionVal",
+        0.8789611089904217
+      ],
+      [
+        "critPowerAdditionVal",
+        0.9357356364142122
+      ]
+    ]
+  }
+]

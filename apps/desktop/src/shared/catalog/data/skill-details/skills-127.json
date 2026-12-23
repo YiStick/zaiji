@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "276",
+    "awakened": true,
+    "id": "2761",
+    "name": "屠戮",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-aef30bbb4a7011081ad575b21347acda1542e7306a8e5fd76ae1e6bb0247fd1b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "276",
+    "awakened": true,
+    "id": "2763",
+    "name": "黄泉之海",
+    "type": "主动",
+    "icon": "/assets/skills/capture-691d1af94fead2ee7c3aaea693cbb1d9e95e3b7cb5ad4711ea45a457643b5f3a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至208%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至218%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至228%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至238%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "攻击敌方目标，造成攻击198%伤害。\n有50%的概率对随机敌方目标重复施放此技能。"
+  },
+  {
+    "heroId": "276",
+    "awakened": true,
+    "id": "2762",
+    "name": "鬼魅",
+    "type": "被动",
+    "icon": "/assets/skills/capture-2117c00a9d45259ebe1d69f426e092da87fb9f6458f3c5b12d07383c3323cef9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "触发概率增至35%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "触发概率增至40%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "触发概率增至45%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "触发概率增至50%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "造成伤害时，30%概率提升20点速度，持续2回合。"
+  },
+  {
+    "heroId": "277",
+    "awakened": false,
+    "id": "2771",
+    "name": "罪罚·黑",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-ac14d295957b9ac351bae44b6e6793cc8ed614c8f7cc8dc7f50655a12df39f3c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "攻击敌方目标，造成攻击100%伤害，该次伤害波动区间较大。"
+  }
+]

@@ -1,0 +1,186 @@
+[
+  {
+    "heroId": "315",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "3151",
+        "name": "风缠"
+      },
+      {
+        "id": "3152",
+        "name": "幼羽"
+      },
+      {
+        "id": "3153",
+        "name": "羽刃之风"
+      }
+    ]
+  },
+  {
+    "heroId": "312",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "3121",
+        "name": "鬼斩"
+      },
+      {
+        "id": "3122",
+        "name": "鬼刃·罗城门"
+      },
+      {
+        "id": "3123",
+        "name": "鬼影闪"
+      }
+    ]
+  },
+  {
+    "heroId": "314",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "3141",
+        "name": "毒华爪"
+      },
+      {
+        "id": "3142",
+        "name": "天生牙结界"
+      },
+      {
+        "id": "3143",
+        "name": "冥道残月破"
+      }
+    ]
+  },
+  {
+    "heroId": "313",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "3131",
+        "name": "风之伤"
+      },
+      {
+        "id": "3132",
+        "name": "爆流破"
+      },
+      {
+        "id": "3133",
+        "name": "铁碎牙"
+      }
+    ]
+  },
+  {
+    "heroId": "427",
+    "awakened": false,
+    "skills": [
+      {
+        "id": "4271",
+        "name": "呱·死亡之花"
+      },
+      {
+        "id": "4272",
+        "name": "呱·血之花海"
+      }
+    ]
+  },
+  {
+    "heroId": "426",
+    "awakened": false,
+    "skills": [
+      {
+        "id": "4261",
+        "name": "呱·星轨"
+      },
+      {
+        "id": "4262",
+        "name": "呱·天罚·星"
+      }
+    ]
+  },
+  {
+    "heroId": "425",
+    "awakened": false,
+    "skills": [
+      {
+        "id": "4251",
+        "name": "呱·蓬莱玉枝"
+      },
+      {
+        "id": "4252",
+        "name": "呱·龙首之玉"
+      }
+    ]
+  },
+  {
+    "heroId": "424",
+    "awakened": false,
+    "skills": [
+      {
+        "id": "4241",
+        "name": "呱·归鸟"
+      },
+      {
+        "id": "4242",
+        "name": "呱·花鸟相闻"
+      }
+    ]
+  },
+  {
+    "heroId": "423",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "4231",
+        "name": "呱·风符·破"
+      },
+      {
+        "id": "4232",
+        "name": "呱·风神之佑"
+      }
+    ]
+  },
+  {
+    "heroId": "422",
+    "awakened": false,
+    "skills": [
+      {
+        "id": "4221",
+        "name": "呱·不祥之刃"
+      },
+      {
+        "id": "4222",
+        "name": "呱·杀戮"
+      }
+    ]
+  },
+  {
+    "heroId": "421",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "4211",
+        "name": "呱·幽光"
+      },
+      {
+        "id": "4212",
+        "name": "呱·吸魂灯"
+      }
+    ]
+  },
+  {
+    "heroId": "420",
+    "awakened": true,
+    "skills": [
+      {
+        "id": "4201",
+        "name": "呱·黑焰"
+      },
+      {
+        "id": "4202",
+        "name": "呱·地狱之手"
+      }
+    ]
+  }
+]

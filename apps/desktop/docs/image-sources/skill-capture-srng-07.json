@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "382",
+    "hero": "灵海蝶",
+    "skillId": "3823",
+    "skillName": "海心落",
+    "screenshot": "sr/sr灵海蝶.png",
+    "slot": 3,
+    "sha256": "2dc17dc894701f94181802f4c1553f218597f7a464d4170bcf6620e106a287fc",
+    "local": "/assets/skills/capture-2dc17dc894701f94181802f4c1553f218597f7a464d4170bcf6620e106a287fc.png"
+  },
+  {
+    "heroId": "281",
+    "hero": "烟烟罗",
+    "skillId": "2811",
+    "skillName": "蹂躏",
+    "screenshot": "sr/sr烟烟罗.png",
+    "slot": 1,
+    "sha256": "b75b0db28af9079ae888c1b8b8e3126a6eeebde63ecbcb6dbdc3af13e43d3285",
+    "local": "/assets/skills/capture-b75b0db28af9079ae888c1b8b8e3126a6eeebde63ecbcb6dbdc3af13e43d3285.png"
+  },
+  {
+    "heroId": "281",
+    "hero": "烟烟罗",
+    "skillId": "2812",
+    "skillName": "扑朔迷离",
+    "screenshot": "sr/sr烟烟罗.png",
+    "slot": 2,
+    "sha256": "051cdd9351a6818575da418797aee8d2f6a2583bb0449673761af7b0378fd314",
+    "local": "/assets/skills/capture-051cdd9351a6818575da418797aee8d2f6a2583bb0449673761af7b0378fd314.png"
+  },
+  {
+    "heroId": "281",
+    "hero": "烟烟罗",
+    "skillId": "2813",
+    "skillName": "烟之鬼",
+    "screenshot": "sr/sr烟烟罗.png",
+    "slot": 3,
+    "sha256": "dc52afeead55ff5cded6a566e8082dc446da2a1b72bfb4a3448a4790b4fc2f48",
+    "local": "/assets/skills/capture-dc52afeead55ff5cded6a566e8082dc446da2a1b72bfb4a3448a4790b4fc2f48.png"
+  },
+  {
+    "heroId": "298",
+    "hero": "薰",
+    "skillId": "2983",
+    "skillName": "温柔的守护",
+    "screenshot": "sr/sr熏.png",
+    "slot": 2,
+    "sha256": "ea5f79970cd1e35eb2a86c4b7a51e1af72ac978efa1a3dc041db30143d25e02c",
+    "local": "/assets/skills/capture-ea5f79970cd1e35eb2a86c4b7a51e1af72ac978efa1a3dc041db30143d25e02c.png"
+  },
+  {
+    "heroId": "298",
+    "hero": "薰",
+    "skillId": "2982",
+    "skillName": "鸮之警惕",
+    "screenshot": "sr/sr熏.png",
+    "slot": 3,
+    "sha256": "c5460e1d440585473dee5c06f64093fae2a23d139cf6cfa2fe5b8afc593db85a",
+    "local": "/assets/skills/capture-c5460e1d440585473dee5c06f64093fae2a23d139cf6cfa2fe5b8afc593db85a.png"
+  },
+  {
+    "heroId": "220",
+    "hero": "犬神",
+    "skillId": "2201",
+    "skillName": "心斩",
+    "screenshot": "sr/sr犬神.png",
+    "slot": 1,
+    "sha256": "e54cadf556599445705d029e3e3cf65b672339e4c6ebdd215143ad8a3e1dfb48",
+    "local": "/assets/skills/capture-e54cadf556599445705d029e3e3cf65b672339e4c6ebdd215143ad8a3e1dfb48.png"
+  },
+  {
+    "heroId": "220",
+    "hero": "犬神",
+    "skillId": "2203",
+    "skillName": "心剑乱舞",
+    "screenshot": "sr/sr犬神.png",
+    "slot": 2,
+    "sha256": "c2114db4309f8f711bc13aa6e06054c0880ae56f4f2c289a2f27a86a5947b885",
+    "local": "/assets/skills/capture-c2114db4309f8f711bc13aa6e06054c0880ae56f4f2c289a2f27a86a5947b885.png"
+  },
+  {
+    "heroId": "220",
+    "hero": "犬神",
+    "skillId": "2202",
+    "skillName": "守护",
+    "screenshot": "sr/sr犬神.png",
+    "slot": 3,
+    "sha256": "5aeae45cbdcbe8519b88febc6854e54977dbd65fe4e67798febbf1f3c59a48f6",
+    "local": "/assets/skills/capture-5aeae45cbdcbe8519b88febc6854e54977dbd65fe4e67798febbf1f3c59a48f6.png"
+  },
+  {
+    "heroId": "307",
+    "hero": "猫掌柜",
+    "skillId": "3071",
+    "skillName": "猫猫召来",
+    "screenshot": "sr/sr猫掌柜.png",
+    "slot": 1,
+    "sha256": "c476893b51eaf31944f9a7eeab716a50ddc73498fa57d25c445f82707d99ae05",
+    "local": "/assets/skills/capture-c476893b51eaf31944f9a7eeab716a50ddc73498fa57d25c445f82707d99ae05.png"
+  },
+  {
+    "heroId": "307",
+    "hero": "猫掌柜",
+    "skillId": "3072",
+    "skillName": "猫合战",
+    "screenshot": "sr/sr猫掌柜.png",
+    "slot": 2,
+    "sha256": "2d4be31ca5beb909ef8523570096083569ca40f303b9d401bffeda7f20c3d3f7",
+    "local": "/assets/skills/capture-2d4be31ca5beb909ef8523570096083569ca40f303b9d401bffeda7f20c3d3f7.png"
+  },
+  {
+    "heroId": "307",
+    "hero": "猫掌柜",
+    "skillId": "3073",
+    "skillName": "猫猫乱斗",
+    "screenshot": "sr/sr猫掌柜.png",
+    "slot": 3,
+    "sha256": "a1c1e7751dc2933f5e6a4076c8db8453303045718f85b6b23e59902cb5137b70",
+    "local": "/assets/skills/capture-a1c1e7751dc2933f5e6a4076c8db8453303045718f85b6b23e59902cb5137b70.png"
+  },
+  {
+    "heroId": "264",
+    "hero": "白狼",
+    "skillId": "2641",
+    "skillName": "文射",
+    "screenshot": "sr/sr白狼.png",
+    "slot": 1,
+    "sha256": "0348b900426f938a428f330985c2bf973233ff23365c8ad18c5a180cbad5adde",
+    "local": "/assets/skills/capture-0348b900426f938a428f330985c2bf973233ff23365c8ad18c5a180cbad5adde.png"
+  },
+  {
+    "heroId": "264",
+    "hero": "白狼",
+    "skillId": "2642",
+    "skillName": "冥想",
+    "screenshot": "sr/sr白狼.png",
+    "slot": 2,
+    "sha256": "fcef023771adbab360a1a30701a0a760c8d671ba5ad4d5bc08a4a1a328fe67e3",
+    "local": "/assets/skills/capture-fcef023771adbab360a1a30701a0a760c8d671ba5ad4d5bc08a4a1a328fe67e3.png"
+  },
+  {
+    "heroId": "264",
+    "hero": "白狼",
+    "skillId": "2643",
+    "skillName": "无我",
+    "screenshot": "sr/sr白狼.png",
+    "slot": 3,
+    "sha256": "d6e225e658d19528769665dcde98a025b0678c0423baf1e94cd5df6d65d2851d",
+    "local": "/assets/skills/capture-d6e225e658d19528769665dcde98a025b0678c0423baf1e94cd5df6d65d2851d.png"
+  },
+  {
+    "heroId": "278",
+    "hero": "白童子",
+    "skillId": "2781",
+    "skillName": "罪罚·白",
+    "screenshot": "sr/sr白童子.png",
+    "slot": 1,
+    "sha256": "cbf58ba753b0924806f9785257fb6d796407e25bf1bd3d42b60e4454df5de19f",
+    "local": "/assets/skills/capture-cbf58ba753b0924806f9785257fb6d796407e25bf1bd3d42b60e4454df5de19f.png"
+  }
+]

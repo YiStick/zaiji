@@ -1,0 +1,132 @@
+[
+  {
+    "heroId": "557",
+    "awakened": true,
+    "id": "5571",
+    "name": "湮灭",
+    "type": "普攻",
+    "icon": "/assets/skills/game-1fd89f1e449329c58d1f09803e4832aa996aad9bc28633b0bc3d947adf43e34e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:5571:1"
+        ],
+        "upgrade": "伤害增加至125%，并有25%基础概率施加凋零，持续1回合"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:5571:1": {
+        "description": "防御降低100点，回合结束时受到施加者攻击120%间接伤害。",
+        "name": "凋零",
+        "references": []
+      }
+    },
+    "baseDescription": "召唤蛇群攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "557",
+    "awakened": true,
+    "id": "5572",
+    "name": "神赐之吻",
+    "type": "主动",
+    "icon": "/assets/skills/game-921feb4c0b529cca0606e486c0600a3539cd7d26ede33fbb7bb1c71459bafc9d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5572:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5572:1"
+        ],
+        "upgrade": "当场上非召唤物友方目标首次剩余1点生命时，速度提升50%，持续2回合（每个目标至多生效1次，单次战斗累计至多生效3次）"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5572:1"
+        ],
+        "upgrade": "当场上非召唤物友方目标首次剩余1点生命时，暴击伤害提升50%，持续2回合（每个目标至多生效1次，单次战斗累计至多生效3次）"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5572:1"
+        ],
+        "upgrade": "友方每因毁灭降低100点防御，额外无视40点防御，至多额外无视200点防御"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:5572:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：对攻击最高的友方式神无消耗施放『神赐之吻』"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5572:1": {
+        "description": "造成伤害时无视100点防御；自身每回合开始时毁灭等级上升，每上升1级防御降低100点，至多上升5级。我方场上至多存在1个此效果。",
+        "name": "毁灭",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。为自身以外的指定友方目标施加毁灭，若该目标已处于毁灭，则使其额外失去最大生命50%的生命（该效果不致命）。自身在场时，处于毁灭的友方目标受到致命伤害将剩余1点生命（目标下回合开始前至多触发1次，被再次施加毁灭前至多累计触发3次）。伊邪那美攻击时，也可触发友方目标当前毁灭的防御无视效果。"
+  }
+]

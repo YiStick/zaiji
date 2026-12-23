@@ -1,0 +1,48 @@
+{
+  "name": "@zaiji/game-assets",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YiStick/zaiji.git",
+    "directory": "packages/game-assets"
+  },
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./vite": "./src/vite/index.ts",
+    "./styles/*": "./src/styles/*",
+    "./data/*": "./data/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@zaiji/logger": "workspace:*",
+    "@zaiji/ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^30.1.3",
+    "react": "^19",
+    "react-dom": "^19",
+    "sharp": "0.35.5",
+    "typescript": "5.9.3",
+    "vite": "^8",
+    "vitest": "^5.0.5"
+  }
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "heroId": "227",
+    "awakened": false,
+    "id": "2272",
+    "name": "坚甲",
+    "type": "被动",
+    "icon": "/assets/skills/capture-0db2510aa5d6d7652fc8bf57803cc89e9f2f6cc2884707ca02e36b22782ff94d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "tips:2277:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "tips:2277:1"
+        ],
+        "upgrade": "防御提升增至12%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "tips:2277:1"
+        ],
+        "upgrade": "每回合首次受到敌方普攻时，反击目标来源"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "tips:2277:1"
+        ],
+        "upgrade": "提升防御效果共享全体友方"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "tips:2277:1"
+        ],
+        "upgrade": "友方受到敌方普攻时，兵俑承担65%伤害（期间不触发自身御魂）"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "tips:2277:1": {
+        "description": "防御提升100%，无法暴击，免疫行动条改变。",
+        "name": "石化",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。生命比例每降低20%，提升8%防御。若处于无法动作，进入石化并获得100点速度，持续2回合。"
+  },
+  {
+    "heroId": "227",
+    "awakened": false,
+    "id": "2273",
+    "name": "坚不可破",
+    "type": "主动",
+    "icon": "/assets/skills/capture-fae052c7861ffbda834bc490310c46ca236e6ed277558ff0080ddfd57f7ad559.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:2277:1",
+          "tips:2:1",
+          "tips:100:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:2277:1",
+          "tips:2:1",
+          "tips:100:1"
+        ],
+        "upgrade": "石化防御提升效果增至110%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:2277:1",
+          "tips:2:1",
+          "tips:100:1"
+        ],
+        "upgrade": "石化防御提升效果增至120%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:2277:1",
+          "tips:2:1",
+          "tips:100:1"
+        ],
+        "upgrade": "石化防御提升效果增至130%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:2277:1",
+          "tips:2:1",
+          "tips:100:1"
+        ],
+        "upgrade": "石化防御提升效果增至150%"
+      }
+    ],
+    "effects": {
+      "tips:2277:1": {
+        "description": "防御提升100%，无法暴击，免疫行动条改变。",
+        "name": "石化",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:100:1": {
+        "description": "被嘲讽的敌方在行动时，强制使用普攻攻击嘲讽的来源目标。",
+        "name": "嘲讽",
+        "references": []
+      }
+    },
+    "baseDescription": "受到的普攻伤害降低30%。\n【施放】进入石化，并有50%基础概率对敌方全体嘲讽，持续1回合。"
+  }
+]

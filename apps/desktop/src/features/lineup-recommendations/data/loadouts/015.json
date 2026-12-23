@@ -1,0 +1,432 @@
+{
+  "lineup-daoguan-01": {
+    "source": "B站 BV15Y1izxEg7 / 图文 opus/1274505483269439494（流沙河底）",
+    "onmyoji": {
+      "names": ["神乐"],
+      "action": "疾风",
+      "speed": "128",
+      "loadoutDetail": "带疾风（128速）。"
+    },
+    "members": [
+      {
+        "memberName": "笼梦祸津神",
+        "action": "妖术",
+        "skills": "技能 1/5/3",
+        "souls": ["伤魂鸟"],
+        "soulText": "伤魂鸟",
+        "mainStats": "生生暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：治疗量；满暴击；技能要求至少 153。"
+      },
+      {
+        "memberName": "思金神",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["魅妖"],
+        "soulText": "魅妖·防御两件",
+        "mainStats": "生/防·命·生/防",
+        "speed": ">142",
+        "loadoutDetail": "指标：命中；二六号位生防全选；生命 >21000；进攻下位可换因幡辉夜姬（火灵生生生 >142）。"
+      },
+      {
+        "memberName": "八岐大蛇",
+        "action": "锁二技能",
+        "skills": "技能 X/5/X",
+        "souls": ["散件"],
+        "soulText": "散件",
+        "mainStats": "速任任",
+        "speed": "一速 >思金神",
+        "loadoutDetail": "指标：速度；散件最快一速，二技能满。"
+      },
+      {
+        "memberName": "龙吟铃鹿御前",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["蚌精"],
+        "soulText": "蚌精",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：伤害输出；满暴击；速度 <须佐之男，攻击 <龙珏；二三技能满。"
+      },
+      {
+        "memberName": "雪御前",
+        "action": "妖术",
+        "skills": "技能 X/X/5",
+        "souls": ["网切"],
+        "soulText": "网切",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：伤害输出；满暴击；三技能满。"
+      }
+    ]
+  },
+  "lineup-daoguan-02": {
+    "source": "B站 BV15Y1izxEg7 / 图文 opus/1274505483269439494（流沙河底）",
+    "onmyoji": {
+      "names": ["神乐"],
+      "action": "疾风",
+      "speed": "128",
+      "loadoutDetail": "带疾风（128速）。"
+    },
+    "members": [
+      {
+        "memberName": "笼梦祸津神",
+        "action": "妖术",
+        "skills": "技能 1/5/3",
+        "souls": ["伤魂鸟"],
+        "soulText": "伤魂鸟",
+        "mainStats": "生生暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：治疗量；满暴击；技能要求至少 153。"
+      },
+      {
+        "memberName": "八岐大蛇",
+        "action": "锁二技能",
+        "skills": "技能 X/5/X",
+        "souls": ["散件"],
+        "soulText": "散件",
+        "mainStats": "速任任",
+        "speed": "一速 >铃鹿御前",
+        "loadoutDetail": "指标：速度；散件最快一速，二技能满。"
+      },
+      {
+        "memberName": "龙珏",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["破势"],
+        "soulText": "破势",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：伤害输出；满暴击；速度 >须佐之男，攻击 >龙吟铃鹿御前；二三技能满。"
+      },
+      {
+        "memberName": "因幡辉夜姬",
+        "action": "锁二技能",
+        "skills": "技能 X/5/X",
+        "souls": ["火灵"],
+        "soulText": "火灵",
+        "mainStats": "生/防·生/防·爆",
+        "speed": ">142",
+        "loadoutDetail": "指标：爆伤；二四号位生防全选；速度 >142，二技能满。"
+      },
+      {
+        "memberName": "铃鹿御前",
+        "action": "锁二技能",
+        "skills": "技能 X/5/X",
+        "souls": ["蚌精"],
+        "soulText": "蚌精",
+        "mainStats": "速攻暴/爆",
+        "speed": "二速 >因幡辉夜姬",
+        "loadoutDetail": "指标：速度；满暴击，二技能满；下位可换伊邪那美（蚌精治疗量生生暴/爆满暴、速度140-142）。"
+      }
+    ]
+  },
+  "lineup-daoguan-03": {
+    "source": "B站 BV15Y1izxEg7 / 图文 opus/1274505483269439494（流沙河底）",
+    "onmyoji": {
+      "names": ["源赖光"],
+      "action": "妖术",
+      "skills": "鬼神之策 · 天下布武",
+      "speed": "142",
+      "loadoutDetail": "带鬼神之策与天下布武（142速）。"
+    },
+    "members": [
+      {
+        "memberName": "龙珏",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["破势"],
+        "soulText": "破势",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<142",
+        "loadoutDetail": "指标：伤害输出；满暴击；速度 >须佐之男，攻击 >龙吟铃鹿御前；二三技能满。"
+      },
+      {
+        "memberName": "笼梦祸津神",
+        "action": "妖术",
+        "skills": "技能 1/5/3",
+        "souls": ["伤魂鸟"],
+        "soulText": "伤魂鸟",
+        "mainStats": "生生暴/爆",
+        "speed": "<142",
+        "loadoutDetail": "指标：治疗量；满暴击；技能要求至少 153。"
+      },
+      {
+        "memberName": "因幡辉夜姬",
+        "action": "锁二技能",
+        "skills": "技能 X/5/X",
+        "souls": ["火灵"],
+        "soulText": "火灵",
+        "mainStats": "生/防·生/防·爆",
+        "speed": ">142",
+        "loadoutDetail": "指标：爆伤；二四号位生防全选；速度 >142，二技能满。"
+      },
+      {
+        "memberName": "八岐大蛇",
+        "action": "锁二技能",
+        "skills": "技能 X/5/X",
+        "souls": ["散件"],
+        "soulText": "散件",
+        "mainStats": "速任任",
+        "speed": "二速 >因幡辉夜姬",
+        "loadoutDetail": "指标：速度；散件高速，二技能满。"
+      },
+      {
+        "memberName": "阎魔",
+        "action": "妖术",
+        "skills": "技能 X/5/X",
+        "souls": ["散件"],
+        "soulText": "散件",
+        "mainStats": "速命任",
+        "speed": ">282（至少>280）",
+        "loadoutDetail": "指标：速度；速度最好 >282（至少 >280），二技能满。"
+      }
+    ]
+  },
+  "lineup-daoguan-04": {
+    "source": "B站 BV15Y1izxEg7 / 图文 opus/1274505483269439494（流沙河底）",
+    "onmyoji": {
+      "names": ["神乐"],
+      "action": "疾风",
+      "speed": "128",
+      "loadoutDetail": "带疾风（128速）。"
+    },
+    "members": [
+      {
+        "memberName": "龙珏",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["破势"],
+        "soulText": "破势",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：伤害输出；满暴击；绿标龙珏，速度 >须佐之男，攻击 >龙吟铃鹿御前。"
+      },
+      {
+        "memberName": "笼梦祸津神",
+        "action": "妖术",
+        "skills": "技能 1/5/3",
+        "souls": ["伤魂鸟"],
+        "soulText": "伤魂鸟",
+        "mainStats": "生生暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：治疗量；满暴击；技能要求至少 153。"
+      },
+      {
+        "memberName": "因幡辉夜姬",
+        "action": "锁二技能",
+        "skills": "技能 X/5/X",
+        "souls": ["火灵"],
+        "soulText": "火灵",
+        "mainStats": "生/防·生/防·爆",
+        "speed": ">142",
+        "loadoutDetail": "指标：爆伤；二四号位生防全选；速度 >142，二技能满。"
+      },
+      {
+        "memberName": "八岐大蛇",
+        "action": "锁二技能",
+        "skills": "技能 X/5/X",
+        "souls": ["散件"],
+        "soulText": "散件",
+        "mainStats": "速任任",
+        "speed": "一速 >因幡辉夜姬",
+        "loadoutDetail": "指标：速度；散件一速，二技能满。"
+      },
+      {
+        "memberName": "龙吟铃鹿御前",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["蚌精"],
+        "soulText": "蚌精",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：伤害输出；满暴击；速度 <须佐之男，攻击 <龙珏；二三技能满。"
+      }
+    ]
+  },
+  "lineup-daoguan-05": {
+    "source": "B站 BV15Y1izxEg7 / 图文 opus/1274505483269439494（流沙河底）",
+    "onmyoji": {
+      "names": ["源赖光"],
+      "action": "妖术",
+      "skills": "鬼神之策 · 天下布武",
+      "speed": "142",
+      "loadoutDetail": "带鬼神之策与天下布武（142速）。"
+    },
+    "members": [
+      {
+        "memberName": "龙珏",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["破势"],
+        "soulText": "破势",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<142且>须佐",
+        "loadoutDetail": "指标：伤害输出；满暴击；速度 >须佐之男，攻击 >龙吟铃鹿御前；先打泷。"
+      },
+      {
+        "memberName": "须佐之男",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["网切"],
+        "soulText": "网切",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<龙珏且>SP铃鹿",
+        "loadoutDetail": "指标：伤害输出；满暴击；龙珏速度 >须佐速度 >龙吟铃鹿御前速度；打腐血单位。"
+      },
+      {
+        "memberName": "因幡辉夜姬",
+        "action": "锁二技能",
+        "skills": "技能 X/5/X",
+        "souls": ["火灵"],
+        "soulText": "火灵",
+        "mainStats": "生/防·生/防·爆",
+        "speed": "142-165",
+        "loadoutDetail": "指标：爆伤；二四号位生防全选；速度介于源赖光142与久次良165之间。"
+      },
+      {
+        "memberName": "久次良",
+        "action": "妖术",
+        "skills": "技能 X/1/5",
+        "souls": ["共潜"],
+        "soulText": "共潜",
+        "mainStats": "生/速·生·生",
+        "speed": "165-167",
+        "loadoutDetail": "指标：生命；167 > 速度 > 165；攻略要求二三技能满（被动上限1级，三技能满级）。"
+      },
+      {
+        "memberName": "龙吟铃鹿御前",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["蚌精"],
+        "soulText": "蚌精",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<须佐",
+        "loadoutDetail": "指标：伤害输出；满暴击；速度 <须佐之男，攻击 <龙珏；二三技能满。"
+      }
+    ]
+  },
+  "lineup-daoguan-06": {
+    "source": "B站 BV15Y1izxEg7 / 图文 opus/1274505483269439494（流沙河底）",
+    "onmyoji": {
+      "names": ["神乐"],
+      "action": "疾风",
+      "speed": "128",
+      "loadoutDetail": "带疾风（128速）。"
+    },
+    "members": [
+      {
+        "memberName": "渺念萤草",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["火灵"],
+        "soulText": "火灵",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：伤害输出；满暴击；二三技能满。"
+      },
+      {
+        "memberName": "龙珏",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["破势"],
+        "soulText": "破势",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：伤害输出；满暴击；速度 >须佐之男，攻击 >龙吟铃鹿御前；二三技能满。"
+      },
+      {
+        "memberName": "笼梦祸津神",
+        "action": "妖术",
+        "skills": "技能 1/5/3",
+        "souls": ["伤魂鸟"],
+        "soulText": "伤魂鸟",
+        "mainStats": "生生暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：治疗量；满暴击；技能要求至少 153。"
+      },
+      {
+        "memberName": "八岐大蛇",
+        "action": "锁二技能",
+        "skills": "技能 X/5/X",
+        "souls": ["散件"],
+        "soulText": "散件",
+        "mainStats": "速任任",
+        "speed": "一速 >晨晖惠比寿",
+        "loadoutDetail": "指标：速度；散件一速，二技能满。"
+      },
+      {
+        "memberName": "晨晖惠比寿",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["骰子鬼"],
+        "soulText": "骰子鬼",
+        "mainStats": "速·生/防·生/防",
+        "speed": "二速 >128",
+        "loadoutDetail": "指标：速度；四六号位生防全选；二三技能满。"
+      }
+    ]
+  },
+  "lineup-daoguan-07": {
+    "source": "B站 BV15Y1izxEg7 / 图文 opus/1274505483269439494（流沙河底）",
+    "onmyoji": {
+      "names": ["源博雅"],
+      "action": "妖术",
+      "skills": "豹眼",
+      "speed": "128",
+      "loadoutDetail": "带豹眼（128速），自动挂机。"
+    },
+    "members": [
+      {
+        "memberName": "入内雀",
+        "action": "锁普攻",
+        "skills": "技能 X/5/5",
+        "souls": ["返魂香"],
+        "soulText": "返魂香",
+        "mainStats": "生/防·命·生/防",
+        "speed": "一速 >思金神",
+        "loadoutDetail": "指标：命中；二六号位生防全选；3500 > 攻击 > 2787，速度 >142，防御 >900；二三技能满。"
+      },
+      {
+        "memberName": "思金神",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["魅妖"],
+        "soulText": "魅妖·防御两件",
+        "mainStats": "生/防·命·生/防",
+        "speed": "二速 >142",
+        "loadoutDetail": "指标：命中；二六号位生防全选；生命 >21000；挂机下位可换流光追月神/辉夜姬（火灵生生生 >142）。"
+      },
+      {
+        "memberName": "笼梦祸津神",
+        "action": "妖术",
+        "skills": "技能 1/5/3",
+        "souls": ["伤魂鸟"],
+        "soulText": "伤魂鸟",
+        "mainStats": "生生暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：治疗量；满暴击；技能要求至少 153。"
+      },
+      {
+        "memberName": "蚀月吸血姬",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["伤魂鸟"],
+        "soulText": "伤魂鸟·防御两件",
+        "mainStats": "攻攻暴/爆",
+        "speed": "<128",
+        "loadoutDetail": "指标：伤害输出；暴击 >95（最好满暴击）；可等位替换平将门（伤魂鸟攻防暴/爆满暴、防御>1080、7000<攻击<7560）。"
+      },
+      {
+        "memberName": "荒骷髅",
+        "action": "妖术",
+        "skills": "技能 X/5/5",
+        "souls": ["青女房"],
+        "soulText": "青女房·防御两件",
+        "mainStats": "生/防·生/防·生/防",
+        "speed": "<128",
+        "loadoutDetail": "指标：生命；二四六号位生防全选；防御 >800；二三技能满。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "429",
+    "awakened": true,
+    "id": "4291",
+    "name": "呱·灵击",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-3bfa9ee4c00a156b3228f0500fca6e039dbb7945ca502ed18d3477a0b58ddcd9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用灵气攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "429",
+    "awakened": true,
+    "id": "4292",
+    "name": "呱·堕天",
+    "type": "主动",
+    "icon": "/assets/skills/capture-60a0fd11cea4fdf7f1f8a731714546fa1a7cbe2075b4e897970573b6606cde29.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至117%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至118%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至119%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "爆发自身力量攻击敌方全体，造成攻击116%伤害。"
+  },
+  {
+    "heroId": "430",
+    "awakened": false,
+    "id": "4301",
+    "name": "呱·一矢",
+    "type": "普攻",
+    "icon": "/assets/skills/game-edfb8322a301aca72970b72f7c015c32b5755174d049e3a8e95730e341b5807e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用箭矢攻击敌方，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "430",
+    "awakened": false,
+    "id": "4302",
+    "name": "呱·燃爆破魔箭",
+    "type": "主动",
+    "icon": "/assets/skills/game-a9d989f93d1bac57b5c19506cf0b81beb37874994ba199cf4aa7bc8ce56290ec.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至123%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至124%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至126%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "引动妖力化作箭矢攻击敌方目标，造成攻击122%伤害。"
+  }
+]

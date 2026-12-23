@@ -1,0 +1,158 @@
+[
+  {
+    "heroId": "317",
+    "awakened": false,
+    "id": "3173",
+    "name": "祸根",
+    "type": "主动",
+    "icon": "/assets/skills/capture-f5d7550d0cfc7ba9d01125eb2ff1e61d15db3438c4304efb10ae2def1d57e322.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3171:1",
+          "buff:3172:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3171:1",
+          "buff:3172:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增加至227%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3171:1",
+          "buff:3172:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增加至238%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3171:1",
+          "buff:3172:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增加至248%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3171:1",
+          "buff:3172:1",
+          "tips:5:1"
+        ],
+        "upgrade": "祸根之护使自身提升6%战斗初始防御"
+      }
+    ],
+    "effects": {
+      "buff:3171:1": {
+        "description": "提升20%效果抵抗。",
+        "name": "祸根之护",
+        "references": []
+      },
+      "buff:3172:1": {
+        "description": "栽种于敌方的妖花。",
+        "name": "灾厄花",
+        "references": []
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "获得祸根之护，持续3回合。\n对带有灾厄花的敌方目标，消耗所有层数，每层对其造成防御216%间接伤害。"
+  },
+  {
+    "heroId": "317",
+    "awakened": true,
+    "id": "3171",
+    "name": "神木",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-1935a09774a6630d00286a312feeb8d605fa5c1074931e822d251e5445f4e17b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3172:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3172:1",
+          "tips:5:1"
+        ],
+        "upgrade": "普攻伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3172:1",
+          "tips:5:1"
+        ],
+        "upgrade": "普攻伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3172:1",
+          "tips:5:1"
+        ],
+        "upgrade": "普攻伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3172:1",
+          "tips:5:1"
+        ],
+        "upgrade": "普攻伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3172:1": {
+        "description": "栽种于敌方的妖花。",
+        "name": "灾厄花",
+        "references": []
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击敌方目标，造成防御100%伤害。\n（唯一效果）任一敌方回合结束后，若拥有的灾厄花未达3层，则为其附加1层；若其已拥有3层灾厄花，则每层对其造成防御90%间接伤害。"
+  }
+]

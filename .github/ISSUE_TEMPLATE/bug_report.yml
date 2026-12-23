@@ -1,0 +1,58 @@
+name: 缺陷反馈（Bug Report）
+description: 反馈崽记在多开管理、账号只读、御魂工具或 3D 桌崽中的异常行为
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先确认您未在日志或截图中暴露个人隐私与账号凭据。
+        安全漏洞请勿在公开 Issue 披露，请通过仓库 Security Advisories 私密提交（详见 `SECURITY.md`）。
+
+  - type: input
+    id: version
+    attributes:
+      label: 客户端版本与系统环境
+      description: 可在安装包文件名、设置页或关于信息中查看
+      placeholder: 例如：0.1.0 / Windows 11 24H2 x64
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: 涉及功能模块
+      options:
+        - 多开窗口托管与排版
+        - 账号绑定与只读资产盘点
+        - 御魂评分 / 计算 / 整理
+        - 3D 桌面宠与模型下载
+        - 安装、覆盖升级或卸载
+        - 主题、日志或其他设置
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 观察到 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为与实际结果
+      description: 请清晰区分「真实数值 0」「未读取」「未知」与「读取失败」等状态
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏诊断日志或截图（可选）
+      description: 建议使用客户端内置「导出诊断包」功能（已自动脱敏用户目录与敏感字段）

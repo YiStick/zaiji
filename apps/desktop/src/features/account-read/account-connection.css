@@ -1,0 +1,155 @@
+/* 数据档案的连接弹框共用当前主题和详情弹框布局。 */
+@layer features {
+  .account-connection-dialog .detail-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+  }
+
+  .account-connection-dialog .detail-dialog-body > :not(.account-client-list) {
+    flex-shrink: 0;
+  }
+
+  .account-connection-dialog :is(.detail-dialog-header, .detail-dialog-footer) {
+    padding-block: var(--z-space-3);
+  }
+
+  .account-connection-dialog .detail-dialog-footer {
+    gap: var(--z-space-2) var(--z-space-4);
+  }
+
+  .account-connection-dialog .detail-dialog-header button,
+  .account-connection-dialog .detail-dialog-footer button,
+  .account-client-actions button {
+    min-height: var(--control-compact-min-height);
+    padding: var(--z-space-1) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-control);
+  }
+
+  .account-connection-found,
+  .account-read-progress {
+    color: var(--z-text-1);
+    line-height: var(--leading-body);
+  }
+
+  .account-read-progress {
+    display: grid;
+    gap: var(--z-space-1);
+    padding: var(--z-space-2) var(--z-space-3);
+    background: var(--z-bg-surface);
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .account-connection-found p,
+  .account-read-progress p {
+    margin: var(--z-space-1) 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+
+  .account-connection-dialog .account-connection-error {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .account-connection-preview {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+
+  .account-client-list {
+    max-block-size: clamp(8rem, 46dvh, 25rem);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    list-style: none;
+  }
+
+  .account-client-list:has(> :nth-child(3)) {
+    min-block-size: min(8rem, 27dvh);
+  }
+
+  .account-client-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--z-space-2) var(--z-space-3);
+    padding: clamp(6px, 1.2dvh, var(--z-space-3)) var(--z-space-3);
+  }
+
+  .account-client-row + .account-client-row {
+    border-top: 1px solid var(--z-border-default);
+  }
+
+  .account-client-row:has(input:checked) {
+    background: var(--z-bg-surface);
+  }
+
+  .account-client-choice {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+    color: var(--z-text-1);
+  }
+
+  .account-client-select-all {
+    min-height: var(--control-compact-min-height);
+    padding-inline: var(--z-space-3);
+  }
+
+  .account-client-identity > span {
+    min-width: 0;
+  }
+
+  .account-client-identity small {
+    display: block;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    overflow-wrap: anywhere;
+  }
+
+  .account-client-state {
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+
+  .account-client-state[data-state='success'] {
+    color: var(--z-success-fg);
+  }
+
+  .account-client-state[data-state='failed'],
+  .account-client-identity .account-client-error {
+    color: var(--z-danger-fg);
+  }
+
+  .account-connection-actions,
+  .account-client-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .account-connection-actions > span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 460px) {
+    .account-client-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .account-client-actions {
+      grid-column: 1 / -1;
+    }
+  }
+}

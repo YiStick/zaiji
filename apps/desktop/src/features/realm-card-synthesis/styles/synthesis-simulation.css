@@ -1,0 +1,167 @@
+/* 折叠式合成模拟与试算区样式，折叠头透出全程区间，展开展示分项统计与试算控件。 */
+@layer features {
+  .synthesis-simulation-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-1) var(--z-space-3);
+    list-style: none;
+  }
+
+  .synthesis-simulation-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .synthesis-simulation-title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+    font-weight: 600;
+  }
+
+  .synthesis-simulation-title::before {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-block-end: 1.5px solid var(--z-brand-primary);
+    border-inline-end: 1.5px solid var(--z-brand-primary);
+    transform: translateY(-1px) rotate(-45deg);
+    transition: transform 0.15s ease;
+    content: '';
+  }
+
+  .synthesis-simulation[open] .synthesis-simulation-title::before {
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .synthesis-simulation-preview {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-1);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .synthesis-simulation-preview strong {
+    color: var(--z-text-1);
+  }
+
+  .synthesis-simulation-body {
+    padding-top: var(--z-space-3);
+  }
+
+  .synthesis-simulation-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--z-space-1) var(--z-space-3);
+    margin-bottom: var(--z-space-2);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .synthesis-simulation-total {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .synthesis-simulation-total strong {
+    color: var(--z-text-1);
+  }
+
+  .synthesis-simulation-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--z-space-2);
+    margin: 0;
+  }
+
+  .synthesis-simulation-stats > div {
+    min-width: 0;
+    padding: var(--z-space-2) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+
+  .synthesis-simulation-stats dt {
+    display: flex;
+    align-items: center;
+    min-height: 22px;
+    gap: var(--z-space-1);
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+
+  .synthesis-simulation-stats dd {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-section);
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .synthesis-simulation-stats > div:first-of-type dd {
+    color: var(--z-brand-primary);
+  }
+
+  .synthesis-simulation-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--z-space-2) var(--z-space-4);
+    margin-block: var(--z-space-3);
+  }
+
+  .synthesis-simulation-select {
+    display: grid;
+    flex: 1 1 10rem;
+    gap: var(--z-space-1);
+    min-width: 0;
+    max-width: 15rem;
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+  }
+
+  .synthesis-simulation-select select {
+    width: 100%;
+  }
+
+  .synthesis-next-step {
+    margin: 0 0 var(--z-space-2);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+
+  .synthesis-empty-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-3);
+    padding: var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+
+  .synthesis-empty-box .synthesis-empty {
+    margin: 0;
+  }
+
+  @container page (max-width: 480px) {
+    .synthesis-simulation-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .synthesis-simulation-stats > div:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}

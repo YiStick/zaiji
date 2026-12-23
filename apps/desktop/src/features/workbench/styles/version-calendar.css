@@ -1,0 +1,165 @@
+/* 版本日历的标题、筛选与精确时刻使用共享语义表面和文字。 */
+@layer features {
+  .vcal {
+    scroll-margin-top: calc(var(--topbar-height) + var(--z-space-4));
+  }
+  .vcal-version,
+  .vcal-version > div,
+  .vcal-toolbar,
+  .vcal-range-controls,
+  .vcal-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+  .vcal-version {
+    justify-content: space-between;
+    padding: var(--z-space-3) var(--z-space-4);
+    background: var(--z-bg-surface);
+    border-left: 3px solid var(--z-brand-primary);
+    border-radius: var(--z-radius-ctrl);
+    margin-bottom: var(--z-space-4);
+  }
+  .vcal-version > div {
+    gap: var(--z-space-3);
+  }
+  .vcal-version > div > strong {
+    font-size: var(--z-type-card);
+  }
+  .vcal-version > div > span,
+  .vcal-version p {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .vcal-version p strong {
+    color: var(--z-brand-primary);
+  }
+  .vcal-toolbar {
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    margin-bottom: var(--z-space-4);
+  }
+  .vcal-filters {
+    gap: var(--z-space-1);
+  }
+  .vcal-filters button {
+    min-height: 40px;
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+  }
+  .vcal-filters button > span {
+    margin-left: var(--z-space-2);
+    font-size: var(--z-type-meta);
+  }
+  .vcal-filters button[aria-pressed='true'] {
+    color: var(--z-text-on-brand);
+    border-color: var(--z-brand-btn-bg);
+    background: linear-gradient(110deg, var(--z-brand-btn-bg), var(--z-brand-btn-active));
+  }
+  .vcal-filters button:not([aria-pressed='true']):hover {
+    background: var(--z-bg-hover);
+  }
+  .vcal-range-controls .outline {
+    min-width: 40px;
+    padding-inline: var(--z-space-3);
+  }
+  .vcal-range {
+    color: var(--z-text-2);
+    font-size: var(--z-type-control);
+    font-variant-numeric: tabular-nums;
+  }
+  .vcal-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--z-space-2) var(--z-space-4);
+    padding-block: var(--z-space-3);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .vcal-legend > span {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+  .vcal-legend > span:last-child {
+    margin-left: auto;
+  }
+  .vcal-legend-today {
+    width: 0;
+    height: 14px;
+    border-left: 2px dashed var(--z-brand-primary);
+  }
+  .vcal-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--z-space-3) var(--z-space-6);
+    padding: var(--z-space-4);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+  }
+  .vcal-detail-name {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+  .vcal-detail-name > span,
+  .vcal-details dt {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .vcal-detail-name h3 {
+    margin: var(--z-space-1) 0 0;
+    font-size: var(--z-type-card);
+    overflow-wrap: anywhere;
+  }
+  .vcal-details dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-3) var(--z-space-6);
+    margin: 0;
+  }
+  .vcal-details dd {
+    margin: var(--z-space-1) 0 0;
+    font-size: var(--z-type-body);
+    font-variant-numeric: tabular-nums;
+  }
+  .vcal-detail-status {
+    font-size: var(--z-type-control);
+    color: var(--z-success-fg);
+  }
+  .vcal-detail-status[data-ending='true'] {
+    color: var(--z-danger-fg);
+  }
+  .vcal-detail-rewards {
+    flex: 1 0 100%;
+    min-width: 0;
+    padding-top: var(--z-space-3);
+    border-top: 1px solid var(--z-border-default);
+    font-size: var(--z-type-control);
+  }
+  .vcal-detail-reward-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--z-space-1) var(--z-space-3);
+    margin-bottom: var(--z-space-1);
+  }
+  .vcal-detail-reward-heading a {
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    text-underline-offset: 0.2em;
+  }
+  .vcal :where(button, .vcal-scroll):focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

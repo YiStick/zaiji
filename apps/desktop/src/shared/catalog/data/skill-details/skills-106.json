@@ -1,0 +1,172 @@
+[
+  {
+    "heroId": "264",
+    "awakened": true,
+    "id": "2641",
+    "name": "文射",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-0348b900426f938a428f330985c2bf973233ff23365c8ad18c5a180cbad5adde.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "射出注入了妖力的箭矢攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "264",
+    "awakened": true,
+    "id": "2642",
+    "name": "冥想",
+    "type": "被动",
+    "icon": "/assets/skills/capture-fcef023771adbab360a1a30701a0a760c8d671ba5ad4d5bc08a4a1a328fe67e3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      }
+    ],
+    "effects": {},
+    "baseDescription": "回合结束时，若白狼未进入回气状态，则进入冥想状态。冥想状态下提升20%暴击伤害直至下一回合结束。并制造一个不可被攻击的影分身，白狼被攻击时，影分身有30%概率抵挡全部单体伤害。"
+  },
+  {
+    "heroId": "264",
+    "awakened": true,
+    "id": "2643",
+    "name": "无我",
+    "type": "主动",
+    "icon": "/assets/skills/capture-d6e225e658d19528769665dcde98a025b0678c0423baf1e94cd5df6d65d2851d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至249%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至261%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至273%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至285%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "进入无我之境，射出注入全部妖力的箭矢，使此次攻击提升30%暴击，对敌方目标造成攻击237%伤害。并击退目标20%行动条的效果；若在冥想状态下则击退目标50%行动条；若将目标击退至行动条末端，则造成1.5倍伤害，之后进入回气状态1回合，自身速度降低40%。\n若击败敌方，使自身增加90%行动条。"
+  },
+  {
+    "heroId": "265",
+    "awakened": false,
+    "id": "2651",
+    "name": "黑焰",
+    "type": "普攻",
+    "icon": "/assets/skills/game-7d4685dbe1584f731b76c07ce74ea4c326d266a2b4467f8eaa9832d8b847d46c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以鬼气凝成黑色火焰攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "265",
+    "awakened": false,
+    "id": "2652",
+    "name": "迁怒",
+    "type": "被动",
+    "icon": "/assets/skills/game-5b63a6f0b65a5c3f0e8461174a316ee702e7b6a7ea60ef22fbf78519ff2498df.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2652:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:2652:1": {
+        "description": "上限3层，每层增加『黑焰』与『地狱之手』100%伤害系数；到达上限后，免疫首次受到的致命伤害。",
+        "name": "怒火",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击时，若击败非召唤物敌方目标，对敌方全体造成等同过量伤害50%伤害，否则获得1层怒火；每当自身生命降低最大值的30%，获得1层怒火。"
+  }
+]

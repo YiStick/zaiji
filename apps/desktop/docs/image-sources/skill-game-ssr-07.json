@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "5961",
+    "hero": "神无月",
+    "skillName": "捕梦",
+    "screenshot": "ssr神无月.png",
+    "indexHash": "b46ca5b69738df8eadf476dab1bb8039",
+    "package": "icon2.wpk",
+    "sha256": "33b10a362ade98881028935d7d6dd568a3befdb8fd85b8a721daf33f91f4aa17",
+    "local": "/assets/skills/game-33b10a362ade98881028935d7d6dd568a3befdb8fd85b8a721daf33f91f4aa17.png"
+  },
+  {
+    "skillId": "5962",
+    "hero": "神无月",
+    "skillName": "织梦曲",
+    "screenshot": "ssr神无月.png",
+    "indexHash": "a50024af42d7b2ad217b0733fa6b925a",
+    "package": "icon2.wpk",
+    "sha256": "04502e50738efe2e16979f8c71a201e699e8a042eac16f98928c9f1641960e3a",
+    "local": "/assets/skills/game-04502e50738efe2e16979f8c71a201e699e8a042eac16f98928c9f1641960e3a.png"
+  },
+  {
+    "skillId": "5963",
+    "hero": "神无月",
+    "skillName": "美梦赐予",
+    "screenshot": "ssr神无月.png",
+    "indexHash": "48235f00d1f3a5d6a29f8784806d21d9",
+    "package": "icon2.wpk",
+    "sha256": "27df9451f6aef71b6bb93fdcffb1fecf64f8986adb40b50ee0cfec46f295a152",
+    "local": "/assets/skills/game-27df9451f6aef71b6bb93fdcffb1fecf64f8986adb40b50ee0cfec46f295a152.png"
+  },
+  {
+    "skillId": "5701",
+    "hero": "祸津神",
+    "skillName": "低语",
+    "screenshot": "ssr祸津神.png",
+    "indexHash": "30f73ce97a592f20c89c14b94bc55a7b",
+    "package": "icon2.wpk",
+    "sha256": "0a82ae2acc50c1cab2603140db3bd5aba356ef9a82ce490808c077415bb92a2e",
+    "local": "/assets/skills/game-0a82ae2acc50c1cab2603140db3bd5aba356ef9a82ce490808c077415bb92a2e.png"
+  },
+  {
+    "skillId": "5702",
+    "hero": "祸津神",
+    "skillName": "祷言",
+    "screenshot": "ssr祸津神.png",
+    "indexHash": "5ef2149c1413da557acb1bb79663f03c",
+    "package": "icon2.wpk",
+    "sha256": "804279dc994a6345af439da3c544c83e30c464e8967ee8f8e3a6330c7d879196",
+    "local": "/assets/skills/game-804279dc994a6345af439da3c544c83e30c464e8967ee8f8e3a6330c7d879196.png"
+  },
+  {
+    "skillId": "5703",
+    "hero": "祸津神",
+    "skillName": "祸咒",
+    "screenshot": "ssr祸津神.png",
+    "indexHash": "978a79454392dc9d8f01f0ad604bf9bb",
+    "package": "icon2.wpk",
+    "sha256": "e7116a9d8273b2e83d7a55103e991383244a88e71f6e25f3558012a58547c333",
+    "local": "/assets/skills/game-e7116a9d8273b2e83d7a55103e991383244a88e71f6e25f3558012a58547c333.png"
+  },
+  {
+    "skillId": "3531",
+    "hero": "紧那罗",
+    "skillName": "序",
+    "screenshot": "ssr紧那罗.png",
+    "indexHash": "3cc90101ccc28141820fe1476495ae09",
+    "package": "icon2.wpk",
+    "sha256": "18ad7cab3151f55d01969e055ee8252e10ec818d2114fa7894523277fa3c5008",
+    "local": "/assets/skills/game-18ad7cab3151f55d01969e055ee8252e10ec818d2114fa7894523277fa3c5008.png"
+  },
+  {
+    "skillId": "3532",
+    "hero": "紧那罗",
+    "skillName": "破",
+    "screenshot": "ssr紧那罗.png",
+    "indexHash": "0fd85829c977f33982bbae482bd71e28",
+    "package": "icon2.wpk",
+    "sha256": "e84dfe08ecfb68cb250bea02446c3302bb21fb54cc50fd2e623dc17bcff93c72",
+    "local": "/assets/skills/game-e84dfe08ecfb68cb250bea02446c3302bb21fb54cc50fd2e623dc17bcff93c72.png"
+  },
+  {
+    "skillId": "3533",
+    "hero": "紧那罗",
+    "skillName": "急",
+    "screenshot": "ssr紧那罗.png",
+    "indexHash": "5a27983574be9af4284772c4d02ad2db",
+    "package": "icon2.wpk",
+    "sha256": "3646bb8b8551c741417a0d5fa3361c0f8bd3e1fa15d4eee8eb364c56ee0f07d0",
+    "local": "/assets/skills/game-3646bb8b8551c741417a0d5fa3361c0f8bd3e1fa15d4eee8eb364c56ee0f07d0.png"
+  },
+  {
+    "skillId": "3471",
+    "hero": "缘结神",
+    "skillName": "月下花",
+    "screenshot": "ssr缘结神.png",
+    "indexHash": "e873ef8698c2a574cf1e3c8d4284291f",
+    "package": "icon2.wpk",
+    "sha256": "174f21c932de04ab2c87a9a5dd3f728f6b5a23f4dff665c393844dc0f46b4ff5",
+    "local": "/assets/skills/game-174f21c932de04ab2c87a9a5dd3f728f6b5a23f4dff665c393844dc0f46b4ff5.png"
+  },
+  {
+    "skillId": "3472",
+    "hero": "缘结神",
+    "skillName": "绯色花月",
+    "screenshot": "ssr缘结神.png",
+    "indexHash": "96bf9722fb8dbbcccf052872350ac4cd",
+    "package": "icon2.wpk",
+    "sha256": "460b0b2ddc4d623411ddcee7cf3ee52ed9a3b3cea29753444cd9141622e66c16",
+    "local": "/assets/skills/game-460b0b2ddc4d623411ddcee7cf3ee52ed9a3b3cea29753444cd9141622e66c16.png"
+  },
+  {
+    "skillId": "3473",
+    "hero": "缘结神",
+    "skillName": "神赐良缘",
+    "screenshot": "ssr缘结神.png",
+    "indexHash": "fa976255f6cdc2404f20b872cbacf92f",
+    "package": "icon2.wpk",
+    "sha256": "6af910c66d9cbac8d8d0e35e27d730c0ee681ee5140c928072e20e5f733eeee7",
+    "local": "/assets/skills/game-6af910c66d9cbac8d8d0e35e27d730c0ee681ee5140c928072e20e5f733eeee7.png"
+  },
+  {
+    "skillId": "2791",
+    "hero": "花鸟卷",
+    "skillName": "归鸟",
+    "screenshot": "ssr花鸟卷.png",
+    "indexHash": "c89cd7baed3fe6ca8149eef3e1ebd9fc",
+    "package": "icon2.wpk",
+    "sha256": "ec228338d5b9b48fafc18406056e429e30b26304c866298e22362e0fe0ea9342",
+    "local": "/assets/skills/game-ec228338d5b9b48fafc18406056e429e30b26304c866298e22362e0fe0ea9342.png"
+  },
+  {
+    "skillId": "2792",
+    "hero": "花鸟卷",
+    "skillName": "画境",
+    "screenshot": "ssr花鸟卷.png",
+    "indexHash": "f67b9b329e1aa3ba168f36c47d3f3d4f",
+    "package": "icon2.wpk",
+    "sha256": "3b95bf88cc77903908c197ed77586f710360f58e67b6f0ef2d40a91a9d5cb94b",
+    "local": "/assets/skills/game-3b95bf88cc77903908c197ed77586f710360f58e67b6f0ef2d40a91a9d5cb94b.png"
+  },
+  {
+    "skillId": "2793",
+    "hero": "花鸟卷",
+    "skillName": "花鸟相闻",
+    "screenshot": "ssr花鸟卷.png",
+    "indexHash": "5510d47a246e6fbadae6485db02e2379",
+    "package": "icon2.wpk",
+    "sha256": "b0819e4966871cb5fa772b8481153e6126381d219a4c3a62f05d2dd36e117209",
+    "local": "/assets/skills/game-b0819e4966871cb5fa772b8481153e6126381d219a4c3a62f05d2dd36e117209.png"
+  },
+  {
+    "skillId": "2651",
+    "hero": "茨木童子",
+    "skillName": "黑焰",
+    "screenshot": "ssr茨木童子.png",
+    "indexHash": "576b307ccbc74126c92481b769259edf",
+    "package": "icon2.wpk",
+    "sha256": "7d4685dbe1584f731b76c07ce74ea4c326d266a2b4467f8eaa9832d8b847d46c",
+    "local": "/assets/skills/game-7d4685dbe1584f731b76c07ce74ea4c326d266a2b4467f8eaa9832d8b847d46c.png"
+  },
+  {
+    "skillId": "2652",
+    "hero": "茨木童子",
+    "skillName": "迁怒",
+    "screenshot": "ssr茨木童子.png",
+    "indexHash": "5f847efb621dc5605ff85026948c736e",
+    "package": "icon2.wpk",
+    "sha256": "5b63a6f0b65a5c3f0e8461174a316ee702e7b6a7ea60ef22fbf78519ff2498df",
+    "local": "/assets/skills/game-5b63a6f0b65a5c3f0e8461174a316ee702e7b6a7ea60ef22fbf78519ff2498df.png"
+  }
+]

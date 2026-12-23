@@ -1,0 +1,144 @@
+/* 窗口卡片在列表内显示名称、状态、尺寸和常用操作。 */
+@layer features {
+  .multi-window-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: var(--z-space-3);
+  }
+
+  .multi-card {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    gap: var(--z-space-2);
+    padding: var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+
+  .multi-card.is-selected {
+    border-color: color-mix(in srgb, var(--z-brand-primary) 28%, var(--z-border-default));
+    background: color-mix(in srgb, var(--z-brand-soft-bg) 32%, var(--z-bg-surface));
+  }
+
+  .multi-card.is-preview-focused {
+    border-color: var(--z-brand-primary);
+    box-shadow: inset 3px 0 0 var(--z-brand-primary);
+  }
+
+  .multi-card-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .multi-card-identity {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .multi-card h3 {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+    line-height: 1.4;
+  }
+
+  .multi-state {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 7px;
+    color: var(--z-text-2);
+    background: var(--z-bg-recessed);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .multi-state.is-running {
+    color: var(--z-success-fg);
+  }
+
+  .multi-state.is-running::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .multi-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+    margin-block-start: auto;
+    padding-block-start: var(--z-space-3);
+    border-block-start: 1px solid var(--z-border-default);
+  }
+
+  .multi-card-actions button {
+    flex: 1 1 auto;
+  }
+
+  .multi-panel .multi-card-check {
+    display: flex;
+    align-items: center;
+    padding-block: 6px;
+  }
+
+  .multi-card-overview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-1) var(--z-space-3);
+    min-block-size: var(--z-space-6);
+    padding-block-end: var(--z-space-1);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .multi-card-overview strong {
+    color: var(--z-text-1);
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .multi-card-size.is-drifted,
+  .multi-card-size.is-maximized {
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+
+  .multi-card-size.is-drifted {
+    color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-bg-recessed) 82%, var(--z-bg-surface));
+    border: 1px solid color-mix(in srgb, var(--z-brand-primary) 38%, var(--z-border-default));
+  }
+
+  .multi-card-size.is-maximized {
+    color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-brand-soft-bg) 82%, var(--z-bg-surface));
+    border: 1px solid color-mix(in srgb, var(--z-brand-accent) 35%, var(--z-border-default));
+  }
+
+  .multi-card-size-meta {
+    margin: 0;
+    padding: 3px 8px;
+    border-inline-start: 2px solid var(--z-brand-primary);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--z-bg-recessed) 65%, transparent);
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    line-height: var(--leading-meta);
+    font-variant-numeric: tabular-nums;
+  }
+}

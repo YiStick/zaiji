@@ -1,0 +1,14 @@
+[
+  {
+    "heroId": "314",
+    "skillId": "3143",
+    "skillName": "冥道残月破",
+    "awakened": false,
+    "page": "https://wapbaike.baidu.com/item/杀生丸/23543073",
+    "imageSource": "https://bkimg.cdn.bcebos.com/pic/cb8065380cd7912397dd0bdb0a7d4e82b2b7d0a22a40?x-bce-process=image/resize,m_lfit,w_220,h_220,limit_1",
+    "sha256": "e8a53299e2254ee4795d227f51971ded577b192e84fb1a9e9a6cd3c41036d978",
+    "local": "/assets/skills/baike-e8a53299e2254ee4795d227f51971ded577b192e84fb1a9e9a6cd3c41036d978.png",
+    "verificationPage": "https://www.9game.cn/yys/2386869.html",
+    "verificationImage": "https://image.9game.cn/2018/7/5/20799494.jpg"
+  }
+]

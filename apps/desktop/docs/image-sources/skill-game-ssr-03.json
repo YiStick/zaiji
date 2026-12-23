@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "3332",
+    "hero": "大岳丸",
+    "skillName": "覆土之术",
+    "screenshot": "ssr大岳丸.png",
+    "indexHash": "bd1d5c2c287aa40805a9b602684f96f1",
+    "package": "icon2.wpk",
+    "sha256": "0fcc0c124b1e373b0853ef4fb14597c79fc4fbbc688df04b8ad99b58e0eb9eee",
+    "local": "/assets/skills/game-0fcc0c124b1e373b0853ef4fb14597c79fc4fbbc688df04b8ad99b58e0eb9eee.png"
+  },
+  {
+    "skillId": "3333",
+    "hero": "大岳丸",
+    "skillName": "无尽剑狱",
+    "screenshot": "ssr大岳丸.png",
+    "indexHash": "e63dc8478e66a5b9413184ccdd9e5fb1",
+    "package": "icon2.wpk",
+    "sha256": "4f51f515d61a219ab7a2aee5932a124a6d2f41fbaa21be05323c8e8af815acf5",
+    "local": "/assets/skills/game-4f51f515d61a219ab7a2aee5932a124a6d2f41fbaa21be05323c8e8af815acf5.png"
+  },
+  {
+    "skillId": "5561",
+    "hero": "天照",
+    "skillName": "神光",
+    "screenshot": "ssr天照.png",
+    "indexHash": "3a55d6c0a2530df59f620421db59aaf3",
+    "package": "icon2.wpk",
+    "sha256": "9279c24f14c394d56de99ff842ce805ee0cb283d5f46088516ea0e68fc173459",
+    "local": "/assets/skills/game-9279c24f14c394d56de99ff842ce805ee0cb283d5f46088516ea0e68fc173459.png"
+  },
+  {
+    "skillId": "5562",
+    "hero": "天照",
+    "skillName": "无灭",
+    "screenshot": "ssr天照.png",
+    "indexHash": "65ecb808aae57e08ab83d0d0427faa9c",
+    "package": "icon2.wpk",
+    "sha256": "408876d698dd41136f7eb2b52d27fe0a5a7faafa383ecb9b59c5b473bbff20c2",
+    "local": "/assets/skills/game-408876d698dd41136f7eb2b52d27fe0a5a7faafa383ecb9b59c5b473bbff20c2.png"
+  },
+  {
+    "skillId": "5563",
+    "hero": "天照",
+    "skillName": "神圣裁决",
+    "screenshot": "ssr天照.png",
+    "indexHash": "ad6fc4c52d8514bdb5e6914d6fe9318f",
+    "package": "icon2.wpk",
+    "sha256": "6d11f8fd0dfc2b334728535704cb29b75e2b54fd43f50820b93b42568f1a13a9",
+    "local": "/assets/skills/game-6d11f8fd0dfc2b334728535704cb29b75e2b54fd43f50820b93b42568f1a13a9.png"
+  },
+  {
+    "skillId": "2691",
+    "hero": "妖刀姬",
+    "skillName": "不祥之刃",
+    "screenshot": "ssr妖刀姬.png",
+    "indexHash": "6100911fcedf918c19843ec5bcbb8911",
+    "package": "icon2.wpk",
+    "sha256": "0580e011e83019bf3a5a830cdaeb27ab5b9183efd5753023fd068b818510e9fb",
+    "local": "/assets/skills/game-0580e011e83019bf3a5a830cdaeb27ab5b9183efd5753023fd068b818510e9fb.png"
+  },
+  {
+    "skillId": "2692",
+    "hero": "妖刀姬",
+    "skillName": "幽锋",
+    "screenshot": "ssr妖刀姬.png",
+    "indexHash": "3d0196f161ab86e565f7b3505db22b40",
+    "package": "icon2.wpk",
+    "sha256": "e1ff845d3c286747868da9cc85380c28fc4a5aa5e47e9e353fd7e4a071b7e7cd",
+    "local": "/assets/skills/game-e1ff845d3c286747868da9cc85380c28fc4a5aa5e47e9e353fd7e4a071b7e7cd.png"
+  },
+  {
+    "skillId": "2693",
+    "hero": "妖刀姬",
+    "skillName": "杀戮",
+    "screenshot": "ssr妖刀姬.png",
+    "indexHash": "312d7cab11746f683b77b20e69523b10",
+    "package": "icon2.wpk",
+    "sha256": "22845795dd6d1cd3488d87778a350a3b5b3aae5f1ddffbbeea79052a01dbee99",
+    "local": "/assets/skills/game-22845795dd6d1cd3488d87778a350a3b5b3aae5f1ddffbbeea79052a01dbee99.png"
+  },
+  {
+    "skillId": "5501",
+    "hero": "孔雀明王",
+    "skillName": "流羽风",
+    "screenshot": "ssr孔雀明王.png",
+    "indexHash": "7d8ee8149e0e5b18b8c5317bdc56ce9f",
+    "package": "icon2.wpk",
+    "sha256": "e75fac6bd7db4a2194ea9b95e52bef7b0df04ef85464633cbbef8b2f9bf13687",
+    "local": "/assets/skills/game-e75fac6bd7db4a2194ea9b95e52bef7b0df04ef85464633cbbef8b2f9bf13687.png"
+  },
+  {
+    "skillId": "5502",
+    "hero": "孔雀明王",
+    "skillName": "羽化",
+    "screenshot": "ssr孔雀明王.png",
+    "indexHash": "1047eed05d85d449b9081123f714b989",
+    "package": "icon2.wpk",
+    "sha256": "1ebb41aa71c99ddababd69702ca994670e7600c0d4b950f03aeac0ec9d6264bd",
+    "local": "/assets/skills/game-1ebb41aa71c99ddababd69702ca994670e7600c0d4b950f03aeac0ec9d6264bd.png"
+  },
+  {
+    "skillId": "5503",
+    "hero": "孔雀明王",
+    "skillName": "迷离之境",
+    "screenshot": "ssr孔雀明王.png",
+    "indexHash": "7f269a393a9df2625e48bee95a3f0060",
+    "package": "icon2.wpk",
+    "sha256": "363b247db9f709e08a6670d057a684c75a6f6d85e6a9834c1e3724237ac0bc60",
+    "local": "/assets/skills/game-363b247db9f709e08a6670d057a684c75a6f6d85e6a9834c1e3724237ac0bc60.png"
+  },
+  {
+    "skillId": "3921",
+    "hero": "季",
+    "skillName": "四色堇",
+    "screenshot": "ssr季.png",
+    "indexHash": "82a25cfabb6c5b1cedc63264d646b0e9",
+    "package": "icon2.wpk",
+    "sha256": "e415238c0749bcc36d49f6c5539e4f672a8853f669c0ffd5a5397827fe66f113",
+    "local": "/assets/skills/game-e415238c0749bcc36d49f6c5539e4f672a8853f669c0ffd5a5397827fe66f113.png"
+  },
+  {
+    "skillId": "3922",
+    "hero": "季",
+    "skillName": "华落四时生",
+    "screenshot": "ssr季.png",
+    "indexHash": "dec7b9a0c8a5022297e0e88765ca4dce",
+    "package": "icon2.wpk",
+    "sha256": "45538de4a0244d9b40ca884bfcb3d26871192e938c84fa3aba402adbdb7b5820",
+    "local": "/assets/skills/game-45538de4a0244d9b40ca884bfcb3d26871192e938c84fa3aba402adbdb7b5820.png"
+  },
+  {
+    "skillId": "3923",
+    "hero": "季",
+    "skillName": "弥天叶唳",
+    "screenshot": "ssr季.png",
+    "indexHash": "46ef1c806e297b97f464757b8a5a0775",
+    "package": "icon2.wpk",
+    "sha256": "d1f49baa7668f8861cb6ba32b3ba63c72b131d02c9223100856e03097cfaa5e8",
+    "local": "/assets/skills/game-d1f49baa7668f8861cb6ba32b3ba63c72b131d02c9223100856e03097cfaa5e8.png"
+  },
+  {
+    "skillId": "3911",
+    "hero": "寻香行",
+    "skillName": "御香引",
+    "screenshot": "ssr寻香行.png",
+    "indexHash": "993b038726b13ebf1968fae78773fd61",
+    "package": "icon2.wpk",
+    "sha256": "b90ed33655cb01e4a279fa90f390022703e937c5ab1e2a3e0f65917a0c26eabb",
+    "local": "/assets/skills/game-b90ed33655cb01e4a279fa90f390022703e937c5ab1e2a3e0f65917a0c26eabb.png"
+  },
+  {
+    "skillId": "3912",
+    "hero": "寻香行",
+    "skillName": "缚梦明香",
+    "screenshot": "ssr寻香行.png",
+    "indexHash": "4091588c9b8a388d481f524e747cf52a",
+    "package": "icon2.wpk",
+    "sha256": "98b8ce0a942f90238d56aa9bf4150d6fefbf464ad84a2dd3f6b22fe3da955814",
+    "local": "/assets/skills/game-98b8ce0a942f90238d56aa9bf4150d6fefbf464ad84a2dd3f6b22fe3da955814.png"
+  },
+  {
+    "skillId": "3913",
+    "hero": "寻香行",
+    "skillName": "菩提愿",
+    "screenshot": "ssr寻香行.png",
+    "indexHash": "1c014bf6fc3c8e4efa7986c66740d211",
+    "package": "icon2.wpk",
+    "sha256": "02f9a5191cd6f3c5c83043587772e7e60a1090a76524fe12264a9bdce795c390",
+    "local": "/assets/skills/game-02f9a5191cd6f3c5c83043587772e7e60a1090a76524fe12264a9bdce795c390.png"
+  }
+]

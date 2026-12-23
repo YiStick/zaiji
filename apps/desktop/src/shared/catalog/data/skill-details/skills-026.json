@@ -1,0 +1,148 @@
+[
+  {
+    "heroId": "214",
+    "awakened": true,
+    "id": "2142",
+    "name": "盗窃",
+    "type": "被动",
+    "icon": "/assets/skills/capture-e1a41f5a6953610f8504b3d61da48d77d279b94ea0b53713bdd76ff9ed100d6c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:9:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:9:1"
+        ],
+        "upgrade": "触发概率增至15%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:9:1"
+        ],
+        "upgrade": "触发概率增至20%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:9:1"
+        ],
+        "upgrade": "触发概率增至25%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:9:1"
+        ],
+        "upgrade": "触发概率增至30%"
+      }
+    ],
+    "effects": {
+      "tips:9:1": {
+        "description": "当友方使用普攻攻击敌方目标时，一起使用普攻攻击同个敌方目标。",
+        "name": "协战",
+        "references": []
+      }
+    },
+    "baseDescription": "10%概率协战。"
+  },
+  {
+    "heroId": "214",
+    "awakened": true,
+    "id": "2143",
+    "name": "饥不择食",
+    "type": "主动",
+    "icon": "/assets/skills/capture-317c2fbed807d499dd65235ba1cf0d0e4431e796524f3dd0a4b17552bd0f9b29.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:2143:1",
+          "buff:2141:1",
+          "tips:20:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:2143:1",
+          "buff:2141:1",
+          "tips:20:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:2143:1",
+          "buff:2141:1",
+          "tips:20:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:2143:1",
+          "buff:2141:1",
+          "tips:20:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:2143:1",
+          "buff:2141:1",
+          "tips:20:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:2143:1": {
+        "description": "无法动作，不可被选中，行动条位置被锁定，被动技能及配戴御魂效果失效，免疫伤害、治疗、增益及减益效果。",
+        "name": "吞食",
+        "references": []
+      },
+      "buff:2141:1": {
+        "description": "提升『饥不择食』吞食概率。",
+        "name": "馒头",
+        "references": []
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      }
+    },
+    "baseDescription": "对敌方目标造成攻击100%伤害，有30%基础概率将其吞食并在1回合后吐出，此期间被攻击时有15%概率提早吐出。吐出时，使该敌方失去所有增益状态。\n每层馒头可以提升吞食概率30%，未成功吞食时获得1层馒头。\n若击败敌方，则恢复所有生命。"
+  }
+]

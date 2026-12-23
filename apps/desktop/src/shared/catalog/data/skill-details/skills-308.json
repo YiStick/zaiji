@@ -1,0 +1,146 @@
+[
+  {
+    "heroId": "363",
+    "awakened": false,
+    "id": "3631",
+    "name": "天诛",
+    "type": "普攻",
+    "icon": "/assets/skills/game-9d0c267183f7ea349771dc372d4ca86df6e3319094c0463eb05ff7efb4cb00ba.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "燃尽圣莲攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "363",
+    "awakened": false,
+    "id": "3632",
+    "name": "无垢莲华",
+    "type": "主动",
+    "icon": "/assets/skills/game-dbd7d51b48b13734a04e5d44418162189fd509fc59502614a3a4c8d2f574ac6c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "skill:3634:1",
+          "tips:2:1",
+          "buff:3632:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "skill:3634:2",
+          "tips:2:1",
+          "buff:3632:1",
+          "skill:3634:1"
+        ],
+        "upgrade": "被施加金莲的敌方回合中降低80%初始攻击"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "skill:3634:3",
+          "tips:2:1",
+          "buff:3632:1",
+          "skill:3634:1"
+        ],
+        "upgrade": "若『王之盛宴』幻境未开启，回合结束时提升自身50%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "skill:3634:4",
+          "tips:2:1",
+          "buff:3632:1",
+          "skill:3634:1"
+        ],
+        "upgrade": "被施加金莲的敌方回合中若进行普攻，友方获得1点鬼火"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:17:1",
+          "skill:3634:5",
+          "tips:2:1",
+          "buff:3632:1",
+          "skill:3634:1"
+        ],
+        "upgrade": "金莲持续时间增加至2回合；对怪物施加时，使额外伤害增加帝释天攻击70%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:3632:1": {
+        "description": "回合受帝释天操控；金莲可为帝释天抵挡被单次技能施加的控制效果，之后存在时间减少1回合；金莲在帝释天受到致命伤害时移除，抵挡伤害并使其恢复至最大生命值5%。对怪物施加会使其受到伤害时，额外受到1次该伤害40%的真实伤害，不触发帝释天御魂效果，持续至战斗结束。帝释天最多对1名敌人施加金莲，且自身不会受此效果影响。",
+        "name": "金莲",
+        "references": []
+      },
+      "official-skill:0:3634": {
+        "name": "王之盛宴",
+        "description": "世界，将由我来制裁！\n幻境中，每有1名敌方式神或阴阳师，全体友方速度降低3%；敌方回合开始时，行动条最前端友方提升30%行动条。\n幻境在帝释天死亡后关闭。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果。\n回合开始时，若自身未处于无法动作，开启『王之盛宴』幻境。\n【施放】以100%基础概率对敌方目标施加金莲，持续1回合。"
+  }
+]

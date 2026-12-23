@@ -1,0 +1,98 @@
+[
+  {
+    "skillId": "6021",
+    "hero": "天火命铃彦姬",
+    "indexHash": "203be5522fcf280cefc728ff1f6433ab",
+    "package": "icon2.wpk",
+    "sha256": "051c72f8e796a24930ec9b20ecc1173903825ca8e41881df8adf3231218a2480",
+    "local": "/assets/skills/game-051c72f8e796a24930ec9b20ecc1173903825ca8e41881df8adf3231218a2480.png"
+  },
+  {
+    "skillId": "6022",
+    "hero": "天火命铃彦姬",
+    "indexHash": "fed5d99860923231609ff4f09fc77a75",
+    "package": "icon2.wpk",
+    "sha256": "954581749ac9096318f652b4c22a7f9a50e5febe26949fd554d6803d4cc5949e",
+    "local": "/assets/skills/game-954581749ac9096318f652b4c22a7f9a50e5febe26949fd554d6803d4cc5949e.png"
+  },
+  {
+    "skillId": "6023",
+    "hero": "天火命铃彦姬",
+    "indexHash": "fdb0e5a0eba16bf8549f031f30e8276b",
+    "package": "icon2.wpk",
+    "sha256": "e74b95531afc3cb5ef421dee7400d9f4188a93dfdddbac140859ba040444f310",
+    "local": "/assets/skills/game-e74b95531afc3cb5ef421dee7400d9f4188a93dfdddbac140859ba040444f310.png"
+  },
+  {
+    "skillId": "5991",
+    "hero": "蚀月吸血姬",
+    "indexHash": "9ec14132fdb7642c7f9cb9ab272f9ded",
+    "package": "icon2.wpk",
+    "sha256": "c5cadc76f1926daae6606c74e505b34aab8d7821535bbc5f20b828682a3c56d9",
+    "local": "/assets/skills/game-c5cadc76f1926daae6606c74e505b34aab8d7821535bbc5f20b828682a3c56d9.png"
+  },
+  {
+    "skillId": "5992",
+    "hero": "蚀月吸血姬",
+    "indexHash": "edddb30317c3fef3933d411ee36afcd7",
+    "package": "icon2.wpk",
+    "sha256": "0f417de63bb9b88f7933b8694e42025457b373634226ad561e0a112dce0a89ae",
+    "local": "/assets/skills/game-0f417de63bb9b88f7933b8694e42025457b373634226ad561e0a112dce0a89ae.png"
+  },
+  {
+    "skillId": "5993",
+    "hero": "蚀月吸血姬",
+    "indexHash": "4c305a0fc70a2809a5944baca3002d8a",
+    "package": "icon2.wpk",
+    "sha256": "6994876e68a4d52014dd3e066868fe50b0433ef23be52f4f935ee941d1d87464",
+    "local": "/assets/skills/game-6994876e68a4d52014dd3e066868fe50b0433ef23be52f4f935ee941d1d87464.png"
+  },
+  {
+    "skillId": "5981",
+    "hero": "灼华桃花妖",
+    "indexHash": "f7d03fe749cd195bdec7c6484709cb9c",
+    "package": "icon2.wpk",
+    "sha256": "a6bfadf8eeaf1ad7ade7b5117f472ab9ff5094425602b91f20812f0441caa2d5",
+    "local": "/assets/skills/game-a6bfadf8eeaf1ad7ade7b5117f472ab9ff5094425602b91f20812f0441caa2d5.png"
+  },
+  {
+    "skillId": "5982",
+    "hero": "灼华桃花妖",
+    "indexHash": "af230f0c3b119d7fc78269a6493b36f0",
+    "package": "icon2.wpk",
+    "sha256": "f25cf3a38348f5e6920b35363ed6f0408902e1561039be3cb7d66e7a8626a06b",
+    "local": "/assets/skills/game-f25cf3a38348f5e6920b35363ed6f0408902e1561039be3cb7d66e7a8626a06b.png"
+  },
+  {
+    "skillId": "5983",
+    "hero": "灼华桃花妖",
+    "indexHash": "325f289528e14f6442e6d08e194ac6a4",
+    "package": "icon2.wpk",
+    "sha256": "0da0029ac8e53118eb54acefe8e4880d4a08f5d2542413fed877c5cf1e012331",
+    "local": "/assets/skills/game-0da0029ac8e53118eb54acefe8e4880d4a08f5d2542413fed877c5cf1e012331.png"
+  },
+  {
+    "skillId": "5951",
+    "hero": "梦山白藏主",
+    "indexHash": "de186f07e65527f6cf2c9591880fe46e",
+    "package": "icon2.wpk",
+    "sha256": "ddb07423909a28d39818ad7affcb0150ad5abcf96f43f88ecc2db8bd64555ec3",
+    "local": "/assets/skills/game-ddb07423909a28d39818ad7affcb0150ad5abcf96f43f88ecc2db8bd64555ec3.png"
+  },
+  {
+    "skillId": "5952",
+    "hero": "梦山白藏主",
+    "indexHash": "e231ed05044c43933ed36a095eb43821",
+    "package": "icon2.wpk",
+    "sha256": "9a2ecdb8dcea2f902f2ffd772c2c5cc324848980abfa6d1824e38c97ed9aa92c",
+    "local": "/assets/skills/game-9a2ecdb8dcea2f902f2ffd772c2c5cc324848980abfa6d1824e38c97ed9aa92c.png"
+  },
+  {
+    "skillId": "5953",
+    "hero": "梦山白藏主",
+    "indexHash": "0d1e36a48a158e73be023ca9e3fc09f1",
+    "package": "icon2.wpk",
+    "sha256": "3158496770f287349e45fb2991755f1cf04b11df08e2cdcfb434a63d79e11feb",
+    "local": "/assets/skills/game-3158496770f287349e45fb2991755f1cf04b11df08e2cdcfb434a63d79e11feb.png"
+  }
+]

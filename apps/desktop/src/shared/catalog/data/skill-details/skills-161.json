@@ -1,0 +1,158 @@
+[
+  {
+    "heroId": "292",
+    "awakened": false,
+    "id": "2921",
+    "name": "雪走",
+    "type": "普攻",
+    "icon": "/assets/skills/game-a40013811026c1725dbf7a153500c636b8ae5f5e78291d5ca3666a4a904b6ea5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至84%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至88%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至92%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至100%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "从胸前刀镡处拔出名刀『雪走』，挥出强力砍击攻击敌方目标，造成攻击80%伤害。"
+  },
+  {
+    "heroId": "292",
+    "awakened": false,
+    "id": "2922",
+    "name": "霜天之织",
+    "type": "被动",
+    "icon": "/assets/skills/game-93360f1b51247cf0a37f2078170b3c0783e2391b4c37c1b7af979c113b070051.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:12:1",
+          "tips:2:1",
+          "tips:101:1",
+          "tips:112:1",
+          "buff:2923:1",
+          "tips:5671:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:12:1": {
+        "description": "伤害类型的一种，不会暴击，不触发御魂「薙魂」。由某些式神的技能转化出现，例如式神椒图的『涓流』技能。",
+        "name": "传导伤害",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:101:1": {
+        "description": "无法动作。",
+        "name": "冰冻",
+        "references": []
+      },
+      "tips:112:1": {
+        "description": "无法动作、速度降低20点。",
+        "name": "深度冰冻",
+        "references": []
+      },
+      "buff:2923:1": {
+        "description": "降低40%初始速度。",
+        "name": "冰痕",
+        "references": []
+      },
+      "tips:5671:1": {
+        "description": "冰冻、深度冰冻、霜冻与冰眠。",
+        "name": "冰冻类效果",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击或造成传导伤害时，有25%基础概率附加冰冻1回合，再次攻击冰冻目标时，转为深度冰冻，并对敌方附加冰痕，持续2回合；对冰冻类效果的敌方造成伤害时，伤害提升至300%。对敌方造成冰冻类效果时，获得不可驱散护盾，能吸收雪童子150%初始攻击的伤害，持续2回合。"
+  },
+  {
+    "heroId": "292",
+    "awakened": false,
+    "id": "2923",
+    "name": "胧月雪华斩",
+    "type": "主动",
+    "icon": "/assets/skills/game-124b1999a0ca28ed42af0e36a0cda1ba7824cdb5d066693724eb3527406b2ef1.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:5671:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:5671:1"
+        ],
+        "upgrade": "伤害增加至145%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:5671:1"
+        ],
+        "upgrade": "伤害增加至150%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:5671:1"
+        ],
+        "upgrade": "伤害增加至155%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:5671:1"
+        ],
+        "upgrade": "伤害增加至160%"
+      }
+    ],
+    "effects": {
+      "tips:5671:1": {
+        "description": "冰冻、深度冰冻、霜冻与冰眠。",
+        "name": "冰冻类效果",
+        "references": []
+      }
+    },
+    "baseDescription": "使用名刀『雪走』攻击敌方目标3次，每次造成攻击140%伤害，并使效果命中提升200%直到回合结束。造成冰冻类效果效果后，返还1点鬼火。"
+  }
+]

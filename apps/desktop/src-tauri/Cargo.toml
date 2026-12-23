@@ -1,0 +1,91 @@
+[package]
+name = "zaiji-desktop"
+version = "0.1.0"
+description = "崽记桌面客户端"
+authors = ["Zaiji Contributors"]
+license = "MIT"
+repository = "https://github.com/YiStick/zaiji"
+homepage = "https://github.com/YiStick/zaiji"
+edition = "2024"
+default-run = "zaiji-desktop"
+
+# 权限探针仅在显式启用诊断功能时构建，不随用户测试安装包分发。
+[features]
+diagnostics = []
+
+[[bin]]
+name = "access_probe"
+path = "src/diagnostics/access_probe.rs"
+required-features = ["diagnostics"]
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# Windows 客户端由同包的可执行文件链接，Rust 库也供单元测试复用。
+name = "zaiji_desktop_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# 纯 Rust 多开核心子包（零 Tauri 依赖），负责窗口布局、启动编排、音频与账号进程托管。
+zaiji-multi-launch = { path = "../../../crates/multi-launch" }
+tauri = { version = "2", features = ["tray-icon"] }
+# 单实例按应用标识识别，测试版与正式版共用同一个崽记窗口。
+tauri-plugin-single-instance = { version = "2.5.5", default-features = false }
+tauri-plugin-opener = "2"
+tauri-plugin-window-state = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 运行副本以 DLL 内容标识，组件内容变化时使用独立文件。
+sha2 = "0.10"
+# 应用增量更新 Ed25519 签名校验、Base64 解码、SemVer 比较与 zlib 差分流解压。
+ed25519-dalek = { version = "2", default-features = false, features = ["fast"] }
+base64 = "0.23"
+flate2 = "1"
+semver = "1"
+# 从网易公开资料接口获取式神名单，使用系统 TLS 证书与代理设置。
+reqwest = { version = "0.13.5", default-features = false, features = ["native-tls", "system-proxy"] }
+# 仅启用 deflate 解压，用于安全解包按需下载的桌崽 3D 模型 zip 包与诊断导出包。
+zip = { version = "2", default-features = false, features = ["deflate"] }
+# 仅保留桌面壳（进程检测、权限探针、桌宠指针/拖拽与读取器运行时）直接调用的 Win32 特性。
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+tauri-plugin-dialog = "2.8.4"
+
+[dev-dependencies]
+# 单元测试中创建 Windows 目录联接点，用于校验自定义协议的重解析点逃逸防护。
+junction = "2.1.0"
+
+# 开发态提速优化（仅影响 dev/test，不改变 release 产物配置）。
+[profile.dev]
+# 仅生成行号表调试信息：保留完整源码路径与精确行号堆栈，显著减小 PDB 体积与 MSVC 增量链接耗时。
+debug = "line-tables-only"
+
+# 第三方依赖一次性中度优化缓存，显著提升开发态 zip/sha2/reqwest/tauri 解压与协议响应速度。
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# 发布模式体积与裁剪优化（仅影响 release 构建，不拖慢 dev/test）：https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+# 合并为单个代码生成单元，最大化跨模块内联与死代码消除。
+codegen-units = 1
+# 启用完整 LTO，实现跨 crate（含 zaiji-multi-launch 与依赖库）最彻底的 Tree Shaking；测试包 FastCompile 可按环境变量临时覆盖。
+lto = true
+# Tauri 桌面壳以 IPC/窗口/IO 编排为主，使用体积优先优化（"s"）显著缩减安装包体积。
+opt-level = "s"
+# 发布二进制包关闭栈展开表，进一步压缩体积并减少异常处理开销（cargo test 使用独立 test profile 不受影响）。
+panic = "abort"
+# 剥离发布产物中的调试符号（等价于 strip = "symbols"），显著缩小桌面端可执行文件体积。
+strip = true

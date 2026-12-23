@@ -1,0 +1,146 @@
+/* 版本 B 完整口径说明弹窗内部排版，复用 DetailDialog 主题壳层。 */
+@layer features {
+  .dr-guide-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-4);
+  }
+
+  .dr-guide-lead {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--z-border-default);
+    border-left: 3px solid var(--z-brand-primary);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    line-height: var(--leading-body);
+  }
+
+  .dr-guide-section h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    margin: 0 0 6px;
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-body);
+    font-weight: 700;
+  }
+
+  .dr-guide-section-num {
+    color: var(--z-brand-primary);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dr-guide-section p {
+    margin: 0 0 6px;
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    line-height: 1.65;
+  }
+
+  .dr-guide-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .dr-guide-sources {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: var(--z-space-1);
+    padding-top: var(--z-space-4);
+    border-top: 1px solid var(--z-border-default);
+  }
+
+  .dr-guide-sources-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .dr-guide-sources-head h3 {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+    font-weight: 700;
+  }
+
+  .dr-source-video-card {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 10px;
+    background: var(--z-bg-surface);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.14s ease,
+      background-color 0.14s ease;
+  }
+
+  .dr-source-video-card:hover {
+    border-color: var(--z-brand-primary);
+    background: var(--z-bg-recessed);
+  }
+
+  .dr-source-video-title {
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-control);
+    font-weight: 700;
+  }
+
+  .dr-source-video-meta {
+    margin-top: 4px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dr-extra-videos {
+    padding: 8px 12px;
+    border: 1px dashed var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .dr-extra-videos summary {
+    color: var(--z-text-1);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .dr-extra-videos-list {
+    display: grid;
+    gap: 5px;
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+
+  .dr-extra-videos-list a {
+    color: var(--z-brand-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .dr-extra-videos-list a:hover {
+    text-decoration: underline;
+  }
+
+  .dr-guide-disclaimer {
+    margin: 2px 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: 1.55;
+  }
+
+  .dr-guide-dialog :where(.dr-source-video-card, .dr-extra-videos a):focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

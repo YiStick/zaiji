@@ -1,0 +1,167 @@
+[
+  {
+    "heroId": "201",
+    "awakened": true,
+    "id": "2012",
+    "name": "冰甲术",
+    "type": "被动",
+    "icon": "/assets/skills/capture-62dc579f3520918d9442e2b968d12f95d5460677d55d1a78a25666f218a3c9eb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2012:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2012:1",
+          "tips:15:1"
+        ],
+        "upgrade": "冰甲盾吸收量增至9%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2012:1",
+          "tips:15:1",
+          "tips:2:1"
+        ],
+        "upgrade": "被攻击时，冰甲盾有25%基础概率使攻击方减速10点，持续2回合"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2012:1",
+          "tips:15:1"
+        ],
+        "upgrade": "冰甲盾吸收量增至12%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2012:1",
+          "tips:15:1",
+          "tips:2:1"
+        ],
+        "upgrade": "减速基础概率增至50%"
+      }
+    ],
+    "effects": {
+      "buff:2012:1": {
+        "description": "雪女提供的特殊护盾，带有冰甲盾的角色对冰冻及深度冰冻单位造成伤害时，攻击提升初始攻击的40%。",
+        "name": "冰甲盾",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      }
+    },
+    "baseDescription": "回合结束时，自身和暴击伤害最高的2位友方同时获得冰甲盾，能吸收6%生命上限的伤害，维持1回合。"
+  },
+  {
+    "heroId": "202",
+    "awakened": true,
+    "id": "2021",
+    "name": "尾袭",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-01fab23c146b1b67e03fdd56580be0bfc1e30e01f99472f9498091dd46646b80.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "有20%概率提升自身10点速度，持续1回合"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "加速概率增至30%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%，提升速度效果增至20点"
+      },
+      {
+        "level": 6,
+        "cost": 0,
+        "references": [],
+        "upgrade": "加速持续回合数增至2"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "带着微笑妩媚地接近，再以迅雷不及掩耳之势用尾巴扇刮敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "202",
+    "awakened": true,
+    "id": "2022",
+    "name": "诱惑",
+    "type": "被动",
+    "icon": "/assets/skills/capture-94883fd4c058e5018e7f3d6fb015721f2d8f87f0d113e479f49f1c10629aa950.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "吸血效果增至25%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "概率增至100%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "吸血效果增至40%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "当前生命值等于当前最大生命值时，造成伤害增加15%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "造成伤害时，有50%概率附带20%吸血。"
+  }
+]

@@ -1,0 +1,175 @@
+[
+  {
+    "heroId": "313",
+    "awakened": true,
+    "id": "3131",
+    "name": "风之伤",
+    "type": "普攻",
+    "icon": "/assets/skills/game-4b929fcb4a3a0a53e320708379cf0270adfc4641b6b7c15689399f20bac773c6.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3131:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3131:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3131:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3131:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3131:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "buff:3131:1": {
+        "description": "每层提升10点速度、5%伤害。",
+        "name": "风劲",
+        "references": []
+      }
+    },
+    "baseDescription": "挥动铁碎牙打出蕴含风之力的强力一击攻击敌方目标，造成攻击100%伤害，并使自身有10%概率获得1层风劲，上限5层。\n回合结束后，获得1层风劲。"
+  },
+  {
+    "heroId": "313",
+    "awakened": true,
+    "id": "3132",
+    "name": "爆流破",
+    "type": "被动",
+    "icon": "/assets/skills/game-0356c12751bc434576bce4d2d8bcead0c9230222921b5111c67d60ca5a62cb2d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:27:1",
+          "buff:3131:1",
+          "skill:3133:1",
+          "skill:3136:1",
+          "skill:3136:2",
+          "skill:3136:3",
+          "skill:3136:4"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      },
+      "buff:3131:1": {
+        "description": "每层提升10点速度、5%伤害。",
+        "name": "风劲",
+        "references": []
+      },
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "official-skill:0:3136": {
+        "name": "血红铁碎牙",
+        "description": "造成伤害时，无视护盾。",
+        "upgrades": {}
+      },
+      "official-skill:1:3136": {
+        "name": "金刚铁碎牙",
+        "description": "继承『血红铁碎牙』所有效果。\n造成伤害时，无视40%防御。",
+        "upgrades": {}
+      },
+      "official-skill:2:3136": {
+        "name": "龙鳞铁碎牙",
+        "description": "继承『金刚铁碎牙』所有效果。\n攻击前，驱散目标1个增益状态，若成功驱散，则使自身提升10%暴击伤害，上限70%，持续1回合。",
+        "upgrades": {}
+      },
+      "official-skill:3:3136": {
+        "name": "漆黑铁碎牙",
+        "description": "继承『龙鳞铁碎牙』所有效果。\n造成伤害时，伤害的50%将降低目标生命上限，最多将目标生命上限降至原来的20%。且反击时不再消耗风劲（每层提升伤害效果保留）。",
+        "upgrades": {}
+      },
+      "skill:3133:1": {
+        "description": "使出全力挥舞铁碎牙释放多重刀气，攻击7次，每次对随机敌方目标造成攻击40%伤害，并有80%的概率额外攻击一个随机敌方目标。",
+        "name": "铁碎牙",
+        "references": [],
+        "upgrades": {
+          "2": "伤害增加至42%",
+          "3": "伤害增加至44%",
+          "4": "伤害增加至46%",
+          "5": "伤害增加至50%"
+        }
+      }
+    },
+    "baseDescription": "当敌方消耗鬼火后，若自身处于可行动状态，有10%概率（每层风劲额外提升16%）对其进行反击，造成攻击176%伤害并消耗所有风劲层数，每层额外提升该次伤害10%。\n每次触发后，都将使『铁碎牙』得到进化，依序为『血红铁碎牙』、『金刚铁碎牙』、『龙鳞铁碎牙』、『漆黑铁碎牙』。"
+  },
+  {
+    "heroId": "313",
+    "awakened": true,
+    "id": "3133",
+    "name": "铁碎牙",
+    "type": "主动",
+    "icon": "/assets/skills/capture-625b6d5055422d2c5e4c86c8be4989a771ed2774bc87b5514c06e928467930e9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至42%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至44%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至46%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至50%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使出全力挥舞铁碎牙释放多重刀气，攻击7次，每次对随机敌方目标造成攻击40%伤害，并有80%的概率额外攻击一个随机敌方目标。"
+  }
+]

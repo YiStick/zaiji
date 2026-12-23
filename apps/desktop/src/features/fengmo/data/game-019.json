@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-182",
+    "question": "以下结界卡中，可以获得体力的是？",
+    "answer": "斗鱼",
+    "options": [
+      "斗鱼",
+      "伞室内",
+      "太鼓",
+      "太阴符咒"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-183",
+    "question": "以下结界卡中，可以获得金币的是？",
+    "answer": "伞室内",
+    "options": [
+      "伞室内",
+      "太鼓",
+      "斗鱼",
+      "太阴符咒"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-184",
+    "question": "以下结界卡中，可以获得勾玉的是？",
+    "answer": "太鼓",
+    "options": [
+      "太鼓",
+      "斗鱼",
+      "伞室内",
+      "太阴符咒"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-185",
+    "question": "以下式神中，稀有度最高的是？",
+    "answer": "雪女",
+    "options": [
+      "雪女",
+      "座敷童子",
+      "三尾狐",
+      "灯笼鬼"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-186",
+    "question": "在座敷童子剧情中，座敷童子为了谁而抓走小妖怪？",
+    "answer": "母亲",
+    "options": [
+      "母亲",
+      "父亲",
+      "哥哥",
+      "弟弟"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-187",
+    "question": "升级经验酒壶需要消耗的道具是？",
+    "answer": "勋章",
+    "options": [
+      "勋章",
+      "勾玉",
+      "神秘的符咒",
+      "招福达摩"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-188",
+    "question": "以下式神中，手持巨大妖刀的是谁？",
+    "answer": "妖刀姬",
+    "options": [
+      "妖刀姬",
+      "青行灯",
+      "酒吞童子",
+      "荒川之主"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-189",
+    "question": "以下式神中，谁的梦想是统治世界？",
+    "answer": "金鱼姬",
+    "options": [
+      "金鱼姬",
+      "日和坊",
+      "白狼",
+      "以津真天"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-190",
+    "question": "酒吞童子钟情于谁？",
+    "answer": "鬼女红叶",
+    "options": [
+      "鬼女红叶",
+      "凤凰火",
+      "吸血姬",
+      "白狼"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-191",
+    "question": "孟婆的好朋友是谁？",
+    "answer": "山兔",
+    "options": [
+      "山兔",
+      "蝴蝶精",
+      "萤草",
+      "花鸟卷"
+    ],
+    "correctIndex": 0
+  }
+]

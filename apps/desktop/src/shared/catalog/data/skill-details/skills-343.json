@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "378",
+    "awakened": true,
+    "id": "3781",
+    "name": "化生戟",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-96916ee737fdaaab4015e9cba9c360732447c73fa989be381f95a19c1e71f1f6.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3782:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3782:1"
+        ],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3782:1"
+        ],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3782:1"
+        ],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3782:1"
+        ],
+        "upgrade": "伤害提升至125%"
+      }
+    ],
+    "effects": {
+      "buff:3782:1": {
+        "description": "敌方获得行动条增加效果时，若迦楼罗未处于无法动作状态，对其普攻1次。当「惜羽」触发的迦楼罗普攻对单个敌方目标未造成伤害或使护盾量减少累计达到10次时，该「惜羽」被直接移除。",
+        "name": "惜羽",
+        "references": []
+      }
+    },
+    "baseDescription": "猛然挥动长枪对敌方目标造成攻击100%伤害，并消耗敌方目标携带的惜羽。"
+  },
+  {
+    "heroId": "378",
+    "awakened": true,
+    "id": "3782",
+    "name": "天衣妙翅",
+    "type": "被动",
+    "icon": "/assets/skills/capture-76d25f440549baab9378cd2a83a5510df8a39af92433bd4a7097caff96a48923.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "tips:11:1",
+          "buff:3782:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "tips:11:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "触发概率提升至8%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "tips:11:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "触发概率提升至9%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "tips:11:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "触发概率提升至10%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "tips:11:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "若未受到控制效果且连续5次不触发，则无消耗施放「龙息炽羽」"
+      }
+    ],
+    "effects": {
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3782:1": {
+        "description": "敌方获得行动条增加效果时，若迦楼罗未处于无法动作状态，对其普攻1次。当「惜羽」触发的迦楼罗普攻对单个敌方目标未造成伤害或使护盾量减少累计达到10次时，该「惜羽」被直接移除。",
+        "name": "惜羽",
+        "references": []
+      }
+    },
+    "baseDescription": "使用技能或普攻时，额外对护盾造成20%伤害。\n（唯一效果）敌方回合结束后，有7%的概率为敌方全体施加惜羽且必定命中。\n每次消耗惜羽时，为生命最低的友方目标恢复迦楼罗生命上限10%的生命。"
+  }
+]

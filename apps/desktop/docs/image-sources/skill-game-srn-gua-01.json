@@ -1,0 +1,92 @@
+[
+  {
+    "skillId": "5711",
+    "hero": "湍津姬",
+    "skillName": "帆流",
+    "screenshot": "evidence/skill-sr.png",
+    "indexHash": "19cbcb9c2d7c4130f98b6b64114720b4",
+    "package": "icon2.wpk",
+    "sha256": "be9fdbcf2d04a84d96910db6b7005731927f2e25892c8841c0e90f7df170cbaa",
+    "local": "/assets/skills/game-be9fdbcf2d04a84d96910db6b7005731927f2e25892c8841c0e90f7df170cbaa.png"
+  },
+  {
+    "skillId": "5712",
+    "hero": "湍津姬",
+    "skillName": "暗鲨",
+    "screenshot": "evidence/skill-sr.png",
+    "indexHash": "0f7fbec735c313852ed0b8b3998774aa",
+    "package": "icon2.wpk",
+    "sha256": "3f98e7206153d45f0aebf8d90db418654cee04b0e6712b794e8c0139ca1e78cd",
+    "local": "/assets/skills/game-3f98e7206153d45f0aebf8d90db418654cee04b0e6712b794e8c0139ca1e78cd.png"
+  },
+  {
+    "skillId": "5713",
+    "hero": "湍津姬",
+    "skillName": "猛鲨起浪",
+    "screenshot": "evidence/skill-sr.png",
+    "indexHash": "8d5978669ac5f7b10da74bbc7b6c7cd9",
+    "package": "icon2.wpk",
+    "sha256": "44e11745b3d71385fa6e0f1b29c137619f39884314467d928509754f6da262b3",
+    "local": "/assets/skills/game-44e11745b3d71385fa6e0f1b29c137619f39884314467d928509754f6da262b3.png"
+  },
+  {
+    "skillId": "3751",
+    "hero": "影鳄",
+    "skillName": "影袭",
+    "screenshot": "evidence/skill-r.png",
+    "indexHash": "eab4e551724b9e6e69fdf508bc2bdd85",
+    "package": "icon2.wpk",
+    "sha256": "e78e9ac95bd686223dc2dab69ff5df0c316b47e7e6683c6cb0fd5ce67742f4e0",
+    "local": "/assets/skills/game-e78e9ac95bd686223dc2dab69ff5df0c316b47e7e6683c6cb0fd5ce67742f4e0.png"
+  },
+  {
+    "skillId": "3752",
+    "hero": "影鳄",
+    "skillName": "影壳",
+    "screenshot": "evidence/skill-r.png",
+    "indexHash": "9de05686fc8f0d245d2c3e678eaf636d",
+    "package": "icon2.wpk",
+    "sha256": "06f447260e07bb2f9fd344152284d15ba9158df6c335cb5a195d575dd4032b4a",
+    "local": "/assets/skills/game-06f447260e07bb2f9fd344152284d15ba9158df6c335cb5a195d575dd4032b4a.png"
+  },
+  {
+    "skillId": "3753",
+    "hero": "影鳄",
+    "skillName": "幕影盖地",
+    "screenshot": "evidence/skill-r.png",
+    "indexHash": "1bf1b5f3024eac40703dbb520aa219ef",
+    "package": "icon2.wpk",
+    "sha256": "ac924fbcc2f338c771c0b83fa1761513191aacc645602d25efc5dedcfa22235f",
+    "local": "/assets/skills/game-ac924fbcc2f338c771c0b83fa1761513191aacc645602d25efc5dedcfa22235f.png"
+  },
+  {
+    "skillId": "4331",
+    "hero": "生剥鬼",
+    "skillName": "扫堂桶",
+    "screenshot": "evidence/skill-n.png",
+    "indexHash": "f473f0f46c768a4443bcb7720abe9bde",
+    "package": "icon2.wpk",
+    "sha256": "a7e3029f79d8aee7dd078aa0fab28dd8a3c4fa06952134bd566ab4336b1d7b66",
+    "local": "/assets/skills/game-a7e3029f79d8aee7dd078aa0fab28dd8a3c4fa06952134bd566ab4336b1d7b66.png"
+  },
+  {
+    "skillId": "4301",
+    "hero": "御馔津呱",
+    "skillName": "呱·一矢",
+    "screenshot": "evidence/skill-gua.png",
+    "indexHash": "0fc7e6b625e3bc3a15c8ca6e094fb9f3",
+    "package": "icon2.wpk",
+    "sha256": "edfb8322a301aca72970b72f7c015c32b5755174d049e3a8e95730e341b5807e",
+    "local": "/assets/skills/game-edfb8322a301aca72970b72f7c015c32b5755174d049e3a8e95730e341b5807e.png"
+  },
+  {
+    "skillId": "4302",
+    "hero": "御馔津呱",
+    "skillName": "呱·燃爆破魔箭",
+    "screenshot": "evidence/skill-gua.png",
+    "indexHash": "f68412260eff066c1f0aa90427bfba13",
+    "package": "icon2.wpk",
+    "sha256": "a9d989f93d1bac57b5c19506cf0b81beb37874994ba199cf4aa7bc8ce56290ec",
+    "local": "/assets/skills/game-a9d989f93d1bac57b5c19506cf0b81beb37874994ba199cf4aa7bc8ce56290ec.png"
+  }
+]

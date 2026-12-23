@@ -1,0 +1,61 @@
+/* 寄养累计采用浅色字段组，数字不与账号余额混用，未读取保持独立文字状态。 */
+@layer features {
+  .wb-foster-resources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+  .wb-foster-resources > div {
+    min-width: 0;
+    padding: var(--z-space-5);
+  }
+  .wb-foster-resources > div + div {
+    border-left: 1px solid var(--z-border-default);
+  }
+  .wb-foster-resources dt {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    color: var(--z-text-2);
+    font-size: var(--z-type-body);
+  }
+  .wb-foster-resources img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+  .wb-foster-resources dd {
+    margin: var(--z-space-2) 0 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-page);
+    font-weight: 700;
+    line-height: var(--leading-heading);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .wb-foster-resources dd.is-unread {
+    color: var(--z-text-2);
+    font-size: var(--z-type-card);
+    font-weight: 400;
+  }
+  .wb-foster-empty {
+    margin: var(--z-space-3) 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .wb-foster-empty[role='alert'] {
+    color: var(--z-danger-fg);
+  }
+  @container page (max-width: 360px) {
+    .wb-foster-resources {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .wb-foster-resources > div + div {
+      border-left: 0;
+      border-top: 1px solid var(--z-border-default);
+    }
+  }
+}

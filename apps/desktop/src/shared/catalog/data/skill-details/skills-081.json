@@ -1,0 +1,166 @@
+[
+  {
+    "heroId": "250",
+    "awakened": false,
+    "id": "2503",
+    "name": "岭上开花",
+    "type": "主动",
+    "icon": "/assets/skills/capture-585dd23487c5503ec80a86d7e205f42d357f4da694f310f859f10bb41eddd988.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 1,
+        "references": [],
+        "upgrade": "伤害增加至52%"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [],
+        "upgrade": "伤害增加至54%"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [],
+        "upgrade": "伤害增加至57%"
+      },
+      {
+        "level": 5,
+        "cost": 1,
+        "references": [],
+        "upgrade": "伤害增加至59%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "对敌方目标投出骰子，根据骰子点数来决定攻击次数，每次造成攻击49%伤害。"
+  },
+  {
+    "heroId": "250",
+    "awakened": true,
+    "id": "2501",
+    "name": "出千",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-bff6cae3ef7a673f5dbdc4693bd5a1a83e06f929dd9b34d9b50a0f88bbac3680.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "突然变出麻将砸向敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "250",
+    "awakened": true,
+    "id": "2503",
+    "name": "岭上开花",
+    "type": "主动",
+    "icon": "/assets/skills/capture-585dd23487c5503ec80a86d7e205f42d357f4da694f310f859f10bb41eddd988.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 1,
+        "references": [],
+        "upgrade": "伤害增加至52%"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [],
+        "upgrade": "伤害增加至54%"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [],
+        "upgrade": "伤害增加至57%"
+      },
+      {
+        "level": 5,
+        "cost": 1,
+        "references": [],
+        "upgrade": "伤害增加至59%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "对敌方目标投出骰子，根据骰子点数来决定攻击次数，每次造成攻击49%伤害。"
+  },
+  {
+    "heroId": "250",
+    "awakened": true,
+    "id": "2502",
+    "name": "转运",
+    "type": "被动",
+    "icon": "/assets/skills/capture-e56b6118b1733aceab73e4ca66b14e6951a6536b30e17a0628deb1b7692dce24.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:2503:1",
+          "tips:20:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "skill:2503:1": {
+        "description": "对敌方目标投出骰子，根据骰子点数来决定攻击次数，每次造成攻击49%伤害。",
+        "name": "岭上开花",
+        "references": [],
+        "upgrades": {
+          "2": "伤害增加至52%",
+          "3": "伤害增加至54%",
+          "4": "伤害增加至57%",
+          "5": "伤害增加至59%"
+        }
+      }
+    },
+    "baseDescription": "阵亡时，对每个敌方免消耗施放1次『岭上开花』，若有至少两个骰子同点，则立即复活，并使自身恢复等同生命上限10%x最小同点数。\n冷却时间为最大同点数。"
+  }
+]

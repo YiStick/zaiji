@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "216",
+    "hero": "巫蛊师",
+    "skillId": "2162",
+    "skillName": "迷魂蛊",
+    "screenshot": "r/r巫蛊师.png",
+    "slot": 2,
+    "sha256": "c650539baa329891e5d6b3d08282e9fac40f1238c076686196bf8e8884fa8dcb",
+    "local": "/assets/skills/capture-c650539baa329891e5d6b3d08282e9fac40f1238c076686196bf8e8884fa8dcb.png"
+  },
+  {
+    "heroId": "216",
+    "hero": "巫蛊师",
+    "skillId": "2163",
+    "skillName": "魔蛊毒爆",
+    "screenshot": "r/r巫蛊师.png",
+    "slot": 3,
+    "sha256": "6922a14907eabde35bb368fbd85794fa0c67d1b31adeb897f45cfb8c01eff68d",
+    "local": "/assets/skills/capture-6922a14907eabde35bb368fbd85794fa0c67d1b31adeb897f45cfb8c01eff68d.png"
+  },
+  {
+    "heroId": "205",
+    "hero": "座敷童子",
+    "skillId": "2051",
+    "skillName": "魂之火",
+    "screenshot": "r/r座敷童子.png",
+    "slot": 1,
+    "sha256": "e410321d28c746727f9eea17a240386d7a4168687ecd33f0541af86f76041bd0",
+    "local": "/assets/skills/capture-e410321d28c746727f9eea17a240386d7a4168687ecd33f0541af86f76041bd0.png"
+  },
+  {
+    "heroId": "205",
+    "hero": "座敷童子",
+    "skillId": "2054",
+    "skillName": "祸福相生",
+    "screenshot": "r/r座敷童子.png",
+    "slot": 2,
+    "sha256": "35b8a58c2077f0c08513db0fea3434190b3abf7eebf7757e176045f6d19e9027",
+    "local": "/assets/skills/capture-35b8a58c2077f0c08513db0fea3434190b3abf7eebf7757e176045f6d19e9027.png"
+  },
+  {
+    "heroId": "205",
+    "hero": "座敷童子",
+    "skillId": "2052",
+    "skillName": "福运昌隆",
+    "screenshot": "r/r座敷童子.png",
+    "slot": 3,
+    "sha256": "4e7fdeac4ec27dead7fd47bce17238f105173162494094253799ae2f8377dce4",
+    "local": "/assets/skills/capture-4e7fdeac4ec27dead7fd47bce17238f105173162494094253799ae2f8377dce4.png"
+  },
+  {
+    "heroId": "301",
+    "hero": "数珠",
+    "skillId": "3011",
+    "skillName": "降魔杖",
+    "screenshot": "r/r数珠.png",
+    "slot": 1,
+    "sha256": "a64da6ed2fe287e6a3b32108c6a39ad2b3edd3f5aa6bbe0c1010615f46a3a53f",
+    "local": "/assets/skills/capture-a64da6ed2fe287e6a3b32108c6a39ad2b3edd3f5aa6bbe0c1010615f46a3a53f.png"
+  },
+  {
+    "heroId": "301",
+    "hero": "数珠",
+    "skillId": "3012",
+    "skillName": "轮回",
+    "screenshot": "r/r数珠.png",
+    "slot": 2,
+    "sha256": "8d7f2c09076e2cafbe1294473cccdc0c7880d929f2c4a8fb071a7d134b121347",
+    "local": "/assets/skills/capture-8d7f2c09076e2cafbe1294473cccdc0c7880d929f2c4a8fb071a7d134b121347.png"
+  },
+  {
+    "heroId": "301",
+    "hero": "数珠",
+    "skillId": "3013",
+    "skillName": "禅意",
+    "screenshot": "r/r数珠.png",
+    "slot": 3,
+    "sha256": "dc91789d43a282a3e12789a01ec9bb048156f243a90e7c9a3eec29298c32ab3d",
+    "local": "/assets/skills/capture-dc91789d43a282a3e12789a01ec9bb048156f243a90e7c9a3eec29298c32ab3d.png"
+  },
+  {
+    "heroId": "222",
+    "hero": "武士之灵",
+    "skillId": "2221",
+    "skillName": "武士之心",
+    "screenshot": "r/r武士之灵.png",
+    "slot": 1,
+    "sha256": "9878938c5fb1f0ea21e311a6c4f197777032eb89880dda25ccd8bdd07d24f084",
+    "local": "/assets/skills/capture-9878938c5fb1f0ea21e311a6c4f197777032eb89880dda25ccd8bdd07d24f084.png"
+  },
+  {
+    "heroId": "222",
+    "hero": "武士之灵",
+    "skillId": "2223",
+    "skillName": "不甘之怒",
+    "screenshot": "r/r武士之灵.png",
+    "slot": 2,
+    "sha256": "a1f924177d2a0733f8ef822b777a399c14c1909e10d5f9c372d8ff4e069da610",
+    "local": "/assets/skills/capture-a1f924177d2a0733f8ef822b777a399c14c1909e10d5f9c372d8ff4e069da610.png"
+  },
+  {
+    "heroId": "222",
+    "hero": "武士之灵",
+    "skillId": "2222",
+    "skillName": "灭魂",
+    "screenshot": "r/r武士之灵.png",
+    "slot": 3,
+    "sha256": "5a802afaa68c5fc3754f2e49476ed307f4f73bc2befdbe56cb8e3d08e23567cf",
+    "local": "/assets/skills/capture-5a802afaa68c5fc3754f2e49476ed307f4f73bc2befdbe56cb8e3d08e23567cf.png"
+  },
+  {
+    "heroId": "209",
+    "hero": "河童",
+    "skillId": "2091",
+    "skillName": "水流弹",
+    "screenshot": "r/r河童.png",
+    "slot": 1,
+    "sha256": "ec6e9e010a0043b3f83d72a3052ff92755d60b103fb1b824159b1b65732caedb",
+    "local": "/assets/skills/capture-ec6e9e010a0043b3f83d72a3052ff92755d60b103fb1b824159b1b65732caedb.png"
+  },
+  {
+    "heroId": "209",
+    "hero": "河童",
+    "skillId": "2092",
+    "skillName": "清流",
+    "screenshot": "r/r河童.png",
+    "slot": 2,
+    "sha256": "8f6555c49e1e95b706a0b4ac9412f41b50a15070825721c0a606b3d86a730a76",
+    "local": "/assets/skills/capture-8f6555c49e1e95b706a0b4ac9412f41b50a15070825721c0a606b3d86a730a76.png"
+  },
+  {
+    "heroId": "209",
+    "hero": "河童",
+    "skillId": "2093",
+    "skillName": "大河之歌",
+    "screenshot": "r/r河童.png",
+    "slot": 3,
+    "sha256": "f8b748e1e618486c490deacd55f28a7547bff4d48bcc5a8d62a7dd7485e5b521",
+    "local": "/assets/skills/capture-f8b748e1e618486c490deacd55f28a7547bff4d48bcc5a8d62a7dd7485e5b521.png"
+  },
+  {
+    "heroId": "230",
+    "hero": "独眼小僧",
+    "skillId": "2301",
+    "skillName": "投石",
+    "screenshot": "r/r独眼小僧.png",
+    "slot": 1,
+    "sha256": "dd4ac3488d2aef428d217804235dde95c6d03ef8f7930dfbd424eb2d5b9258f0",
+    "local": "/assets/skills/capture-dd4ac3488d2aef428d217804235dde95c6d03ef8f7930dfbd424eb2d5b9258f0.png"
+  },
+  {
+    "heroId": "230",
+    "hero": "独眼小僧",
+    "skillId": "2303",
+    "skillName": "石像冲击",
+    "screenshot": "r/r独眼小僧.png",
+    "slot": 2,
+    "sha256": "72b130490e69a8962d8e0ccd2c294eb1eb2b25b8e2eb5613bc9e7f8e3500776f",
+    "local": "/assets/skills/capture-72b130490e69a8962d8e0ccd2c294eb1eb2b25b8e2eb5613bc9e7f8e3500776f.png"
+  }
+]

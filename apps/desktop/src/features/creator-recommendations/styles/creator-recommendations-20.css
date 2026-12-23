@@ -1,0 +1,26 @@
+/* 博主推荐 Design System 2.0 语义令牌样式（实线直达主页 / 虚线站内搜索，零裸色值）。 */
+@layer features {
+  .creator-recommendations-page .cr-panel {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+  }
+
+  .creator-recommendations-page .cr-plat-icon-link--verified {
+    border: 1px solid var(--z-border-strong);
+    background: var(--z-bg-surface);
+  }
+
+  .creator-recommendations-page .cr-plat-icon-link--search {
+    border: 1px dashed var(--z-border-strong);
+    background: var(--z-bg-recessed);
+  }
+
+  .cr-top-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+}

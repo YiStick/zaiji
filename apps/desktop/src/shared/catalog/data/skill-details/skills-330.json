@@ -1,0 +1,160 @@
+[
+  {
+    "heroId": "372",
+    "awakened": true,
+    "id": "3723",
+    "name": "寂光映月",
+    "type": "主动",
+    "icon": "/assets/skills/game-5a1ad6f68cb0378937e8e3d23f3b4a93755cea232184827d625f76368faa8a1f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:10:1",
+          "buff:3723:1",
+          "skill:3722:1",
+          "skill:3724:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:10:1",
+          "buff:3723:1",
+          "skill:3722:1",
+          "skill:3724:1"
+        ],
+        "upgrade": "每提供1点愿力，自身暴击伤害增加5%，最多增加120%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:10:1",
+          "buff:3723:1",
+          "skill:3722:1",
+          "skill:3724:1"
+        ],
+        "upgrade": "每提供1点愿力，自身获得等量于最大生命值12%的护盾，最多叠加8层，持续2回合"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:10:1",
+          "buff:3723:1",
+          "skill:3722:1",
+          "skill:3724:1"
+        ],
+        "upgrade": "若施放时累计提供12点愿力，无视敌方御魂和被动效果"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:10:1",
+          "buff:3723:1",
+          "skill:3722:1",
+          "skill:3724:1"
+        ],
+        "upgrade": "若施放时累计提供24点愿力，召唤因幡兔施放「月之洗礼」"
+      }
+    ],
+    "effects": {
+      "tips:10:1": {
+        "description": "被邀战的友方，将使用普攻攻击同个敌方目标。",
+        "name": "邀战",
+        "references": []
+      },
+      "buff:3723:1": {
+        "description": "获得因幡辉夜姬暴击伤害和防御属性的30%，最多获得不超过120%暴击伤害和200防御。",
+        "name": "愿佑",
+        "references": []
+      },
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3722:1": {
+        "description": "最多储存8点。当友方目标施放技能鬼火不足时，可使用等量愿力代替。",
+        "name": "愿力",
+        "references": []
+      },
+      "official-skill:0:3724": {
+        "name": "月之洗礼",
+        "description": "因幡兔化作月之羽姬，对敌方全体再次造成攻击153%伤害，本次伤害无视敌方御魂和被动效果。",
+        "upgrades": {}
+      },
+      "skill:3722:1": {
+        "description": "唯一效果。\n创造存在1回合的幻境并获得3点愿力。幻境中自身效果抵抗增加80%，除自身外的友方式神施放技能时，获得愿佑，维持1回合。",
+        "name": "愿满夜",
+        "references": [
+          "tips:11:1",
+          "buff:3722:1",
+          "buff:3723:1"
+        ],
+        "upgrades": {
+          "2": "幻境中御魂产生的鬼火优先转化为等量愿力",
+          "3": "幻境中自身回合开始时获得3点愿力",
+          "4": "幻境效果增加为2回合",
+          "5": "先机：施放「愿满夜」"
+        }
+      }
+    },
+    "baseDescription": "月之茧的幻光辉映作琉璃万华镜，对敌方全体造成攻击138%伤害，邀战带有愿佑的友方目标，并使下次「愿满夜」鬼火消耗减少1点。"
+  },
+  {
+    "heroId": "373",
+    "awakened": false,
+    "id": "3731",
+    "name": "赤子",
+    "type": "普攻",
+    "icon": "/assets/skills/game-f1e49a75ece3d7fd0c9993a9fdeec0fd46592597fd1f3cc8a7a02bc353ccb2eb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3731:1"
+        ],
+        "upgrade": "伤害增加至125%，且有50%概率额外获得1层共舞"
+      }
+    ],
+    "effects": {
+      "buff:3731:1": {
+        "description": "上限7层，每层增加自身10%行动条。",
+        "name": "共舞",
+        "references": []
+      }
+    },
+    "baseDescription": "释放1只蝙蝠对敌方目标进行撕咬，造成攻击100%伤害。"
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "255",
+    "awakened": true,
+    "id": "2553",
+    "name": "怨魂重压",
+    "type": "主动",
+    "icon": "/assets/skills/capture-a2b4d871f7e1aa63e284a16bb7d5486fe781152584da73fc56a842cbfe513de2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": "伤害增加至222%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": "伤害增加至233%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": "伤害增加至244%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrade": "伤害增加至255%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:104:1": {
+        "description": "无法施放技能。",
+        "name": "沉默",
+        "references": []
+      }
+    },
+    "baseDescription": "唤出亡灵攻击敌方目标，造成攻击211%伤害并有100%基础概率使其沉默2回合。"
+  },
+  {
+    "heroId": "256",
+    "awakened": false,
+    "id": "2561",
+    "name": "惊弦",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-af9d089eefe25210e3024c0534e50a614a6e7a0882bab2ea8de49e9ee349e01c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以琴为弓，以妖力将琴音凝成音箭攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "256",
+    "awakened": false,
+    "id": "2562",
+    "name": "余音",
+    "type": "主动",
+    "icon": "/assets/skills/capture-62200750accbc2898dc1feb37072dbf104610a0c9d1341fad1cf70322d4bc354.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:2562:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:2562:1"
+        ],
+        "upgrade": "余音提升速度效果增至11点"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:2562:1"
+        ],
+        "upgrade": "余音提升速度效果增至14点"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:2562:1"
+        ],
+        "upgrade": "余音提升速度效果增至17点"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:2562:1"
+        ],
+        "upgrade": "余音提升速度效果增至20点"
+      }
+    ],
+    "effects": {
+      "buff:2562:1": {
+        "description": "提升8点速度。",
+        "name": "余音",
+        "references": []
+      }
+    },
+    "baseDescription": "使友方目标获得新的回合。\n使友方全体获得余音，持续1回合。"
+  }
+]

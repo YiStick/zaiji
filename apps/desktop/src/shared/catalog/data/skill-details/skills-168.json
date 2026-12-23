@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "295",
+    "awakened": true,
+    "id": "2953",
+    "name": "清辉月华",
+    "type": "主动",
+    "icon": "/assets/skills/capture-0ed5e381ef876406784468189a852c8c39944030e345e2326df5b820aefa7161.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:2954:1",
+          "tips:15:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:2954:1",
+          "tips:15:1"
+        ],
+        "upgrade": "月之祝福持续期间额外提升10%攻击"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:2954:1",
+          "tips:15:1"
+        ],
+        "upgrade": "月之祝福持续期间提升速度效果增至20点"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:2954:1",
+          "tips:15:1"
+        ],
+        "upgrade": "月之祝福持续期间提升攻击效果增至20%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:14:1",
+          "buff:2954:1",
+          "tips:15:1"
+        ],
+        "upgrade": "施放时，使自身获得庇护，可抵挡单次技能当中的所有控制效果"
+      }
+    ],
+    "effects": {
+      "tips:14:1": {
+        "description": "可抵挡单次技能当中的所有控制效果和放逐。",
+        "name": "庇护",
+        "references": []
+      },
+      "buff:2954:1": {
+        "description": "期间使其他友方提升10点速度，并在其回合结束时，使鬼火行动条额外推进1格。",
+        "name": "月之祝福",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      }
+    },
+    "baseDescription": "战斗开始时获得庇护，回合开始时失去庇护。向月亮起舞降下月之祝福，维持1回合。"
+  },
+  {
+    "heroId": "295",
+    "awakened": true,
+    "id": "2952",
+    "name": "明月潮生",
+    "type": "被动",
+    "icon": "/assets/skills/capture-372d92b4ae2399dba7f4307905297be3aab47ca3c388d4d0ac61058f2137256a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:7:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:7:1"
+        ],
+        "upgrade": "额外推进增至2格"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:7:1"
+        ],
+        "upgrade": "额外推进增至3格"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:7:1"
+        ],
+        "upgrade": "额外推进增至4格"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:7:1"
+        ],
+        "upgrade": "自身与处于月之祝福的友方不会被怪物扣除鬼火。施放清辉月华鬼火不足时，仍可消耗剩余全部鬼火施放；触发该效果时会消耗鬼火数差值格鬼火行动条。当鬼火行动条不足时，无法触发此效果"
+      }
+    ],
+    "effects": {
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "先机：使鬼火行动条额外推进1格。"
+  }
+]

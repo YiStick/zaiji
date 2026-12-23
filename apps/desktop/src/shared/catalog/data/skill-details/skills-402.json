@@ -1,0 +1,143 @@
+[
+  {
+    "heroId": "433",
+    "awakened": false,
+    "id": "4331",
+    "name": "扫堂桶",
+    "type": "普攻",
+    "icon": "/assets/skills/game-a7e3029f79d8aee7dd078aa0fab28dd8a3c4fa06952134bd566ab4336b1d7b66.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:4332:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:4332:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:4332:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:4332:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:4332:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:101:1": {
+        "description": "无法动作。",
+        "name": "冰冻",
+        "references": []
+      },
+      "official-skill:0:4332": {
+        "name": "一二三不许动",
+        "description": "生剥鬼有点无聊，这次他挺肚子做鬼脸，从面具中连续喷射3个雪球攻击敌方目标，每个雪球造成攻击40%伤害，并有40%基础概率施加冰冻，持续1回合。施放后切换为『扫堂桶』。",
+        "upgrades": {
+          "2": "施加冰冻概率提升至45%",
+          "3": "施加冰冻概率提升至50%",
+          "4": "施加冰冻概率提升至55%",
+          "5": "施加冰冻概率提升至60%"
+        }
+      }
+    },
+    "baseDescription": "生剥鬼使出全力，跳至敌方目标前挥桶攻击，造成攻击100%伤害。施放后切换为『一二三不许动』。"
+  },
+  {
+    "heroId": "500",
+    "awakened": true,
+    "id": "5001",
+    "name": "上吧，定春！",
+    "type": "普攻",
+    "icon": "/assets/skills/game-6b1e345a904af6c08a64262b4872a715b9e54f996d3999ca287b7db95666afae.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:5002:1",
+          "buff:5001:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:5002:1",
+          "buff:5001:1"
+        ],
+        "upgrade": "神乐&定春的伤害分别提升至30%和75%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:5002:1",
+          "buff:5001:1"
+        ],
+        "upgrade": "神乐&定春的伤害分别提升至35%和80%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:5002:1",
+          "buff:5001:1"
+        ],
+        "upgrade": "神乐&定春的伤害分别提升至40%和85%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:5002:1",
+          "buff:5001:1"
+        ],
+        "upgrade": "驱散目标1个增益状态"
+      }
+    ],
+    "effects": {
+      "buff:5002:1": {
+        "description": "降低目标20%防御和50%效果抵抗，持续2回合。",
+        "name": "吐槽",
+        "references": []
+      },
+      "buff:5001:1": {
+        "description": "回合开始前造成攻击33%的间接伤害，上限3层，持续2回合。",
+        "name": "定春重击",
+        "references": []
+      }
+    },
+    "baseDescription": "并肩作战的伙伴发出重击，依次对敌方造成攻击25%、70%伤害，分别为敌方附加吐槽和定春重击，持续2回合。"
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "heroId": "210",
+    "awakened": true,
+    "id": "2102",
+    "name": "魂狩",
+    "type": "主动",
+    "icon": "/assets/skills/capture-1b1adc877cb258f4dad801cb41efd1a49948bf5b427d196f5df98a7746aeac56.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "references": [
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 1,
+        "references": [
+          "tips:5:1"
+        ],
+        "upgrade": "继承生命值增至15%，继承攻击增至60%"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [
+          "tips:5:1"
+        ],
+        "upgrade": "继承生命值增至20%，继承攻击增至70%"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [
+          "tips:5:1"
+        ],
+        "upgrade": "继承生命值增至25%，继承攻击增至80%"
+      },
+      {
+        "level": 5,
+        "cost": 1,
+        "references": [
+          "tips:5:1"
+        ],
+        "upgrade": "继承生命值增至30%，继承攻击增至90%"
+      }
+    ],
+    "effects": {
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "非召唤物的敌方阵亡时，增加50%行动条。\n【施放】在所有阵亡的敌方位置召唤1个白色小鬼，小鬼在下次行动时牺牲并攻击敌方全体，造成攻击100%间接伤害。\n小鬼继承鬼使白10%生命值，50%攻击；被小鬼占位的敌方无法被复活。"
+  },
+  {
+    "heroId": "210",
+    "awakened": true,
+    "id": "2103",
+    "name": "无常夺命",
+    "type": "主动",
+    "icon": "/assets/skills/capture-388cf349a2a0c6b9645be17f5b3593c29df82b2ee9dbde6a4fe0144d298b0164.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:99:1",
+          "buff:2104:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:99:1",
+          "buff:2104:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至167%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:99:1",
+          "buff:2104:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至174%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:99:1",
+          "buff:2104:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至182%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:99:1",
+          "buff:2104:1",
+          "tips:5:1"
+        ],
+        "upgrade": "持续回合增至2回合"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:99:1": {
+        "description": "降低10%速度，受到间接伤害时，视同降低 10点×中毒等级 防御，多个中毒可叠加计算。",
+        "name": "中毒",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "buff:2104:1": {
+        "description": "回合后造成间接伤害。",
+        "name": "夺命",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "从地狱唤出鬼手攻击敌方全体3次，每次造成攻击32%伤害并有100%基础概率附加4级中毒，持续1回合；然后对敌方全体附加夺命，造成攻击158%间接伤害，持续1回合。"
+  }
+]

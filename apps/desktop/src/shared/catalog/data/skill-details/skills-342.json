@@ -1,0 +1,148 @@
+[
+  {
+    "heroId": "378",
+    "awakened": false,
+    "id": "3782",
+    "name": "天衣妙翅",
+    "type": "被动",
+    "icon": "/assets/skills/capture-76d25f440549baab9378cd2a83a5510df8a39af92433bd4a7097caff96a48923.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "tips:11:1",
+          "buff:3782:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "tips:11:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "触发概率提升至8%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "tips:11:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "触发概率提升至9%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "tips:11:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "触发概率提升至10%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:6:1",
+          "tips:11:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "若未受到控制效果且连续5次不触发，则无消耗施放「龙息炽羽」"
+      }
+    ],
+    "effects": {
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3782:1": {
+        "description": "敌方获得行动条增加效果时，若迦楼罗未处于无法动作状态，对其普攻1次。当「惜羽」触发的迦楼罗普攻对单个敌方目标未造成伤害或使护盾量减少累计达到10次时，该「惜羽」被直接移除。",
+        "name": "惜羽",
+        "references": []
+      }
+    },
+    "baseDescription": "使用技能或普攻时，额外对护盾造成20%伤害。\n（唯一效果）敌方回合结束后，有7%的概率为敌方全体施加惜羽且必定命中。"
+  },
+  {
+    "heroId": "378",
+    "awakened": false,
+    "id": "3783",
+    "name": "龙息炽羽",
+    "type": "主动",
+    "icon": "/assets/skills/capture-c327e8be57ca3ce1be82364f5bb2c4e5b2a6641e31afcee62713430a3f8bdd0f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:3782:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "附加惜羽的基础概率提升至60%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "附加惜羽的基础概率提升至80%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "附加惜羽的基础概率提升至100%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:3782:1"
+        ],
+        "upgrade": "施放时必定对敌方目标附加惜羽"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:3782:1": {
+        "description": "敌方获得行动条增加效果时，若迦楼罗未处于无法动作状态，对其普攻1次。当「惜羽」触发的迦楼罗普攻对单个敌方目标未造成伤害或使护盾量减少累计达到10次时，该「惜羽」被直接移除。",
+        "name": "惜羽",
+        "references": []
+      }
+    },
+    "baseDescription": "对敌方全体造成攻击134%的伤害，并有40%基础概率附加惜羽。"
+  }
+]

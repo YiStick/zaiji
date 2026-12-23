@@ -1,0 +1,144 @@
+[
+  {
+    "heroId": "365",
+    "awakened": false,
+    "id": "3652",
+    "name": "附身",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-b24081272ae34c59e37eefe18e20b1af8131bd43af4a8e549bd071785ffe2114.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:7:1",
+          "tips:3652:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:7:1",
+          "tips:3652:1"
+        ],
+        "upgrade": "附身单位会获得入内雀的初始防御（最多不超过该单位自身初始防御100%）"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:7:1",
+          "tips:3652:1"
+        ],
+        "upgrade": "入内雀获得附身单位的初始攻击（最多不超过自身初始攻击100%）"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:7:1",
+          "tips:3652:1"
+        ],
+        "upgrade": "附身被消耗时，入内雀协战概率提升至100%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:7:1",
+          "tips:3652:1",
+          "tips:1:1"
+        ],
+        "upgrade": "附身被消耗时，附身单位驱散或解除所有控制，增加100%行动条"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "tips:3652:1": {
+        "description": "入内雀特殊机制，同一时间只能附身1个目标。附身被消耗后消失。\n附身单位会获得入内雀的初始防御，最多不超过该单位自身初始防御50%。\n入内雀获得附身单位的初始攻击，最多不超过自身初始攻击50%。",
+        "name": "附身",
+        "references": []
+      },
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n先机：附身友方攻击力最高的单位。\n附身单位受到致命伤害时，消耗附身。\n【施放】转移附身到另外一个友方单位。"
+  },
+  {
+    "heroId": "365",
+    "awakened": false,
+    "id": "3653",
+    "name": "腐化",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-005ec04eec8de92b4c677b76efa30949babead1a6bacc15f7810772788400bd2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3651:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3651:1"
+        ],
+        "upgrade": "友方每有一个单位获得腐血提升自身10点速度"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3651:1"
+        ],
+        "upgrade": "友方每有一个单位获得腐血提升自身20%效果抵抗"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3651:1"
+        ],
+        "upgrade": "腐血效果提升至入内雀防御2000%的生命上限"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3651:1"
+        ],
+        "upgrade": "友方每有一个单位获得腐血自身受到的伤害降低10%"
+      }
+    ],
+    "effects": {
+      "buff:3651:1": {
+        "description": "无法被治疗、恢复，受到伤害后优先消耗腐血，每点腐血可以吸收3点伤害。具有腐血的单位降低10%暴击，提升25%伤害。",
+        "name": "腐血",
+        "references": []
+      }
+    },
+    "baseDescription": "扣除友方目标入内雀初始防御1000%的生命上限，并获得等量腐血（不超过目标生命上限50%）。\n无法对拥有腐血的友方进行施放。"
+  }
+]

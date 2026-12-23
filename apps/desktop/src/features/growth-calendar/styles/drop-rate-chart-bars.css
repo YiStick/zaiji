@@ -1,0 +1,122 @@
+/* 版本 B 常驻魂本双轨条形图轨道、基准虚线、数值读数与单刷警示区。 */
+@layer features {
+  .dr-track-bars {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .dr-track-line {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) 152px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dr-track-tag {
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .dr-track-tag--cart {
+    color: var(--z-brand-primary);
+  }
+
+  .dr-track-rail {
+    position: relative;
+    height: 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--z-border-default) 42%, var(--z-bg-surface));
+    overflow: visible;
+  }
+
+  .dr-track-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .dr-track-fill--cart {
+    background: var(--dr-track-cart);
+  }
+
+  .dr-track-fill--normal {
+    background: var(--dr-track-normal);
+  }
+
+  .dr-track-fill--low {
+    background: color-mix(in srgb, var(--z-text-2) 65%, transparent);
+  }
+
+  .dr-benchmark-tick {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 0;
+    border-left: 2px dashed var(--z-success-fg);
+    pointer-events: none;
+  }
+
+  .dr-track-val {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 6px;
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .dr-track-val small {
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    font-weight: 500;
+  }
+
+  .dr-track-verdict {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 2px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    line-height: 1.48;
+  }
+
+  .dr-solo-warning {
+    margin-top: var(--z-space-3);
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--dr-state-warn) 28%, var(--z-border-default));
+    border-radius: var(--z-radius-ctrl);
+    background: color-mix(in srgb, var(--dr-state-warn) 9%, var(--z-bg-surface));
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: 1.55;
+  }
+
+  .dr-solo-warning strong {
+    color: var(--dr-state-warn);
+  }
+
+  @container page (max-width: 1060px) {
+    .dr-track-line {
+      grid-template-columns: 64px minmax(0, 1fr) 136px;
+      gap: 8px;
+    }
+  }
+
+  @container page (max-width: 680px) {
+    .dr-track-line {
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+    }
+  }
+}

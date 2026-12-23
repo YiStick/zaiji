@@ -1,0 +1,167 @@
+/** @file 定义生态扩展辅助组（下）：绘世花鸟卷、流光追月神、寻香行、清姬、空相面灵气。 */
+import type { PveAssistPreset } from './pve-types';
+
+/** 二号位主速度约束常量。 */
+const slot2Speed = { 2: ['speedAdditionVal'] as const };
+
+/** 二号位主速度且四号位主效果命中约束常量。 */
+const slot2Speed4Hit = {
+  2: ['speedAdditionVal'] as const,
+  4: ['debuffEnhance'] as const,
+};
+
+/** 补充 10 位高频 PVE 辅助中的后 5 位（歌伎传导、配速打火、控制与间伤爆伤赛道）。 */
+export const pveExtendedAssistPartB: readonly PveAssistPreset[] = [
+  {
+    id: 'sp-huaniaojuan',
+    heroId: '367',
+    heroName: '绘世花鸟卷',
+    rarity: 'SP',
+    group: 'extended',
+    roleTag: '歌伎传导',
+    plans: [
+      {
+        planId: 'sp-huaniao-yinge-atk',
+        label: '隐歌总攻击',
+        recipe: { kind: 'fourPlusTwo', fourSuitId: '300086', twoSuitId: '300077' },
+        metric: 'attack',
+        panelMode: 'total',
+        requireFullCrit: false,
+        qualifiedLine: 9000,
+        graduatedLine: 10000,
+        note: '隐念+鬼灵歌伎总攻击口径，适配逢魔与爬塔传导增伤',
+      },
+      {
+        planId: 'sp-huaniao-kuangge-atk',
+        label: '狂歌总攻击',
+        recipe: { kind: 'fourPlusTwo', fourSuitId: '300048', twoSuitId: '300077' },
+        metric: 'attack',
+        panelMode: 'total',
+        requireFullCrit: false,
+        qualifiedLine: 9000,
+        graduatedLine: 10000,
+        note: '狂骨+鬼灵歌伎总攻击口径',
+      },
+    ],
+  },
+  {
+    id: 'sp-zhuiyueshen',
+    heroId: '395',
+    heroName: '流光追月神',
+    rarity: 'SP',
+    group: 'extended',
+    roleTag: '配速打火',
+    plans: [
+      {
+        planId: 'sp-zhuiyue-huoshen-spd',
+        label: '火蜃 2速加成',
+        recipe: { kind: 'fourPlusTwo', fourSuitId: '300019', twoSuitId: '300054' },
+        metric: 'speed',
+        panelMode: 'bonus',
+        requireFullCrit: false,
+        mainAttrs: slot2Speed,
+        qualifiedLine: 110,
+        graduatedLine: 130,
+        note: '火灵+蜃气楼 2 号位主速，御魂速度加成（+）口径（对应总速约 221/241）',
+      },
+      {
+        planId: 'sp-zhuiyue-yishen-spd',
+        label: '遗蜃 2速加成',
+        recipe: { kind: 'fourPlusTwo', fourSuitId: '300079', twoSuitId: '300054' },
+        metric: 'speed',
+        panelMode: 'bonus',
+        requireFullCrit: false,
+        mainAttrs: slot2Speed,
+        qualifiedLine: 110,
+        graduatedLine: 130,
+        note: '遗念火+蜃气楼 2 号位主速，御魂速度加成（+）口径',
+      },
+    ],
+  },
+  {
+    id: 'xunxiangxing',
+    heroId: '391',
+    heroName: '寻香行',
+    rarity: 'SSR',
+    group: 'extended',
+    roleTag: '减防推条',
+    plans: [
+      {
+        planId: 'xunxiangxing-yinianhuo-atk',
+        label: '遗念火总攻击',
+        recipe: { kind: 'fourPlusTwo', fourSuitId: '300079', twoSuitId: null },
+        metric: 'attack',
+        panelMode: 'total',
+        requireFullCrit: false,
+        qualifiedLine: 8500,
+        graduatedLine: 9500,
+        note: '遗念火四件套总攻击口径，适配长线减防推条增伤',
+      },
+      {
+        planId: 'xunxiangxing-zhaocai-atk',
+        label: '招财猫总攻击',
+        recipe: { kind: 'fourPlusTwo', fourSuitId: '300010', twoSuitId: null },
+        metric: 'attack',
+        panelMode: 'total',
+        requireFullCrit: false,
+        qualifiedLine: 8500,
+        graduatedLine: 9500,
+        note: '招财猫四件套总攻击口径',
+      },
+    ],
+  },
+  {
+    id: 'qingji',
+    heroId: '260',
+    heroName: '清姬',
+    rarity: 'SR',
+    group: 'extended',
+    roleTag: '冰冻减防',
+    plans: [
+      {
+        planId: 'qingji-xuetu-hit',
+        label: '雪土 2速4命总命中',
+        recipe: { kind: 'fourPlusTwo', fourSuitId: '300002', twoSuitId: '300050' },
+        metric: 'effectHit',
+        panelMode: 'total',
+        requireFullCrit: false,
+        mainAttrs: slot2Speed4Hit,
+        qualifiedLine: 1.35,
+        graduatedLine: 1.6,
+        note: '雪幽魂+土蜘蛛 2 号位主速 4 号位主命中，总效果命中口径（135%/160%）',
+      },
+    ],
+  },
+  {
+    id: 'sp-mianlingqi',
+    heroId: '366',
+    heroName: '空相面灵气',
+    rarity: 'SP',
+    group: 'extended',
+    roleTag: '间伤拉条',
+    plans: [
+      {
+        planId: 'sp-mianlingqi-haihuang-cd',
+        label: '海荒总爆伤',
+        recipe: { kind: 'fourPlusTwo', fourSuitId: '300083', twoSuitId: '300052' },
+        metric: 'critDamage',
+        panelMode: 'total',
+        requireFullCrit: false,
+        qualifiedLine: 3.1,
+        graduatedLine: 3.4,
+        note: '海月火玉+荒骷髅间接伤害总爆伤口径（310%/340%），无需堆暴击',
+      },
+      {
+        planId: 'sp-mianlingqi-kuanghuang-cd',
+        label: '狂荒总爆伤',
+        recipe: { kind: 'fourPlusTwo', fourSuitId: '300048', twoSuitId: '300052' },
+        metric: 'critDamage',
+        panelMode: 'total',
+        requireFullCrit: false,
+        qualifiedLine: 3.1,
+        graduatedLine: 3.4,
+        note: '狂骨+荒骷髅间接伤害总爆伤口径（310%/340%）',
+      },
+    ],
+  },
+];

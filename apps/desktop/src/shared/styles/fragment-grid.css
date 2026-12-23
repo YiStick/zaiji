@@ -1,0 +1,76 @@
+/* 式神碎片卡片及头像缺失状态（纯 2.0 语义令牌，杜绝旧硬编码蓝底）。 */
+@layer base {
+  .fragment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 12px;
+    padding: 0 26px;
+  }
+  .fragment-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 16px 10px;
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+    box-shadow: var(--z-shadow-card);
+    text-align: center;
+  }
+  .fragment-avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: var(--z-radius-ctrl);
+    object-fit: cover;
+    background: var(--z-bg-recessed);
+  }
+  .avatar-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--z-text-3);
+  }
+  .fragment-rarity {
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-badge);
+    font-weight: 600;
+  }
+  .fragment-name {
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .fragment-amount {
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+  }
+  .fragment-amount b {
+    color: var(--z-brand-primary);
+    font-size: 20px;
+    font-family: var(--z-font-numeric);
+    font-variant-numeric: tabular-nums;
+  }
+  .skin-fragment-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+  .skin-fragment-image {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+  }
+  @media (max-width: 700px) {
+    .fragment-grid {
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      padding: 0 16px;
+    }
+    .skin-fragment-grid {
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+    .skin-fragment-image {
+      height: 160px;
+    }
+  }
+}

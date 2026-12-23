@@ -1,0 +1,181 @@
+{
+  "317": {
+    "name": "人面树",
+    "avatar": "/assets/shikigami/317.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "神木",
+      "灾厄花",
+      "祸根"
+    ]
+  },
+  "318": {
+    "name": "於菊虫",
+    "avatar": "/assets/shikigami/318.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "吐丝",
+      "破茧",
+      "虫之毒"
+    ]
+  },
+  "319": {
+    "name": "桔梗",
+    "avatar": "/assets/shikigami/319.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "灵力迸发",
+      "灵魂结界",
+      "破魔之箭"
+    ]
+  },
+  "320": {
+    "name": "一反木绵",
+    "avatar": "/assets/shikigami/320.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "缠击",
+      "雪织",
+      "绯夜散华"
+    ]
+  },
+  "321": {
+    "name": "入殓师",
+    "avatar": "/assets/shikigami/321.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "葬仪",
+      "离魂",
+      "荼蘼盛放之棺"
+    ]
+  },
+  "322": {
+    "name": "炼狱茨木童子",
+    "avatar": "/assets/shikigami/322.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "鬼爪",
+      "狂意",
+      "炼狱之门"
+    ]
+  },
+  "323": {
+    "name": "天井下",
+    "avatar": "/assets/shikigami/323.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "扔石头",
+      "遮雨",
+      "再会之音"
+    ]
+  },
+  "324": {
+    "name": "化鲸",
+    "avatar": "/assets/shikigami/324.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "水袭",
+      "齿甲",
+      "体甲"
+    ]
+  },
+  "325": {
+    "name": "八岐大蛇",
+    "avatar": "/assets/shikigami/325.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "魂魄碎裂",
+      "不洁之力",
+      "神念之影"
+    ]
+  },
+  "326": {
+    "name": "稻荷神御馔津",
+    "avatar": "/assets/shikigami/326.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "狐铃",
+      "狐狩·日曜界",
+      "狐狩·月影界"
+    ]
+  },
+  "327": {
+    "name": "苍风一目连",
+    "avatar": "/assets/shikigami/327.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "风符·灭",
+      "风符·守",
+      "风止·苍龙坠"
+    ]
+  },
+  "328": {
+    "name": "赤影妖刀姬",
+    "avatar": "/assets/shikigami/328.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "炎刃",
+      "穷追不舍",
+      "赤影一瞬"
+    ]
+  },
+  "329": {
+    "name": "海忍",
+    "avatar": "/assets/shikigami/329.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "影出",
+      "影回",
+      "潜影"
+    ]
+  },
+  "330": {
+    "name": "不知火",
+    "avatar": "/assets/shikigami/330.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "初舞",
+      "离影",
+      "星火满天"
+    ]
+  },
+  "331": {
+    "name": "御怨般若",
+    "avatar": "/assets/shikigami/331.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "恨返",
+      "积重难返",
+      "予愿必还"
+    ]
+  },
+  "332": {
+    "name": "久次良",
+    "avatar": "/assets/shikigami/332.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "鲸骨·驻",
+      "鱼鳞之备"
+    ]
+  },
+  "333": {
+    "name": "大岳丸",
+    "avatar": "/assets/shikigami/333.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "麓鸣·轰",
+      "覆土之术",
+      "无尽剑狱"
+    ]
+  },
+  "334": {
+    "name": "骁浪荒川之主",
+    "avatar": "/assets/shikigami/334.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "川息",
+      "川怒",
+      "骁浪海作斩"
+    ]
+  }
+}

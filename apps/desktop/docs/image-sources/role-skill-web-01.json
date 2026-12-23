@@ -1,0 +1,155 @@
+[
+  {
+    "roleId": "10",
+    "skillId": "1003",
+    "name": "基础术式",
+    "page": "https://www.acgnla.com/renwu/39.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611144414E8.png",
+    "sha256": "b992e8cc2e9082a4096f53add0a6f53c3d5194be31a1b0cc09afabf2ffc367aa",
+    "local": "/assets/skills/role-b992e8cc2e9082a4096f53add0a6f53c3d5194be31a1b0cc09afabf2ffc367aa.png"
+  },
+  {
+    "roleId": "10",
+    "skillId": "1004",
+    "name": "符咒·生",
+    "page": "https://www.acgnla.com/renwu/39.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611144633W9.png",
+    "sha256": "590aadf007ad274f355689b77d098291c0dbdd4270b3cf2513037d5242ba135a",
+    "local": "/assets/skills/role-590aadf007ad274f355689b77d098291c0dbdd4270b3cf2513037d5242ba135a.png"
+  },
+  {
+    "roleId": "10",
+    "skillId": "1005",
+    "name": "符咒·灭",
+    "page": "https://www.acgnla.com/renwu/39.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-24061114460M50.png",
+    "sha256": "0d0da1942c8dc26a66b06d3b4be89b185b5583d2f1892d026dba4adaa1358e39",
+    "local": "/assets/skills/role-0d0da1942c8dc26a66b06d3b4be89b185b5583d2f1892d026dba4adaa1358e39.png"
+  },
+  {
+    "roleId": "10",
+    "skillId": "1008",
+    "name": "言灵·星",
+    "page": "https://www.acgnla.com/renwu/39.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611144H1452.png",
+    "sha256": "0a60082be4b3c36c903d5a18c6144e24d6f61b9fe6478962f2dfe6d7e49983c4",
+    "local": "/assets/skills/role-0a60082be4b3c36c903d5a18c6144e24d6f61b9fe6478962f2dfe6d7e49983c4.png"
+  },
+  {
+    "roleId": "10",
+    "skillId": "1009",
+    "name": "言灵·缚",
+    "page": "https://www.acgnla.com/renwu/39.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611144451250.png",
+    "sha256": "fb28fdc6589c6bba14e3dd21bbdeccdc070bfb46ad30fce518631c4a3f742747",
+    "local": "/assets/skills/role-fb28fdc6589c6bba14e3dd21bbdeccdc070bfb46ad30fce518631c4a3f742747.png"
+  },
+  {
+    "roleId": "10",
+    "skillId": "1011",
+    "name": "言灵·守",
+    "page": "https://www.acgnla.com/renwu/39.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-2406111445155J.png",
+    "sha256": "f2b666b2d631ef7ae579382eaa790b419e5c0fc8f6da1d0c60a43acb73998aab",
+    "local": "/assets/skills/role-f2b666b2d631ef7ae579382eaa790b419e5c0fc8f6da1d0c60a43acb73998aab.png"
+  },
+  {
+    "roleId": "10",
+    "skillId": "9001",
+    "name": "雷帝召来",
+    "page": "https://www.acgnla.com/renwu/39.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611144AU55.png",
+    "sha256": "22ee0efc4cd388db61ca6913f6561fb19844a5931c6c63e7413a7ad14a54bed6",
+    "local": "/assets/skills/role-22ee0efc4cd388db61ca6913f6561fb19844a5931c6c63e7413a7ad14a54bed6.png"
+  },
+  {
+    "roleId": "11",
+    "skillId": "1101",
+    "name": "伞击",
+    "page": "https://www.acgnla.com/renwu/40.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-24061115044K36.png",
+    "sha256": "cbcc00e8bb206f7b1fd55ce3c75a6ff88b655b0ff7625ad466a3b767e374cbc8",
+    "local": "/assets/skills/role-cbcc00e8bb206f7b1fd55ce3c75a6ff88b655b0ff7625ad466a3b767e374cbc8.png"
+  },
+  {
+    "roleId": "11",
+    "skillId": "1102",
+    "name": "召唤·鱼",
+    "page": "https://www.acgnla.com/renwu/40.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611150514I1.png",
+    "sha256": "53bb00eb8d4675cc0b20e65ecd4b7b0bf6031731888ba2c1d7113441a0cc49f9",
+    "local": "/assets/skills/role-53bb00eb8d4675cc0b20e65ecd4b7b0bf6031731888ba2c1d7113441a0cc49f9.png"
+  },
+  {
+    "roleId": "11",
+    "skillId": "1103",
+    "name": "召唤·伞",
+    "page": "https://www.acgnla.com/renwu/40.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611150A1606.png",
+    "sha256": "01724e639aec0b839f6f0953d203d2f8aa031984f557a14d2a9c01e9357d23ab",
+    "local": "/assets/skills/role-01724e639aec0b839f6f0953d203d2f8aa031984f557a14d2a9c01e9357d23ab.png"
+  },
+  {
+    "roleId": "11",
+    "skillId": "1104",
+    "name": "通灵·冥蝶",
+    "page": "https://www.acgnla.com/renwu/40.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611150601336.png",
+    "sha256": "1eafa79ab83e2980991387316a307cdeaaf98392b0cb145efc2897feeb8ad43e",
+    "local": "/assets/skills/role-1eafa79ab83e2980991387316a307cdeaaf98392b0cb145efc2897feeb8ad43e.png"
+  },
+  {
+    "roleId": "11",
+    "skillId": "1105",
+    "name": "召唤·炼狱",
+    "page": "https://www.acgnla.com/renwu/40.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-24061115062C53.png",
+    "sha256": "94541c0374586ab7e0235c9e0f404bfa6b94117f9a9c8f49d9823dd6792a3b99",
+    "local": "/assets/skills/role-94541c0374586ab7e0235c9e0f404bfa6b94117f9a9c8f49d9823dd6792a3b99.png"
+  },
+  {
+    "roleId": "11",
+    "skillId": "1107",
+    "name": "召唤·续命",
+    "page": "https://www.acgnla.com/renwu/40.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611150G4224.png",
+    "sha256": "2895ecab2873fa85972bae301e300f5f34433317b0a476b0770b1ee1c52ad6ca",
+    "local": "/assets/skills/role-2895ecab2873fa85972bae301e300f5f34433317b0a476b0770b1ee1c52ad6ca.png"
+  },
+  {
+    "roleId": "11",
+    "skillId": "1111",
+    "name": "通灵·疾风",
+    "page": "https://www.acgnla.com/renwu/40.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-24061115053U03.png",
+    "sha256": "b90c23e82be676a2063ef96e9688c90855c0d39fdf3222eccecfcd1e892abc95",
+    "local": "/assets/skills/role-b90c23e82be676a2063ef96e9688c90855c0d39fdf3222eccecfcd1e892abc95.png"
+  },
+  {
+    "roleId": "11",
+    "skillId": "9011",
+    "name": "天狐神火",
+    "page": "https://www.acgnla.com/renwu/40.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611150J0K8.png",
+    "sha256": "d56bcc3c7446711fcc04d4f57d3b47c7f8554cc2209b51c1a527663269fc9480",
+    "local": "/assets/skills/role-d56bcc3c7446711fcc04d4f57d3b47c7f8554cc2209b51c1a527663269fc9480.png"
+  },
+  {
+    "roleId": "13",
+    "skillId": "1301",
+    "name": "破魔矢",
+    "page": "https://www.acgnla.com/renwu/41.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-240611151U1551.png",
+    "sha256": "92c0e0dfe66a50d9df70976320c5c7131629d0e2ff3e8709d3ca89d94fe52d7a",
+    "local": "/assets/skills/role-92c0e0dfe66a50d9df70976320c5c7131629d0e2ff3e8709d3ca89d94fe52d7a.png"
+  },
+  {
+    "roleId": "13",
+    "skillId": "1302",
+    "name": "多重箭",
+    "page": "https://www.acgnla.com/renwu/41.html",
+    "source": "https://www.acgnla.com/uploads/allimg/240611/1-2406111519191b.png",
+    "sha256": "36c46ea02c19b3dd58ba323c04ef64855f4d63af1382c13af8245e45660d3ed0",
+    "local": "/assets/skills/role-36c46ea02c19b3dd58ba323c04ef64855f4d63af1382c13af8245e45660d3ed0.png"
+  }
+]

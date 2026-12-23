@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-222",
+    "question": "雪童子因为沾染了谁的妖气，才获得了长久的生命？",
+    "answer": "玉藻前",
+    "options": [
+      "玉藻前",
+      "彼岸花",
+      "大天狗",
+      "荒川之主"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-223",
+    "question": "饿鬼在化成妖怪前，和谁相依为命？",
+    "answer": "姐姐",
+    "options": [
+      "姐姐",
+      "哥哥",
+      "弟弟",
+      "妹妹"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-224",
+    "question": "以下式神中，手持折扇的是？",
+    "answer": "荒川之主",
+    "options": [
+      "荒川之主",
+      "鸦天狗",
+      "一目连",
+      "酒吞童子"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-225",
+    "question": "以下式神中，手持折扇的是？",
+    "answer": "弈",
+    "options": [
+      "弈",
+      "唐纸伞妖",
+      "河童",
+      "饿鬼"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-226",
+    "question": "以下式神中，手持折扇的是？",
+    "answer": "妖狐",
+    "options": [
+      "妖狐",
+      "妖琴师",
+      "判官",
+      "鬼使黑"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-227",
+    "question": "以下式神中，手持小折扇的是？",
+    "answer": "追月神",
+    "options": [
+      "追月神",
+      "阎魔",
+      "百目鬼",
+      "清姬"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-228",
+    "question": "以下式神中，手持小折扇的是？",
+    "answer": "金鱼姬",
+    "options": [
+      "金鱼姬",
+      "鲤鱼精",
+      "匣中少女",
+      "小松丸"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-229",
+    "question": "以下式神中，曾喜欢吃紫苏的是？",
+    "answer": "吸血姬",
+    "options": [
+      "吸血姬",
+      "二口女",
+      "小袖之手",
+      "萤草"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-230",
+    "question": "以下呱太中，手上系着纸鹤的是？",
+    "answer": "花鸟卷呱",
+    "options": [
+      "花鸟卷呱",
+      "辉夜姬呱",
+      "青行灯呱",
+      "彼岸花呱"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-231",
+    "question": "大天狗呱的扇子写着什么字？",
+    "answer": "呱",
+    "options": [
+      "呱",
+      "祭",
+      "畏",
+      "天"
+    ],
+    "correctIndex": 0
+  }
+]

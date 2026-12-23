@@ -1,0 +1,170 @@
+/* 版本 B 右侧每周周常预算试算卡：总计数字、堆叠构成条与可勾选项。 */
+@layer features {
+  .dr-side-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    margin-bottom: 10px;
+  }
+
+  .dr-side-title-row h3 {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .dr-budget-big-num {
+    color: var(--z-brand-primary);
+    font-size: 1.625rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  .dr-budget-unit {
+    margin-left: 4px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+
+  .dr-budget-sub-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 10px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .dr-budget-bar-stack {
+    display: flex;
+    gap: 2px;
+    height: 8px;
+    margin-bottom: var(--z-space-3);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--z-border-default) 42%, var(--z-bg-surface));
+    overflow: hidden;
+  }
+
+  .dr-budget-seg {
+    height: 100%;
+    transition: width 0.2s ease;
+  }
+
+  .dr-budget-seg--main {
+    background: var(--z-brand-primary);
+  }
+
+  .dr-budget-seg--info {
+    background: var(--dr-state-info);
+  }
+
+  .dr-budget-seg--success {
+    background: var(--z-success-fg);
+  }
+
+  .dr-budget-seg--warn {
+    background: var(--dr-state-warn);
+  }
+
+  .dr-budget-seg--secondary {
+    background: var(--z-brand-accent);
+  }
+
+  .dr-budget-seg--muted {
+    background: var(--z-text-2);
+  }
+
+  .dr-check-list {
+    display: grid;
+    gap: 6px;
+  }
+
+  .dr-check-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    padding: 8px 10px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: 1.45;
+    cursor: pointer;
+    transition:
+      border-color 0.14s ease,
+      background-color 0.14s ease;
+  }
+
+  .dr-check-item:hover {
+    border-color: color-mix(in srgb, var(--z-brand-primary) 55%, var(--z-border-default));
+  }
+
+  .dr-check-item--checked {
+    border-color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-brand-primary) 7%, var(--z-bg-surface));
+  }
+
+  .dr-check-item--extra {
+    border-style: dashed;
+  }
+
+  .dr-check-left {
+    display: flex;
+    align-items: flex-start;
+    flex: 1 1 auto;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+
+  /* 与多行说明文案顶部视觉对齐，基准尺寸由全局 ui-controls.css 统一提供。 */
+  .dr-root .dr-check-item input[type='checkbox'] {
+    margin-top: 2px;
+  }
+
+  .dr-check-left > span {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--z-text-1);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .dr-check-item--checked .dr-check-left > span {
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+
+  .dr-check-cost {
+    flex: 0 0 auto;
+    color: var(--z-text-2);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .dr-budget-reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .dr-budget-reset:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

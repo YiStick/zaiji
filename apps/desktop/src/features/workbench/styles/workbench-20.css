@@ -1,0 +1,147 @@
+/* 工作台 Design System 2.0 语义令牌样式层（零裸色值，全面对齐 Playground 现代通透美学）。 */
+@layer features {
+  .wb-page {
+    color: var(--z-text-1);
+  }
+
+  .wb-page .wb-overview {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    padding: var(--z-pad-card);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+  }
+
+  .wb-page .wb-date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 0 0 auto;
+    gap: 6px;
+    min-width: 124px;
+    white-space: nowrap;
+  }
+
+  .wb-page .wb-date strong {
+    font-size: var(--z-type-card);
+    font-weight: 600;
+    color: var(--z-text-1);
+  }
+
+  .wb-page .wb-summary {
+    flex: 1 1 460px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--z-gap-grid);
+    margin: 0;
+  }
+
+  .wb-page .wb-summary > div {
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+    padding: var(--z-pad-recessed);
+    border-left: 1px solid var(--z-border-subtle);
+  }
+
+  .wb-page .wb-summary dt {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-weight: 500;
+  }
+
+  .wb-page .wb-summary dd {
+    margin: 6px 0 0;
+    color: var(--z-text-1);
+    font-family: var(--z-font-numeric);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--z-type-kpi);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .wb-page .wb-summary dd span {
+    font-size: var(--z-type-meta);
+    font-weight: 500;
+    color: var(--z-text-2);
+  }
+
+  .wb-page .wb-workspace {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    overflow: hidden;
+  }
+
+  .wb-page .wb-card-tabs {
+    padding: 10px var(--z-pad-card);
+    gap: 6px;
+    border-bottom: 1px solid var(--z-border-subtle);
+    background: var(--z-bg-recessed);
+  }
+
+  .wb-page .wb-card-tabs > button {
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: var(--z-radius-ctrl);
+    border: 1px solid transparent;
+    color: var(--z-text-2);
+    font-size: var(--z-type-control);
+    font-weight: 500;
+    transition:
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      color var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard);
+  }
+
+  .wb-page .wb-card-tabs > button:not([aria-selected='true']):hover {
+    background: var(--z-bg-hover);
+    color: var(--z-text-1);
+  }
+
+  .wb-page .wb-card-tabs > button[aria-selected='true'] {
+    background: var(--z-bg-surface);
+    border-color: var(--z-border-default);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+    box-shadow: var(--z-shadow-card);
+  }
+
+  .wb-page .wb-card-tabs > button > span {
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+    border-radius: var(--z-radius-pill);
+    padding: 1px 7px;
+    font-size: 11px;
+  }
+
+  .wb-page .wb-foster-grid {
+    margin-top: 8px;
+  }
+
+  .wb-saving-pill {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: var(--z-idx-toast);
+    padding: 6px 12px;
+    border-radius: var(--z-radius-pill);
+    border: 1px solid var(--z-brand-soft-border);
+    background: var(--z-bg-overlay);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    box-shadow: var(--z-shadow-overlay);
+    pointer-events: none;
+  }
+
+  @container page (max-width: 680px) {
+    .wb-page .wb-summary {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

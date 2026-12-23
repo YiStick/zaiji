@@ -1,0 +1,164 @@
+[
+  {
+    "heroId": "329",
+    "awakened": true,
+    "id": "3292",
+    "name": "影回",
+    "type": "被动",
+    "icon": "/assets/skills/capture-4bf95d19b650ddc42c1656e150515d84025ccb9e10e5a16994f4c0de0e9e5519.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3291:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3291:1"
+        ],
+        "upgrade": "再次普攻概率增至30%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3291:1"
+        ],
+        "upgrade": "上限增至2次"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3291:1"
+        ],
+        "upgrade": "上限增至3次"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3291:1",
+          "tips:11:1"
+        ],
+        "upgrade": "（唯一效果）任一敌方回合结束时，30%概率为其附加1层弱点，上限3层"
+      }
+    ],
+    "effects": {
+      "buff:3291:1": {
+        "description": "海忍已经洞悉了她的敌人。",
+        "name": "弱点",
+        "references": []
+      },
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      }
+    },
+    "baseDescription": "普攻时，10%概率对同一目标再次普攻，上限1次，此上限在转变目标时重置。\n消耗弱点后，使用普攻攻击另一随机敌方目标。"
+  },
+  {
+    "heroId": "329",
+    "awakened": true,
+    "id": "3293",
+    "name": "潜影",
+    "type": "主动",
+    "icon": "/assets/skills/capture-ae083ea4cfce1857d459fcc9ff4a82049fe46fe5f581e9f6393cc53fea7cd9fc.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:3294:1",
+          "buff:3294:1",
+          "tips:20:1",
+          "tips:2:1",
+          "tips:103:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:3294:1",
+          "buff:3294:1",
+          "tips:20:1",
+          "tips:2:1",
+          "tips:103:1"
+        ],
+        "upgrade": "潜影提升效果抵抗增至20%、提升速度增至20点"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:3294:1",
+          "buff:3294:1",
+          "tips:20:1",
+          "tips:2:1",
+          "tips:103:1"
+        ],
+        "upgrade": "偷袭后，增加自身50%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:3294:1",
+          "buff:3294:1",
+          "tips:20:1",
+          "tips:2:1",
+          "tips:103:1"
+        ],
+        "upgrade": "潜影提升效果抵抗增至30%、提升速度增至30点"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:3294:1",
+          "buff:3294:1",
+          "tips:20:1",
+          "tips:2:1",
+          "tips:103:1"
+        ],
+        "upgrade": "拥有潜影时，影回的追加普攻概率额外增加50%，直到下一次攻击结束"
+      }
+    ],
+    "effects": {
+      "tips:3294:1": {
+        "description": "海忍特殊机制，此守护仅友方可见，敌方不可见。",
+        "name": "暗中守护",
+        "references": []
+      },
+      "buff:3294:1": {
+        "description": "提升10%效果抵抗、10点速度。",
+        "name": "潜影",
+        "references": []
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:103:1": {
+        "description": "被混乱的敌方在行动时，强制使用普攻攻击场上随机目标。",
+        "name": "混乱",
+        "references": []
+      }
+    },
+    "baseDescription": "暗中守护友方目标并使自身进入潜影状态，持续1回合。\n当暗中守护目标首次受到攻击时，海忍将对攻击来源进行一次偷袭，造成攻击100%伤害，并恢复等量生命，并有100%基础概率使攻击来源混乱1回合。"
+  }
+]

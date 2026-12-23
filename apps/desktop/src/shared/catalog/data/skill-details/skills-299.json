@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "358",
+    "awakened": true,
+    "id": "3581",
+    "name": "落溟",
+    "type": "普攻",
+    "icon": "/assets/skills/game-cbad18e6448b225cbd9cb37103ec57d35f989da05be57b941ac87d0ebde9d53b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "掷出一株彼岸花，对目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "358",
+    "awakened": true,
+    "id": "3582",
+    "name": "赤色凋零",
+    "type": "主动",
+    "icon": "/assets/skills/game-a8349db36228a21ddd7bc034a8b3d029d1efbf33c364a2760f3098a709f11598.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:21:1",
+          "buff:3582:1",
+          "tips:35831:1",
+          "buff:3581:1",
+          "skill:3585:1",
+          "skill:3584:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:21:1",
+          "buff:3582:1",
+          "tips:35831:1",
+          "buff:3581:1",
+          "skill:3585:1",
+          "skill:3584:1"
+        ],
+        "upgrade": "每次离开沉眠后，永久增加10%攻击，上限3层"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:21:1",
+          "buff:3582:1",
+          "tips:35831:1",
+          "buff:3581:1",
+          "skill:3585:1",
+          "skill:3584:1"
+        ],
+        "upgrade": "『花烬』消耗鬼火增加1点"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:21:1",
+          "buff:3582:1",
+          "tips:35831:1",
+          "buff:3581:1",
+          "skill:3585:1",
+          "skill:3584:1"
+        ],
+        "upgrade": "每次离开沉眠后，由回收溟种获得的溟花的上限增加1层"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:21:1",
+          "buff:3582:1",
+          "tips:35831:1",
+          "buff:3581:1",
+          "skill:3585:1",
+          "skill:3584:1"
+        ],
+        "upgrade": "先机：施放『赤色凋零』"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:21:1": {
+        "description": "区别于受到伤害，失去生命不会暴击，无法被护盾吸收，不触发受到伤害相关效果。",
+        "name": "失去",
+        "references": []
+      },
+      "buff:3582:1": {
+        "description": "增加主动技能『花烬』；回合结束时，每有1层溟种受到夜溟彼岸花攻击100%伤害；若该伤害被免疫或被护盾完全吸收，则额外为夜溟彼岸花增加1层溟花。",
+        "name": "溟种",
+        "references": []
+      },
+      "tips:35831:1": {
+        "description": "处于无法动作状态， 免疫伤害、减益效果、控制效果和放逐；溟种全部被清除时移除自身所有溟花，并离开沉眠。",
+        "name": "沉眠",
+        "references": []
+      },
+      "buff:3581:1": {
+        "description": "获得时每层治疗自身生命上限10%的生命，上限10层；携带溟花时，攻击后施放『火照之路』。",
+        "name": "溟花",
+        "references": []
+      },
+      "official-skill:0:3585": {
+        "name": "花烬",
+        "description": "选择1个携带溟种的友方，移除目标和自身各1个溟种。",
+        "upgrades": {}
+      },
+      "official-skill:1:3584": {
+        "name": "火照之路",
+        "description": "在目标处盛开彼岸花，每有1层溟花，夜溟彼岸花对目标造成1次攻击80%伤害；每次溟花伤害较前一次额外增加一个随机目标。施放后失去所有溟花，然后增加自身25%行动条。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果。\n失去自身当前40%生命，向敌方撒出6个溟种，优先选择携带溟种较少的目标，自身进入沉眠。回合开始时，若处于沉眠，回收所有溟种并获得等量溟花，最多获得3层，然后离开沉眠。\n携带溟花时无法施放。"
+  }
+]

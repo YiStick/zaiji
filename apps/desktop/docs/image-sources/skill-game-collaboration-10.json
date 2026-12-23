@@ -1,0 +1,35 @@
+[
+  {
+    "heroId": "564",
+    "skillId": "5641",
+    "skillName": "音符纷飞",
+    "page": "https://www.9game.cn/yys/9862889.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240229/9/25/9b58d0d47ffea88c124c395838f7772d.jpg",
+    "sha256": "5ef87dff60076381034836e35fdd84851f6e66125a60c9ac5f0c21f889d7c66b",
+    "local": "/assets/skills/game-5ef87dff60076381034836e35fdd84851f6e66125a60c9ac5f0c21f889d7c66b.png",
+    "indexHash": "62763c6667ea5c2e68a8b79930f68f1e",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "564",
+    "skillId": "5642",
+    "skillName": "羁绊二重奏",
+    "page": "https://www.9game.cn/yys/9862889.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240229/5/5/81c1f57503497faaaa7644aee5153471.jpg",
+    "sha256": "6025f88c780bbef160b9f03cbac1d7635e0b32bc0188f45cfc235a9fc3dd7d14",
+    "local": "/assets/skills/game-6025f88c780bbef160b9f03cbac1d7635e0b32bc0188f45cfc235a9fc3dd7d14.png",
+    "indexHash": "23f04ad44456564f6bb89cb54725ff59",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "564",
+    "skillId": "5643",
+    "skillName": "守护定格",
+    "page": "https://www.9game.cn/yys/9862889.html",
+    "imageSource": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240229/5/21/a768d415d2e0b2b27df6513507c07241.jpg",
+    "sha256": "2841d61e35dff29a757a30a44f6e0dca0fbb6ee03e9c34af8f3b8ffdad6a42ce",
+    "local": "/assets/skills/game-2841d61e35dff29a757a30a44f6e0dca0fbb6ee03e9c34af8f3b8ffdad6a42ce.png",
+    "indexHash": "6c6f667792bd1787c8a0de4a9523636d",
+    "package": "icon2.wpk"
+  }
+]

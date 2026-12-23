@@ -1,0 +1,179 @@
+{
+  "550": {
+    "name": "孔雀明王",
+    "avatar": "/assets/shikigami/550.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "流羽风",
+      "羽化",
+      "迷离之境"
+    ]
+  },
+  "551": {
+    "name": "寻森小鹿男",
+    "avatar": "/assets/shikigami/551.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "林间息",
+      "寻鹿迹",
+      "森之契"
+    ]
+  },
+  "552": {
+    "name": "慧明灯",
+    "avatar": "/assets/shikigami/552.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "净秽",
+      "业回",
+      "正念"
+    ]
+  },
+  "553": {
+    "name": "闻人翊悬",
+    "avatar": "/assets/shikigami/553.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "火拳",
+      "火浣重重",
+      "焰力千钧"
+    ]
+  },
+  "554": {
+    "name": "纺愿缘结神",
+    "avatar": "/assets/shikigami/554.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "纺缘",
+      "守缘刃",
+      "与世结缘"
+    ]
+  },
+  "555": {
+    "name": "渺念萤草",
+    "avatar": "/assets/shikigami/555.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "流光之箭",
+      "渺渺一旅",
+      "萤光落世"
+    ]
+  },
+  "556": {
+    "name": "天照",
+    "avatar": "/assets/shikigami/556.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "神光",
+      "无灭",
+      "神圣裁决"
+    ]
+  },
+  "557": {
+    "name": "伊邪那美",
+    "avatar": "/assets/shikigami/557.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "湮灭",
+      "神赐之吻",
+      "灭世之舞"
+    ]
+  },
+  "558": {
+    "name": "盗人神",
+    "avatar": "/assets/shikigami/558.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "攻无备",
+      "盗亦有道"
+    ]
+  },
+  "559": {
+    "name": "本真三尾狐",
+    "avatar": "/assets/shikigami/559.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "摄心",
+      "灵合",
+      "狐惑魅影"
+    ]
+  },
+  "561": {
+    "name": "泷",
+    "avatar": "/assets/shikigami/561.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "湍刃",
+      "泷之决荡"
+    ]
+  },
+  "562": {
+    "name": "鲸汐千姬",
+    "avatar": "/assets/shikigami/562.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "汐念",
+      "鲛人歌",
+      "鲸息洄梦"
+    ]
+  },
+  "563": {
+    "name": "初音未来",
+    "avatar": "/assets/shikigami/563.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "音弦动",
+      "音律起",
+      "音之舞曲"
+    ]
+  },
+  "564": {
+    "name": "镜音铃·连",
+    "avatar": "/assets/shikigami/564.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "音符纷飞",
+      "羁绊二重奏",
+      "守护定格"
+    ]
+  },
+  "565": {
+    "name": "福悦座敷童子",
+    "avatar": "/assets/shikigami/565.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "达摩出击",
+      "福运积存",
+      "魂火除厄"
+    ]
+  },
+  "566": {
+    "name": "晨晖惠比寿",
+    "avatar": "/assets/shikigami/566.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "礼教",
+      "洪福降临",
+      "委以重任"
+    ]
+  },
+  "567": {
+    "name": "申屠子夜",
+    "avatar": "/assets/shikigami/567.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "寒冰乍破",
+      "画水镂冰"
+    ]
+  },
+  "568": {
+    "name": "龙吟铃鹿御前",
+    "avatar": "/assets/shikigami/568.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "麓魂·破刃",
+      "麓魂·共赴",
+      "麓魂·远征"
+    ]
+  }
+}

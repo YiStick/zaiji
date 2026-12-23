@@ -1,0 +1,116 @@
+[
+  {
+    "heroId": "331",
+    "awakened": true,
+    "id": "3312",
+    "name": "积重难返",
+    "type": "主动",
+    "icon": "/assets/skills/game-08d96262da4421bbc4874e3d650f465d7c7ded7643386f8ff4d7cc6b8bf233e9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1",
+          "tips:3312:1",
+          "tips:2:1",
+          "buff:3318:1",
+          "skill:3316:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1",
+          "tips:3312:1",
+          "tips:2:1",
+          "buff:3318:1",
+          "skill:3316:1"
+        ],
+        "upgrade": "非召唤物的友方阵亡时，获得3层仇恨印记"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1",
+          "tips:3312:1",
+          "tips:2:1",
+          "buff:3318:1",
+          "skill:3316:1"
+        ],
+        "upgrade": "消耗鬼火减少3点"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1",
+          "tips:3312:1",
+          "tips:2:1",
+          "buff:3318:1",
+          "skill:3316:1"
+        ],
+        "upgrade": "触发概率增至100%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3312:1",
+          "tips:3312:1",
+          "tips:2:1",
+          "buff:3318:1",
+          "tips:7:1",
+          "skill:3316:1"
+        ],
+        "upgrade": "先机：获得6层仇恨印记"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3312:1": {
+        "description": "御怨般若的特殊机制，上限9层，每层自身提升10%效果抵抗和5%伤害减免。当达到上限时，解除自身所有控制效果并增加45%行动条。\n开启封印结界时，无法获得仇恨印记。",
+        "name": "仇恨印记",
+        "references": []
+      },
+      "tips:3312:1": {
+        "description": "使敌方全体被动技能替换为「怨恨袪除」，御魂套装效果替换为「仇鬼」，原有被动、御魂效果视同受到压制及封印，对怪物无效。\n结界中，御怨般若提升30点速度。每个非召唤物的敌方，在其回合结束后将使1个鬼面破碎。",
+        "name": "封印结界",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:3318:1": {
+        "description": "提升50%暴击，降低35%伤害。",
+        "name": "仇恨蔓延",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "official-skill:0:3316": {
+        "name": "怨恨袪除",
+        "description": "敌方可主动施放此技能，击碎2个鬼面，使封印结界提早关闭。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果。\n当敌方造成伤害暴击时，40%概率获得1层仇恨印记，每个行动内最多触发一次。\n【施放】需消耗9层仇恨印记来施放。开启附有9个鬼面的封印结界笼罩敌方；所有鬼面破碎时自动关闭结界，并有100%基础概率为敌方全体附加仇恨蔓延，持续1回合。\n每攻击1个带有仇恨蔓延的敌方目标时，立即获得1层仇恨印记。"
+  }
+]

@@ -1,0 +1,135 @@
+[
+  {
+    "heroId": "218",
+    "awakened": true,
+    "id": "2182",
+    "name": "羽清",
+    "type": "被动",
+    "icon": "/assets/skills/capture-40a06439988bc5029d277eba19a5f90a99e85259788c2197dc1f8e3c88ffbd7f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:1:1",
+          "tips:3:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:1:1",
+          "tips:3:1"
+        ],
+        "upgrade": "触发概率增至70%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:1:1",
+          "tips:3:1"
+        ],
+        "upgrade": "触发概率增至100%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "tips:10:1"
+        ],
+        "upgrade": "『正义之刺』、『群鸦乱舞』邀战友方时，驱散或解除其带有的所有控制效果"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:1:1",
+          "tips:3:1",
+          "tips:10:1"
+        ],
+        "upgrade": "额外驱散或解除1名随机友方带的1个控制效果"
+      }
+    ],
+    "effects": {
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "tips:10:1": {
+        "description": "被邀战的友方，将使用普攻攻击同个敌方目标。",
+        "name": "邀战",
+        "references": []
+      }
+    },
+    "baseDescription": "友方普攻时，增加5%行动条。回合开始时，有50%概率驱散或解除自身的1个控制效果。"
+  },
+  {
+    "heroId": "219",
+    "awakened": true,
+    "id": "2191",
+    "name": "鬼葫芦",
+    "type": "普攻",
+    "icon": "/assets/skills/game-15ae022723b20d805d39e464a3bf893703bc02d2bc4ac2c3b6259adf721873e4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2192:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2192:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2192:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2192:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2192:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "buff:2192:1": {
+        "description": "不可驱散，增加『鬼葫芦』攻击次数。",
+        "name": "狂气",
+        "references": []
+      }
+    },
+    "baseDescription": "以妖力操控鬼葫芦喷出瘴气攻击敌方目标，造成攻击100%伤害。若非进行反击，则每层狂气增加1次攻击次数。"
+  }
+]

@@ -1,0 +1,94 @@
+/* 资产网格选择器与账号预设 / 阵容推荐导入卡片列表。 */
+@layer features {
+  .lc-picker-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lc-picker-search {
+    flex: 1 1 180px;
+    min-width: 160px;
+  }
+
+  .lc-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 8px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .lc-picker-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: auto;
+    padding: 8px 4px;
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 9px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .lc-picker-tile:hover,
+  .lc-picker-tile.is-active {
+    border-color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-bg-recessed) 55%, var(--z-bg-surface));
+  }
+
+  .lc-picker-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--z-border-default);
+    background: var(--z-bg-recessed);
+  }
+
+  .lc-picker-img--square {
+    border-radius: 8px;
+    object-fit: contain;
+  }
+
+  .lc-picker-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .lc-picker-meta {
+    font-size: 10px;
+    color: var(--z-text-2);
+  }
+
+  .lc-import-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 420px;
+    overflow-y: auto;
+  }
+
+  .lc-import-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 10px;
+  }
+
+  .lc-import-card:hover {
+    border-color: var(--z-brand-primary);
+  }
+}

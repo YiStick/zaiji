@@ -1,0 +1,195 @@
+/* 式神推荐详情弹框内部排版样式；弹框外壳与滚动由 @zaiji/ui Dialog 维护。 */
+@layer features {
+  .shikigami-detail-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-4);
+  }
+
+  .shikigami-detail-hero-main {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-3);
+    min-width: 0;
+  }
+
+  .shikigami-detail-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-1);
+    min-width: 0;
+  }
+
+  .shikigami-detail-hero-copy h3 {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-section);
+    line-height: var(--leading-section);
+  }
+
+  .shikigami-detail-hero-copy p {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .shikigami-detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    margin-top: var(--z-space-5);
+    padding-top: var(--z-space-5);
+    border-top: 1px solid var(--z-border-default);
+  }
+
+  .shikigami-detail-section h3 {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
+  .shikigami-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    gap: var(--z-space-3);
+  }
+
+  .shikigami-detail-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-1);
+    padding: var(--z-space-3);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .shikigami-detail-stat span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .shikigami-detail-stat strong {
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shikigami-detail-note {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+    line-height: var(--leading-body);
+    overflow-wrap: anywhere;
+  }
+
+  .shikigami-detail-muted {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .shikigami-detail-instances {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+
+  .shikigami-detail-instance {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    padding: var(--z-space-2) var(--z-space-3);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shikigami-detail-cat-bars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: var(--z-space-3);
+  }
+
+  .shikigami-detail-lineups-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+
+  .shikigami-detail-lineups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+  }
+
+  .shikigami-detail-lineup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    padding: var(--z-space-3) var(--z-space-4);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .shikigami-detail-lineup-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+
+  .shikigami-detail-lineup-title {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
+  .shikigami-detail-lineup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .shikigami-detail-lineup-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .shikigami-detail-lineup-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    padding-top: var(--z-space-2);
+    border-top: 1px solid var(--z-border-default);
+  }
+
+  .shikigami-detail-lineup-body p {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

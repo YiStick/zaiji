@@ -1,0 +1,182 @@
+{
+  "587": {
+    "name": "木之本樱",
+    "avatar": "/assets/shikigami/587.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "疾风",
+      "幻影",
+      "火焰"
+    ]
+  },
+  "588": {
+    "name": "李小狼",
+    "avatar": "/assets/shikigami/588.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "火神招来",
+      "魔力追踪",
+      "雷帝招来"
+    ]
+  },
+  "590": {
+    "name": "妙主九命猫",
+    "avatar": "/assets/shikigami/590.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "毛呼毛呼",
+      "国王驾到",
+      "猫的报仇"
+    ]
+  },
+  "591": {
+    "name": "雪御前",
+    "avatar": "/assets/shikigami/591.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "雪立·裁",
+      "龙胆·绽",
+      "千雪·斩"
+    ]
+  },
+  "592": {
+    "name": "平将门",
+    "avatar": "/assets/shikigami/592.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "凌空一击",
+      "时隙轮转",
+      "骄阳长明"
+    ]
+  },
+  "593": {
+    "name": "妖刀姬·绯夜猎刃",
+    "avatar": "/assets/shikigami/593.png",
+    "rarity": "UR",
+    "referenceSkills": [
+      "锋芒前奏",
+      "霞光小调",
+      "午夜猎歌"
+    ]
+  },
+  "594": {
+    "name": "梦引蝴蝶精",
+    "avatar": "/assets/shikigami/594.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "摇铃",
+      "灵梦",
+      "梦引之声"
+    ]
+  },
+  "595": {
+    "name": "梦山白藏主",
+    "avatar": "/assets/shikigami/595.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "驭我之名",
+      "白狐咒",
+      "斩梦刀 "
+    ]
+  },
+  "596": {
+    "name": "神无月",
+    "avatar": "/assets/shikigami/596.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "捕梦",
+      "织梦曲",
+      "美梦赐予"
+    ]
+  },
+  "597": {
+    "name": "葛叶",
+    "avatar": "/assets/shikigami/597.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "狐言",
+      "渡灵",
+      "狐影阵"
+    ]
+  },
+  "598": {
+    "name": "灼华桃花妖",
+    "avatar": "/assets/shikigami/598.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "回春舞",
+      "携芳意",
+      "醒时花"
+    ]
+  },
+  "599": {
+    "name": "蚀月吸血姬",
+    "avatar": "/assets/shikigami/599.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "蝠击",
+      "寐息",
+      "月染幽红"
+    ]
+  },
+  "600": {
+    "name": "市加美",
+    "avatar": "/assets/shikigami/600.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "是身如幻",
+      "爱见舍离",
+      "寂灭现前"
+    ]
+  },
+  "601": {
+    "name": "思金神",
+    "avatar": "/assets/shikigami/601.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "焰途",
+      "警醒",
+      "智火长明"
+    ]
+  },
+  "602": {
+    "name": "天火命铃彦姬",
+    "avatar": "/assets/shikigami/602.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "铃刀",
+      "焚心照夜",
+      "与我燎原"
+    ]
+  },
+  "603": {
+    "name": "毗沙门天",
+    "avatar": "/assets/shikigami/603.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "震拳",
+      "戒·定·慧",
+      "撼天伏魔棍"
+    ]
+  },
+  "604": {
+    "name": "不相狐禅",
+    "avatar": "/assets/shikigami/604.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "当骰一击",
+      "时也运也",
+      "狐影戏法"
+    ]
+  },
+  "605": {
+    "name": "洛天依",
+    "avatar": "/assets/shikigami/605.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "扬音",
+      "我心共鸣",
+      "天依万象"
+    ]
+  }
+}

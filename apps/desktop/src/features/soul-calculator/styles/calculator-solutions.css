@@ -1,0 +1,39 @@
+/* 排名列表优先展示名次和目标值，六件明细按需展开，避免十五套撑成长页面。 */
+@layer features {
+  .soul-solutions {
+    display: grid;
+    gap: var(--z-space-3);
+  }
+  .soul-solution {
+    min-width: 0;
+    padding: var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+  .soul-solution > summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-3);
+    align-items: center;
+    cursor: pointer;
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+  }
+  .soul-solution > summary:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 4px;
+  }
+  .soul-solution-toggle {
+    margin-left: auto;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .soul-solution[open] > summary {
+    margin-bottom: var(--z-space-4);
+  }
+  .soul-solution[open] .soul-solution-toggle span {
+    display: inline-block;
+    transform: rotate(180deg);
+  }
+}

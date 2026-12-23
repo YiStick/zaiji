@@ -1,0 +1,10 @@
+[
+  { "id": "taiyin", "name": "太阴符咒", "category": "base", "minStar": 1, "maxStar": 6, "primaryReward": "经验" },
+  { "id": "sanshinei", "name": "伞室内", "category": "variant", "minStar": 1, "maxStar": 6, "primaryReward": "体力" },
+  { "id": "douyu", "name": "斗鱼", "category": "variant", "minStar": 1, "maxStar": 6, "primaryReward": "体力" },
+  { "id": "taigu", "name": "太鼓", "category": "variant", "minStar": 1, "maxStar": 6, "primaryReward": "勾玉" },
+  { "id": "longche", "name": "胧车", "category": "special", "minStar": 4, "maxStar": 6, "primaryReward": "结界鳞与经验" },
+  { "id": "guiying", "name": "鬼火烧", "category": "special", "minStar": 4, "maxStar": 6, "primaryReward": "式神碎片与经验" },
+  { "id": "hulujiu", "name": "葫芦酒", "category": "special", "minStar": 4, "maxStar": 6, "primaryReward": "式神碎片与经验" },
+  { "id": "kouliang", "name": "口粮", "category": "special", "minStar": 4, "maxStar": 6, "primaryReward": "达摩与经验" }
+]

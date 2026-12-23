@@ -1,0 +1,16 @@
+# 角色预设头像与头像框只读维护探针；不参与正式安装包分发。
+[package]
+name = "zaiji-avatar-probe"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/YiStick/zaiji"
+
+[workspace]
+
+[lib]
+name = "zaiji_avatar_probe_v1"
+crate-type = ["cdylib"]
+
+[dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_LibraryLoader"] }

@@ -1,0 +1,737 @@
+[
+  {
+    "id": "shujiang",
+    "name": "姝酱的小本本",
+    "avatar": "/assets/creators/shujiang.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "secondaryCategories": [
+      "guild"
+    ],
+    "roleLabel": "全能一图流 · 御魂方案 & 萌新科普",
+    "summary": "顶流一图流与数据科普作者，全式神培养表、御魂整理参考及结界突破/道馆浓缩方案极适合萌新及中练度玩家。",
+    "tags": [
+      "活动爬塔",
+      "超鬼王",
+      "御魂整理",
+      "萌新科普",
+      "契灵",
+      "结界突破",
+      "道馆"
+    ],
+    "activeEvidence": "2025–2026 持续更新全式神培养表、2026-05-22 B站有效属性动态及超鬼王与道馆一图流攻略。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "姝酱的小本本",
+        "url": "https://space.bilibili.com/687489264",
+        "note": "34.5万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "姝酱的小本本"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "姝酱的小本本"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "姝酱的小本本",
+        "url": "https://weibo.com/u/6214532850"
+      }
+    }
+  },
+  {
+    "id": "chachaer",
+    "name": "yys查查尔",
+    "aliases": [
+      "查查尔"
+    ],
+    "avatar": "/assets/creators/chachaer.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "roleLabel": "高产速查表 · 超鬼王 & 一键阵容码",
+    "summary": "微博 53 万+粉高产 PVE 博主，大型活动首日即出全星级速查表与一键阵容码，抄作业效率极高。",
+    "tags": [
+      "超鬼王",
+      "活动爬塔",
+      "契灵",
+      "真蛇",
+      "阵容码"
+    ],
+    "activeEvidence": "2026-11 SP祸津神超鬼王 Day1–Day6 速查与契灵门票攻略持续日更；本仓库已收录 8 条原创阵容。",
+    "platforms": {
+      "douyin": {
+        "status": "nickname",
+        "handle": "yys查查尔"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "yys查查尔"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "yys查查尔",
+        "url": "https://weibo.com/u/6586002722",
+        "note": "53万+粉"
+      },
+      "bilibili": {
+        "status": "verified",
+        "handle": "查查尔",
+        "url": "https://space.bilibili.com/360763287",
+        "note": "2.9万粉，官方认证账号"
+      }
+    },
+    "repoLinks": [
+      {
+        "section": "lineup-recommendations",
+        "label": "已收录 8 条原创阵容"
+      }
+    ]
+  },
+  {
+    "id": "meibusini",
+    "name": "梅布斯尼",
+    "avatar": "/assets/creators/meibusini.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "roleLabel": "超话大咖 · 活动文档 & 梯度节奏榜",
+    "summary": "微博近百万粉超话大咖，活动期高频产出在线文档、轮椅阵容与式神梯度节奏榜，并配合 B站直播答疑。",
+    "tags": [
+      "超鬼王",
+      "活动爬塔",
+      "新式神测评",
+      "版本前瞻"
+    ],
+    "activeEvidence": "2025–2026 持续更新 SP祸津神超鬼王全打法、联动与新式神测评并同步直播答疑。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "梅布斯尼",
+        "url": "https://space.bilibili.com/3086485",
+        "note": "1.9万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "梅布斯尼"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "梅布斯尼"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "梅布斯尼",
+        "url": "https://weibo.com/u/3844352208"
+      }
+    }
+  },
+  {
+    "id": "juzhenboshi",
+    "name": "矩阵博士",
+    "avatar": "/assets/creators/juzhenboshi.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "roleLabel": "多图流全攻略 · 秘闻逃课 & 资源规划",
+    "summary": "擅长排版精良的多图流全攻略、全秘闻低配逃课思路、六道之门解法及勾玉/御灵票资源规划。",
+    "tags": [
+      "活动爬塔",
+      "秘闻百战",
+      "六道之门",
+      "资源规划"
+    ],
+    "activeEvidence": "2025-02 至 2026-05 持续在 B站与微博更新多图攻略；本仓库已收录 4 条原创秘闻/六道阵容。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "矩阵博士",
+        "url": "https://space.bilibili.com/31683520",
+        "note": "6.6万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "矩阵博士"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "矩阵博士"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "矩阵博士",
+        "url": "https://weibo.com/u/6061200980"
+      }
+    },
+    "repoLinks": [
+      {
+        "section": "lineup-recommendations",
+        "label": "已收录 4 条秘闻/六道阵容"
+      }
+    ]
+  },
+  {
+    "id": "mico-linmusen",
+    "name": "Mico林木森",
+    "avatar": "/assets/creators/mico-linmusen.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "roleLabel": "硬核副本速刷 · 魂王神罚 & 极逢魔",
+    "summary": "全平台同步的高产 PVE 硬核博主，御魂副本速刷、极逢魔高分与契灵清理覆盖极全。",
+    "tags": [
+      "魂王",
+      "神罚",
+      "虚无",
+      "极逢魔",
+      "契灵",
+      "超鬼王"
+    ],
+    "activeEvidence": "2025–2026 持续紧跟石长姬/SP祸津神等版本更新魂王、神罚、逢魔与抖音懒人作业。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "Mico林木森",
+        "url": "https://space.bilibili.com/24618460"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "Mico林木森（摆烂版）",
+        "searchQuery": "Mico林木森"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "Mico林木森"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "Mico林木森",
+        "url": "https://weibo.com/u/5760856251"
+      }
+    }
+  },
+  {
+    "id": "dashen-2023",
+    "name": "大肾2023",
+    "avatar": "/assets/creators/dashen-2023.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pve",
+    "roleLabel": "日常周常合集维护 · 魂王 & 僵尸寮",
+    "summary": "专注日常/周常 PVE 阵容合集与在线阵容码长期维护，兼攻魂王提速与僵尸寮提赏金教学。",
+    "tags": [
+      "魂土",
+      "魂王",
+      "契灵",
+      "日常周常",
+      "僵尸寮"
+    ],
+    "activeEvidence": "2025-11 更新 SP蝴蝶魂王 21S 与僵尸寮教学；2026-10-31 持续维护咲耶版本 PVE 阵容合集。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "大肾2023",
+        "url": "https://space.bilibili.com/500310511"
+      }
+    },
+    "repoLinks": [
+      {
+        "section": "lineup-recommendations",
+        "label": "已收录 134 条 PVE 阵容合集"
+      }
+    ],
+    "extraLinks": [
+      {
+        "label": "PVE 阵容公共合集",
+        "url": "https://pve.pinganzhi.cn/"
+      }
+    ]
+  },
+  {
+    "id": "yingyingjing",
+    "name": "嘤嘤井",
+    "avatar": "/assets/creators/yingyingjing.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "roleLabel": "硬核速刷作业 · 超鬼王低星 & 御魂整理",
+    "summary": "老牌硬核作业 UP 主，擅长超鬼王低星极速清场、高配低配分档阵容与爆仓御魂整理。",
+    "tags": [
+      "超鬼王",
+      "活动爬塔",
+      "逢魔",
+      "御魂整理"
+    ],
+    "activeEvidence": "2025-11 连续发布超鬼王 SP茶几 2星15s/3星27–33s 低星速刷视频与逢魔作业。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "嘤嘤井",
+        "url": "https://space.bilibili.com/600454",
+        "note": "9.5万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "嘤嘤井"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "嘤嘤井"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "嘤嘤井",
+        "url": "https://weibo.com/u/6270284478"
+      }
+    }
+  },
+  {
+    "id": "huaixia-sanshi",
+    "name": "YYS槐夏三十",
+    "aliases": [
+      "槐夏三十"
+    ],
+    "avatar": "/assets/creators/huaixia-sanshi.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pve",
+    "secondaryCategories": [
+      "pvp"
+    ],
+    "roleLabel": "多档变阵细讲 · 魂王逢魔 & 秘闻",
+    "summary": "网易大神与 B站/抖音多栖核心作者，低中高配变阵与收益解读细致严谨，兼顾挂机斗技。",
+    "tags": [
+      "魂王",
+      "神罚",
+      "逢魔",
+      "秘闻",
+      "超鬼王",
+      "挂机名士"
+    ],
+    "activeEvidence": "2024-11 至 2026 持续覆盖鬼金羊、神无月、咲耶、思金神、SP祸津神等版本 PVE 与秘闻挂机。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "YYS槐夏三十",
+        "url": "https://space.bilibili.com/40403050",
+        "note": "2.0万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "YYS槐夏三十"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "槐夏三十 / YYS槐夏三十",
+        "searchQuery": "YYS槐夏三十"
+      },
+      "weibo": {
+        "status": "nickname",
+        "handle": "槐夏三十 / YYS槐夏三十",
+        "searchQuery": "YYS槐夏三十"
+      }
+    }
+  },
+  {
+    "id": "yys-wenwen",
+    "name": "yys雯雯",
+    "avatar": "/assets/creators/yys-wenwen.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "secondaryCategories": [
+      "guild"
+    ],
+    "roleLabel": "活动日程导航 · 魂王 & 道馆一图流",
+    "summary": "微博超话粉丝大咖，以清晰的活动首日流程、月度日程表及道馆/突破一图流整理闻名。",
+    "tags": [
+      "魂王",
+      "魂土",
+      "逢魔",
+      "活动日程表",
+      "爬塔",
+      "道馆",
+      "结界突破"
+    ],
+    "activeEvidence": "2024–2026 持续在微博与 B站更新 SP祸津神等版本超鬼王、魂王日常及道馆进攻一图流。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "yys雯雯",
+        "url": "https://space.bilibili.com/350868887",
+        "note": "3.8万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "yys雯雯"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "yys雯雯"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "yys雯雯",
+        "url": "https://weibo.com/u/1691328027"
+      }
+    }
+  },
+  {
+    "id": "xu-ok",
+    "name": "待机中的徐OK",
+    "aliases": [
+      "徐OK",
+      "徐OKK"
+    ],
+    "avatar": "/assets/creators/xu-ok.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "secondaryCategories": [
+      "pvp"
+    ],
+    "roleLabel": "多练度御魂方案 · 爬塔 & 超鬼王",
+    "summary": "经典多练度御魂方案码长期维护者，同时覆盖大型活动高中低配阵容与平民斗技图文码。",
+    "tags": [
+      "御魂整理",
+      "活动爬塔",
+      "超鬼王",
+      "平民斗技"
+    ],
+    "activeEvidence": "2024–2026 活跃于微博（30万+粉）与 B站，持续更新超鬼王、周年庆爬塔与御魂方案。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "待机中的徐OK",
+        "url": "https://space.bilibili.com/471804387",
+        "note": "1.7万粉，别名徐OKK"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "待机中的徐OK",
+        "url": "https://weibo.com/u/7306846943",
+        "note": "30万+粉"
+      }
+    }
+  },
+  {
+    "id": "yys-fanghan",
+    "name": "yys方寒",
+    "avatar": "/assets/creators/yys-fanghan.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "secondaryCategories": [
+      "guild"
+    ],
+    "roleLabel": "分练度御魂方案 15.5 · 超鬼王 & 狭间",
+    "summary": "分练度御魂弃置/强化方案持续迭代至 15.5 版，兼做超鬼王速查、狭间暗域与兑换码汇总。",
+    "tags": [
+      "御魂整理",
+      "超鬼王",
+      "活动高伤",
+      "狭间暗域",
+      "萌新"
+    ],
+    "activeEvidence": "2026-08-28 发布御魂方案 15.5 版，微博与网易大神持续更新版本活动攻略。",
+    "platforms": {
+      "bilibili": {
+        "status": "nickname",
+        "handle": "yys方寒"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "yys方寒"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "yys方寒"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "yys方寒",
+        "url": "https://weibo.com/u/7596104274"
+      }
+    },
+    "repoLinks": [
+      {
+        "section": "soul-discard",
+        "label": "已收录御魂整理方案 15.5"
+      }
+    ]
+  },
+  {
+    "id": "maoshiba",
+    "name": "意气风发猫十八",
+    "avatar": "/assets/creators/maoshiba.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pve",
+    "roleLabel": "平民低配挂机 · 契灵 & 逢魔高分",
+    "summary": "网易大神创作团与 B站 PVE 调号博主，主打平民低配通用挂机、逢魔高分与备战规划。",
+    "tags": [
+      "契灵",
+      "逢魔高分",
+      "超鬼王",
+      "爬塔",
+      "低配挂机"
+    ],
+    "activeEvidence": "2025-08 至 2026 持续更新荒骷髅高分、超鬼王备战及新式神养成攻略。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "意气风发猫十八",
+        "url": "https://space.bilibili.com/3493131687299489",
+        "note": "1.2万粉"
+      }
+    }
+  },
+  {
+    "id": "simon-anan",
+    "name": "Simon安安",
+    "aliases": [
+      "安安阴阳师"
+    ],
+    "avatar": "/assets/creators/simon-anan.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pve",
+    "roleLabel": "御魂方案码迭代 · 契灵清理 & 直播实测",
+    "summary": "专注全练度御魂弃置方案码迭代与星痕御魂适配，晚间直播实测最新副本阵容。",
+    "tags": [
+      "御魂整理",
+      "契灵",
+      "逢魔",
+      "PVE预设"
+    ],
+    "activeEvidence": "2026-04-15 发布 B站御魂整理方案 1.0 并置顶持续迭代 2.0 及契灵清理预设。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "Simon安安",
+        "url": "https://space.bilibili.com/1506064586",
+        "note": "1.5万粉"
+      },
+      "douyin": {
+        "status": "nickname",
+        "handle": "Simon安安 / 安安阴阳师",
+        "searchQuery": "Simon安安 阴阳师"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "Simon安安 / 安安阴阳师",
+        "searchQuery": "Simon安安 阴阳师"
+      }
+    }
+  },
+  {
+    "id": "gehaichenglu",
+    "name": "鸽海成路",
+    "avatar": "/assets/creators/gehaichenglu.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "secondaryCategories": [
+      "pvp"
+    ],
+    "roleLabel": "官方金牌解说 · 版本前瞻 & 斗技测评",
+    "summary": "元老级官方解说与全能 KOL，擅长大版本省流解读、活动收益拆解、新式神斗技测评与平民名士上岸指南。",
+    "tags": [
+      "版本前瞻",
+      "超鬼王",
+      "抽卡规划",
+      "新式神测评",
+      "平民名士"
+    ],
+    "activeEvidence": "2024–2026 保持微博、B站、抖音高频更新，持续覆盖周年庆、超鬼王与新 SP/UR 测评。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "鸽海成路",
+        "url": "https://space.bilibili.com/309435",
+        "note": "36.3万粉"
+      },
+      "douyin": {
+        "status": "verified",
+        "handle": "鸽海成路",
+        "url": "https://m.douyin.com/share/user/MS4wLjABAAAAnaJcWrn550QrKufc54cRZEXlEwZa4YNkMm7Y9ZFJcnKrd503js2E53AG3IxdqE6j",
+        "note": "抖音号 ghclzr"
+      },
+      "xiaohongshu": {
+        "status": "nickname",
+        "handle": "鸽海成路"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "鸽海成路",
+        "url": "https://weibo.com/u/1817559703",
+        "note": "近200万粉"
+      }
+    }
+  },
+  {
+    "id": "qimianxiang",
+    "name": "__七面相",
+    "aliases": [
+      "_七面相"
+    ],
+    "avatar": "/assets/creators/qimianxiang.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "secondaryCategories": [
+      "pvp",
+      "guild"
+    ],
+    "roleLabel": "体验服资讯一图流 · 超鬼王 & 懒人斗技",
+    "summary": "全网高频版本资讯与一图流攻略博主，超鬼王性价比、懒人斗技宝典与结界突破逃课更新极快。",
+    "tags": [
+      "体验服前瞻",
+      "超鬼王",
+      "活动一图流",
+      "挂机名士",
+      "结界突破"
+    ],
+    "activeEvidence": "2024–2026 在 B站、抖音与微博持续稳定产出版本资讯、超鬼王及懒人斗技作业。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "__七面相",
+        "url": "https://space.bilibili.com/13674253",
+        "note": "8.3万粉"
+      },
+      "douyin": {
+        "status": "verified",
+        "handle": "_七面相",
+        "url": "https://m.douyin.com/share/user/MS4wLjABAAAAwZjXEcpPJ3FtGC7nk7AGWiC-fxOGaI7MRo-eYGqwU5Y"
+      },
+      "weibo": {
+        "status": "verified",
+        "handle": "@_七面相",
+        "url": "https://weibo.com/u/2113917685",
+        "note": "百万粉超话创作官"
+      }
+    }
+  },
+  {
+    "id": "mianlingqimiao",
+    "name": "面灵气喵",
+    "avatar": "/assets/creators/mianlingqimiao.png",
+    "avatarSource": "weibo",
+    "primaryCategory": "pve",
+    "roleLabel": "对弈竞猜预测 · 超鬼王最优解",
+    "summary": "微博与网易大神高人气对弈竞猜预测达人，兼做超鬼王与大型活动最优解高分配置。",
+    "tags": [
+      "对弈竞猜",
+      "超鬼王",
+      "活动高分"
+    ],
+    "activeEvidence": "2024–2026 每逢对弈竞猜与超鬼王活动均在微博持续高频更新预测与配置。",
+    "platforms": {
+      "weibo": {
+        "status": "verified",
+        "handle": "面灵气喵",
+        "url": "https://weibo.com/u/7629946033",
+        "note": "与 B站空相面灵气为不同账号"
+      }
+    }
+  },
+  {
+    "id": "yys-xiaochongzi",
+    "name": "yys小虫子_对弈冥灯",
+    "aliases": [
+      "小虫子"
+    ],
+    "avatar": "/assets/creators/yys-xiaochongzi.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pve",
+    "roleLabel": "萌新长线规划 · 贪吃鬼 & 御魂整理",
+    "summary": "专注萌新长线账号规划、贪吃鬼设置与分练度御魂整理教学，讲解通俗易上手。",
+    "tags": [
+      "萌新入坑",
+      "账号规划",
+      "御魂整理"
+    ],
+    "activeEvidence": "2025-09 发布 B站新手御魂攻略，2026-03 发布御魂方案 3.0 与萌新养成教学。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "yys小虫子_对弈冥灯",
+        "url": "https://space.bilibili.com/3493281356843309",
+        "note": "1.6万粉"
+      }
+    }
+  },
+  {
+    "id": "kongxiang-mianlingqi",
+    "name": "空相面灵气",
+    "avatar": "/assets/creators/kongxiang-mianlingqi.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pve",
+    "roleLabel": "硬核数据向 · 月活掉率统计 & PVE",
+    "summary": "独立硬核数据统计 UP 主，按月更新副本掉率实测报告与 PVE 原创攻略，数据翔实可靠。",
+    "tags": [
+      "数据统计",
+      "掉率实测",
+      "副本攻略",
+      "PVE"
+    ],
+    "activeEvidence": "2024–2026 持续在 B站每月更新副本掉率统计与版本 PVE 原创评测。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "空相面灵气",
+        "url": "https://space.bilibili.com/103379209",
+        "note": "2.1万粉，与微博面灵气喵为不同账号"
+      }
+    }
+  },
+  {
+    "id": "douyin-diaoge",
+    "name": "抖音吊哥",
+    "aliases": [
+      "阴阳师吊哥"
+    ],
+    "primaryCategory": "pve",
+    "roleLabel": "御魂整理专项 · 抖音视频方案码",
+    "summary": "专注御魂弃置与整理规则视频分享，本仓库已收录其最新视频版御魂整理方案二维码。",
+    "tags": [
+      "御魂整理",
+      "方案码",
+      "弃置规则"
+    ],
+    "activeEvidence": "2026-11 在抖音发布最新视频版御魂整理方案，已纳入本仓库御魂整理模块。",
+    "platforms": {
+      "douyin": {
+        "status": "nickname",
+        "handle": "阴阳师吊哥",
+        "searchQuery": "阴阳师吊哥",
+        "note": "建议在抖音站内搜索核对主页"
+      }
+    },
+    "repoLinks": [
+      {
+        "section": "soul-discard",
+        "label": "已收录御魂整理视频版方案"
+      }
+    ]
+  },
+  {
+    "id": "yesheng-kun",
+    "name": "夜笙从小就很困",
+    "avatar": "/assets/creators/yesheng-kun.png",
+    "avatarSource": "bilibili",
+    "primaryCategory": "pve",
+    "roleLabel": "御魂整理专项 · 中高练度弃置强化",
+    "summary": "B站个人专项分享号，持续分享面向中高练度玩家的分阶段御魂弃置与强化方案。",
+    "tags": [
+      "御魂整理",
+      "中高练度",
+      "弃置方案"
+    ],
+    "activeEvidence": "2026-10 与 2026-11 在 B站连续发布更新版御魂弃置强化方案，已纳入本仓库收录。",
+    "platforms": {
+      "bilibili": {
+        "status": "verified",
+        "handle": "夜笙从小就很困",
+        "url": "https://space.bilibili.com/93735938",
+        "note": "仓库御魂方案专项作者"
+      }
+    },
+    "repoLinks": [
+      {
+        "section": "soul-discard",
+        "label": "已收录 10/11 月版御魂方案"
+      }
+    ]
+  }
+]

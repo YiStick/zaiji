@@ -1,0 +1,164 @@
+[
+  {
+    "heroId": "599",
+    "awakened": true,
+    "id": "5992",
+    "name": "寐息",
+    "type": "主动",
+    "icon": "/assets/skills/game-0f417de63bb9b88f7933b8694e42025457b373634226ad561e0a112dce0a89ae.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:15:1",
+          "tips:20:1",
+          "tips:5991:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:15:1",
+          "tips:20:1",
+          "tips:5991:1"
+        ],
+        "upgrade": "敌方非召唤物目标的生命降低超过25%时，召唤1只蝙蝠攻击敌方"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:15:1",
+          "tips:20:1",
+          "tips:5991:1"
+        ],
+        "upgrade": "友方非召唤物阵亡时，召唤2只蝙蝠攻击伤害来源"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "tips:15:1",
+          "tips:20:1",
+          "tips:5991:1"
+        ],
+        "upgrade": "自身受到攻击后，召唤1只蝙蝠攻击伤害来源"
+      },
+      {
+        "level": 5,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "tips:15:1",
+          "tips:20:1",
+          "tips:5991:1"
+        ],
+        "upgrade": "施放技能鬼火消耗减少1点"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "tips:5991:1": {
+        "description": "攻击敌方附加对应层数《喰噬》，累积12只进入《此身即夜》姿态。",
+        "name": "蝙蝠",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n每次获得生命上限提升时，速度提升20点、受到伤害降低8%，维持1回合。（至多5层）\n【施放】恢复初始攻击200%的生命并召唤2只蝙蝠。"
+  },
+  {
+    "heroId": "599",
+    "awakened": true,
+    "id": "5993",
+    "name": "月染幽红",
+    "type": "主动",
+    "icon": "/assets/skills/game-6994876e68a4d52014dd3e066868fe50b0433ef23be52f4f935ee941d1d87464.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:5991:1",
+          "skill:5994:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:5991:1",
+          "skill:5994:1"
+        ],
+        "upgrade": "伤害提升至80%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:5991:1",
+          "skill:5994:1"
+        ],
+        "upgrade": "伤害提升至90%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:5991:1",
+          "skill:5994:1"
+        ],
+        "upgrade": "伤害提升至100%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:5991:1",
+          "tips:5994:1",
+          "skill:5994:1"
+        ],
+        "upgrade": "敌方式神阵亡时，召唤飞缘魔占据敌方位置（唯一效果）"
+      }
+    ],
+    "effects": {
+      "tips:5991:1": {
+        "description": "攻击敌方附加对应层数《喰噬》，累积12只进入《此身即夜》姿态。",
+        "name": "蝙蝠",
+        "references": []
+      },
+      "tips:5994:1": {
+        "description": "无法行动，不触发御魂和被动，生命为蚀月吸血姬生命值的100%，若敌方只存在飞缘魔，视为战斗胜利。同一式神该效果只可生效1次。\n每有1个飞缘魔《蚀月为冕》对敌方全体造成的伤害提升30%，至多提升2次。",
+        "name": "飞缘魔",
+        "references": []
+      },
+      "official-skill:0:5994": {
+        "name": "蚀月为冕",
+        "description": "蝠影漫天，月蚀长夜，召唤3只蝙蝠攻击敌方目标3次，每次造成攻击108%伤害，然后召唤蝙蝠对敌方全体造成攻击178%伤害，伤害不触发目标的御魂及被动，附带150%吸血。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "绯月凌空，长夜已至，召唤3只蝙蝠攻击敌方目标3次，每次造成攻击75%伤害，并附带100%吸血效果。"
+  }
+]

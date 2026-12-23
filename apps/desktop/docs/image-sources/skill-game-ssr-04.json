@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "5751",
+    "hero": "封阳君",
+    "skillName": "封阳刀法",
+    "screenshot": "ssr封阳君.png",
+    "indexHash": "3e2866c9924741af2b9cb6cdff24d47d",
+    "package": "icon2.wpk",
+    "sha256": "f912864bdba8998b5f21253a521b5246cc4188c0d0b8f9711bb146b8eb67d25c",
+    "local": "/assets/skills/game-f912864bdba8998b5f21253a521b5246cc4188c0d0b8f9711bb146b8eb67d25c.png"
+  },
+  {
+    "skillId": "5752",
+    "hero": "封阳君",
+    "skillName": "龙韬豹略",
+    "screenshot": "ssr封阳君.png",
+    "indexHash": "55464c5dd612c8fdca2df0860ed6637a",
+    "package": "icon2.wpk",
+    "sha256": "2892e663563483e2792f2f73daf84c6d56328706c7c97a07df6bff3c32d41f0d",
+    "local": "/assets/skills/game-2892e663563483e2792f2f73daf84c6d56328706c7c97a07df6bff3c32d41f0d.png"
+  },
+  {
+    "skillId": "5753",
+    "hero": "封阳君",
+    "skillName": "望月星河",
+    "screenshot": "ssr封阳君.png",
+    "indexHash": "7b7f825d4e5befc8993eafe1d96864e7",
+    "package": "icon2.wpk",
+    "sha256": "da5c5e31dec6eb8f61faf7540e5e2a6efae4b5d7751caeb08e07e9eba3b2d72c",
+    "local": "/assets/skills/game-da5c5e31dec6eb8f61faf7540e5e2a6efae4b5d7751caeb08e07e9eba3b2d72c.png"
+  },
+  {
+    "skillId": "2591",
+    "hero": "小鹿男",
+    "skillName": "森之力",
+    "screenshot": "ssr小鹿男.png",
+    "indexHash": "92e223cc9c7886bf7adfe0064197a907",
+    "package": "icon2.wpk",
+    "sha256": "0c4ccdda6c0686eff5ec26c0882eb351d6d54d516d6871ab6a2c69322518cba3",
+    "local": "/assets/skills/game-0c4ccdda6c0686eff5ec26c0882eb351d6d54d516d6871ab6a2c69322518cba3.png"
+  },
+  {
+    "skillId": "2592",
+    "hero": "小鹿男",
+    "skillName": "生生不息",
+    "screenshot": "ssr小鹿男.png",
+    "indexHash": "346984031b1d615f3f95b01812b1bf61",
+    "package": "icon2.wpk",
+    "sha256": "cd9640e233c046f3ee194c9454e9261515aacb56351921fe4846232913af5690",
+    "local": "/assets/skills/game-cd9640e233c046f3ee194c9454e9261515aacb56351921fe4846232913af5690.png"
+  },
+  {
+    "skillId": "2593",
+    "hero": "小鹿男",
+    "skillName": "鹿角冲撞",
+    "screenshot": "ssr小鹿男.png",
+    "indexHash": "a08326b34c4c5dbf3b397d535206c825",
+    "package": "icon2.wpk",
+    "sha256": "83846eeaec3710863232032b60a8a7ffaf945513480b5ddb02cc5b2ead2550c3",
+    "local": "/assets/skills/game-83846eeaec3710863232032b60a8a7ffaf945513480b5ddb02cc5b2ead2550c3.png"
+  },
+  {
+    "skillId": "2961",
+    "hero": "山风",
+    "skillName": "风",
+    "screenshot": "ssr山风.png",
+    "indexHash": "1a71e05507c6e6911a4f1bd8f711cf2f",
+    "package": "icon2.wpk",
+    "sha256": "14e67a510583188d30cc626231dad615fea5fcd55bec9761d4e8e23a67b1ba6e",
+    "local": "/assets/skills/game-14e67a510583188d30cc626231dad615fea5fcd55bec9761d4e8e23a67b1ba6e.png"
+  },
+  {
+    "skillId": "2962",
+    "hero": "山风",
+    "skillName": "烈",
+    "screenshot": "ssr山风.png",
+    "indexHash": "d51b72ed913fb50eaf2b3e9f8db5f666",
+    "package": "icon2.wpk",
+    "sha256": "ba2f9d65cd75d63a8eff13777b88f963907191b4902aed5c6110bb3bd8846586",
+    "local": "/assets/skills/game-ba2f9d65cd75d63a8eff13777b88f963907191b4902aed5c6110bb3bd8846586.png"
+  },
+  {
+    "skillId": "2963",
+    "hero": "山风",
+    "skillName": "斩",
+    "screenshot": "ssr山风.png",
+    "indexHash": "5b2bdc78484c4a35ef87532b45fdd08b",
+    "package": "icon2.wpk",
+    "sha256": "b4f63edd45ff4c417ebb046553da160532894615f5f8b2086c114e7ee41b43b3",
+    "local": "/assets/skills/game-b4f63edd45ff4c417ebb046553da160532894615f5f8b2086c114e7ee41b43b3.png"
+  },
+  {
+    "skillId": "6001",
+    "hero": "市加美",
+    "skillName": "是身如幻",
+    "screenshot": "ssr市加美.png",
+    "indexHash": "16b8481a3b88e2f7c87697f18fc6f743",
+    "package": "icon2.wpk",
+    "sha256": "69afd485de4e0d5d86f21ca14137eb5f0014d0407e7675263857de923901fbe0",
+    "local": "/assets/skills/game-69afd485de4e0d5d86f21ca14137eb5f0014d0407e7675263857de923901fbe0.png"
+  },
+  {
+    "skillId": "6002",
+    "hero": "市加美",
+    "skillName": "爱见舍离",
+    "screenshot": "ssr市加美.png",
+    "indexHash": "2215a98800c70f2ada8ce8d002816889",
+    "package": "icon2.wpk",
+    "sha256": "ef34e72d376842f76404bcac09b748ef4d66deb21fda1c7df81603838ddf55f0",
+    "local": "/assets/skills/game-ef34e72d376842f76404bcac09b748ef4d66deb21fda1c7df81603838ddf55f0.png"
+  },
+  {
+    "skillId": "6003",
+    "hero": "市加美",
+    "skillName": "寂灭现前",
+    "screenshot": "ssr市加美.png",
+    "indexHash": "3f0b4e20f365759b00daf16ca1a960fd",
+    "package": "icon2.wpk",
+    "sha256": "74a6bb553940994733274d71334ab913273942f61bdff6d0b8ee8350798968a1",
+    "local": "/assets/skills/game-74a6bb553940994733274d71334ab913273942f61bdff6d0b8ee8350798968a1.png"
+  },
+  {
+    "skillId": "3631",
+    "hero": "帝释天",
+    "skillName": "天诛",
+    "screenshot": "ssr帝释天.png",
+    "indexHash": "132a964b0792e769a3df5819aa2cedd4",
+    "package": "icon2.wpk",
+    "sha256": "9d0c267183f7ea349771dc372d4ca86df6e3319094c0463eb05ff7efb4cb00ba",
+    "local": "/assets/skills/game-9d0c267183f7ea349771dc372d4ca86df6e3319094c0463eb05ff7efb4cb00ba.png"
+  },
+  {
+    "skillId": "3632",
+    "hero": "帝释天",
+    "skillName": "无垢莲华",
+    "screenshot": "ssr帝释天.png",
+    "indexHash": "497588a6684cb28287b50e28214d51e0",
+    "package": "icon2.wpk",
+    "sha256": "dbd7d51b48b13734a04e5d44418162189fd509fc59502614a3a4c8d2f574ac6c",
+    "local": "/assets/skills/game-dbd7d51b48b13734a04e5d44418162189fd509fc59502614a3a4c8d2f574ac6c.png"
+  },
+  {
+    "skillId": "3633",
+    "hero": "帝释天",
+    "skillName": "刹那莲华绽放",
+    "screenshot": "ssr帝释天.png",
+    "indexHash": "f8dd21f3905b04c3797c04a3591c9547",
+    "package": "icon2.wpk",
+    "sha256": "65deaf7243876680cf5babe0d268cb1ea768d96497fbaf0ca6d63e8f2aa9573c",
+    "local": "/assets/skills/game-65deaf7243876680cf5babe0d268cb1ea768d96497fbaf0ca6d63e8f2aa9573c.png"
+  },
+  {
+    "skillId": "5921",
+    "hero": "平将门",
+    "skillName": "凌空一击",
+    "screenshot": "ssr平将门.png",
+    "indexHash": "6db9832ef0c5fef9225120343050ec06",
+    "package": "icon2.wpk",
+    "sha256": "7e5c41ba52c715b4d3ea6755dfbfc82c5e3d650134dd3af749bb5678fe771d70",
+    "local": "/assets/skills/game-7e5c41ba52c715b4d3ea6755dfbfc82c5e3d650134dd3af749bb5678fe771d70.png"
+  },
+  {
+    "skillId": "5922",
+    "hero": "平将门",
+    "skillName": "时隙轮转",
+    "screenshot": "ssr平将门.png",
+    "indexHash": "834cd67ba9d4d22fc0b44bd3f4a96c6f",
+    "package": "icon2.wpk",
+    "sha256": "adae22197abb2ac05da66043b74d57b1d3e327480a3a456c33f337ee9a610067",
+    "local": "/assets/skills/game-adae22197abb2ac05da66043b74d57b1d3e327480a3a456c33f337ee9a610067.png"
+  }
+]

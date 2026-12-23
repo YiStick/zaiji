@@ -1,0 +1,181 @@
+{
+  "353": {
+    "name": "紧那罗",
+    "avatar": "/assets/shikigami/353.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "序",
+      "破",
+      "急"
+    ]
+  },
+  "354": {
+    "name": "待宵姑获鸟",
+    "avatar": "/assets/shikigami/354.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "墨风",
+      "墨影",
+      "墨影剑光"
+    ]
+  },
+  "355": {
+    "name": "麓铭大岳丸",
+    "avatar": "/assets/shikigami/355.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "麓影·蚀",
+      "铭海之主",
+      "断末无铭"
+    ]
+  },
+  "356": {
+    "name": "千姬",
+    "avatar": "/assets/shikigami/356.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "千汐",
+      "汐梦",
+      "海潮入梦"
+    ]
+  },
+  "357": {
+    "name": "初翎山风",
+    "avatar": "/assets/shikigami/357.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "疾",
+      "令",
+      "岚"
+    ]
+  },
+  "358": {
+    "name": "夜溟彼岸花",
+    "avatar": "/assets/shikigami/358.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "落溟",
+      "赤色凋零",
+      "殛尽黄泉"
+    ]
+  },
+  "359": {
+    "name": "灶门炭治郎",
+    "avatar": "/assets/shikigami/359.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "壹之型·水面斩击",
+      "叁之型·流流舞",
+      "拾之型·生生流转"
+    ]
+  },
+  "360": {
+    "name": "灶门祢豆子",
+    "avatar": "/assets/shikigami/360.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "腿踢",
+      "鬼化"
+    ]
+  },
+  "361": {
+    "name": "垢尝",
+    "avatar": "/assets/shikigami/361.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "脏兮兮",
+      "搓澡澡",
+      "一篓打尽"
+    ]
+  },
+  "362": {
+    "name": "蝉冰雪女",
+    "avatar": "/assets/shikigami/362.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "玉响",
+      "息吹",
+      "永冬"
+    ]
+  },
+  "363": {
+    "name": "帝释天",
+    "avatar": "/assets/shikigami/363.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "天诛",
+      "无垢莲华",
+      "刹那莲华绽放"
+    ]
+  },
+  "364": {
+    "name": "阿修罗",
+    "avatar": "/assets/shikigami/364.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "红莲诛灭",
+      "天魔威压",
+      "炼狱虐杀"
+    ]
+  },
+  "365": {
+    "name": "入内雀",
+    "avatar": "/assets/shikigami/365.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "雀啄",
+      "附身",
+      "腐化"
+    ]
+  },
+  "366": {
+    "name": "空相面灵气",
+    "avatar": "/assets/shikigami/366.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "存湮",
+      "表里之相",
+      "梦虚空境"
+    ]
+  },
+  "367": {
+    "name": "绘世花鸟卷",
+    "avatar": "/assets/shikigami/367.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "寒梅裁雪",
+      "墨气常萦",
+      "绘梦浮生"
+    ]
+  },
+  "368": {
+    "name": "饴细工",
+    "avatar": "/assets/shikigami/368.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "融芯化火",
+      "苦中作甜",
+      "一物一心"
+    ]
+  },
+  "369": {
+    "name": "食灵",
+    "avatar": "/assets/shikigami/369.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "开锅",
+      "热浪",
+      "梦想料理"
+    ]
+  },
+  "370": {
+    "name": "饭笥",
+    "avatar": "/assets/shikigami/370.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "寻味飞扑",
+      "蓄食待发",
+      "胃口大开"
+    ]
+  }
+}

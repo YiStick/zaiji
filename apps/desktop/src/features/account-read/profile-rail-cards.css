@@ -1,0 +1,136 @@
+/* 档案卡采用独立纵向弹性布局，多卡由外层横向轨道自动等高且底部操作对齐。 */
+@layer features {
+  .profile-rail .profile-card {
+    --profile-cell-space: clamp(var(--z-space-2), 1.2dvh, var(--z-space-3));
+    display: flex;
+    flex-direction: column;
+    gap: var(--profile-row-gap);
+    min-inline-size: 0;
+    padding: clamp(var(--z-space-4), 2cqw, var(--z-space-6));
+    background: var(--z-bg-surface);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--z-brand-primary) 10%, transparent);
+    scroll-snap-align: start;
+  }
+
+  .profile-rail .profile-card[aria-current='true'] {
+    border-color: color-mix(in srgb, var(--z-brand-primary) 70%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-bg-recessed) 56%, var(--z-bg-surface));
+  }
+
+  .profile-rail .profile-card-header {
+    gap: clamp(var(--z-space-3), 1.6cqw, var(--z-space-4));
+    margin: 0;
+  }
+
+  .profile-rail .profile-seal {
+    inline-size: clamp(48px, 6cqw, 58px);
+    block-size: auto;
+    aspect-ratio: 1;
+    border-radius: var(--z-radius-card);
+    font-size: var(--z-type-studio);
+  }
+
+  .profile-rail .profile-identity {
+    overflow-wrap: anywhere;
+  }
+
+  .profile-rail .profile-identity h3 {
+    font-size: var(--z-type-section);
+  }
+
+  .profile-rail .profile-metrics {
+    border-block-start: 1px solid var(--z-border-default);
+  }
+
+  .profile-rail .profile-metrics > div {
+    padding-block: var(--profile-cell-space);
+    padding-inline-end: var(--z-space-2);
+  }
+
+  .profile-rail .profile-metrics strong {
+    font-size: clamp(1.375rem, 2cqw, 1.5rem);
+    line-height: var(--leading-section);
+  }
+
+  .profile-rail .profile-metrics small {
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+    overflow-wrap: anywhere;
+  }
+
+  .profile-rail .profile-resources {
+    --profile-resource-icon-size: clamp(24px, 2.1cqw, 30px);
+    grid-auto-rows: auto;
+    align-self: start;
+    width: 100%;
+    margin: 0;
+  }
+
+  .profile-rail .profile-resources > div {
+    padding-block: var(--profile-cell-space);
+    padding-inline: calc(var(--profile-resource-icon-size) + var(--z-space-3)) var(--z-space-2);
+  }
+
+  .profile-rail .profile-resource-icon {
+    inset-inline-start: var(--z-space-2);
+  }
+
+  .profile-rail .profile-resources :is(dt, dd) {
+    line-height: var(--leading-meta);
+  }
+
+  .profile-rail .profile-resources dd {
+    font-size: clamp(var(--z-type-body), 1.45cqw, var(--z-type-card));
+  }
+
+  .profile-rail .profile-card-footer {
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: var(--z-space-3);
+    margin-top: auto;
+  }
+
+  .profile-rail .profile-details {
+    margin: 0;
+  }
+
+  .profile-rail .profile-details > div {
+    flex-wrap: wrap;
+  }
+
+  .profile-rail .profile-details b {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .profile-rail :is(.profile-card-actions, .profile-card-secondary-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .profile-rail .profile-card-secondary-actions {
+    justify-content: end;
+    margin-inline-start: auto;
+  }
+
+  .profile-rail .profile-card-actions button {
+    inline-size: auto;
+    min-block-size: var(--control-min-height);
+    padding: var(--z-space-1) var(--z-space-3);
+  }
+
+  .profile-rail .profile-card-secondary-actions > button {
+    padding-inline: var(--z-space-2);
+  }
+
+  .profile-rail .profile-card-actions .profile-more-button {
+    min-inline-size: var(--control-min-height);
+  }
+
+  .profile-more-button > span {
+    margin: 0;
+  }
+}

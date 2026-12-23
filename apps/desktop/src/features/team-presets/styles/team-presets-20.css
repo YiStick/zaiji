@@ -1,0 +1,33 @@
+/* 玩家方案页 Design System 2.0 语义令牌样式（队伍预设卡、御魂方案库与三风格同心圆角）。 */
+@layer features {
+  .player-plans-page .player-plans-tabs {
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+  }
+
+  .player-plans-page .player-plans-tabs > button[aria-selected='true'] {
+    background: var(--z-brand-soft-bg);
+    border-color: var(--z-brand-soft-border);
+    color: var(--z-brand-primary);
+    box-shadow: inset 0 -2px var(--z-brand-primary);
+  }
+
+  .player-plans-page .team-preset-card,
+  .player-plans-page .team-preset-filters,
+  .player-plans-page .soul-plan-card {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    color: var(--z-text-1);
+  }
+
+  .player-plans-page .preset-equipment-tooltip {
+    background: var(--z-bg-overlay);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-overlay);
+    color: var(--z-text-1);
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "heroId": "305",
+    "hero": "卖药郎",
+    "skillId": "3051",
+    "skillName": "释物之形",
+    "page": "https://shouyou.3dmgame.com/gl/62473.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2018/0110/1515549445548.jpg",
+    "indexHash": "460320369fea694664b69fea4d255953",
+    "package": "icon2.wpk",
+    "sha256": "664f966adb76d1d0ec4fccc4d90e24e594478238eca8bb8d74b448588c8f77a0",
+    "local": "/assets/skills/game-664f966adb76d1d0ec4fccc4d90e24e594478238eca8bb8d74b448588c8f77a0.png"
+  },
+  {
+    "heroId": "305",
+    "hero": "卖药郎",
+    "skillId": "3052",
+    "skillName": "道物之真理",
+    "page": "https://shouyou.3dmgame.com/gl/62473.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2018/0110/1515549445118.jpg",
+    "indexHash": "ef0529caaf02db2bd13948773dad7edc",
+    "package": "icon2.wpk",
+    "sha256": "1c158508ae57db55471f5992d476a57b6c4879b89064c1fb9279a45dbdf9584a",
+    "local": "/assets/skills/game-1c158508ae57db55471f5992d476a57b6c4879b89064c1fb9279a45dbdf9584a.png"
+  },
+  {
+    "heroId": "305",
+    "hero": "卖药郎",
+    "skillId": "3053",
+    "skillName": "退魔",
+    "page": "https://shouyou.3dmgame.com/gl/62473.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2018/0110/1515549445700.jpg",
+    "indexHash": "c707e2ae3c46328f13540f913b745844",
+    "package": "icon2.wpk",
+    "sha256": "d6a9562f0ecf4fae7f58518fb5853eb2a90e6dcc728f531e9b0069fc2a5b86f4",
+    "local": "/assets/skills/game-d6a9562f0ecf4fae7f58518fb5853eb2a90e6dcc728f531e9b0069fc2a5b86f4.png"
+  }
+]

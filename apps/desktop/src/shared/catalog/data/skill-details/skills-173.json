@@ -1,0 +1,86 @@
+[
+  {
+    "heroId": "297",
+    "awakened": true,
+    "id": "2973",
+    "name": "滋养",
+    "type": "主动",
+    "icon": "/assets/skills/capture-89ffdffa41b12d4b52d6834fb774e43a239705f23f0f9ccc75e1e971572a42e5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "均分治疗增至75%日光能量"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "施放时存储的日光能量增至40%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "均分治疗增至100%日光能量"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "晴天娃娃重生回合数减1"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "友方阵亡时，若自身被动技能未失效，牺牲晴天娃娃来复活随机1名阵亡的友方式神，为其治疗生命上限100%的生命，并将50%日光能量均分治疗非召唤物的友方全体。晴天娃娃在4回合后重生，多个日和坊在场时，将牺牲所有晴天娃娃。\n【施放】晴天娃娃存在时，存储等同自身生命上限25%的日光能量；晴天娃娃牺牲时，使其重生回合数减1。"
+  },
+  {
+    "heroId": "298",
+    "awakened": false,
+    "id": "2981",
+    "name": "干扰投掷",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-98f1e07653753b6b2d5e4b57e758279d4c327bf0047592abe68b1cf12320f55b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "对拥有4个或更多增益的目标，额外击退15%行动条"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "调皮地朝敌方目标投掷石头，造成攻击100%伤害。"
+  }
+]

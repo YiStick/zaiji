@@ -1,0 +1,45 @@
+/* 御魂摘要使用稳定表面；图标、短标签和悬停详情排版独立维护。 */
+@layer features {
+  .preset-equipment {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    container: preset-equipment / inline-size;
+  }
+  .preset-equipment-trigger,
+  .preset-equipment-empty {
+    display: grid;
+    gap: var(--z-space-1);
+    width: 100%;
+    height: auto;
+    min-height: 88px;
+    padding: var(--z-space-2) 0;
+    border: 1px solid transparent;
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-recessed);
+    color: var(--z-text-1);
+    font: inherit;
+    line-height: var(--leading-body);
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* 从底部对齐摘要，图标实际换行时仍保持各成员的号位属性对齐。 */
+  .preset-equipment-trigger {
+    align-content: end;
+    cursor: pointer;
+  }
+  .preset-equipment-empty {
+    align-content: center;
+    color: var(--z-text-2);
+    font-size: var(--z-type-body);
+  }
+  .preset-equipment-trigger:hover,
+  .preset-equipment-trigger:focus-visible {
+    border-color: var(--z-brand-primary);
+  }
+  .preset-equipment-trigger:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

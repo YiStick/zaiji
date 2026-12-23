@@ -1,0 +1,131 @@
+[
+  {
+    "heroId": "594",
+    "awakened": true,
+    "id": "5941",
+    "name": "摇铃",
+    "type": "普攻",
+    "icon": "/assets/skills/game-96afa2236df62258aaa09621de1a031f2b4303cb74f54ee06902533a0a02731b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "梦引蝴蝶精摇动铃鼓，攻击敌方目标1次，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "594",
+    "awakened": true,
+    "id": "5942",
+    "name": "灵梦",
+    "type": "主动",
+    "icon": "/assets/skills/game-bda1eede8ea24e369579a09f60e1f2bb8c6ae58b8d142f409d764376d9b77d6b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "references": [
+          "tips:102:1",
+          "buff:5942:1",
+          "skill:5942:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 1,
+        "references": [
+          "tips:102:1",
+          "buff:5942:1",
+          "skill:5942:1"
+        ],
+        "upgrade": "梦茧吸收量提升至20%"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [
+          "tips:102:1",
+          "buff:5942:1",
+          "skill:5942:1"
+        ],
+        "upgrade": "梦茧被打破时，免疫过量伤害"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [
+          "tips:102:1",
+          "buff:5942:1",
+          "skill:5942:1"
+        ],
+        "upgrade": "任意回合，自身累计受到大于初始生命20%的伤害时，施放灵梦。（自身回合开始前限1次）"
+      },
+      {
+        "level": 5,
+        "cost": 1,
+        "references": [
+          "tips:102:1",
+          "buff:5942:1",
+          "skill:5942:1"
+        ],
+        "upgrade": "梦茧携带者造成伤害提升20%"
+      }
+    ],
+    "effects": {
+      "tips:102:1": {
+        "description": "无法动作，受到伤害时自动移除此效果。",
+        "name": "沉睡",
+        "references": []
+      },
+      "buff:5942:1": {
+        "description": "上限2层，能够吸收一定量伤害，无法被驱散，携带者造成伤害提升10%。",
+        "name": "梦茧",
+        "references": []
+      },
+      "skill:5942:1": {
+        "description": "梦引蝴蝶精受到沉睡效果时，在梦境中化茧，改为施放此技能。\n【施放】获得生命上限15%的梦茧，持续2回合。",
+        "name": "灵梦",
+        "references": [
+          "tips:102:1",
+          "buff:5942:1"
+        ],
+        "upgrades": {
+          "2": "梦茧吸收量提升至20%",
+          "3": "梦茧被打破时，免疫过量伤害",
+          "4": "任意回合，自身累计受到大于初始生命20%的伤害时，施放灵梦。（自身回合开始前限1次）",
+          "5": "梦茧携带者造成伤害提升20%"
+        }
+      }
+    },
+    "baseDescription": "梦引蝴蝶精受到沉睡效果时，在梦境中化茧，改为施放此技能。\n【施放】获得生命上限15%的梦茧，持续2回合。"
+  }
+]

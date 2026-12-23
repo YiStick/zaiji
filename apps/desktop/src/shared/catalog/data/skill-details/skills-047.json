@@ -1,0 +1,164 @@
+[
+  {
+    "heroId": "226",
+    "awakened": false,
+    "id": "2262",
+    "name": "不玩了啦",
+    "type": "被动",
+    "icon": "/assets/skills/capture-2542ceb85fd779cf60b3848f5a6bee0e2fd96e2bffa6610c01948b1ac976590a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2262:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:2262:1": {
+        "description": "提升30%防御。",
+        "name": "萝莉正义",
+        "references": []
+      }
+    },
+    "baseDescription": "回合结束时，有30%概率使友方全体获得萝莉正义，持续2回合。\n跳跳妹妹死亡时，如果番茄在场，会马上复活。每复活1次，会使下次复活的冷却时间增加1回合。"
+  },
+  {
+    "heroId": "226",
+    "awakened": false,
+    "id": "2263",
+    "name": "汪汪出击",
+    "type": "主动",
+    "icon": "/assets/skills/capture-b1f9e1db6544fcf123644f56a961e6ef4d2a75406c75597dd9b98b73c484ac66.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "skill:4024:1",
+          "skill:2267:1",
+          "skill:4026:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "skill:4024:1",
+          "skill:2267:1",
+          "skill:4026:1"
+        ],
+        "upgrade": "继承攻击增至80%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "skill:4024:1",
+          "skill:2267:1",
+          "skill:4026:1"
+        ],
+        "upgrade": "番茄对敌方造成伤害时，驱散其随机1个增益状态"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "skill:4024:1",
+          "skill:2267:1",
+          "skill:4026:1"
+        ],
+        "upgrade": "继承生命值增至100%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "skill:4024:1",
+          "skill:2267:1",
+          "tips:10:1",
+          "skill:4026:1"
+        ],
+        "upgrade": "跳跳妹妹攻击时，将邀战番茄"
+      }
+    ],
+    "effects": {
+      "tips:10:1": {
+        "description": "被邀战的友方，将使用普攻攻击同个敌方目标。",
+        "name": "邀战",
+        "references": []
+      },
+      "buff:2266:1": {
+        "description": "攻击力提高20%，暴击提高20%，速度提高10点；最多叠加5层。",
+        "name": "快快长大",
+        "references": []
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "official-skill:0:4024": {
+        "name": "愤怒",
+        "description": "造成攻击100%伤害。",
+        "upgrades": {}
+      },
+      "official-skill:1:2267": {
+        "name": "跟我学",
+        "description": "给番茄增加1层快快长大，之后依次攻击指定敌方目标和生命比例最低的敌方目标1次，每次造成攻击125%的伤害。",
+        "upgrades": {}
+      },
+      "official-skill:2:4026": {
+        "name": "蛮横",
+        "description": "番茄占据阵亡敌方的位置并恢复自身100%生命，被占位的敌方无法被复活。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "召唤番茄，番茄可使用『愤怒』；召唤时立即使用『愤怒』攻击生命比例最低的敌方。\n番茄继承跳跳妹妹60%生命值，50%攻击和100%速度。\n当番茄在场时，该技能替换成『跟我学』。"
+  },
+  {
+    "heroId": "226",
+    "awakened": true,
+    "id": "2261",
+    "name": "坏人走开",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-2b1f927991c14a6af74a71df02929634c4446ffc28ccabef5ba355b67c25aa90.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至53%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至55%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至58%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至63%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "往前冲，甩手抽打敌方目标2次，每次造成攻击50%伤害。"
+  }
+]

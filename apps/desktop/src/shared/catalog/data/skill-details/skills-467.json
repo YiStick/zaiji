@@ -1,0 +1,112 @@
+[
+  {
+    "heroId": "585",
+    "awakened": true,
+    "id": "5853",
+    "name": "黄泉战旗",
+    "type": "主动",
+    "icon": "/assets/skills/game-18601908926c81c4da29ee4c499dfc0260f4f3f69c5965f1600bf2feeeb783d7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:21:1",
+          "tips:18:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:21:1",
+          "tips:18:1"
+        ],
+        "upgrade": "第二次伤害提升至已损失生命的25%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:21:1",
+          "tips:18:1"
+        ],
+        "upgrade": "在时之隙施放，鬼火消耗减少2点"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:21:1",
+          "tips:18:1"
+        ],
+        "upgrade": "第二次伤害提升至已损失生命的30%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:21:1",
+          "tips:18:1"
+        ],
+        "upgrade": "敌方式神阵亡时，自身最大生命值提升基础值的35%并恢复等量生命"
+      }
+    ],
+    "effects": {
+      "tips:21:1": {
+        "description": "区别于受到伤害，失去生命不会暴击，无法被护盾吸收，不触发受到伤害相关效果。",
+        "name": "失去",
+        "references": []
+      },
+      "tips:18:1": {
+        "description": "伤害类型的一种，无视防御，不会暴击。",
+        "name": "真实伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "荒骷髅立起战旗，舍命一击，失去30%最大生命并攻击目标2次，依次造成自身已损失生命8%、20%的真实伤害（两次伤害均不超过自身初始攻击的1200%）。"
+  },
+  {
+    "heroId": "586",
+    "awakened": true,
+    "id": "5861",
+    "name": "巍峨",
+    "type": "普攻",
+    "icon": "/assets/skills/game-5669f98672cdb7a5e6e866c0d7d00a355d6125ba60fbb72f4565ccbc292ec3a8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至340%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至380%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至420%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至480%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "迸发滚烫的熔岩攻击敌方目标，造成防御300%伤害。"
+  }
+]

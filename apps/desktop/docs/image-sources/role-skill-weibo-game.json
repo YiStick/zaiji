@@ -1,0 +1,50 @@
+[
+  {
+    "roleId": "16",
+    "skillId": "1602",
+    "name": "咏叹巧韵",
+    "page": "https://www.sina.cn/news/detail/5254915838443985.html",
+    "imageSource": "https://wx2.sinaimg.cn/large/006QltqCgy1i9a0i94vkrj31bc0qoe7p.jpg",
+    "indexHash": "da753d0562801e3dd6d65a606bda66bd",
+    "package": "icon2.wpk",
+    "note": "微博截图中央有锁，依据未遮挡外围与本机游戏图标匹配，待实机复核",
+    "sha256": "c2d4d157dd49aa9b30a4da212c2f0f98233c75b7d996f7c4b37420bb6a332dd7",
+    "local": "/assets/skills/game-c2d4d157dd49aa9b30a4da212c2f0f98233c75b7d996f7c4b37420bb6a332dd7.png"
+  },
+  {
+    "roleId": "16",
+    "skillId": "1603",
+    "name": "琴月齐鸣",
+    "page": "https://www.sina.cn/news/detail/5254915838443985.html",
+    "imageSource": "https://wx4.sinaimg.cn/large/006QltqCgy1i9a0i8il83j31bc0qo1kx.jpg",
+    "indexHash": "5c701933e8189027f417c28288642727",
+    "package": "icon2.wpk",
+    "note": "微博截图中央有锁，依据未遮挡外围与本机游戏图标匹配，待实机复核",
+    "sha256": "85ce99bc27c7e94a98da65169e646018c3207b7c9d681a66c69ebe70b550c00e",
+    "local": "/assets/skills/game-85ce99bc27c7e94a98da65169e646018c3207b7c9d681a66c69ebe70b550c00e.png"
+  },
+  {
+    "roleId": "16",
+    "skillId": "1608",
+    "name": "调律润心",
+    "page": "https://www.sina.cn/news/detail/5254915838443985.html",
+    "imageSource": "https://wx1.sinaimg.cn/large/006QltqCgy1i9a0ic1nbij31bc0qo1kx.jpg",
+    "indexHash": "a049c4d293419bb3bbd812eb80e8fc1d",
+    "package": "icon2.wpk",
+    "note": "微博截图中央有锁，依据未遮挡外围与本机游戏图标匹配，待实机复核",
+    "sha256": "5b5a6fd5363e75afb441e55ec7362c3386275aed3dd3ad34d4485534d5e6ab26",
+    "local": "/assets/skills/game-5b5a6fd5363e75afb441e55ec7362c3386275aed3dd3ad34d4485534d5e6ab26.png"
+  },
+  {
+    "roleId": "16",
+    "skillId": "1606",
+    "name": "余音入梦",
+    "page": "https://www.sina.cn/news/detail/5254915838443985.html",
+    "imageSource": "https://wx1.sinaimg.cn/large/006QltqCgy1i9a0idp5dfj31bc0qo1kx.jpg",
+    "indexHash": "d69c54ec0f7cc4f3609fac159bbbb814",
+    "package": "icon2.wpk",
+    "note": "微博截图中央有锁，依据未遮挡外围与本机游戏图标匹配，待实机复核",
+    "sha256": "40acb084ee7d8e722d468658b98475896b1059584681e7a60cbdeb5dce88cae6",
+    "local": "/assets/skills/game-40acb084ee7d8e722d468658b98475896b1059584681e7a60cbdeb5dce88cae6.png"
+  }
+]

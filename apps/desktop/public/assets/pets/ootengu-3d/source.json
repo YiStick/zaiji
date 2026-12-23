@@ -1,0 +1,75 @@
+{
+  "heroId": 611,
+  "name": "大天狗·高天铁羽",
+  "meshVertices": 37833,
+  "triangles": 49975,
+  "bones": 293,
+  "bindMatrixMaxError": 1.097502035563025e-05,
+  "sourceIndex": "Documents/cloudfilesys3/res/model.idx",
+  "resources": [
+    {
+      "index": 610,
+      "md5": "8ed551eacf9dd0ef077619db6dbaf326"
+    },
+    {
+      "index": 640,
+      "md5": "549350331a1ad8bf2128eb0d8ba09767"
+    },
+    {
+      "index": 220,
+      "md5": "f09e01987889a990b008392fe0ab6105"
+    },
+    {
+      "index": 656,
+      "md5": "c13bb4d829652fadb38f587fd44c9114"
+    },
+    {
+      "index": 598,
+      "md5": "968abab5a39406b67303f62734ed3c0d"
+    },
+    {
+      "index": 587,
+      "md5": "fb7c8ba64a15e6cb3b870d7c43431eba"
+    },
+    {
+      "index": 604,
+      "md5": "6a205f0202af045644e45607a2e98288"
+    },
+    {
+      "index": 329,
+      "md5": "4a20e0cac8133a83b0179b3d4a509d09"
+    },
+    {
+      "index": 404,
+      "md5": "7a91b15460a2db81c8b1b4f6e4c55f50"
+    },
+    {
+      "index": 449,
+      "md5": "0b891a1e8f026c8e7db6c7cc8a20ccba"
+    },
+    {
+      "index": 450,
+      "md5": "e44be95d015fc7a0cdb477560496f5af"
+    },
+    {
+      "index": 600,
+      "md5": "345802cb5ddb4d6d210e1b30429f925f"
+    },
+    {
+      "index": 615,
+      "md5": "a4d8b901ec9d86ef9aa7aedc3efbfee4"
+    },
+    {
+      "index": 643,
+      "md5": "1d41203670c54355c1eff9a25f817cd0"
+    }
+  ],
+  "glbSha256": "d1dde66439a4191593c53f5ec92e5cd8610131f6a4542d92fff6564b9756fa27",
+  "playbackAdjustments": "helmet-attachment.json",
+  "animationReport": "animations.tsv",
+  "animationConfig": {
+    "source": "patch",
+    "index": 2686,
+    "md5": "b16556cc1b30ac8a2caaf56c092b5feb"
+  }
+}

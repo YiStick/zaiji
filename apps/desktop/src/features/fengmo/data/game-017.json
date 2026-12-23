@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-162",
+    "question": "花鸟卷是什么化成的妖怪？",
+    "answer": "画卷",
+    "options": [
+      "画卷",
+      "花",
+      "鸟",
+      "画师"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-163",
+    "question": "小鹿男的技能可以造成的效果是？",
+    "answer": "其余选项皆对",
+    "options": [
+      "其余选项皆对",
+      "撞退敌人行动条",
+      "反弹效果",
+      "眩晕目标"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-164",
+    "question": "剧情中，白狼的救命恩人是以下哪一位阴阳师？",
+    "answer": "源博雅",
+    "options": [
+      "源博雅",
+      "晴明",
+      "神乐",
+      "八百比丘尼"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-165",
+    "question": "以下式神中，被称为「森林之王」的是？",
+    "answer": "山风",
+    "options": [
+      "山风",
+      "小鹿男",
+      "大天狗",
+      "荒"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-166",
+    "question": "以下式神中，能看穿人心、阅读他人记忆的是？",
+    "answer": "百目鬼",
+    "options": [
+      "百目鬼",
+      "鲤鱼精",
+      "匣中少女",
+      "烟烟罗"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-167",
+    "question": "白童子最好的朋友是？",
+    "answer": "黑童子",
+    "options": [
+      "黑童子",
+      "鬼使黑",
+      "鬼使白",
+      "判官"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-168",
+    "question": "黑童子唯一的朋友是？",
+    "answer": "白童子",
+    "options": [
+      "白童子",
+      "鬼使黑",
+      "鬼使白",
+      "判官"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-169",
+    "question": "以下式神中，自称「小生」的是？",
+    "answer": "妖狐",
+    "options": [
+      "妖狐",
+      "妖琴师",
+      "大天狗",
+      "食发鬼"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-170",
+    "question": "独眼小僧是什么化成的妖怪？",
+    "answer": "木鱼",
+    "options": [
+      "木鱼",
+      "木槌",
+      "石像",
+      "袈裟"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-171",
+    "question": "在平安百物语中的铁鼠轶闻剧情里，铁鼠骗取了谁的钱财？",
+    "answer": "镰鼬",
+    "options": [
+      "镰鼬",
+      "山兔",
+      "萤草",
+      "白狼"
+    ],
+    "correctIndex": 0
+  }
+]

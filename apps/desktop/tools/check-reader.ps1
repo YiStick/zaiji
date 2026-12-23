@@ -1,0 +1,48 @@
+﻿# 读取器完整验证：参数指定本机工具，不触发管理员授权或连接真实游戏。
+param([string]$Python = 'python', [string]$Ruff = 'ruff')
+$ErrorActionPreference = 'Stop'
+# taskReader 为同工作区读取器，独立探针各自使用原有 Cargo 清单。
+$taskRepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../..')).Path
+$taskReader = Join-Path $taskRepoRoot 'crates/live-reader'
+Push-Location -LiteralPath $taskReader
+try {
+    # 验证真正的解释器，拒绝 Windows 商店占位命令。
+    $taskVersion = & $Python --version 2>&1
+    if ($LASTEXITCODE -ne 0 -or "$taskVersion" -notmatch '^Python 3\.') { throw '没有可执行的独立 Python 3' }
+    Write-Output $taskVersion
+    & $Ruff check .
+    if ($LASTEXITCODE -ne 0) { throw 'Python 规则检查失败' }
+    & $Ruff format --check .
+    if ($LASTEXITCODE -ne 0) { throw 'Python 格式检查失败' }
+    & $Python -X utf8 -m unittest discover -s tests -p 'test_*.py' -v
+    if ($LASTEXITCODE -ne 0) { throw 'Python 离线测试失败' }
+    & cargo fmt --all -- --check
+    if ($LASTEXITCODE -ne 0) { throw 'Rust 格式检查失败' }
+    & cargo clippy --locked --workspace --all-targets -- -D warnings
+    if ($LASTEXITCODE -ne 0) { throw 'Rust 规则检查失败' }
+    & cargo test --locked --workspace
+    if ($LASTEXITCODE -ne 0) { throw '读取器单元测试失败' }
+    # taskMetadata 列出真正的 workspace 成员；同级旁路探针逐个纳入，避免新增目录后漏检。
+    $taskMetadataJson = & cargo metadata --locked --no-deps --format-version 1
+    if ($LASTEXITCODE -ne 0) { throw '读取器工作区清单解析失败' }
+    $taskMetadata = $taskMetadataJson | ConvertFrom-Json
+    $taskWorkspaceManifests = @($taskMetadata.packages | ForEach-Object { [IO.Path]::GetFullPath($_.manifest_path) })
+    foreach ($taskDirectory in (Get-ChildItem -LiteralPath $taskReader -Directory | Sort-Object Name)) {
+        # taskManifest 是当前目录自身清单；workspace 包已由上方命令覆盖。
+        $taskManifest = Join-Path $taskDirectory.FullName 'Cargo.toml'
+        if (-not (Test-Path -LiteralPath $taskManifest) -or $taskManifest -in $taskWorkspaceManifests) { continue }
+        $taskProbe = $taskDirectory.Name
+        & cargo fmt --manifest-path $taskManifest -- --check
+        if ($LASTEXITCODE -ne 0) { throw "探针格式检查失败：$taskProbe" }
+        & cargo clippy --locked --manifest-path $taskManifest --all-targets -- -D warnings
+        if ($LASTEXITCODE -ne 0) { throw "探针规则检查失败：$taskProbe" }
+        & cargo test --locked --manifest-path $taskManifest
+        if ($LASTEXITCODE -ne 0) { throw "探针测试失败：$taskProbe" }
+    }
+    # 实际组件复制到中文临时目录，只调用本次创建的模拟宿主。
+    & cargo build --locked -p zaiji-live-mock
+    if ($LASTEXITCODE -ne 0) { throw '模拟宿主构建失败' }
+    & ./tests/test_bridge_smoke.ps1 -ComponentDirectory (Join-Path $taskReader 'target/release')
+} finally {
+    Pop-Location
+}

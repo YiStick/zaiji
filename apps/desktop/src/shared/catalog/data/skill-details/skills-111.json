@@ -1,0 +1,124 @@
+[
+  {
+    "heroId": "267",
+    "awakened": false,
+    "id": "2673",
+    "name": "樱吹雪",
+    "type": "主动",
+    "icon": "/assets/skills/capture-c88bdf1565454021d27dbc7a8b09ebcd7b9a30f47ec33b1d88fe6b22d019612f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2674:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2674:1",
+          "tips:5:1"
+        ],
+        "upgrade": "落樱间接伤害增至生命上限14%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2674:1",
+          "tips:5:1"
+        ],
+        "upgrade": "落樱间接伤害增至生命上限19%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2674:1",
+          "tips:5:1"
+        ],
+        "upgrade": "减疗效果增至60%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "buff:2674:1",
+          "tips:5:1"
+        ],
+        "upgrade": "若没有驱散任何增益，返还1点鬼火"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2674:1": {
+        "description": "回合后造成间接伤害。",
+        "name": "落樱",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "降下落樱攻击敌方全体，对每个敌方驱散3个增益状态，并且50%基础概率减疗50%，持续2回合；同时附加落樱，造成生命上限9%间接伤害（不超过樱花妖攻击370%），持续1回合。"
+  },
+  {
+    "heroId": "267",
+    "awakened": true,
+    "id": "2671",
+    "name": "樱落",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-651d0102a8efb8ed5fd112be996e5176e549070072b710abe274a1f544618c68.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用花瓣攻击敌方目标，造成攻击100%伤害。"
+  }
+]

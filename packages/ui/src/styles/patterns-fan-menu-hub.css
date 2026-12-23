@@ -1,0 +1,88 @@
+/* @zaiji/ui 扇形菜单 FanMenu 圆心枢轴与自定义头像胶囊样式。 */
+@layer patterns {
+  .z-fan-hub {
+    box-sizing: border-box;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 66px;
+    height: 66px;
+    padding: 4px;
+    border-radius: 9999px;
+    border: 2px solid var(--z-brand-primary);
+    background: var(--z-bg-overlay);
+    color: var(--z-text-1);
+    box-shadow:
+      0 0 0 3px var(--z-brand-soft-bg),
+      var(--z-shadow-overlay);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      transform var(--z-dur-fast) var(--z-ease-spring),
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      color var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .z-fan-hub:hover {
+    transform: translate(-50%, -50%) scale(1.06);
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+  }
+
+  .z-fan-hub[data-has-avatar="true"] {
+    justify-content: flex-end;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .z-fan-hub[data-has-avatar="true"]:hover {
+    background: var(--z-bg-overlay);
+    color: var(--z-text-on-brand);
+  }
+
+  .z-fan-hub-avatar {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .z-fan-hub-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+
+  .z-fan-hub-caption {
+    box-sizing: border-box;
+    position: relative;
+    z-index: var(--z-idx-base);
+    width: 100%;
+    padding: 2px 6px 3px;
+    background-color: var(--z-scrim-bg);
+    background-image: linear-gradient(
+      to top,
+      var(--z-scrim-bg) 65%,
+      transparent 100%
+    );
+    color: var(--z-text-on-brand);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

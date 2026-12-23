@@ -1,0 +1,77 @@
+[
+  {
+    "heroId": "373",
+    "skillId": "3733",
+    "skillName": "七夜秘仪",
+    "page": "https://shouyou.3dmgame.com/gl/490543.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0122/1705913746614.jpg",
+    "sha256": "9d11093c09d8a3211b5b4b5e3c921800f531c1de724a1aa9993754f2d3c171b7",
+    "local": "/assets/skills/capture-9d11093c09d8a3211b5b4b5e3c921800f531c1de724a1aa9993754f2d3c171b7.png"
+  },
+  {
+    "heroId": "397",
+    "skillId": "3971",
+    "skillName": "洞爷湖斩击",
+    "page": "https://shouyou.3dmgame.com/gl/490857.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0124/1706081489922.jpg",
+    "sha256": "21b437130155b10b10a34ac2f77b2107028ff1cbc75efe332de631f56d0029d9",
+    "local": "/assets/skills/game-21b437130155b10b10a34ac2f77b2107028ff1cbc75efe332de631f56d0029d9.png",
+    "indexHash": "5446fbbcb3e4dbcdda94f2a119e8dcdc",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "397",
+    "skillId": "3972",
+    "skillName": "糖分",
+    "page": "https://shouyou.3dmgame.com/gl/490857.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0124/1706081489311.jpg",
+    "sha256": "e2e38e90c7276fe15a88411044f973476cd3d0a519778a1861eee578c3b1ce50",
+    "local": "/assets/skills/game-e2e38e90c7276fe15a88411044f973476cd3d0a519778a1861eee578c3b1ce50.png",
+    "indexHash": "2ae6a5875e67206c800bd1486e826bd0",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "397",
+    "skillId": "3973",
+    "skillName": "银白之魂",
+    "page": "https://shouyou.3dmgame.com/gl/490857.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0124/1706081489633.jpg",
+    "sha256": "24aa32d50f1a9c99616bdc7a820169f3f34eacd1124416c4d6eb97c4fa172875",
+    "local": "/assets/skills/game-24aa32d50f1a9c99616bdc7a820169f3f34eacd1124416c4d6eb97c4fa172875.png",
+    "indexHash": "e8b3f74f7cb64e6a50cf5e1fc1cd331d",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "500",
+    "skillId": "5001",
+    "skillName": "上吧，定春！",
+    "page": "https://shouyou.3dmgame.com/gl/490859.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0124/1706081716295.jpg",
+    "sha256": "6b1e345a904af6c08a64262b4872a715b9e54f996d3999ca287b7db95666afae",
+    "local": "/assets/skills/game-6b1e345a904af6c08a64262b4872a715b9e54f996d3999ca287b7db95666afae.png",
+    "indexHash": "f0fbccc845086101b602d295a20d5af9",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "500",
+    "skillId": "5002",
+    "skillName": "守护必达",
+    "page": "https://shouyou.3dmgame.com/gl/490859.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0124/1706081716274.jpg",
+    "sha256": "18790c23b24db8b552e190f7e1b98650bb327433cb7fd947e729c79d69ed8d49",
+    "local": "/assets/skills/game-18790c23b24db8b552e190f7e1b98650bb327433cb7fd947e729c79d69ed8d49.png",
+    "indexHash": "3f83106788acce2f8ee1fe8d9608f372",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "500",
+    "skillId": "5003",
+    "skillName": "全力以赴",
+    "page": "https://shouyou.3dmgame.com/gl/490859.html",
+    "imageSource": "https://syimg.3dmgame.com/uploadimg/xiaz/2024/0124/1706081716525.jpg",
+    "sha256": "83c7eaf606c8471292555ab42177b555825fc60deaa3905758d87e6e1c672dc7",
+    "local": "/assets/skills/game-83c7eaf606c8471292555ab42177b555825fc60deaa3905758d87e6e1c672dc7.png",
+    "indexHash": "f55f2de4d2126279a4a44312fc86c005",
+    "package": "icon2.wpk"
+  }
+]

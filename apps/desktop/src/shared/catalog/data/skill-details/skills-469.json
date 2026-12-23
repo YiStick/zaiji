@@ -1,0 +1,132 @@
+[
+  {
+    "heroId": "587",
+    "awakened": true,
+    "id": "5871",
+    "name": "疾风",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-82442ae4dea7067994fca0ccb51d182eda8e23ab10ab46e13c560425e26f355d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用疾风牌，召唤风刃攻击目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "587",
+    "awakened": true,
+    "id": "5872",
+    "name": "幻影",
+    "type": "被动",
+    "icon": "/assets/skills/wiki-c8a34ca140af918f36780b96b7d75ef5bce792b443e1a880ccf74171a63526dc.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5872:1",
+          "tips:2:1",
+          "tips:5871:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5872:1",
+          "tips:2:1",
+          "tips:5871:1"
+        ],
+        "upgrade": "基础概率提升至22%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5872:1",
+          "tips:2:1",
+          "tips:5871:1"
+        ],
+        "upgrade": "将目标变为幻影时，友方全体获得的无视防御提升至20点"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5872:1",
+          "tips:2:1",
+          "tips:5871:1"
+        ],
+        "upgrade": "基础概率提升至25%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5872:1",
+          "tips:2:1",
+          "tips:5871:1"
+        ],
+        "upgrade": "若目标为怪物，则基础概率提升50%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5872:1": {
+        "description": "上限5层，可消耗魔力将非幻影的敌方目标变形。每获得或消耗1层魔力，木之本樱获得等量于最大生命值4%的护盾，持续2回合。",
+        "name": "魔力",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:5871:1": {
+        "description": "木之本樱专属变形效果。无法被驱散，无法动作，式神被动技能失效。每当敌方目标被变形为幻影时，友方全体永久获得15点无视防御，上限15次。",
+        "name": "幻影",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果\n战斗和回合开始时，木之本樱获得5点魔力，每当友方攻击血量低于初始值65%的敌方目标时，消耗1点魔力并使用幻影牌，有20%基础概率将目标变为幻影，持续1回合。\n"
+  }
+]

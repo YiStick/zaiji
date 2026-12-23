@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞私密披露（Security Advisories）
+    url: https://github.com/YiStick/zaiji/security/advisories/new
+    about: 发现本地提权、路径穿越、SSRF、NTFS 联接删除等安全问题请通过私密通道报告

@@ -1,0 +1,128 @@
+[
+  {
+    "heroId": "333",
+    "awakened": false,
+    "id": "3331",
+    "name": "麓鸣·轰",
+    "type": "普攻",
+    "icon": "/assets/skills/game-a4717b19aea027a3bf8790c4cabe8fa2fa1dc405d8910d4d8e8558b3d9acd585.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:3334:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:3334:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:3334:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:3334:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:3334:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:9:1": {
+        "description": "当友方使用普攻攻击敌方目标时，一起使用普攻攻击同个敌方目标。",
+        "name": "协战",
+        "references": []
+      },
+      "official-skill:0:3334": {
+        "name": "麓鸣·斩",
+        "description": "八尺琼玉剑进阶奥义，斩出一道霸道的剑气，对敌方目标造成攻击100%伤害，该伤害不会触发目标御魂被动；获得50%概率协战。\n『麓鸣·斩』造成的伤害，将100%额外附加在下一次『无尽剑狱』的落石伤害中（累积不超过大岳丸攻击600%）。",
+        "upgrades": {
+          "2": "伤害增加至105%",
+          "3": "伤害增加至110%",
+          "4": "伤害增加至115%",
+          "5": "伤害增加至125%"
+        }
+      }
+    },
+    "baseDescription": "挥动八尺琼玉剑斩出一道剑气，对敌方目标造成攻击100%伤害。\n当有敌方被自身的无尽剑狱放逐时，将『麓鸣·轰』替换为『麓鸣·斩』。"
+  },
+  {
+    "heroId": "333",
+    "awakened": false,
+    "id": "3332",
+    "name": "覆土之术",
+    "type": "被动",
+    "icon": "/assets/skills/game-0fcc0c124b1e373b0853ef4fb14597c79fc4fbbc688df04b8ad99b58e0eb9eee.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3332:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3332:1"
+        ],
+        "upgrade": "覆土之力减伤效果增至25%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3332:1"
+        ],
+        "upgrade": "覆土之力减伤效果增至30%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3332:1"
+        ],
+        "upgrade": "覆土之力减伤效果增至35%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3332:1"
+        ],
+        "upgrade": "覆土之力减伤效果增至40%"
+      }
+    ],
+    "effects": {
+      "buff:3332:1": {
+        "description": "受到的伤害下降20%",
+        "name": "覆土之力",
+        "references": []
+      }
+    },
+    "baseDescription": "战斗开始时，大岳丸召唤覆土之力守护自身。"
+  }
+]

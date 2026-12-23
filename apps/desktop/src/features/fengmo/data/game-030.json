@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-292",
+    "question": "山童最喜欢吃的食物是什么？",
+    "answer": "饭团",
+    "options": [
+      "饭团",
+      "地瓜",
+      "清酒",
+      "刺身"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-293",
+    "question": "鬼女红叶钟情于谁？",
+    "answer": "晴明",
+    "options": [
+      "晴明",
+      "源博雅",
+      "茨木童子",
+      "大天狗"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-294",
+    "question": "傀儡师是如何称呼背后的傀儡的？",
+    "answer": "哥哥",
+    "options": [
+      "哥哥",
+      "弟弟",
+      "父亲",
+      "夫君"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-295",
+    "question": "以下式神中，手持纸伞的是？",
+    "answer": "姑获鸟",
+    "options": [
+      "姑获鸟",
+      "二口女",
+      "白狼",
+      "络新妇"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-296",
+    "question": "以下式神中，对人类抱有极强恨意的是？",
+    "answer": "般若",
+    "options": [
+      "般若",
+      "古笼火",
+      "薰",
+      "猫掌柜"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-297",
+    "question": "冥界中，谁拥阎魔之目一双，审善度恶？",
+    "answer": "阎魔",
+    "options": [
+      "阎魔",
+      "判官",
+      "鬼使黑",
+      "孟婆"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-298",
+    "question": "冥界中，谁持夺命墨笔一支，定人生死？",
+    "answer": "判官",
+    "options": [
+      "判官",
+      "阎魔",
+      "鬼使黑",
+      "孟婆"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-299",
+    "question": "传记中，谁将两面佛封印了百余年？",
+    "answer": "晴明",
+    "options": [
+      "晴明",
+      "源博雅",
+      "神乐",
+      "八百比丘尼"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-300",
+    "question": "以下式神中，来自高天原的是？",
+    "answer": "御馔津",
+    "options": [
+      "御馔津",
+      "凤凰火",
+      "万年竹",
+      "荒川之主"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-301",
+    "question": "以下式神中，因曾连累过朋友而感到自责的是？",
+    "answer": "狸猫",
+    "options": [
+      "狸猫",
+      "鲤鱼精",
+      "跳跳弟弟",
+      "山童"
+    ],
+    "correctIndex": 0
+  }
+]

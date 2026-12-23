@@ -1,0 +1,156 @@
+/* @zaiji/ui 盒模型重置、细滚动条、焦点环、等宽数字与省电/减弱动效无障碍降级规则。 */
+@layer reset {
+  .zaiji-root,
+  .zaiji-root *,
+  .zaiji-root *::before,
+  .zaiji-root *::after,
+  .z-backdrop,
+  .z-drawer-panel,
+  .z-drawer-panel *,
+  .z-dialog-panel,
+  .z-dialog-panel *,
+  .z-floating-panel,
+  .z-floating-panel *,
+  .z-toast-stack,
+  .z-toast-stack *,
+  .z-tour-popover,
+  .z-tour-popover *,
+  .z-fan-menu,
+  .z-fan-menu * {
+    box-sizing: border-box;
+  }
+
+  .zaiji-root :where(button, input, select, textarea),
+  .z-dialog-panel :where(button, input, select, textarea),
+  .z-drawer-panel :where(button, input, select, textarea),
+  .z-floating-panel :where(button, input, select, textarea) {
+    font-family: inherit;
+  }
+}
+
+@layer base {
+  .zaiji-root {
+    font-family: var(--z-font-sans);
+    line-height: 1.6;
+    color: var(--z-text-1);
+    background-color: var(--z-bg-canvas);
+    background-image: var(--z-bg-aura);
+    background-attachment: fixed;
+    max-width: 100%;
+    overflow-x: clip;
+    scrollbar-gutter: stable;
+  }
+
+  :root.zaiji-root {
+    font-size: calc(100% * var(--z-font-scale, 1));
+  }
+
+  :root.zaiji-root body,
+  .zaiji-root:not(:root) {
+    font-size: var(--z-type-body);
+  }
+
+  .zaiji-root[data-font-style="onmyoji"] {
+    --z-font-sans: var(--z-font-game);
+    --z-font-display: var(--z-font-game);
+    letter-spacing: 0.015em;
+  }
+
+  .zaiji-root[data-font-style="serif"] {
+    --z-font-sans: var(--z-font-serif);
+    --z-font-display: var(--z-font-serif);
+    letter-spacing: 0.01em;
+  }
+
+  .zaiji-root[data-font-style="rounded"] {
+    --z-font-sans: var(--z-font-rounded);
+  }
+
+  .z-font-game {
+    font-family: var(--z-font-game);
+    letter-spacing: 0.02em;
+  }
+
+  .zaiji-root ::selection {
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .zaiji-root * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--z-scrollbar-thumb) transparent;
+    }
+  }
+
+  .zaiji-root ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .zaiji-root ::-webkit-scrollbar-thumb {
+    background-color: var(--z-scrollbar-thumb);
+    border-radius: 999px;
+  }
+
+  .z-num {
+    font-family: var(--z-font-numeric);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .z-focusable:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .zaiji-root {
+      --z-glass-blur-topbar: 0px !important;
+      --z-glass-blur-popover: 0px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .zaiji-root *,
+    .zaiji-root *::before,
+    .zaiji-root *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer tokens {
+  :root.zaiji-root[data-font-scale="sm"] {
+    --z-font-scale: 0.92;
+  }
+  :root.zaiji-root[data-font-scale="md"] {
+    --z-font-scale: 1;
+  }
+  :root.zaiji-root[data-font-scale="lg"] {
+    --z-font-scale: 1.08;
+  }
+  :root.zaiji-root[data-font-scale="xl"] {
+    --z-font-scale: 1.16;
+  }
+
+  .zaiji-root[data-radius="sharp"] {
+    --z-radius-card: 6px;
+    --z-radius-recessed: 4px;
+    --z-radius-ctrl: 4px;
+    --z-radius-pill: 4px;
+  }
+  .zaiji-root[data-radius="medium"] {
+    --z-radius-card: 12px;
+    --z-radius-recessed: 9px;
+    --z-radius-ctrl: 8px;
+    --z-radius-pill: 999px;
+  }
+  .zaiji-root[data-radius="round"] {
+    --z-radius-card: 22px;
+    --z-radius-recessed: 16px;
+    --z-radius-ctrl: 14px;
+    --z-radius-pill: 999px;
+  }
+}

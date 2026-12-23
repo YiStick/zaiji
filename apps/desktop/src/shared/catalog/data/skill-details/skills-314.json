@@ -1,0 +1,102 @@
+[
+  {
+    "heroId": "364",
+    "awakened": true,
+    "id": "3643",
+    "name": "炼狱虐杀",
+    "type": "主动",
+    "icon": "/assets/skills/game-568d81de48bf4190a2c1594bcf455b0e24ea695283f7b9cbfd65af1d945482cb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3641:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3641:1"
+        ],
+        "upgrade": "对敌方全体伤害增加至305%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3641:1"
+        ],
+        "upgrade": "对敌方全体伤害增加至315%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3641:1"
+        ],
+        "upgrade": "追击伤害增加至63%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3641:1"
+        ],
+        "upgrade": "若击败目标时理性未用尽，则转化攻击生命最低的另一敌方目标"
+      }
+    ],
+    "effects": {
+      "buff:3641:1": {
+        "description": "上限9点。每回复1点理性，恢复最大生命值8%的生命。但阿修罗受到理性压制，每点理性使其造成的伤害降低9%。",
+        "name": "理性",
+        "references": []
+      }
+    },
+    "baseDescription": "冲入敌方阵营降下天魔巨手，对敌方全体造成攻击290%的伤害；再对敌方目标造成攻击54%的追击伤害，直到失去所有理性。"
+  },
+  {
+    "heroId": "365",
+    "awakened": false,
+    "id": "3651",
+    "name": "雀啄",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-6b8edd4a4ecc633320481530910e1b00192062b86b8b662a27f2cb2dd9de1fc2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "额外伤害增加至60%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "额外伤害增加至70%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "额外伤害增加至80%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "额外伤害增加至90%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "役使麻雀进行攻击，对目标造成攻击50%的伤害并额外造成自身防御50%的真实伤害，40%概率协战。"
+  }
+]

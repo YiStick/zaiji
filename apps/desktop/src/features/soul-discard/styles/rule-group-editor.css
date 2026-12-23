@@ -1,0 +1,183 @@
+/* 78 套御魂 9 分类页签、圆形图标速选、筛选芯片与弹框内号位主属性矩阵样式。 */
+@layer features {
+  .rule-browser-panel,
+  .rule-set-browser,
+  .rule-set-detail,
+  .rule-group-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    min-width: 0;
+  }
+  .rule-category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-1);
+  }
+  .rule-category-tab {
+    min-height: 32px;
+    padding: var(--z-space-1) var(--z-space-3);
+    border: 1px solid transparent;
+    border-radius: var(--z-radius-ctrl);
+    background: transparent;
+    color: var(--z-text-2);
+    font-size: var(--z-type-control);
+    cursor: pointer;
+  }
+  .rule-category-tab:hover:not(.active) {
+    background: var(--z-bg-hover);
+    color: var(--z-text-1);
+  }
+  .rule-category-tab.active {
+    border-color: var(--z-brand-soft-border);
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+    font-weight: 700;
+  }
+  .rule-set-ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+    max-height: 148px;
+    overflow-y: auto;
+    padding: var(--z-space-1) 0;
+  }
+  .rule-set-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: auto;
+    min-height: 36px;
+    padding: 4px var(--z-space-3) 4px 6px;
+    border: 1px solid var(--z-border-default);
+    border-radius: 999px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    line-height: 1.3;
+    white-space: normal;
+    cursor: pointer;
+  }
+  .rule-set-pill.active {
+    border-color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-brand-primary) 14%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+    font-weight: 700;
+    box-shadow: 0 0 0 1px var(--z-brand-primary);
+  }
+  .rule-set-detail-head,
+  .rule-set-detail-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+  .rule-set-detail-title h4 {
+    margin: 0;
+    font-size: var(--z-type-card);
+    color: var(--z-text-1);
+  }
+  .rule-set-detail-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .rule-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rule-chip {
+    min-height: 32px;
+    padding: var(--z-space-1) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: 999px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    cursor: pointer;
+  }
+  .rule-chip.active {
+    border-color: var(--z-brand-btn-bg);
+    background: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+  }
+  .rule-chip--danger.active {
+    border-color: var(--z-danger-fg);
+    background: var(--z-danger-fg);
+    color: var(--z-text-on-brand);
+  }
+  .rule-chip--amber.active {
+    border-color: var(--discard-amber);
+    background: var(--discard-amber);
+    color: var(--z-text-on-brand);
+  }
+  .soul-set-picker,
+  .soul-set-toolbar,
+  .soul-set-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+  .soul-set-picker {
+    flex-direction: column;
+  }
+  .soul-set-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: var(--z-space-2);
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  .soul-set-tile {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    height: auto;
+    min-height: 34px;
+    padding: 4px var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: 1.3;
+    white-space: normal;
+    cursor: pointer;
+  }
+  .soul-set-tile.active {
+    border-color: var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-brand-primary) 14%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+  .soul-set-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .rule-slot-matrix {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--z-space-2);
+  }
+  .rule-slot-box {
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    min-width: 0;
+  }
+  .rule-category-tab:focus-visible,
+  .rule-set-pill:focus-visible,
+  .rule-chip:focus-visible,
+  .soul-set-tile:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

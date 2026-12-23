@@ -1,0 +1,175 @@
+/* 清单使用整行点击目标、拖拽抓手、多列自由网格与明确的完成状态。 */
+@layer features {
+  .wb-task-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--z-space-3);
+  }
+  .wb-task-controls {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--z-space-2) var(--z-space-3);
+  }
+  .wb-pending-filter {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-height: var(--control-min-height);
+    font-size: var(--z-type-control);
+    color: var(--z-text-2);
+  }
+  .wb-progress-caption {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    gap: var(--z-space-3);
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+  .wb-progress-caption strong {
+    color: var(--z-brand-primary);
+  }
+  .wb-progress-bar {
+    margin: var(--z-space-2) 0 var(--z-space-3);
+  }
+  .wb-task-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--z-space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .wb-task {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    border: 1px solid color-mix(in srgb, var(--z-border-default) 72%, transparent);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    transition:
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      opacity var(--z-dur-fast) var(--z-ease-standard),
+      box-shadow var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .wb-task:hover {
+    border-color: var(--z-border-strong);
+  }
+  .wb-task-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding-inline: var(--z-space-2) var(--z-space-1);
+    opacity: 0.65;
+    touch-action: none;
+    user-select: none;
+    transition: opacity var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .wb-task:hover .wb-task-handle {
+    opacity: 1;
+  }
+  .wb-task label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: var(--z-space-3);
+    min-height: 54px;
+    padding: var(--z-space-2) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    cursor: pointer;
+    transition: background-color var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .wb-task label > span:last-child {
+    min-width: 0;
+    width: 100%;
+  }
+  .wb-task-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--z-space-3);
+    width: 100%;
+  }
+  .wb-task--done .z-check-box {
+    animation: zCheckPop 220ms var(--z-ease-spring);
+  }
+  .wb-task label:has(input:disabled) {
+    cursor: default;
+  }
+  .wb-task:not(.wb-task--done):not([data-dragging='true']):not([data-drag-over='true']):has(
+      input:enabled
+    ):hover {
+    background: color-mix(in srgb, var(--z-brand-primary) 5%, var(--z-bg-surface));
+  }
+  .wb-task-copy {
+    display: grid;
+    min-width: 0;
+    gap: var(--z-space-1);
+    line-height: var(--leading-heading);
+    overflow-wrap: anywhere;
+  }
+  .wb-task-copy strong {
+    font-size: var(--z-type-body);
+    font-weight: 600;
+  }
+  .wb-task-copy > span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .wb-task-tag {
+    max-width: 6em;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    text-align: end;
+  }
+  .wb-task-tag--priority {
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+  .wb-task--done {
+    background: color-mix(in srgb, var(--z-success-fg) 6%, var(--z-bg-surface));
+    border-color: color-mix(in srgb, var(--z-success-fg) 22%, transparent);
+  }
+  .wb-task--done:hover {
+    border-color: color-mix(in srgb, var(--z-success-fg) 36%, transparent);
+  }
+  .wb-task:has(input:focus-visible) {
+    border-color: var(--z-brand-primary);
+  }
+  .wb-task--done .wb-task-copy strong {
+    color: var(--z-text-2);
+    text-decoration: line-through;
+  }
+  .wb-task--done .wb-task-tag {
+    color: var(--z-success-fg);
+  }
+  .wb-task-empty {
+    margin: var(--z-space-5) 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-body);
+  }
+  @container page (min-width: 640px) {
+    .wb-task-list[data-columns='1'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .wb-task-list[data-columns='2'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--z-space-2) var(--z-space-3);
+    }
+    .wb-task-list[data-columns='3'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--z-space-2) var(--z-space-3);
+    }
+    .wb-task-list[data-columns='auto'] {
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: var(--z-space-2) var(--z-space-3);
+    }
+  }
+}

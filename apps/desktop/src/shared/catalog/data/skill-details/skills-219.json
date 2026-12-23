@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "320",
+    "awakened": false,
+    "id": "3203",
+    "name": "绯夜散华",
+    "type": "主动",
+    "icon": "/assets/skills/capture-ce6d6008a28f9fd7f7aad57b2be4924e39408411627aab2d758223726347b09a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:3202:1",
+          "buff:3202:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:3202:1",
+          "buff:3202:1"
+        ],
+        "upgrade": "最后一次伤害增至153%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:3202:1",
+          "buff:3202:1"
+        ],
+        "upgrade": "最后一次伤害增至181%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:3202:1",
+          "buff:3202:1"
+        ],
+        "upgrade": "最后一次伤害增至209%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:3202:1",
+          "buff:3202:1"
+        ],
+        "upgrade": "若只攻击了1个目标，则返还2点鬼火"
+      }
+    ],
+    "effects": {
+      "tips:3202:1": {
+        "description": "一反木绵的特殊机制，同一时间内只能束缚1个目标，转换目标将取消所有缠绕层数。缠绕消失时自动解除束缚。",
+        "name": "束缚",
+        "references": []
+      },
+      "buff:3202:1": {
+        "description": "越缠越紧…被束缚目标降低25点速度，并在回合结束时，自动增加1层。",
+        "name": "缠绕",
+        "references": []
+      }
+    },
+    "baseDescription": "对敌方目标以及被束缚目标攻击4次，前3次造成攻击45%伤害，最后造成攻击125%伤害。然后使被束缚的目标增加1层缠绕。\n若两个目标相同，不重复攻击。"
+  },
+  {
+    "heroId": "320",
+    "awakened": true,
+    "id": "3201",
+    "name": "缠击",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-424bca5536f8a4d55f82a61423642ca5c77115550a7110854f114485c74a5e70.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3201:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3201:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3201:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3201:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:3201:1"
+        ],
+        "upgrade": "纠缠阻碍持续回合增至2回合"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:3201:1": {
+        "description": "降低15%伤害。",
+        "name": "纠缠阻碍",
+        "references": []
+      }
+    },
+    "baseDescription": "迅速前冲并使用布幔攻击敌方目标，造成攻击100%伤害并有100%基础概率附加纠缠阻碍，持续1回合。"
+  }
+]

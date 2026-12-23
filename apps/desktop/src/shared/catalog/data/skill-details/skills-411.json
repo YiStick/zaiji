@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "555",
+    "awakened": true,
+    "id": "5551",
+    "name": "流光之箭",
+    "type": "普攻",
+    "icon": "/assets/skills/game-fa8d77d7014e3e24ac188448492453e38557cc64fd9937bc4ed37f173ad8fad4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:5552:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:5552:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:5552:1"
+        ],
+        "upgrade": "伤害增加至110%，消耗蒲公英之力增加至150%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:5552:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:5552:1"
+        ],
+        "upgrade": "伤害增加至120%，消耗蒲公英之力增加至200%"
+      }
+    ],
+    "effects": {
+      "tips:5552:1": {
+        "description": "储存非召唤物的友方受到的溢出治疗，直到下个回合开始时，期间最多累计储存等同渺念萤草初始攻击的1800%。回合开始时，重置储存上限。",
+        "name": "蒲公英之力",
+        "references": []
+      }
+    },
+    "baseDescription": "凝聚满满的灵力射箭，造成攻击100%伤害。消耗自身初始攻击的100%蒲公英之力并对敌方造成所消耗蒲公英之力的伤害。"
+  },
+  {
+    "heroId": "555",
+    "awakened": true,
+    "id": "5552",
+    "name": "渺渺一旅",
+    "type": "被动",
+    "icon": "/assets/skills/game-2aacbf6a4ca9b943c6f6f3d8881b625607b64421e51a646155dea3c66f843c7c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "tips:5552:1",
+          "buff:5551:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "tips:5552:1",
+          "buff:5551:1"
+        ],
+        "upgrade": "每存在1个种子，自身提升30点防御；每消耗1个种子，自身提升8点速度，持续1回合"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "tips:5552:1",
+          "buff:5551:1"
+        ],
+        "upgrade": "非敌方攻击造成的种子减少时，提升15%攻击，持续1回合"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "tips:5552:1",
+          "buff:5551:1"
+        ],
+        "upgrade": "回合结束后，额外为其他友方附加2颗种子"
+      },
+      {
+        "level": 5,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "tips:5552:1",
+          "buff:5551:1"
+        ],
+        "upgrade": "先机：为非召唤物全体友方附加2颗种子"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:5552:1": {
+        "description": "储存非召唤物的友方受到的溢出治疗，直到下个回合开始时，期间最多累计储存等同渺念萤草初始攻击的1800%。回合开始时，重置储存上限。",
+        "name": "蒲公英之力",
+        "references": []
+      },
+      "buff:5551:1": {
+        "description": "唯一效果。生命降低时，移除1颗种子；若种子消失，治疗等同于渺念萤草攻击35%的生命。受到间接伤害时，将受到的间接伤害等量转化为蒲公英之力，同时治疗量翻倍且不移除种子，单次攻击最多触发1次。",
+        "name": "种子",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。释放治愈的蒲公英光芒，非召唤物的友方受到治疗时，溢出治疗量储存为蒲公英之力。回合结束后，自身获得2颗种子，维持1回合。普攻时，每剩余345%攻击蒲公英之力，有30%几率追击1次蒲公英之力的伤害，至多追击3次。"
+  }
+]

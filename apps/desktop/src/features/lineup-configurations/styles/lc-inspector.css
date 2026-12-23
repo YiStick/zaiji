@@ -1,0 +1,190 @@
+/* 右栏：当前选中槽位精细检查器与底部阵容码 / 一图流导出入口。 */
+@layer features {
+  .lc-inspector-sticky {
+    position: sticky;
+    top: calc(var(--topbar-height) + 12px);
+    max-height: calc(100vh - var(--topbar-height) - 28px);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .lc-inspector-head {
+    flex-shrink: 0;
+    min-width: 0;
+    padding: 11px 13px;
+    background: linear-gradient(90deg, var(--z-bg-recessed), var(--z-brand-soft-bg));
+    border-bottom: 1px solid var(--z-border-default);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .lc-inspector-hero {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .lc-inspector-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--z-brand-primary);
+    background: var(--z-bg-recessed);
+    flex-shrink: 0;
+  }
+
+  .lc-inspector-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--z-text-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lc-inspector-sub {
+    font-size: 11px;
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lc-inspector-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    padding: 11px 13px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .lc-field-group {
+    flex: 0 0 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--z-border-default);
+  }
+
+  .lc-field-group > * {
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .lc-field-group:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .lc-field-group-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--z-text-1);
+  }
+
+  .lc-field-row-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px;
+    align-items: end;
+    min-width: 0;
+  }
+
+  .lc-field-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--z-text-2);
+  }
+
+  .lc-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .lc-pill-toggle {
+    padding: 3px 8px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--z-text-1);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: 6px;
+    transition:
+      background-color 0.14s ease,
+      border-color 0.14s ease,
+      color 0.14s ease,
+      transform 0.14s ease;
+  }
+
+  .lc-pill-toggle:hover {
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+  }
+
+  .lc-pill-toggle.is-active {
+    color: var(--z-text-on-brand);
+    background: var(--z-brand-btn-bg);
+    border-color: var(--z-brand-btn-bg);
+  }
+
+  .lc-attr-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lc-attr-pos {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--z-text-2);
+  }
+
+  .lc-subhero-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .lc-inspector-foot {
+    flex-shrink: 0;
+    padding: 9px 12px;
+    border-top: 1px solid var(--z-border-default);
+    background: var(--z-bg-recessed);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .lc-inspector-foot .lc-btn {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: 11.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

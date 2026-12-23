@@ -1,0 +1,141 @@
+[
+  {
+    "heroId": "335",
+    "awakened": false,
+    "id": "3351",
+    "name": "左钳接右拳",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-1a0c34547d827d735e9bfe5caf9884de6e5c593e5d5fc75e46f594af337fabc9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:3353:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:3353:1"
+        ],
+        "upgrade": "伤害增至53%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:3353:1"
+        ],
+        "upgrade": "伤害增至55%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:3353:1"
+        ],
+        "upgrade": "伤害增至57%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:3353:1"
+        ],
+        "upgrade": "伤害增至63%"
+      }
+    ],
+    "effects": {
+      "buff:3351:1": {
+        "description": "使目标晕眩1回合。",
+        "name": "眩晕",
+        "references": []
+      },
+      "skill:3353:1": {
+        "description": "用尽全力抡起背后的螺螺锤砸向敌人，攻击敌方全体2次，每次造成攻击140%的伤害。抬起锤子时用力过猛，不小心敲到了自己脑壳，眩晕1回合。",
+        "name": "螺螺锤",
+        "references": [
+          "buff:3351:1"
+        ],
+        "upgrades": {
+          "2": "伤害增至147%",
+          "3": "伤害增至154%",
+          "4": "伤害增至161%",
+          "5": "眩晕时也可以获得『蟹壳』，眩晕解除时获得『来劲了』，持续1回合"
+        }
+      }
+    },
+    "baseDescription": "使用蟹钳和拳头攻击敌方目标2次，造成攻击50%的伤害，若在自身回合则提升30速度，持续1回合，并使下一次释放『螺螺锤』时不会锤晕自己。"
+  },
+  {
+    "heroId": "335",
+    "awakened": false,
+    "id": "3352",
+    "name": "这下有劲了",
+    "type": "被动",
+    "icon": "/assets/skills/capture-898ad9045ce0f336482dbad1ae433d7212e4252dd165d114f10f075c7dd07fa8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "buff:3350:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "buff:3350:1"
+        ],
+        "upgrade": "蟹壳降低非暴击伤害增至30%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "buff:3350:1"
+        ],
+        "upgrade": "蟹壳总伤害减免量不超过自身攻击力150%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "buff:3350:1"
+        ],
+        "upgrade": "蟹壳降低非暴击伤害增至40%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:3:1",
+          "buff:3350:1"
+        ],
+        "upgrade": "蟹壳额外提升30%暴击抵抗，即伤害来源视同降低30%暴击"
+      }
+    ],
+    "effects": {
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "buff:3350:1": {
+        "description": "受到非暴击伤害降低20%。总伤害减免量不超过自身攻击力100%。",
+        "name": "蟹壳",
+        "references": []
+      }
+    },
+    "baseDescription": "回合结束后，若自身未承受控制效果，则打起精神来，获得蟹壳，持续1回合。"
+  }
+]

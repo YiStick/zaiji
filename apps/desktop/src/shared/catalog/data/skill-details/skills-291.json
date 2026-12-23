@@ -1,0 +1,142 @@
+[
+  {
+    "heroId": "353",
+    "awakened": true,
+    "id": "3532",
+    "name": "破",
+    "type": "普攻",
+    "icon": "/assets/skills/game-e84dfe08ecfb68cb250bea02446c3302bb21fb54cc50fd2e623dc17bcff93c72.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "references": [
+          "skill:35321:1",
+          "skill:35322:1",
+          "skill:35323:1",
+          "skill:35324:1",
+          "skill:35325:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 1,
+        "references": [
+          "skill:35321:1",
+          "skill:35322:1",
+          "skill:35323:1",
+          "skill:35324:1",
+          "skill:35325:1"
+        ],
+        "upgrade": "弹奏律音后提升自身35%行动条"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [
+          "skill:35321:1",
+          "skill:35322:1",
+          "skill:35323:1",
+          "skill:35324:1",
+          "skill:35325:1"
+        ],
+        "upgrade": "每回目开始时获得受到暴击伤害时降低50%效果，每次弹奏律音后将其中10%转化为提升自身20%暴击伤害"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [
+          "skill:35321:1",
+          "skill:35322:1",
+          "skill:35323:1",
+          "skill:35324:1",
+          "skill:35325:1"
+        ],
+        "upgrade": "弹奏律音后自身获得庇护1回合，可抵抗1次控制效果"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:35321:5",
+          "skill:35322:5",
+          "skill:35323:5",
+          "skill:35324:5",
+          "skill:35325:5"
+        ],
+        "upgrade": "弹奏律音消耗鬼火减少1点"
+      }
+    ],
+    "effects": {
+      "official-skill:0:35321": {
+        "name": "宫·赤之霞",
+        "description": "对敌方目标造成攻击150%伤害，并有100%基础概率附加孤立，持续2回合。",
+        "upgrades": {}
+      },
+      "official-skill:1:35322": {
+        "name": "商·山吹",
+        "description": "攻击5次，每次对随机敌方目标造成攻击90%伤害，不会触发敌方全体御魂效果。",
+        "upgrades": {}
+      },
+      "official-skill:2:35323": {
+        "name": "角·神宫华辉",
+        "description": "使友方全体增加10%行动条，并提升40%暴击伤害，持续2回合。",
+        "upgrades": {}
+      },
+      "official-skill:3:35324": {
+        "name": "徵·薰风",
+        "description": "为友方全体治疗攻击80%的生命，并提升40%防御，持续2回合。",
+        "upgrades": {}
+      },
+      "official-skill:4:35325": {
+        "name": "羽·澈",
+        "description": "获得1点鬼火，并为友方全体驱散1个减益状态或控制效果。若驱散数量不超过3个，额外获得1点鬼火。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "回合开始时，谱出『宫·赤之霞』、『商·山吹』、『角·神宫华辉』、『徵·薰风』、『羽·澈』中的两曲律音，弹奏律音触发相应的效果。"
+  },
+  {
+    "heroId": "353",
+    "awakened": true,
+    "id": "3533",
+    "name": "急",
+    "type": "主动",
+    "icon": "/assets/skills/game-3646bb8b8551c741417a0d5fa3361c0f8bd3e1fa15d4eee8eb364c56ee0f07d0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至53%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至56%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至60%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "攻击会附加弹奏过的全部『律音』效果"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "弹奏严岛之律，以乐符连续攻击敌方目标5次，每次造成攻击50%伤害。"
+  }
+]

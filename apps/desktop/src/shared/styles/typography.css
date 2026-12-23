@@ -1,0 +1,98 @@
+/* 文字角色由共享类维护，主题只提供颜色，功能样式不覆盖基础层级。 */
+@layer base {
+  .app-shell {
+    font-size: var(--z-type-body);
+    line-height: var(--leading-body);
+  }
+  .page-heading .page-title {
+    margin: 0;
+    color: var(--z-text-1);
+    font-family: inherit;
+    font-size: var(--z-type-page);
+    font-weight: 700;
+    line-height: var(--leading-page);
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+  .page--workspace .page-title {
+    font-size: var(--z-type-studio);
+  }
+  .page-heading .page-description {
+    max-width: 60ch;
+    margin: var(--z-space-2) 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-body);
+    line-height: var(--leading-body);
+  }
+  .page-heading .page-eyebrow,
+  .section-heading .section-kicker {
+    margin: 0 0 var(--z-space-2);
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    font-weight: 600;
+    line-height: var(--leading-meta);
+    letter-spacing: normal;
+  }
+  .section-heading .section-title {
+    margin: 0;
+    color: var(--z-text-1);
+    font-family: inherit;
+    font-size: var(--z-type-section);
+    font-weight: 600;
+    line-height: var(--leading-section);
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+  .section-heading--card .section-title {
+    font-size: var(--z-type-card);
+    line-height: var(--leading-heading);
+  }
+  .section-heading .section-description {
+    max-width: 60ch;
+    margin: var(--z-space-2) 0 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+  .page-frame :where(h2, h3, h4) {
+    font-family: inherit;
+    letter-spacing: normal;
+  }
+  .page-frame :where(h2) {
+    font-size: var(--z-type-section);
+  }
+  .page-frame :where(h3) {
+    font-size: var(--z-type-card);
+  }
+  .page-frame :where(h4) {
+    font-size: var(--z-type-body);
+  }
+  .page-frame .notice {
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+  .page-frame .empty-reading p,
+  .page-frame .placeholder p {
+    font-size: var(--z-type-body);
+    line-height: var(--leading-body);
+  }
+  .page-frame .table-wrap table {
+    font-size: var(--z-type-control);
+    font-variant-numeric: tabular-nums;
+  }
+  .page-frame .table-wrap th {
+    font-weight: 600;
+  }
+  .page-frame .empty-title {
+    margin: var(--z-space-4) 0 var(--z-space-2);
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+  .account-context-label {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+}

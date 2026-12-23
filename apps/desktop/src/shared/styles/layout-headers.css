@@ -1,0 +1,120 @@
+/* 主内容区、通透顶栏与通用表面面板基础样式（对齐 Design System 2.0）。 */
+@layer base {
+  .sidebar-footer small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--z-text-3);
+  }
+  .footer-seal {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-ctrl);
+    display: grid;
+    place-items: center;
+    color: var(--z-text-2);
+    background: transparent;
+  }
+  .main-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: var(--z-bg-canvas);
+    background-image: var(--z-bg-aura);
+    color: var(--z-text-1);
+  }
+  .main-area > main {
+    flex: 1;
+    min-width: 0;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-idx-sticky);
+    min-height: 54px;
+    border-bottom: 1px solid var(--z-border-subtle);
+    background: var(--z-glass-bg-topbar);
+    backdrop-filter: var(--z-glass-filter-topbar);
+    contain: layout style;
+    padding: 8px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+  }
+  .breadcrumb {
+    color: var(--z-text-2);
+  }
+  .breadcrumb-divider {
+    color: var(--z-text-3);
+    margin: 0 6px;
+  }
+  .top-status {
+    color: var(--z-text-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--z-text-3);
+    display: inline-block;
+  }
+  .status-dot.online {
+    background: var(--z-success-fg);
+  }
+  .content {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: var(--z-gap-section) var(--z-pad-page-x);
+  }
+  .page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 var(--z-gap-section);
+  }
+  .section-kicker {
+    color: var(--z-text-3);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .page-heading p {
+    font-size: var(--z-type-body);
+    color: var(--z-text-2);
+    margin: 0;
+    line-height: 1.6;
+  }
+  .heading-seal {
+    border: 1px solid var(--z-brand-soft-border);
+    color: var(--z-brand-primary);
+    width: 40px;
+    height: 40px;
+    border-radius: var(--z-radius-ctrl);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    opacity: 0.85;
+  }
+  .panel {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+  }
+  .panel h2 {
+    font-family: var(--z-font-sans);
+    font-size: var(--z-type-section);
+    font-weight: 600;
+    letter-spacing: normal;
+    margin: 0 0 8px;
+    color: var(--z-text-1);
+  }
+}

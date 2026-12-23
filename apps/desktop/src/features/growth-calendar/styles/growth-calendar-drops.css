@@ -1,0 +1,130 @@
+/* 单日平铺四个副本，宽屏为分组较多的八岐大蛇保留整行。 */
+@layer features {
+  .growth-calendar-dungeons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--z-space-3);
+  }
+
+  .growth-calendar-dungeon {
+    min-width: 0;
+    padding: var(--z-space-3) var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+
+  .growth-calendar-dungeon > h3 {
+    margin: 0;
+    padding-block-end: var(--z-space-2);
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+    line-height: var(--leading-heading);
+  }
+
+  .growth-calendar-drop-row {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--z-space-2) var(--z-space-3);
+    padding-block: var(--z-space-2);
+    border-block-start: 1px solid var(--z-border-default);
+  }
+
+  .growth-calendar-drop-row:last-child {
+    padding-block-end: 0;
+  }
+
+  .growth-calendar-drop-label h4 {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
+  .growth-calendar-drop-label span {
+    display: block;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .growth-calendar-sets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-1) var(--z-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .growth-calendar-set {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-1);
+    min-width: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    line-height: var(--leading-heading);
+    overflow-wrap: anywhere;
+  }
+
+  .growth-calendar-set > span {
+    flex: 0 0 auto;
+  }
+
+  .growth-calendar-set :where(.soul-icon-frame, .soul-icon) {
+    width: var(--z-space-6);
+    height: var(--z-space-6);
+  }
+
+  .growth-calendar-pool-note {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .growth-calendar-sets + .growth-calendar-pool-note {
+    margin-block-start: var(--z-space-1);
+  }
+
+  @container page (min-width: 760px) {
+    .growth-calendar-dungeons {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .growth-calendar-dungeon[data-dungeon='orochi'] {
+      grid-column: 1 / -1;
+    }
+
+    .growth-calendar-dungeon[data-dungeon='orochi'] .growth-calendar-drop-groups {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: var(--z-space-4);
+    }
+
+    .growth-calendar-dungeon[data-dungeon='orochi'] .growth-calendar-drop-row {
+      grid-column: span 2;
+      align-content: start;
+    }
+
+    .growth-calendar-dungeon[data-dungeon='orochi'] .growth-calendar-drop-row:nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+  }
+
+  @container page (min-width: 760px) or (max-width: 420px) {
+    .growth-calendar-drop-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .growth-calendar-drop-label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--z-space-1) var(--z-space-2);
+    }
+  }
+}

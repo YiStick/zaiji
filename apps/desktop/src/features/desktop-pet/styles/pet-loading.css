@@ -1,0 +1,106 @@
+/* 透明桌宠加载环与提示胶囊（Design System 2.0 语义令牌）：仅动画透明度和变换，不引入三维负担。 */
+@layer features {
+  .pet-loading {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 60%;
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    pointer-events: none;
+    transition:
+      opacity 240ms ease-out,
+      visibility 240ms;
+  }
+  .pet-loading-finished {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .pet-loading-glow {
+    position: relative;
+    width: 44px;
+    height: 44px;
+  }
+  .pet-loading-glow::before,
+  .pet-loading-glow::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+  }
+  .pet-loading-glow::before {
+    inset: 0;
+    border: 2px solid color-mix(in srgb, var(--z-brand-primary) 28%, transparent);
+    border-top-color: var(--z-brand-soft-border);
+    border-right-color: var(--z-brand-primary);
+    animation: pet-loading-orbit 1.2s linear infinite;
+  }
+  .pet-loading-glow::after {
+    inset: 12px;
+    background: var(--z-bg-overlay);
+    box-shadow: 0 0 18px 6px color-mix(in srgb, var(--z-brand-primary) 34%, transparent);
+    animation: pet-loading-breathe 1.6s ease-in-out infinite alternate;
+  }
+  .pet-loading-caption {
+    padding: 4px 10px;
+    border: 1px solid var(--z-brand-soft-border);
+    border-radius: var(--z-radius-pill);
+    background: var(--z-bg-overlay);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .pet-loading-finished .pet-loading-glow::before,
+  .pet-loading-finished .pet-loading-glow::after {
+    animation-play-state: paused;
+  }
+  /* 画布保留真实布局与像素命中位置，仅在首帧完成后淡入。 */
+  .pet-model {
+    opacity: 1;
+    transition: opacity 320ms ease-out;
+  }
+  .pet-model-loading {
+    opacity: 0;
+  }
+  .pet-speech {
+    animation: pet-speech-appear 320ms ease-out both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pet-loading,
+    .pet-model {
+      transition: none;
+    }
+    .pet-loading-glow::before,
+    .pet-loading-glow::after,
+    .pet-speech {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pet-speech-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pet-loading-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pet-loading-breathe {
+  from {
+    opacity: 0.45;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

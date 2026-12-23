@@ -1,0 +1,140 @@
+[
+  {
+    "heroId": "563",
+    "awakened": true,
+    "id": "5631",
+    "name": "音弦动",
+    "type": "普攻",
+    "icon": "/assets/skills/game-121f62053b4fca529e34a9b135bdb734720e839d3efc46d74d9ca6c5fe6fc207.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:5631:1"
+        ],
+        "upgrade": "伤害增加至120%，并获得1层节奏"
+      }
+    ],
+    "effects": {
+      "buff:5631:1": {
+        "description": "上限5层，每有1层，提升12%减伤；每消耗1层，使全体友方目标获得5%生命的心之弦，持续2回合。",
+        "name": "节奏",
+        "references": []
+      }
+    },
+    "baseDescription": "牵动音弦，对敌方目标造成攻击100%的伤害。"
+  },
+  {
+    "heroId": "563",
+    "awakened": true,
+    "id": "5632",
+    "name": "音律起",
+    "type": "被动",
+    "icon": "/assets/skills/game-b90a50822291dd42f1f2c473de7a7d96df8316360d4524fc15cb94e46dfb93a8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:3:1",
+          "skill:5634:1",
+          "buff:5631:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:3:1",
+          "skill:5634:1",
+          "buff:5631:1"
+        ],
+        "upgrade": "演奏提升伤害效果增加至7%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:3:1",
+          "skill:5634:1",
+          "buff:5631:1"
+        ],
+        "upgrade": "演奏提升伤害效果增加至8%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:3:1",
+          "skill:5634:1",
+          "buff:5631:1"
+        ],
+        "upgrade": "演奏提升伤害效果增加至9%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:3:1",
+          "skill:5634:1",
+          "buff:5631:1"
+        ],
+        "upgrade": "演奏提升伤害效果增加至10%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "buff:5631:1": {
+        "description": "上限5层，每有1层，提升12%减伤；每消耗1层，使全体友方目标获得5%生命的心之弦，持续2回合。",
+        "name": "节奏",
+        "references": []
+      },
+      "official-skill:0:5634": {
+        "name": "演奏",
+        "description": "使目标造成的伤害提升6%，同时初音未来获得1层节奏。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果。若未处于控制效果，除自身外的友方式神施放技能时，同时进行「演奏」。"
+  }
+]

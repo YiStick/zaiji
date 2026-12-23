@@ -1,0 +1,104 @@
+[
+  {
+    "heroId": "394",
+    "awakened": true,
+    "id": "3943",
+    "name": "月烬天极",
+    "type": "主动",
+    "icon": "/assets/skills/game-2fdeb4e89b28a5db3408a13644fc9a98631f0531723f69eed8fcd065c088ee37.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3941:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3941:1"
+        ],
+        "upgrade": "伤害增加至47%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3941:1"
+        ],
+        "upgrade": "伤害增加至50%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3941:1"
+        ],
+        "upgrade": "伤害增加至53%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3941:1"
+        ],
+        "upgrade": "伤害增加至56%，附加惑星增加至2层"
+      }
+    ],
+    "effects": {
+      "buff:3941:1": {
+        "description": "上限5层，任意目标行动攻击惑星后，引爆并移除1层，造成月读攻击55%伤害并恢复虚假之月5%的最大生命，攻击怪物造成伤害提升至85%，不触发敌方御魂效果，最多触发1次。月读攻击带有惑星的敌方目标时，行动后引爆并移除3层惑星。",
+        "name": "惑星",
+        "references": [
+          "buff:3941:1"
+        ]
+      }
+    },
+    "baseDescription": "谎言的灰烬自高天坠落，对敌方全体造成4次攻击44%伤害，并为所选目标附加惑星。"
+  },
+  {
+    "heroId": "395",
+    "awakened": true,
+    "id": "3951",
+    "name": "流明",
+    "type": "普攻",
+    "icon": "/assets/skills/game-802c5227fdbf2f297b214cdd3141077a239fd46ad4fc69077f4b8f47e166b728.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%并有50%概率击退敌方目标1格鬼火行动条（对怪物不生效）"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "金光流溢，攻击敌方目标，造成攻击100%伤害。"
+  }
+]

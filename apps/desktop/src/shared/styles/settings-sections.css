@@ -1,0 +1,6 @@
+/* 设置卡片复用共享标题和容器参数，分区之间由 PageFrame 提供间距。 */
+@layer features {
+  .panel.settings-section {
+    padding: var(--panel-padding, var(--z-space-6));
+  }
+}

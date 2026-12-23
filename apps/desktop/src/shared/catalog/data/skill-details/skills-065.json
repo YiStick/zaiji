@@ -1,0 +1,112 @@
+[
+  {
+    "heroId": "236",
+    "awakened": true,
+    "id": "2362",
+    "name": "竹之护",
+    "type": "主动",
+    "icon": "/assets/skills/capture-7b30e3649851509070c7e1630b44653ab33bd8c9a04c33208677c33dd4a0c7e7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2366:1",
+          "tips:6:1",
+          "tips:108:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2366:1",
+          "tips:6:1",
+          "tips:108:1"
+        ],
+        "upgrade": "护盾吸收量增至25%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2366:1",
+          "tips:6:1",
+          "tips:108:1"
+        ],
+        "upgrade": "护盾吸收量增至30%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2366:1",
+          "tips:6:1",
+          "tips:108:1"
+        ],
+        "upgrade": "护盾同时提升100%效果抵抗"
+      }
+    ],
+    "effects": {
+      "buff:2366:1": {
+        "description": "印记无法被驱散，每层提升75%伤害；造成伤害消耗此印记。",
+        "name": "狐怒印记",
+        "references": []
+      },
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "tips:108:1": {
+        "description": "无法被驱散，无法动作。",
+        "name": "眩晕",
+        "references": []
+      }
+    },
+    "baseDescription": "钻入竹管中，增加30%行动条并获得1层狐怒印记，上限4层。钻入时获得不可驱散的护盾，能吸收20％生命上限的伤害并提升100%防御；若此护盾被摧毁，则管狐失去所有狐怒印记层数并眩晕1回合。"
+  },
+  {
+    "heroId": "237",
+    "awakened": false,
+    "id": "2371",
+    "name": "谁还不听话",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-49df51b3f47873cd431a180ecd353f3f4c2938d3f5375280896d223067332cd0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "乘着巨大的山蛙跳到敌人面前，趁其不备拿出纸扇狠拍敌方目标，造成攻击100%伤害。"
+  }
+]

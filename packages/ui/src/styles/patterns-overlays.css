@@ -1,0 +1,119 @@
+/* @zaiji/ui 浮层、抽屉、对话框与全局通知样式（Tour 引导样式拆分至 patterns-tour.css）。 */
+@layer patterns {
+  .z-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--z-scrim-bg);
+  }
+
+  .z-drawer-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-idx-drawer);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    max-width: calc(100vw - 24px);
+    contain: layout style;
+    background: var(--z-glass-bg-popover);
+    backdrop-filter: blur(var(--z-glass-blur-popover)) saturate(145%);
+    color: var(--z-text-1);
+    border-left: 1px solid var(--z-glass-border);
+    box-shadow: var(--z-shadow-overlay);
+  }
+
+  .z-dialog-panel {
+    position: relative;
+    z-index: var(--z-idx-dialog);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    width: min(var(--z-dialog-width, 520px), calc(100vw - 32px));
+    max-height: calc(100vh - 40px);
+    max-width: calc(100vw - 32px);
+    contain: layout style;
+    transform-origin: var(--z-dialog-origin-x) var(--z-dialog-origin-y);
+    will-change: transform, opacity;
+    background: var(--z-bg-overlay);
+    color: var(--z-text-1);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-overlay);
+  }
+  .z-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--z-border-subtle);
+  }
+  .z-dialog-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+  }
+  .z-dialog-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--z-border-subtle);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  /* 弹框与抽屉底部自身已有通栏顶线，禁止内部操作组再叠加悬浮短横线。 */
+  :is(.z-dialog-footer, .z-drawer-footer) > * {
+    border-top: 0;
+  }
+
+  .z-floating-panel {
+    position: fixed;
+    z-index: var(--z-idx-popover);
+    max-width: calc(100vw - 24px);
+    contain: layout style;
+    background: var(--z-glass-bg-popover);
+    backdrop-filter: blur(var(--z-glass-blur-popover)) saturate(145%);
+    color: var(--z-text-1);
+    border: 1px solid var(--z-glass-border);
+    border-radius: var(--z-radius-recessed);
+    box-shadow: var(--z-shadow-overlay);
+  }
+  .z-floating-panel[role="tooltip"] {
+    z-index: var(--z-idx-tooltip);
+    background: var(--z-bg-overlay);
+    border-color: var(--z-border-default);
+    border-radius: var(--z-radius-card);
+  }
+
+  .z-toast-stack {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: var(--z-idx-toast);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: min(380px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+  .z-toast-item {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--z-radius-recessed);
+    background: var(--z-bg-overlay);
+    border: 1px solid var(--z-border-default);
+    box-shadow: var(--z-shadow-overlay);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .z-dialog-panel {
+      transform-origin: 50% 50%;
+      animation: none;
+      transform: none;
+    }
+  }
+}

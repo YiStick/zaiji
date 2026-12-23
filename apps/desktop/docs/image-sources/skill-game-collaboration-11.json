@@ -1,0 +1,35 @@
+[
+  {
+    "heroId": "567",
+    "skillId": "5671",
+    "skillName": "寒冰乍破",
+    "page": "https://m.ali213.net/news/gl2404/1375805.html",
+    "imageSource": "https://img1.ali213.net/glpic/2024/04/17/2024041723233152.jpg",
+    "sha256": "90d59f1cabc8e42727eb87c5787341297d3948ba82f2e8f2ee6181872d49d2b6",
+    "local": "/assets/skills/game-90d59f1cabc8e42727eb87c5787341297d3948ba82f2e8f2ee6181872d49d2b6.png",
+    "indexHash": "7cec535664b49cfdefc5813615db8cc6",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "567",
+    "skillId": "5672",
+    "skillName": "渊冰三尺",
+    "page": "https://m.ali213.net/news/gl2404/1375805.html",
+    "imageSource": "https://img1.ali213.net/glpic/2024/04/17/2024041723233866.jpg",
+    "sha256": "c28c2edfb516d0239cc1afb54c7b46b98a4f23e7190f4841024fed01fc7d5fdf",
+    "local": "/assets/skills/game-c28c2edfb516d0239cc1afb54c7b46b98a4f23e7190f4841024fed01fc7d5fdf.png",
+    "indexHash": "7e4e2750a02a3666d37d0d2dbc9dfa3a",
+    "package": "icon2.wpk"
+  },
+  {
+    "heroId": "567",
+    "skillId": "5673",
+    "skillName": "画水镂冰",
+    "page": "https://m.ali213.net/news/gl2404/1375805.html",
+    "imageSource": "https://img1.ali213.net/glpic/2024/04/17/2024041723233933.jpg",
+    "sha256": "3d75e6e4f480fe59aad62d1635d314a769559f578c97aa65af69533275468cb9",
+    "local": "/assets/skills/game-3d75e6e4f480fe59aad62d1635d314a769559f578c97aa65af69533275468cb9.png",
+    "indexHash": "af6cb418c491d5b79b5cbd478393275a",
+    "package": "icon2.wpk"
+  }
+]

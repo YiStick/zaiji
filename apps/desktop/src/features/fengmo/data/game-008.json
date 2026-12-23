@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-72",
+    "question": "以下式神中，想要和哥哥永远在一起的是？",
+    "answer": "傀儡师",
+    "options": [
+      "傀儡师",
+      "二口女",
+      "骨女",
+      "觉"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-73",
+    "question": "以下式神中，坐在锅妖上的是？",
+    "answer": "孟婆",
+    "options": [
+      "孟婆",
+      "雨女",
+      "海坊主",
+      "兵俑"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-74",
+    "question": "以下式神中，谁没有办法治疗队友？",
+    "answer": "凤凰火",
+    "options": [
+      "凤凰火",
+      "萤草",
+      "蝴蝶精",
+      "惠比寿"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-75",
+    "question": "以下式神中，不会飞的妖怪是谁？",
+    "answer": "萤草",
+    "options": [
+      "萤草",
+      "童男",
+      "鸦天狗",
+      "大天狗"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-76",
+    "question": "剧情中，萤草的救命恩人是以下哪一位式神？",
+    "answer": "白狼",
+    "options": [
+      "白狼",
+      "妖刀姬",
+      "两面佛",
+      "彼岸花"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-77",
+    "question": "剧情中，黑晴明教唆谁吃人肉来保持美貌？",
+    "answer": "鬼女红叶",
+    "options": [
+      "鬼女红叶",
+      "白狼",
+      "三尾狐",
+      "雪女"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-78",
+    "question": "剧情中，赌上性命举行仪式暂时封印八岐大蛇的人是？",
+    "answer": "京都的阴阳师",
+    "options": [
+      "京都的阴阳师",
+      "晴明",
+      "博雅",
+      "神乐"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-79",
+    "question": "剧情中，草薙剑的碎片藏在何处？",
+    "answer": "冥府",
+    "options": [
+      "冥府",
+      "七角山",
+      "大蛇腹中",
+      "庭院"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-80",
+    "question": "剧情中，金鱼姬邀请谁参加了女子会？",
+    "answer": "荒",
+    "options": [
+      "荒",
+      "狸猫",
+      "三尾狐",
+      "觉"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-81",
+    "question": "剧情中，黑童子和白童子成为了谁的弟子？",
+    "answer": "鬼使黑和鬼使白",
+    "options": [
+      "鬼使黑和鬼使白",
+      "阎魔",
+      "判官",
+      "孟婆"
+    ],
+    "correctIndex": 0
+  }
+]

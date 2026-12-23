@@ -1,0 +1,112 @@
+[
+  {
+    "heroId": "248",
+    "awakened": true,
+    "id": "2481",
+    "name": "游鱼",
+    "type": "普攻",
+    "icon": "/assets/skills/game-efde976669a3afa700d818c12119b8343dd2929c8d447eadc04d38e92628e64c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以黑色妖力将水凝成鱼形攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "248",
+    "awakened": true,
+    "id": "2482",
+    "name": "逐流",
+    "type": "被动",
+    "icon": "/assets/skills/game-755bd602b86d347df8092b13ef48ab10b3d9ad91f7539d4f596991dd891af396.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:12482:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:12482:1"
+        ],
+        "upgrade": "逐流触发条件降至生命上限40%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:12482:1"
+        ],
+        "upgrade": "逐流触发条件降至生命上限30%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:12482:1"
+        ],
+        "upgrade": "暴击时额外附带20%吸血"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:12482:1"
+        ],
+        "upgrade": "逐流印记新增效果：受到行动条击退效果时，改为增加30%行动条（自身回合开始前限2次）"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:12482:1": {
+        "description": "降低20%防御。造成伤害时无视120点防御。\n自身每累积受到生命上限50%的伤害，对敌方目标无消耗施放「吞噬」（每回合限1次）。",
+        "name": "逐流",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n暴击时额外造成20%伤害，战斗开始时，自身获得逐流。"
+  }
+]

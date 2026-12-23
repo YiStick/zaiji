@@ -1,0 +1,148 @@
+[
+  {
+    "heroId": "551",
+    "awakened": true,
+    "id": "5512",
+    "name": "寻鹿迹",
+    "type": "被动",
+    "icon": "/assets/skills/game-05e3139ee3c4ac9a56488be96396ed12521e11fb7ff6446ced291ac9cec10da0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5511:1",
+          "buff:5512:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5511:1",
+          "buff:5512:1"
+        ],
+        "upgrade": "受到减益和控制效果时，有30%概率免疫并获得1个森之心"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5511:1",
+          "buff:5512:1"
+        ],
+        "upgrade": "回合开始时每有1个森之心，恢复自身最大生命13%血量"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5511:1",
+          "buff:5512:1"
+        ],
+        "upgrade": "森之灵触发时，提升60点速度，持续1回合"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5511:1",
+          "buff:5512:1"
+        ],
+        "upgrade": "若敌方不存在森之灵，非召唤物的敌方回合结束后，自身提升10%行动条"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5511:1": {
+        "description": "携带者每次攻击时触发，偷取其20%初始攻击（至多不超过自身初始攻击280%），并击退其15%行动条，回合结束时移除2次偷取效果。每个印记最多触发3次且偷取效果最多叠加3次。",
+        "name": "森之灵",
+        "references": []
+      },
+      "buff:5512:1": {
+        "description": "上限3个，每个提升20%效果抵抗。",
+        "name": "森之心",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。每次攻击敌方目标时，附加森之灵，持续1个回合。自身回合开始时，吸收敌方携带的森之灵，获得等量的森之心，持续2个回合。"
+  },
+  {
+    "heroId": "551",
+    "awakened": true,
+    "id": "5513",
+    "name": "森之契",
+    "type": "主动",
+    "icon": "/assets/skills/game-dac0d6dfaffba43e5085f3d57dc6106c23edf621d032eb0b11c16b8153915eb2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:5512:1",
+          "tips:5513:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:5512:1",
+          "tips:5513:1"
+        ],
+        "upgrade": "每有1个森之心，技能伤害系数提升25%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:5512:1",
+          "tips:5513:1"
+        ],
+        "upgrade": "拥有1个森之心时，可额外攻击1个随机敌方目标"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:5512:1",
+          "tips:5513:1"
+        ],
+        "upgrade": "拥有2个森之心时，可额外攻击2个随机敌方目标"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:5512:1",
+          "tips:5513:1"
+        ],
+        "upgrade": "拥有3个森之心时，牵缠必定命中"
+      }
+    ],
+    "effects": {
+      "buff:5512:1": {
+        "description": "上限3个，每个提升20%效果抵抗。",
+        "name": "森之心",
+        "references": []
+      },
+      "tips:5513:1": {
+        "description": "被藤蔓牵缠，无法造成伤害，受到行动条提升效果下降60%，无法被驱散。",
+        "name": "牵缠",
+        "references": []
+      }
+    },
+    "baseDescription": "凝聚族人之灵息攻击敌方目标，造成攻击228%伤害。拥有森之心时，附加40%行动条击退效果，若被击退至行动条末端，森之藤蔓有100%基础概率将其牵缠1个回合。"
+  }
+]

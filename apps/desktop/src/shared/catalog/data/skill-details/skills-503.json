@@ -1,0 +1,132 @@
+[
+  {
+    "heroId": "604",
+    "awakened": true,
+    "id": "6041",
+    "name": "当骰一击",
+    "type": "普攻",
+    "icon": "/assets/skills/game-aced50ee0a711c644e8882fff200a95a998e8cd6c7a7ca2ef08c850738f8abff.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "弹你脑袋，休想躲开！掷出骰子攻击敌方目标造成100%的伤害。"
+  },
+  {
+    "heroId": "604",
+    "awakened": true,
+    "id": "6042",
+    "name": "时也运也",
+    "type": "主动",
+    "icon": "/assets/skills/game-1197bc06ace1b57851c18e2286aa8975605670d39b742549da34cac4e5e4cff3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:6041:1",
+          "tips:2:1",
+          "buff:6042:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:6041:1",
+          "tips:2:1",
+          "buff:6042:1"
+        ],
+        "upgrade": "基础概率提升至100%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:6041:1",
+          "tips:2:1",
+          "buff:6042:1"
+        ],
+        "upgrade": "幻象骰子消失或刷新后，提升20%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:6041:1",
+          "tips:2:1",
+          "buff:6042:1"
+        ],
+        "upgrade": "施放必定附加"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:6041:1",
+          "tips:2:1",
+          "buff:6042:1"
+        ],
+        "upgrade": "获得或刷新幻象骰子时，友方全体恢复等同于不相狐禅初始攻击98%的生命值"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:6041:1": {
+        "description": "护盾，不可驱散。可以吸收等量于初始攻击450%的伤害。",
+        "name": "幻象骰子",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:6042:1": {
+        "description": "交换除速度外的所有属性，交换获得的属性不超过自身初始属性的350%。自身不会受此效果影响。被附加此效果的目标行动前，友方全体恢复等同于不相狐禅初始攻击98%的生命值；行动后，敌方全体失去等同于不相狐禅初始攻击78%的生命值（该效果至下次不相狐禅行动前至多触发3次）。",
+        "name": "运势骰子",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n骰转时运，福祸更替。战斗开始和行动时获得或刷新幻象骰子。幻象骰子消失或非首次刷新时，敌方全体失去等同于不相狐禅初始攻击78%的生命值。\n【施放】以50%基础概率对敌方式神施加运势骰子，持续至幻象骰子护盾消失。"
+  }
+]

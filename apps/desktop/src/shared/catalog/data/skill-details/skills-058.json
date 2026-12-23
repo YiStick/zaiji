@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "232",
+    "awakened": false,
+    "id": "2321",
+    "name": "钱响叮当",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-23d571adbeede5e37986a0ab265f36ae648b13ec5b698defceace800fbc96581.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2321:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2321:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2321:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2321:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2321:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2321:1": {
+        "description": "降低20%暴击。",
+        "name": "钱击",
+        "references": []
+      }
+    },
+    "baseDescription": "乘着金币之轮哐啷哐啷地移动到敌人面前，趁敌方目标分神之际狠敲其脑袋，造成攻击100%伤害，有50%基础概率附加钱击，持续2回合。"
+  },
+  {
+    "heroId": "232",
+    "awakened": false,
+    "id": "2323",
+    "name": "钱即正义",
+    "type": "主动",
+    "icon": "/assets/skills/capture-75e9217c48850ae5d4a9eafd599b350ccc8bf008306951280fe59d56571d056e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "buff:2323:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "buff:2323:1"
+        ],
+        "upgrade": "伤害增加至46%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "buff:2323:1"
+        ],
+        "upgrade": "伤害增加至48%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "buff:2323:1"
+        ],
+        "upgrade": "伤害增加至50%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "buff:2323:1"
+        ],
+        "upgrade": "伤害增加至52%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2323:1": {
+        "description": "40%易伤。",
+        "name": "破绽",
+        "references": []
+      }
+    },
+    "baseDescription": "以妖力操纵数不尽的金币攻击敌方全体2次，每次造成攻击44%伤害并有100%基础概率附加破绽，持续2回合。"
+  }
+]

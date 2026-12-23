@@ -1,0 +1,160 @@
+[
+  {
+    "heroId": "368",
+    "awakened": false,
+    "id": "3682",
+    "name": "苦中作甜",
+    "type": "被动",
+    "icon": "/assets/skills/wiki-6c7a441401a1e641f85ec3612c64f870e3babb408c28484eaf40f7e75f30423c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "承受伤害增至18%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "承受伤害增至21%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "承受伤害增至25%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "承受伤害增至30%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n温暖的糖液一直守护着同伴。替当前血量百分比最低的友方目标承受15%的伤害。"
+  },
+  {
+    "heroId": "368",
+    "awakened": false,
+    "id": "3683",
+    "name": "一物一心",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-1683c7779f18d247ef61bab4caec7df84471ddbc2427a9dc8edf3b764c3f93c8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "buff:3681:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "buff:3681:1"
+        ],
+        "upgrade": "治疗增至12%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "buff:3681:1"
+        ],
+        "upgrade": "持续时间增至3回合"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:3681:1"
+        ],
+        "upgrade": "治疗增至15%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:3681:1"
+        ],
+        "upgrade": "治疗友方目标时，治疗自身5%生命上限的血量"
+      }
+    ],
+    "effects": {
+      "buff:3681:1": {
+        "description": "当饴细工受到伤害时，会为有糖渍的目标治疗饴细工生命上限10%的生命，同一目标糖渍效果每回合最多触发3次。",
+        "name": "糖渍",
+        "references": []
+      }
+    },
+    "baseDescription": "用尽全部力量将汹涌无序的糖液制作成糖的梦境。消耗当前15%的血量，使1个除自身以外的非召唤物友方目标获得糖渍，持续2回合。"
+  },
+  {
+    "heroId": "368",
+    "awakened": true,
+    "id": "3681",
+    "name": "融芯化火",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-a5f32bfa7db39fae1fc1457a36689af42ed97d2a395a42484a8f3185d3e13d44.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "捏塑出炽热的糖龙攻击敌方目标，造成攻击100%伤害。"
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "heroId": "340",
+    "awakened": false,
+    "id": "3403",
+    "name": "纸刃翩跹",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-1544498fbccdc8bf3ca38b187ac5f24fec94b21d47158fe11c5bbcc10df508eb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3403:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3403:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至110%，纸刃被引爆时造成的间接伤害将无视100点防御"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3403:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至112%，纸刃被引爆时造成的间接伤害将无视150点防御"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3403:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至114%，纸刃被引爆时造成的间接伤害将无视200点防御"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3403:1",
+          "tips:5:1"
+        ],
+        "upgrade": "施放时，对带有纸刃的敌方，重置其纸刃持续时间并额外造成攻击154%间接伤害"
+      }
+    ],
+    "effects": {
+      "buff:3403:1": {
+        "description": "回合后造成间接伤害。带有纸刃的目标施放技能时将引爆纸刃，消耗此状态并造成攻击108%间接伤害。",
+        "name": "纸刃",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "快速旋转，在敌群中卷起大量飞旋纸片，为敌方全体附加纸刃，造成攻击108%间接伤害，持续2回合。"
+  },
+  {
+    "heroId": "340",
+    "awakened": true,
+    "id": "3401",
+    "name": "纸燕",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-10cd80405495670da7f296c0433e0f35047160930d532039148e26f40fbc8032.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至100%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "攻击时，引爆目标带有的纸刃"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用纸扇攻击敌方目标，造成攻击80%伤害。"
+  }
+]

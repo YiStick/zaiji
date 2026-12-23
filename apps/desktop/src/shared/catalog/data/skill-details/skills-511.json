@@ -1,0 +1,102 @@
+[
+  {
+    "heroId": "608",
+    "awakened": false,
+    "id": "6083",
+    "name": "永恒回响",
+    "type": "主动",
+    "icon": "/assets/skills/capture-e5b2ca59bc881fb14e97c0ab9edd9e89aedbd30e04ff3162b557c07549e4cb74.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:6083:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:6083:1"
+        ],
+        "upgrade": "对指定敌方造成伤害提升至568%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:6083:1"
+        ],
+        "upgrade": "对其他敌方造成伤害提升至238%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:6083:1"
+        ],
+        "upgrade": "对指定敌方造成伤害提升至598%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:6083:1"
+        ],
+        "upgrade": "对其他敌方造成伤害提升至268%"
+      }
+    ],
+    "effects": {
+      "buff:6083:1": {
+        "description": "护盾，能够吸收一定量伤害，不可驱散，回合开始时移除。",
+        "name": "磐根之佑",
+        "references": []
+      }
+    },
+    "baseDescription": "与大地共鸣，对指定敌方造成攻击528%伤害，对其他敌方目标造成攻击218%伤害；友方每存在1个磐根之佑，同时使其他友方伤害提升2%，持续1个回合。"
+  },
+  {
+    "heroId": "608",
+    "awakened": true,
+    "id": "6081",
+    "name": "叩岩",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-5d561565825d23bc2da38674a9ed05d5c7482f5ff4cc252db533d56065f4e127.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至35%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至37%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至39%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至41%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "驾驭岩石之力，造成3段攻击33%的伤害。"
+  }
+]

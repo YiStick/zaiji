@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-112",
+    "question": "剧情中，凤凰火请求晴明将谁从孔雀林中带走？",
+    "answer": "八百比丘尼",
+    "options": [
+      "八百比丘尼",
+      "神乐",
+      "源博雅",
+      "黑晴明"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-113",
+    "question": "剧情中，暗恋鲤鱼精的妖怪是谁？",
+    "answer": "河童",
+    "options": [
+      "河童",
+      "妖狐",
+      "鸦天狗",
+      "童男"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-114",
+    "question": "剧情中，金鱼姬想要向谁报复？",
+    "answer": "荒川之主",
+    "options": [
+      "荒川之主",
+      "辉夜姬",
+      "荒",
+      "烟烟罗"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-115",
+    "question": "剧情中，辉夜姬的好朋友是谁？",
+    "answer": "金鱼姬",
+    "options": [
+      "金鱼姬",
+      "二口女",
+      "萤草",
+      "妖刀姬"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-116",
+    "question": "以下妖怪中，手持风筝的是谁？",
+    "answer": "天邪鬼青",
+    "options": [
+      "天邪鬼青",
+      "天邪鬼赤",
+      "天邪鬼黄",
+      "天邪鬼绿"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-117",
+    "question": "以下妖怪中，手里把玩剑玉的是谁？",
+    "answer": "天邪鬼赤",
+    "options": [
+      "天邪鬼赤",
+      "天邪鬼青",
+      "天邪鬼黄",
+      "天邪鬼绿"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-118",
+    "question": "以下妖怪中，喜欢打鼓的是谁？",
+    "answer": "天邪鬼黄",
+    "options": [
+      "天邪鬼黄",
+      "天邪鬼青",
+      "天邪鬼赤",
+      "天邪鬼绿"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-119",
+    "question": "式神孟婆的坐骑妖锅的名字叫做什么？",
+    "answer": "牙牙",
+    "options": [
+      "牙牙",
+      "球球",
+      "滚滚",
+      "胖胖"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-120",
+    "question": "山兔的坐骑是什么动物？",
+    "answer": "蛙",
+    "options": [
+      "蛙",
+      "猫头鹰",
+      "螃蟹",
+      "狐狸"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-121",
+    "question": "以下妖怪中，能够吞食噩梦的是？",
+    "answer": "食梦貘",
+    "options": [
+      "食梦貘",
+      "管狐",
+      "盗墓小鬼",
+      "青行灯"
+    ],
+    "correctIndex": 0
+  }
+]

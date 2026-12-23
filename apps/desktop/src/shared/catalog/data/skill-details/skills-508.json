@@ -1,0 +1,147 @@
+[
+  {
+    "heroId": "606",
+    "awakened": true,
+    "id": "6063",
+    "name": "听我一律",
+    "type": "主动",
+    "icon": "/assets/skills/heian-6f6dfe67c5180e8cbe0d5344fffe44cbcf6811d8abaf66ca32fec60b1f8b77ca.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:6062:1",
+          "tips:6063:1",
+          "tips:6061:1",
+          "skill:6064:1",
+          "skill:6065:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:6062:1",
+          "tips:6063:1",
+          "tips:6061:1",
+          "skill:6064:1",
+          "skill:6065:1"
+        ],
+        "upgrade": "友方生命低于30%时，受到『浴此沐音』治疗效果提升至12%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:6062:1",
+          "tips:6063:1",
+          "tips:6061:1",
+          "skill:6064:1",
+          "skill:6065:1"
+        ],
+        "upgrade": "回合内施放『聆此清音』，行动条击退效果提升至25%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:6062:1",
+          "tips:6063:1",
+          "tips:6061:1",
+          "skill:6064:1",
+          "skill:6065:1"
+        ],
+        "upgrade": "回合内施放『浴此沐音』，治疗效果提升至12%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:6062:1",
+          "tips:6063:1",
+          "tips:6061:1",
+          "skill:6064:1",
+          "skill:6065:1"
+        ],
+        "upgrade": "先机：无消耗进行奏乐"
+      }
+    ],
+    "effects": {
+      "tips:6062:1": {
+        "description": "根据旋律类型改变奏乐的效果。",
+        "name": "沐之律",
+        "references": []
+      },
+      "tips:6063:1": {
+        "description": "根据旋律类型改变奏乐的效果。",
+        "name": "清之律",
+        "references": []
+      },
+      "tips:6061:1": {
+        "description": "处于沐之律，施放「浴此沐音」；处于清之律，施放「聆此清音」。",
+        "name": "奏乐",
+        "references": []
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      },
+      "official-skill:0:6064": {
+        "name": "浴此沐音",
+        "description": "以沐为律奏乐，为全体友方治疗言和生命上限6%的生命，随着奏乐次数提升效果。\n2次奏乐：额外随机驱散友方2个减益状态或控制效果\n3次奏乐：额外使其他友方获得20%的减伤，持续2回合\n4次奏乐：驱散效果提升至4个",
+        "upgrades": {}
+      },
+      "official-skill:1:6065": {
+        "name": "聆此清音",
+        "description": "以清为律奏乐，对全体敌方造成言和生命上限10%的间接伤害（自身造成的伤害不超过初始攻击的1200%），随着奏乐次数提升效果。\n2次奏乐：击退敌方全体10%行动条\n3次奏乐：额外随机驱散友方2个减益状态或控制效果\n4次奏乐：间接伤害提升至生命上限的15%",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "沐之律如同沐风听竹，清之律如同清啸长空。\n战斗开始时处于沐之律。\n【施放】选择沐之律和清之律之一进行奏乐。"
+  },
+  {
+    "heroId": "607",
+    "awakened": false,
+    "id": "6071",
+    "name": "唤羽",
+    "type": "普攻",
+    "icon": "/assets/skills/reference-e40634e1b0d25f44d43b5e5a0868214b2c734e650b1faa26570b59380e321462.webp",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "百羽凤凰火指挥火焰小鸟飞向敌方，对敌方目标造成攻击100%伤害，然后失去10%最大生命（可致进入余烬姿态）。"
+  }
+]

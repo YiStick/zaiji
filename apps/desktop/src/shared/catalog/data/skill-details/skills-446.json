@@ -1,0 +1,132 @@
+[
+  {
+    "heroId": "573",
+    "awakened": true,
+    "id": "5732",
+    "name": "龙息之力",
+    "type": "主动",
+    "icon": "/assets/skills/game-947ccc0346bebfd5bbf5f1bc2e2f443a5d9049bfa56177b5b068b7ce7b3750da.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:5731:1",
+          "tips:5732:1",
+          "tips:11:1",
+          "tips:8:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:5731:1",
+          "tips:5732:1",
+          "tips:11:1",
+          "tips:8:1"
+        ],
+        "upgrade": "施放时，提升自身50%行动条"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:5731:1",
+          "tips:5732:1",
+          "tips:11:1",
+          "tips:8:1"
+        ],
+        "upgrade": "施放时，先恢复自身50%生命"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:5731:1",
+          "tips:5732:1",
+          "tips:11:1",
+          "tips:8:1"
+        ],
+        "upgrade": "自身仅剩下玄血时，自动施放"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:5731:1",
+          "tips:5732:1",
+          "tips:11:1",
+          "tips:8:1"
+        ],
+        "upgrade": "对怪物目标，龙息之力系数提升至100%"
+      }
+    ],
+    "effects": {
+      "tips:5731:1": {
+        "description": "视为生命，可抵消等量的生命增加效果。被攻击时受到的伤害视为形毁伤害。",
+        "name": "玄血",
+        "references": []
+      },
+      "tips:5732:1": {
+        "description": "受到重创，无视目标防御和减伤效果。",
+        "name": "形毁伤害",
+        "references": []
+      },
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:8:1": {
+        "description": "移除效果、状态。",
+        "name": "驱散",
+        "references": []
+      }
+    },
+    "baseDescription": "此心不惧撼天地！造成和受到伤害时，优先将此伤害转换成等量的玄血；若受击目标只剩下玄血，引动龙息之力对该目标造成原伤害系数30%的形毁伤害。\n唯一效果，【施放】将自身的玄血净化成生命，并随机驱散友方2个负面状态。"
+  },
+  {
+    "heroId": "573",
+    "awakened": true,
+    "id": "5733",
+    "name": "飞龙行道",
+    "type": "主动",
+    "icon": "/assets/skills/game-dee39af232776836a5e61d5262fe0f3a8186b0112b93a287f248d5512c6e27b8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "群体系数提升到555%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "追击系数提升到185%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "群体系数提升到588%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "追击系数提升到198%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "心坚可越万重山，以气御行，对敌方全体造成攻击520%的伤害。之后将气息汇聚，攻击指定敌方目标，造成3段攻击172%伤害。"
+  }
+]

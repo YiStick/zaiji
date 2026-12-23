@@ -1,0 +1,55 @@
+/* 虚拟定位 Design System 2.0 语义令牌样式与暗色地图瓦片滤镜适配。 */
+@layer features {
+  .location-page .location-float {
+    background: var(--z-bg-overlay);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    color: var(--z-text-1);
+  }
+
+  [data-style='obsidian'] .location-page .leaflet-tile-pane {
+    filter: brightness(0.76) contrast(1.08) saturate(0.86);
+  }
+
+  .location-history-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--z-pad-recessed);
+    background: var(--z-bg-recessed);
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+  }
+
+  .location-history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+
+  .location-history-btns,
+  .location-history-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .location-history-chip {
+    padding: 3px 10px;
+    border-radius: var(--z-radius-pill);
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .location-history-chip:hover {
+    border-color: var(--z-brand-primary);
+    color: var(--z-brand-primary);
+  }
+}

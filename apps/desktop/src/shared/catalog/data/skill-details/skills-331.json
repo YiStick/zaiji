@@ -1,0 +1,40 @@
+[
+  {
+    "heroId": "373",
+    "awakened": false,
+    "id": "3732",
+    "name": "夜之邀约",
+    "type": "被动",
+    "icon": "/assets/skills/game-6c5565a4cbc09c75bf79df03d3b420a263d4098ce57a96926c56f3fbbaef5d50.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3731:1",
+          "tips:17:1",
+          "tips:18:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "buff:3731:1": {
+        "description": "上限7层，每层增加自身10%行动条。",
+        "name": "共舞",
+        "references": []
+      },
+      "tips:17:1": {
+        "description": "受到幻化、放逐和控制效果中的冰冻、沉睡、眩晕、变形、深度冰冻、影缚、霜冻、拘魂和沉沦时，皆视为无法动作。",
+        "name": "无法动作",
+        "references": []
+      },
+      "tips:18:1": {
+        "description": "伤害类型的一种，无视防御，不会暴击。",
+        "name": "真实伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "为了夜刀神的晚宴而落下的永夜之幕。造成伤害时，附带15%吸血。\n每派出1只蝙蝠，自身获得1层共舞。累计获得7层时，若未处于无法动作，消耗当前层数，对生命最低的敌方目标造成3段攻击77%的真实伤害。"
+  }
+]

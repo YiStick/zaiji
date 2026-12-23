@@ -1,0 +1,128 @@
+[
+  {
+    "heroId": "245",
+    "awakened": true,
+    "id": "2451",
+    "name": "头槌",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-044ed1921dc1cdb1f2b47596ce089164bb249fad7ad90553411efd8c0e65058f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用头猛撞敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "245",
+    "awakened": true,
+    "id": "2453",
+    "name": "鬼火球",
+    "type": "主动",
+    "icon": "/assets/skills/capture-2f058429482314fb1ce37b4c8a77aed56e331a76beee09d038bb530783604798.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至114%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至119%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至124%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至129%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用妖力操控灯笼内的鬼火球射向敌方全体，造成攻击109%伤害。"
+  },
+  {
+    "heroId": "246",
+    "awakened": false,
+    "id": "2461",
+    "name": "海扁",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-a2d9ae0676675c1086c85d4d79e41f00c74df8e49ec25ab79a6418f84c690d69.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "冲到敌人面伸出长舌想要舔敌人，结果太大力，用舌头狠狠海扁了敌方目标一顿，造成攻击100%伤害。"
+  }
+]

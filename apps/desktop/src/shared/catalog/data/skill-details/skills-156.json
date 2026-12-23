@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "290",
+    "awakened": false,
+    "id": "2902",
+    "name": "胆怯",
+    "type": "被动",
+    "icon": "/assets/skills/capture-3793b3eab4e05e6c4a111f4d48ece8cf40ab1f96c4f980aed0954b550b8ffd27.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:12:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:12:1"
+        ],
+        "upgrade": "触发概率增至18%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:12:1"
+        ],
+        "upgrade": "触发概率增至19%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:12:1"
+        ],
+        "upgrade": "触发概率增至21%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:12:1"
+        ],
+        "upgrade": "触发概率增至25%"
+      }
+    ],
+    "effects": {
+      "tips:12:1": {
+        "description": "伤害类型的一种，不会暴击，不触发御魂「薙魂」。由某些式神的技能转化出现，例如式神椒图的『涓流』技能。",
+        "name": "传导伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "受到非传导伤害时，有15%概率躲至生命最高的友方身后免疫此伤害及附带效果。若本次伤害为单体伤害，则改由身前的友方承受其中80%伤害及技能效果。"
+  },
+  {
+    "heroId": "290",
+    "awakened": false,
+    "id": "2903",
+    "name": "怒气",
+    "type": "主动",
+    "icon": "/assets/skills/capture-1c52a6e65e011996398e2515a071bb0bee52e32cdbc391dc01602f5adc535b5a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:107:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:107:1"
+        ],
+        "upgrade": "伤害增加至159%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:107:1"
+        ],
+        "upgrade": "伤害增加至168%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:107:1"
+        ],
+        "upgrade": "伤害增加至177%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:107:1"
+        ],
+        "upgrade": "伤害增加至187%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:107:1": {
+        "description": "无法被驱散，无法动作，式神被动技能失效。",
+        "name": "变形",
+        "references": []
+      }
+    },
+    "baseDescription": "踩踏4次，首次攻击敌方目标，余下次数攻击随机敌方，每次造成攻击150%伤害，并有42%基础概率将敌方变形1回合；若重复踩踏同一目标，伤害依次递减40%，基础概率降至20%，变形回合数可叠加至最多2回合。"
+  },
+  {
+    "heroId": "290",
+    "awakened": true,
+    "id": "2901",
+    "name": "松果一击",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-7fb926c6436c0e444174cc361b1a5b61701c67d16286e2549de549c4be3c3658.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "扔出一个大大的松果砸向敌方目标，造成攻击100%伤害。"
+  }
+]

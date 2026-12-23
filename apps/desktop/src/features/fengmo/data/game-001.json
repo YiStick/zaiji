@@ -1,0 +1,122 @@
+[
+  {
+    "id": "game-1",
+    "question": "铁鼠的口头禅是什么？",
+    "answer": "家有一鼠，如有一宝",
+    "options": [
+      "家有一鼠，如有一宝",
+      "飒！",
+      "holahola",
+      "喵！"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-2",
+    "question": "以下角色中，谁不会吹笛子？",
+    "answer": "酒吞童子",
+    "options": [
+      "酒吞童子",
+      "大天狗",
+      "万年竹",
+      "源博雅"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-3",
+    "question": "以下式神中，谁不是水生妖怪？",
+    "answer": "九命猫",
+    "options": [
+      "九命猫",
+      "鲤鱼精",
+      "河童",
+      "金鱼姬"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-4",
+    "question": "以下式神中，哪一位来自冥府？",
+    "answer": "阎魔",
+    "options": [
+      "阎魔",
+      "二口女",
+      "跳跳妹妹",
+      "三尾狐"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-5",
+    "question": "茨木童子的挚友是谁？",
+    "answer": "酒吞童子",
+    "options": [
+      "酒吞童子",
+      "两面佛",
+      "惠比寿",
+      "妖狐"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-6",
+    "question": "樱花妖的好朋友是谁？",
+    "answer": "桃花妖",
+    "options": [
+      "桃花妖",
+      "萤草",
+      "蝴蝶精",
+      "花鸟卷"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-7",
+    "question": "以下妖怪中，被称为风神的是谁？",
+    "answer": "一目连",
+    "options": [
+      "一目连",
+      "大天狗",
+      "荒川之主",
+      "小鹿男"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-8",
+    "question": "食发鬼的姐姐是谁？",
+    "answer": "烟烟罗",
+    "options": [
+      "烟烟罗",
+      "青行灯",
+      "妖刀姬",
+      "清姬"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-9",
+    "question": "跳跳妹妹的宠物狗的名字是？",
+    "answer": "番茄",
+    "options": [
+      "番茄",
+      "青瓜",
+      "花菜",
+      "木耳"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "game-10",
+    "question": "以下式神中，有兄弟或姐妹是谁？",
+    "answer": "鬼使黑",
+    "options": [
+      "鬼使黑",
+      "辉夜姬",
+      "荒",
+      "巫蛊师"
+    ],
+    "correctIndex": 0
+  }
+]

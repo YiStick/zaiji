@@ -1,0 +1,128 @@
+[
+  {
+    "heroId": "426",
+    "awakened": false,
+    "id": "4261",
+    "name": "呱·星轨",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-067e39225403a79f97a97053af8604373e1fb8051260dfc9a7c2fb3e8d6e81f1.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "释放星束攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "426",
+    "awakened": false,
+    "id": "4262",
+    "name": "呱·天罚·星",
+    "type": "主动",
+    "icon": "/assets/skills/capture-d6115b920234e9bc483c4b7d2a4c33c1cf230352c02ca466333586cf62ab081b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至53%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至55%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至58%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至60%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "召唤流星攻击敌方目标3次，首次造成攻击50%伤害，后续伤害依次递减25%。"
+  },
+  {
+    "heroId": "427",
+    "awakened": false,
+    "id": "4271",
+    "name": "呱·死亡之花",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-622d02a4003de279130214ddc9e3f1d7c03ff424da55beb114f634210a1b1525.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用殷红的花瓣攻击敌方目标，造成攻击100%伤害。"
+  }
+]

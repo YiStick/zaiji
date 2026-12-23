@@ -1,0 +1,130 @@
+[
+  {
+    "heroId": "600",
+    "awakened": false,
+    "id": "6001",
+    "name": "是身如幻",
+    "type": "普攻",
+    "icon": "/assets/skills/game-69afd485de4e0d5d86f21ca14137eb5f0014d0407e7675263857de923901fbe0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:6003:1"
+        ],
+        "upgrade": "伤害增加至120%，获得1层花祓"
+      }
+    ],
+    "effects": {
+      "buff:6003:1": {
+        "description": "至多5层。每消耗1层，获得1层幻花。",
+        "name": "花祓",
+        "references": []
+      }
+    },
+    "baseDescription": "以刺破长夜之势，攻击敌方目标1次，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "600",
+    "awakened": false,
+    "id": "6002",
+    "name": "爱见舍离",
+    "type": "主动",
+    "icon": "/assets/skills/game-ef34e72d376842f76404bcac09b748ef4d66deb21fda1c7df81603838ddf55f0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6003:1",
+          "buff:6004:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6003:1",
+          "buff:6004:1"
+        ],
+        "upgrade": "持垂悯之刃，获得450点防御"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6003:1",
+          "buff:6004:1"
+        ],
+        "upgrade": "施放可获得3层花祓"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6003:1",
+          "buff:6004:1"
+        ],
+        "upgrade": "持断罪之刃，攻击无视350点防御"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6003:1",
+          "buff:6004:1"
+        ],
+        "upgrade": "先机：获得2层花祓"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:6003:1": {
+        "description": "至多5层。每消耗1层，获得1层幻花。",
+        "name": "花祓",
+        "references": []
+      },
+      "buff:6004:1": {
+        "description": "行动后消失。若携带者施放妖术，则进入虚妄迷障，持续2回合。",
+        "name": "邪执",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。\n出刀之时，怀着无偏私的仁慈之心。战斗开始时，持垂悯之刃，获得60%效果抵抗；解锁断罪之刃时，额外获得50%暴击。敌方式神回合外行动时，消耗1层花祓，将其困入邪执。\n【施放】获得2层花祓。"
+  }
+]

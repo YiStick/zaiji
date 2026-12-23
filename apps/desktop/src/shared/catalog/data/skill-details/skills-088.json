@@ -1,0 +1,146 @@
+[
+  {
+    "heroId": "255",
+    "awakened": true,
+    "id": "2551",
+    "name": "鬼面",
+    "type": "普攻",
+    "icon": "/assets/skills/game-373a380cb5dcd4c8bfdeaec0feb7c2a087acbe15ec3e25a0251c98f5cfa14fce.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "召唤鬼面攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "255",
+    "awakened": true,
+    "id": "2552",
+    "name": "夺魂",
+    "type": "被动",
+    "icon": "/assets/skills/game-176b79affd16103d34f590274df33e3218ffc6c26bb1963e279af24740fa5751.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2554:1",
+          "skill:2553:1",
+          "tips:2:1",
+          "tips:107:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2554:1",
+          "skill:2553:1",
+          "tips:2:1",
+          "tips:107:1"
+        ],
+        "upgrade": "变形基础概率增加至55%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2554:1",
+          "skill:2553:1",
+          "tips:2:1",
+          "tips:107:1"
+        ],
+        "upgrade": "变形基础概率增加至60%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2554:1",
+          "skill:2553:1",
+          "tips:2:1",
+          "tips:107:1"
+        ],
+        "upgrade": "变形基础概率增加至65%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2554:1",
+          "skill:2553:1",
+          "tips:2:1",
+          "tips:107:1"
+        ],
+        "upgrade": "变形基础概率增加至70%"
+      }
+    ],
+    "effects": {
+      "buff:2554:1": {
+        "description": "当敌方有小鬼时阎魔获得50%减伤，反之提升50%伤害。",
+        "name": "驰魂",
+        "references": []
+      },
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:107:1": {
+        "description": "无法被驱散，无法动作，式神被动技能失效。",
+        "name": "变形",
+        "references": []
+      },
+      "tips:104:1": {
+        "description": "无法施放技能。",
+        "name": "沉默",
+        "references": []
+      },
+      "skill:2553:1": {
+        "description": "唤出亡灵攻击敌方目标，造成攻击211%伤害并有100%基础概率使其沉默2回合。",
+        "name": "怨魂重压",
+        "references": [
+          "tips:2:1",
+          "tips:104:1"
+        ],
+        "upgrades": {
+          "2": "伤害增加至222%",
+          "3": "伤害增加至233%",
+          "4": "伤害增加至244%",
+          "5": "伤害增加至255%"
+        }
+      }
+    },
+    "baseDescription": "阎魔获得驰魂。\n敌方阵亡时在其位置召唤1个白色小鬼，小鬼在下次行动时牺牲并对敌方全体造成攻击100%伤害，该伤害不触发敌方的御魂和被动效果。\n小鬼继承阎魔10%生命值，50%攻击；被小鬼占位的敌方无法被复活。\n『怨魂重压』有50%基础概率将敌方目标变形为黑色小鬼，持续1回合。"
+  }
+]

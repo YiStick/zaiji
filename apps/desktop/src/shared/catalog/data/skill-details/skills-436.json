@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "568",
+    "awakened": true,
+    "id": "5682",
+    "name": "麓魂·共赴",
+    "type": "被动",
+    "icon": "/assets/skills/game-2dac4c995ab33d9fdd0de462f11e3f7e3df416d245d18d38bb7342de63e3db2e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:28:1",
+          "tips:6:1",
+          "buff:5681:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:28:1",
+          "tips:6:1",
+          "buff:5681:1"
+        ],
+        "upgrade": "麓魂提升攻击至目标初始攻击的135%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:28:1",
+          "tips:6:1",
+          "buff:5681:1"
+        ],
+        "upgrade": "麓魂提升攻击至目标初始攻击的145%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:28:1",
+          "tips:6:1",
+          "buff:5681:1"
+        ],
+        "upgrade": "麓魂提升攻击至目标初始攻击的155%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:28:1",
+          "tips:6:1",
+          "buff:5681:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：使自身外的友方全体获得3层麓魂"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:28:1": {
+        "description": "伤害类型的一种，无视防御，不会暴击，不受增减伤效果影响。",
+        "name": "固定伤害",
+        "references": []
+      },
+      "tips:6:1": {
+        "description": "能够吸收一定量伤害，若无特殊说明则通常可被驱散。",
+        "name": "护盾",
+        "references": []
+      },
+      "buff:5681:1": {
+        "description": "铃鹿山之魂，上限3层。攻击时消耗1层并提升攻击至初始攻击的125%。",
+        "name": "麓魂",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。自身造成的伤害被吸收时，额外对目标造成其最大生命10%的固定伤害（不超过自身初始攻击的120%），该伤害无视护盾。回合开始时，使自身外的友方全体获得3层麓魂。"
+  },
+  {
+    "heroId": "568",
+    "awakened": true,
+    "id": "5683",
+    "name": "麓魂·远征",
+    "type": "主动",
+    "icon": "/assets/skills/game-8d6c7eb2dd5fc3c58bb4528c4ba154fbd511b1915710262c74306fe80bd2abc7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至70%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "消耗鬼火减少1点"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "伤害增加至80%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "施放时自身暴击伤害提升100%，持续1回合"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "鬼船大军集结！攻击敌方全体3次，每次造成攻击60%伤害，攻击时免疫减益效果。"
+  }
+]

@@ -1,0 +1,108 @@
+/* 式神推荐页顶部总览统计与账号达标状态样式，颜色全部使用主题语义变量。 */
+@layer features {
+  .shikigami-rec-overview {
+    padding: var(--panel-padding, var(--z-space-6));
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+  }
+
+  .shikigami-rec-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: var(--z-space-3);
+  }
+
+  .shikigami-rec-metric {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-1);
+    min-width: 0;
+    padding: var(--z-space-3) var(--z-space-4);
+    background: var(--z-bg-surface);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .shikigami-rec-metric-label {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .shikigami-rec-metric-value {
+    color: var(--z-text-1);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: var(--leading-section);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shikigami-rec-metric-sub {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .shikigami-rec-account-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    margin-top: var(--z-space-4);
+    padding-top: var(--z-space-4);
+    border-top: 1px solid var(--z-border-default);
+  }
+
+  .shikigami-rec-account-prompt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    padding: var(--z-space-3) var(--z-space-4);
+    background: color-mix(in srgb, var(--z-brand-soft-bg) 65%, var(--z-bg-surface));
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+  }
+
+  .shikigami-rec-account-prompt p {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .shikigami-rec-account-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+
+  .shikigami-rec-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-1);
+    padding: 2px var(--z-space-2);
+    border-radius: var(--z-radius-ctrl);
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shikigami-rec-stat-pill.is-ready {
+    border-color: color-mix(in srgb, var(--z-success-fg) 45%, var(--z-bg-surface));
+    color: var(--z-success-fg);
+  }
+
+  .shikigami-rec-stat-pill.is-usable {
+    border-color: color-mix(in srgb, var(--proficiency-intermediate) 45%, var(--z-bg-surface));
+    color: var(--proficiency-intermediate);
+  }
+
+  .shikigami-rec-stat-pill.is-upgrade {
+    border-color: color-mix(in srgb, var(--z-brand-primary) 45%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+  }
+}

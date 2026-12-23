@@ -1,0 +1,36 @@
+/* 契灵占用阴阳师的配装位置，与式神御魂摘要保持统一表面和文字层级。 */
+@layer features {
+  .preset-hunling-card {
+    justify-items: center;
+    gap: var(--z-space-1);
+    color: var(--z-text-1);
+  }
+  .preset-hunling-image {
+    width: min(64px, 100%);
+    height: 64px;
+    object-fit: contain;
+  }
+  .preset-hunling-card strong {
+    max-width: 100%;
+    padding-inline: var(--z-space-1);
+    color: var(--z-text-1);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .preset-hunling-meta {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+  }
+  .preset-hunling-state {
+    padding-inline: 0;
+  }
+  .preset-hunling-state strong {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .preset-hunling-state strong > span {
+    white-space: nowrap;
+  }
+}

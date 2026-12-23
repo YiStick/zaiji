@@ -1,0 +1,150 @@
+[
+  {
+    "heroId": "280",
+    "awakened": false,
+    "id": "2803",
+    "name": "龙首之玉",
+    "type": "主动",
+    "icon": "/assets/skills/game-1b5c13bdd14e0dc9d306596e1314b40f1e74989c732a9a3644598d67a113ad3a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升防御效果增至20%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升效果抵抗效果增至15%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升防御效果增至25%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "提升效果抵抗效果增至20%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "创造存在2回合的幻境，使友方全体提升15%防御、10%效果抵抗，且在回合开始前有67%概率获得1点鬼火。\n幻境中，施放技能所需鬼火不足时，仍可消耗剩余全部鬼火施放；每次触发该效果，辉夜姬牺牲消耗鬼火数差值×5%当前生命，并使幻境的持续时间减少1回合。\n幻境中施放龙首之玉消耗鬼火减少1点。"
+  },
+  {
+    "heroId": "280",
+    "awakened": true,
+    "id": "2801",
+    "name": "蓬莱玉枝",
+    "type": "普攻",
+    "icon": "/assets/skills/game-72b74ec6b94bde3ac11e5b9657c5585f947bcaa09ffb574f9bd265c64cabbc57.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用蓬莱玉枝召唤灵气攻击敌方目标，造成攻击100%伤害并有10%概率削减其1点鬼火。"
+  },
+  {
+    "heroId": "280",
+    "awakened": true,
+    "id": "2802",
+    "name": "火鼠裘",
+    "type": "被动",
+    "icon": "/assets/skills/game-905751041ef77c72af92899fdce2f83200e8d29cb980976b026dc8426ed734b4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:2803:1",
+          "tips:7:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:2803:1",
+          "tips:7:1"
+        ],
+        "upgrade": "触发概率增至35%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "skill:2803:1",
+          "tips:7:1"
+        ],
+        "upgrade": "触发概率增至40%"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "skill:2803:1": {
+        "description": "创造存在2回合的幻境，使友方全体提升15%防御、10%效果抵抗，且在回合开始前有67%概率获得1点鬼火。\n幻境中，施放技能所需鬼火不足时，仍可消耗剩余全部鬼火施放；每次触发该效果，辉夜姬牺牲消耗鬼火数差值×5%当前生命，并使幻境的持续时间减少1回合。\n幻境中施放龙首之玉消耗鬼火减少1点。",
+        "name": "龙首之玉",
+        "references": [],
+        "upgrades": {
+          "2": "提升防御效果增至20%",
+          "3": "提升效果抵抗效果增至15%",
+          "4": "提升防御效果增至25%",
+          "5": "提升效果抵抗效果增至20%"
+        }
+      }
+    },
+    "baseDescription": "唯一效果。\n受到攻击时，有30%概率获得1点鬼火。\n若拥有『龙首之玉』的幻境，则任一友方受到攻击也会触发。受到群体攻击、多段攻击不多次触发。\n先机：施放『龙首之玉』"
+  }
+]

@@ -1,0 +1,110 @@
+/* 角色档案按可用宽度完整显示一到三张，更多角色沿同一行滚动。 */
+@layer features {
+  .profile-section {
+    min-width: 0;
+  }
+
+  /* 新用户读取后尚未设主玩号时的温和引导条，设置主玩号后自动收起。 */
+  .profile-primary-guide {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2) var(--z-space-3);
+    margin-bottom: var(--z-space-3);
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid color-mix(in srgb, var(--z-brand-primary) 38%, var(--z-border-default));
+    border-radius: var(--z-radius-ctrl);
+    background: color-mix(in srgb, var(--z-bg-recessed) 65%, var(--z-bg-surface));
+  }
+
+  .profile-primary-guide-text {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-meta);
+  }
+
+  .profile-primary-guide-action {
+    flex: 0 0 auto;
+    min-height: var(--control-compact-min-height);
+    padding: var(--z-space-1) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-control);
+  }
+
+  .profile-rail-heading,
+  .profile-rail-label,
+  .profile-rail-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .profile-rail-heading {
+    justify-content: space-between;
+    margin-bottom: var(--z-space-3);
+    min-height: 44px;
+    padding: var(--z-space-1) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+
+  .profile-rail-label h2 {
+    margin: 0;
+    color: var(--z-text-1);
+    font-size: var(--z-type-card);
+  }
+
+  .profile-rail-label > span,
+  .profile-rail-navigation > span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .profile-rail-navigation button {
+    width: var(--control-compact-min-height);
+    padding: 0;
+  }
+
+  .profile-rail-navigation button > span {
+    margin: 0;
+    font-size: var(--z-type-section);
+  }
+
+  .profile-rail {
+    --profile-gap: clamp(var(--z-space-4), 2cqw, var(--z-space-6));
+    --profile-row-gap: clamp(var(--z-space-3), 2dvh, var(--z-space-5));
+    --profile-visible-columns: 3;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto;
+    grid-auto-columns: calc(
+      (100% - (var(--profile-visible-columns) - 1) * var(--profile-gap)) /
+        var(--profile-visible-columns)
+    );
+    align-items: stretch;
+    gap: var(--profile-gap);
+    padding: 2px 2px var(--z-space-2);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 2px;
+    scroll-snap-type: x proximity;
+  }
+
+  /* 按卡片的文字和按钮所需宽度减列，放大字号时提前切换。 */
+  @container page (max-width: 60rem) {
+    .profile-rail {
+      --profile-visible-columns: 2;
+    }
+  }
+
+  @container page (max-width: 38.75rem) {
+    .profile-rail {
+      --profile-visible-columns: 1;
+    }
+  }
+}

@@ -1,0 +1,98 @@
+/* 版本 B 口径标签、目标契合徽章、勘误标识与预算六星徽章。 */
+@layer features {
+  .dr-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .dr-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .dr-badge--exchange {
+    border: 1px solid color-mix(in srgb, var(--z-brand-primary) 30%, transparent);
+    background: color-mix(in srgb, var(--z-brand-primary) 12%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+  }
+
+  .dr-badge--floor {
+    border: 1px solid color-mix(in srgb, var(--z-success-fg) 30%, transparent);
+    background: color-mix(in srgb, var(--z-success-fg) 12%, var(--z-bg-surface));
+    color: var(--z-success-fg);
+  }
+
+  .dr-badge--book {
+    border: 1px solid color-mix(in srgb, var(--dr-state-info) 30%, transparent);
+    background: color-mix(in srgb, var(--dr-state-info) 11%, var(--z-bg-surface));
+    color: var(--dr-state-info);
+  }
+
+  .dr-badge--pending {
+    border: 1px solid color-mix(in srgb, var(--dr-state-warn) 32%, transparent);
+    background: color-mix(in srgb, var(--dr-state-warn) 12%, var(--z-bg-surface));
+    color: var(--dr-state-warn);
+  }
+
+  .dr-badge--match {
+    padding: 1px 7px;
+    background: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+    font-size: 0.625rem;
+  }
+
+  .dr-corrected-pill {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--dr-state-info) 11%, var(--z-bg-surface));
+    color: var(--dr-state-info);
+    font-weight: 600;
+  }
+
+  .dr-budget-six-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--z-success-fg) 12%, var(--z-bg-surface));
+    color: var(--z-success-fg);
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .dr-calendar-jump-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .dr-calendar-link-btn {
+    padding: 2px 8px;
+    border: 1px solid color-mix(in srgb, var(--z-brand-primary) 38%, var(--z-border-default));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--z-brand-primary) 8%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-badge);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .dr-calendar-link-btn:hover {
+    background: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+  }
+
+  .dr-calendar-link-btn:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+}

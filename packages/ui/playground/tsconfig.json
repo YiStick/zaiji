@@ -1,0 +1,14 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@zaiji/ui": ["../src/index.ts"],
+      "@zaiji/game-assets": ["../../game-assets/src/index.ts"],
+      "@zaiji/stage3d": ["../../stage3d/src/index.ts"],
+      "three": ["../../stage3d/node_modules/@types/three/index.d.ts"],
+      "three/*": ["../../stage3d/node_modules/@types/three/*"]
+    }
+  },
+  "include": ["./**/*.ts", "./**/*.tsx", "./vite.config.ts"]
+}

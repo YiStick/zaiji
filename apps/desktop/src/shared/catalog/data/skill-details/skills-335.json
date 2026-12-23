@@ -1,0 +1,152 @@
+[
+  {
+    "heroId": "375",
+    "awakened": true,
+    "id": "3751",
+    "name": "影袭",
+    "type": "普攻",
+    "icon": "/assets/skills/game-e78e9ac95bd686223dc2dab69ff5df0c316b47e7e6683c6cb0fd5ce67742f4e0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "影子一头扎进地下，奋力向敌方冲去，对敌方目标造成攻击100%伤害。"
+  },
+  {
+    "heroId": "375",
+    "awakened": true,
+    "id": "3752",
+    "name": "影壳",
+    "type": "被动",
+    "icon": "/assets/skills/game-06f447260e07bb2f9fd344152284d15ba9158df6c335cb5a195d575dd4032b4a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:3751:1",
+          "skill:3753:1",
+          "tips:2:1",
+          "buff:3752:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:3751:1",
+          "skill:3753:1",
+          "tips:2:1",
+          "buff:3752:1"
+        ],
+        "upgrade": "基础概率增至50%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:3751:1",
+          "skill:3753:1",
+          "tips:2:1",
+          "buff:3752:1"
+        ],
+        "upgrade": "影食伤害增至30%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:3751:1",
+          "skill:3753:1",
+          "tips:2:1",
+          "buff:3752:1"
+        ],
+        "upgrade": "基础概率增至60%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:3751:1",
+          "skill:3753:1",
+          "tips:2:1",
+          "buff:3752:1"
+        ],
+        "upgrade": "影食被消耗时，治疗自身生命上限3%的生命"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:3752:1": {
+        "description": "最多可叠加2层，累计2层时，消耗当前层数并造成15%攻击的无视护盾伤害。",
+        "name": "影食",
+        "references": []
+      },
+      "tips:113:1": {
+        "description": "无法被驱散，无法动作。",
+        "name": "影缚",
+        "references": []
+      },
+      "skill:3751:1": {
+        "description": "影子一头扎进地下，奋力向敌方冲去，对敌方目标造成攻击100%伤害。",
+        "name": "影袭",
+        "references": [],
+        "upgrades": {
+          "2": "伤害增加至105%",
+          "3": "伤害增加至110%",
+          "4": "伤害增加至115%",
+          "5": "伤害增加至125%"
+        }
+      },
+      "skill:3753:1": {
+        "description": "“啵伊”一声给自己鼓劲，攻击敌方全体2次，每次造成攻击30%伤害，影子最后再对敌方目标猛冲造成攻击60%伤害并有20%基础概率附加影缚，持续1回合。",
+        "name": "幕影盖地",
+        "references": [
+          "tips:2:1",
+          "tips:113:1"
+        ],
+        "upgrades": {
+          "2": "对目标伤害增加至70%",
+          "3": "基础概率增至35%",
+          "4": "对目标伤害增加至80%",
+          "5": "基础概率增至50%"
+        }
+      }
+    },
+    "baseDescription": "使用「影袭」和「幕影盖地」攻击时，有40%基础概率附加影食，持续2回合。"
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "heroId": "396",
+    "awakened": true,
+    "id": "3963",
+    "name": "迷迹鬼城",
+    "type": "主动",
+    "icon": "/assets/skills/game-2d544e0dc9cb05bd4bcdaaac17881fc3b6a4861af832a2e782851d0adf1d7ebb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3961:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3961:1"
+        ],
+        "upgrade": "伤害提升至86%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3961:1"
+        ],
+        "upgrade": "伤害提升至95%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3961:1"
+        ],
+        "upgrade": "施放时若自身存在魂网，则增加1层魂网"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3961:1"
+        ],
+        "upgrade": "每减少2层魂网且自身未处于无法动作时，施放追猎绝击，对全体敌方造成2次攻击49%的伤害，不触发目标御魂效果"
+      }
+    ],
+    "effects": {
+      "buff:3961:1": {
+        "description": "上限3层，保持失魂效果并免疫控制，修罗鬼童丸回合结束或受到控制效果时减少1层。",
+        "name": "魂网",
+        "references": []
+      }
+    },
+    "baseDescription": "纷争之地，鬼城降临，追猎的妖鬼攻击敌方目标3次，每次造成攻击77%伤害，附带50%吸血，并使该目标无法受到改变行动条的效果，持续2回合。若自身拥有魂网则改为对敌方群体造成伤害。"
+  },
+  {
+    "heroId": "397",
+    "awakened": false,
+    "id": "3971",
+    "name": "洞爷湖斩击",
+    "type": "普攻",
+    "icon": "/assets/skills/game-21b437130155b10b10a34ac2f77b2107028ff1cbc75efe332de631f56d0029d9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:100:1"
+        ],
+        "upgrade": "伤害提升至125%，有20%基础概率对敌方施加嘲讽，持续1个回合"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:100:1": {
+        "description": "被嘲讽的敌方在行动时，强制使用普攻攻击嘲讽的来源目标。",
+        "name": "嘲讽",
+        "references": []
+      }
+    },
+    "baseDescription": "用洞爷湖近身攻击敌人，对敌方造成攻击100%伤害。"
+  },
+  {
+    "heroId": "397",
+    "awakened": false,
+    "id": "3972",
+    "name": "糖分",
+    "type": "被动",
+    "icon": "/assets/skills/game-e2e38e90c7276fe15a88411044f973476cd3d0a519778a1861eee578c3b1ce50.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3972:1",
+          "tips:100:1",
+          "tips:111:1",
+          "tips:27:1",
+          "skill:3974:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3972:1": {
+        "description": "每层糖分提升10%效果抵抗、5%效果命中、5%防御和5%攻击。",
+        "name": "糖分",
+        "references": []
+      },
+      "tips:100:1": {
+        "description": "被嘲讽的敌方在行动时，强制使用普攻攻击嘲讽的来源目标。",
+        "name": "嘲讽",
+        "references": []
+      },
+      "tips:111:1": {
+        "description": "视为嘲讽，但无法被驱散。被挑衅的敌方在行动时，强制使用普攻攻击挑衅的来源目标。",
+        "name": "挑衅",
+        "references": []
+      },
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      },
+      "tips:105:1": {
+        "description": "式神所配戴御魂效果失效。",
+        "name": "封印",
+        "references": []
+      },
+      "official-skill:0:3974": {
+        "name": "糖分追击",
+        "description": "对目标造成攻击198%伤害并提升自身5%行动条，封印目标，持续1个回合，攻击怪物时伤害提升至攻击的297%。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "出现了！战场上的草莓牛奶！\n唯一效果。战斗和回合开始时，获得6层糖分。当敌方目标进入嘲讽或挑衅时，若自身处于可行动状态，吸收1层糖分，自身永久提升7%攻击，上限15层，随后使用「糖分追击」攻击敌方目标。"
+  }
+]

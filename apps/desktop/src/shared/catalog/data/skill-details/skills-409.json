@@ -1,0 +1,138 @@
+[
+  {
+    "heroId": "553",
+    "awakened": true,
+    "id": "5533",
+    "name": "焰力千钧",
+    "type": "主动",
+    "icon": "/assets/skills/game-d1116c6c885b3ed19d4c6bb1b7aca0d292554af9fe52ac7ed7af3d38e36dd1ee.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:5536:1",
+          "skill:5536:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:5536:1",
+          "skill:5536:1"
+        ],
+        "upgrade": "伤害均提升至135%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:5536:1",
+          "skill:5536:1"
+        ],
+        "upgrade": "伤害均提升至140%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:5536:1",
+          "skill:5536:1"
+        ],
+        "upgrade": "伤害均提升至145%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:5536:1",
+          "skill:5536:1"
+        ],
+        "upgrade": "伤害均提升至150%"
+      }
+    ],
+    "effects": {
+      "buff:5536:1": {
+        "description": "闻人翊悬释放自身的火行之力，所有技能大幅增强，造成伤害时，额外附加灼烧。",
+        "name": "昭神形态",
+        "references": []
+      },
+      "official-skill:0:5536": {
+        "name": "焰力千钧",
+        "description": "强化版『焰力千钧』，高高跃起，砸下巨石。对敌方全体造成2次攻击80%伤害，并对随机敌人追加3次攻击100%伤害。",
+        "upgrades": {
+          "2": "全体伤害提升至85%",
+          "3": "追击增加至110%",
+          "4": "全体伤害提升至90%",
+          "5": "追击增加至120%"
+        }
+      },
+      "skill:5533:1": {
+        "description": "高高跃起，重击敌方阵中。对敌方全体造成攻击130%伤害，并对随机敌人追加1次攻击130%伤害。进入昭神形态后强化技能，等级随『焰力千钧』提升。\n",
+        "name": "焰力千钧",
+        "references": [
+          "buff:5536:1"
+        ],
+        "upgrades": {
+          "2": "伤害均提升至135%",
+          "3": "伤害均提升至140%",
+          "4": "伤害均提升至145%",
+          "5": "伤害均提升至150%"
+        }
+      }
+    },
+    "baseDescription": "高高跃起，重击敌方阵中。对敌方全体造成攻击130%伤害，并对随机敌人追加1次攻击130%伤害。进入昭神形态后强化技能，等级随『焰力千钧』提升。\n"
+  },
+  {
+    "heroId": "554",
+    "awakened": true,
+    "id": "5541",
+    "name": "纺缘",
+    "type": "普攻",
+    "icon": "/assets/skills/game-d14c53157b2a91e479466c62af9b4fe2aebb73a5be115b211bf3fdf9b58bbabb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:5541:1"
+        ],
+        "upgrade": "伤害提升至125%，获得1层神力"
+      }
+    ],
+    "effects": {
+      "buff:5541:1": {
+        "description": "上限5层，每层提升自身20%效果抵抗，并根据已有层数强化『与世结缘』效果。",
+        "name": "神力",
+        "references": []
+      }
+    },
+    "baseDescription": "用久违的神力攻击敌方目标，造成攻击100%伤害。"
+  }
+]

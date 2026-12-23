@@ -1,0 +1,127 @@
+[
+  {
+    "id": "builtin-501",
+    "question": "传记中,行灯呱为了模仿青行灯脑洞了哪些故事?余选项皆对",
+    "answer": "其余选项皆对"
+  },
+  {
+    "id": "builtin-502",
+    "question": "传记中，三尾狐在樱花树下初遇并仰慕的人是?",
+    "answer": "巫女大人"
+  },
+  {
+    "id": "builtin-503",
+    "question": "传记中,谁将两面佛封印了百余年?",
+    "answer": "晴明"
+  },
+  {
+    "id": "builtin-504",
+    "question": "传记中,谁为了拯救二口女牺牲了自己?",
+    "answer": "老僧人"
+  },
+  {
+    "id": "builtin-505",
+    "question": "传记中,谁与入殓师和一反木绵建立了深厚的情谊?",
+    "answer": "织雪"
+  },
+  {
+    "id": "builtin-506",
+    "question": "传记中,是谁欺负铁鼠抢走了它的轮子?",
+    "answer": "九命猫"
+  },
+  {
+    "id": "builtin-507",
+    "question": "传记中,巫蛊师对谁有着特别的执念?",
+    "answer": "蝴蝶精"
+  },
+  {
+    "id": "builtin-508",
+    "question": "传记中,武士之灵生前被谁所击杀?",
+    "answer": "茨木童子"
+  },
+  {
+    "id": "builtin-509",
+    "question": "传记中,小鹿男呱草人脸上的贴纸是谁画的?",
+    "answer": "玉藻前"
+  },
+  {
+    "id": "builtin-510",
+    "question": "传记中,阎魔呱为了变美偷穿了谁的衣服?",
+    "answer": "彼岸花呱"
+  },
+  {
+    "id": "builtin-511",
+    "question": "传记中,妖刀姬呱参加试胆大会被谁骗走了钱财?",
+    "answer": "铁鼠"
+  },
+  {
+    "id": "builtin-512",
+    "question": "传记中,妖琴师为谁而奏曲?",
+    "answer": "虫子"
+  },
+  {
+    "id": "builtin-513",
+    "question": "9级的经验酒壶每次可以存储多少溢出经验?",
+    "answer": "80000"
+  },
+  {
+    "id": "builtin-514",
+    "question": "9级的体力食盒每次可以存储多少溢出体力?",
+    "answer": "250"
+  },
+  {
+    "id": "builtin-515",
+    "question": "R阶式神返魂可以获得多少御札?",
+    "answer": "5"
+  },
+  {
+    "id": "builtin-516",
+    "question": "SP阶式神返魂可以获得多少御札?",
+    "answer": "750"
+  },
+  {
+    "id": "builtin-517",
+    "question": "SR阶式神可以通过多少个对应的式神碎片召唤获得?",
+    "answer": "40"
+  },
+  {
+    "id": "builtin-518",
+    "question": "SSR阶式神可以通过多少个对应的式神碎片召唤获得?",
+    "answer": "50"
+  },
+  {
+    "id": "builtin-519",
+    "question": "SSR式神两面佛的获取方式是?",
+    "answer": "碎片合成"
+  },
+  {
+    "id": "builtin-520",
+    "question": "百鬼夜行中,非鬼王R级式神每次可以提供多少碎片?",
+    "answer": "3片"
+  },
+  {
+    "id": "builtin-521",
+    "question": "百鬼夜行中，非鬼王SR级式神每次可以提供多少碎片?",
+    "answer": "2片"
+  },
+  {
+    "id": "builtin-522",
+    "question": "百鬼夜行中,非鬼王SSR级式神每次可以提供多少碎片?",
+    "answer": "1"
+  },
+  {
+    "id": "builtin-523",
+    "question": "百鬼夜行中，非鬼王呱类式神每次可以提供多少碎片?",
+    "answer": "1"
+  },
+  {
+    "id": "builtin-524",
+    "question": "百鬼夜行中, 每位阴阳师每天最多被邀请多少次?",
+    "answer": "3"
+  },
+  {
+    "id": "builtin-525",
+    "question": "成就点达到多少才可以指导后辈?",
+    "answer": "2500"
+  }
+]

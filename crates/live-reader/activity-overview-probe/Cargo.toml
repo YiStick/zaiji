@@ -1,0 +1,14 @@
+# 活动总览公共配置的独立只读探针，复用读取器 target，不分发到客户端。
+[package]
+name = "zaiji-activity-overview-probe"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/YiStick/zaiji"
+
+[lib]
+name = "zaiji_activity_overview_probe_v3"
+crate-type = ["cdylib"]
+
+[dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_LibraryLoader"] }

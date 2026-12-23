@@ -1,0 +1,154 @@
+[
+  {
+    "heroId": "355",
+    "awakened": true,
+    "id": "3551",
+    "name": "麓影·蚀",
+    "type": "普攻",
+    "icon": "/assets/skills/game-3ef20254d9440b2ae80ccc2147843b28c93b8ed50b8eefbc8e022b25851c1af2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3551:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3551:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3551:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3551:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3551:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "buff:3551:1": {
+        "description": "总攻击降低15%，受到治疗的效果下降30%，携带者回合结束后转化为麓压。",
+        "name": "麓蚀",
+        "references": []
+      }
+    },
+    "baseDescription": "挥动显明连，斩出一道剑气，对敌方目标造成攻击100%伤害，并对目标附加麓蚀。"
+  },
+  {
+    "heroId": "355",
+    "awakened": true,
+    "id": "3552",
+    "name": "铭海之主",
+    "type": "主动",
+    "icon": "/assets/skills/game-1cec37c8b07068e3250bc14940e289ed12c2a51487ee8a30772aacc7b83bf937.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3553:1",
+          "tips:25:1",
+          "skill:3554:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3553:1",
+          "tips:25:1",
+          "skill:3554:1"
+        ],
+        "upgrade": "驭魂形态下自身受到的单体伤害降低50%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3553:1",
+          "tips:25:1",
+          "skill:3554:1"
+        ],
+        "upgrade": "驭魂形态下任意非召唤物单位阵亡时，恢复生命上限30%的生命"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3553:1",
+          "tips:25:1",
+          "skill:3554:1"
+        ],
+        "upgrade": "驭魂形态持续3回合"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3553:1",
+          "tips:25:1",
+          "skill:3554:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：施放『铭海之主』"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3553:1": {
+        "description": "上限4层，每层使『断末无铭』的鬼火消耗降低1点，施放『断末无铭』后消耗所有麓泽。",
+        "name": "麓泽",
+        "references": []
+      },
+      "tips:25:1": {
+        "description": "增益状态、增益印记、减益状态、减益印记与通用印记。",
+        "name": "状态和印记",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "official-skill:0:3554": {
+        "name": "逆魂尽断",
+        "description": "驱使恶灵攻击5次，每次对随机敌方目标造成攻击240%伤害。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "唯一效果。\n进入驭魂形态，持续2回合，提升100%效果抵抗，其它友方施放妖术技能后，获得1层麓泽。\n驭魂形态下，场上有3名或以上非召唤物单位阵亡时，移除自身所有状态和印记，进入归骸形态，提升100点速度，受到的伤害降低50%，免疫减益和放逐，造成伤害时附带12%吸血，自身行动回合自动施放『逆魂尽断』。"
+  }
+]

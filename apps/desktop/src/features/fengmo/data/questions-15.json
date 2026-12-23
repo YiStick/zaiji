@@ -1,0 +1,127 @@
+[
+  {
+    "id": "builtin-351",
+    "question": "面灵气的恶面能为自身提供以下哪种效果?",
+    "answer": "速度"
+  },
+  {
+    "id": "builtin-352",
+    "question": "面灵气的善面不能为友方提供以下哪种效果?",
+    "answer": "速度"
+  },
+  {
+    "id": "builtin-353",
+    "question": "姬的海原贝戟生命值与千姬的哪个属性有关?",
+    "answer": "攻击"
+  },
+  {
+    "id": "builtin-354",
+    "question": "千姬的「海原贝戟」继承千姬百分之几的防御?",
+    "answer": "1"
+  },
+  {
+    "id": "builtin-355",
+    "question": "数珠最多能获得多少个佛珠?",
+    "answer": "6"
+  },
+  {
+    "id": "builtin-356",
+    "question": "匣中少女在友方行动后，可以使其?",
+    "answer": "获得护盾"
+  },
+  {
+    "id": "builtin-357",
+    "question": "小松丸触发躲避时，能附加哪种控制效果?",
+    "answer": "挑衅"
+  },
+  {
+    "id": "builtin-358",
+    "question": "雪童子的「霜织庇护」不能抵挡以下哪种效果?",
+    "answer": "减速"
+  },
+  {
+    "id": "builtin-359",
+    "question": "阎魔觉醒的增强效果是?",
+    "answer": "速度增加"
+  },
+  {
+    "id": "builtin-360",
+    "question": "以下幻境或结界中，哪一个能由帝释天开启?",
+    "answer": "王之盛宴"
+  },
+  {
+    "id": "builtin-361",
+    "question": "以下哪种能力不包含在星熊童子被动技能中?",
+    "answer": "减少受到的暴击伤害"
+  },
+  {
+    "id": "builtin-362",
+    "question": "以下哪种能力是不知火的星火结界拥有的?",
+    "answer": "其余选项皆对"
+  },
+  {
+    "id": "builtin-363",
+    "question": "以下哪种能力，是镰\"无法拥有的?",
+    "answer": "击退行动条"
+  },
+  {
+    "id": "builtin-364",
+    "question": "以下哪种能力，是天剑韧心鬼切无法拥有的?",
+    "answer": "无法选中"
+  },
+  {
+    "id": "builtin-365",
+    "question": "以下哪种能力，是天井下无法拥有的?",
+    "answer": "驱散控制效果"
+  },
+  {
+    "id": "builtin-366",
+    "question": "以下哪种印记与面灵气无关?",
+    "answer": "白面"
+  },
+  {
+    "id": "builtin-367",
+    "question": "以下哪个不是阿修罗的技能?",
+    "answer": "炼狱之门"
+  },
+  {
+    "id": "builtin-368",
+    "question": "以下哪个不是彼岸花的技能?",
+    "answer": "黄泉之海"
+  },
+  {
+    "id": "builtin-369",
+    "question": "以下哪个不是蝉冰雪女的技能?",
+    "answer": "雪走"
+  },
+  {
+    "id": "builtin-370",
+    "question": "以下哪个不是赤影妖刀姬的技能?",
+    "answer": "焚天"
+  },
+  {
+    "id": "builtin-371",
+    "question": "以下个不是帝释天的技能?",
+    "answer": "苦海浮生"
+  },
+  {
+    "id": "builtin-372",
+    "question": "以下哪个不是化鲸的技能?",
+    "answer": "鲸骨开"
+  },
+  {
+    "id": "builtin-373",
+    "question": "以下哪个不是千姬的技能?",
+    "answer": "凌波"
+  },
+  {
+    "id": "builtin-374",
+    "question": "以下哪个不是星熊童子的技能?",
+    "answer": "海潮入梦"
+  },
+  {
+    "id": "builtin-375",
+    "question": "以下哪个不是御怨般若的技能?",
+    "answer": "蚀骨"
+  }
+]

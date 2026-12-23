@@ -1,0 +1,132 @@
+[
+  {
+    "heroId": "426",
+    "hero": "荒呱",
+    "skillId": "4262",
+    "skillName": "呱·天罚·星",
+    "screenshot": "呱/n荒呱.png",
+    "slot": 2,
+    "sha256": "d6115b920234e9bc483c4b7d2a4c33c1cf230352c02ca466333586cf62ab081b",
+    "local": "/assets/skills/capture-d6115b920234e9bc483c4b7d2a4c33c1cf230352c02ca466333586cf62ab081b.png"
+  },
+  {
+    "heroId": "416",
+    "hero": "荒川呱",
+    "skillId": "4161",
+    "skillName": "呱·游鱼",
+    "screenshot": "呱/n荒川呱.png",
+    "slot": 1,
+    "sha256": "50b385125b3a44f69919ee56079c40af5070bed98e4e0b0f8f987f3dfb476a41",
+    "local": "/assets/skills/capture-50b385125b3a44f69919ee56079c40af5070bed98e4e0b0f8f987f3dfb476a41.png"
+  },
+  {
+    "heroId": "416",
+    "hero": "荒川呱",
+    "skillId": "4162",
+    "skillName": "呱·吞噬",
+    "screenshot": "呱/n荒川呱.png",
+    "slot": 2,
+    "sha256": "0f939c522b6b46f21f4c292d557058faf787039cab9bb347efe760887ef42ca7",
+    "local": "/assets/skills/capture-0f939c522b6b46f21f4c292d557058faf787039cab9bb347efe760887ef42ca7.png"
+  },
+  {
+    "heroId": "425",
+    "hero": "辉夜姬呱",
+    "skillId": "4251",
+    "skillName": "呱·蓬莱玉枝",
+    "screenshot": "呱/n辉夜姬呱.png",
+    "slot": 1,
+    "sha256": "382411808c500b4eb16878ba36bbaa41271a0022f2993db3c0aaa918624f9cc7",
+    "local": "/assets/skills/capture-382411808c500b4eb16878ba36bbaa41271a0022f2993db3c0aaa918624f9cc7.png"
+  },
+  {
+    "heroId": "425",
+    "hero": "辉夜姬呱",
+    "skillId": "4252",
+    "skillName": "呱·龙首之玉",
+    "screenshot": "呱/n辉夜姬呱.png",
+    "slot": 2,
+    "sha256": "68fd652237a426bd478488ce5276c58a46e1a0db4691c012344dcd3d450f932c",
+    "local": "/assets/skills/capture-68fd652237a426bd478488ce5276c58a46e1a0db4691c012344dcd3d450f932c.png"
+  },
+  {
+    "heroId": "415",
+    "hero": "酒吞呱",
+    "skillId": "4151",
+    "skillName": "呱·鬼葫芦",
+    "screenshot": "呱/n酒吞呱.png",
+    "slot": 1,
+    "sha256": "d00ea8618fbcfa654e706c6eba726202e1a5338ca1b780837436abde3ee22f06",
+    "local": "/assets/skills/capture-d00ea8618fbcfa654e706c6eba726202e1a5338ca1b780837436abde3ee22f06.png"
+  },
+  {
+    "heroId": "415",
+    "hero": "酒吞呱",
+    "skillId": "4152",
+    "skillName": "呱·狂啸",
+    "screenshot": "呱/n酒吞呱.png",
+    "slot": 2,
+    "sha256": "768621f58f16bfddce44f5b4c1c4eb75fb0df8a270324c3507a659e69b08ff4b",
+    "local": "/assets/skills/capture-768621f58f16bfddce44f5b4c1c4eb75fb0df8a270324c3507a659e69b08ff4b.png"
+  },
+  {
+    "heroId": "417",
+    "hero": "阎魔呱",
+    "skillId": "4171",
+    "skillName": "呱·鬼面",
+    "screenshot": "呱/n阎魔呱.png",
+    "slot": 1,
+    "sha256": "ee6183b687360eb9641f30961da5a09528b22f11a2d9e9813347bccbe81c06c7",
+    "local": "/assets/skills/capture-ee6183b687360eb9641f30961da5a09528b22f11a2d9e9813347bccbe81c06c7.png"
+  },
+  {
+    "heroId": "417",
+    "hero": "阎魔呱",
+    "skillId": "4172",
+    "skillName": "呱·怨魂重压",
+    "screenshot": "呱/n阎魔呱.png",
+    "slot": 2,
+    "sha256": "450e518a651ee1e40c7d5778de3910c9cf6f602d73bea275eda272c002fc6b59",
+    "local": "/assets/skills/capture-450e518a651ee1e40c7d5778de3910c9cf6f602d73bea275eda272c002fc6b59.png"
+  },
+  {
+    "heroId": "428",
+    "hero": "雪童子呱",
+    "skillId": "4281",
+    "skillName": "呱·雪走",
+    "screenshot": "呱/n雪童子呱.png",
+    "slot": 1,
+    "sha256": "f9389442400933777209a83107478cb67ffcea9839d00b173babc3feda13d371",
+    "local": "/assets/skills/capture-f9389442400933777209a83107478cb67ffcea9839d00b173babc3feda13d371.png"
+  },
+  {
+    "heroId": "428",
+    "hero": "雪童子呱",
+    "skillId": "4282",
+    "skillName": "呱·胧月雪华斩",
+    "screenshot": "呱/n雪童子呱.png",
+    "slot": 2,
+    "sha256": "dc0de3536d944a4212e0a281b19f2170d8bd85539d82493ea833eaeeed151277",
+    "local": "/assets/skills/capture-dc0de3536d944a4212e0a281b19f2170d8bd85539d82493ea833eaeeed151277.png"
+  },
+  {
+    "heroId": "421",
+    "hero": "青行灯呱",
+    "skillId": "4211",
+    "skillName": "呱·幽光",
+    "screenshot": "呱/n青行灯呱.png",
+    "slot": 1,
+    "sha256": "350aa1afed7480bf3ced055aec975e852900ff91df94297f68cd3f474f2300dd",
+    "local": "/assets/skills/capture-350aa1afed7480bf3ced055aec975e852900ff91df94297f68cd3f474f2300dd.png"
+  },
+  {
+    "heroId": "421",
+    "hero": "青行灯呱",
+    "skillId": "4212",
+    "skillName": "呱·吸魂灯",
+    "screenshot": "呱/n青行灯呱.png",
+    "slot": 2,
+    "sha256": "e4f30a7f4c9e9449a935c904cde421dd2a03f1aaa71e2f54ce20b5e04db10c37",
+    "local": "/assets/skills/capture-e4f30a7f4c9e9449a935c904cde421dd2a03f1aaa71e2f54ce20b5e04db10c37.png"
+  }
+]

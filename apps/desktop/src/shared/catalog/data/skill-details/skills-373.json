@@ -1,0 +1,175 @@
+[
+  {
+    "heroId": "392",
+    "awakened": true,
+    "id": "3923",
+    "name": "弥天叶唳",
+    "type": "主动",
+    "icon": "/assets/skills/game-d1f49baa7668f8861cb6ba32b3ba63c72b131d02c9223100856e03097cfaa5e8.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3928:1",
+          "skill:39231:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3928:1",
+          "skill:39231:1"
+        ],
+        "upgrade": "追加的单体伤害提升至80%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3928:1",
+          "skill:39231:1"
+        ],
+        "upgrade": "追加的单体伤害提升至100%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3928:1",
+          "skill:39231:1"
+        ],
+        "upgrade": "追加的单体伤害提升至120%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3928:1",
+          "skill:39231:1"
+        ],
+        "upgrade": "若场上存在季灵，施放时季灵将立即攻击附加的目标1次，且不消耗攻击次数"
+      }
+    ],
+    "effects": {
+      "buff:3928:1": {
+        "description": "上限4层，每层提升自身5%攻击。每次获得时使自身免疫下1次受到的致命伤害。",
+        "name": "四季流转",
+        "references": []
+      },
+      "official-skill:0:39231": {
+        "name": "四季大葬",
+        "description": "唤来汇集了四季之力的树海攻击敌方全体3次，每次造成攻击40%的伤害。自身生命比例每降低24%，对敌方生命比例最低的3个目标追加1次攻击，造成攻击60%的伤害。",
+        "upgrades": {
+          "2": "追加的伤害提升至80%",
+          "3": "追加的伤害提升至100%",
+          "4": "追加的伤害提升至120%",
+          "5": "若场上存在季灵，施放时季灵将立即攻击附加的目标1次，且不消耗攻击次数"
+        }
+      }
+    },
+    "baseDescription": "唤来树海攻击敌方全体3次，每次造成攻击30%的伤害。自身生命比例每降低24%，对敌方生命比例最低的目标追加1次攻击，造成攻击60%的伤害。若四季流转达到4层，则替换为『四季大葬』，等级随『弥天叶唳』技能强化。"
+  },
+  {
+    "heroId": "393",
+    "awakened": true,
+    "id": "3931",
+    "name": "水无垠",
+    "type": "普攻",
+    "icon": "/assets/skills/game-977ba0dca44e3f19f813d4864fd0f8ad5691813a1b011e2daf200e6b022537d7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%，并使自身携带的所有减益状态、效果和印记减少1回合"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "使用变幻之水攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "393",
+    "awakened": true,
+    "id": "3932",
+    "name": "心净明",
+    "type": "主动",
+    "icon": "/assets/skills/game-aa239b152ff430f114408eff38c0420452111f0b2feeae03a011ce8628649714.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "为指定友方目标提升自身20%初始效果抵抗，持续2回合"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "同时为指定友方目标提升30%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "为指定友方目标提升自身初始效果抵抗系数增加至30%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:11:1"
+        ],
+        "upgrade": "若未能使该友方携带的减益效果、状态和印记回合减少，则提升100%行动条"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。荡涤心中尘埃，战斗开始时，为全体非召唤物的友方目标增加25%效果抵抗。自身生命比例每降低30%，施放技能消耗鬼火减少1点；行动时，重新分配非召唤物的友方总生命，使得友方生命百分比相同。\n【施放】使指定友方目标携带的所有减益状态、效果和印记的持续时间减少1个回合。"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "name": "@zaiji/asset-extractor",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YiStick/zaiji.git",
+    "directory": "packages/asset-extractor"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {},
+  "scripts": {
+    "cli:diff": "node ./src/cli/index.ts diff",
+    "cli:extract": "node ./src/cli/index.ts extract",
+    "cli:convert-3d": "node ./src/cli/index.ts convert-3d",
+    "cli:audit": "node ./src/cli/index.ts audit",
+    "dev:studio": "vite --config vite.config.ts",
+    "build:check": "vite build --config vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@zaiji/game-assets": "workspace:*",
+    "@zaiji/logger": "workspace:*",
+    "@zaiji/stage3d": "workspace:*",
+    "@zaiji/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "sharp": "0.35.5",
+    "three": "^0.187.0",
+    "typescript": "5.9.3",
+    "vite": "^8",
+    "vitest": "^5.0.5"
+  }
+}

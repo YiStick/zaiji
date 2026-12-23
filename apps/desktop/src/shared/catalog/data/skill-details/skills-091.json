@@ -1,0 +1,164 @@
+[
+  {
+    "heroId": "256",
+    "awakened": true,
+    "id": "2563",
+    "name": "疯魔琴心",
+    "type": "主动",
+    "icon": "/assets/skills/capture-607fd3949e765bd908ba50898a8fa327db1c97233466e0ad7f731bb4f92b1ade.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:103:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:103:1"
+        ],
+        "upgrade": "伤害增加至89%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:103:1"
+        ],
+        "upgrade": "伤害增加至93%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:103:1"
+        ],
+        "upgrade": "伤害增加至97%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:103:1"
+        ],
+        "upgrade": "伤害增加至101%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:103:1": {
+        "description": "被混乱的敌方在行动时，强制使用普攻攻击场上随机目标。",
+        "name": "混乱",
+        "references": []
+      }
+    },
+    "baseDescription": "将心中所想全部灌注在演奏之中，奏出让人癫狂的音色，对敌方全体造成攻击85%伤害，并有20%概率击退100%行动条以及20%基础概率使其混乱，持续1回合。"
+  },
+  {
+    "heroId": "257",
+    "awakened": false,
+    "id": "2571",
+    "name": "入眠",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-84e000a4a770cafd889fb7f8933bd8ef35eb5e34ec64b987e7fa6442f7e682f3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:102:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:102:1"
+        ],
+        "upgrade": "伤害增加至85%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:102:1"
+        ],
+        "upgrade": "伤害增加至90%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:102:1"
+        ],
+        "upgrade": "伤害增加至95%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:102:1"
+        ],
+        "upgrade": "伤害增加至100%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:102:1": {
+        "description": "无法动作，受到伤害时自动移除此效果。",
+        "name": "沉睡",
+        "references": []
+      }
+    },
+    "baseDescription": "尝试让敌方目标陷入噩梦，造成攻击80%伤害，20%概率驱散所有增益状态，20%基础概率使其沉睡，持续1回合。"
+  },
+  {
+    "heroId": "257",
+    "awakened": false,
+    "id": "2572",
+    "name": "沉睡",
+    "type": "被动",
+    "icon": "/assets/skills/capture-73e6ee7faa9a60854cce32d527504f61b19b8d11e853fb8f0b09926c72807e55.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:102:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:102:1": {
+        "description": "无法动作，受到伤害时自动移除此效果。",
+        "name": "沉睡",
+        "references": []
+      }
+    },
+    "baseDescription": "造成伤害时，不会自动移除目标的沉睡。"
+  }
+]

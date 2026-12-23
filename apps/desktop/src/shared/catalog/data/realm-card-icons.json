@@ -1,0 +1,190 @@
+{
+  "capturedAt": "2026-11-05",
+  "cards": [
+    {
+      "id": 200001,
+      "name": "太阴符咒",
+      "source": "map_sdk/jiejie_img/fuzhou1_1.png",
+      "file": "200001.png",
+      "sha256": "eb6e2275755d26147186a3eabc00014491e541873fb7f580a05dec9ed50d1dcd"
+    },
+    {
+      "id": 200011,
+      "name": "伞室内",
+      "source": "map_sdk/jiejie_img/sanshinei_1.png",
+      "file": "200011.png",
+      "sha256": "2f992dcf45bbdafe6fa3a646741758e0959172f3b0bc5dd92570462339b78cb7"
+    },
+    {
+      "id": 200021,
+      "name": "斗鱼",
+      "source": "map_sdk/jiejie_img/douyu_1.png",
+      "file": "200021.png",
+      "sha256": "b1ce117ef24d7924dd3606caa1877d6b270004da36bebae2745996522082ae7b"
+    },
+    {
+      "id": 200031,
+      "name": "太鼓",
+      "source": "map_sdk/jiejie_img/taigu_1.png",
+      "file": "200031.png",
+      "sha256": "c85f6981333273d3c0b9a7389f645699b5d0d2a82f3f2b5fcb0e4d72ff253d3b"
+    },
+    {
+      "id": 200501,
+      "name": "胧车",
+      "source": "map_sdk/jiejie_img/longche1_3.png",
+      "file": "200501.png",
+      "sha256": "f6c55a011e4db7e129eace3265667ba8d04afd65b2f139ac2986038ad877ba91"
+    },
+    {
+      "id": 200401,
+      "name": "鬼火烧",
+      "source": "map_sdk/jiejie_img/guihuoshao_3.png",
+      "file": "200401.png",
+      "sha256": "0d68741f51e46cad0e525ed74582e2fe8249f798936b2650a4afa09f1129d311"
+    },
+    {
+      "id": 200411,
+      "name": "葫芦酒",
+      "source": "map_sdk/jiejie_img/hulujiu_3.png",
+      "file": "200411.png",
+      "sha256": "4cfe3124c86e5f43e6edc257a614a3a2870718242086b6b8d0c207448c58b657"
+    },
+    {
+      "id": 200421,
+      "name": "口水蛙",
+      "source": "map_sdk/jiejie_img/koushuiwa_3.png",
+      "file": "200421.png",
+      "sha256": "6eb57334493cb75b9f395a96f09edc7c4fdcd38490ba5ad28d9742f853d595bc"
+    },
+    {
+      "id": 200431,
+      "name": "孟婆汤",
+      "source": "map_sdk/jiejie_img/mengpotang_3.png",
+      "file": "200431.png",
+      "sha256": "1886efdb17f2a1c8b9f84d8c7883359387804f3547729f0e82628999a9a2e1b3"
+    },
+    {
+      "id": 200441,
+      "name": "绵绵冰",
+      "source": "map_sdk/jiejie_img/mianmianbing_3.png",
+      "file": "200441.png",
+      "sha256": "6bbdbbb4c8af2720c6949e5e94230dc876893945b86a89027cf831d12e5836b9"
+    },
+    {
+      "id": 200451,
+      "name": "千年笛",
+      "source": "map_sdk/jiejie_img/icon_zhujiejieka.png",
+      "file": "200451.png",
+      "sha256": "dabfc8bb7c6c4503ff502fed36536d91780a3f31605998ef5fee9635dceb2134"
+    },
+    {
+      "id": 200461,
+      "name": "神乐铃",
+      "source": "map_sdk/jiejie_img/icon_shenlejiejieka.png",
+      "file": "200461.png",
+      "sha256": "3241830c6a0a3f5e3ebe387ebee3b2e516db12edd59dad6aaa8ffb0081d70f45"
+    },
+    {
+      "id": 200471,
+      "name": "天雷鼓",
+      "source": "map_sdk/jiejie_img/icon_tianleijiejieka.png",
+      "file": "200471.png",
+      "sha256": "aa5ad0ad219b34783ff590a414f79b00d1a2d1e1ca97b5c852e786ba5c655dee"
+    },
+    {
+      "id": 200481,
+      "name": "阎琵琶",
+      "source": "map_sdk/jiejie_img/icon_mengpojiejieka.png",
+      "file": "200481.png",
+      "sha256": "33dd7aec5882b76addcc3e66a9f9337f42257207b33ae55ac5d2af6147f25cbe"
+    },
+    {
+      "id": 200491,
+      "name": "炼妖琴",
+      "source": "map_sdk/jiejie_img/icon_yaoqinjiejieka.png",
+      "file": "200491.png",
+      "sha256": "7cd163ca1f12bf3662b6caad38a3abccb1c3f84b374902810cc6c3558dc86946"
+    },
+    {
+      "id": 200511,
+      "name": "食趣",
+      "source": "map_sdk/jiejie_img/kfcshiqu.png",
+      "file": "200511.png",
+      "sha256": "4adf57b809f7c4c4901d5ce2a633ec2c693aeb0a492c61b0bdb4c41623d2500b"
+    },
+    {
+      "id": 200526,
+      "name": "蜜意珍馐",
+      "source": "map_sdk/jiejie_img/qizhouniandangao_1.png",
+      "file": "200526.png",
+      "sha256": "d68c87fc40a0705c231cb1408bc68c93a8f18284c6c5a5a1a23be69916769b6c"
+    }
+  ],
+  "tierVariants": [
+    {
+      "id": 200004,
+      "name": "太阴符咒",
+      "starRange": "4~5★",
+      "source": "map_sdk/jiejie_img/fuzhou1_2.png",
+      "file": "200004.png",
+      "sha256": "ad9f52fe89bc8ead0ea11e210e049cdf04dee92dcf04930ea56b9d19752b6d29"
+    },
+    {
+      "id": 200006,
+      "name": "太阴符咒",
+      "starRange": "6★",
+      "source": "map_sdk/jiejie_img/fuzhou1_3.png",
+      "file": "200006.png",
+      "sha256": "452719d46610c5837f93fafd7afe2722425d1f0b1c06c9f7b68f53e34dfae1c3"
+    },
+    {
+      "id": 200014,
+      "name": "伞室内",
+      "starRange": "4~5★",
+      "source": "map_sdk/jiejie_img/sanshinei_2.png",
+      "file": "200014.png",
+      "sha256": "515c019a0a9a2e4f46ae96e12f2df7e4d555df79e92599898f3ada3d675e0177"
+    },
+    {
+      "id": 200016,
+      "name": "伞室内",
+      "starRange": "6★",
+      "source": "map_sdk/jiejie_img/sanshinei_3.png",
+      "file": "200016.png",
+      "sha256": "39cb8af0c1887ef1d99f9ac4caa25ec82c4ea90020aa19b86098dacc62e5eef5"
+    },
+    {
+      "id": 200024,
+      "name": "斗鱼",
+      "starRange": "4~5★",
+      "source": "map_sdk/jiejie_img/douyu_2.png",
+      "file": "200024.png",
+      "sha256": "b59cdce1b43527447cbae6c4ce5b20151fe512dedefe85d453397e622fe99e3e"
+    },
+    {
+      "id": 200026,
+      "name": "斗鱼",
+      "starRange": "6★",
+      "source": "map_sdk/jiejie_img/douyu_3.png",
+      "file": "200026.png",
+      "sha256": "e3fb6547b150383338bf740a721d6d8951cb1b99b76380553ca2f58421a912f0"
+    },
+    {
+      "id": 200034,
+      "name": "太鼓",
+      "starRange": "4~5★",
+      "source": "map_sdk/jiejie_img/taigu_2.png",
+      "file": "200034.png",
+      "sha256": "bd460685aaae023c3910d6945d0565cd2b4221cefec1c164281aa090aeb8488c"
+    },
+    {
+      "id": 200036,
+      "name": "太鼓",
+      "starRange": "6★",
+      "source": "map_sdk/jiejie_img/taigu_3.png",
+      "file": "200036.png",
+      "sha256": "c57ba65ca4c405892ff13fa65443668fbef0d3b74a5980b96b35fac2901481dc"
+    }
+  ]
+}

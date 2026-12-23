@@ -1,0 +1,177 @@
+{
+  "261": {
+    "name": "镰鼬",
+    "avatar": "/assets/shikigami/261.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "胖揍",
+      "兄弟之绊"
+    ]
+  },
+  "262": {
+    "name": "姑获鸟",
+    "avatar": "/assets/shikigami/262.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "伞剑",
+      "协战",
+      "天翔鹤斩"
+    ]
+  },
+  "263": {
+    "name": "二口女",
+    "avatar": "/assets/shikigami/263.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "意外袭击",
+      "恐惧",
+      "歉意"
+    ]
+  },
+  "264": {
+    "name": "白狼",
+    "avatar": "/assets/shikigami/264.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "文射",
+      "冥想",
+      "无我"
+    ]
+  },
+  "265": {
+    "name": "茨木童子",
+    "avatar": "/assets/shikigami/265.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "黑焰",
+      "迁怒",
+      "地狱之手"
+    ]
+  },
+  "266": {
+    "name": "青行灯",
+    "avatar": "/assets/shikigami/266.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "幽光",
+      "明灯",
+      "吸魂灯"
+    ]
+  },
+  "267": {
+    "name": "樱花妖",
+    "avatar": "/assets/shikigami/267.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "樱落",
+      "复苏",
+      "樱吹雪"
+    ]
+  },
+  "268": {
+    "name": "惠比寿",
+    "avatar": "/assets/shikigami/268.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "赐福",
+      "鲤鱼旗"
+    ]
+  },
+  "269": {
+    "name": "妖刀姬",
+    "avatar": "/assets/shikigami/269.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "不祥之刃",
+      "杀戮"
+    ]
+  },
+  "270": {
+    "name": "络新妇",
+    "avatar": "/assets/shikigami/270.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "毒针",
+      "蜘蛛印记",
+      "噬心食髓"
+    ]
+  },
+  "271": {
+    "name": "般若",
+    "avatar": "/assets/shikigami/271.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "鬼之假面",
+      "嫉恨之心",
+      "鬼袭"
+    ]
+  },
+  "272": {
+    "name": "一目连",
+    "avatar": "/assets/shikigami/272.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "风符·破",
+      "风符·护",
+      "风神之佑"
+    ]
+  },
+  "273": {
+    "name": "青坊主",
+    "avatar": "/assets/shikigami/273.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "摩诃",
+      "无量",
+      "禅心"
+    ]
+  },
+  "274": {
+    "name": "古笼火",
+    "avatar": "/assets/shikigami/274.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "火风车",
+      "灵运",
+      "恶戏之火"
+    ]
+  },
+  "275": {
+    "name": "万年竹",
+    "avatar": "/assets/shikigami/275.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "笛中剑",
+      "竹叶守护",
+      "竹语"
+    ]
+  },
+  "276": {
+    "name": "夜叉",
+    "avatar": "/assets/shikigami/276.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "屠戮",
+      "黄泉之海"
+    ]
+  },
+  "277": {
+    "name": "黑童子",
+    "avatar": "/assets/shikigami/277.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "罪罚·黑",
+      "魂之怒火",
+      "连斩"
+    ]
+  },
+  "278": {
+    "name": "白童子",
+    "avatar": "/assets/shikigami/278.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "罪罚·白",
+      "招魂"
+    ]
+  }
+}

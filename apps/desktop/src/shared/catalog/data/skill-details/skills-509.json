@@ -1,0 +1,139 @@
+[
+  {
+    "heroId": "607",
+    "awakened": false,
+    "id": "6072",
+    "name": "未熄羽",
+    "type": "主动",
+    "icon": "/assets/skills/reference-d09747b6a1094bef20c415662fcea65d7ca329f51feb38db46f2a7190080c72b.webp",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:20:1",
+          "buff:6071:1",
+          "tips:6071:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:20:1",
+          "buff:6071:1",
+          "tips:6071:1"
+        ],
+        "upgrade": "受到非传导攻击时，对攻击来源附加1层淬火"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:20:1",
+          "buff:6071:1",
+          "tips:6071:1"
+        ],
+        "upgrade": "每次攻击，对敌方附加1层淬火"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:20:1",
+          "buff:6071:1",
+          "tips:6071:1",
+          "buff:6072:1"
+        ],
+        "upgrade": "相较自身最大生命每下降25%，使其他非召唤物友方获得百羽凤凰火初始攻击80%的羽茧，持续2回合"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "tips:20:1",
+          "buff:6071:1",
+          "tips:6071:1",
+          "buff:6072:1"
+        ],
+        "upgrade": "至多可进入3次余烬姿态"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "buff:6071:1": {
+        "description": "上限10层。携带者回合开始时，消耗1层，造成等量于当前层数×百羽凤凰火初始攻击40%的伤害；达到上限时，消耗3层，对携带者造成等量于百羽凤凰火初始攻击800%伤害（淬火造成的伤害不触发自身御魂效果），并使其余敌方目标淬火层数+1（百羽凤凰火回合开始前限6次）。",
+        "name": "淬火",
+        "references": []
+      },
+      "tips:6071:1": {
+        "description": "至多进入1次，场上只存在余烬时视为战斗失败。期间额外提升自身100点速度，免疫伤害、减益、控制效果和放逐。到达行动条终点后复苏，获得2点鬼火并对敌方全体附加2层《淬火》（若无法进入余烬或仅剩自身时则攻击不再失去生命）。",
+        "name": "余烬",
+        "references": []
+      },
+      "buff:6072:1": {
+        "description": "上限4层。护盾，能够吸收一定量伤害，不可驱散。",
+        "name": "羽茧",
+        "references": []
+      }
+    },
+    "baseDescription": "一羽凡心，薪泽万灵。唯一效果。\n无法被治疗或恢复生命。受到致命伤害时，对敌方全体附加2层淬火，然后进入余烬姿态。\n【施放】失去25%最大生命值。"
+  },
+  {
+    "heroId": "607",
+    "awakened": false,
+    "id": "6073",
+    "name": "百羽衔火",
+    "type": "主动",
+    "icon": "/assets/skills/reference-12147e0463e79518d6c2e7baf9124f7f9a2484580a752ced1b364d7f4f5450e9.webp",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [],
+        "upgrade": "对敌方全体伤害提升至60%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [],
+        "upgrade": "对敌方全体伤害提升至70%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [],
+        "upgrade": "对敌方全体伤害提升至80%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [],
+        "upgrade": "造成伤害不触发敌方御魂"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "一唳起，百鸟落。攻击选中目标造成攻击160%伤害，再攻击敌方全体2次每次造成攻击50%伤害，然后失去50%最大生命值（可致进入余烬姿态）。"
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "heroId": "311",
+    "awakened": false,
+    "id": "3113",
+    "name": "禁断之面",
+    "type": "主动",
+    "icon": "/assets/skills/game-7f33062c80020ab92b0618c24d71b885ef6349a561b320d65fa6aea4a94b5977.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3113:1",
+          "buff:3114:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3113:1",
+          "buff:3114:1",
+          "tips:5:1"
+        ],
+        "upgrade": "恶面间接伤害增至140%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3113:1",
+          "buff:3114:1",
+          "tips:5:1"
+        ],
+        "upgrade": "善面增加行动条增至25%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:3113:1",
+          "buff:3114:1",
+          "tips:5:1"
+        ],
+        "upgrade": "恶面间接伤害增至150%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:3113:1",
+          "buff:3114:1",
+          "tips:5:1"
+        ],
+        "upgrade": "善面增加行动条增至30%"
+      }
+    ],
+    "effects": {
+      "buff:3113:1": {
+        "description": "面灵气的红色面具，由『禁断之面』所产生，附加于友方，不可叠加。",
+        "name": "善面",
+        "references": []
+      },
+      "buff:3114:1": {
+        "description": "面灵气的黑色面具，由『禁断之面』所产生，附加于敌方，可以叠加。",
+        "name": "恶面",
+        "references": []
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "召回所有7个面具，使拥有善面的友方增加20%行动条，对带有恶面的敌方造成攻击130%间接伤害（每层恶面额外提升10%）。然后释放7个面具，优先使其他友方获得善面，剩余的为敌方附加恶面（没有恶面优先，再是生命比例较低优先）。\n面灵气无法获得善面。"
+  },
+  {
+    "heroId": "311",
+    "awakened": true,
+    "id": "3111",
+    "name": "注灵",
+    "type": "普攻",
+    "icon": "/assets/skills/game-679fc41b7361a9e7cc473ec22414e90cda7078db4eab5580e3ec8a251c216588.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3111:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3111:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3111:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3111:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3111:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害增至125%"
+      }
+    ],
+    "effects": {
+      "buff:3111:1": {
+        "description": "面灵气的白色面具，回合开始前造成间接伤害。",
+        "name": "无面",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "为敌方目标附加无面，造成攻击100%间接伤害，持续1回合。"
+  }
+]

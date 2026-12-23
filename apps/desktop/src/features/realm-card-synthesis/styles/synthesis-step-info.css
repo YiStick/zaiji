@@ -1,0 +1,111 @@
+/* 单步合成目的、预期结果徽章及底部勾选/方案核对栏样式。 */
+@layer features {
+  .synthesis-step-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--z-space-2) var(--z-space-4);
+    padding: var(--z-space-2) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .synthesis-step-info-block {
+    display: grid;
+    align-content: start;
+    gap: var(--z-space-1);
+    min-width: 0;
+  }
+
+  .synthesis-step-info-label {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+
+  .synthesis-step-info-text {
+    margin: 0;
+    color: var(--z-text-1);
+    overflow-wrap: anywhere;
+  }
+
+  .synthesis-step-info-note {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
+    overflow-wrap: anywhere;
+  }
+
+  .synthesis-step-hits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-1) var(--z-space-2);
+  }
+
+  .synthesis-step-hit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-1);
+    padding: 1px var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+
+  .synthesis-step-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--z-space-2) var(--z-space-4);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+
+  .synthesis-step-match {
+    max-inline-size: 24rem;
+    overflow-wrap: anywhere;
+  }
+
+  .synthesis-step-foot .rc-slot-options {
+    margin-top: 0;
+  }
+
+  .synthesis-step-info.synthesis-step-info--inline {
+    grid-template-columns: minmax(170px, 1fr) minmax(230px, 1.25fr);
+    gap: var(--z-space-2);
+    padding: 0;
+    background: transparent;
+    min-width: 0;
+  }
+
+  .synthesis-step-info--inline .synthesis-step-info-block {
+    padding: var(--z-space-2) var(--z-space-3);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+
+  @container page (max-width: 899px) {
+    .synthesis-step-info.synthesis-step-info--inline {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    }
+  }
+
+  @container page (max-width: 680px) {
+    .synthesis-step-info {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @container page (max-width: 639px) {
+    .synthesis-step-info.synthesis-step-info--inline {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Windows x64 读取组件静态链接 VC 运行库，安装副本及游戏内 DLL 不依赖额外的 VCRUNTIME140.dll。
+[target.x86_64-pc-windows-msvc]
+# rustflags 只作用于此目标；客户端打包脚本从其他工作目录调用 Cargo 时显式传入本文件。
+rustflags = ["-C", "target-feature=+crt-static"]

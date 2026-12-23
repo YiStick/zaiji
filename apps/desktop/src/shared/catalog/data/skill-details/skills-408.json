@@ -1,0 +1,179 @@
+[
+  {
+    "heroId": "553",
+    "awakened": true,
+    "id": "5531",
+    "name": "火拳",
+    "type": "普攻",
+    "icon": "/assets/skills/game-9861b82a7c59652ae763ab39c7b2cd44df62e74b4f20f1084495486dd0fb1350.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:5536:1",
+          "skill:5534:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:5536:1",
+          "skill:5534:1"
+        ],
+        "upgrade": "伤害增加至42%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:5536:1",
+          "skill:5534:1"
+        ],
+        "upgrade": "伤害增加至44%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:5536:1",
+          "skill:5534:1"
+        ],
+        "upgrade": "伤害增加至46%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:5536:1",
+          "skill:5534:1"
+        ],
+        "upgrade": "伤害增加至50%"
+      }
+    ],
+    "effects": {
+      "buff:5536:1": {
+        "description": "闻人翊悬释放自身的火行之力，所有技能大幅增强，造成伤害时，额外附加灼烧。",
+        "name": "昭神形态",
+        "references": []
+      },
+      "official-skill:0:5534": {
+        "name": "焰缚",
+        "description": "捆绑住敌方并飞踢向目标，造成攻击130%伤害。",
+        "upgrades": {
+          "2": "伤害增加至135%",
+          "3": "伤害增加至140%",
+          "4": "伤害增加至145%",
+          "5": "伤害增加至150%"
+        }
+      }
+    },
+    "baseDescription": "向前冲刺并连续出拳2次，每次造成攻击40%伤害。进入昭神形态后替换为技能『焰缚』，等级随『火拳』提升。"
+  },
+  {
+    "heroId": "553",
+    "awakened": true,
+    "id": "5532",
+    "name": "火浣重重",
+    "type": "被动",
+    "icon": "/assets/skills/guidemyoji-48d372ce51337232ad481b6942a99295bad245c96fff0f30b2863e8cebc2dcc7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:5532:1",
+          "tips:1:1",
+          "tips:3:1",
+          "tips:20:1",
+          "buff:5536:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:5532:1",
+          "tips:1:1",
+          "tips:3:1",
+          "tips:20:1",
+          "buff:5536:1"
+        ],
+        "upgrade": "火浣攻击与防御提升变为3%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:5532:1",
+          "tips:1:1",
+          "tips:3:1",
+          "tips:20:1",
+          "buff:5536:1"
+        ],
+        "upgrade": "火浣攻击与防御提升变为4%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:5532:1",
+          "tips:1:1",
+          "tips:3:1",
+          "tips:20:1",
+          "buff:5536:1"
+        ],
+        "upgrade": "受到伤害时，获得1层火浣"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:5532:1",
+          "tips:1:1",
+          "tips:3:1",
+          "tips:20:1",
+          "buff:5536:1",
+          "tips:11:1"
+        ],
+        "upgrade": "唯一效果。受到致命伤害时，免疫此次伤害并获得火浣至25层"
+      }
+    ],
+    "effects": {
+      "buff:5532:1": {
+        "description": "提升自身2%的攻击与防御，上限25层。",
+        "name": "火浣",
+        "references": []
+      },
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      },
+      "buff:5536:1": {
+        "description": "闻人翊悬释放自身的火行之力，所有技能大幅增强，造成伤害时，额外附加灼烧。",
+        "name": "昭神形态",
+        "references": []
+      },
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      }
+    },
+    "baseDescription": "造成伤害时，获得1层火浣以提升力量，上限25层。每获得5层火浣，自身增加20%行动条。\n若火浣层数达到满层，立即解除自身所有控制效果，恢复80%生命值，增加100%行动条并进入昭神形态。"
+  }
+]

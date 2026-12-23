@@ -1,0 +1,11 @@
+# 构建产物、运行快照与 Python 离线测试缓存不属于项目维护源码。
+/target/
+/target-v*/
+/result-*.json
+/location-*.json
+/location-*.lock
+/scopes-*.json
+/skill-probe-*.json
+/launch-*.txt
+/mock-result.txt
+__pycache__/

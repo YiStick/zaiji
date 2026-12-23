@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "588",
+    "awakened": true,
+    "id": "5882",
+    "name": "魔力追踪",
+    "type": "被动",
+    "icon": "/assets/skills/guidemyoji-910f38f741b184508632e6829cbaa5bd26f0c2c7533eda819c7eeafa7637798d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5882:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5882:1"
+        ],
+        "upgrade": "概率提升至100%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5882:1"
+        ],
+        "upgrade": "其他友方回合内施放妖术时，获得1张道符（每回合至多获得1张）"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5882:1"
+        ],
+        "upgrade": "战斗开始后，每获得1张道符，获得15%行动条  "
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:5882:1"
+        ],
+        "upgrade": "先机：获得1张道符"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5882:1": {
+        "description": "每张使「雷帝招来」的鬼火消耗降低1点和使自身受到的伤害降低15%，上限3张。",
+        "name": "道符",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。回合结束后，有70%概率获得1张道符。消耗道符时，每张恢复攻击65%的生命。"
+  },
+  {
+    "heroId": "588",
+    "awakened": true,
+    "id": "5883",
+    "name": "雷帝招来",
+    "type": "主动",
+    "icon": "/assets/skills/guidemyoji-8cf8782ad1d7ef011d78d5b0f8f91e6a7d576b4b355c214c41efd444fa138035.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:5882:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:5882:1"
+        ],
+        "upgrade": "伤害增加至302%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:5882:1"
+        ],
+        "upgrade": "每消耗1张道符，伤害系数提升40%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:5882:1"
+        ],
+        "upgrade": "伤害增加至315%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:5882:1"
+        ],
+        "upgrade": "「雷帝招来」每使敌方生命上限降低1%，敌方造成的非暴击伤害降低1%"
+      }
+    ],
+    "effects": {
+      "buff:5882:1": {
+        "description": "每张使「雷帝招来」的鬼火消耗降低1点和使自身受到的伤害降低15%，上限3张。",
+        "name": "道符",
+        "references": []
+      }
+    },
+    "baseDescription": "消耗所有道符，每张降低敌方目标11%的初始生命上限（每张至多不超过初始攻击的235%，对怪物无效），持续5回合，最后对敌方造成攻击289%的伤害。"
+  },
+  {
+    "heroId": "590",
+    "awakened": true,
+    "id": "5901",
+    "name": "毛呼毛呼",
+    "type": "普攻",
+    "icon": "/assets/skills/game-3f7660ae3330ed1f1aa855e3a06614fe6f0fe8ff8c78fda1b8fd658ebebc13c3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "丢出毛球，攻击敌方目标，造成攻击100%伤害。"
+  }
+]

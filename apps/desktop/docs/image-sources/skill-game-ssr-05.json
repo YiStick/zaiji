@@ -1,0 +1,172 @@
+[
+  {
+    "skillId": "5923",
+    "hero": "平将门",
+    "skillName": "骄阳长明",
+    "screenshot": "ssr平将门.png",
+    "indexHash": "d09d46e6a12682a728ef22d2b7bcba86",
+    "package": "icon2.wpk",
+    "sha256": "57300414bcf398cdab6784ea88d849a8708c35cc1f0377781f302816b5bc84ab",
+    "local": "/assets/skills/game-57300414bcf398cdab6784ea88d849a8708c35cc1f0377781f302816b5bc84ab.png"
+  },
+  {
+    "skillId": "2881",
+    "hero": "彼岸花",
+    "skillName": "死亡之花",
+    "screenshot": "ssr彼岸花.png",
+    "indexHash": "2b37f160aa4bb9df82dc79dc3d9ca076",
+    "package": "icon2.wpk",
+    "sha256": "73767a6a6616e8338829da07eed507fa21e192e914ebb2aed524de1906e41396",
+    "local": "/assets/skills/game-73767a6a6616e8338829da07eed507fa21e192e914ebb2aed524de1906e41396.png"
+  },
+  {
+    "skillId": "2882",
+    "hero": "彼岸花",
+    "skillName": "赤团华",
+    "screenshot": "ssr彼岸花.png",
+    "indexHash": "4c14ef9cac5acbe9013ba72d33cf167a",
+    "package": "icon2.wpk",
+    "sha256": "c6b264194e2566b9c86abb333ecfd7a2edd5ceaf24e26009f5dc9d8147b55932",
+    "local": "/assets/skills/game-c6b264194e2566b9c86abb333ecfd7a2edd5ceaf24e26009f5dc9d8147b55932.png"
+  },
+  {
+    "skillId": "2883",
+    "hero": "彼岸花",
+    "skillName": "血之花海",
+    "screenshot": "ssr彼岸花.png",
+    "indexHash": "4035fcae1bf38173367f71e224a3d5b3",
+    "package": "icon2.wpk",
+    "sha256": "18ba9c5ab44a9c96d6c53d9b9d24cd44e711cad9fddeb6bf5bd8c2afc78d5231",
+    "local": "/assets/skills/game-18ba9c5ab44a9c96d6c53d9b9d24cd44e711cad9fddeb6bf5bd8c2afc78d5231.png"
+  },
+  {
+    "skillId": "3041",
+    "hero": "御馔津",
+    "skillName": "一矢",
+    "screenshot": "ssr御馔津.png",
+    "indexHash": "7c093cc4d876ff815d701adc2a85deb1",
+    "package": "icon2.wpk",
+    "sha256": "0abdc23a265bfa6231a562686a3d7192b68de731009cc7af799d28cf70fb29c5",
+    "local": "/assets/skills/game-0abdc23a265bfa6231a562686a3d7192b68de731009cc7af799d28cf70fb29c5.png"
+  },
+  {
+    "skillId": "3042",
+    "hero": "御馔津",
+    "skillName": "狐狩界",
+    "screenshot": "ssr御馔津.png",
+    "indexHash": "9b162276a13dbffe090a558a42b1fb25",
+    "package": "icon2.wpk",
+    "sha256": "0ad95bd4cfb36682ca4be3a6b6170842628592bb9a7b5bcc4a39a4e77971d580",
+    "local": "/assets/skills/game-0ad95bd4cfb36682ca4be3a6b6170842628592bb9a7b5bcc4a39a4e77971d580.png"
+  },
+  {
+    "skillId": "3043",
+    "hero": "御馔津",
+    "skillName": "燃爆·破魔箭",
+    "screenshot": "ssr御馔津.png",
+    "indexHash": "18af127a06a4873e8658b4a2f9f2eaab",
+    "package": "icon2.wpk",
+    "sha256": "02c5c8bb120f3e1770d2b7f1b24b485eeb4d9eddb999f62446d5ecd934111af1",
+    "local": "/assets/skills/game-02c5c8bb120f3e1770d2b7f1b24b485eeb4d9eddb999f62446d5ecd934111af1.png"
+  },
+  {
+    "skillId": "6011",
+    "hero": "思金神",
+    "skillName": "焰途",
+    "screenshot": "ssr思金神.png",
+    "indexHash": "7f3e8e8bed2ca574f0a0f4586cd6b31e",
+    "package": "icon2.wpk",
+    "sha256": "93f4f3295616c226b082915869ab134bf082d837bcb6406dd9475eb32c9ea7f6",
+    "local": "/assets/skills/game-93f4f3295616c226b082915869ab134bf082d837bcb6406dd9475eb32c9ea7f6.png"
+  },
+  {
+    "skillId": "6012",
+    "hero": "思金神",
+    "skillName": "警醒",
+    "screenshot": "ssr思金神.png",
+    "indexHash": "8dbd5c4dd55958fa78e2c25ed38892ad",
+    "package": "icon2.wpk",
+    "sha256": "e0c405eadc9285929bdc19277cd2703394ae7ddf73516542db141c32932bfeb4",
+    "local": "/assets/skills/game-e0c405eadc9285929bdc19277cd2703394ae7ddf73516542db141c32932bfeb4.png"
+  },
+  {
+    "skillId": "6013",
+    "hero": "思金神",
+    "skillName": "智火长明",
+    "screenshot": "ssr思金神.png",
+    "indexHash": "78de06fb36f62d0e18bec4372dbd1c81",
+    "package": "icon2.wpk",
+    "sha256": "a36448174b65004ce503fb36e596faeee9a191b589bd1e58b9b9e235fd295f80",
+    "local": "/assets/skills/game-a36448174b65004ce503fb36e596faeee9a191b589bd1e58b9b9e235fd295f80.png"
+  },
+  {
+    "skillId": "3941",
+    "hero": "月读",
+    "skillName": "空亡",
+    "screenshot": "ssr月读.png",
+    "indexHash": "119e4630262595472e09601c0c47038e",
+    "package": "icon2.wpk",
+    "sha256": "a2fdd5131cf85559b40143ad2896e5d9e201a387925451d0abb5a90a3b1d03f3",
+    "local": "/assets/skills/game-a2fdd5131cf85559b40143ad2896e5d9e201a387925451d0abb5a90a3b1d03f3.png"
+  },
+  {
+    "skillId": "3942",
+    "hero": "月读",
+    "skillName": "虚诞月落",
+    "screenshot": "ssr月读.png",
+    "indexHash": "1d14014725607b1a2fe292ac792cf054",
+    "package": "icon2.wpk",
+    "sha256": "882ee889f4bf85952a0c78c998ba7c4d0be2c538a69d2847b185eefd7e402273",
+    "local": "/assets/skills/game-882ee889f4bf85952a0c78c998ba7c4d0be2c538a69d2847b185eefd7e402273.png"
+  },
+  {
+    "skillId": "3943",
+    "hero": "月读",
+    "skillName": "月烬天极",
+    "screenshot": "ssr月读.png",
+    "indexHash": "16d76c7128ce17f70517b295960a422f",
+    "package": "icon2.wpk",
+    "sha256": "2fdeb4e89b28a5db3408a13644fc9a98631f0531723f69eed8fcd065c088ee37",
+    "local": "/assets/skills/game-2fdeb4e89b28a5db3408a13644fc9a98631f0531723f69eed8fcd065c088ee37.png"
+  },
+  {
+    "skillId": "5811",
+    "hero": "歌留多",
+    "skillName": "青短",
+    "screenshot": "ssr歌留多.png",
+    "indexHash": "2d550175a008e08a923f6fcb91cd571b",
+    "package": "icon2.wpk",
+    "sha256": "02eeafe077bd6f058e45f8c8f9b8b2a9eec17b6a8d2c0e4085dae8306ea31311",
+    "local": "/assets/skills/game-02eeafe077bd6f058e45f8c8f9b8b2a9eec17b6a8d2c0e4085dae8306ea31311.png"
+  },
+  {
+    "skillId": "5812",
+    "hero": "歌留多",
+    "skillName": "猪鹿蝶",
+    "screenshot": "ssr歌留多.png",
+    "indexHash": "294e332119fcd2356cbbe0687262edfd",
+    "package": "icon2.wpk",
+    "sha256": "169be8e6d4e7848e1faa1c0e7e6a41419fdc8f6c3091f8fcc99ac0de8987e796",
+    "local": "/assets/skills/game-169be8e6d4e7848e1faa1c0e7e6a41419fdc8f6c3091f8fcc99ac0de8987e796.png"
+  },
+  {
+    "skillId": "5813",
+    "hero": "歌留多",
+    "skillName": "五光斩",
+    "screenshot": "ssr歌留多.png",
+    "indexHash": "aca66867395c001c20643c97a432b80a",
+    "package": "icon2.wpk",
+    "sha256": "9b07306af681de6dd87dd50f70756e98d48467e566d8bce14353a50b6f98f85d",
+    "local": "/assets/skills/game-9b07306af681de6dd87dd50f70756e98d48467e566d8bce14353a50b6f98f85d.png"
+  },
+  {
+    "skillId": "6031",
+    "hero": "毗沙门天",
+    "skillName": "震拳",
+    "screenshot": "ssr毗沙门天.png",
+    "indexHash": "6786cfe948f847661c4954fd00b12ea7",
+    "package": "icon2.wpk",
+    "sha256": "08e815f6b910c5225ad02996205281aadf008b0e672c26633f977212946c127e",
+    "local": "/assets/skills/game-08e815f6b910c5225ad02996205281aadf008b0e672c26633f977212946c127e.png"
+  }
+]

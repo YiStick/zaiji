@@ -1,0 +1,136 @@
+[
+  {
+    "heroId": "397",
+    "awakened": false,
+    "id": "3973",
+    "name": "银白之魂",
+    "type": "主动",
+    "icon": "/assets/skills/game-24aa32d50f1a9c99616bdc7a820169f3f34eacd1124416c4d6eb97c4fa172875.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:111:1",
+          "tips:100:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:111:1",
+          "tips:100:1"
+        ],
+        "upgrade": "伤害提升至67%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:111:1",
+          "tips:100:1"
+        ],
+        "upgrade": "基础概率增加至15%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:111:1",
+          "tips:100:1"
+        ],
+        "upgrade": "伤害提升至72%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:111:1",
+          "tips:100:1"
+        ],
+        "upgrade": "基础概率增加至18%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:111:1": {
+        "description": "视为嘲讽，但无法被驱散。被挑衅的敌方在行动时，强制使用普攻攻击挑衅的来源目标。",
+        "name": "挑衅",
+        "references": []
+      },
+      "tips:100:1": {
+        "description": "被嘲讽的敌方在行动时，强制使用普攻攻击嘲讽的来源目标。",
+        "name": "嘲讽",
+        "references": []
+      }
+    },
+    "baseDescription": "坚韧的剑气袭来，攻击敌方全体3次，每次造成攻击62%伤害，并有12%基础概率对选择的目标施加挑衅，其余目标施加嘲讽，持续1个回合。"
+  },
+  {
+    "heroId": "397",
+    "awakened": true,
+    "id": "3971",
+    "name": "洞爷湖斩击",
+    "type": "普攻",
+    "icon": "/assets/skills/game-21b437130155b10b10a34ac2f77b2107028ff1cbc75efe332de631f56d0029d9.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:100:1"
+        ],
+        "upgrade": "伤害提升至125%，有20%基础概率对敌方施加嘲讽，持续1个回合"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:100:1": {
+        "description": "被嘲讽的敌方在行动时，强制使用普攻攻击嘲讽的来源目标。",
+        "name": "嘲讽",
+        "references": []
+      }
+    },
+    "baseDescription": "用洞爷湖近身攻击敌人，对敌方造成攻击100%伤害。"
+  }
+]

@@ -1,0 +1,76 @@
+/* 桌崽四档渲染精度分段切换控件样式：仅使用主题语义令牌，兼容三套主题与窄屏折行。 */
+@layer features {
+  .pet-precision-control {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-height: var(--control-compact-min-height);
+    padding: 2px var(--z-space-2) 2px var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: 999px;
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+  }
+
+  .pet-precision-label {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    white-space: nowrap;
+  }
+
+  .pet-precision-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--z-bg-surface) 60%, var(--z-bg-hover));
+  }
+
+  button[type='button'].pet-precision-option {
+    min-width: 28px;
+    min-height: 26px;
+    padding: 0 var(--z-space-2);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  button[type='button'].pet-precision-option:hover:not(:disabled):not(.is-active) {
+    background: var(--z-bg-hover);
+    color: var(--z-brand-primary);
+  }
+
+  button[type='button'].pet-precision-option.is-active {
+    border-color: var(--z-brand-btn-bg);
+    background: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+    font-weight: 600;
+  }
+
+  button[type='button'].pet-precision-option:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+
+  button[type='button'].pet-precision-option:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button[type='button'].pet-precision-option {
+      transition: none;
+    }
+  }
+}

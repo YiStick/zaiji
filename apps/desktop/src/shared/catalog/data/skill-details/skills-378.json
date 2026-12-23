@@ -1,0 +1,180 @@
+[
+  {
+    "heroId": "395",
+    "awakened": true,
+    "id": "3952",
+    "name": "绮罗舞",
+    "type": "被动",
+    "icon": "/assets/skills/game-827e579b09bf7cb121c681f357a8da14d696b6c9257a1760c6892035c35e9885.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3952:1",
+          "tips:27:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3952:1",
+          "tips:27:1"
+        ],
+        "upgrade": "每层照君额外提升3点速度"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3952:1",
+          "tips:27:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：使鬼火行动条额外推进4格"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3952:1",
+          "tips:27:1",
+          "tips:7:1"
+        ],
+        "upgrade": "每层照君提升的攻击增至10%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:3952:1",
+          "tips:27:1",
+          "tips:7:1",
+          "buff:3956:1"
+        ],
+        "upgrade": "友方回合开始时若鬼火数不足3点，则立刻消耗1层流光推进1格鬼火行动条（流光不足时无法触发）"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:3952:1": {
+        "description": "上限10层，每层提升5%攻击。",
+        "name": "照君",
+        "references": []
+      },
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      },
+      "buff:3956:1": {
+        "description": "上限3层，每层提升自身10%效果抵抗。",
+        "name": "流光",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。一舞月下谢幕。自身回合结束后额外推进3格鬼火行动条并使全体友方获得2层照君；当友方鬼火溢出时若自身处于可行动状态，则鼓舞全体友方，每溢出1点鬼火使全体友方获得1层照君（当自身照君层数到达上限时不再触发）。"
+  },
+  {
+    "heroId": "395",
+    "awakened": true,
+    "id": "3953",
+    "name": "飞彩凝辉",
+    "type": "主动",
+    "icon": "/assets/skills/game-6f8f16b7ef9ff1f053dfc3b7333f4772f1b77d11bc59798f5fa542f7de2fe1b3.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:3953:1",
+          "buff:3956:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:3953:1",
+          "buff:3956:1",
+          "tips:3:1"
+        ],
+        "upgrade": "若集落光未被消耗，其持续时间结束时额外驱散目标1个减益或控制效果"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:3953:1",
+          "buff:3956:1",
+          "tips:3:1",
+          "buff:3954:1"
+        ],
+        "upgrade": "失彩持续时间增至2回合"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "buff:3953:1",
+          "buff:3956:1",
+          "tips:3:1"
+        ],
+        "upgrade": "技能消耗鬼火减少1点"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "buff:3953:1",
+          "buff:3956:1",
+          "tips:3:1"
+        ],
+        "upgrade": "若集落光未被消耗，其持续时间结束时额外提升目标30%攻击与30点速度，持续2回合"
+      }
+    ],
+    "effects": {
+      "buff:3953:1": {
+        "description": "友方鬼火被扣除时将使鬼火行动条推进等同于鬼火扣除的格数并消耗此印记，同时对敌方行动条最前端的目标施加失彩，持续1回合。触发后减少1层流光，当流光不足1层时无法触发。",
+        "name": "集落光",
+        "references": [
+          "buff:3954:1",
+          "buff:3956:1"
+        ]
+      },
+      "buff:3956:1": {
+        "description": "上限3层，每层提升自身10%效果抵抗。",
+        "name": "流光",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "buff:3954:1": {
+        "description": "回合结束后无法推进鬼火行动条。",
+        "name": "失彩",
+        "references": []
+      }
+    },
+    "baseDescription": "衣袂飘飖焕明光，使全体非召唤物友方获得集落光，维持1回合；战斗开始时和自身回合结束后获得3层流光。"
+  }
+]

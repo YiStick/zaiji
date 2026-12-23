@@ -1,0 +1,122 @@
+[
+  {
+    "heroId": "563",
+    "awakened": true,
+    "id": "5633",
+    "name": "音之舞曲",
+    "type": "主动",
+    "icon": "/assets/skills/game-ebeeed3199905c120ac551a018918f183277a23fa8e93d9b32caecefc0f5c0b2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:56331:1",
+          "skill:56332:1",
+          "skill:56333:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:56331:1",
+          "skill:56332:1",
+          "skill:56333:1"
+        ],
+        "upgrade": "「音之舞曲·序幕」提升攻击系数增加至39%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:56331:1",
+          "skill:56332:1",
+          "skill:56333:1"
+        ],
+        "upgrade": "「音之舞曲·中幕」额外提升友方全体39点速度，维持1回合"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:56331:1",
+          "skill:56332:1",
+          "skill:56333:1"
+        ],
+        "upgrade": "「音之舞曲·盛幕」获得鬼火数提升至8点"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:56331:1",
+          "skill:56332:1",
+          "skill:56333:1"
+        ],
+        "upgrade": "施放时优先消耗节奏代替等量鬼火"
+      }
+    ],
+    "effects": {
+      "official-skill:0:56331": {
+        "name": "音之舞曲·序幕",
+        "description": "使全体友方提升初始攻击的30%攻击力，维持2回合。",
+        "upgrades": {}
+      },
+      "official-skill:1:56332": {
+        "name": "音之舞曲·中幕",
+        "description": "提升全体友方25%行动条。",
+        "upgrades": {}
+      },
+      "official-skill:2:56333": {
+        "name": "音之舞曲·盛幕",
+        "description": "获得5点鬼火。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "切换音律，可选择「音之舞曲·序幕」、「音之舞曲·中幕」和「音之舞曲·盛幕」之一施放。"
+  },
+  {
+    "heroId": "564",
+    "awakened": true,
+    "id": "5641",
+    "name": "音符纷飞",
+    "type": "普攻",
+    "icon": "/assets/skills/game-5ef87dff60076381034836e35fdd84851f6e66125a60c9ac5f0c21f889d7c66b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至53%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至56%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至59%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害提升至62%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "音符纷飞，攻击敌方目标2次，每次造成攻击50%的伤害。"
+  }
+]

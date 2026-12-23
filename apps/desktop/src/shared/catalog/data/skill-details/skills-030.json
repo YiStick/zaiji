@@ -1,0 +1,170 @@
+[
+  {
+    "heroId": "216",
+    "awakened": true,
+    "id": "2162",
+    "name": "迷魂蛊",
+    "type": "被动",
+    "icon": "/assets/skills/capture-c650539baa329891e5d6b3d08282e9fac40f1238c076686196bf8e8884fa8dcb.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2163:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2163:1"
+        ],
+        "upgrade": "继承生命值增至25%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2163:1"
+        ],
+        "upgrade": "继承攻击增至40%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2163:1"
+        ],
+        "upgrade": "继承生命值增至30%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:2163:1"
+        ],
+        "upgrade": "继承攻击增至50%"
+      }
+    ],
+    "effects": {
+      "buff:2163:1": {
+        "description": "驱动蛊虫，可与巫蛊师其他技能产生额外效果。",
+        "name": "蛊蚀",
+        "references": []
+      }
+    },
+    "baseDescription": "带有蛊蚀的敌方阵亡时，成为受控制的傀儡一同作战。\n傀儡继承巫蛊师20%生命值，30%攻击。"
+  },
+  {
+    "heroId": "216",
+    "awakened": true,
+    "id": "2163",
+    "name": "魔蛊毒爆",
+    "type": "主动",
+    "icon": "/assets/skills/capture-6922a14907eabde35bb368fbd85794fa0c67d1b31adeb897f45cfb8c01eff68d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "buff:2163:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "buff:2163:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 3,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "buff:2163:1"
+        ],
+        "upgrade": "伤害增加至120%"
+      },
+      {
+        "level": 4,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "buff:2163:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:2:1",
+          "buff:2163:1"
+        ],
+        "upgrade": "伤害增加至131%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2163:1": {
+        "description": "驱动蛊虫，可与巫蛊师其他技能产生额外效果。",
+        "name": "蛊蚀",
+        "references": []
+      }
+    },
+    "baseDescription": "扔蛊攻击敌方全体，造成攻击109%伤害并有40%基础概率附加蛊蚀，持续3回合。"
+  },
+  {
+    "heroId": "217",
+    "awakened": true,
+    "id": "2171",
+    "name": "风袭",
+    "type": "普攻",
+    "icon": "/assets/skills/game-04638083095871310aa0ba30c3669d9765de3e31728b33520efe142726e6249a.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "聚风形成旋转风刃攻击敌方目标，造成攻击100%伤害。"
+  }
+]

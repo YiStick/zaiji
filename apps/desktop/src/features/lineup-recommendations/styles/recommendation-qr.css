@@ -1,0 +1,95 @@
+/* 阵容推荐「配置详情」官方 #TA# 二维码展示与下载区样式，三主题复用语义变量。 */
+@layer features {
+  .recommendation-qr-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-4);
+    padding: var(--z-space-4);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+  }
+
+  .recommendation-qr-frame {
+    flex: none;
+    padding: var(--z-space-2);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    line-height: 0;
+  }
+
+  .recommendation-qr-canvas {
+    display: block;
+    width: 156px;
+    height: 156px;
+  }
+
+  .recommendation-qr-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .recommendation-qr-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .recommendation-qr-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--z-space-2);
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--z-brand-primary) 45%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-bg-recessed) 80%, var(--z-bg-surface));
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    line-height: var(--leading-meta);
+  }
+
+  .recommendation-qr-badge.is-builtin {
+    border-color: color-mix(in srgb, var(--proficiency-intermediate) 50%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-brand-soft-bg) 80%, var(--z-bg-surface));
+    color: var(--proficiency-intermediate);
+  }
+
+  .recommendation-qr-note {
+    margin: 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .recommendation-qr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--z-space-2);
+  }
+
+  .recommendation-qr-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-3);
+    padding: var(--z-space-3) var(--z-space-4);
+    border: 1px dashed var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: color-mix(in srgb, var(--z-brand-soft-bg) 45%, var(--z-bg-surface));
+  }
+
+  .recommendation-qr-empty p {
+    margin: 0;
+    flex: 1 1 240px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+}

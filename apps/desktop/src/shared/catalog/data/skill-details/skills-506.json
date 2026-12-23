@@ -1,0 +1,145 @@
+[
+  {
+    "heroId": "605",
+    "awakened": true,
+    "id": "6052",
+    "name": "我心共鸣",
+    "type": "被动",
+    "icon": "/assets/skills/wiki-3ac283eedcf0835ca9ca90ebc532dcfeba40751c03eec2e6a62cd6bf10eb0e6d.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6051:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6051:1"
+        ],
+        "upgrade": "共鸣恢复生命值提升至10%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6051:1"
+        ],
+        "upgrade": "共鸣恢复生命值提升至12%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6051:1"
+        ],
+        "upgrade": "共鸣恢复生命值提升至15%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:11:1",
+          "buff:6051:1"
+        ],
+        "upgrade": "全体友方提升30%暴击伤害"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:6051:1": {
+        "description": "上限5层。任意非召唤物友方受到超过最大生命10%的伤害时，失去1层，为其恢复洛天依生命上限8%的生命（每个友方每回合至多受到1次共鸣）。",
+        "name": "共鸣",
+        "references": [
+          "tips:20:1"
+        ]
+      },
+      "tips:20:1": {
+        "description": "区别于治疗，不受减疗效果影响，不触发治疗相关效果，不会暴击。",
+        "name": "恢复",
+        "references": []
+      }
+    },
+    "baseDescription": "快和洛天依一起歌唱~\n唯一效果。战斗开始时，获得1点鬼火。歌声起，战斗和回合开始时，获得5层共鸣。"
+  },
+  {
+    "heroId": "605",
+    "awakened": true,
+    "id": "6053",
+    "name": "天依万象",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-f46183bcdce6452b550028ba8f228c888dbaafc27db654e882a52fd318c594a5.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:6055:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:6055:1"
+        ],
+        "upgrade": "施放时额外提升全体友方20%暴击伤害，维持1回合"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:6055:1"
+        ],
+        "upgrade": "施放时额外提升全体友方25%暴击伤害，维持1回合"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "tips:11:1",
+          "buff:6055:1"
+        ],
+        "upgrade": "施放时额外提升全体友方30%暴击伤害，维持1回合"
+      },
+      {
+        "level": 5,
+        "cost": 2,
+        "references": [
+          "tips:11:1",
+          "buff:6055:1"
+        ],
+        "upgrade": "消耗鬼火减少1点"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:6055:1": {
+        "description": "回合结束后，转移至行动条最前端的非召唤物友方，使其行动条提升25%，并恢复洛天依生命上限8%的生命值，直至洛天依回合开始时消失（回合间该效果至多触发8次）。",
+        "name": "韵转",
+        "references": []
+      }
+    },
+    "baseDescription": "天涯知音寻常见。\n唯一效果。洛天依放声歌唱，歌声不断传递。自身获得韵转，并使全体友方暴击伤害提升15%，维持1回合。"
+  }
+]

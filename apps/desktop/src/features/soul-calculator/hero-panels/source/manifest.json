@@ -1,0 +1,21 @@
+{
+  "source": "https://yys.163.com/shishen/",
+  "api": "https://g37simulator.webapp.163.com/get_hero_attr",
+  "collectedAt": "2026-11-06T03:20:50.453Z",
+  "heroes": 277,
+  "tables": 471,
+  "points": 70650,
+  "expected": 70650,
+  "complete": true,
+  "officialListSha256": "a61694274aa60d8aa0ca1c8367b4e79a9a4c3c083b6e22a795fe5392b0588abd",
+  "tuple": [
+    "attack",
+    "hp",
+    "defense",
+    "speed",
+    "crit",
+    "critDamage",
+    "effectHit",
+    "effectResist"
+  ]
+}

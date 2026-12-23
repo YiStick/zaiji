@@ -1,0 +1,178 @@
+[
+  {
+    "heroId": "308",
+    "awakened": false,
+    "id": "3083",
+    "name": "地狱之鬼",
+    "type": "主动",
+    "icon": "/assets/skills/game-6291f4a185ca100ad8e4795e45d2225c0967415fc9bd8c9cfff12ab5f39d1c8c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "依序伤害增加至47%、93%、139%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "依序伤害增加至49%、97%、146%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "依序伤害增加至51%、102%、152%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "依序伤害增加至55%、110%、165%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "挥舞狼牙棒，快速猛烈的连续攻击敌方目标3次，依序造成攻击44%、攻击88%和攻击132%伤害。"
+  },
+  {
+    "heroId": "308",
+    "awakened": true,
+    "id": "3081",
+    "name": "锤击",
+    "type": "普攻",
+    "icon": "/assets/skills/game-7b95b9df37e7553177f00b810a60c27a8cb2c2b302b39eb1d02b7e2341dd8cfa.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "依序伤害增加至32%、74%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "依序伤害增加至33%、77%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "依序伤害增加至35%、81%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "依序伤害增加至38%、88%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "挥舞手中的狼牙棒，对敌方目标攻击2次，依序造成攻击30%、攻击70%伤害。"
+  },
+  {
+    "heroId": "308",
+    "awakened": true,
+    "id": "3082",
+    "name": "掌控",
+    "type": "被动",
+    "icon": "/assets/skills/game-df1cd59f40b9039b351190f8b1e3fd7a48987325b40b8e57463eddb730faac7f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "tips:108:1",
+          "tips:27:1",
+          "tips:3:1",
+          "tips:1:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:108:1": {
+        "description": "无法被驱散，无法动作。",
+        "name": "眩晕",
+        "references": []
+      },
+      "tips:27:1": {
+        "description": "未处于控制效果、放逐、时寂之刻和幻化。",
+        "name": "可行动状态",
+        "references": []
+      },
+      "tips:3:1": {
+        "description": "冰冻、沉睡、混乱、嘲讽、沉默、禁锢、缴械、变形、眩晕、挑衅、深度冰冻、影缚、霜冻、拘魂、沉沦、冰眠以上均属于控制效果，后九者无法被驱散，霜冻无法被解除。",
+        "name": "控制效果",
+        "references": []
+      },
+      "tips:1:1": {
+        "description": "移除无法被驱散的控制效果。",
+        "name": "解除",
+        "references": []
+      }
+    },
+    "baseDescription": "攻击时，有22%基础概率使其眩晕1回合，对眩晕的敌方必定暴击。\n回合结束后，若自身处于可行动状态，则攻击带有控制效果的随机友方目标2次，每次造成攻击10%伤害，然后驱散或解除其带有的所有控制效果，并增加其30%行动条。"
+  },
+  {
+    "heroId": "308",
+    "awakened": true,
+    "id": "3083",
+    "name": "地狱之鬼",
+    "type": "主动",
+    "icon": "/assets/skills/game-6291f4a185ca100ad8e4795e45d2225c0967415fc9bd8c9cfff12ab5f39d1c8c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "依序伤害增加至47%、93%、139%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "依序伤害增加至49%、97%、146%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "依序伤害增加至51%、102%、152%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "依序伤害增加至55%、110%、165%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "挥舞狼牙棒，快速猛烈的连续攻击敌方目标3次，依序造成攻击44%、攻击88%和攻击132%伤害。"
+  }
+]

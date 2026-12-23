@@ -1,0 +1,101 @@
+[
+  {
+    "name": "book",
+    "rawIndex": 53448,
+    "frames": 135,
+    "fps": 30.0,
+    "duration": 4.466666666666667,
+    "reference": "53757",
+    "firstPoseError": 1.067660004849813e-08
+  },
+  {
+    "name": "book2",
+    "rawIndex": 53668,
+    "frames": 157,
+    "fps": 30.0,
+    "duration": 5.2,
+    "reference": "53697",
+    "firstPoseError": 5.9284381848101475e-09
+  },
+  {
+    "name": "born",
+    "rawIndex": 53803,
+    "frames": 135,
+    "fps": 30.0,
+    "duration": 4.466666666666667,
+    "reference": "53764",
+    "firstPoseError": 9.526985422780854e-09
+  },
+  {
+    "name": "idle",
+    "rawIndex": 53703,
+    "frames": 61,
+    "fps": 30.0,
+    "duration": 2.0,
+    "reference": "53792",
+    "firstPoseError": 3.707679718800705e-09
+  },
+  {
+    "name": "idle2",
+    "rawIndex": 53863,
+    "frames": 41,
+    "fps": 30.0,
+    "duration": 1.3333333333333333,
+    "reference": "53760",
+    "firstPoseError": 6.176862576978692e-09
+  },
+  {
+    "name": "pose",
+    "rawIndex": 53771,
+    "frames": 114,
+    "fps": 30.0,
+    "duration": 3.7666666666666666,
+    "reference": "53809",
+    "firstPoseError": 8.53244408460796e-09
+  },
+  {
+    "name": "touch_head",
+    "rawIndex": 3884,
+    "frames": 109,
+    "fps": 30.0,
+    "duration": 3.6,
+    "reference": "base-23160",
+    "firstPoseError": 7.434320270505168e-09
+  },
+  {
+    "name": "touch_leg",
+    "rawIndex": 690,
+    "frames": 116,
+    "fps": 30.0,
+    "duration": 3.8333333333333335,
+    "reference": "base-22823",
+    "firstPoseError": 6.854131040512357e-09
+  },
+  {
+    "name": "walk",
+    "rawIndex": 53683,
+    "frames": 51,
+    "fps": 30.0,
+    "duration": 1.6666666666666667,
+    "reference": "53656",
+    "firstPoseError": 5.199794372856559e-09
+  },
+  {
+    "name": "watch",
+    "rawIndex": 23755,
+    "frames": 49,
+    "fps": 30.0,
+    "duration": 1.6,
+    "reference": "base-426",
+    "firstPoseError": 5.249738421753136e-09
+  },
+  {
+    "name": "win",
+    "rawIndex": 10150,
+    "frames": 81,
+    "fps": 30.0,
+    "duration": 2.6666666666666665,
+    "reference": "base-3824",
+    "firstPoseError": 5.53492274235623e-09
+  }
+]

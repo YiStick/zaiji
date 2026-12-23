@@ -1,0 +1,181 @@
+{
+  "371": {
+    "name": "川猿",
+    "avatar": "/assets/shikigami/371.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "花纸散",
+      "变幻自在"
+    ]
+  },
+  "372": {
+    "name": "因幡辉夜姬",
+    "avatar": "/assets/shikigami/372.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "琉璃光",
+      "愿满夜",
+      "寂光映月"
+    ]
+  },
+  "373": {
+    "name": "夜刀神",
+    "avatar": "/assets/shikigami/373.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "赤子",
+      "夜之邀约",
+      "七夜秘仪"
+    ]
+  },
+  "375": {
+    "name": "影鳄",
+    "avatar": "/assets/shikigami/375.png",
+    "rarity": "R",
+    "referenceSkills": [
+      "影袭",
+      "影壳",
+      "幕影盖地"
+    ]
+  },
+  "376": {
+    "name": "铃彦姬",
+    "avatar": "/assets/shikigami/376.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "振铃",
+      "铃焰灼心",
+      "五山火祭"
+    ]
+  },
+  "377": {
+    "name": "梦寻山兔",
+    "avatar": "/assets/shikigami/377.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "忍兔飞踢！",
+      "梦心迷兔阵！",
+      "狩梦之乱舞！"
+    ]
+  },
+  "378": {
+    "name": "迦楼罗",
+    "avatar": "/assets/shikigami/378.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "化生戟",
+      "天衣妙翅",
+      "龙息炽羽"
+    ]
+  },
+  "379": {
+    "name": "不见岳",
+    "avatar": "/assets/shikigami/379.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "重峦",
+      "古山之神",
+      "水宿山行"
+    ]
+  },
+  "382": {
+    "name": "灵海蝶",
+    "avatar": "/assets/shikigami/382.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "波缀",
+      "灵巡",
+      "海心落"
+    ]
+  },
+  "383": {
+    "name": "神堕八岐大蛇",
+    "avatar": "/assets/shikigami/383.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "灵魂惩戒",
+      "神堕之力",
+      "审判仪式"
+    ]
+  },
+  "384": {
+    "name": "粉婆婆",
+    "avatar": "/assets/shikigami/384.png",
+    "rarity": "SR",
+    "referenceSkills": [
+      "颊之色·雪",
+      "眸之色·嫣",
+      "唇之色·赤"
+    ]
+  },
+  "385": {
+    "name": "大夜摩天阎魔",
+    "avatar": "/assets/shikigami/385.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "亡者裁决",
+      "轮回之簿",
+      "安魂鬼域"
+    ]
+  },
+  "386": {
+    "name": "我妻善逸",
+    "avatar": "/assets/shikigami/386.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "壹之型·霹雳一闪",
+      "善逸沉睡",
+      "壹之型·霹雳一闪·六连"
+    ]
+  },
+  "387": {
+    "name": "嘴平伊之助",
+    "avatar": "/assets/shikigami/387.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "壹之牙·穿透刺射",
+      "柒之型·空间感知",
+      "伍之牙·狂乱撕扯"
+    ]
+  },
+  "388": {
+    "name": "心狩鬼女红叶",
+    "avatar": "/assets/shikigami/388.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "乌翎",
+      "经霜",
+      "枫起之舞"
+    ]
+  },
+  "389": {
+    "name": "须佐之男",
+    "avatar": "/assets/shikigami/389.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "雷霆式",
+      "神之领域",
+      "天雷万象"
+    ]
+  },
+  "390": {
+    "name": "神启荒",
+    "avatar": "/assets/shikigami/390.png",
+    "rarity": "SP",
+    "referenceSkills": [
+      "陨星",
+      "星罗云布",
+      "星流霆击"
+    ]
+  },
+  "391": {
+    "name": "寻香行",
+    "avatar": "/assets/shikigami/391.png",
+    "rarity": "SSR",
+    "referenceSkills": [
+      "御香引",
+      "缚梦明香",
+      "菩提愿"
+    ]
+  }
+}

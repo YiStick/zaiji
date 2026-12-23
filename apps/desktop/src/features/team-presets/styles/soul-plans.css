@@ -1,0 +1,143 @@
+/* 御魂方案在宽内容区左右对照，在窄窗口中按浏览顺序排列。 */
+@layer features {
+  .soul-plans-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--z-space-4);
+  }
+  .soul-plans-library,
+  .soul-plan-detail,
+  .soul-plan-groups {
+    min-width: 0;
+    padding: var(--panel-padding);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-card);
+    background: var(--z-bg-surface);
+  }
+  .soul-plan-groups {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+    grid-column: 1 / -1;
+    padding: var(--z-space-3);
+  }
+  .soul-plan-groups button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-height: 40px;
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    overflow-wrap: anywhere;
+  }
+  .soul-plan-groups button:hover {
+    background: var(--z-bg-recessed);
+  }
+  .soul-plan-groups button[aria-pressed='true'] {
+    border-color: var(--z-brand-primary);
+    background: var(--z-brand-soft-border);
+    color: var(--z-bg-shell);
+    font-weight: 600;
+  }
+  .soul-plan-groups button span {
+    color: var(--z-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .soul-plan-group-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .soul-plans-search {
+    display: grid;
+    gap: var(--z-space-2);
+    color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    font-weight: 600;
+  }
+  .soul-plans-search .z-input-shell {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    font-weight: 400;
+  }
+  .soul-plans-count {
+    margin: var(--z-space-3) 0 var(--z-space-2);
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+  }
+  .soul-plan-list {
+    display: grid;
+    align-content: start;
+    max-height: 15rem;
+    gap: var(--z-space-1);
+    margin: 0;
+    padding: var(--z-space-1);
+    overflow-y: auto;
+    border-top: 1px solid var(--z-border-default);
+    list-style: none;
+    scrollbar-gutter: stable;
+  }
+  .soul-plan-list button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--z-space-1) var(--z-space-2);
+    width: 100%;
+    height: auto;
+    min-height: 40px;
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid transparent;
+    border-radius: var(--z-radius-ctrl);
+    background: transparent;
+    color: var(--z-text-1);
+    font-size: var(--z-type-body);
+    line-height: var(--leading-body);
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .soul-plan-list button:hover {
+    background: var(--z-bg-recessed);
+  }
+  .soul-plan-list button[aria-pressed='true'] {
+    border-color: var(--z-border-default);
+    background: var(--z-brand-soft-border);
+    box-shadow: inset 3px 0 var(--z-brand-primary);
+  }
+  .soul-plan-list button:focus-visible,
+  .soul-plan-groups button:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 1px;
+  }
+  .soul-plan-caption,
+  .soul-plan-count {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+  }
+  .soul-plan-caption {
+    grid-column: 1 / -1;
+  }
+  .soul-plan-count {
+    white-space: nowrap;
+  }
+  @container page (min-width: 720px) {
+    .soul-plans-layout {
+      grid-template-columns: minmax(240px, 1fr) minmax(0, 3fr);
+    }
+    .soul-plan-list {
+      max-height: min(31rem, 55dvh);
+    }
+  }
+}

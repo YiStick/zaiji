@@ -1,0 +1,83 @@
+[
+  {
+    "heroId": "595",
+    "awakened": true,
+    "id": "5952",
+    "name": "白狐咒",
+    "type": "主动",
+    "icon": "/assets/skills/game-9a2ecdb8dcea2f902f2ffd772c2c5cc324848980abfa6d1824e38c97ed9aa92c.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "buff:5951:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "buff:5951:1"
+        ],
+        "upgrade": "守护之印携带者行动时免疫伤害"
+      },
+      {
+        "level": 3,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "buff:5951:1"
+        ],
+        "upgrade": "守护之印存在时施放，额外提升阴阳师20%行动条"
+      },
+      {
+        "level": 4,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "buff:5951:1",
+          "buff:5952:1"
+        ],
+        "upgrade": "守护之印携带者受到敌方攻击时为攻击者施加符咒·破，持续2回合；若阴阳师为晴明则额外提升其10%行动条（每回合限1次，晴明回合开始前限3次）"
+      },
+      {
+        "level": 5,
+        "cost": 1,
+        "references": [
+          "tips:11:1",
+          "buff:5951:1",
+          "buff:5952:1",
+          "tips:7:1"
+        ],
+        "upgrade": "先机：为攻击最高的友方式神施加守护之印"
+      }
+    ],
+    "effects": {
+      "tips:11:1": {
+        "description": "若是有多个同名式神在场，只有其中一个式神的此技能会生效。",
+        "name": "唯一效果",
+        "references": []
+      },
+      "buff:5951:1": {
+        "description": "友方场上至多存在1个。阴阳师施放妖术后，恢复携带者已损失生命的20%，若阴阳师为晴明则额外提升携带者40%行动条。",
+        "name": "守护之印",
+        "references": []
+      },
+      "buff:5952:1": {
+        "description": "造成伤害降低30%，回合开始时受到梦山白藏主生命上限8%间接伤害。",
+        "name": "符咒·破",
+        "references": []
+      },
+      "tips:7:1": {
+        "description": "在战斗开始时进行动作。",
+        "name": "先机",
+        "references": []
+      }
+    },
+    "baseDescription": "唯一效果。为自身外的指定友方恢复已损失生命的20%并施加守护之印，维持2回合。施放时提升阴阳师30%行动条，若阴阳师为晴明则额外移除其技能冷却。"
+  }
+]

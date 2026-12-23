@@ -1,0 +1,126 @@
+/* 板块三（御魂雷达）版面网格、左侧套装筛选列表与右侧顶点详情样式。 */
+@layer features {
+  .sa-radar-root,
+  .sa-radar-col,
+  .sa-radar-hl-list,
+  .sa-radar-suit-items,
+  .sa-radar-anchor-cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    min-width: 0;
+  }
+  .sa-radar-suit-items {
+    gap: var(--z-space-2);
+    max-height: 460px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .sa-radar-global-grid,
+  .sa-radar-workbench,
+  .sa-radar-anchors-grid {
+    display: grid;
+    gap: var(--z-space-4);
+    align-items: start;
+  }
+  .sa-radar-global-grid {
+    grid-template-columns: minmax(300px, 1.05fr) minmax(0, 1fr);
+  }
+  .sa-radar-workbench {
+    grid-template-columns: 264px minmax(300px, 1.08fr) minmax(280px, 1fr);
+  }
+  .sa-radar-anchors-grid {
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+    gap: var(--z-space-2);
+  }
+  .sa-radar-suit-row {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+  .sa-radar-hl-btn,
+  .sa-radar-suit-btn,
+  .sa-radar-cmp-btn,
+  .sa-radar-anchor-cell {
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+  }
+  .sa-radar-hl-btn,
+  .sa-radar-suit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    height: auto;
+    padding: var(--z-space-2) var(--z-space-3);
+    font-size: var(--z-type-control);
+    line-height: 1.35;
+    white-space: normal;
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sa-radar-hl-btn:hover,
+  .sa-radar-suit-btn:hover {
+    border-color: var(--z-brand-primary);
+    background: var(--z-bg-hover);
+  }
+  .sa-radar-suit-btn.is-active,
+  .sa-radar-cmp-btn.is-selected {
+    border-color: var(--z-brand-primary);
+    background: var(--z-brand-soft-border);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+  .sa-radar-suit-name {
+    flex: 1 1 auto;
+  }
+  .sa-radar-suit-score,
+  .sa-radar-cmp-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .sa-radar-cmp-btn,
+  .sa-radar-anchor-cell {
+    padding: var(--z-space-2);
+    font-size: var(--z-type-meta);
+    background: var(--z-bg-hover);
+  }
+  .sa-radar-cmp-btn {
+    min-height: 32px;
+    padding: 0 var(--z-space-2);
+    color: var(--z-text-2);
+    cursor: pointer;
+  }
+  .sa-radar-eco-pills button {
+    min-height: 28px;
+    padding: 0 var(--z-space-2);
+    font-size: var(--z-type-meta);
+  }
+  .sa-radar-big-val {
+    color: var(--z-brand-primary);
+    font-size: var(--z-type-studio);
+    font-weight: 700;
+  }
+  .page-frame .sa-radar-search {
+    width: 100%;
+    min-width: 0;
+  }
+  @media (max-width: 1180px) {
+    .sa-radar-workbench {
+      grid-template-columns: 248px minmax(0, 1fr);
+    }
+    .sa-radar-detail-col {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 900px) {
+    .sa-radar-global-grid,
+    .sa-radar-workbench {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

@@ -1,0 +1,160 @@
+[
+  {
+    "heroId": "415",
+    "awakened": true,
+    "id": "4151",
+    "name": "呱·鬼葫芦",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-d00ea8618fbcfa654e706c6eba726202e1a5338ca1b780837436abde3ee22f06.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:4151:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:4151:1"
+        ],
+        "upgrade": "伤害增加至53%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:4151:1"
+        ],
+        "upgrade": "伤害增加至55%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:4151:1"
+        ],
+        "upgrade": "伤害增加至57%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:4151:1"
+        ],
+        "upgrade": "伤害增加至63%"
+      }
+    ],
+    "effects": {
+      "buff:4151:1": {
+        "description": "有奇怪的味道，还可以增加『呱·狂啸』的攻击次数。",
+        "name": "呱气",
+        "references": []
+      }
+    },
+    "baseDescription": "以妖力操控鬼葫芦喷出瘴气攻击敌方目标，造成攻击50%伤害，并有20%概率获得1层呱气，上限1层。"
+  },
+  {
+    "heroId": "415",
+    "awakened": true,
+    "id": "4152",
+    "name": "呱·狂啸",
+    "type": "主动",
+    "icon": "/assets/skills/capture-768621f58f16bfddce44f5b4c1c4eb75fb0df8a270324c3507a659e69b08ff4b.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:4151:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:4151:1"
+        ],
+        "upgrade": "伤害增加至53%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:4151:1"
+        ],
+        "upgrade": "伤害增加至55%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [
+          "buff:4151:1"
+        ],
+        "upgrade": "伤害增加至57%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [
+          "buff:4151:1"
+        ],
+        "upgrade": "伤害增加至63%"
+      }
+    ],
+    "effects": {
+      "buff:4151:1": {
+        "description": "有奇怪的味道，还可以增加『呱·狂啸』的攻击次数。",
+        "name": "呱气",
+        "references": []
+      }
+    },
+    "baseDescription": "以妖力操控鬼葫芦喷出瘴气攻击敌方目标1次，造成攻击50%伤害。同时消耗全部呱气，每消耗1层，增加1次攻击次数。"
+  },
+  {
+    "heroId": "416",
+    "awakened": true,
+    "id": "4161",
+    "name": "呱·游鱼",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-50b385125b3a44f69919ee56079c40af5070bed98e4e0b0f8f987f3dfb476a41.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "以黑色妖力将水凝成鱼形攻击敌方目标，造成攻击100%伤害。"
+  }
+]

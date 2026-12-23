@@ -1,0 +1,179 @@
+[
+  {
+    "heroId": "234",
+    "awakened": false,
+    "id": "2341",
+    "name": "水花弹",
+    "type": "普攻",
+    "icon": "/assets/skills/wiki-9b4eb25e58b5e6ff2ef8e71519a89d984aeeafeef900cb8f03e30ef67a81a6e4.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2341:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2341:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2341:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2341:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:2341:1"
+        ],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:2341:1": {
+        "description": "降低10点速度。",
+        "name": "水流缠绕",
+        "references": []
+      }
+    },
+    "baseDescription": "摆动尾巴，拨动周围的水气，形成水花弹攻击敌方目标，造成攻击100%伤害并有30%基础概率附加水流缠绕，持续2回合。"
+  },
+  {
+    "heroId": "234",
+    "awakened": false,
+    "id": "2343",
+    "name": "涓流",
+    "type": "主动",
+    "icon": "/assets/skills/wiki-ec3166b36ec594a7b9ad9ab539d92e419a48f9cf54dc790f91e3ac762fd04ecd.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "buff:2343:1",
+          "tips:12:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [
+          "buff:2343:1",
+          "tips:12:1"
+        ],
+        "upgrade": "持续回合增至2"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [
+          "buff:2343:1",
+          "tips:12:1"
+        ],
+        "upgrade": "生命链接额外提供减伤5%"
+      }
+    ],
+    "effects": {
+      "buff:2343:1": {
+        "description": "受到伤害时，将平均分担给其他同样拥有此印记的友方。使未处于「孤立」状态的单位，受到致命伤害时，失去生命链接并抵挡该次伤害。在回合外造成伤害时，造成伤害提高20%。",
+        "name": "生命链接",
+        "references": []
+      },
+      "tips:12:1": {
+        "description": "伤害类型的一种，不会暴击，不触发御魂「薙魂」。由某些式神的技能转化出现，例如式神椒图的『涓流』技能。",
+        "name": "传导伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "任意自身以外的非召唤物友方生命首次低于70%时，若场上没有友方目标拥有生命链接，该目标和椒图立刻获得生命链接，持续1回合，每场战斗只生效1次。\n【施放】使非召唤物的友方全体获得生命链接，持续1回合。\n分担的伤害类型被视为传导伤害。"
+  },
+  {
+    "heroId": "234",
+    "awakened": false,
+    "id": "2342",
+    "name": "润物无声",
+    "type": "被动",
+    "icon": "/assets/skills/wiki-1600b940cc213d3ee542f1225444cb3d5995385aba686cd6a0861506e28f65b2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:2342:1",
+          "buff:2344:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:2342:1",
+          "buff:2344:1"
+        ],
+        "upgrade": "滋养提升暴击伤害效果增至10%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:2342:1",
+          "buff:2344:1"
+        ],
+        "upgrade": "滋养提升暴击伤害效果增至15%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:2342:1",
+          "buff:2344:1"
+        ],
+        "upgrade": "滋养提升暴击伤害效果增至20%"
+      }
+    ],
+    "effects": {
+      "buff:2342:1": {
+        "description": "提升5%暴击伤害。",
+        "name": "滋养",
+        "references": []
+      },
+      "buff:2344:1": {
+        "description": "提升30%效果抵抗、30点速度，释放「涓流」时鬼火消耗减少1点。",
+        "name": "细雨",
+        "references": []
+      }
+    },
+    "baseDescription": "受到伤害时，友方全体各有50%概率获得滋养，持续2回合。造成伤害时，自身获得细雨，持续2回合。"
+  }
+]

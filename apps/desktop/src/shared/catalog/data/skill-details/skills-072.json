@@ -1,0 +1,146 @@
+[
+  {
+    "heroId": "242",
+    "awakened": false,
+    "id": "2423",
+    "name": "傀儡·爆发",
+    "type": "主动",
+    "icon": "/assets/skills/capture-0058adaacae461cf8ce53001360315fed84844db1ec69496780347d0a91da5f7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至58%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至61%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至64%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至67%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "激活机关，控制傀儡连续攻击敌方目标5次，每次造成攻击55%伤害。"
+  },
+  {
+    "heroId": "242",
+    "awakened": true,
+    "id": "2421",
+    "name": "傀儡·出击",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-58af5588153fd040bce0579af56b29bb44e72121be6f0316fa77e8de59a7900e.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至125%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "一边自言自语一边操纵傀儡攻击敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "242",
+    "awakened": true,
+    "id": "2423",
+    "name": "傀儡·爆发",
+    "type": "主动",
+    "icon": "/assets/skills/capture-0058adaacae461cf8ce53001360315fed84844db1ec69496780347d0a91da5f7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至58%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至61%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至64%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至67%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "激活机关，控制傀儡连续攻击敌方目标5次，每次造成攻击55%伤害。"
+  },
+  {
+    "heroId": "242",
+    "awakened": true,
+    "id": "2422",
+    "name": "傀儡·追击",
+    "type": "被动",
+    "icon": "/assets/skills/capture-98d31a71f3e7ac87b482a886b3031ba077a81e44b1737c30b94e6619059fc1b2.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      }
+    ],
+    "effects": {},
+    "baseDescription": "造成伤害时，20%概率对目标造成其生命上限10%伤害，最高不超过攻击120%。"
+  }
+]

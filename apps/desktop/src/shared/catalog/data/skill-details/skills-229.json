@@ -1,0 +1,168 @@
+[
+  {
+    "heroId": "325",
+    "awakened": false,
+    "id": "3251",
+    "name": "魂魄碎裂",
+    "type": "普攻",
+    "icon": "/assets/skills/game-587edc9befd7e063ca7817dc42147d83c7ee5c156f66703517cc35203cefead7.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "skill:3257:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "skill:3257:1"
+        ],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "skill:3257:1"
+        ],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "skill:3257:1"
+        ],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "skill:3257:1"
+        ],
+        "upgrade": "普攻时，号令所有蛇魔对目标进行凝视"
+      }
+    ],
+    "effects": {
+      "official-skill:0:3257": {
+        "name": "凝视",
+        "description": "仅在八岐大蛇使用『魂魄碎裂』时施放此技能。\n凝视八岐大蛇的目标，使该次攻击无视其20%防御。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "粉碎敌方目标魂魄，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "325",
+    "awakened": false,
+    "id": "3252",
+    "name": "不洁之力",
+    "type": "主动",
+    "icon": "/assets/skills/game-c6d75e1711cf937eb5b0e7155ef158884a27f804117691625a053ebf5669cd49.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:3255:1",
+          "tips:15:1",
+          "tips:3252:1",
+          "tips:3253:1",
+          "skill:3256:1",
+          "skill:3255:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:3255:1",
+          "tips:15:1",
+          "tips:3252:1",
+          "tips:3253:1",
+          "skill:3256:1",
+          "skill:3255:1"
+        ],
+        "upgrade": "每个蛇魔使八岐大蛇和控制的蛇魔提升20%防御、20%效果抵抗"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:3255:1",
+          "tips:15:1",
+          "tips:3252:1",
+          "tips:3253:1",
+          "skill:3256:1",
+          "skill:3255:1"
+        ],
+        "upgrade": "每个蛇魔使八岐大蛇和控制的蛇魔提升10速度"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:3255:1",
+          "tips:15:1",
+          "tips:3252:1",
+          "tips:3253:1",
+          "skill:3256:1",
+          "skill:3255:1"
+        ],
+        "upgrade": "继承首个被不洁之力转化的友方目标的四件套御魂效果"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:3255:1",
+          "tips:15:1",
+          "tips:3252:1",
+          "tips:3253:1",
+          "skill:3256:1",
+          "skill:3255:1"
+        ],
+        "upgrade": "施放时将使友方目标获得新的回合"
+      }
+    ],
+    "effects": {
+      "buff:3255:1": {
+        "description": "免疫伤害，提升30%伤害和30点速度。携带者击败指定敌方式神时，将其转化为蛇魔。\n此印记消失时，拥有者将被转化为蛇魔，蛇魔继承其所有属性并额外附加八岐大蛇20%所有属性。",
+        "name": "不洁之力",
+        "references": []
+      },
+      "tips:15:1": {
+        "description": "指此状态或印记，存在回合数以来源的回合计算，而非目标的回合。",
+        "name": "维持",
+        "references": []
+      },
+      "tips:3252:1": {
+        "description": "视同被击败，被转化的友方无法触发复活效果，无法被复活。",
+        "name": "转化",
+        "references": []
+      },
+      "tips:3253:1": {
+        "description": "特殊召唤物，具有以下特性：可手动操控、正常推进鬼火行动条、跨回目不移除。",
+        "name": "蛇魔",
+        "references": []
+      },
+      "skill:3256:1": {
+        "description": "对敌方目标造成攻击100%伤害；回合结束后，增加八岐大蛇10%行动条。",
+        "name": "毒液",
+        "references": []
+      },
+      "official-skill:0:3255": {
+        "name": "八岐之影",
+        "description": "替代阴阳师进行接下来的战斗并在原位召唤1个蛇魔，继承自身120%所有属性，并将存活的全体友方立即转化为蛇魔。\n使自身获得新的回合，以及提升30%伤害、30点速度，直到战斗结束。",
+        "upgrades": {}
+      }
+    },
+    "baseDescription": "使友方目标获得不洁之力，维持2回合，之后将其转化为蛇魔，蛇魔可使用毒液。\n当无其他友方式神存活，或场上存在6只及以上蛇魔时，将此技能替换为『八岐之影』。"
+  }
+]

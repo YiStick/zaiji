@@ -1,0 +1,160 @@
+[
+  {
+    "heroId": "221",
+    "awakened": false,
+    "id": "2211",
+    "name": "发鞭",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-27b50ea5def3a618f19bfb99e704ffaed6163a57c21052e40db950887dd74098.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用引以为傲的长发编成鞭子，鞭打敌方目标，造成攻击100%伤害。"
+  },
+  {
+    "heroId": "221",
+    "awakened": false,
+    "id": "2212",
+    "name": "迷烟",
+    "type": "主动",
+    "icon": "/assets/skills/capture-c13d5d055967877773cd0d1bd487f96223a297e333a840bd9215cdaa9bc43bd6.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [
+          "tips:2:1",
+          "tips:102:1"
+        ],
+        "upgrade": ""
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "tips:102:1": {
+        "description": "无法动作，受到伤害时自动移除此效果。",
+        "name": "沉睡",
+        "references": []
+      }
+    },
+    "baseDescription": "从烟斗吹出迷烟，飘至敌人处化作发丝紧紧缠住敌方目标，100%基础概率使其沉睡1回合。"
+  },
+  {
+    "heroId": "221",
+    "awakened": false,
+    "id": "2213",
+    "name": "真实之颜",
+    "type": "主动",
+    "icon": "/assets/skills/capture-cfcc7caa0fd1b7b11ac306601b1820b9f3bf64a8e06d056a8c2cd9bd1bb47a82.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 3,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至91%"
+      },
+      {
+        "level": 3,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至96%"
+      },
+      {
+        "level": 4,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至100%"
+      },
+      {
+        "level": 5,
+        "cost": 3,
+        "references": [],
+        "upgrade": "伤害增加至104%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "露出发幕下的真面目恫吓敌方全体，造成攻击87%伤害。"
+  },
+  {
+    "heroId": "221",
+    "awakened": true,
+    "id": "2211",
+    "name": "发鞭",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-27b50ea5def3a618f19bfb99e704ffaed6163a57c21052e40db950887dd74098.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至105%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至110%"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至115%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [],
+        "upgrade": "伤害增加至120%"
+      }
+    ],
+    "effects": {},
+    "baseDescription": "用引以为傲的长发编成鞭子，鞭打敌方目标，造成攻击100%伤害。"
+  }
+]

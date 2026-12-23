@@ -1,0 +1,57 @@
+{
+  "name": "zaiji-monorepo",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YiStick/zaiji.git"
+  },
+  "homepage": "https://github.com/YiStick/zaiji",
+  "bugs": {
+    "url": "https://github.com/YiStick/zaiji/issues"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm build:reader && pnpm --dir apps/desktop tauri dev -- --locked",
+    "dev:fast": "node apps/desktop/tools/dev-fast.ts",
+    "dev:web": "pnpm --dir apps/desktop dev",
+    "preview:ui": "pnpm --filter @zaiji/ui dev:playground",
+    "assets:diff": "pnpm --filter @zaiji/asset-extractor cli:diff",
+    "assets:extract": "pnpm --filter @zaiji/asset-extractor cli:extract",
+    "assets:convert-3d": "pnpm --filter @zaiji/asset-extractor cli:convert-3d",
+    "assets:audit": "pnpm --filter @zaiji/asset-extractor cli:audit",
+    "assets:studio": "pnpm --filter @zaiji/asset-extractor dev:studio",
+    "build": "pnpm --dir apps/desktop build",
+    "build:reader": "cargo build --locked --release --config crates/live-reader/.cargo/config.toml --manifest-path crates/live-reader/Cargo.toml -p zaiji-live-agent -p zaiji-identity-agent -p zaiji-location-agent -p zaiji-live-launcher",
+    "build:desktop": "pnpm build:reader && cd apps/desktop && node node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle -- --locked",
+    "check:env": "pwsh -NoProfile -File tools/check-env.ps1",
+    "check": "pwsh -NoProfile -File tools/check.ps1",
+    "check:client": "pnpm build:reader && pnpm --dir apps/desktop check",
+    "check:multi-launch": "cargo fmt --manifest-path crates/multi-launch/Cargo.toml -- --check && cargo clippy --locked --manifest-path crates/multi-launch/Cargo.toml --all-targets -- -D warnings && cargo clippy --locked --manifest-path crates/multi-launch/Cargo.toml --all-targets --all-features -- -D warnings && cargo test --locked --manifest-path crates/multi-launch/Cargo.toml",
+    "check:reader": "pnpm build:reader && pwsh -NoProfile -File apps/desktop/tools/check-reader.ps1",
+    "check:probes": "pwsh -NoProfile -File tools/check-probes.ps1",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "test:coverage:packages": "node apps/desktop/tools/verify-packages-coverage.ts",
+    "test:multi-launch": "cargo test --locked --manifest-path crates/multi-launch/Cargo.toml",
+    "test:multi-launch:desktop": "cargo test --locked --manifest-path crates/multi-launch/Cargo.toml --features win32-desktop-tests -- --test-threads=1",
+    "test:reader": "cargo test --locked --config crates/live-reader/.cargo/config.toml --manifest-path crates/live-reader/Cargo.toml --workspace",
+    "bench:multi-launch": "cargo run --locked --release --manifest-path crates/multi-launch/Cargo.toml --example perf_bench -- --mode offline --baseline crates/multi-launch/baselines/default-thresholds.json",
+    "bench:multi-launch:win32": "cargo run --locked --release --manifest-path crates/multi-launch/Cargo.toml --example perf_bench -- --mode win32-fixture --baseline crates/multi-launch/baselines/default-thresholds.json",
+    "verify:ui": "pnpm --dir apps/desktop verify:ui-browser",
+    "verify:ui:client": "pnpm --dir apps/desktop verify:ui-client",
+    "verify:treeshake": "pnpm --dir apps/desktop verify:treeshake",
+    "verify:repo": "node apps/desktop/tools/verify-monorepo.ts",
+    "verify:commit": "node tools/verify-commit-msg.ts",
+    "package:test": "pwsh -NoProfile -File apps/desktop/tools/build-test-installer.ps1",
+    "package:test:fast": "pwsh -NoProfile -File apps/desktop/tools/build-test-installer.ps1 -FastCompile",
+    "package:release": "pnpm check && cd apps/desktop && node node_modules/@tauri-apps/cli/tauri.js build --bundles nsis --ci --no-sign -- --locked",
+    "pack:pet-models": "node apps/desktop/tools/pack-pet-models.ts",
+    "update:keygen": "node apps/desktop/tools/updater/keygen.ts",
+    "pack:update": "node apps/desktop/tools/updater/pack-update-cli.ts"
+  }
+}

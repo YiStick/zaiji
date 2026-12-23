@@ -1,0 +1,110 @@
+[
+  {
+    "id": "400001",
+    "name": "业火轮·低级",
+    "element": "业火轮",
+    "tier": "低级",
+    "file": "awaken-400001.png",
+    "source": "icon/currency/pic_juexingcailiao_03.png",
+    "sha256": "a8b6d3132c243a6316a97f1218d4815882e50fc9acdbcf66ce7990d49e13bfed"
+  },
+  {
+    "id": "400002",
+    "name": "业火轮·中级",
+    "element": "业火轮",
+    "tier": "中级",
+    "file": "awaken-400002.png",
+    "source": "icon/currency/pic_juexingcailiao_02.png",
+    "sha256": "92b4e06c964c7e6753d0c35a3ec60545c8fe561157954fa5395e1dc321033738"
+  },
+  {
+    "id": "400003",
+    "name": "业火轮·高级",
+    "element": "业火轮",
+    "tier": "高级",
+    "file": "awaken-400003.png",
+    "source": "icon/currency/pic_juexingcailiao_01.png",
+    "sha256": "29dca6ff489bb929e33382fa9e48fc12394aa6b2f467638597456758935ac9f1"
+  },
+  {
+    "id": "400004",
+    "name": "风转符·低级",
+    "element": "风转符",
+    "tier": "低级",
+    "file": "awaken-400004.png",
+    "source": "icon/currency/pic_juexingcailiao_09.png",
+    "sha256": "35b2c4f9a5df8fdc0940691dc4c157ebb4f82c63daec1bb276ef754f2453e98e"
+  },
+  {
+    "id": "400005",
+    "name": "风转符·中级",
+    "element": "风转符",
+    "tier": "中级",
+    "file": "awaken-400005.png",
+    "source": "icon/currency/pic_juexingcailiao_08.png",
+    "sha256": "36cc35a3b633d16c18a2eaaa084720ea27fd67c22c7850dd50230c30434f732c"
+  },
+  {
+    "id": "400006",
+    "name": "风转符·高级",
+    "element": "风转符",
+    "tier": "高级",
+    "file": "awaken-400006.png",
+    "source": "icon/currency/pic_juexingcailiao_07.png",
+    "sha256": "0dca749199137537052dd4cfd7dbfb4300b7b2bc4352e369788e0d97af36297f"
+  },
+  {
+    "id": "400007",
+    "name": "水灵鲤·低级",
+    "element": "水灵鲤",
+    "tier": "低级",
+    "file": "awaken-400007.png",
+    "source": "icon/currency/pic_juexingcailiao_12.png",
+    "sha256": "f64538d1869b83c41e8a212c5987c1f2428393f049f55ffc0ad579247c0a7c5a"
+  },
+  {
+    "id": "400008",
+    "name": "水灵鲤·中级",
+    "element": "水灵鲤",
+    "tier": "中级",
+    "file": "awaken-400008.png",
+    "source": "icon/currency/pic_juexingcailiao_11.png",
+    "sha256": "c51d952ccf51e9a5a429ab5f3f4fe1dabae2d630ca18954b860d4fe17e51f840"
+  },
+  {
+    "id": "400009",
+    "name": "水灵鲤·高级",
+    "element": "水灵鲤",
+    "tier": "高级",
+    "file": "awaken-400009.png",
+    "source": "icon/currency/pic_juexingcailiao_10.png",
+    "sha256": "c68029c7545ac2c41cd411bb857e218fcebe7a634544a7a1715e09055163e9ef"
+  },
+  {
+    "id": "400010",
+    "name": "天雷鼓·低级",
+    "element": "天雷鼓",
+    "tier": "低级",
+    "file": "awaken-400010.png",
+    "source": "icon/currency/pic_juexingcailiao_06.png",
+    "sha256": "9e33c4e74629c5a55e505d0c1063f6fd5df1f88571afaec2e849a3607fdbf082"
+  },
+  {
+    "id": "400011",
+    "name": "天雷鼓·中级",
+    "element": "天雷鼓",
+    "tier": "中级",
+    "file": "awaken-400011.png",
+    "source": "icon/currency/pic_juexingcailiao_05.png",
+    "sha256": "1eee6e2ae57d0ab4ef3b70599b1191fab14f108ecf41fee7d32a35269428367e"
+  },
+  {
+    "id": "400012",
+    "name": "天雷鼓·高级",
+    "element": "天雷鼓",
+    "tier": "高级",
+    "file": "awaken-400012.png",
+    "source": "icon/currency/pic_juexingcailiao_04.png",
+    "sha256": "3d1645e91ea330946551ad69a0f4534df1e3074d6b1eae380ecfd3439eee6575"
+  }
+]

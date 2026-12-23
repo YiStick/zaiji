@@ -1,0 +1,195 @@
+/* 多开页面的通用控件、窗口工具栏与信息层级。 */
+@import './styles/multi-window-cards.css';
+@import './styles/multi-layout.css';
+@import './styles/multi-audio.css';
+@import './styles/multi-accounts.css';
+@import './styles/multi-setup.css';
+
+@layer features {
+  .multi-page .multi-panel {
+    min-width: 0;
+    padding: var(--panel-padding);
+    margin: 0;
+    background: var(--z-bg-surface);
+    border-color: var(--z-border-default);
+    border-radius: 12px;
+  }
+
+  .multi-content-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--z-space-4);
+    align-items: start;
+  }
+
+  .multi-panel h2 {
+    margin: 0;
+    font-size: var(--z-type-section);
+    line-height: 1.4;
+  }
+
+  .multi-panel p {
+    margin: 10px 0;
+    color: var(--z-text-2);
+    font-size: var(--z-type-help);
+    line-height: var(--leading-body);
+  }
+
+  .multi-panel label:not(.z-check-label) {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+    color: var(--z-text-2);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .multi-panel legend {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .multi-section-heading,
+  .multi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .multi-directory {
+    display: flex;
+    align-items: end;
+    gap: 10px;
+  }
+
+  .multi-directory > label,
+  .multi-directory-field {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+  }
+
+  .multi-monitor-choice {
+    width: 100%;
+  }
+
+  .multi-directory > .z-btn {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .multi-panel .multi-counts {
+    margin: 6px 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .multi-counts span {
+    padding: 0 5px;
+    color: var(--z-border-default);
+  }
+
+  .multi-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .multi-add {
+    align-items: end;
+  }
+
+  .multi-add label {
+    gap: 4px;
+  }
+
+  .multi-add .multi-add-count {
+    width: 72px;
+  }
+
+  .multi-display-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    margin: 18px 0 0;
+  }
+
+  .multi-display-options > span:not(.multi-option-item) {
+    width: 100%;
+    color: var(--z-text-2);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .multi-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 0;
+  }
+
+  .multi-select-actions .z-btn {
+    padding-inline: 9px;
+  }
+
+  .multi-panel .multi-selection {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--z-text-1);
+    font-size: 13px;
+  }
+
+  .multi-windows {
+    container: multi-windows / inline-size;
+  }
+
+  .multi-empty {
+    padding: 32px 16px;
+    text-align: center;
+    background: var(--z-bg-recessed);
+    border: 1px dashed var(--z-border-default);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .multi-help {
+    margin-top: 18px;
+    color: var(--z-text-2);
+    font-size: 12px;
+  }
+
+  .multi-help summary {
+    width: fit-content;
+    cursor: pointer;
+  }
+
+  @media (max-width: 1050px) {
+    .multi-content-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .multi-page .multi-panel {
+      padding: 16px;
+    }
+
+    .multi-directory {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+
+  @container page (min-width: 960px) {
+    .multi-content-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.42fr);
+    }
+  }
+}

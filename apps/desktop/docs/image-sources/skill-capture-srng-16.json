@@ -1,0 +1,162 @@
+[
+  {
+    "heroId": "306",
+    "hero": "虫师",
+    "skillId": "3061",
+    "skillName": "虫之舞",
+    "screenshot": "r/r虫师.png",
+    "slot": 1,
+    "sha256": "e6d5a3b5c62f93a62c7fe450923b13b1f28d37aaae87d1c3de196dd5a0896e44",
+    "local": "/assets/skills/capture-e6d5a3b5c62f93a62c7fe450923b13b1f28d37aaae87d1c3de196dd5a0896e44.png"
+  },
+  {
+    "heroId": "306",
+    "hero": "虫师",
+    "skillId": "3062",
+    "skillName": "虫之痕",
+    "screenshot": "r/r虫师.png",
+    "slot": 2,
+    "sha256": "8d598b9dd2bcf14d1f892f15dd8de60823dfe2fa1521415ab078437745e116e3",
+    "local": "/assets/skills/capture-8d598b9dd2bcf14d1f892f15dd8de60823dfe2fa1521415ab078437745e116e3.png"
+  },
+  {
+    "heroId": "306",
+    "hero": "虫师",
+    "skillId": "3063",
+    "skillName": "虫之护",
+    "screenshot": "r/r虫师.png",
+    "slot": 3,
+    "sha256": "f3fc4cc60e52e17ecd94ee535dd68a708c2d6377781dbbfda022edad541407b8",
+    "local": "/assets/skills/capture-f3fc4cc60e52e17ecd94ee535dd68a708c2d6377781dbbfda022edad541407b8.png"
+  },
+  {
+    "heroId": "241",
+    "hero": "蝴蝶精",
+    "skillId": "2411",
+    "skillName": "香气袭人",
+    "screenshot": "r/r蝴蝶精.png",
+    "slot": 1,
+    "sha256": "be697b0a7bc9e98a89c707a8a37fbc0caab5d2b6fb27445bf1666352827a9c73",
+    "local": "/assets/skills/capture-be697b0a7bc9e98a89c707a8a37fbc0caab5d2b6fb27445bf1666352827a9c73.png"
+  },
+  {
+    "heroId": "241",
+    "hero": "蝴蝶精",
+    "skillId": "2413",
+    "skillName": "祈愿之舞",
+    "screenshot": "r/r蝴蝶精.png",
+    "slot": 2,
+    "sha256": "82fb66c1fe6c11e1cf42e6283afa1a9056894065bf468d9b0db1aa339534e11e",
+    "local": "/assets/skills/capture-82fb66c1fe6c11e1cf42e6283afa1a9056894065bf468d9b0db1aa339534e11e.png"
+  },
+  {
+    "heroId": "241",
+    "hero": "蝴蝶精",
+    "skillId": "2412",
+    "skillName": "轻盈",
+    "screenshot": "r/r蝴蝶精.png",
+    "slot": 3,
+    "sha256": "b98c60015f5e9cdc03ebbf917fd91c39c3f0a937a6fcfad5d8dbd29ba4a8796c",
+    "local": "/assets/skills/capture-b98c60015f5e9cdc03ebbf917fd91c39c3f0a937a6fcfad5d8dbd29ba4a8796c.png"
+  },
+  {
+    "heroId": "249",
+    "hero": "觉",
+    "skillId": "2492",
+    "skillName": "记仇",
+    "screenshot": "r/r觉.png",
+    "slot": 3,
+    "sha256": "6adb4a3c0c24761c961d49708a2a105099ffe24113d945f5d58d49cbb9d9543c",
+    "local": "/assets/skills/capture-6adb4a3c0c24761c961d49708a2a105099ffe24113d945f5d58d49cbb9d9543c.png"
+  },
+  {
+    "heroId": "226",
+    "hero": "跳跳妹妹",
+    "skillId": "2261",
+    "skillName": "坏人走开",
+    "screenshot": "r/r跳跳妹妹.png",
+    "slot": 1,
+    "sha256": "2b1f927991c14a6af74a71df02929634c4446ffc28ccabef5ba355b67c25aa90",
+    "local": "/assets/skills/capture-2b1f927991c14a6af74a71df02929634c4446ffc28ccabef5ba355b67c25aa90.png"
+  },
+  {
+    "heroId": "226",
+    "hero": "跳跳妹妹",
+    "skillId": "2262",
+    "skillName": "不玩了啦",
+    "screenshot": "r/r跳跳妹妹.png",
+    "slot": 2,
+    "sha256": "2542ceb85fd779cf60b3848f5a6bee0e2fd96e2bffa6610c01948b1ac976590a",
+    "local": "/assets/skills/capture-2542ceb85fd779cf60b3848f5a6bee0e2fd96e2bffa6610c01948b1ac976590a.png"
+  },
+  {
+    "heroId": "226",
+    "hero": "跳跳妹妹",
+    "skillId": "2263",
+    "skillName": "汪汪出击",
+    "screenshot": "r/r跳跳妹妹.png",
+    "slot": 3,
+    "sha256": "b1f9e1db6544fcf123644f56a961e6ef4d2a75406c75597dd9b98b73c484ac66",
+    "local": "/assets/skills/capture-b1f9e1db6544fcf123644f56a961e6ef4d2a75406c75597dd9b98b73c484ac66.png"
+  },
+  {
+    "heroId": "225",
+    "hero": "跳跳弟弟",
+    "skillId": "2251",
+    "skillName": "直拳",
+    "screenshot": "r/r跳跳弟弟.png",
+    "slot": 1,
+    "sha256": "d2f0073437c6325dc74eabb54f03c35b1994aa187d0bc9658448feeec5b6f2d0",
+    "local": "/assets/skills/capture-d2f0073437c6325dc74eabb54f03c35b1994aa187d0bc9658448feeec5b6f2d0.png"
+  },
+  {
+    "heroId": "225",
+    "hero": "跳跳弟弟",
+    "skillId": "2253",
+    "skillName": "毒气喷泉",
+    "screenshot": "r/r跳跳弟弟.png",
+    "slot": 2,
+    "sha256": "329988f3a93529dc40586848607838abd4cb4391be73f2894a5c08f4dde14ade",
+    "local": "/assets/skills/capture-329988f3a93529dc40586848607838abd4cb4391be73f2894a5c08f4dde14ade.png"
+  },
+  {
+    "heroId": "225",
+    "hero": "跳跳弟弟",
+    "skillId": "2252",
+    "skillName": "驱逐",
+    "screenshot": "r/r跳跳弟弟.png",
+    "slot": 3,
+    "sha256": "3f8a69941dbc72a7c8b5da65499a45e9af384d9f22ec8944fa237996c5984dab",
+    "local": "/assets/skills/capture-3f8a69941dbc72a7c8b5da65499a45e9af384d9f22ec8944fa237996c5984dab.png"
+  },
+  {
+    "heroId": "232",
+    "hero": "铁鼠",
+    "skillId": "2321",
+    "skillName": "钱响叮当",
+    "screenshot": "r/r铁鼠.png",
+    "slot": 1,
+    "sha256": "23d571adbeede5e37986a0ab265f36ae648b13ec5b698defceace800fbc96581",
+    "local": "/assets/skills/capture-23d571adbeede5e37986a0ab265f36ae648b13ec5b698defceace800fbc96581.png"
+  },
+  {
+    "heroId": "232",
+    "hero": "铁鼠",
+    "skillId": "2323",
+    "skillName": "钱即正义",
+    "screenshot": "r/r铁鼠.png",
+    "slot": 2,
+    "sha256": "75e9217c48850ae5d4a9eafd599b350ccc8bf008306951280fe59d56571d056e",
+    "local": "/assets/skills/capture-75e9217c48850ae5d4a9eafd599b350ccc8bf008306951280fe59d56571d056e.png"
+  },
+  {
+    "heroId": "232",
+    "hero": "铁鼠",
+    "skillId": "2322",
+    "skillName": "横财护身",
+    "screenshot": "r/r铁鼠.png",
+    "slot": 3,
+    "sha256": "7fd270802be290c8c2c5e47d388d2323cb216c28b3425e15d969cfc15eda32a0",
+    "local": "/assets/skills/capture-7fd270802be290c8c2c5e47d388d2323cb216c28b3425e15d969cfc15eda32a0.png"
+  }
+]

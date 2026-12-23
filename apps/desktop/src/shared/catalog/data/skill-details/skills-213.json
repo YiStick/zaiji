@@ -1,0 +1,147 @@
+[
+  {
+    "heroId": "318",
+    "awakened": false,
+    "id": "3181",
+    "name": "吐丝",
+    "type": "普攻",
+    "icon": "/assets/skills/capture-f9115eb83de45c0475c5dbd0feafbfc44b0d95112f5e11c4b27b00d1d2f292d0.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:99:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:99:1"
+        ],
+        "upgrade": "伤害增加至66%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:99:1"
+        ],
+        "upgrade": "附加中毒增至2级"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:99:1"
+        ],
+        "upgrade": "伤害增加至72%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "tips:2:1",
+          "buff:99:1"
+        ],
+        "upgrade": "附加中毒增至3级"
+      }
+    ],
+    "effects": {
+      "tips:2:1": {
+        "description": "此概率受到效果命中属性影响。",
+        "name": "基础概率",
+        "references": []
+      },
+      "buff:99:1": {
+        "description": "降低10%速度，受到间接伤害时，视同降低 10点×中毒等级 防御，多个中毒可叠加计算。",
+        "name": "中毒",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "向敌方目标喷射毒液，造成攻击60%伤害并有100%基础概率附加1级中毒，持续2回合。"
+  },
+  {
+    "heroId": "318",
+    "awakened": false,
+    "id": "3182",
+    "name": "破茧",
+    "type": "被动",
+    "icon": "/assets/skills/capture-e3d3f49246a4ce1dcf02dd3e24d3bdd73ccca7d0b59a51b85f43510161a2794f.png",
+    "levels": [
+      {
+        "level": 1,
+        "cost": 0,
+        "references": [
+          "buff:99:1",
+          "tips:5:1"
+        ],
+        "upgrade": ""
+      },
+      {
+        "level": 2,
+        "cost": 0,
+        "references": [
+          "buff:99:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害伤害增至12%"
+      },
+      {
+        "level": 3,
+        "cost": 0,
+        "references": [
+          "buff:99:1",
+          "tips:5:1"
+        ],
+        "upgrade": "引爆后，再附加1个提升1级的中毒，持续回合数+1"
+      },
+      {
+        "level": 4,
+        "cost": 0,
+        "references": [
+          "buff:99:1",
+          "tips:5:1"
+        ],
+        "upgrade": "间接伤害伤害增至16%"
+      },
+      {
+        "level": 5,
+        "cost": 0,
+        "references": [
+          "buff:99:1",
+          "tips:5:1"
+        ],
+        "upgrade": "当敌方每有一个单位有中毒效果时，於菊虫速度提高10点"
+      }
+    ],
+    "effects": {
+      "buff:99:1": {
+        "description": "降低10%速度，受到间接伤害时，视同降低 10点×中毒等级 防御，多个中毒可叠加计算。",
+        "name": "中毒",
+        "references": [
+          "tips:5:1"
+        ]
+      },
+      "tips:5:1": {
+        "description": "伤害类型的一种，不会触发御魂效果，无法被分担，对防御为0的敌人必定暴击。",
+        "name": "间接伤害",
+        "references": []
+      }
+    },
+    "baseDescription": "喷射毒液造成伤害时，若目标带有中毒，则随机引爆其中1个，并造成攻击8%×该中毒等级的间接伤害。"
+  }
+]
