@@ -1,4 +1,4 @@
-/** @file 两阶段编排构建前检查：先并发执行静态、原生与子包覆盖率，全部通过后再独占 CPU 运行桌面端覆盖率测试。 */
+/** @file 两阶段编排构建前检查：阶段 1 并发执行静态与原生检查，阶段 2 独占 CPU 顺序运行子包与桌面端覆盖率测试。 */
 import { spawn } from 'node:child_process';
 
 /** 从包管理器入口启动脚本，Windows 下无需通过 shell 拼接参数。 */
@@ -9,15 +9,11 @@ const isNodeEntry = /\.[cm]?js$/i.test(manager);
 const program = isNodeEntry ? process.execPath : manager;
 const prefix = isNodeEntry ? [manager, 'run'] : ['run'];
 
-/** 阶段 1 并发检查清单：与桌面端 jsdom 覆盖率错峰，避免与 check:static 内部 7 路并发叠加抢满 CPU。 */
-const stageOneScripts: readonly string[] = [
-  'check:static',
-  'test:native',
-  'test:packages:coverage',
-];
+/** 阶段 1 并发检查清单：仅运行静态门禁与原生 Rust 检查，避免与 jsdom 覆盖率测试互相抢满 CPU。 */
+const stageOneScripts: readonly string[] = ['check:static', 'test:native'];
 
-/** 阶段 2 独占检查脚本：待阶段 1 全部通过后独占 CPU 运行，消除 jsdom 测试超时抖动。 */
-const stageTwoScript = 'test:coverage';
+/** 阶段 2 独占检查清单：待编译与静态检查全部通过后按序独占 CPU 运行，消除 CI 低核环境下的 jsdom 超时抖动。 */
+const stageTwoScripts: readonly string[] = ['test:packages:coverage', 'test:coverage'];
 
 /**
  * 执行单项构建前检查并输出耗时。
@@ -60,19 +56,21 @@ async function main(): Promise<void> {
   );
   if (failures.length > 0) {
     console.error(
-      `[check:prebuild] 阶段 1 失败（${failures.length}/${stageOneScripts.length} 项未通过，耗时 ${stageOneSec} 秒），已提前终止，跳过 ${stageTwoScript}：`,
+      `[check:prebuild] 阶段 1 失败（${failures.length}/${stageOneScripts.length} 项未通过，耗时 ${stageOneSec} 秒），已提前终止，跳过阶段 2（${stageTwoScripts.join(' -> ')}）：`,
     );
     for (const failure of failures) console.error(failure.reason);
     process.exitCode = 1;
     return;
   }
   console.info(
-    `[check:prebuild] 阶段 1 全部 ${stageOneScripts.length} 项通过，耗时 ${stageOneSec} 秒；开始阶段 2（${stageTwoScript}）`,
+    `[check:prebuild] 阶段 1 全部 ${stageOneScripts.length} 项通过，耗时 ${stageOneSec} 秒；开始阶段 2（${stageTwoScripts.join(' -> ')}）`,
   );
 
-  /** 阶段 2 独占 CPU 执行桌面端覆盖率测试，避免并发争抢引发超时抖动。 */
+  /** 阶段 2 独占 CPU 顺序执行子包与桌面端覆盖率测试，避免并发争抢引发超时抖动。 */
   try {
-    await runCheck(stageTwoScript);
+    for (const script of stageTwoScripts) {
+      await runCheck(script);
+    }
   } catch (reason: unknown) {
     const totalSec = ((performance.now() - totalStarted) / 1000).toFixed(1);
     console.error(`[check:prebuild] 阶段 2 失败（总耗时 ${totalSec} 秒）：`);

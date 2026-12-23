@@ -41,9 +41,10 @@ export default defineConfig({
   /** 测试与生产构建共用真实分片索引，避免测试依赖另一份手工映射。 */
   plugins: [optimizedPublicAssets(), heroSkillIndex(), appearanceCatalogPlugin(), shuRulesPlugin()],
   test: {
-    /** 最多使用四个隔离线程，小核数机器按实际可用并发下降。 */
+    /** 最多使用四个隔离线程，小核数机器按实际可用并发下降，超时余量吸收 CI 覆盖率抖动。 */
     pool: 'threads',
     maxWorkers: Math.min(4, availableParallelism()),
+    testTimeout: 15_000,
     /** 每个文件保留独立状态，只有 DOM 项目初始化浏览器及组件测试替身。 */
     projects: [
       {
@@ -69,7 +70,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
-      reporter: ['text', 'json-summary', 'html'],
+      reporter: process.env.CI ? ['text', 'json-summary'] : ['text', 'json-summary', 'html'],
       reportsDirectory: 'coverage',
       // 当前基线防止覆盖率倒退，目标是持续提升至各项 100%。
       thresholds: { statements: 85, branches: 72, functions: 79, lines: 91 },

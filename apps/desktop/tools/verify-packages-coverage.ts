@@ -32,19 +32,34 @@ const targets =
 
 ok(targets.length > 0, `未匹配任何有效子包名：${requested.join(', ')}`);
 
-/** 逐层执行子包单测与 95% 覆盖率校验。 */
+/** 逐层执行子包单测与 95% 覆盖率校验（门禁仅需 text + json-summary，跳过随后即删的 HTML 报告以减少 Windows I/O）。 */
 for (const pkg of targets) {
   const pkgRoot = resolve(helperRoot, '../..', 'packages', pkg);
   const covDir = resolve(pkgRoot, 'coverage');
   if (existsSync(covDir)) rmSync(covDir, { recursive: true, force: true });
 
+  const started = performance.now();
   console.info(`
 [Layer Check] 开始核验 @zaiji/${pkg} 四项覆盖率（门禁 ≥ 95%）...`);
-  const run = spawnSync(process.execPath, [vitestEntry, 'run', '--root', pkgRoot, '--coverage'], {
-    cwd: helperRoot,
-    stdio: 'inherit',
-    windowsHide: true,
-  });
+  const run = spawnSync(
+    process.execPath,
+    [
+      vitestEntry,
+      'run',
+      '--root',
+      pkgRoot,
+      '--coverage',
+      '--coverage.reporter',
+      'text',
+      '--coverage.reporter',
+      'json-summary',
+    ],
+    {
+      cwd: helperRoot,
+      stdio: 'inherit',
+      windowsHide: true,
+    },
+  );
 
   const summaryPath = resolve(covDir, 'coverage-summary.json');
   const summaryRaw: unknown = existsSync(summaryPath)
@@ -52,8 +67,11 @@ for (const pkg of targets) {
     : null;
   if (existsSync(covDir)) rmSync(covDir, { recursive: true, force: true });
 
+  const elapsedSec = ((performance.now() - started) / 1000).toFixed(1);
   if (run.status !== 0) {
-    throw new Error(`@zaiji/${pkg} 单测或 95% 覆盖率门禁未通过（exit=${run.status ?? 1}）`);
+    throw new Error(
+      `@zaiji/${pkg} 单测或 95% 覆盖率门禁未通过（exit=${run.status ?? 1}，耗时 ${elapsedSec} 秒）`,
+    );
   }
   ok(
     summaryRaw !== null && typeof summaryRaw === 'object' && 'total' in summaryRaw,
@@ -64,6 +82,6 @@ for (const pkg of targets) {
     ok(total[key].pct >= 95, `@zaiji/${pkg} ${key} 覆盖率 ${total[key].pct}% 低于 95% 硬门禁`);
   }
   console.info(
-    `[PASS] @zaiji/${pkg} -> Statements ${total.statements.pct}% | Branches ${total.branches.pct}% | Functions ${total.functions.pct}% | Lines ${total.lines.pct}%`,
+    `[PASS] @zaiji/${pkg}（${elapsedSec}s）-> Statements ${total.statements.pct}% | Branches ${total.branches.pct}% | Functions ${total.functions.pct}% | Lines ${total.lines.pct}%`,
   );
 }

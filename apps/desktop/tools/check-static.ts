@@ -1,5 +1,6 @@
-/** @file 并行执行 8 项互相独立的只读静态门禁检查，输出单项与总耗时并在任一失败时阻断。 */
+/** @file 按可用 CPU 上限并发执行 8 项互相独立的只读静态门禁检查，输出单项与总耗时并在任一失败时阻断。 */
 import { spawn } from 'node:child_process';
+import { availableParallelism } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
@@ -97,23 +98,53 @@ async function runStaticCheck(task: StaticCheckTask, invoker: PnpmInvoker): Prom
   return (performance.now() - started) / 1000;
 }
 
-/** 并行拉起全部 7 项检查，汇总输出所有失败原因后再设置退出码。 */
+/**
+ * 按上限并发调度只读静态任务，既保持本机高速并行又避免 4 核 CI 与 Rust 编译同跑时进程过度抖动。
+ * @param items 待执行任务列表。
+ * @param maxConcurrency 同时在途子进程上限。
+ * @param invoker 已解析的包管理器调用信息。
+ * @returns 所有失败任务的错误列表。
+ */
+async function runWithConcurrencyLimit(
+  items: readonly StaticCheckTask[],
+  maxConcurrency: number,
+  invoker: PnpmInvoker,
+): Promise<unknown[]> {
+  const failures: unknown[] = [];
+  let cursor = 0;
+  const workerCount = Math.max(1, Math.min(maxConcurrency, items.length));
+  const workers = Array.from({ length: workerCount }, async () => {
+    while (cursor < items.length) {
+      const task = items[cursor]!;
+      cursor += 1;
+      try {
+        await runStaticCheck(task, invoker);
+      } catch (reason: unknown) {
+        failures.push(reason);
+      }
+    }
+  });
+  await Promise.all(workers);
+  return failures;
+}
+
+/** 按受控并发上限拉起全部 8 项检查，汇总输出所有失败原因后再设置退出码。 */
 const invoker = resolvePnpmInvoker();
+const maxConcurrency = Math.max(1, Math.min(process.env.CI ? 2 : 4, availableParallelism()));
 const totalStarted = performance.now();
-const results = await Promise.allSettled(tasks.map((task) => runStaticCheck(task, invoker)));
+const failures = await runWithConcurrencyLimit(tasks, maxConcurrency, invoker);
 const totalSec = ((performance.now() - totalStarted) / 1000).toFixed(2);
-const failures = results.filter(
-  (result): result is PromiseRejectedResult => result.status === 'rejected',
-);
 
 if (failures.length > 0) {
   console.error(
     `[check:static] 静态检查失败（${failures.length}/${tasks.length} 项未通过），总耗时 ${totalSec} 秒：`,
   );
   for (const failure of failures) {
-    console.error(failure.reason);
+    console.error(failure);
   }
   process.exitCode = 1;
 } else {
-  console.info(`[check:static] 全部 ${tasks.length} 项静态检查通过，总耗时 ${totalSec} 秒`);
+  console.info(
+    `[check:static] 全部 ${tasks.length} 项静态检查通过（并发上限 ${maxConcurrency}），总耗时 ${totalSec} 秒`,
+  );
 }
