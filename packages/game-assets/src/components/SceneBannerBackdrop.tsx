@@ -1,5 +1,6 @@
 /** @file 5 层纯 CSS/SVG 合成官网绘卷氛围背景 SceneBannerBackdrop（重负载/隐藏自动静默）。 */
 import type { ReactNode } from "react";
+import { GameAssetImg } from "./GameAssetImageContext.tsx";
 
 /** 飘落粒子意境主题。 */
 export type SceneParticleTheme = "maple" | "sakura" | "ember" | "snow" | "none";
@@ -59,7 +60,7 @@ export function SceneBannerBackdrop({
 
       {/* 第 2 层：官网/内置绘卷原画缓慢呼吸层 */}
       {bannerUrl && (
-        <img
+        <GameAssetImg
           src={bannerUrl}
           alt=""
           aria-hidden="true"
