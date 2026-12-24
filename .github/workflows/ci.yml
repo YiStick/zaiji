@@ -14,7 +14,7 @@ jobs:
   verify:
     name: Windows 全仓静态、单测与构建校验
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -50,6 +50,14 @@ jobs:
             apps/desktop/src-tauri -> target
             crates/multi-launch -> target
             crates/live-reader -> target
+
+      - name: 缓存桌面端图片编码产物
+        uses: actions/cache@v4
+        with:
+          path: apps/desktop/.asset-cache/image-codec
+          key: windows-image-codec-v1-${{ hashFiles('apps/desktop/tools/image-codec.ts', 'apps/desktop/tools/image-policy.ts', 'apps/desktop/public/**/*.png') }}
+          restore-keys: |
+            windows-image-codec-v1-
 
       - name: 安装前端依赖
         run: pnpm install --frozen-lockfile
