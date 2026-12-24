@@ -77,8 +77,8 @@ export function auditRepositoryFiles(root: string, paths: readonly string[]): Re
     /** 历史归档目录 docs/archive/ 只读冻结，不校验指向历史路径的相对链接。 */
     if (file.startsWith('docs/archive/')) continue;
     for (const match of text.matchAll(/\]\(([^)]+)\)/g)) {
-      /** link 去除锚点；网络来源和明确的外部协议不当作本地源码依赖。 */
-      const link = match[1].replace(/^<|>$/g, '').split('#')[0];
+      /** link 去除锚点并统一为 POSIX 斜杠；网络来源和明确的外部协议不当作本地源码依赖。 */
+      const link = match[1].replace(/^<|>$/g, '').split('#')[0].replaceAll('\\', '/');
       if (!link || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(link)) continue;
       /** target 和 local 是实际目标及 Git 相对位置，不能借用仓库外或被忽略的旧产物。 */
       const target = resolve(dirname(location), link);

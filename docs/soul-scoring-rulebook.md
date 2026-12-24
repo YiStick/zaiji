@@ -468,7 +468,7 @@ v0.2 资料补全阶段的六个相关测试文件共 16 项通过，当时全�
 
 内置草案共有 529 条转换条件，覆盖 57 种普通、13 种首领套装。529 是条件拆分结果，不是博主声明的标准数量。转换资料中的每次 15 分、保留 70 分及胚子腿数限制不属于作者满级阈值，均未移植。平安志低、中、高练度三份各 28 条规则全部限制 0–2 级，不能直接用来判断 +15。
 
-原图及来源哈希见[参考资料说明](..\apps\desktop\references\community-soul-guides\2026-11-07\说明.md)。助势八套未在这份来源的满级条件内，当前全部保留。
+原图及来源哈希见[参考资料说明](../apps/desktop/references/community-soul-guides/2026-11-07/说明.md)。助势八套未在这份来源的满级条件内，当前全部保留。
 
 ## 先计每种适用用途
 
@@ -731,94 +731,94 @@ v0.2 资料补全阶段的六个相关测试文件共 16 项通过，当时全�
 
 | 编号 | 式神 | 用途候选 | 必须检查的机制 | 原始资料 |
 | --- | --- | --- | --- | --- |
-| 217 | 大天狗 | 攻暴、多段 | 成长层数改变伤害；针女及歌伎按实际攻击事件计数。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\217-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\217-1.json) |
-| 219 | 酒吞童子 | 攻暴、普攻 | 狂气改变普攻次数；反击与主动普攻的次数条件不同。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\219-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\219-1.json) |
-| 248 | 荒川之主 | 攻暴、暴击 | 暴击附加伤害和吸血；血线与逐流状态单列。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\248-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\248-1.json) |
-| 255 | 阎魔 | 极速、速命 | 变形是基础概率；不能把技能上的100%沉默理解成全场景必控。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\255-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\255-1.json) |
-| 258 | 两面佛 | 攻暴、速命、间伤 | 直接与间接伤害混合；防御、攻击比较和减防分别建模。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\258-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\258-1.json) |
-| 259 | 小鹿男 | 极速、速抗、速命 | 推条到末端才触发眩晕判定，速度关系影响控制价值。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\259-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\259-1.json) |
-| 265 | 茨木童子 | 攻暴、溢出 | 迁怒依赖击杀及过量伤害，单目标面板不足以代表清场。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\265-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\265-1.json) |
-| 266 | 青行灯 | 攻暴、极攻、功能 | 鬼火数量和双方差值影响效果；追加真实伤害有初始攻击上限。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\266-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\266-1.json) |
-| 269 | 妖刀姬 | 攻暴、多段 | 暴击叠爆伤与350%姿态门槛影响长线收益；不能只看开场面板。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\269-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\269-1.json) |
-| 272 | 一目连 | 生命护盾、生存 | 护盾及爆盾以生命为来源；治疗、恢复和护盾分项核实。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\272-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\272-1.json) |
-| 279 | 花鸟卷 | 生命治疗、速抗 | 飞鸟治疗概率、数量及行动条影响频率；攻击输出另设用途。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\279-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\279-1.json) |
-| 280 | 辉夜姬 | 生存、速抗、供火 | 鬼火与幻境是功能价值，不把双暴默认计为核心。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\280-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\280-1.json) |
-| 283 | 荒 | 攻暴、多段、供火约束 | 鬼火决定攻击段数与幻境协战，按战斗长度区分。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\283-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\283-1.json) |
-| 288 | 彼岸花 | 攻暴或速命、血线 | 输出花与控制花分模板；花海层数受生命比例影响。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\288-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\288-1.json) |
-| 292 | 雪童子 | 攻暴、速命、传导 | 攻击与传导可触发冰冻；技能加命中不等于永久面板命中。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\292-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\292-1.json) |
-| 294 | 奴良陆生 | 攻暴、普攻、速抗 | 反击和协战分别计算；触发抵抗也可能启动反击。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\294-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\294-1.json) |
-| 296 | 山风 | 攻击暴伤、间伤 | 指定攻击必暴及低血必暴有条件；普通普攻不能一并忽略暴击。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\296-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\296-1.json) |
-| 300 | 玉藻前 | 攻暴、击杀转火 | 技能切换和击杀转火影响次数；普攻控制另设用途。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\300-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\300-1.json) |
-| 304 | 御馔津 | 速命、速抗或攻暴 | 射箭发动概率与箭的控制命中是两次判定；不触发目标御魂。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\304-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\304-1.json) |
-| 305 | 卖药郎 | 极攻或攻暴、阈值 | 看破触发取决于天平和目标血线；退魔有攻击上限。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\305-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\305-1.json) |
-| 308 | 鬼灯 | 速命、攻暴 | 对眩晕目标必暴，不能把全程伤害设为无条件必暴。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\308-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\308-1.json) |
-| 311 | 面灵气 | 极速、间伤 | 拉条和间伤分任务；面具层数改变速度、抗性与增伤。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\311-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\311-1.json) |
-| 312 | 鬼切 | 攻暴、普攻 | 追击触发血线与无视目标御魂分开；不等同自身御魂失效。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\312-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\312-1.json) |
-| 313 | 犬夜叉 | 攻暴、多段、反击 | 武器阶段与风劲影响伤害、回合外行动和生命上限压制。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\313-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\313-1.json) |
-| 314 | 杀生丸 | 攻暴、速命 | 减防与破碎印记有命中条件，护身效果受已损生命影响。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\314-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\314-1.json) |
-| 316 | 白藏主 | 生命防御、速抗 | 初始加速与抵抗随守护数量变化；代承伤对象按血线选择。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\316-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\316-1.json) |
-| 319 | 桔梗 | 攻暴、速命、攻击盾 | 结界以攻击为来源；破魔被驱散后的封印另判定。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\319-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\319-1.json) |
-| 325 | 八岐大蛇 | 攻暴、功能、召唤 | 蛇魔继承属性及首个转化者四件套；不能只算大蛇本人六件。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\325-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\325-1.json) |
-| 330 | 不知火 | 功能生存或攻暴 | 离殇额外暴击只在对应形态；结界额外普攻有独立触发限制。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\330-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\330-1.json) |
-| 333 | 大岳丸 | 攻暴、放逐 | 偷取目标初始攻击和防御有自身上限；剑狱伤害独立事件。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\333-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\333-1.json) |
-| 337 | 黑崎一护 | 攻暴、多段 | 致命触发替换技能与无法分担伤害独立；不把复活套默认套用。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\337-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\337-1.json) |
-| 338 | 泷夜叉姬 | 攻暴、多形态 | 不同奥义有破防或触发限制，按选中的招式评价。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\338-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\338-1.json) |
-| 344 | 云外镜 | 攻暴或防御辅助 | 阴态防御转攻击、阳态攻击转防御；初始攻防比决定姿态。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\344-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\344-1.json) |
-| 345 | 鬼童丸 | 攻暴、速抗 | 锁链、隐匿和追击时点影响有效攻击次数与速度需求。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\345-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\345-1.json) |
-| 347 | 缘结神 | 生命治疗、速抗 | 增伤和再行动需要缘层数；治疗与溢出护盾分别计算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\347-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\347-1.json) |
-| 351 | 铃鹿御前 | 攻暴、速抗 | 强制敌方普攻与多段输出分任务；鬼火消耗带来属性成长。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\351-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\351-1.json) |
-| 353 | 紧那罗 | 攻暴、治疗、长线 | 律音改变加爆伤、治疗与行动频率；开场和叠满分列。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\353-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\353-1.json) |
-| 356 | 千姬 | 极攻、供火或攻暴 | 海原贝戟、潮声、拔锤和最终形态必须区分。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\356-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\356-1.json) |
-| 359 | 灶门炭治郎 | 攻暴、多段、限次 | 根据目标状态改变技能；限次真实伤害受攻击上限约束。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\359-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\359-1.json) |
-| 360 | 灶门祢豆子 | 极速、功能或攻暴 | 拉条与加爆伤给队友；鬼化、沉睡和自身输出另设场景。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\360-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\360-1.json) |
-| 363 | 帝释天 | 极攻、速命或功能 | 对怪金莲追加真实伤害不能按普通攻击乘爆伤；斗技操控另算命中。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\363-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\363-1.json) |
-| 364 | 阿修罗 | 攻暴、卡速 | 初始速度比较提供条件增伤；理性和转火次数影响总伤害。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\364-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\364-1.json) |
-| 369 | 食灵 | 极攻、生存、队伍约束 | 协战对象看初始爆伤最高；飨食关联队友伤害及攻击上限需独立模型。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\369-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\369-1.json) |
-| 370 | 饭笥 | 攻暴、多段、回合外 | 储备粮、吞食天地和分摊真实伤害分别计算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\370-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\370-1.json) |
-| 373 | 夜刀神 | 极攻、速抗或速命 | 楔效果分支、真实伤害及不触发御魂条件逐项区分。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\373-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\373-1.json) |
-| 376 | 铃彦姬 | 攻暴、血线、供火 | 追加攻击消耗生命与鬼火；治疗伙伴能否补满是队伍条件。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\376-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\376-1.json) |
-| 379 | 不见岳 | 极防、增益、治疗 | 增攻、云衣、盾与治疗按初始防御和队友攻击上限分别计算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\379-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\379-1.json) |
-| 386 | 我妻善逸 | 攻暴、普攻 | 沉睡、霹雳层数和末次攻击强化影响收益。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\386-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\386-1.json) |
-| 387 | 嘴平伊之助 | 攻暴或功能 | 追随攻击最高式神的拉条；必须检查队伍属性排序。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\387-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\387-1.json) |
-| 389 | 须佐之男 | 攻暴、多段 | 天威借用者的初始攻击会限制伤害；本人输出与借用分列。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\389-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\389-1.json) |
-| 391 | 寻香行 | 攻击暴伤、间伤、速命 | 防御差及减防层数影响增伤；间伤必暴需敌方防御条件。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\391-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\391-1.json) |
-| 392 | 季 | 攻击暴伤、非暴击 | 无法暴击；暴伤转非暴击增益，不能用普通满暴攻击公式。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\392-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\392-1.json) |
-| 394 | 月读 | 攻暴或生存、召唤 | 虚假之月继承、生命与转移概率影响功能；召唤物另列。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\394-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\394-1.json) |
-| 397 | 坂田银时 | 攻暴、速命、反击 | 嘲讽和挑衅触发糖分；治疗以攻击为来源。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\397-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\397-1.json) |
-| 399 | 言灵 | 速命、功能或攻暴 | 义火与沉默触发有技能条件；护盾与输出模式分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\399-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\399-1.json) |
-| 500 | 神乐&定春 | 攻击护盾、功能或攻暴 | 伤害补盾受攻击上限限制；拉条与盾的主要目标不同。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\500-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\500-1.json) |
-| 550 | 孔雀明王 | 攻暴命、形态 | 五级羽化在开屏时命中转攻击；开屏加暴击、命中需按阶段计入。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\550-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\550-1.json) |
-| 553 | 闻人翊悬 | 攻暴、多段、变身 | 火浣带来攻防成长及再行动；昭神形态单独计算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\553-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\553-1.json) |
-| 556 | 天照 | 攻暴、队伍技能复制 | 天晖选中初始攻击最高队友；复制技能系数不等于复制最终伤害。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\556-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\556-1.json) |
-| 557 | 伊邪那美 | 速命、功能或攻暴 | 先机选攻击最高队友；毁灭减防与增益依被辅助者属性。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\557-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\557-1.json) |
-| 561 | 泷 | 极防、功能暴击 | 初始暴击影响戒备层数；防御真实伤害不乘爆伤，盾看初始生命。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\561-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\561-1.json) |
-| 563 | 初音未来 | 极速、供火增益或攻暴 | 节奏改变速度，序幕加攻需确认形态与持续时间。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\563-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\563-1.json) |
-| 564 | 镜音铃·连 | 生命防御、间伤 | 当前血量转盾，盾余量决定间伤；同时存在初始攻击上限。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\564-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\564-1.json) |
-| 567 | 申屠子夜 | 攻暴、速命、冰冻 | 昭神形态与冰冻改变段数；联动伤害上限关联施加者初始攻击。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\567-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\567-1.json) |
-| 569 | 猫川 | 攻击治疗、速抗 | 泉涌按攻击恢复；行动条上的私汤位置影响频率。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\569-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\569-1.json) |
-| 570 | 祸津神 | 生命护盾、生命输出 | 生命输出及扣血均有攻击上限；咒纱反伤不再重复乘爆伤。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\570-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\570-1.json) |
-| 573 | 龙珏 | 攻暴、血线机制 | 玄血替代伤害和生命结算，不能只凭面板断定存活或伤害。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\573-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\573-1.json) |
-| 575 | 封阳君 | 攻暴、速命或攻击盾 | 不同流派、深冻与爆盾拆开；触发攻击和直接技能分事件。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\575-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\575-1.json) |
-| 576 | 夏目&猫老师 | 极攻、治疗、功能 | 草药数量影响加攻；猫老师的伤害无视御魂效果需要单列。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\576-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\576-1.json) |
-| 577 | 鬼金羊 | 速命、速抗、功能 | 长星锁的基础概率与鬼火干预分开，纯功能不默认双暴。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\577-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\577-1.json) |
-| 581 | 歌留多 | 攻击暴伤、间伤 | 花忆层数影响间伤与无视防御；普通攻击仍有自己的暴击判定。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\581-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\581-1.json) |
-| 582 | 巡音流歌 | 速抗、功能 | 初始抵抗按40%一档提供减伤；跨档收益不能线性打分。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\582-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\582-1.json) |
-| 583 | 卑弥呼 | 功能、生存、队伍约束 | 时之辉先机选择初始攻击最高队友，特殊回合不等同普通回合。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\583-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\583-1.json) |
-| 585 | 荒骷髅 | 生命、极攻、真实伤害 | 按已损生命输出且受初始攻击上限；与同名首领御魂区分。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\585-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\585-1.json) |
-| 587 | 木之本樱 | 速命、功能或攻暴 | 魔力和敌方血线触发幻影，怪物基础概率不同。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\587-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\587-1.json) |
-| 588 | 李小狼 | 极攻或攻暴 | 扣除初始生命上限有初始攻击封顶且对怪物无效，末次攻击另算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\588-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\588-1.json) |
-| 591 | 雪御前 | 攻暴、多段、召唤 | 蓝璃生命来自初始攻击且继承暴击等属性；召唤和本体分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\591-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\591-1.json) |
-| 592 | 平将门 | 攻暴或极防、姿态 | 初始攻击与防御七倍关系决定开场；防守恢复受初始攻击上限约束。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\592-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\592-1.json) |
-| 596 | 神无月 | 功能、生存、御魂概率 | 美梦必成改变初始四件套概率；不直接改成所有控制必定命中。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\596-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\596-1.json) |
-| 597 | 葛叶 | 极速辅助或攻暴 | 庇佑、幻化、大妖姿态分任务；11月测试调整不混入正式服。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\597-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\597-1.json) |
-| 600 | 市加美 | 攻暴或攻击恢复 | 刃形态改变暴击、抗性、防御和无视防御，不能固定要求同一暴击。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\600-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\600-1.json) |
-| 601 | 思金神 | 极攻、功能、固定伤害 | 启蒙按队友伤害并受自身初始攻击上限约束；不能重复乘自身爆伤。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\601-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\601-1.json) |
-| 603 | 毗沙门天 | 速抗、功能或攻暴 | 象鼓分摊与生命扣除分开，后者存在初始攻击上限。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\603-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\603-1.json) |
-| 604 | 不相狐禅 | 极攻或生命输出、速命 | 攻生比例决定伤害分支；骰子交换与上限、恢复另算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\604-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\604-1.json) |
-| 605 | 洛天依 | 生命、功能、速度 | 共鸣和韵转恢复按生命；爆伤增益不要求自身满暴。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\605-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\605-1.json) |
-| 606 | 言和 | 生命治疗、间伤、攻击上限 | 治疗与间伤分模板，后者有初始攻击上限和奏乐阶段。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\606-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\606-1.json) |
-| 608 | 石长姬 | 攻暴、属性记录 | 按行动记录并同步属性最大值，不能统一当作开场复制全队最高。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\608-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\608-1.json) |
-| 609 | 咲耶 | 极速、功能或攻暴 | 刹那增益关联初始速度与技能等级；易碎消失阈值关联初始攻击。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\609-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\609-1.json) |
+| 217 | 大天狗 | 攻暴、多段 | 成长层数改变伤害；针女及歌伎按实际攻击事件计数。 | [基础](../apps/desktop/references/official-skills/2026-11-07/217-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/217-1.json) |
+| 219 | 酒吞童子 | 攻暴、普攻 | 狂气改变普攻次数；反击与主动普攻的次数条件不同。 | [基础](../apps/desktop/references/official-skills/2026-11-07/219-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/219-1.json) |
+| 248 | 荒川之主 | 攻暴、暴击 | 暴击附加伤害和吸血；血线与逐流状态单列。 | [基础](../apps/desktop/references/official-skills/2026-11-07/248-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/248-1.json) |
+| 255 | 阎魔 | 极速、速命 | 变形是基础概率；不能把技能上的100%沉默理解成全场景必控。 | [基础](../apps/desktop/references/official-skills/2026-11-07/255-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/255-1.json) |
+| 258 | 两面佛 | 攻暴、速命、间伤 | 直接与间接伤害混合；防御、攻击比较和减防分别建模。 | [基础](../apps/desktop/references/official-skills/2026-11-07/258-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/258-1.json) |
+| 259 | 小鹿男 | 极速、速抗、速命 | 推条到末端才触发眩晕判定，速度关系影响控制价值。 | [基础](../apps/desktop/references/official-skills/2026-11-07/259-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/259-1.json) |
+| 265 | 茨木童子 | 攻暴、溢出 | 迁怒依赖击杀及过量伤害，单目标面板不足以代表清场。 | [基础](../apps/desktop/references/official-skills/2026-11-07/265-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/265-1.json) |
+| 266 | 青行灯 | 攻暴、极攻、功能 | 鬼火数量和双方差值影响效果；追加真实伤害有初始攻击上限。 | [基础](../apps/desktop/references/official-skills/2026-11-07/266-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/266-1.json) |
+| 269 | 妖刀姬 | 攻暴、多段 | 暴击叠爆伤与350%姿态门槛影响长线收益；不能只看开场面板。 | [基础](../apps/desktop/references/official-skills/2026-11-07/269-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/269-1.json) |
+| 272 | 一目连 | 生命护盾、生存 | 护盾及爆盾以生命为来源；治疗、恢复和护盾分项核实。 | [基础](../apps/desktop/references/official-skills/2026-11-07/272-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/272-1.json) |
+| 279 | 花鸟卷 | 生命治疗、速抗 | 飞鸟治疗概率、数量及行动条影响频率；攻击输出另设用途。 | [基础](../apps/desktop/references/official-skills/2026-11-07/279-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/279-1.json) |
+| 280 | 辉夜姬 | 生存、速抗、供火 | 鬼火与幻境是功能价值，不把双暴默认计为核心。 | [基础](../apps/desktop/references/official-skills/2026-11-07/280-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/280-1.json) |
+| 283 | 荒 | 攻暴、多段、供火约束 | 鬼火决定攻击段数与幻境协战，按战斗长度区分。 | [基础](../apps/desktop/references/official-skills/2026-11-07/283-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/283-1.json) |
+| 288 | 彼岸花 | 攻暴或速命、血线 | 输出花与控制花分模板；花海层数受生命比例影响。 | [基础](../apps/desktop/references/official-skills/2026-11-07/288-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/288-1.json) |
+| 292 | 雪童子 | 攻暴、速命、传导 | 攻击与传导可触发冰冻；技能加命中不等于永久面板命中。 | [基础](../apps/desktop/references/official-skills/2026-11-07/292-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/292-1.json) |
+| 294 | 奴良陆生 | 攻暴、普攻、速抗 | 反击和协战分别计算；触发抵抗也可能启动反击。 | [基础](../apps/desktop/references/official-skills/2026-11-07/294-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/294-1.json) |
+| 296 | 山风 | 攻击暴伤、间伤 | 指定攻击必暴及低血必暴有条件；普通普攻不能一并忽略暴击。 | [基础](../apps/desktop/references/official-skills/2026-11-07/296-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/296-1.json) |
+| 300 | 玉藻前 | 攻暴、击杀转火 | 技能切换和击杀转火影响次数；普攻控制另设用途。 | [基础](../apps/desktop/references/official-skills/2026-11-07/300-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/300-1.json) |
+| 304 | 御馔津 | 速命、速抗或攻暴 | 射箭发动概率与箭的控制命中是两次判定；不触发目标御魂。 | [基础](../apps/desktop/references/official-skills/2026-11-07/304-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/304-1.json) |
+| 305 | 卖药郎 | 极攻或攻暴、阈值 | 看破触发取决于天平和目标血线；退魔有攻击上限。 | [基础](../apps/desktop/references/official-skills/2026-11-07/305-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/305-1.json) |
+| 308 | 鬼灯 | 速命、攻暴 | 对眩晕目标必暴，不能把全程伤害设为无条件必暴。 | [基础](../apps/desktop/references/official-skills/2026-11-07/308-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/308-1.json) |
+| 311 | 面灵气 | 极速、间伤 | 拉条和间伤分任务；面具层数改变速度、抗性与增伤。 | [基础](../apps/desktop/references/official-skills/2026-11-07/311-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/311-1.json) |
+| 312 | 鬼切 | 攻暴、普攻 | 追击触发血线与无视目标御魂分开；不等同自身御魂失效。 | [基础](../apps/desktop/references/official-skills/2026-11-07/312-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/312-1.json) |
+| 313 | 犬夜叉 | 攻暴、多段、反击 | 武器阶段与风劲影响伤害、回合外行动和生命上限压制。 | [基础](../apps/desktop/references/official-skills/2026-11-07/313-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/313-1.json) |
+| 314 | 杀生丸 | 攻暴、速命 | 减防与破碎印记有命中条件，护身效果受已损生命影响。 | [基础](../apps/desktop/references/official-skills/2026-11-07/314-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/314-1.json) |
+| 316 | 白藏主 | 生命防御、速抗 | 初始加速与抵抗随守护数量变化；代承伤对象按血线选择。 | [基础](../apps/desktop/references/official-skills/2026-11-07/316-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/316-1.json) |
+| 319 | 桔梗 | 攻暴、速命、攻击盾 | 结界以攻击为来源；破魔被驱散后的封印另判定。 | [基础](../apps/desktop/references/official-skills/2026-11-07/319-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/319-1.json) |
+| 325 | 八岐大蛇 | 攻暴、功能、召唤 | 蛇魔继承属性及首个转化者四件套；不能只算大蛇本人六件。 | [基础](../apps/desktop/references/official-skills/2026-11-07/325-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/325-1.json) |
+| 330 | 不知火 | 功能生存或攻暴 | 离殇额外暴击只在对应形态；结界额外普攻有独立触发限制。 | [基础](../apps/desktop/references/official-skills/2026-11-07/330-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/330-1.json) |
+| 333 | 大岳丸 | 攻暴、放逐 | 偷取目标初始攻击和防御有自身上限；剑狱伤害独立事件。 | [基础](../apps/desktop/references/official-skills/2026-11-07/333-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/333-1.json) |
+| 337 | 黑崎一护 | 攻暴、多段 | 致命触发替换技能与无法分担伤害独立；不把复活套默认套用。 | [基础](../apps/desktop/references/official-skills/2026-11-07/337-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/337-1.json) |
+| 338 | 泷夜叉姬 | 攻暴、多形态 | 不同奥义有破防或触发限制，按选中的招式评价。 | [基础](../apps/desktop/references/official-skills/2026-11-07/338-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/338-1.json) |
+| 344 | 云外镜 | 攻暴或防御辅助 | 阴态防御转攻击、阳态攻击转防御；初始攻防比决定姿态。 | [基础](../apps/desktop/references/official-skills/2026-11-07/344-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/344-1.json) |
+| 345 | 鬼童丸 | 攻暴、速抗 | 锁链、隐匿和追击时点影响有效攻击次数与速度需求。 | [基础](../apps/desktop/references/official-skills/2026-11-07/345-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/345-1.json) |
+| 347 | 缘结神 | 生命治疗、速抗 | 增伤和再行动需要缘层数；治疗与溢出护盾分别计算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/347-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/347-1.json) |
+| 351 | 铃鹿御前 | 攻暴、速抗 | 强制敌方普攻与多段输出分任务；鬼火消耗带来属性成长。 | [基础](../apps/desktop/references/official-skills/2026-11-07/351-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/351-1.json) |
+| 353 | 紧那罗 | 攻暴、治疗、长线 | 律音改变加爆伤、治疗与行动频率；开场和叠满分列。 | [基础](../apps/desktop/references/official-skills/2026-11-07/353-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/353-1.json) |
+| 356 | 千姬 | 极攻、供火或攻暴 | 海原贝戟、潮声、拔锤和最终形态必须区分。 | [基础](../apps/desktop/references/official-skills/2026-11-07/356-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/356-1.json) |
+| 359 | 灶门炭治郎 | 攻暴、多段、限次 | 根据目标状态改变技能；限次真实伤害受攻击上限约束。 | [基础](../apps/desktop/references/official-skills/2026-11-07/359-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/359-1.json) |
+| 360 | 灶门祢豆子 | 极速、功能或攻暴 | 拉条与加爆伤给队友；鬼化、沉睡和自身输出另设场景。 | [基础](../apps/desktop/references/official-skills/2026-11-07/360-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/360-1.json) |
+| 363 | 帝释天 | 极攻、速命或功能 | 对怪金莲追加真实伤害不能按普通攻击乘爆伤；斗技操控另算命中。 | [基础](../apps/desktop/references/official-skills/2026-11-07/363-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/363-1.json) |
+| 364 | 阿修罗 | 攻暴、卡速 | 初始速度比较提供条件增伤；理性和转火次数影响总伤害。 | [基础](../apps/desktop/references/official-skills/2026-11-07/364-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/364-1.json) |
+| 369 | 食灵 | 极攻、生存、队伍约束 | 协战对象看初始爆伤最高；飨食关联队友伤害及攻击上限需独立模型。 | [基础](../apps/desktop/references/official-skills/2026-11-07/369-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/369-1.json) |
+| 370 | 饭笥 | 攻暴、多段、回合外 | 储备粮、吞食天地和分摊真实伤害分别计算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/370-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/370-1.json) |
+| 373 | 夜刀神 | 极攻、速抗或速命 | 楔效果分支、真实伤害及不触发御魂条件逐项区分。 | [基础](../apps/desktop/references/official-skills/2026-11-07/373-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/373-1.json) |
+| 376 | 铃彦姬 | 攻暴、血线、供火 | 追加攻击消耗生命与鬼火；治疗伙伴能否补满是队伍条件。 | [基础](../apps/desktop/references/official-skills/2026-11-07/376-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/376-1.json) |
+| 379 | 不见岳 | 极防、增益、治疗 | 增攻、云衣、盾与治疗按初始防御和队友攻击上限分别计算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/379-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/379-1.json) |
+| 386 | 我妻善逸 | 攻暴、普攻 | 沉睡、霹雳层数和末次攻击强化影响收益。 | [基础](../apps/desktop/references/official-skills/2026-11-07/386-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/386-1.json) |
+| 387 | 嘴平伊之助 | 攻暴或功能 | 追随攻击最高式神的拉条；必须检查队伍属性排序。 | [基础](../apps/desktop/references/official-skills/2026-11-07/387-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/387-1.json) |
+| 389 | 须佐之男 | 攻暴、多段 | 天威借用者的初始攻击会限制伤害；本人输出与借用分列。 | [基础](../apps/desktop/references/official-skills/2026-11-07/389-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/389-1.json) |
+| 391 | 寻香行 | 攻击暴伤、间伤、速命 | 防御差及减防层数影响增伤；间伤必暴需敌方防御条件。 | [基础](../apps/desktop/references/official-skills/2026-11-07/391-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/391-1.json) |
+| 392 | 季 | 攻击暴伤、非暴击 | 无法暴击；暴伤转非暴击增益，不能用普通满暴攻击公式。 | [基础](../apps/desktop/references/official-skills/2026-11-07/392-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/392-1.json) |
+| 394 | 月读 | 攻暴或生存、召唤 | 虚假之月继承、生命与转移概率影响功能；召唤物另列。 | [基础](../apps/desktop/references/official-skills/2026-11-07/394-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/394-1.json) |
+| 397 | 坂田银时 | 攻暴、速命、反击 | 嘲讽和挑衅触发糖分；治疗以攻击为来源。 | [基础](../apps/desktop/references/official-skills/2026-11-07/397-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/397-1.json) |
+| 399 | 言灵 | 速命、功能或攻暴 | 义火与沉默触发有技能条件；护盾与输出模式分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/399-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/399-1.json) |
+| 500 | 神乐&定春 | 攻击护盾、功能或攻暴 | 伤害补盾受攻击上限限制；拉条与盾的主要目标不同。 | [基础](../apps/desktop/references/official-skills/2026-11-07/500-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/500-1.json) |
+| 550 | 孔雀明王 | 攻暴命、形态 | 五级羽化在开屏时命中转攻击；开屏加暴击、命中需按阶段计入。 | [基础](../apps/desktop/references/official-skills/2026-11-07/550-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/550-1.json) |
+| 553 | 闻人翊悬 | 攻暴、多段、变身 | 火浣带来攻防成长及再行动；昭神形态单独计算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/553-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/553-1.json) |
+| 556 | 天照 | 攻暴、队伍技能复制 | 天晖选中初始攻击最高队友；复制技能系数不等于复制最终伤害。 | [基础](../apps/desktop/references/official-skills/2026-11-07/556-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/556-1.json) |
+| 557 | 伊邪那美 | 速命、功能或攻暴 | 先机选攻击最高队友；毁灭减防与增益依被辅助者属性。 | [基础](../apps/desktop/references/official-skills/2026-11-07/557-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/557-1.json) |
+| 561 | 泷 | 极防、功能暴击 | 初始暴击影响戒备层数；防御真实伤害不乘爆伤，盾看初始生命。 | [基础](../apps/desktop/references/official-skills/2026-11-07/561-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/561-1.json) |
+| 563 | 初音未来 | 极速、供火增益或攻暴 | 节奏改变速度，序幕加攻需确认形态与持续时间。 | [基础](../apps/desktop/references/official-skills/2026-11-07/563-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/563-1.json) |
+| 564 | 镜音铃·连 | 生命防御、间伤 | 当前血量转盾，盾余量决定间伤；同时存在初始攻击上限。 | [基础](../apps/desktop/references/official-skills/2026-11-07/564-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/564-1.json) |
+| 567 | 申屠子夜 | 攻暴、速命、冰冻 | 昭神形态与冰冻改变段数；联动伤害上限关联施加者初始攻击。 | [基础](../apps/desktop/references/official-skills/2026-11-07/567-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/567-1.json) |
+| 569 | 猫川 | 攻击治疗、速抗 | 泉涌按攻击恢复；行动条上的私汤位置影响频率。 | [基础](../apps/desktop/references/official-skills/2026-11-07/569-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/569-1.json) |
+| 570 | 祸津神 | 生命护盾、生命输出 | 生命输出及扣血均有攻击上限；咒纱反伤不再重复乘爆伤。 | [基础](../apps/desktop/references/official-skills/2026-11-07/570-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/570-1.json) |
+| 573 | 龙珏 | 攻暴、血线机制 | 玄血替代伤害和生命结算，不能只凭面板断定存活或伤害。 | [基础](../apps/desktop/references/official-skills/2026-11-07/573-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/573-1.json) |
+| 575 | 封阳君 | 攻暴、速命或攻击盾 | 不同流派、深冻与爆盾拆开；触发攻击和直接技能分事件。 | [基础](../apps/desktop/references/official-skills/2026-11-07/575-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/575-1.json) |
+| 576 | 夏目&猫老师 | 极攻、治疗、功能 | 草药数量影响加攻；猫老师的伤害无视御魂效果需要单列。 | [基础](../apps/desktop/references/official-skills/2026-11-07/576-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/576-1.json) |
+| 577 | 鬼金羊 | 速命、速抗、功能 | 长星锁的基础概率与鬼火干预分开，纯功能不默认双暴。 | [基础](../apps/desktop/references/official-skills/2026-11-07/577-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/577-1.json) |
+| 581 | 歌留多 | 攻击暴伤、间伤 | 花忆层数影响间伤与无视防御；普通攻击仍有自己的暴击判定。 | [基础](../apps/desktop/references/official-skills/2026-11-07/581-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/581-1.json) |
+| 582 | 巡音流歌 | 速抗、功能 | 初始抵抗按40%一档提供减伤；跨档收益不能线性打分。 | [基础](../apps/desktop/references/official-skills/2026-11-07/582-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/582-1.json) |
+| 583 | 卑弥呼 | 功能、生存、队伍约束 | 时之辉先机选择初始攻击最高队友，特殊回合不等同普通回合。 | [基础](../apps/desktop/references/official-skills/2026-11-07/583-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/583-1.json) |
+| 585 | 荒骷髅 | 生命、极攻、真实伤害 | 按已损生命输出且受初始攻击上限；与同名首领御魂区分。 | [基础](../apps/desktop/references/official-skills/2026-11-07/585-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/585-1.json) |
+| 587 | 木之本樱 | 速命、功能或攻暴 | 魔力和敌方血线触发幻影，怪物基础概率不同。 | [基础](../apps/desktop/references/official-skills/2026-11-07/587-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/587-1.json) |
+| 588 | 李小狼 | 极攻或攻暴 | 扣除初始生命上限有初始攻击封顶且对怪物无效，末次攻击另算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/588-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/588-1.json) |
+| 591 | 雪御前 | 攻暴、多段、召唤 | 蓝璃生命来自初始攻击且继承暴击等属性；召唤和本体分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/591-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/591-1.json) |
+| 592 | 平将门 | 攻暴或极防、姿态 | 初始攻击与防御七倍关系决定开场；防守恢复受初始攻击上限约束。 | [基础](../apps/desktop/references/official-skills/2026-11-07/592-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/592-1.json) |
+| 596 | 神无月 | 功能、生存、御魂概率 | 美梦必成改变初始四件套概率；不直接改成所有控制必定命中。 | [基础](../apps/desktop/references/official-skills/2026-11-07/596-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/596-1.json) |
+| 597 | 葛叶 | 极速辅助或攻暴 | 庇佑、幻化、大妖姿态分任务；11月测试调整不混入正式服。 | [基础](../apps/desktop/references/official-skills/2026-11-07/597-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/597-1.json) |
+| 600 | 市加美 | 攻暴或攻击恢复 | 刃形态改变暴击、抗性、防御和无视防御，不能固定要求同一暴击。 | [基础](../apps/desktop/references/official-skills/2026-11-07/600-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/600-1.json) |
+| 601 | 思金神 | 极攻、功能、固定伤害 | 启蒙按队友伤害并受自身初始攻击上限约束；不能重复乘自身爆伤。 | [基础](../apps/desktop/references/official-skills/2026-11-07/601-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/601-1.json) |
+| 603 | 毗沙门天 | 速抗、功能或攻暴 | 象鼓分摊与生命扣除分开，后者存在初始攻击上限。 | [基础](../apps/desktop/references/official-skills/2026-11-07/603-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/603-1.json) |
+| 604 | 不相狐禅 | 极攻或生命输出、速命 | 攻生比例决定伤害分支；骰子交换与上限、恢复另算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/604-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/604-1.json) |
+| 605 | 洛天依 | 生命、功能、速度 | 共鸣和韵转恢复按生命；爆伤增益不要求自身满暴。 | [基础](../apps/desktop/references/official-skills/2026-11-07/605-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/605-1.json) |
+| 606 | 言和 | 生命治疗、间伤、攻击上限 | 治疗与间伤分模板，后者有初始攻击上限和奏乐阶段。 | [基础](../apps/desktop/references/official-skills/2026-11-07/606-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/606-1.json) |
+| 608 | 石长姬 | 攻暴、属性记录 | 按行动记录并同步属性最大值，不能统一当作开场复制全队最高。 | [基础](../apps/desktop/references/official-skills/2026-11-07/608-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/608-1.json) |
+| 609 | 咲耶 | 极速、功能或攻暴 | 刹那增益关联初始速度与技能等级；易碎消失阈值关联初始攻击。 | [基础](../apps/desktop/references/official-skills/2026-11-07/609-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/609-1.json) |
 
 来源和未闭合项见下文对应章节。本表不构成御魂弃置指令。
 
@@ -831,57 +831,57 @@ v0.2 资料补全阶段的六个相关测试文件共 16 项通过，当时全�
 
 | 编号 | 式神 | 用途候选 | 必须检查的机制 | 原始资料 |
 | --- | --- | --- | --- | --- |
-| 315 | 少羽大天狗 | 攻暴、多段 | 逐风层数与敌方阵亡改变段数；单目标与群体分场景。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\315-0.json) |
-| 322 | 炼狱茨木童子 | 攻暴、溢出 | 敌方数量、鬼焰击杀与鬼手转火影响伤害；不能只比裸面板。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\322-0.json) |
-| 326 | 稻荷神御馔津 | 速抗、速命、功能 | 日曜和月影加成不同；射箭触发与控制命中是不同概率。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\326-0.json) |
-| 327 | 苍风一目连 | 攻击护盾、攻暴、溢出暴击 | 五级技能使初始暴击溢出转减伤及自身爆伤；护盾有初始攻击上限。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\327-0.json) |
-| 328 | 赤影妖刀姬 | 攻暴、收割 | 锁定和目标已损血比例影响速度与伤害；新回合独立判定。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\328-0.json) |
-| 331 | 御怨般若 | 速命、速抗或攻暴 | 结界封印和鬼面消耗分开；基础概率效果仍要算命中。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\331-0.json) |
-| 334 | 骁浪荒川之主 | 极攻、攻暴或低血线 | 站立浪伤关联全队初始攻击并有自身上限；死亡与存活用途分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\334-0.json) |
-| 339 | 烬天玉藻前 | 攻暴、队伍攻击 | 偷攻取场上目标且受自身初始攻击上限；双方及轮次必须给定。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\339-0.json) |
-| 341 | 鬼王酒吞童子 | 功能生存或攻暴 | 免控不等于所有场景无需抵抗；扣血增伤、血线和溅射分别计算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\341-0.json) |
-| 343 | 天剑韧心鬼切 | 攻暴、功能生存 | 分身继承与心剑限制协战、反击；危与目标御魂触发分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\343-0.json) |
-| 346 | 聆海金鱼姬 | 攻击治疗、攻暴或间伤 | 治疗和浪涌以攻击为来源；直接与间接伤害分项。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\346-0.json) |
-| 348 | 浮世青行灯 | 攻暴、长线供火 | 鬼火累计带来全队攻防；终话解锁前后分列，不能默认叠满。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\348-0.json) |
-| 352 | 缚骨清姬 | 极攻、间伤、功能 | 蛇灵、减防、中毒和降生命上限分项；对怪物封顶与对式神不同。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\352-0.json) |
-| 354 | 待宵姑获鸟 | 攻暴、普攻协战 | 普攻次数与强化普攻、墨影转火影响实际段数。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\354-0.json) |
-| 355 | 麓铭大岳丸 | 攻暴、血线或献祭队 | 驭魂与归骸阶段分开；队友阵亡是触发条件，不能奖励全队高生存。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\355-0.json) |
-| 357 | 初翎山风 | 攻暴、极速约束 | 迅风行动值提供动态爆伤；攻盾、猎目和击空分用途。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\357-0.json) |
-| 358 | 夜溟彼岸花 | 攻暴或控制、沉眠 | 沉眠回收溟种改变永久攻击和溟花层数，输出时点单列。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\358-0.json) |
-| 362 | 蝉冰雪女 | 防暴、极防、功能 | 永冬按防御，蝉翼看初始防御；凝结数量改变速度。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\362-0.json) |
-| 366 | 空相面灵气 | 极速或间伤、记录伤害 | 一线目记录伤害与黑光攻击分开；上限关联友方出场初始总攻击。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\366-0.json) |
-| 367 | 绘世花鸟卷 | 生命治疗、传导、生存 | 传导有生命上限封顶；治疗暴击另触发传导，暴击具有触发价值。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\367-0.json) |
-| 372 | 因幡辉夜姬 | 爆伤增益、供火 | 愿佑传爆伤和防御有上限；暴伤成长、技能等级和使用愿力数量分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\372-0.json) |
-| 377 | 梦寻山兔 | 速命、功能 | 变形基础概率与回合内命中提升分开；炸弹的减抗不能提前套用。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\377-0.json) |
-| 383 | 神堕八岐大蛇 | 攻暴、队伍攻击 | 封存和抽取队友初始攻击有自身封顶；蛇神姿态与献祭阶段分列。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\383-0.json) |
-| 385 | 大夜摩天阎魔 | 极速、速命、生命功能 | 轮回簿关联全队初始生命；变形和阎魔之目各有基础概率。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\385-0.json) |
-| 388 | 心狩鬼女红叶 | 攻暴、普攻 | 弹射、叶烬和协战关联目标分布；无视防御依林隐条件。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\388-0.json) |
-| 390 | 神启荒 | 攻暴、间伤、功能 | 星爆由敌方未消耗鬼火触发，不能按固定回合频率估算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\390-0.json) |
-| 393 | 禅心云外镜 | 速抗、生命功能 | 抵抗传递取初始抵抗；扣血、神镜盾和转恢复不能统一乘爆伤。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\393-0.json) |
-| 395 | 流光追月神 | 极速、速抗、供火 | 照君和鬼火溢出驱动攻速成长，不默认先机即满层。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\395-0.json) |
-| 396 | 修罗鬼童丸 | 攻暴、速命 | 魂网、失魂强普攻及追猎分触发路径；不触发目标御魂有专门范围。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\396-0.json) |
-| 551 | 寻森小鹿男 | 极速、速命或速抗 | 击退末端与牵缠分判定；森之心影响恢复与反制。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\551-0.json) |
-| 554 | 纺愿缘结神 | 生命治疗、爆伤增益 | 五级治疗暴击触发传爆伤，按自身40%且有上限；满暴有触发意义。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\554-0.json) |
-| 555 | 渺念萤草 | 极攻、攻击治疗 | 蒲公英之力和种子决定输出；消耗存储量的伤害不重复乘双暴。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\555-0.json) |
-| 559 | 本真三尾狐 | 攻暴、间伤、速抗 | 汲魄追击与狐印按已损生命间伤分别计算；狐印有初始攻击上限。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\559-0.json) |
-| 562 | 鲸汐千姬 | 攻击护盾、间伤、功能 | 双鲸、海凝存储和传导分开；海凝上限取初始攻击。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\562-0.json) |
-| 565 | 福悦座敷童子 | 速抗、功能或速命 | 初始抵抗50%门槛影响基础效果顺序，抵抗传递与变形命中分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\565-0.json) |
-| 566 | 晨晖惠比寿 | 生命功能、套装转移 | 自身四件套可转移给队友且有总增伤上限，不用自身单件输出评价。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\566-0.json) |
-| 568 | 龙吟铃鹿御前 | 攻暴或功能 | 按2026年8月后麓魂和固定追加建模；不沿用旧存攻、堆攻击辅助规则。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\568-0.json) |
-| 572 | 遥念烟烟罗 | 速命、生命护盾或攻暴 | 烟之鬼基础概率随状态变化；护盾与输出用途分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\572-0.json) |
-| 574 | 心友犬神 | 攻击护盾、功能或攻暴 | 阴阳师协同、雀之印和会心守势有时序；御魂触发对象需区分。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\574-0.json) |
-| 578 | 神酿星熊童子 | 速命、功能 | 驱使队友按攻击最高选择；结界混乱有回合内次数限制。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\578-0.json) |
-| 579 | 瑶音紧那罗 | 攻暴、队伍约束 | 玄象随初始攻击最高队友在其回合内助攻，不统一算回合外增伤。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\579-0.json) |
-| 580 | 晴思日和坊 | 极攻、攻击治疗 | 彩虹能量与治疗按初始攻击；护持和先机选择队友需检查排序。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\580-0.json) |
-| 584 | 时曜泷夜叉姬 | 攻暴、功能生存 | 回溯层数改变减伤和速度；时序效果不折成固定攻暴权重。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\584-0.json) |
-| 586 | 云间不见岳 | 防暴、极防、攻击上限 | 防御输出和治疗增攻分任务；每段伤害有初始攻击20倍上限。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\586-0.json) |
-| 590 | 妙主九命猫 | 功能、生存或攻暴 | 阴阳师喵的护驾攻击不触发自身与敌方御魂；不能按普通普攻套计分。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\590-0.json) |
-| 594 | 梦引蝴蝶精 | 生命治疗、功能 | 梦茧与治疗、先机选定初始攻击最高队友分别检查。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\594-0.json) |
-| 595 | 梦山白藏主 | 生命间伤、功能 | 生命间伤有初始攻击上限；攻击最高队友决定守护之印。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\595-0.json) |
-| 598 | 灼华桃花妖 | 生命治疗、满暴 | 初始暴击100%触发自身减伤；新蕊治疗暴击影响群体治疗。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\598-0.json) |
-| 599 | 蚀月吸血姬 | 攻暴、攻击恢复 | 生命上限提升影响速度和减伤；姿态、吸血和初始攻击恢复分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\599-0.json) |
-| 602 | 天火命铃彦姬 | 攻击护盾、攻暴 | 火幕按攻击，剩余盾爆炸另算；心火转移改变循环与增益。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\602-0.json) |
-| 607 | 百羽凤凰火 | 攻击护盾、功能或攻暴 | 羽茧与生命比例门槛相关；先机和回合外任务单独建模。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\607-0.json) |
+| 315 | 少羽大天狗 | 攻暴、多段 | 逐风层数与敌方阵亡改变段数；单目标与群体分场景。 | [基础](../apps/desktop/references/official-skills/2026-11-07/315-0.json) |
+| 322 | 炼狱茨木童子 | 攻暴、溢出 | 敌方数量、鬼焰击杀与鬼手转火影响伤害；不能只比裸面板。 | [基础](../apps/desktop/references/official-skills/2026-11-07/322-0.json) |
+| 326 | 稻荷神御馔津 | 速抗、速命、功能 | 日曜和月影加成不同；射箭触发与控制命中是不同概率。 | [基础](../apps/desktop/references/official-skills/2026-11-07/326-0.json) |
+| 327 | 苍风一目连 | 攻击护盾、攻暴、溢出暴击 | 五级技能使初始暴击溢出转减伤及自身爆伤；护盾有初始攻击上限。 | [基础](../apps/desktop/references/official-skills/2026-11-07/327-0.json) |
+| 328 | 赤影妖刀姬 | 攻暴、收割 | 锁定和目标已损血比例影响速度与伤害；新回合独立判定。 | [基础](../apps/desktop/references/official-skills/2026-11-07/328-0.json) |
+| 331 | 御怨般若 | 速命、速抗或攻暴 | 结界封印和鬼面消耗分开；基础概率效果仍要算命中。 | [基础](../apps/desktop/references/official-skills/2026-11-07/331-0.json) |
+| 334 | 骁浪荒川之主 | 极攻、攻暴或低血线 | 站立浪伤关联全队初始攻击并有自身上限；死亡与存活用途分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/334-0.json) |
+| 339 | 烬天玉藻前 | 攻暴、队伍攻击 | 偷攻取场上目标且受自身初始攻击上限；双方及轮次必须给定。 | [基础](../apps/desktop/references/official-skills/2026-11-07/339-0.json) |
+| 341 | 鬼王酒吞童子 | 功能生存或攻暴 | 免控不等于所有场景无需抵抗；扣血增伤、血线和溅射分别计算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/341-0.json) |
+| 343 | 天剑韧心鬼切 | 攻暴、功能生存 | 分身继承与心剑限制协战、反击；危与目标御魂触发分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/343-0.json) |
+| 346 | 聆海金鱼姬 | 攻击治疗、攻暴或间伤 | 治疗和浪涌以攻击为来源；直接与间接伤害分项。 | [基础](../apps/desktop/references/official-skills/2026-11-07/346-0.json) |
+| 348 | 浮世青行灯 | 攻暴、长线供火 | 鬼火累计带来全队攻防；终话解锁前后分列，不能默认叠满。 | [基础](../apps/desktop/references/official-skills/2026-11-07/348-0.json) |
+| 352 | 缚骨清姬 | 极攻、间伤、功能 | 蛇灵、减防、中毒和降生命上限分项；对怪物封顶与对式神不同。 | [基础](../apps/desktop/references/official-skills/2026-11-07/352-0.json) |
+| 354 | 待宵姑获鸟 | 攻暴、普攻协战 | 普攻次数与强化普攻、墨影转火影响实际段数。 | [基础](../apps/desktop/references/official-skills/2026-11-07/354-0.json) |
+| 355 | 麓铭大岳丸 | 攻暴、血线或献祭队 | 驭魂与归骸阶段分开；队友阵亡是触发条件，不能奖励全队高生存。 | [基础](../apps/desktop/references/official-skills/2026-11-07/355-0.json) |
+| 357 | 初翎山风 | 攻暴、极速约束 | 迅风行动值提供动态爆伤；攻盾、猎目和击空分用途。 | [基础](../apps/desktop/references/official-skills/2026-11-07/357-0.json) |
+| 358 | 夜溟彼岸花 | 攻暴或控制、沉眠 | 沉眠回收溟种改变永久攻击和溟花层数，输出时点单列。 | [基础](../apps/desktop/references/official-skills/2026-11-07/358-0.json) |
+| 362 | 蝉冰雪女 | 防暴、极防、功能 | 永冬按防御，蝉翼看初始防御；凝结数量改变速度。 | [基础](../apps/desktop/references/official-skills/2026-11-07/362-0.json) |
+| 366 | 空相面灵气 | 极速或间伤、记录伤害 | 一线目记录伤害与黑光攻击分开；上限关联友方出场初始总攻击。 | [基础](../apps/desktop/references/official-skills/2026-11-07/366-0.json) |
+| 367 | 绘世花鸟卷 | 生命治疗、传导、生存 | 传导有生命上限封顶；治疗暴击另触发传导，暴击具有触发价值。 | [基础](../apps/desktop/references/official-skills/2026-11-07/367-0.json) |
+| 372 | 因幡辉夜姬 | 爆伤增益、供火 | 愿佑传爆伤和防御有上限；暴伤成长、技能等级和使用愿力数量分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/372-0.json) |
+| 377 | 梦寻山兔 | 速命、功能 | 变形基础概率与回合内命中提升分开；炸弹的减抗不能提前套用。 | [基础](../apps/desktop/references/official-skills/2026-11-07/377-0.json) |
+| 383 | 神堕八岐大蛇 | 攻暴、队伍攻击 | 封存和抽取队友初始攻击有自身封顶；蛇神姿态与献祭阶段分列。 | [基础](../apps/desktop/references/official-skills/2026-11-07/383-0.json) |
+| 385 | 大夜摩天阎魔 | 极速、速命、生命功能 | 轮回簿关联全队初始生命；变形和阎魔之目各有基础概率。 | [基础](../apps/desktop/references/official-skills/2026-11-07/385-0.json) |
+| 388 | 心狩鬼女红叶 | 攻暴、普攻 | 弹射、叶烬和协战关联目标分布；无视防御依林隐条件。 | [基础](../apps/desktop/references/official-skills/2026-11-07/388-0.json) |
+| 390 | 神启荒 | 攻暴、间伤、功能 | 星爆由敌方未消耗鬼火触发，不能按固定回合频率估算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/390-0.json) |
+| 393 | 禅心云外镜 | 速抗、生命功能 | 抵抗传递取初始抵抗；扣血、神镜盾和转恢复不能统一乘爆伤。 | [基础](../apps/desktop/references/official-skills/2026-11-07/393-0.json) |
+| 395 | 流光追月神 | 极速、速抗、供火 | 照君和鬼火溢出驱动攻速成长，不默认先机即满层。 | [基础](../apps/desktop/references/official-skills/2026-11-07/395-0.json) |
+| 396 | 修罗鬼童丸 | 攻暴、速命 | 魂网、失魂强普攻及追猎分触发路径；不触发目标御魂有专门范围。 | [基础](../apps/desktop/references/official-skills/2026-11-07/396-0.json) |
+| 551 | 寻森小鹿男 | 极速、速命或速抗 | 击退末端与牵缠分判定；森之心影响恢复与反制。 | [基础](../apps/desktop/references/official-skills/2026-11-07/551-0.json) |
+| 554 | 纺愿缘结神 | 生命治疗、爆伤增益 | 五级治疗暴击触发传爆伤，按自身40%且有上限；满暴有触发意义。 | [基础](../apps/desktop/references/official-skills/2026-11-07/554-0.json) |
+| 555 | 渺念萤草 | 极攻、攻击治疗 | 蒲公英之力和种子决定输出；消耗存储量的伤害不重复乘双暴。 | [基础](../apps/desktop/references/official-skills/2026-11-07/555-0.json) |
+| 559 | 本真三尾狐 | 攻暴、间伤、速抗 | 汲魄追击与狐印按已损生命间伤分别计算；狐印有初始攻击上限。 | [基础](../apps/desktop/references/official-skills/2026-11-07/559-0.json) |
+| 562 | 鲸汐千姬 | 攻击护盾、间伤、功能 | 双鲸、海凝存储和传导分开；海凝上限取初始攻击。 | [基础](../apps/desktop/references/official-skills/2026-11-07/562-0.json) |
+| 565 | 福悦座敷童子 | 速抗、功能或速命 | 初始抵抗50%门槛影响基础效果顺序，抵抗传递与变形命中分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/565-0.json) |
+| 566 | 晨晖惠比寿 | 生命功能、套装转移 | 自身四件套可转移给队友且有总增伤上限，不用自身单件输出评价。 | [基础](../apps/desktop/references/official-skills/2026-11-07/566-0.json) |
+| 568 | 龙吟铃鹿御前 | 攻暴或功能 | 按2026年8月后麓魂和固定追加建模；不沿用旧存攻、堆攻击辅助规则。 | [基础](../apps/desktop/references/official-skills/2026-11-07/568-0.json) |
+| 572 | 遥念烟烟罗 | 速命、生命护盾或攻暴 | 烟之鬼基础概率随状态变化；护盾与输出用途分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/572-0.json) |
+| 574 | 心友犬神 | 攻击护盾、功能或攻暴 | 阴阳师协同、雀之印和会心守势有时序；御魂触发对象需区分。 | [基础](../apps/desktop/references/official-skills/2026-11-07/574-0.json) |
+| 578 | 神酿星熊童子 | 速命、功能 | 驱使队友按攻击最高选择；结界混乱有回合内次数限制。 | [基础](../apps/desktop/references/official-skills/2026-11-07/578-0.json) |
+| 579 | 瑶音紧那罗 | 攻暴、队伍约束 | 玄象随初始攻击最高队友在其回合内助攻，不统一算回合外增伤。 | [基础](../apps/desktop/references/official-skills/2026-11-07/579-0.json) |
+| 580 | 晴思日和坊 | 极攻、攻击治疗 | 彩虹能量与治疗按初始攻击；护持和先机选择队友需检查排序。 | [基础](../apps/desktop/references/official-skills/2026-11-07/580-0.json) |
+| 584 | 时曜泷夜叉姬 | 攻暴、功能生存 | 回溯层数改变减伤和速度；时序效果不折成固定攻暴权重。 | [基础](../apps/desktop/references/official-skills/2026-11-07/584-0.json) |
+| 586 | 云间不见岳 | 防暴、极防、攻击上限 | 防御输出和治疗增攻分任务；每段伤害有初始攻击20倍上限。 | [基础](../apps/desktop/references/official-skills/2026-11-07/586-0.json) |
+| 590 | 妙主九命猫 | 功能、生存或攻暴 | 阴阳师喵的护驾攻击不触发自身与敌方御魂；不能按普通普攻套计分。 | [基础](../apps/desktop/references/official-skills/2026-11-07/590-0.json) |
+| 594 | 梦引蝴蝶精 | 生命治疗、功能 | 梦茧与治疗、先机选定初始攻击最高队友分别检查。 | [基础](../apps/desktop/references/official-skills/2026-11-07/594-0.json) |
+| 595 | 梦山白藏主 | 生命间伤、功能 | 生命间伤有初始攻击上限；攻击最高队友决定守护之印。 | [基础](../apps/desktop/references/official-skills/2026-11-07/595-0.json) |
+| 598 | 灼华桃花妖 | 生命治疗、满暴 | 初始暴击100%触发自身减伤；新蕊治疗暴击影响群体治疗。 | [基础](../apps/desktop/references/official-skills/2026-11-07/598-0.json) |
+| 599 | 蚀月吸血姬 | 攻暴、攻击恢复 | 生命上限提升影响速度和减伤；姿态、吸血和初始攻击恢复分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/599-0.json) |
+| 602 | 天火命铃彦姬 | 攻击护盾、攻暴 | 火幕按攻击，剩余盾爆炸另算；心火转移改变循环与增益。 | [基础](../apps/desktop/references/official-skills/2026-11-07/602-0.json) |
+| 607 | 百羽凤凰火 | 攻击护盾、功能或攻暴 | 羽茧与生命比例门槛相关；先机和回合外任务单独建模。 | [基础](../apps/desktop/references/official-skills/2026-11-07/607-0.json) |
 
 来源和未闭合项见下文对应章节。本表不构成御魂弃置指令。
 
@@ -894,74 +894,74 @@ v0.2 资料补全阶段的六个相关测试文件共 16 项通过，当时全�
 
 | 编号 | 式神 | 用途候选 | 必须检查的机制 | 原始资料 |
 | --- | --- | --- | --- | --- |
-| 200 | 桃花妖 | 生命治疗、暴击、复活 | 单体治疗、治疗暴击后的群体收益和复活冷却分开；不把复活恢复量重复暴击。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\200-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\200-1.json) |
-| 201 | 雪女 | 速命、生命护盾 | 冰甲按生命；队友暴伤最高排序及怪物冰冻基础概率独立检查。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\201-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\201-1.json) |
-| 210 | 鬼使白 | 攻击间伤、速命 | 中毒、减疗与小鬼继承分开；间伤的暴击条件不能照搬直接伤害。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\210-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\210-1.json) |
-| 211 | 鬼使黑 | 攻暴、收割 | 技能按目标血线改变暴击与伤害，击败后追加回合影响御魂和火耗。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\211-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\211-1.json) |
-| 215 | 孟婆 | 速命、推条 | 沉默基础概率受命中影响，推条和未沉默分支独立。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\215-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\215-1.json) |
-| 220 | 犬神 | 攻暴、反击 | 守护对象、反击来源与攻击增益累计影响输出频率。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\220-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\220-1.json) |
-| 223 | 骨女 | 攻暴、生存 | 受击叠怨气带攻击，复活门槛与忽防三段分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\223-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\223-1.json) |
-| 231 | 鬼女红叶 | 攻暴、连锁 | 击败与红枫娃娃连锁按敌人数量和血线求值，不把爆炸当普通多段。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\231-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\231-1.json) |
-| 233 | 跳跳哥哥 | 生命、速度、速命 | 棺材继承被复活者生命速度，再加自身生命分摊；反击眩晕另算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\233-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\233-1.json) |
-| 242 | 傀儡师 | 攻暴、多段 | 追击取目标生命且受自身攻击上限约束，不能只看针女段数。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\242-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\242-1.json) |
-| 247 | 海坊主 | 攻暴、伤害治疗 | 治疗取实际伤害，不再额外乘一次治疗暴伤；恢复血量最低对象随时变化。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\247-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\247-1.json) |
-| 251 | 判官 | 攻暴、溢出暴击 | 目标损血提供暴击，五级无情将超百暴击转暴伤；直接与间伤分别求值。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\251-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\251-1.json) |
-| 252 | 凤凰火 | 速命、控制 | 眩晕需要目标已有减益或控制，偷暴击与烈焰触发不能合成一个概率。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\252-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\252-1.json) |
-| 253 | 吸血姬 | 攻暴、低血线 | 血线越低伤害越高，失血间伤有攻击上限；不能默认满血评分。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\253-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\253-1.json) |
-| 254 | 妖狐 | 攻暴、多段 | 聚气与随机连击次数决定期望，不能按固定最高段数计算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\254-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\254-1.json) |
-| 256 | 妖琴师 | 极速、速抗、功能 | 额外行动给指定队友，自己的输出面板通常不是功能目标。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\256-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\256-1.json) |
-| 257 | 食梦貘 | 速命、生命治疗 | 沉睡基础概率、沉睡唤醒和附带治疗分别核对。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\257-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\257-1.json) |
-| 260 | 清姬 | 速命、攻击间伤 | 减防上限与中毒逐目标累计；零防间伤条件另行检查暴击收益。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\260-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\260-1.json) |
-| 261 | 镰鼬 | 极速、速抗 | 再行动、拉条与抵抗增益有独立作用，不用总收益覆盖一速价值。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\261-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\261-1.json) |
-| 262 | 姑获鸟 | 攻暴、队伍攻击 | 总攻击是否全队最高影响羽初；协战与主动攻击事件分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\262-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\262-1.json) |
-| 263 | 二口女 | 攻暴、多段 | 妖气弹取得与消耗改变段数，不能假设每次满弹。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\263-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\263-1.json) |
-| 264 | 白狼 | 攻暴、补暴 | 无我自带暴击与冥想暴伤影响所需面板，按实际技能和轮次补足。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\264-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\264-1.json) |
-| 267 | 樱花妖 | 生命治疗、速命、攻击上限 | 友方行动治疗和落樱间伤分任务；后者有攻击上限。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\267-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\267-1.json) |
-| 268 | 惠比寿 | 生命、速度、旗帜 | 鲤鱼旗继承生命和速度并负责治疗，队友低血线速度增益影响配速。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\268-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\268-1.json) |
-| 270 | 络新妇 | 攻暴、速命 | 目标与自身速度关系决定分支，蛛印基础概率另算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\270-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\270-1.json) |
-| 271 | 般若 | 速命、控制 | 封印御魂与被动各受适用目标限制，不能当作所有伤害必定封印。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\271-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\271-1.json) |
-| 273 | 青坊主 | 攻暴、功能生存 | 佛光层数、敌方召唤物与亡魂分支分别计算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\273-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\273-1.json) |
-| 275 | 万年竹 | 攻暴、攻击增益 | 笛中剑心的守护与反击循环依赖队友和火耗。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\275-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\275-1.json) |
-| 276 | 夜叉 | 攻暴、随机连击 | 黄泉之海随机继续攻击与速度增益分开，期望和上限分列。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\276-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\276-1.json) |
-| 277 | 黑童子 | 攻暴、低血线、复活 | 连斩次数取自身血线，击败追击和残血生存都要模拟。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\277-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\277-1.json) |
-| 278 | 白童子 | 攻暴、收割复活 | 击败后的追加和亡者暂时复归依赖击败顺序。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\278-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\278-1.json) |
-| 281 | 烟烟罗 | 攻暴、多段、速命 | 烟鬼变形基础概率、躲避和多段伤害分模型。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\281-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\281-1.json) |
-| 282 | 金鱼姬 | 生命、攻击、召唤 | 金鱼继承生命攻击速度抵抗；承伤与敌方累计行动反击各自检查。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\282-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\282-1.json) |
-| 285 | 鸩 | 攻击间伤、速度 | 毒羽层数和再附加爆发有攻击上限，暴击权重不能固定照搬直伤。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\285-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\285-1.json) |
-| 286 | 以津真天 | 攻暴、普攻协战 | 黄金羽数量决定普攻段数，受击转羽和引爆改变循环。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\286-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\286-1.json) |
-| 287 | 匣中少女 | 生命护盾、速度 | 溢彩护盾按自身生命，回梦回溯与随机减益分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\287-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\287-1.json) |
-| 290 | 小松丸 | 速命、生命 | 变形控制与躲避概率不同；生命最高队友排序影响藏身对象。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\290-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\290-1.json) |
-| 291 | 书翁 | 生命、速度、记录伤害 | 天书记录、结算上限与保护治疗分开；暴击收益取对应结算条件。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\291-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\291-1.json) |
-| 293 | 百目鬼 | 速命、攻击间伤 | 凝视替换技能，邪光随凝视人数并有攻击上限。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\293-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\293-1.json) |
-| 295 | 追月神 | 速度、生命、功能 | 推进鬼火条与月之加护维持要求优先于攻击面板。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\295-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\295-1.json) |
-| 297 | 日和坊 | 生命治疗、暴击、复活 | 能量存储上限取生命，敌方回合治疗和娃娃牺牲复活分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\297-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\297-1.json) |
-| 298 | 薰 | 生命、速度、功能 | 鸮之守护与怒气形态、承伤和供火时点各自检查。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\298-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\298-1.json) |
-| 303 | 弈 | 攻暴、多段、速命 | 棋子颜色与层数改变集中伤害和附加效果，不能默认全部落同一目标。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\303-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\303-1.json) |
-| 307 | 猫掌柜 | 攻暴、速度 | 猫合战骑乘改变速度抵抗与小猫数量，状态切换重新计算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\307-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\307-1.json) |
-| 309 | 阿香 | 攻暴、速命 | 蛇之影层数增加伤害并解锁眩晕基础概率。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\309-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\309-1.json) |
-| 317 | 人面树 | 防御间伤、极防 | 防御差距带额外增伤，灾厄花层数和祸根之护的初始防御分别记录。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\317-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\317-1.json) |
-| 318 | 於菊虫 | 攻击间伤、速度、速命 | 中毒人数提供速度，虫怨复制中毒与多目标段数分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\318-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\318-1.json) |
-| 320 | 一反木绵 | 速度、功能、速命 | 束缚期间偷命中抵抗暴击，不能当作开场永久面板。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\320-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\320-1.json) |
-| 321 | 入殓师 | 攻击间伤、低速反击 | 魂隙伤害有攻击上限，开棺减速与防御抵抗增益影响行动。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\321-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\321-1.json) |
-| 324 | 化鲸 | 极攻、生命治疗、速度 | 齿甲上限取携带者攻击，体甲治疗取化鲸生命；不触发御魂的归属必须按原文。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\324-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\324-1.json) |
-| 329 | 海忍 | 攻暴、速命、反击 | 弱点改群攻与重复普攻有上限，偷袭混乱与敌方御魂禁触发分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\329-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\329-1.json) |
-| 332 | 久次良 | 攻暴、双重暴击、攻击护盾 | 鲸骨开暴击有双重结算；护盾、真实附伤和守备治疗另算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\332-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\332-1.json) |
-| 335 | 蟹姬 | 攻暴、低速爆发 | 来劲了与锤晕自己改变循环，二段伤害与蟹壳非暴击减伤分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\335-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\335-1.json) |
-| 336 | 朽木露琪亚 | 攻暴、速命、间伤 | 冰冻、冻伤间伤与无视抵抗各自计算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\336-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\336-1.json) |
-| 340 | 纸舞 | 攻暴、速命、反击 | 敌方施法叠落纸，纸刃引爆沉默需要独立命中模型。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\340-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\340-1.json) |
-| 342 | 星熊童子 | 速命、速度 | 混乱基础概率与驱使攻击事件有不同触发条件。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\342-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\342-1.json) |
-| 349 | 风狸 | 攻暴、速度 | 风符和机动时点影响伤害与后续行动；场景轮次必须指定。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\349-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\349-1.json) |
-| 350 | 蝎女 | 极攻、速度、间伤 | 蝎毒减防逐层累计，溅射间伤受自身攻击上限约束。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\350-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\350-1.json) |
-| 365 | 入内雀 | 极防、攻击交换、功能 | 腐血来自初始防御且受目标生命上限约束，附身交换攻防各有上限。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\365-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\365-1.json) |
-| 368 | 饴细工 | 生命治疗、功能 | 承伤对象按当前血线比例选取；甜意治疗与自身存活同时约束。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\368-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\368-1.json) |
-| 371 | 川猿 | 生命护盾、速命 | 变身、盾消失与混乱基础概率分开，普攻降低抵抗不能代替自身命中。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\371-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\371-1.json) |
-| 378 | 迦楼罗 | 速命、生命恢复、功能 | 惜羽附加基础概率与连续未触发补偿不同；消耗惜羽按自身生命恢复。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\378-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\378-1.json) |
-| 382 | 灵海蝶 | 生命治疗、速抗 | 治疗对象按生命比例最低选择，海衣附带状态与自身行动频率分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\382-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\382-1.json) |
-| 384 | 粉婆婆 | 速命、生命、间伤 | 粉妆层数、回合结算与恢复分别检查，不统一按直接伤害评分。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\384-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\384-1.json) |
-| 398 | 天逆每 | 速命、邀战、功能 | 恐惧层数改变沉默基础概率，邀战要建队友面板及事件归属。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\398-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\398-1.json) |
-| 552 | 慧明灯 | 生命治疗、承伤 | 单体伤害代承与双目标生命治疗取自身生命，控制状态影响是否触发。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\552-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\552-1.json) |
-| 558 | 盗人神 | 速度、功能、速命 | 偷取攻防暴速逐目标有次数上限，对怪物无效；受击阈值另外记录。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\558-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\558-1.json) |
-| 571 | 湍津姬 | 生命治疗、速命、推条 | 队友被退条触发治疗，主动拉条和多段冰冻分别检查。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\571-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\571-1.json) |
+| 200 | 桃花妖 | 生命治疗、暴击、复活 | 单体治疗、治疗暴击后的群体收益和复活冷却分开；不把复活恢复量重复暴击。 | [基础](../apps/desktop/references/official-skills/2026-11-07/200-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/200-1.json) |
+| 201 | 雪女 | 速命、生命护盾 | 冰甲按生命；队友暴伤最高排序及怪物冰冻基础概率独立检查。 | [基础](../apps/desktop/references/official-skills/2026-11-07/201-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/201-1.json) |
+| 210 | 鬼使白 | 攻击间伤、速命 | 中毒、减疗与小鬼继承分开；间伤的暴击条件不能照搬直接伤害。 | [基础](../apps/desktop/references/official-skills/2026-11-07/210-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/210-1.json) |
+| 211 | 鬼使黑 | 攻暴、收割 | 技能按目标血线改变暴击与伤害，击败后追加回合影响御魂和火耗。 | [基础](../apps/desktop/references/official-skills/2026-11-07/211-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/211-1.json) |
+| 215 | 孟婆 | 速命、推条 | 沉默基础概率受命中影响，推条和未沉默分支独立。 | [基础](../apps/desktop/references/official-skills/2026-11-07/215-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/215-1.json) |
+| 220 | 犬神 | 攻暴、反击 | 守护对象、反击来源与攻击增益累计影响输出频率。 | [基础](../apps/desktop/references/official-skills/2026-11-07/220-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/220-1.json) |
+| 223 | 骨女 | 攻暴、生存 | 受击叠怨气带攻击，复活门槛与忽防三段分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/223-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/223-1.json) |
+| 231 | 鬼女红叶 | 攻暴、连锁 | 击败与红枫娃娃连锁按敌人数量和血线求值，不把爆炸当普通多段。 | [基础](../apps/desktop/references/official-skills/2026-11-07/231-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/231-1.json) |
+| 233 | 跳跳哥哥 | 生命、速度、速命 | 棺材继承被复活者生命速度，再加自身生命分摊；反击眩晕另算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/233-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/233-1.json) |
+| 242 | 傀儡师 | 攻暴、多段 | 追击取目标生命且受自身攻击上限约束，不能只看针女段数。 | [基础](../apps/desktop/references/official-skills/2026-11-07/242-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/242-1.json) |
+| 247 | 海坊主 | 攻暴、伤害治疗 | 治疗取实际伤害，不再额外乘一次治疗暴伤；恢复血量最低对象随时变化。 | [基础](../apps/desktop/references/official-skills/2026-11-07/247-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/247-1.json) |
+| 251 | 判官 | 攻暴、溢出暴击 | 目标损血提供暴击，五级无情将超百暴击转暴伤；直接与间伤分别求值。 | [基础](../apps/desktop/references/official-skills/2026-11-07/251-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/251-1.json) |
+| 252 | 凤凰火 | 速命、控制 | 眩晕需要目标已有减益或控制，偷暴击与烈焰触发不能合成一个概率。 | [基础](../apps/desktop/references/official-skills/2026-11-07/252-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/252-1.json) |
+| 253 | 吸血姬 | 攻暴、低血线 | 血线越低伤害越高，失血间伤有攻击上限；不能默认满血评分。 | [基础](../apps/desktop/references/official-skills/2026-11-07/253-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/253-1.json) |
+| 254 | 妖狐 | 攻暴、多段 | 聚气与随机连击次数决定期望，不能按固定最高段数计算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/254-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/254-1.json) |
+| 256 | 妖琴师 | 极速、速抗、功能 | 额外行动给指定队友，自己的输出面板通常不是功能目标。 | [基础](../apps/desktop/references/official-skills/2026-11-07/256-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/256-1.json) |
+| 257 | 食梦貘 | 速命、生命治疗 | 沉睡基础概率、沉睡唤醒和附带治疗分别核对。 | [基础](../apps/desktop/references/official-skills/2026-11-07/257-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/257-1.json) |
+| 260 | 清姬 | 速命、攻击间伤 | 减防上限与中毒逐目标累计；零防间伤条件另行检查暴击收益。 | [基础](../apps/desktop/references/official-skills/2026-11-07/260-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/260-1.json) |
+| 261 | 镰鼬 | 极速、速抗 | 再行动、拉条与抵抗增益有独立作用，不用总收益覆盖一速价值。 | [基础](../apps/desktop/references/official-skills/2026-11-07/261-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/261-1.json) |
+| 262 | 姑获鸟 | 攻暴、队伍攻击 | 总攻击是否全队最高影响羽初；协战与主动攻击事件分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/262-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/262-1.json) |
+| 263 | 二口女 | 攻暴、多段 | 妖气弹取得与消耗改变段数，不能假设每次满弹。 | [基础](../apps/desktop/references/official-skills/2026-11-07/263-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/263-1.json) |
+| 264 | 白狼 | 攻暴、补暴 | 无我自带暴击与冥想暴伤影响所需面板，按实际技能和轮次补足。 | [基础](../apps/desktop/references/official-skills/2026-11-07/264-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/264-1.json) |
+| 267 | 樱花妖 | 生命治疗、速命、攻击上限 | 友方行动治疗和落樱间伤分任务；后者有攻击上限。 | [基础](../apps/desktop/references/official-skills/2026-11-07/267-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/267-1.json) |
+| 268 | 惠比寿 | 生命、速度、旗帜 | 鲤鱼旗继承生命和速度并负责治疗，队友低血线速度增益影响配速。 | [基础](../apps/desktop/references/official-skills/2026-11-07/268-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/268-1.json) |
+| 270 | 络新妇 | 攻暴、速命 | 目标与自身速度关系决定分支，蛛印基础概率另算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/270-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/270-1.json) |
+| 271 | 般若 | 速命、控制 | 封印御魂与被动各受适用目标限制，不能当作所有伤害必定封印。 | [基础](../apps/desktop/references/official-skills/2026-11-07/271-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/271-1.json) |
+| 273 | 青坊主 | 攻暴、功能生存 | 佛光层数、敌方召唤物与亡魂分支分别计算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/273-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/273-1.json) |
+| 275 | 万年竹 | 攻暴、攻击增益 | 笛中剑心的守护与反击循环依赖队友和火耗。 | [基础](../apps/desktop/references/official-skills/2026-11-07/275-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/275-1.json) |
+| 276 | 夜叉 | 攻暴、随机连击 | 黄泉之海随机继续攻击与速度增益分开，期望和上限分列。 | [基础](../apps/desktop/references/official-skills/2026-11-07/276-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/276-1.json) |
+| 277 | 黑童子 | 攻暴、低血线、复活 | 连斩次数取自身血线，击败追击和残血生存都要模拟。 | [基础](../apps/desktop/references/official-skills/2026-11-07/277-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/277-1.json) |
+| 278 | 白童子 | 攻暴、收割复活 | 击败后的追加和亡者暂时复归依赖击败顺序。 | [基础](../apps/desktop/references/official-skills/2026-11-07/278-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/278-1.json) |
+| 281 | 烟烟罗 | 攻暴、多段、速命 | 烟鬼变形基础概率、躲避和多段伤害分模型。 | [基础](../apps/desktop/references/official-skills/2026-11-07/281-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/281-1.json) |
+| 282 | 金鱼姬 | 生命、攻击、召唤 | 金鱼继承生命攻击速度抵抗；承伤与敌方累计行动反击各自检查。 | [基础](../apps/desktop/references/official-skills/2026-11-07/282-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/282-1.json) |
+| 285 | 鸩 | 攻击间伤、速度 | 毒羽层数和再附加爆发有攻击上限，暴击权重不能固定照搬直伤。 | [基础](../apps/desktop/references/official-skills/2026-11-07/285-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/285-1.json) |
+| 286 | 以津真天 | 攻暴、普攻协战 | 黄金羽数量决定普攻段数，受击转羽和引爆改变循环。 | [基础](../apps/desktop/references/official-skills/2026-11-07/286-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/286-1.json) |
+| 287 | 匣中少女 | 生命护盾、速度 | 溢彩护盾按自身生命，回梦回溯与随机减益分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/287-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/287-1.json) |
+| 290 | 小松丸 | 速命、生命 | 变形控制与躲避概率不同；生命最高队友排序影响藏身对象。 | [基础](../apps/desktop/references/official-skills/2026-11-07/290-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/290-1.json) |
+| 291 | 书翁 | 生命、速度、记录伤害 | 天书记录、结算上限与保护治疗分开；暴击收益取对应结算条件。 | [基础](../apps/desktop/references/official-skills/2026-11-07/291-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/291-1.json) |
+| 293 | 百目鬼 | 速命、攻击间伤 | 凝视替换技能，邪光随凝视人数并有攻击上限。 | [基础](../apps/desktop/references/official-skills/2026-11-07/293-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/293-1.json) |
+| 295 | 追月神 | 速度、生命、功能 | 推进鬼火条与月之加护维持要求优先于攻击面板。 | [基础](../apps/desktop/references/official-skills/2026-11-07/295-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/295-1.json) |
+| 297 | 日和坊 | 生命治疗、暴击、复活 | 能量存储上限取生命，敌方回合治疗和娃娃牺牲复活分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/297-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/297-1.json) |
+| 298 | 薰 | 生命、速度、功能 | 鸮之守护与怒气形态、承伤和供火时点各自检查。 | [基础](../apps/desktop/references/official-skills/2026-11-07/298-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/298-1.json) |
+| 303 | 弈 | 攻暴、多段、速命 | 棋子颜色与层数改变集中伤害和附加效果，不能默认全部落同一目标。 | [基础](../apps/desktop/references/official-skills/2026-11-07/303-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/303-1.json) |
+| 307 | 猫掌柜 | 攻暴、速度 | 猫合战骑乘改变速度抵抗与小猫数量，状态切换重新计算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/307-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/307-1.json) |
+| 309 | 阿香 | 攻暴、速命 | 蛇之影层数增加伤害并解锁眩晕基础概率。 | [基础](../apps/desktop/references/official-skills/2026-11-07/309-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/309-1.json) |
+| 317 | 人面树 | 防御间伤、极防 | 防御差距带额外增伤，灾厄花层数和祸根之护的初始防御分别记录。 | [基础](../apps/desktop/references/official-skills/2026-11-07/317-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/317-1.json) |
+| 318 | 於菊虫 | 攻击间伤、速度、速命 | 中毒人数提供速度，虫怨复制中毒与多目标段数分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/318-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/318-1.json) |
+| 320 | 一反木绵 | 速度、功能、速命 | 束缚期间偷命中抵抗暴击，不能当作开场永久面板。 | [基础](../apps/desktop/references/official-skills/2026-11-07/320-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/320-1.json) |
+| 321 | 入殓师 | 攻击间伤、低速反击 | 魂隙伤害有攻击上限，开棺减速与防御抵抗增益影响行动。 | [基础](../apps/desktop/references/official-skills/2026-11-07/321-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/321-1.json) |
+| 324 | 化鲸 | 极攻、生命治疗、速度 | 齿甲上限取携带者攻击，体甲治疗取化鲸生命；不触发御魂的归属必须按原文。 | [基础](../apps/desktop/references/official-skills/2026-11-07/324-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/324-1.json) |
+| 329 | 海忍 | 攻暴、速命、反击 | 弱点改群攻与重复普攻有上限，偷袭混乱与敌方御魂禁触发分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/329-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/329-1.json) |
+| 332 | 久次良 | 攻暴、双重暴击、攻击护盾 | 鲸骨开暴击有双重结算；护盾、真实附伤和守备治疗另算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/332-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/332-1.json) |
+| 335 | 蟹姬 | 攻暴、低速爆发 | 来劲了与锤晕自己改变循环，二段伤害与蟹壳非暴击减伤分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/335-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/335-1.json) |
+| 336 | 朽木露琪亚 | 攻暴、速命、间伤 | 冰冻、冻伤间伤与无视抵抗各自计算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/336-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/336-1.json) |
+| 340 | 纸舞 | 攻暴、速命、反击 | 敌方施法叠落纸，纸刃引爆沉默需要独立命中模型。 | [基础](../apps/desktop/references/official-skills/2026-11-07/340-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/340-1.json) |
+| 342 | 星熊童子 | 速命、速度 | 混乱基础概率与驱使攻击事件有不同触发条件。 | [基础](../apps/desktop/references/official-skills/2026-11-07/342-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/342-1.json) |
+| 349 | 风狸 | 攻暴、速度 | 风符和机动时点影响伤害与后续行动；场景轮次必须指定。 | [基础](../apps/desktop/references/official-skills/2026-11-07/349-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/349-1.json) |
+| 350 | 蝎女 | 极攻、速度、间伤 | 蝎毒减防逐层累计，溅射间伤受自身攻击上限约束。 | [基础](../apps/desktop/references/official-skills/2026-11-07/350-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/350-1.json) |
+| 365 | 入内雀 | 极防、攻击交换、功能 | 腐血来自初始防御且受目标生命上限约束，附身交换攻防各有上限。 | [基础](../apps/desktop/references/official-skills/2026-11-07/365-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/365-1.json) |
+| 368 | 饴细工 | 生命治疗、功能 | 承伤对象按当前血线比例选取；甜意治疗与自身存活同时约束。 | [基础](../apps/desktop/references/official-skills/2026-11-07/368-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/368-1.json) |
+| 371 | 川猿 | 生命护盾、速命 | 变身、盾消失与混乱基础概率分开，普攻降低抵抗不能代替自身命中。 | [基础](../apps/desktop/references/official-skills/2026-11-07/371-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/371-1.json) |
+| 378 | 迦楼罗 | 速命、生命恢复、功能 | 惜羽附加基础概率与连续未触发补偿不同；消耗惜羽按自身生命恢复。 | [基础](../apps/desktop/references/official-skills/2026-11-07/378-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/378-1.json) |
+| 382 | 灵海蝶 | 生命治疗、速抗 | 治疗对象按生命比例最低选择，海衣附带状态与自身行动频率分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/382-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/382-1.json) |
+| 384 | 粉婆婆 | 速命、生命、间伤 | 粉妆层数、回合结算与恢复分别检查，不统一按直接伤害评分。 | [基础](../apps/desktop/references/official-skills/2026-11-07/384-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/384-1.json) |
+| 398 | 天逆每 | 速命、邀战、功能 | 恐惧层数改变沉默基础概率，邀战要建队友面板及事件归属。 | [基础](../apps/desktop/references/official-skills/2026-11-07/398-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/398-1.json) |
+| 552 | 慧明灯 | 生命治疗、承伤 | 单体伤害代承与双目标生命治疗取自身生命，控制状态影响是否触发。 | [基础](../apps/desktop/references/official-skills/2026-11-07/552-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/552-1.json) |
+| 558 | 盗人神 | 速度、功能、速命 | 偷取攻防暴速逐目标有次数上限，对怪物无效；受击阈值另外记录。 | [基础](../apps/desktop/references/official-skills/2026-11-07/558-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/558-1.json) |
+| 571 | 湍津姬 | 生命治疗、速命、推条 | 队友被退条触发治疗，主动拉条和多段冰冻分别检查。 | [基础](../apps/desktop/references/official-skills/2026-11-07/571-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/571-1.json) |
 
 来源和未闭合项见下文对应章节。本表不构成御魂弃置指令。
 
@@ -974,44 +974,44 @@ v0.2 资料补全阶段的六个相关测试文件共 16 项通过，当时全�
 
 | 编号 | 式神 | 用途候选 | 必须检查的机制 | 原始资料 |
 | --- | --- | --- | --- | --- |
-| 202 | 三尾狐 | 攻暴、攻击间伤 | 多段伤害与狐袭中毒分开；额外效果需对应技能等级。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\202-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\202-1.json) |
-| 205 | 座敷童子 | 生命、速度或低配献祭 | 供火先机与自扣血、存活和阵亡时点分别约束。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\205-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\205-1.json) |
-| 206 | 鲤鱼精 | 生命护盾、速命 | 泡泡盾取生命，禁锢吸收量取攻击；两项不能共用生命模型。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\206-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\206-1.json) |
-| 207 | 九命猫 | 攻暴、复活 | 暴击积累九命，复活层数门槛使暴击除伤害外还有功能收益。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\207-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\207-1.json) |
-| 208 | 狸猫 | 生命输出、速命 | 烈焰取当前生命，酒火取生命上限；醉倒与普攻挑衅分别处理。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\208-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\208-1.json) |
-| 209 | 河童 | 攻暴、长线 | 行动叠滋润与目标血线影响伤害，短线不默认满层。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\209-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\209-1.json) |
-| 212 | 童男 | 生命、速度、复活 | 羽衣减伤与牺牲复活分开，复活后行动条影响流程。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\212-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\212-1.json) |
-| 213 | 童女 | 生命治疗、速度 | 自扣当前生命，治疗取生命上限；命之护佑与羽衣另查关联定义。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\213-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\213-1.json) |
-| 214 | 饿鬼 | 速命、功能 | 吞食与偷增益是不同事件和概率，不能把概率统一乘命中。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\214-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\214-1.json) |
-| 216 | 巫蛊师 | 速命、召唤、攻暴 | 蛊蚀与傀儡继承攻击生命分开，敌方阵亡决定召唤。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\216-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\216-1.json) |
-| 218 | 鸦天狗 | 速度、功能或攻暴 | 邀战选择初始攻击最高队友，需建立队伍属性顺序。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\218-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\218-1.json) |
-| 221 | 食发鬼 | 速度、功能或攻暴 | 固定推条和睡眠分别求值，行动顺序优先于泛用输出分。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\221-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\221-1.json) |
-| 222 | 武士之灵 | 速命、功能 | 亡魂附身与减命中属于效果链，目标免疫和持续时间单列。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\222-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\222-1.json) |
-| 224 | 雨女 | 速度、生命、速抗 | 驱散、减速与指定友方抵抗加成分开；自身解控有适用范围。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\224-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\224-1.json) |
-| 225 | 跳跳弟弟 | 生命、生存、长线输出 | 受击积累与变大后的属性变化须按战斗过程核对。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\225-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\225-1.json) |
-| 226 | 跳跳妹妹 | 攻暴、生命、召唤 | 番茄继承生命攻击速度，成长层数与最低血量目标分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\226-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\226-1.json) |
-| 227 | 兵俑 | 速命、防御输出、攻击上限 | 普攻按防御且有初始攻击上限；石化加速、反击和分担各依等级。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\227-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\227-1.json) |
-| 228 | 丑时之女 | 速命、功能、低配生存 | 草人继承目标生命防御，伤害传导和咒火不是自己的普通攻暴输出。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\228-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\228-1.json) |
-| 230 | 独眼小僧 | 生命、生存、速命 | 反伤、抵抗增益与主动眩晕分开，反伤不套普通暴伤收益。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\230-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\230-1.json) |
-| 232 | 铁鼠 | 速命、功能或攻暴 | 破绽易伤与收买、钱击分别检查；队伍伤害收益不能只计自身输出。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\232-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\232-1.json) |
-| 234 | 椒图 | 生命治疗、速度、速抗 | 生命链接分摊与自身生命治疗分开，队友暴伤增益依技能等级。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\234-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\234-1.json) |
-| 236 | 管狐 | 攻暴、生命护盾 | 竹管内盾取生命并增防抗，狐怒和出管时点影响循环。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\236-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\236-1.json) |
-| 237 | 山兔 | 极速、功能、速命 | 拉条与攻击增益优先，变形基础概率独立于功能拉条。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\237-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\237-1.json) |
-| 238 | 萤草 | 攻击治疗、暴击 | 治疗以攻击为来源，不能因为是治疗式神就默认生命模板。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\238-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\238-1.json) |
-| 241 | 蝴蝶精 | 生命治疗、速度 | 加速取最低血线队友，祈愿治疗与溢出护盾分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\241-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\241-1.json) |
-| 243 | 山童 | 速命、多段控制 | 怪力基础概率与三段攻击决定控制机会，目标免疫另查。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\243-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\243-1.json) |
-| 244 | 首无 | 攻暴、忽防 | 虚无自带无视防御，敌方防御不同会改变御魂比较。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\244-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\244-1.json) |
-| 249 | 觉 | 速命、攻暴、反击 | 记仇附加与怒气反击需核对状态和触发目标。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\249-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\249-1.json) |
-| 250 | 青蛙瓷器 | 攻暴、献祭、复活 | 阵亡连击与同点复活依骰子，不以最高随机段数计固定收益。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\250-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\250-1.json) |
-| 274 | 古笼火 | 速度、生命、功能 | 供火和恶戏可选敌我目标，沉默的使用场景单独建模。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\274-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\274-1.json) |
-| 289 | 兔丸 | 速抗、速度、功能 | 胡萝卜层数提供抵抗并用于解控拉条，受击获得概率与控制命中不同。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\289-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\289-1.json) |
-| 301 | 数珠 | 速度、生命、速抗 | 佛珠影响驱散概率与次数，治疗和拉条分别处理。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\301-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\301-1.json) |
-| 302 | 小袖之手 | 生命、速度、功能 | 针线继承目标且受自身生命上限限制，传导不触发被动御魂。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\302-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\302-1.json) |
-| 306 | 虫师 | 生命治疗、速抗、速命 | 虫痕是伤害衍生治疗，主动治疗与驱散后的治疗减少分开。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\306-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\306-1.json) |
-| 310 | 蜜桃&芥子 | 速度、生命治疗、暴击 | 群体拉条和生命治疗双目标，配速约束先满足。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\310-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\310-1.json) |
-| 323 | 天井下 | 速度、生命、功能 | 鬼火与再会之音循环决定增益覆盖，治疗按受益者生命取值。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\323-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\323-1.json) |
-| 361 | 垢尝 | 速度、功能、速抗 | 霉球驱散与抵抗增益分开，降命中不等于堆自身命中会增强。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\361-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\361-1.json) |
-| 375 | 影鳄 | 速命、生命、攻暴 | 影食消耗回血与影缚基础概率分开，伤害段数按技能分别记录。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\375-0.json)、[觉醒](..\apps\desktop\references\official-skills\2026-11-07\375-1.json) |
+| 202 | 三尾狐 | 攻暴、攻击间伤 | 多段伤害与狐袭中毒分开；额外效果需对应技能等级。 | [基础](../apps/desktop/references/official-skills/2026-11-07/202-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/202-1.json) |
+| 205 | 座敷童子 | 生命、速度或低配献祭 | 供火先机与自扣血、存活和阵亡时点分别约束。 | [基础](../apps/desktop/references/official-skills/2026-11-07/205-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/205-1.json) |
+| 206 | 鲤鱼精 | 生命护盾、速命 | 泡泡盾取生命，禁锢吸收量取攻击；两项不能共用生命模型。 | [基础](../apps/desktop/references/official-skills/2026-11-07/206-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/206-1.json) |
+| 207 | 九命猫 | 攻暴、复活 | 暴击积累九命，复活层数门槛使暴击除伤害外还有功能收益。 | [基础](../apps/desktop/references/official-skills/2026-11-07/207-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/207-1.json) |
+| 208 | 狸猫 | 生命输出、速命 | 烈焰取当前生命，酒火取生命上限；醉倒与普攻挑衅分别处理。 | [基础](../apps/desktop/references/official-skills/2026-11-07/208-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/208-1.json) |
+| 209 | 河童 | 攻暴、长线 | 行动叠滋润与目标血线影响伤害，短线不默认满层。 | [基础](../apps/desktop/references/official-skills/2026-11-07/209-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/209-1.json) |
+| 212 | 童男 | 生命、速度、复活 | 羽衣减伤与牺牲复活分开，复活后行动条影响流程。 | [基础](../apps/desktop/references/official-skills/2026-11-07/212-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/212-1.json) |
+| 213 | 童女 | 生命治疗、速度 | 自扣当前生命，治疗取生命上限；命之护佑与羽衣另查关联定义。 | [基础](../apps/desktop/references/official-skills/2026-11-07/213-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/213-1.json) |
+| 214 | 饿鬼 | 速命、功能 | 吞食与偷增益是不同事件和概率，不能把概率统一乘命中。 | [基础](../apps/desktop/references/official-skills/2026-11-07/214-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/214-1.json) |
+| 216 | 巫蛊师 | 速命、召唤、攻暴 | 蛊蚀与傀儡继承攻击生命分开，敌方阵亡决定召唤。 | [基础](../apps/desktop/references/official-skills/2026-11-07/216-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/216-1.json) |
+| 218 | 鸦天狗 | 速度、功能或攻暴 | 邀战选择初始攻击最高队友，需建立队伍属性顺序。 | [基础](../apps/desktop/references/official-skills/2026-11-07/218-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/218-1.json) |
+| 221 | 食发鬼 | 速度、功能或攻暴 | 固定推条和睡眠分别求值，行动顺序优先于泛用输出分。 | [基础](../apps/desktop/references/official-skills/2026-11-07/221-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/221-1.json) |
+| 222 | 武士之灵 | 速命、功能 | 亡魂附身与减命中属于效果链，目标免疫和持续时间单列。 | [基础](../apps/desktop/references/official-skills/2026-11-07/222-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/222-1.json) |
+| 224 | 雨女 | 速度、生命、速抗 | 驱散、减速与指定友方抵抗加成分开；自身解控有适用范围。 | [基础](../apps/desktop/references/official-skills/2026-11-07/224-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/224-1.json) |
+| 225 | 跳跳弟弟 | 生命、生存、长线输出 | 受击积累与变大后的属性变化须按战斗过程核对。 | [基础](../apps/desktop/references/official-skills/2026-11-07/225-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/225-1.json) |
+| 226 | 跳跳妹妹 | 攻暴、生命、召唤 | 番茄继承生命攻击速度，成长层数与最低血量目标分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/226-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/226-1.json) |
+| 227 | 兵俑 | 速命、防御输出、攻击上限 | 普攻按防御且有初始攻击上限；石化加速、反击和分担各依等级。 | [基础](../apps/desktop/references/official-skills/2026-11-07/227-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/227-1.json) |
+| 228 | 丑时之女 | 速命、功能、低配生存 | 草人继承目标生命防御，伤害传导和咒火不是自己的普通攻暴输出。 | [基础](../apps/desktop/references/official-skills/2026-11-07/228-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/228-1.json) |
+| 230 | 独眼小僧 | 生命、生存、速命 | 反伤、抵抗增益与主动眩晕分开，反伤不套普通暴伤收益。 | [基础](../apps/desktop/references/official-skills/2026-11-07/230-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/230-1.json) |
+| 232 | 铁鼠 | 速命、功能或攻暴 | 破绽易伤与收买、钱击分别检查；队伍伤害收益不能只计自身输出。 | [基础](../apps/desktop/references/official-skills/2026-11-07/232-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/232-1.json) |
+| 234 | 椒图 | 生命治疗、速度、速抗 | 生命链接分摊与自身生命治疗分开，队友暴伤增益依技能等级。 | [基础](../apps/desktop/references/official-skills/2026-11-07/234-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/234-1.json) |
+| 236 | 管狐 | 攻暴、生命护盾 | 竹管内盾取生命并增防抗，狐怒和出管时点影响循环。 | [基础](../apps/desktop/references/official-skills/2026-11-07/236-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/236-1.json) |
+| 237 | 山兔 | 极速、功能、速命 | 拉条与攻击增益优先，变形基础概率独立于功能拉条。 | [基础](../apps/desktop/references/official-skills/2026-11-07/237-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/237-1.json) |
+| 238 | 萤草 | 攻击治疗、暴击 | 治疗以攻击为来源，不能因为是治疗式神就默认生命模板。 | [基础](../apps/desktop/references/official-skills/2026-11-07/238-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/238-1.json) |
+| 241 | 蝴蝶精 | 生命治疗、速度 | 加速取最低血线队友，祈愿治疗与溢出护盾分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/241-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/241-1.json) |
+| 243 | 山童 | 速命、多段控制 | 怪力基础概率与三段攻击决定控制机会，目标免疫另查。 | [基础](../apps/desktop/references/official-skills/2026-11-07/243-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/243-1.json) |
+| 244 | 首无 | 攻暴、忽防 | 虚无自带无视防御，敌方防御不同会改变御魂比较。 | [基础](../apps/desktop/references/official-skills/2026-11-07/244-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/244-1.json) |
+| 249 | 觉 | 速命、攻暴、反击 | 记仇附加与怒气反击需核对状态和触发目标。 | [基础](../apps/desktop/references/official-skills/2026-11-07/249-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/249-1.json) |
+| 250 | 青蛙瓷器 | 攻暴、献祭、复活 | 阵亡连击与同点复活依骰子，不以最高随机段数计固定收益。 | [基础](../apps/desktop/references/official-skills/2026-11-07/250-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/250-1.json) |
+| 274 | 古笼火 | 速度、生命、功能 | 供火和恶戏可选敌我目标，沉默的使用场景单独建模。 | [基础](../apps/desktop/references/official-skills/2026-11-07/274-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/274-1.json) |
+| 289 | 兔丸 | 速抗、速度、功能 | 胡萝卜层数提供抵抗并用于解控拉条，受击获得概率与控制命中不同。 | [基础](../apps/desktop/references/official-skills/2026-11-07/289-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/289-1.json) |
+| 301 | 数珠 | 速度、生命、速抗 | 佛珠影响驱散概率与次数，治疗和拉条分别处理。 | [基础](../apps/desktop/references/official-skills/2026-11-07/301-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/301-1.json) |
+| 302 | 小袖之手 | 生命、速度、功能 | 针线继承目标且受自身生命上限限制，传导不触发被动御魂。 | [基础](../apps/desktop/references/official-skills/2026-11-07/302-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/302-1.json) |
+| 306 | 虫师 | 生命治疗、速抗、速命 | 虫痕是伤害衍生治疗，主动治疗与驱散后的治疗减少分开。 | [基础](../apps/desktop/references/official-skills/2026-11-07/306-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/306-1.json) |
+| 310 | 蜜桃&芥子 | 速度、生命治疗、暴击 | 群体拉条和生命治疗双目标，配速约束先满足。 | [基础](../apps/desktop/references/official-skills/2026-11-07/310-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/310-1.json) |
+| 323 | 天井下 | 速度、生命、功能 | 鬼火与再会之音循环决定增益覆盖，治疗按受益者生命取值。 | [基础](../apps/desktop/references/official-skills/2026-11-07/323-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/323-1.json) |
+| 361 | 垢尝 | 速度、功能、速抗 | 霉球驱散与抵抗增益分开，降命中不等于堆自身命中会增强。 | [基础](../apps/desktop/references/official-skills/2026-11-07/361-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/361-1.json) |
+| 375 | 影鳄 | 速命、生命、攻暴 | 影食消耗回血与影缚基础概率分开，伤害段数按技能分别记录。 | [基础](../apps/desktop/references/official-skills/2026-11-07/375-0.json)、[觉醒](../apps/desktop/references/official-skills/2026-11-07/375-1.json) |
 
 来源和未闭合项见下文对应章节。本表不构成御魂弃置指令。
 
@@ -1024,38 +1024,38 @@ v0.2 资料补全阶段的六个相关测试文件共 16 项通过，当时全�
 
 | 编号 | 式神 | 用途候选 | 必须检查的机制 | 原始资料 |
 | --- | --- | --- | --- | --- |
-| 203 | 灯笼鬼 | 生命、速度、功能 | 暴击增益按自身回合与持续时间核对；不因低稀有度忽略补暴价值。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\203-0.json) |
-| 245 | 提灯小僧 | 攻暴、功能 | 按自身普攻技能求值，不套独眼小僧反伤机制。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\245-0.json) |
-| 246 | 赤舌 | 速度、攻暴或控制 | 行动条扰动与多段事件单独检查，套装控制不冒充自身基础控制。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\246-0.json) |
-| 400 | 盗墓小鬼 | 攻暴、过渡 | 按自身技能和实际面板评价，收藏用途不自动判清理。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\400-0.json) |
-| 401 | 寄生魂 | 攻暴、过渡 | 使用自身普攻模型，未发现额外机制不等于已有全场景实证。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\401-0.json) |
-| 403 | 唐纸伞妖 | 攻暴、过渡 | 按自身技能评价，不继承名字相似式神的控制。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\403-0.json) |
-| 404 | 天邪鬼绿 | 攻暴、过渡 | 自己的伤害事件和套装效果分开核对。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\404-0.json) |
-| 405 | 天邪鬼赤 | 速命、功能 | 挑衅基础概率受命中影响，同时给目标增伤与易伤，需核对敌我收益。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\405-0.json) |
-| 406 | 天邪鬼黄 | 速度、功能 | 群体暴击增益参与队伍补暴，持续时间和行动顺序需要约束。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\406-0.json) |
-| 407 | 天邪鬼青 | 速度、功能 | 群体速度增益改变行动顺序，不能只按自己的一速比较。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\407-0.json) |
-| 408 | 帚神 | 攻暴、群攻 | 按自身群体伤害求值，怪物数量为场景参数。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\408-0.json) |
-| 409 | 涂壁 | 防御、速度、功能 | 防御增益的受益者与持续回合单独记录。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\409-0.json) |
-| 414 | 大天狗呱 | 攻暴、群攻 | 按呱太自身技能评价，不继承 SSR 钢铁之羽和新版叠层拉条。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\414-0.json) |
-| 415 | 酒吞呱 | 攻暴、层数 | 呱气上限与伤害系数用自身条文；二级53%、五级63%已按官网纠正。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\415-0.json) |
-| 416 | 荒川呱 | 攻暴、单体 | 仅使用呱太自己的技能和段数，不套 SSR 吞噬增益机制。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\416-0.json) |
-| 417 | 阎魔呱 | 速命、功能 | 控制概率和持续时间按呱太条文，不继承 SSR 变形与沉默全部效果。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\417-0.json) |
-| 418 | 两面佛呱 | 攻暴、群攻 | 仅按自身技能的风雷攻击及附带效果求值。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\418-0.json) |
-| 419 | 小鹿男呱 | 攻暴、功能 | 御魂价值按呱太技能，不借用 SSR 的推条碰撞循环。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\419-0.json) |
-| 420 | 茨木呱 | 攻暴、单体 | 呱太的单体技能不能当作 SSR 击败溢出传导。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\420-0.json) |
-| 421 | 青行灯呱 | 攻暴、功能 | 鬼火相关效果按自身文本，不能继承 SSR 明灯全部升级。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\421-0.json) |
-| 422 | 妖刀姬呱 | 攻暴、多段 | 段数及转火以自身技能为准，不套 UR 或 SSR 追加攻击。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\422-0.json) |
-| 423 | 一目连呱 | 生命护盾 | 群盾取生命上限，四级升至3%的修正已按官网补回。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\423-0.json) |
-| 424 | 花鸟卷呱 | 生命治疗、暴击 | 群体治疗按自身生命系数，不能套 SSR 飞鸟协战。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\424-0.json) |
-| 425 | 辉夜姬呱 | 速度、生命、功能 | 幻境防御抵抗按呱太自身等级，不能套 SSR 供火规则。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\425-0.json) |
-| 426 | 荒呱 | 攻暴、群攻 | 呱太自己的攻击与消耗独立于 SSR 星轨和幻境。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\426-0.json) |
-| 427 | 彼岸花呱 | 攻暴、功能 | 自身伤害时点按呱太技能，不能默认 SSR 花海回合前结算。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\427-0.json) |
-| 428 | 雪童子呱 | 速命、攻暴 | 三段攻击各有基础冰冻概率，不继承 SSR 破冰倍率。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\428-0.json) |
-| 429 | 玉藻前呱 | 攻暴、群攻 | 以自身技能为准，不借用 SSR 堕天狐火互追条件。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\429-0.json) |
-| 430 | 御馔津呱 | 攻暴、功能 | 呱太射击机制独立检查，不直接套 SSR 狐狩界和四种封印。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\430-0.json) |
-| 433 | 生剥鬼 | 速命、多段控制 | 三段雪球具有冰冻基础概率，升级条文与命中分别检查。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\433-0.json) |
-| 593 | 妖刀姬·绯夜猎刃 | 攻暴、击败追击、UR联结 | 午夜猎歌击败后追击有每回合次数限制；联结与原 SSR/SP 形态分开保存。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\593-0.json) |
-| 611 | 大天狗·高天铁羽 | 攻暴、速度、UR联结 | 心羽由行动条变化获得并提高速度攻击，段数与击败转火独立；官网缺失联结保留本地来源。 | [基础](..\apps\desktop\references\official-skills\2026-11-07\611-0.json) |
+| 203 | 灯笼鬼 | 生命、速度、功能 | 暴击增益按自身回合与持续时间核对；不因低稀有度忽略补暴价值。 | [基础](../apps/desktop/references/official-skills/2026-11-07/203-0.json) |
+| 245 | 提灯小僧 | 攻暴、功能 | 按自身普攻技能求值，不套独眼小僧反伤机制。 | [基础](../apps/desktop/references/official-skills/2026-11-07/245-0.json) |
+| 246 | 赤舌 | 速度、攻暴或控制 | 行动条扰动与多段事件单独检查，套装控制不冒充自身基础控制。 | [基础](../apps/desktop/references/official-skills/2026-11-07/246-0.json) |
+| 400 | 盗墓小鬼 | 攻暴、过渡 | 按自身技能和实际面板评价，收藏用途不自动判清理。 | [基础](../apps/desktop/references/official-skills/2026-11-07/400-0.json) |
+| 401 | 寄生魂 | 攻暴、过渡 | 使用自身普攻模型，未发现额外机制不等于已有全场景实证。 | [基础](../apps/desktop/references/official-skills/2026-11-07/401-0.json) |
+| 403 | 唐纸伞妖 | 攻暴、过渡 | 按自身技能评价，不继承名字相似式神的控制。 | [基础](../apps/desktop/references/official-skills/2026-11-07/403-0.json) |
+| 404 | 天邪鬼绿 | 攻暴、过渡 | 自己的伤害事件和套装效果分开核对。 | [基础](../apps/desktop/references/official-skills/2026-11-07/404-0.json) |
+| 405 | 天邪鬼赤 | 速命、功能 | 挑衅基础概率受命中影响，同时给目标增伤与易伤，需核对敌我收益。 | [基础](../apps/desktop/references/official-skills/2026-11-07/405-0.json) |
+| 406 | 天邪鬼黄 | 速度、功能 | 群体暴击增益参与队伍补暴，持续时间和行动顺序需要约束。 | [基础](../apps/desktop/references/official-skills/2026-11-07/406-0.json) |
+| 407 | 天邪鬼青 | 速度、功能 | 群体速度增益改变行动顺序，不能只按自己的一速比较。 | [基础](../apps/desktop/references/official-skills/2026-11-07/407-0.json) |
+| 408 | 帚神 | 攻暴、群攻 | 按自身群体伤害求值，怪物数量为场景参数。 | [基础](../apps/desktop/references/official-skills/2026-11-07/408-0.json) |
+| 409 | 涂壁 | 防御、速度、功能 | 防御增益的受益者与持续回合单独记录。 | [基础](../apps/desktop/references/official-skills/2026-11-07/409-0.json) |
+| 414 | 大天狗呱 | 攻暴、群攻 | 按呱太自身技能评价，不继承 SSR 钢铁之羽和新版叠层拉条。 | [基础](../apps/desktop/references/official-skills/2026-11-07/414-0.json) |
+| 415 | 酒吞呱 | 攻暴、层数 | 呱气上限与伤害系数用自身条文；二级53%、五级63%已按官网纠正。 | [基础](../apps/desktop/references/official-skills/2026-11-07/415-0.json) |
+| 416 | 荒川呱 | 攻暴、单体 | 仅使用呱太自己的技能和段数，不套 SSR 吞噬增益机制。 | [基础](../apps/desktop/references/official-skills/2026-11-07/416-0.json) |
+| 417 | 阎魔呱 | 速命、功能 | 控制概率和持续时间按呱太条文，不继承 SSR 变形与沉默全部效果。 | [基础](../apps/desktop/references/official-skills/2026-11-07/417-0.json) |
+| 418 | 两面佛呱 | 攻暴、群攻 | 仅按自身技能的风雷攻击及附带效果求值。 | [基础](../apps/desktop/references/official-skills/2026-11-07/418-0.json) |
+| 419 | 小鹿男呱 | 攻暴、功能 | 御魂价值按呱太技能，不借用 SSR 的推条碰撞循环。 | [基础](../apps/desktop/references/official-skills/2026-11-07/419-0.json) |
+| 420 | 茨木呱 | 攻暴、单体 | 呱太的单体技能不能当作 SSR 击败溢出传导。 | [基础](../apps/desktop/references/official-skills/2026-11-07/420-0.json) |
+| 421 | 青行灯呱 | 攻暴、功能 | 鬼火相关效果按自身文本，不能继承 SSR 明灯全部升级。 | [基础](../apps/desktop/references/official-skills/2026-11-07/421-0.json) |
+| 422 | 妖刀姬呱 | 攻暴、多段 | 段数及转火以自身技能为准，不套 UR 或 SSR 追加攻击。 | [基础](../apps/desktop/references/official-skills/2026-11-07/422-0.json) |
+| 423 | 一目连呱 | 生命护盾 | 群盾取生命上限，四级升至3%的修正已按官网补回。 | [基础](../apps/desktop/references/official-skills/2026-11-07/423-0.json) |
+| 424 | 花鸟卷呱 | 生命治疗、暴击 | 群体治疗按自身生命系数，不能套 SSR 飞鸟协战。 | [基础](../apps/desktop/references/official-skills/2026-11-07/424-0.json) |
+| 425 | 辉夜姬呱 | 速度、生命、功能 | 幻境防御抵抗按呱太自身等级，不能套 SSR 供火规则。 | [基础](../apps/desktop/references/official-skills/2026-11-07/425-0.json) |
+| 426 | 荒呱 | 攻暴、群攻 | 呱太自己的攻击与消耗独立于 SSR 星轨和幻境。 | [基础](../apps/desktop/references/official-skills/2026-11-07/426-0.json) |
+| 427 | 彼岸花呱 | 攻暴、功能 | 自身伤害时点按呱太技能，不能默认 SSR 花海回合前结算。 | [基础](../apps/desktop/references/official-skills/2026-11-07/427-0.json) |
+| 428 | 雪童子呱 | 速命、攻暴 | 三段攻击各有基础冰冻概率，不继承 SSR 破冰倍率。 | [基础](../apps/desktop/references/official-skills/2026-11-07/428-0.json) |
+| 429 | 玉藻前呱 | 攻暴、群攻 | 以自身技能为准，不借用 SSR 堕天狐火互追条件。 | [基础](../apps/desktop/references/official-skills/2026-11-07/429-0.json) |
+| 430 | 御馔津呱 | 攻暴、功能 | 呱太射击机制独立检查，不直接套 SSR 狐狩界和四种封印。 | [基础](../apps/desktop/references/official-skills/2026-11-07/430-0.json) |
+| 433 | 生剥鬼 | 速命、多段控制 | 三段雪球具有冰冻基础概率，升级条文与命中分别检查。 | [基础](../apps/desktop/references/official-skills/2026-11-07/433-0.json) |
+| 593 | 妖刀姬·绯夜猎刃 | 攻暴、击败追击、UR联结 | 午夜猎歌击败后追击有每回合次数限制；联结与原 SSR/SP 形态分开保存。 | [基础](../apps/desktop/references/official-skills/2026-11-07/593-0.json) |
+| 611 | 大天狗·高天铁羽 | 攻暴、速度、UR联结 | 心羽由行动条变化获得并提高速度攻击，段数与击败转火独立；官网缺失联结保留本地来源。 | [基础](../apps/desktop/references/official-skills/2026-11-07/611-0.json) |
 
 来源和未闭合项见下文对应章节。本表不构成御魂弃置指令。
 
@@ -1192,7 +1192,7 @@ v0.2 资料补全阶段的六个相关测试文件共 16 项通过，当时全�
 - [觉醒增量示例：判官](https://g37simulator.webapp.163.com/get_hero_skill?heroid=251&awake=1&level=0&star=2)：觉醒新增无情，不能丢弃基础响应的其他技能。
 - [官网式神录脚本](https://yys.res.netease.com/pc/zt/20161108171335/pkg/index_f1cbd53.js)及[详情脚本](https://yys.res.netease.com/pc/zt/20161108171335/js/app/page_35066d6.js)：用于核对接口来源和觉醒合并方式；脚本地址可能随官网构建变化。
 
-471 份成功响应已原样归档到 [2026-11-07 资料目录](..\apps\desktop\references\official-skills\2026-11-07\README.md)，清单保留请求地址、采集时间及 SHA-256。原始响应含基础和觉醒增量；选择各式神当前完整形态后，共有 800 条顶层技能与 127 条附带变化技能，共 927 条。
+471 份成功响应已原样归档到 [2026-11-07 资料目录](../apps/desktop/references/official-skills/2026-11-07/README.md)，清单保留请求地址、采集时间及 SHA-256。原始响应含基础和觉醒增量；选择各式神当前完整形态后，共有 800 条顶层技能与 127 条附带变化技能，共 927 条。
 
 接口使用 `level=0&star=2` 获取资料正文。它不是对六星满级实战伤害的模拟，也不提供全部印记、隐藏事件及伤害结算配置。关联状态保留本地原始参考，不能把“官网技能已核对”扩大成“每个状态全部重新核对”。
 
@@ -1232,7 +1232,7 @@ v0.2 资料补全阶段的六个相关测试文件共 16 项通过，当时全�
 | [yys-pick-dwarf](https://github.com/nguaduot/yys-pick-dwarf) | 历史收益计数口径和规则示例 | 旧版本门槛、式神名单和成长值不自动适用最新版本 |
 | [御魂计算器文档](https://docs.yysrank.win/docs/tool/calculator/) | 硬条件、候选剪枝及搜索完整性的说明 | 裁剪后的最好结果不改称已证明全局最优 |
 
-本项目已有旧开源公式审查，见[御魂计算与优势短板调研](..\apps\desktop\docs\御魂计算与优势短板调研.md)。发现过生命与固定属性处理问题的旧代码不直接照抄。
+本项目已有旧开源公式审查，见[御魂计算与优势短板调研](../apps/desktop/docs/御魂计算与优势短板调研.md)。发现过生命与固定属性处理问题的旧代码不直接照抄。
 
 ## 证据状态
 
@@ -1296,7 +1296,7 @@ v0.2 资料补全阶段的六个相关测试文件共 16 项通过，当时全�
 
 ## 可执行入口
 
-公共入口为 [evaluation.ts](..\apps\desktop\src\features\soul-calculator\evaluation.ts)：
+公共入口为 [evaluation.ts](../apps/desktop/src/features/soul-calculator/evaluation.ts)：
 
 | 函数 | 本轮实现 |
 | --- | --- |
