@@ -21,11 +21,11 @@ try {
         $null = Get-Command -Name $taskTool -CommandType Application -ErrorAction Stop
     }
 
-    # 构建前先核对 tauri.conf.json 正式版本号与 updater.pub 公钥已就绪，避免长编译后才发现缺失。
+    # 构建前先核对 tauri.conf.json 版本号（正式版 x.y.z 或预发布版 x.y.z-(alpha|beta|rc).N）与 updater.pub 公钥已就绪，避免长编译后才发现缺失。
     $taskTauriConf = Get-Content -LiteralPath (Join-Path $taskProject 'src-tauri/tauri.conf.json') -Raw -Encoding utf8 | ConvertFrom-Json
     $taskVersion = "$($taskTauriConf.version)".Trim()
-    if ($taskVersion -notmatch '^\d+\.\d+\.\d+$') {
-        throw "tauri.conf.json 中的正式版版本号无效（必须为 x.y.z）：$taskVersion"
+    if ($taskVersion -notmatch '^\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.[1-9]\d*)?$') {
+        throw "tauri.conf.json 中的发布版本号无效（必须为 x.y.z 或 x.y.z-(alpha|beta|rc).N）：$taskVersion"
     }
     $taskPubLines = @(Get-Content -LiteralPath (Join-Path $taskProject 'src-tauri/updater.pub') -Encoding utf8 | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
     if ($taskPubLines.Count -eq 0) {

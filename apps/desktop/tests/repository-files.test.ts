@@ -49,6 +49,12 @@ it('已有本地文件未随 Git 交付以及越界链接不能掩盖干净检�
   expect(result.errors.every((error) => error.includes('本地链接目标未随仓库交付'))).toBe(true);
 });
 
+it('含反斜杠的相对 Markdown 链接在跨平台路径归一化后仍能准确核验', () => {
+  const root = fixture();
+  writeFileSync(join(root, 'docs/规则.md'), '[资料](..\\src\\catalog.json)');
+  expect(auditRepositoryFiles(root, ['docs/规则.md', 'src/catalog.json']).errors).toEqual([]);
+});
+
 it('非法 JSON、Windows 同名路径和账号结果误提交分别给出失败原因', () => {
   const root = fixture();
   mkdirSync(join(root, 'crates/live-reader'), { recursive: true });
