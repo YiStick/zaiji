@@ -29,7 +29,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw '仓库源码与 Git 边界检查失败' }
     & pnpm check:multi-launch
     if ($LASTEXITCODE -ne 0) { throw '多开核心库验收失败，未继续检查客户端' }
-    & pnpm check:reader -- -Python $taskPython -Ruff $taskRuff
+    # 直接先构建读取器再原生调用脚本，避免 pnpm v12 透传字面 `--` 导致 PowerShell 参数解析歧义。
+    & pnpm build:reader
+    if ($LASTEXITCODE -ne 0) { throw '读取器构建失败，未继续检查客户端' }
+    & (Join-Path $taskRoot 'apps/desktop/tools/check-reader.ps1') -Python $taskPython -Ruff $taskRuff
     if ($LASTEXITCODE -ne 0) { throw '读取器构建或验收失败，未继续检查客户端' }
     # 读取组件已由上一阶段准备，直接复用客户端门禁，不重复构建读取器。
     & pnpm --dir apps/desktop check
