@@ -18,6 +18,12 @@
 - **系统要求**：Windows 10 / 11 x64（缺失 WebView2 时安装程序将自动静默拉起微软官方引导安装器）。
 - **扩展 3D 桌崽模型**：客户端默认下载源指向本仓库 `YiStick/zaiji` 的 `pet-models-v1` Release 标签，并支持在设置中自定义 GitHub 镜像加速前缀或离线本地导入；开发者可通过 `pnpm pack:pet-models` 打包模型 ZIP 与 `pet-catalog.json`。
 
+## 反馈与交流
+
+- **QQ 体验反馈群**：点击链接加入群聊 [【阴阳师崽记体验反馈群】](https://qm.qq.com/q/TpgmhMHjyK)（用于使用体验交流、问题反馈与功能建议）。
+- **GitHub Issues**：缺陷报告与功能需求请前往 [GitHub Issues](https://github.com/YiStick/zaiji/issues) 按模板提交。
+- **安全漏洞**：涉及安全问题请勿在群聊或公开 Issue 中披露，请按 [SECURITY.md](SECURITY.md) 通过私密通道报告。
+
 ## 工程目录
 
 本目录是崽记的唯一 Git 仓库根目录，统一维护五大内部子包、桌面客户端、多开纯 Rust 核心库、游戏读取器及独立探针。
@@ -92,8 +98,9 @@ Cargo 构建与检查使用 `--locked`；前端首次安装使用 `--frozen-lock
 
 ## 开发规范与贡献
 
+- **`main` 分支保护与 PR 协作**：`main` 分支已启用保护规则，禁止直接推送、强推或删除；所有开发人员与社区贡献者统一通过新建分支或 Fork 仓库向 `main` 发起 Pull Request，完成代码审查与讨论解决，并通过必需 CI 检查（`Windows 全仓静态、单测与构建校验`）后合入。
 - 全部仓库级红线与自动化门禁统一收口于 [AGENTS.md](AGENTS.md)。
-- 参与贡献流程与提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 完整贡献流程、分支规范与 Conventional Commits 提交要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 - 仓库命令与根配置字段见 [根配置说明](docs/root-config.md)，客户端打包配置见 [config-guide.md](apps/desktop/src-tauri/config-guide.md)。
 - `apps/desktop/docs/` 仅保留客户端各业务域的数据映射与功能参考手册。
 
