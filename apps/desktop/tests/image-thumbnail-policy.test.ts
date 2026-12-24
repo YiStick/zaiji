@@ -8,7 +8,7 @@ import { imageProject } from './image-asset-fixtures';
 it('头像框采用三倍小图，庭院、战斗主题和皮肤发布完整分辨率并保留内容复用', async () => {
   /** project、pixels、state 是独立工程和确定性非平铺像素，避免缩小后反而更大而无法覆盖采用分支。 */
   const project = imageProject();
-  const pixels = Buffer.alloc(200 * 200 * 4);
+  const pixels = Buffer.alloc(260 * 260 * 4);
   let state = 12345;
   for (let offset = 0; offset < pixels.length; offset += 4) {
     for (let channel = 0; channel < 3; channel++) {
@@ -19,7 +19,7 @@ it('头像框采用三倍小图，庭院、战斗主题和皮肤发布完整分�
   }
   try {
     /** png 为相同原尺寸输入，不同业务家族采用不同明确的尺寸策略。 */
-    const png = await sharp(pixels, { raw: { width: 200, height: 200, channels: 4 } })
+    const png = await sharp(pixels, { raw: { width: 260, height: 260, channels: 4 } })
       .png()
       .toBuffer();
     project.put('public/assets/cosmetics/frame-1.png', png);
@@ -34,13 +34,13 @@ it('头像框采用三倍小图，庭院、战斗主题和皮肤发布完整分�
     expect(frame.height).toBe(62 * 3);
     expect(frame.bytes).toBeLessThan(skin.bytes);
     expect(skin.resized).toBe(false);
-    expect(skin.width).toBe(200);
+    expect(skin.width).toBe(260);
     for (const kind of ['yard', 'battle']) {
       /** scene 使用与头像框相同的输入，防止因尺寸策略误用缩略结果。 */
       const scene = report.records.find((row) => row.logical.endsWith(`${kind}-1.png`))!;
       expect(scene.resized).toBe(false);
-      expect(scene.width).toBe(200);
-      expect(scene.height).toBe(200);
+      expect(scene.width).toBe(260);
+      expect(scene.height).toBe(260);
       expect(scene.published).toBe(skin.published);
       expect(imageThumbnailBounds(`assets/cosmetics/${kind}-1.png`)).toBeUndefined();
     }
