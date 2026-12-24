@@ -156,6 +156,9 @@ importers:
       '@types/three':
         specifier: ^0.187.0
         version: 0.187.0
+      jsdom:
+        specifier: ^30.1.3
+        version: 30.1.3
       react:
         specifier: ^19
         version: 19.3.1
