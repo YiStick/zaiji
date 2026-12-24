@@ -77,7 +77,7 @@ describe('御魂方案视频/截图多区域双解码提取工具', () => {
     expect(matches[0].payload).toBe(discardPayload);
     expect(matches[0].kind).toBe('discard');
     expect(matches[0].sourceImageSha256).toHaveLength(64);
-  }, 20_000);
+  }, 40_000);
 
   it('能在同一张截图中同时提取左右双码并重建可逐字回读的无损 PNG', async () => {
     const discardPayload = fangSchemes[0].payload;
@@ -110,7 +110,7 @@ describe('御魂方案视频/截图多区域双解码提取工具', () => {
     } finally {
       rmSync(workDir, { recursive: true, force: true });
     }
-  }, 20_000);
+  }, 40_000);
 
   it('解析 CLI 参数并在视频缺失可用 ffmpeg 时给出清晰中文提示', async () => {
     const parsed = parseCollectArgs([

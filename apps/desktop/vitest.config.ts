@@ -37,14 +37,17 @@ const domTests = [
   'tests/window-tiling.test.ts',
 ];
 
+/** 识别 CI 虚拟化低核环境，留出系统与覆盖率汇总余量以降低线程饥饿超时。 */
+const isCi = Boolean(process.env.CI);
+
 export default defineConfig({
   /** 测试与生产构建共用真实分片索引，避免测试依赖另一份手工映射。 */
   plugins: [optimizedPublicAssets(), heroSkillIndex(), appearanceCatalogPlugin(), shuRulesPlugin()],
   test: {
-    /** 最多使用四个隔离线程，小核数机器按实际可用并发下降，超时余量吸收 CI 覆盖率抖动。 */
+    /** 本地最多四线程，CI 最多三线程；超时余量吸收 CI 覆盖率与惰性编译抖动。 */
     pool: 'threads',
-    maxWorkers: Math.min(4, availableParallelism()),
-    testTimeout: 15_000,
+    maxWorkers: Math.min(isCi ? 3 : 4, availableParallelism()),
+    testTimeout: isCi ? 30_000 : 15_000,
     /** 每个文件保留独立状态，只有 DOM 项目初始化浏览器及组件测试替身。 */
     projects: [
       {

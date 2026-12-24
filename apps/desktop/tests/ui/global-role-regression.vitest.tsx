@@ -84,7 +84,7 @@ it('游戏资产、御魂计算、御魂整理和队伍预设共用唯一顶栏�
       ([command]) => typeof command === 'string' && allowedReadonlyCommands.has(command),
     ),
   ).toBe(true);
-}, 20000);
+}, 45000);
 
 it('历史快照切换到其他角色后退出历史模式，切回时使用最新档案', async () => {
   await saveArchive({

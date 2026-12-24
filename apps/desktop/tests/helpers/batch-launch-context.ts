@@ -40,3 +40,40 @@ export function batchLaunchContext() {
   const cancelled = { current: false };
   return { options, progress, cancelled };
 }
+
+/**
+ * 在测试中显式固定逻辑核心数，避免批量初始化并发上限随宿主机 CPU 核数波动。
+ * @param cores 模拟的逻辑核心数。
+ * @returns 还原 navigator.hardwareConcurrency 的清理函数。
+ */
+export function stubHardwareConcurrency(cores: number): () => void {
+  const previous = Object.getOwnPropertyDescriptor(navigator, 'hardwareConcurrency');
+  Object.defineProperty(navigator, 'hardwareConcurrency', { configurable: true, value: cores });
+  return () => {
+    if (previous) Object.defineProperty(navigator, 'hardwareConcurrency', previous);
+    else Reflect.deleteProperty(navigator, 'hardwareConcurrency');
+  };
+}
+
+/**
+ * 提取启动命令序列，过滤掉并行网络诊断探测命令。
+ * @param calls bridge.invoke 记录的调用参数列表。
+ * @returns 仅包含启动与窗口初始化流程的命令名数组。
+ */
+export function filterLaunchCommands(calls: readonly unknown[][]): string[] {
+  return calls
+    .map(([command]) => String(command))
+    .filter((command) => command !== 'probe_netease_network');
+}
+
+/**
+ * 提取指定命令调用的实例编号序列。
+ * @param calls bridge.invoke 记录的调用参数列表。
+ * @param target 目标原生命令名。
+ * @returns 对应调用参数中的实例 id 列表。
+ */
+export function invokedIds(calls: readonly unknown[][], target: string): string[] {
+  return calls
+    .filter(([command]) => command === target)
+    .map(([, args]) => String((args as { id?: string } | undefined)?.id ?? ''));
+}
