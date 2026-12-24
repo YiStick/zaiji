@@ -5,14 +5,73 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    # 每周一北京时间 04:00（UTC 20:00）全量巡检，防范上游 Runner 或工具链隐性漂移
+    - cron: '0 20 * * 0'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  detect-and-guard:
+    name: 变更甄别、仓库边界与提交规范检查
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      run_frontend: ${{ steps.scope.outputs.run_frontend }}
+      run_desktop: ${{ steps.scope.outputs.run_desktop }}
+      run_rust: ${{ steps.scope.outputs.run_rust }}
+      run_rust_multi_launch: ${{ steps.scope.outputs.run_rust_multi_launch }}
+      run_rust_reader: ${{ steps.scope.outputs.run_rust_reader }}
+      run_rust_desktop_native: ${{ steps.scope.outputs.run_rust_desktop_native }}
+      run_rust_probes: ${{ steps.scope.outputs.run_rust_probes }}
+      force_all: ${{ steps.scope.outputs.force_all }}
+    steps:
+      - name: 检出仓库（完整历史供精确 Diff）
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安装 Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: 判定本次变更影响域
+        id: scope
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [[ "$EVENT_NAME" == "schedule" || "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            node tools/ci-change-scope.ts --force-all
+          elif [[ "$EVENT_NAME" == "pull_request" ]]; then
+            node tools/ci-change-scope.ts --base "$PR_BASE_SHA" --head HEAD
+          elif [[ "$EVENT_NAME" == "push" ]]; then
+            node tools/ci-change-scope.ts --base "$PUSH_BEFORE_SHA" --head "$HEAD_SHA" --two-dot
+          else
+            node tools/ci-change-scope.ts --force-all
+          fi
+
+      - name: 仓库边界、JSON、安全基线与本地文档链接检查
+        run: node apps/desktop/tools/verify-monorepo.ts
+
+      - name: PR 标题 Conventional Commits 格式校验
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: node tools/verify-commit-msg.ts "$PR_TITLE"
+
   frontend-static:
     name: 前端静态、五子包覆盖率与源码构建
+    needs: [detect-and-guard]
+    if: needs.detect-and-guard.outputs.run_frontend == 'true'
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
@@ -33,9 +92,6 @@ jobs:
       - name: 安装前端依赖
         run: pnpm install --frozen-lockfile
 
-      - name: 仓库边界与文档链接检查
-        run: pnpm verify:repo
-
       - name: 前端静态门禁检查
         run: pnpm --dir apps/desktop check:static
 
@@ -49,6 +105,8 @@ jobs:
 
   desktop-coverage:
     name: 桌面端单测与覆盖率
+    needs: [detect-and-guard]
+    if: needs.detect-and-guard.outputs.run_desktop == 'true'
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
@@ -74,6 +132,8 @@ jobs:
 
   rust-and-reader:
     name: Rust 原生内核、读取器与探针检查
+    needs: [detect-and-guard]
+    if: needs.detect-and-guard.outputs.run_rust == 'true'
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -90,12 +150,14 @@ jobs:
         with:
           node-version: 24
 
-      - name: 安装 Python 3.12 与 Ruff
+      - name: 安装 Python 3.12（读取器检查需要）
+        if: needs.detect-and-guard.outputs.run_rust_reader == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: 安装固定版本 Ruff
+        if: needs.detect-and-guard.outputs.run_rust_reader == 'true'
         run: python -m pip install --disable-pip-version-check ruff==0.17.3
 
       - name: 配置 Rust MSVC 工具链
@@ -113,35 +175,68 @@ jobs:
             packages/asset-extractor/unpacker-rs -> target
 
       - name: 纯 Rust 多开核心库检查
+        if: needs.detect-and-guard.outputs.run_rust_multi_launch == 'true'
         run: pnpm check:multi-launch
 
       - name: 读取器构建、Python/Ruff 与模拟进程桥接检查
+        if: needs.detect-and-guard.outputs.run_rust_reader == 'true'
         run: pnpm check:reader
 
+      - name: 前置构建读取器二进制（满足 Tauri 资源声明）
+        if: needs.detect-and-guard.outputs.run_rust_desktop_native == 'true' && needs.detect-and-guard.outputs.run_rust_reader != 'true'
+        run: pnpm build:reader
+
       - name: 桌面端 Tauri 原生代码检查
+        if: needs.detect-and-guard.outputs.run_rust_desktop_native == 'true'
         run: pnpm --dir apps/desktop test:native
 
       - name: 独立探针与解包器检查
+        if: needs.detect-and-guard.outputs.run_rust_probes == 'true'
         run: pnpm check:probes
 
   verify:
     name: Windows 全仓静态、单测与构建校验
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    needs: [frontend-static, desktop-coverage, rust-and-reader]
+    needs: [detect-and-guard, frontend-static, desktop-coverage, rust-and-reader]
     if: always()
     steps:
-      - name: 汇总三路并行门禁结果
+      - name: 汇总路径甄别与各域门禁结果
         shell: bash
         env:
+          GUARD_RESULT: ${{ needs.detect-and-guard.result }}
+          RUN_FRONTEND: ${{ needs.detect-and-guard.outputs.run_frontend }}
+          RUN_DESKTOP: ${{ needs.detect-and-guard.outputs.run_desktop }}
+          RUN_RUST: ${{ needs.detect-and-guard.outputs.run_rust }}
           FRONTEND_RESULT: ${{ needs.frontend-static.result }}
           DESKTOP_RESULT: ${{ needs.desktop-coverage.result }}
           RUST_RESULT: ${{ needs.rust-and-reader.result }}
         run: |
-          echo "frontend-static: $FRONTEND_RESULT"
-          echo "desktop-coverage: $DESKTOP_RESULT"
-          echo "rust-and-reader: $RUST_RESULT"
-          if [[ "$FRONTEND_RESULT" != "success" || "$DESKTOP_RESULT" != "success" || "$RUST_RESULT" != "success" ]]; then
-            echo "::error::存在未通过的 CI 并行门禁作业，请查看对应失败作业日志。"
+          echo "detect-and-guard: $GUARD_RESULT"
+          echo "frontend-static (expected=$RUN_FRONTEND): $FRONTEND_RESULT"
+          echo "desktop-coverage (expected=$RUN_DESKTOP): $DESKTOP_RESULT"
+          echo "rust-and-reader (expected=$RUN_RUST): $RUST_RESULT"
+
+          if [[ "$GUARD_RESULT" != "success" ]]; then
+            echo "::error::前置变更甄别、仓库边界或 PR 标题格式校验失败。"
             exit 1
           fi
+
+          check_domain() {
+            local name="$1"
+            local expected="$2"
+            local actual="$3"
+            if [[ "$expected" == "true" && "$actual" != "success" ]]; then
+              echo "::error::必需门禁 $name 未通过（状态：$actual）。"
+              exit 1
+            fi
+            if [[ "$expected" != "true" && "$actual" != "skipped" ]]; then
+              echo "::error::未命中路径的门禁 $name 状态异常（预期 skipped，实际：$actual）。"
+              exit 1
+            fi
+          }
+
+          check_domain "frontend-static" "$RUN_FRONTEND" "$FRONTEND_RESULT"
+          check_domain "desktop-coverage" "$RUN_DESKTOP" "$DESKTOP_RESULT"
+          check_domain "rust-and-reader" "$RUN_RUST" "$RUST_RESULT"
+          echo "全部必需门禁已通过。"

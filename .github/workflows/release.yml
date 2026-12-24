@@ -1,0 +1,238 @@
+name: Release
+
+on:
+  push:
+    tags:
+      # 正式版本（如 v0.1.1）与测试预发布版本（如 v0.1.1-rc.1、v0.1.1-beta.1、v0.1.1-alpha.1）
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-alpha.[1-9]*'
+      - 'v[0-9]+.[0-9]+.[0-9]+-beta.[1-9]*'
+      - 'v[0-9]+.[0-9]+.[0-9]+-rc.[1-9]*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: '可选：覆盖目标 Tag（留空则自动使用 v<tauri.conf.json.version>）'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-build:
+    name: Windows 正式版/预发布版全量验收与 NSIS 打包
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 校验发布版本号与 Git Tag 一致性
+        id: meta
+        shell: pwsh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag_name }}
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = 'Stop'
+
+          $conf = Get-Content -LiteralPath 'apps/desktop/src-tauri/tauri.conf.json' -Raw -Encoding utf8 | ConvertFrom-Json
+          $version = "$($conf.version)".Trim()
+          if ($version -notmatch '^\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.[1-9]\d*)?$') {
+            throw "tauri.conf.json 版本号非法（需为 x.y.z 或 x.y.z-(alpha|beta|rc).N）：$version"
+          }
+
+          $tagName = if ($env:EVENT_NAME -eq 'push') {
+            $env:REF_NAME.Trim()
+          } elseif (-not [string]::IsNullOrWhiteSpace($env:INPUT_TAG)) {
+            $env:INPUT_TAG.Trim()
+          } else {
+            "v$version"
+          }
+
+          if ($tagName -ne "v$version") {
+            throw "目标 Tag ($tagName) 与 tauri.conf.json 版本号 (v$version) 不一致，已终止打包。"
+          }
+
+          $isPrerelease = if ($version.Contains('-')) { 'true' } else { 'false' }
+          @(
+            "version=$version"
+            "tag_name=$tagName"
+            "is_prerelease=$isPrerelease"
+          ) | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+          Write-Output "已确认发布版本：tag=$tagName, version=$version, prerelease=$isPrerelease"
+
+      - name: 安装 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: 安装 Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: 安装 Python 3.12 与 Ruff
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装固定版本 Ruff
+        run: python -m pip install --disable-pip-version-check ruff==0.17.3
+
+      - name: 配置 Rust MSVC 工具链
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: 缓存 Rust 构建依赖
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            apps/desktop/src-tauri -> target
+            crates/multi-launch -> target
+            crates/live-reader -> target
+            packages/asset-extractor/unpacker-rs -> target
+
+      - name: 检查 7-Zip 可用性
+        shell: pwsh
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = 'Stop'
+          $cmd = Get-Command 7z -CommandType Application -ErrorAction Stop
+          Write-Output "7z 就绪：$($cmd.Source)"
+
+      - name: 安装前端依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 执行全量前置门禁、正式版 NSIS 打包与产后闭环验收
+        shell: pwsh
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = 'Stop'
+          # 正式发版严禁跳过图片编码，完整复用 pnpm package:release 保证零脚本漂移。
+          & pnpm package:release
+          if ($LASTEXITCODE -ne 0) { throw "pnpm package:release 执行失败（exit=$LASTEXITCODE）" }
+
+      - name: 整理发布产物与 SHA-256 校验清单
+        shell: pwsh
+        env:
+          RELEASE_VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = 'Stop'
+
+          $ver = $env:RELEASE_VERSION
+          $nsisDir = 'apps/desktop/src-tauri/target/release/bundle/nsis'
+          $rawExe = Join-Path $nsisDir "崽记_${ver}_x64-setup.exe"
+          $rawManifest = "${rawExe}.manifest.json"
+          if (-not (Test-Path -LiteralPath $rawExe -PathType Leaf)) { throw "缺少安装包：$rawExe" }
+          if (-not (Test-Path -LiteralPath $rawManifest -PathType Leaf)) { throw "缺少构建清单：$rawManifest" }
+
+          $outDir = 'release-assets'
+          New-Item -ItemType Directory -Path $outDir -Force | Out-Null
+
+          $asciiName = "zaiji-${ver}-x64-setup.exe"
+          $asciiPath = Join-Path $outDir $asciiName
+          $manifestOut = Join-Path $outDir "${asciiName}.manifest.json"
+
+          Copy-Item -LiteralPath $rawExe -Destination $asciiPath -Force
+          Copy-Item -LiteralPath $rawManifest -Destination $manifestOut -Force
+
+          $exeHash = (Get-FileHash -LiteralPath $asciiPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $manifestHash = (Get-FileHash -LiteralPath $manifestOut -Algorithm SHA256).Hash.ToLowerInvariant()
+          @(
+            "$exeHash  $asciiName"
+            "$manifestHash  ${asciiName}.manifest.json"
+          ) | Set-Content -LiteralPath (Join-Path $outDir 'SHA256SUMS.txt') -Encoding utf8
+
+          Get-ChildItem -LiteralPath $outDir | Select-Object Name, Length
+
+      - name: 上传未签名安装包构建产物（预留 SignPath Foundation Origin Verification 挂载点）
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-nsis-installer-${{ steps.meta.outputs.version }}
+          path: release-assets/
+          retention-days: 30
+          if-no-files-found: error
+
+      # 后续 SignPath Foundation 审批通过后，在此处接入 signpath/github-action-submit-signing-request@v3
+      # 对 upload-unsigned 产出的未签名安装包进行云端 Authenticode 签名，并更新 release-assets 与 SHA256SUMS.txt。
+
+      - name: 创建或更新 GitHub Draft Release（半托管草稿发布）
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_VERSION: ${{ steps.meta.outputs.version }}
+          TAG_NAME: ${{ steps.meta.outputs.tag_name }}
+          IS_PRERELEASE: ${{ steps.meta.outputs.is_prerelease }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = 'Stop'
+
+          $ver = $env:RELEASE_VERSION
+          $tag = $env:TAG_NAME
+          $isPre = $env:IS_PRERELEASE -eq 'true'
+          $kindLabel = if ($isPre) { '测试预发布版（Pre-release）' } else { '正式版（Release）' }
+          $sums = (Get-Content -LiteralPath 'release-assets/SHA256SUMS.txt' -Raw -Encoding utf8).Trim()
+
+          $notesPath = Join-Path ([IO.Path]::GetTempPath()) "zaiji-release-notes-${ver}.md"
+          $notesLines = @(
+            "## 崽记 $tag（$kindLabel）"
+            ''
+            '> 本草稿由 GitHub Actions 官方托管构建自动生成，尚未正式对外发布。'
+            ''
+            '### 更新说明'
+            '- （请维护者在发布前补充面向玩家的变更摘要）'
+            ''
+            '### 文件校验（SHA-256）'
+            '```text'
+            $sums
+            '```'
+            ''
+            '### 构建溯源'
+            "- Commit: ``$($env:COMMIT_SHA)``"
+            "- Workflow Run: $($env:RUN_URL)"
+            '- 代码签名状态：未签名（首次运行如遇 Windows SmartScreen 提示，请核对上方 SHA-256 后放行）'
+            ''
+            '### 维护者发布前检查清单（半托管流程）'
+            "- [ ] 下载 ``zaiji-${ver}-x64-setup.exe`` 完成本机实机安装、启动与核心功能冒烟"
+            '- [ ] 若为正式版：本机使用仓库外私钥执行 `pnpm pack:update` 并上传增量补丁 `zaiji-delta-*.zip` 与 `update-manifest.json`'
+            '- [ ] 核对更新说明后点击 **Publish release**'
+          )
+          $notesLines -join "`n" | Set-Content -LiteralPath $notesPath -Encoding utf8
+
+          $assets = @(Get-ChildItem -LiteralPath 'release-assets' -File | ForEach-Object { $_.FullName })
+          $ErrorActionPreference = 'Continue'
+          & gh release view $tag *> $null
+          $exists = ($LASTEXITCODE -eq 0)
+          $ErrorActionPreference = 'Stop'
+
+          if ($exists) {
+            & gh release upload $tag @assets --clobber
+            if ($LASTEXITCODE -ne 0) { throw "更新已有 Release ($tag) 附件失败" }
+            Write-Output "已覆盖上传最新附件至现有 Release：$tag"
+          } else {
+            $createArgs = @(
+              'release', 'create', $tag,
+              '--draft',
+              '--target', $env:COMMIT_SHA,
+              '--title', "崽记 $tag",
+              '--notes-file', $notesPath
+            )
+            if ($isPre) { $createArgs += '--prerelease' }
+            & gh @createArgs @assets
+            if ($LASTEXITCODE -ne 0) { throw "创建 Draft Release ($tag) 失败" }
+            Write-Output "已成功创建 Draft Release：$tag（prerelease=$isPre）"
+          }

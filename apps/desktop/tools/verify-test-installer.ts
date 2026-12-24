@@ -31,7 +31,10 @@ let version: string;
 let installer: string;
 if (isRelease) {
   version = appConfig.version.trim();
-  ok(/^\d+\.\d+\.\d+$/.test(version), `正式版本号必须为标准 x.y.z SemVer，实际为 ${version}`);
+  ok(
+    /^\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.[1-9]\d*)?$/.test(version),
+    `发布版本号必须为标准 x.y.z 或预发布 x.y.z-(alpha|beta|rc).N SemVer，实际为 ${version}`,
+  );
   verifyUpdaterPublicKeyFile(resolve('src-tauri/updater.pub'));
   installer = join(
     resolve('src-tauri/target/release/bundle/nsis'),
@@ -166,7 +169,7 @@ const verified = [
 const record = {
   version,
   platform: 'windows-x64',
-  build: isRelease ? 'release' : 'release-test',
+  build: isRelease ? (version.includes('-') ? 'prerelease' : 'release') : 'release-test',
   signed: false,
   installer: { name: basename(installer), bytes: packageData.length, sha256: sha256(packageData) },
   components: records,

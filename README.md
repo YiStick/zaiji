@@ -108,4 +108,4 @@ Cargo 构建与检查使用 `--locked`；前端首次安装使用 `--frozen-lock
 
 - 本项目原创源码采用 [MIT License](LICENSE) 开源，按「现状（AS IS）」提供，不附带任何明示或暗示担保。
 - 与《阴阳师》相关的游戏名称、商标、角色设计、图标、贴图、3D 模型及原版客户端字体版权归网易公司及对应字体/权利人所有；`apps/desktop/references/` 下的社区参考资料归原作者所有，仅作离线规则核对参考。如权利人认为存在不妥，请通过 Issue 或安全渠道联系移除。
-- 漏洞私密披露与安全边界见 [SECURITY.md](SECURITY.md)。
+- 隐私声明、构建透明度、漏洞私密披露与安全边界见 [SECURITY.md](SECURITY.md)。
