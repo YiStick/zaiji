@@ -1,6 +1,6 @@
 [package]
 name = "zaiji-desktop"
-version = "0.1.0"
+version = "0.1.1"
 description = "崽记桌面客户端"
 authors = ["Zaiji Contributors"]
 license = "MIT"
