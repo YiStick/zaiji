@@ -156,7 +156,7 @@ export const description: Record<string, string> = {
   souls: '以卡片查看御魂星级、强化等级、主副属性及首领固定属性；特殊编号保留未知。',
   hunlings: '按实例展示契灵、星级、等级、术印和锁定状态。',
   items: '展示未归入其他分类的已读取资源，支持按名称搜索。',
-  fragments: '按式神展示当前持有的碎片数量。',
+  fragments: '按式神品级与持有数量展示当前持有的碎片（每页 20 项）。',
   skin_fragments: '展示名称与皮肤资料匹配的已持有碎片。',
   realm_cards: '按类型和星级汇总结界卡；未知类型或星级单独显示。',
 };

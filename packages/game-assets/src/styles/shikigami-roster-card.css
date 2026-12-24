@@ -1,0 +1,106 @@
+/* 式神总览横卡 ShikigamiRosterCard 令牌样式（外层由 @zaiji/ui .z-card 承载三套风格皮肤）。 */
+@layer features {
+  .z-shiki-roster-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    color: var(--z-text-1);
+    transition:
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      box-shadow var(--z-dur-fast) var(--z-ease-standard),
+      transform var(--z-dur-fast) var(--z-ease-standard);
+  }
+
+  .z-shiki-roster-card:hover {
+    border-color: var(--z-border-strong);
+  }
+
+  .z-shiki-roster-avatar-wrap {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+  }
+
+  .z-shiki-roster-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--z-radius-recessed);
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--z-border-subtle);
+    background: var(--z-bg-recessed);
+  }
+
+  .z-shiki-roster-avatar.avatar-placeholder {
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: var(--z-text-3);
+    font-size: var(--z-type-card);
+  }
+
+  .z-shiki-roster-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 26px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: var(--z-radius-pill);
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-elevated);
+    color: var(--z-text-1);
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    box-shadow: var(--z-shadow-card);
+  }
+
+  .z-shiki-roster-body {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .z-shiki-roster-name {
+    max-width: 100%;
+    font-size: var(--z-type-card);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--z-text-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .z-shiki-roster-skill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: var(--z-radius-ctrl);
+    border: 1px solid var(--z-border-subtle);
+    background: var(--z-bg-recessed);
+    color: var(--z-text-3);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .z-shiki-roster-skill[data-maxed="true"] {
+    border-color: var(--z-warning-bd);
+    background: var(--z-warning-bg);
+    color: var(--z-warning-fg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .z-shiki-roster-card {
+      transition: none;
+    }
+  }
+}

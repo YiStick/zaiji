@@ -11,6 +11,7 @@
 @import "./monitor-layout-bezel.css";
 @import "./foster-record-list.css";
 @import "./theme-gallery.css";
+@import "./shikigami-roster-card.css";
 
 @layer features {
   .z-asset-fallback {

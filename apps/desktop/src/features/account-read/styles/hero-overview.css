@@ -1,0 +1,170 @@
+/* 游戏资产页式神总览：顶部图鉴与达摩统计样式（严守 @layer features 与 --z-* 令牌）。 */
+@layer features {
+  .game-assets-content .hero-overview-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-gap-grid);
+  }
+  .game-assets-content .hero-overview-stats,
+  .game-assets-content .hero-overview-alerts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+  }
+  .game-assets-content .hero-stat-grid {
+    display: grid;
+    gap: var(--z-space-2);
+  }
+  .game-assets-content .hero-stat-grid--rarity {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .game-assets-content .hero-stat-grid--daruma {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .game-assets-content .hero-stat-grid--daruma[data-count='5'] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .game-assets-content .hero-stat-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 54px;
+    padding: 10px 12px;
+    border-radius: var(--z-radius-card);
+    border: 1px solid var(--z-border-subtle);
+    background: var(--z-bg-recessed);
+    color: var(--z-text-1);
+    text-align: left;
+  }
+  .game-assets-content .hero-stat-tile--rarity {
+    cursor: pointer;
+    font: inherit;
+    transition:
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      transform var(--z-dur-instant) var(--z-ease-standard);
+  }
+  .game-assets-content .hero-stat-tile--rarity:hover {
+    background: var(--z-bg-hover);
+    border-color: var(--z-border-strong);
+  }
+  .game-assets-content .hero-stat-tile--rarity[aria-pressed='true'] {
+    background: var(--z-brand-soft-bg);
+    border-color: var(--z-brand-primary);
+    box-shadow: 0 0 0 1px var(--z-brand-soft-border);
+  }
+  .game-assets-content .hero-stat-rarity-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .game-assets-content .hero-stat-rarity-suffix {
+    font-family: var(--z-font-game);
+    font-size: var(--z-type-control);
+    font-weight: 700;
+    color: var(--z-rarity-fg-light);
+  }
+  .game-assets-content .hero-stat-collab-label {
+    font-family: var(--z-font-game);
+    font-size: var(--z-type-card);
+    font-weight: 700;
+    color: var(--z-chart-2);
+    white-space: nowrap;
+  }
+  .game-assets-content .hero-stat-tile--daruma {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .game-assets-content .hero-stat-daruma-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--z-radius-ctrl);
+    object-fit: cover;
+    border: 1px solid var(--z-border-subtle);
+    background: var(--z-bg-surface);
+    flex-shrink: 0;
+  }
+  .game-assets-content .hero-stat-daruma-avatar.avatar-placeholder {
+    display: grid;
+    place-items: center;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-3);
+  }
+  .game-assets-content .hero-stat-daruma-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .game-assets-content .hero-stat-daruma-main {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .game-assets-content .hero-stat-label {
+    font-size: var(--z-type-control);
+    font-weight: 600;
+    color: var(--z-text-2);
+    white-space: nowrap;
+  }
+  .game-assets-content .hero-stat-value {
+    font-size: var(--z-type-section);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--z-text-1);
+    white-space: nowrap;
+  }
+  .game-assets-content .hero-stat-value[data-state='rarity'] {
+    color: var(--z-rarity-fg-light);
+  }
+  .game-assets-content .hero-stat-value[data-state='collab'] {
+    color: var(--z-chart-2);
+  }
+  .game-assets-content .hero-stat-value[data-state='accent'] {
+    color: var(--z-brand-primary);
+  }
+  .game-assets-content .hero-stat-value[data-state='muted'] {
+    font-size: var(--z-type-control);
+    font-weight: 500;
+    color: var(--z-text-3);
+  }
+  .game-assets-content .hero-stat-denom-partial {
+    color: var(--z-text-3);
+    font-weight: 600;
+  }
+  .game-assets-content .hero-stat-denom-complete {
+    color: inherit;
+  }
+  [data-style='obsidian'] .game-assets-content .hero-stat-rarity-suffix,
+  [data-color-scheme='dark'] .game-assets-content .hero-stat-rarity-suffix,
+  [data-scheme='dark'] .game-assets-content .hero-stat-rarity-suffix,
+  [data-style='obsidian'] .game-assets-content .hero-stat-value[data-state='rarity'],
+  [data-color-scheme='dark'] .game-assets-content .hero-stat-value[data-state='rarity'],
+  [data-scheme='dark'] .game-assets-content .hero-stat-value[data-state='rarity'] {
+    color: var(--z-rarity-fg-dark);
+  }
+  .game-assets-content .hero-stat-detail {
+    font-size: var(--z-type-badge);
+    color: var(--z-text-3);
+    line-height: 1.25;
+  }
+  @media (max-width: 1120px) {
+    .game-assets-content .hero-stat-grid--rarity {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .game-assets-content .hero-stat-grid--daruma,
+    .game-assets-content .hero-stat-grid--daruma[data-count='5'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 720px) {
+    .game-assets-content .hero-stat-grid--rarity,
+    .game-assets-content .hero-stat-grid--daruma,
+    .game-assets-content .hero-stat-grid--daruma[data-count='5'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

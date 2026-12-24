@@ -132,6 +132,7 @@ export const PLAYGROUND_COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] =
       "ScopedSyncControl:8 域局部同步面板",
       "MultiAccountCompareDialog:多角色横向对比框",
       "ShikigamiCard:式神养成藏品卡",
+      "ShikigamiRosterCard:式神总览横卡",
       "RarityBadge:七品级原版字形标",
       "SkillBadge:技能满级微标",
       "ResourceCounter:四态资源计数器",

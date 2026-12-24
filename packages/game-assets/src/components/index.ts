@@ -142,6 +142,8 @@ export type { AccountRoleAvatarProps } from "./AccountRoleAvatar.tsx";
 export type { AccountRoleAvatarSize } from "./AccountRoleAvatar.tsx";
 export { ShikigamiAvatar } from "./ShikigamiAvatar.tsx";
 export type { ShikigamiAvatarProps } from "./ShikigamiAvatar.tsx";
+export { ShikigamiRosterCard } from "./ShikigamiRosterCard.tsx";
+export type { ShikigamiRosterCardProps } from "./ShikigamiRosterCard.tsx";
 export { getSkillUpgrades } from "./skill-display-helpers.ts";
 export { getUpgradeStatus } from "./skill-display-helpers.ts";
 export type { SkillDisplayDetail } from "./skill-display-helpers.ts";

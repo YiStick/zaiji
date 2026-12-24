@@ -1,5 +1,5 @@
 /**
- * @file 展示读取结果的分类标签、吸顶筛选工具栏、式神卡/宽表双视图及御魂三档详情抽屉。
+ * @file 展示读取结果的分类标签、式神总览面板、吸顶筛选工具栏及御魂三档详情抽屉。
  */
 import { useMemo, useState } from 'react';
 import { ListPagination, NoticeBanner } from '@zaiji/ui';
@@ -17,7 +17,7 @@ import { DatasetFilters } from './DatasetFilters';
 import { DataTable } from './DataTable';
 import { FragmentFilters } from './FragmentFilters';
 import { FragmentGrid } from './FragmentGrid';
-import { HeroCardGrid } from './HeroCardGrid';
+import { HeroOverviewPanel } from './HeroOverviewPanel';
 import { HonorsPanel } from './HonorsPanel';
 import { HunlingGrid } from './HunlingGrid';
 import { ResourceInventory } from './ResourceInventory';
@@ -27,11 +27,11 @@ import { SoulGrid } from './SoulGrid';
 
 /** 卡片分页支持的数量选项。 */
 const CARD_PAGE_SIZES = [8, 9, 12] as const;
-/** 使用卡片分页条数选择的分类集合。 */
-const CARD_SIZE_TABS = new Set(['souls', 'hunlings', 'fragments', 'skin_fragments']);
+/** 使用卡片分页条数选择的分类集合（式神碎片固定每页 20 项，不复用 8/9/12 选项）。 */
+const CARD_SIZE_TABS = new Set(['souls', 'hunlings', 'skin_fragments']);
 
 /**
- * 显示读取结果、吸顶筛选分页、式神卡/表切换与御魂三档详情抽屉。
+ * 显示读取结果、式神总览、吸顶筛选分页与御魂三档详情抽屉。
  * @param props 账号数据、筛选状态、分页状态及对应更新函数。
  * @returns 账号数据面板。
  */
@@ -41,6 +41,8 @@ export function DataPanel(props: DataPanelProps) {
     tab,
     selectTab,
     lists,
+    query,
+    setQuery,
     setPage,
     fragmentCategory,
     setFragmentCategory,
@@ -52,7 +54,6 @@ export function DataPanel(props: DataPanelProps) {
     pageSize,
   } = props;
   const [inspected, setInspected] = useState<InspectedAssetTarget | null>(null);
-  const [heroViewMode, setHeroViewMode] = useState<'table' | 'cards'>('table');
 
   const pageRows = useMemo(
     () => filtered.slice(current * pageSize, (current + 1) * pageSize),
@@ -76,14 +77,27 @@ export function DataPanel(props: DataPanelProps) {
       <DataPanelTopbar
         tab={tab}
         tabTotals={tabTotals}
-        heroViewMode={heroViewMode}
         onSelectTab={(key) => {
           setInspected(null);
           selectTab(key);
         }}
-        onHeroViewModeChange={setHeroViewMode}
       />
-      {tab === 'honors' ? (
+      {tab === 'heroes' ? (
+        <HeroOverviewPanel
+          data={data}
+          heroRows={lists.heroes}
+          query={query}
+          onQueryChange={(value) => {
+            setQuery(value);
+            setPage(0);
+          }}
+          category={fragmentCategory}
+          onCategoryChange={(value) => {
+            setFragmentCategory(value);
+            setPage(0);
+          }}
+        />
+      ) : tab === 'honors' ? (
         <HonorsPanel data={data} pageSize={cardPageSize} onPageSizeChange={setCardPageSize} />
       ) : tab === 'appearance' ? (
         <AppearancePanel
@@ -116,18 +130,6 @@ export function DataPanel(props: DataPanelProps) {
               }}
             />
           )}
-          {tab === 'heroes' && lists.heroes && (
-            <FragmentFilters
-              rows={lists.heroes}
-              heroes
-              available={!data.errors?.heroes}
-              category={fragmentCategory}
-              onSelect={(value) => {
-                setFragmentCategory(value);
-                setPage(0);
-              }}
-            />
-          )}
           {tab === 'fragments' && filtered.length > 0 && <FragmentGrid rows={pageRows} />}
           {tab === 'skin_fragments' && filtered.length > 0 && <FragmentGrid skin rows={pageRows} />}
           {tab === 'hunlings' && filtered.length > 0 && <HunlingGrid rows={pageRows} />}
@@ -138,17 +140,13 @@ export function DataPanel(props: DataPanelProps) {
               onInspectSoul={(row) => setInspected({ kind: 'soul', row })}
             />
           )}
-          {tab === 'heroes' && heroViewMode === 'cards' && filtered.length > 0 ? (
-            <HeroCardGrid rows={pageRows} />
-          ) : (
-            <DataTable
-              tab={tab}
-              rows={filtered}
-              current={current}
-              pageSize={pageSize}
-              unavailable={lists[tab] == null}
-            />
-          )}
+          <DataTable
+            tab={tab}
+            rows={filtered}
+            current={current}
+            pageSize={pageSize}
+            unavailable={lists[tab] == null}
+          />
           {tab !== 'roles' && (
             <ListPagination
               className="pagination"
@@ -167,7 +165,7 @@ export function DataPanel(props: DataPanelProps) {
                     }
                   : undefined
               }
-              hideOnSinglePage={isCardSizedTab}
+              hideOnSinglePage={isCardSizedTab || tab === 'fragments'}
             />
           )}
         </>

@@ -68,6 +68,14 @@ describe('账号读取 Hooks 边界分支', () => {
       resourceFilter: 'unknown',
     });
     expect(result.current.filtered).toHaveLength(1);
+
+    rerender({
+      tab: 'fragments' as never,
+      soulLevel: 'all',
+      soulSuit: 'all',
+      resourceFilter: 'all',
+    });
+    expect(result.current.pageSize).toBe(20);
   });
 
   it('useBatchAccounts 覆盖 toggleClient、selectAll 全选/清空与批量未完成回退 failed 分支', async () => {
