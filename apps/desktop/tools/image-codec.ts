@@ -3,8 +3,8 @@ import sharp from 'sharp';
 import { assetHash } from './asset-files.ts';
 import type { EncodedImage, ImageBounds } from './image-types.ts';
 
-/** 固定实际编码器版本与参数作为缓存身份，参数变化不会复用旧结果。 */
-export const IMAGE_CODEC_VERSION = `sharp-${sharp.versions.sharp}-webp-${sharp.versions.webp}-exact-lossless-q100-m6-v1`;
+/** 固定实际编码器版本与参数作为缓存身份，参数变化不会复用旧结果；无损模式下 q75/m4 为 libwebp 官方平衡档。 */
+export const IMAGE_CODEC_VERSION = `sharp-${sharp.versions.sharp}-webp-${sharp.versions.webp}-exact-lossless-q75-m4-v2`;
 /** 限制每次本地编码占用线程，批量并发由发布流程控制。 */
 sharp.concurrency(1);
 
@@ -96,7 +96,7 @@ export async function encodePng(source: Buffer, bounds?: ImageBounds): Promise<E
   /** webp、decoded、encodedMetadata 分别核对体积、全部 RGBA 以及原来的 ICC 配置。 */
   const webp = await sharp(base)
     .keepIccProfile()
-    .webp({ lossless: true, exact: true, quality: 100, effort: 6 })
+    .webp({ lossless: true, exact: true, quality: 75, effort: 4 })
     .toBuffer();
   if (webp.length >= base.length) return result;
   const decoded = await imagePixels(webp);

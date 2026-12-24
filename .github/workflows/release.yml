@@ -26,7 +26,7 @@ jobs:
   release-build:
     name: Windows 正式版/预发布版全量验收与 NSIS 打包
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -112,6 +112,14 @@ jobs:
 
       - name: 安装前端依赖
         run: pnpm install --frozen-lockfile
+
+      - name: 缓存图片无损编码结果（复用历史编码并按策略自动失效）
+        uses: actions/cache@v4
+        with:
+          path: apps/desktop/.asset-cache/image-codec
+          key: image-codec-${{ hashFiles('apps/desktop/tools/image-codec.ts', 'apps/desktop/tools/image-policy.ts') }}-${{ hashFiles('apps/desktop/public/assets/**/*.png') }}
+          restore-keys: |
+            image-codec-${{ hashFiles('apps/desktop/tools/image-codec.ts', 'apps/desktop/tools/image-policy.ts') }}-
 
       - name: 执行全量前置门禁、正式版 NSIS 打包与产后闭环验收
         shell: pwsh
