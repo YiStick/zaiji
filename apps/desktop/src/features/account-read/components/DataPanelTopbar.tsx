@@ -1,5 +1,5 @@
-/** @file 数据分类面板顶栏：渲染分类页签与式神宽表/卡片视图切换。 */
-import { Button, SegmentedControl } from '@zaiji/ui';
+/** @file 数据分类面板顶栏：渲染游戏资产各分类页签与对应总数。 */
+import { Button } from '@zaiji/ui';
 import { labels } from '../model/view-config';
 
 /** 资源明细暂不开放入口；读取与归类数据仍保留。 */
@@ -9,25 +9,20 @@ export const DATA_PANEL_NON_COUNT_TABS = new Set(['inventory', 'appearance', 'ho
 
 /** DataPanelTopbar 的输入契约。 */
 interface DataPanelTopbarProps {
+  /** 当前激活的资产分类键。 */
   readonly tab: string;
+  /** 各分类页签显示的总数量文案。 */
   readonly tabTotals: Readonly<Record<string, string>>;
-  readonly heroViewMode: 'table' | 'cards';
+  /** 切换分类页签回调。 */
   readonly onSelectTab: (key: string) => void;
-  readonly onHeroViewModeChange: (mode: 'table' | 'cards') => void;
 }
 
 /**
- * 渲染账号数据面板顶栏页签与式神展示视图切换器。
- * @param props 当前页签、分类计数、式神视图模式及变更回调。
+ * 渲染账号数据面板顶栏页签导航。
+ * @param props 当前页签、分类计数及切换回调。
  * @returns 顶栏导航区。
  */
-export function DataPanelTopbar({
-  tab,
-  tabTotals,
-  heroViewMode,
-  onSelectTab,
-  onHeroViewModeChange,
-}: DataPanelTopbarProps) {
+export function DataPanelTopbar({ tab, tabTotals, onSelectTab }: DataPanelTopbarProps) {
   return (
     <div className="data-panel-topbar">
       <div className="tabs" role="tablist">
@@ -53,17 +48,6 @@ export function DataPanelTopbar({
           </Button>
         ))}
       </div>
-      {tab === 'heroes' && (
-        <SegmentedControl<'table' | 'cards'>
-          ariaLabel="式神展示视图"
-          value={heroViewMode}
-          onChange={onHeroViewModeChange}
-          options={[
-            { value: 'table', label: '宽表' },
-            { value: 'cards', label: '卡片' },
-          ]}
-        />
-      )}
     </div>
   );
 }

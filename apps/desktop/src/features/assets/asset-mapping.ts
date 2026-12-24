@@ -30,8 +30,13 @@ function emptyRealmCard(id: string, name: string): RealmCardSummary {
   };
 }
 
+/** 式神碎片展示时的品级排序优先级（未识别稀有度排在末尾）。 */
+const FRAGMENT_RARITY_ORDER: ReadonlyMap<string, number> = new Map(
+  ['UR', 'SP', 'SSR', 'SR', 'R', 'N', '呱', '素材'].map((rarity, index) => [rarity, index]),
+);
+
 /**
- * 按碎片资源编号关联式神资料和账号数量。
+ * 按碎片资源编号关联式神资料和账号数量，按品级升序、同品级数量降序排列。
  * @param items 账号资源列表。
  * @param definitions 式神碎片映射。
  * @param heroes 式神资料。
@@ -69,7 +74,13 @@ export function buildFragments(
         },
       ];
     })
-    .sort((left, right) => right.amount - left.amount || left.id - right.id);
+    .sort(
+      (left, right) =>
+        (FRAGMENT_RARITY_ORDER.get(left.rarity ?? '') ?? FRAGMENT_RARITY_ORDER.size) -
+          (FRAGMENT_RARITY_ORDER.get(right.rarity ?? '') ?? FRAGMENT_RARITY_ORDER.size) ||
+        right.amount - left.amount ||
+        left.id - right.id,
+    );
 }
 
 /**

@@ -1,0 +1,109 @@
+/* 游戏资产页式神总览：预警卡片与分组式神网格样式（严守 @layer features 与 --z-* 令牌）。 */
+@layer features {
+  .game-assets-content .hero-alert-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: var(--z-pad-recessed) var(--z-pad-card);
+    border-radius: var(--z-radius-card);
+    border: 1px solid var(--z-border-default);
+  }
+  .game-assets-content .hero-alert-card--danger {
+    background: var(--z-danger-bg);
+    border-color: var(--z-danger-bd);
+    color: var(--z-danger-fg);
+  }
+  .game-assets-content .hero-alert-card--warning {
+    background: var(--z-warning-bg);
+    border-color: var(--z-warning-bd);
+    color: var(--z-warning-fg);
+  }
+  .game-assets-content .hero-alert-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .game-assets-content .hero-alert-title {
+    margin: 0;
+    font-size: var(--z-type-card);
+    font-weight: 700;
+    color: inherit;
+  }
+  .game-assets-content .hero-alert-sub {
+    margin: 0;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+  .game-assets-content .hero-alert-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .game-assets-content .hero-alert-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .game-assets-content .hero-alert-tag,
+  .game-assets-content .hero-alert-rarity-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 46px;
+    padding: 2px 8px;
+    border-radius: var(--z-radius-pill);
+    border: 1px solid var(--z-border-subtle);
+    background: var(--z-bg-surface);
+  }
+  .game-assets-content .hero-alert-names {
+    font-size: var(--z-type-body);
+    line-height: 1.65;
+    color: var(--z-text-1);
+  }
+  .game-assets-content .hero-alert-card--danger .hero-alert-names {
+    color: var(--z-danger-fg);
+    font-weight: 600;
+  }
+  .game-assets-content .hero-group-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-gap-grid);
+  }
+  .game-assets-content .hero-group-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    padding: var(--z-pad-card);
+    border-radius: var(--z-radius-card);
+    border: 1px solid var(--z-border-subtle);
+    background: var(--z-bg-recessed);
+  }
+  .game-assets-content .hero-group-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .game-assets-content .hero-group-title {
+    margin: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: var(--z-type-section);
+    font-weight: 700;
+    color: var(--z-text-1);
+  }
+  .game-assets-content .hero-group-meta {
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
+  }
+  .game-assets-content .hero-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+    gap: var(--z-space-3);
+  }
+}

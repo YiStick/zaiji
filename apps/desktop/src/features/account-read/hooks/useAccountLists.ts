@@ -78,10 +78,13 @@ export function useAccountLists(account: ReturnType<typeof useAccountRead>) {
     hunlingFilters,
     query,
   ]);
-  /** pageSize、pages、current 分别为当前分类的每页数量、总页数与有效页码。 */
-  const pageSize = ['souls', 'hunlings', 'fragments', 'skin_fragments'].includes(tab)
-    ? cardPageSize
-    : 30;
+  /** pageSize、pages、current 分别为当前分类的每页数量、总页数与有效页码；式神碎片固定每页 20 项。 */
+  const pageSize =
+    tab === 'fragments'
+      ? 20
+      : ['souls', 'hunlings', 'skin_fragments'].includes(tab)
+        ? cardPageSize
+        : 30;
   const { pages, current } = paginationRange(filtered.length, pageSize, page);
   /** failureKey 延续角色与碎片分类所对应的实际读取错误键。 */
   const failureKey = ['heroes', 'roles'].includes(tab)

@@ -34,6 +34,48 @@ test('式神碎片映射保留实际数量与未知契约书数量', () => {
 });
 
 /**
+ * 式神碎片先按品级排序（UR -> SP -> SSR -> SR -> R -> N -> 呱 -> 素材 -> 未知），同品级按数量降序。
+ */
+test('式神碎片按品级顺序排列，同品级按数量降序', () => {
+  const records = [
+    { id: 101, amount: 2000 },
+    { id: 102, amount: 500 },
+    { id: 103, amount: 10 },
+    { id: 104, amount: 30 },
+    { id: 105, amount: 80 },
+    { id: 106, amount: 25 },
+  ];
+  const definitions = [
+    { heroId: 413, shardId: 101, bookId: 201, required: 50 },
+    { heroId: 200, shardId: 102, bookId: 202, required: 40 },
+    { heroId: 611, shardId: 103, bookId: 203, required: 50 },
+    { heroId: 602, shardId: 104, bookId: 204, required: 60 },
+    { heroId: 330, shardId: 105, bookId: 205, required: 50 },
+    { heroId: 331, shardId: 106, bookId: 206, required: 50 },
+  ];
+  const heroes = {
+    413: { name: '大吉达摩', rarity: '素材' },
+    200: { name: '桃花妖', rarity: 'SR' },
+    611: { name: '大天狗·高天铁羽', rarity: 'UR' },
+    602: { name: '天火命铃彦姬', rarity: 'SP' },
+    330: { name: '不知火', rarity: 'SSR' },
+    331: { name: '八岐大蛇', rarity: 'SSR' },
+  };
+  const rows = buildFragments(records, definitions, heroes);
+  assert.deepEqual(
+    rows?.map((row) => `${row.rarity}:${row.name}`),
+    [
+      'UR:大天狗·高天铁羽',
+      'SP:天火命铃彦姬',
+      'SSR:不知火',
+      'SSR:八岐大蛇',
+      'SR:桃花妖',
+      '素材:大吉达摩',
+    ],
+  );
+});
+
+/**
  * 结界卡按类型和星级汇总，同一实例不重复统计，未知类型不丢失。
  */
 test('结界卡按名称和星级汇总', () => {

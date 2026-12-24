@@ -10,6 +10,8 @@ import '../../shared/styles/hunling-grid.css';
 import '../../shared/styles/resource-inventory.css';
 import '../../shared/styles/role-grid.css';
 import './styles/game-assets-20.css';
+import './styles/hero-overview.css';
+import './styles/hero-overview-sections.css';
 
 /** GameAssetsPage 的输入与交互契约，各字段保留业务说明。 */
 interface GameAssetsPageProps {

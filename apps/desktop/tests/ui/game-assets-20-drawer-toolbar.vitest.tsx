@@ -15,7 +15,7 @@ const snapshot: AccountSnapshot = {
   heroes: [
     {
       heroUid: 'hero-shiranui',
-      heroId: 335,
+      heroId: 330,
       name: '不知火',
       rarity: 'SSR',
       level: 40,
@@ -43,10 +43,11 @@ describe('W2.4 游戏资产域 2.0 吸顶筛选栏与三档宽度详情抽屉', 
   it('支持 FilterToolbar 一键清空筛选、ScrollTableBox 横滚表，点击式神不弹出抽屉且保留御魂三档详情抽屉', async () => {
     const { container } = render(<GameAssetsHarness />);
 
-    // 1. 切换至「式神」分类：验证 ScrollTableBox 与点击式神行不再弹出右侧详情抽屉
+    // 1. 切换至「式神」分类：验证新版式神总览、无宽表切换、点击式神卡不弹出右侧详情抽屉
     fireEvent.click(screen.getByRole('tab', { name: /^式神\d/ }));
     expect(screen.getByRole('region', { name: '筛选与排序工具栏' })).toBeTruthy();
-    expect(screen.getByRole('region', { name: '资产分类数据表' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: '式神总览' })).toBeTruthy();
+    expect(screen.queryByRole('radio', { name: '宽表' })).toBeNull();
 
     fireEvent.change(screen.getByLabelText('筛选数据'), { target: { value: '不知火' } });
     expect(screen.getByRole('button', { name: '清空筛选' })).toBeTruthy();
