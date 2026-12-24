@@ -10,6 +10,7 @@ import {
   ResourceCounter,
   ScopedSyncControl,
   ShikigamiCard,
+  ShikigamiRosterCard,
   SkillBadge,
   type SyncScopeId,
 } from "@zaiji/game-assets";
@@ -97,6 +98,21 @@ export function CompBusinessPanelB({
           skillLevels={[5, 5, 5]}
           avatarSrc="/assets/shikigami/330.png"
           onClick={onOpenDrawer}
+        />
+        <ShikigamiRosterCard
+          heroId="330"
+          name="不知火"
+          count={2}
+          skillLevels={[5, 5, 5]}
+          avatarSrc="/assets/shikigami/330.png"
+          onClick={onOpenDrawer}
+        />
+        <ShikigamiRosterCard
+          heroId="611"
+          name="大天狗·高天铁羽"
+          count={1}
+          skillLevels={[1, 1, 1]}
+          avatarSrc="/assets/shikigami/611.webp"
         />
         {(
           [
