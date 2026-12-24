@@ -19,6 +19,14 @@ pnpm check:env
 pnpm install --frozen-lockfile
 ```
 
+## 分支保护与 PR 协作流程
+
+`main` 分支已启用保护规则（禁止直接推送、强推及删除），**所有开发人员与社区贡献者均须通过 Pull Request 合入变更**：
+
+1. **同步主干并新建分支**：开发人员从最新 `main` 切出功能或文档分支（如 `feat/xxx`、`fix/xxx`、`docs/xxx`）；外部贡献者请先 Fork 仓库并在个人 Fork 中新建分支。
+2. **发起 Pull Request**：向 `main` 发起 PR，按模板填写变更摘要、关联 Issue 与验证边界说明；PR 标题建议遵循 Conventional Commits 格式（采用 Squash 合并时将作为最终提交标题）。
+3. **通过 CI 与代码审查**：合入前须同步最新 `main`，通过必需状态检查（`Windows 全仓静态、单测与构建校验`），完成评审审批并解决全部 Review 讨论。
+
 ## 提交前验证
 
 提交 Pull Request 前，请确保本地已通过对应门禁：
