@@ -1,6 +1,7 @@
-/** @file 23 页精修和风导航图标 GameNavIcon（支持彩色精修图层、原图直用与暗色护晕）。 */
+/** @file 23 页精修和风导航图标 GameNavIcon（支持彩色精修图层、经 GameAssetImg 原图直用与暗色护晕）。 */
 import { createElement, useState } from "react";
 import { UI_ICON_SIZE_PX, type UiIconSize } from "@zaiji/ui";
+import { GameAssetImg } from "../components/GameAssetImageContext.tsx";
 import type { GameNavIconName } from "./nav-icons-a.ts";
 import { GAME_NAV_ICONS } from "./nav-icons-b.ts";
 
@@ -13,27 +14,35 @@ export interface GameNavIconProps {
   readonly preferAsset?: boolean;
 }
 
-/** 渲染 23 页专属和风导航图标（支持彩色精修多图层 SVG、游戏原图直用与暗色护晕）。 */
+/**
+ * 渲染 23 页专属和风导航图标（支持彩色精修多图层 SVG、经 GameAssetImg 原图直用与暗色护晕）。
+ * @param props 导航图标名称、尺寸、无障碍标签与原图优先开关。
+ * @returns 原图节点或精修 SVG 图标。
+ */
 export function GameNavIcon({
   name,
   size = "md",
   label,
   preferAsset = false,
 }: GameNavIconProps) {
-  const [assetFailed, setAssetFailed] = useState(false);
+  /** 按失败的原图逻辑地址记录错误态，避免切换导航项后误伤其他图标。 */
+  const [failedAssetPath, setFailedAssetPath] = useState<string | null>(null);
   const def = GAME_NAV_ICONS[name];
   const px = typeof size === "number" ? size : UI_ICON_SIZE_PX[size];
+  const assetFailed =
+    Boolean(def.assetPath) && failedAssetPath === def.assetPath;
 
   if (preferAsset && def.assetPath && !assetFailed) {
+    const assetPath = def.assetPath;
     return (
-      <img
-        src={def.assetPath}
+      <GameAssetImg
+        src={assetPath}
         alt={label ?? ""}
         aria-hidden={label ? undefined : true}
         width={px}
         height={px}
         loading="lazy"
-        onError={() => setAssetFailed(true)}
+        onError={() => setFailedAssetPath(assetPath)}
         className={def.vaultHalo ? "z-game-halo" : undefined}
         style={{
           width: px,

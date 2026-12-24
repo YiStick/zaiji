@@ -1,6 +1,8 @@
-/** @file 验证图片映射载入、切换竞态、卸载及原有原生图片属性。 */
+/** @file 验证图片映射载入、切换竞态、卸载、原错误回调及 ResourceCard 发布态解析集成。 */
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { GameAssetImageProvider } from '@zaiji/game-assets';
 import { beforeEach, expect, it, vi } from 'vitest';
+import { ResourceCard } from '../../src/features/account-read/components/ResourceCard';
 import { AssetImage } from '../../src/shared/components/AssetImage';
 
 /** adapter 控制映射时序，测试图片本身不访问网络。 */
@@ -84,4 +86,27 @@ it('卸载后解析结果不更新组件，解析失败回退地址仍可触发�
   expect(screen.getByAltText('缺失图片').getAttribute('src')).toBe('/assets/skills/missing.png');
   fireEvent.error(screen.getByAltText('缺失图片'));
   expect(failed).toHaveBeenCalledTimes(1);
+});
+
+it('资产盘点 ResourceCard 经 GameAssetImageProvider + AssetImage 异步解析发布态资源图标', async () => {
+  const pending = pendingImage();
+  adapter.peek.mockReturnValue(undefined);
+  adapter.resolve.mockReturnValue(pending.promise);
+
+  render(
+    <GameAssetImageProvider ImageComponent={AssetImage}>
+      <ResourceCard name="金币" item={{ id: 900001, name: '金币', amount: 32976708 }} />
+    </GameAssetImageProvider>,
+  );
+
+  const img = screen.getByAltText('金币');
+  expect(img.getAttribute('src')).toBeNull();
+  expect(adapter.resolve).toHaveBeenCalledWith('/assets/resources/coin.png');
+
+  await act(async () => pending.complete('/assets/images/0123456789abcdef01234567.webp'));
+  expect(img.getAttribute('src')).toBe('/assets/images/0123456789abcdef01234567.webp');
+
+  fireEvent.error(img);
+  expect(screen.queryByAltText('金币')).toBeNull();
+  expect(screen.getByRole('img', { name: '金币' }).textContent).toBe('金币');
 });
