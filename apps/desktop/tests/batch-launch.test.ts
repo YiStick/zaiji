@@ -1,25 +1,30 @@
 /** @file 验证批量创建先于尺寸确认、取消只停止后续进程，以及部分失败后的窗口收尾。 */
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { launchBatch } from '../src/features/multi-launch/services/batch-launch';
-import { batchLaunchContext as context } from './helpers/batch-launch-context';
+import {
+  batchLaunchContext as context,
+  filterLaunchCommands,
+  invokedIds,
+  stubHardwareConcurrency,
+} from './helpers/batch-launch-context';
 
 /** 原生命令替身与真实执行顺序，不访问桌面或游戏。 */
 const bridge = vi.hoisted(() => ({ invoke: vi.fn() }));
 vi.mock('@tauri-apps/api/core', () => ({ invoke: bridge.invoke }));
-/** 启动命令序列不含并行的网络诊断探测，探测另由专项测试验证。 */
-function launchCommands(): string[] {
-  return bridge.invoke.mock.calls
-    .map(([command]) => String(command))
-    .filter((command) => command !== 'probe_netease_network');
-}
+let restoreCores: (() => void) | null = null;
 
 beforeEach(() => {
   localStorage.clear();
   bridge.invoke.mockReset();
+  restoreCores = stubHardwareConcurrency(8);
   vi.useFakeTimers();
   vi.setSystemTime(0);
 });
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  restoreCores?.();
+  restoreCores = null;
+  vi.useRealTimers();
+});
 
 it('首窗无需更新时先创建其余进程，再统一确认尺寸、排列并保存耗时', async () => {
   const { options, progress, cancelled } = context();
@@ -38,7 +43,7 @@ it('首窗无需更新时先创建其余进程，再统一确认尺寸、排列�
   await vi.advanceTimersByTimeAsync(0);
   expect(started.size).toBe(3);
   expect(options.onWindowReady).not.toHaveBeenCalled();
-  const commands = launchCommands();
+  const commands = filterLaunchCommands(bridge.invoke.mock.calls);
   expect(commands.lastIndexOf('launch_instance')).toBeLessThan(
     commands.indexOf('wait_instance_window'),
   );
@@ -137,7 +142,7 @@ it('全部勾选窗口已运行时只更新状态，不等待、不调整尺寸�
   const { options, progress, cancelled } = context();
   bridge.invoke.mockResolvedValue({ pid: 12, running: true });
   await launchBatch(options, progress, cancelled);
-  expect(launchCommands()).toEqual(['instance_status', 'instance_status', 'instance_status']);
+  expect(filterLaunchCommands(bridge.invoke.mock.calls)).toEqual(Array(3).fill('instance_status'));
   expect(options.onWindowReady).not.toHaveBeenCalled();
   expect(options.setMessage).toHaveBeenCalledWith('勾选的窗口均已运行，无需启动。');
   expect(options.sized.current).toEqual({});
@@ -157,16 +162,8 @@ it('混合状态只启动并调整未运行的窗口，重复调用不会创建�
   await launchBatch(options, progress, cancelled);
   await vi.advanceTimersByTimeAsync(1000);
   await completion;
-  expect(
-    bridge.invoke.mock.calls
-      .filter((call) => call[0] === 'launch_instance')
-      .map((call) => call[1].id),
-  ).toEqual(['second']);
-  expect(
-    bridge.invoke.mock.calls
-      .filter((call) => call[0] === 'resize_instance')
-      .map((call) => call[1].id),
-  ).toEqual(['second']);
+  expect(invokedIds(bridge.invoke.mock.calls, 'launch_instance')).toEqual(['second']);
+  expect(invokedIds(bridge.invoke.mock.calls, 'resize_instance')).toEqual(['second']);
   expect(options.onWindowReady).toHaveBeenCalledTimes(1);
   expect(options.sized.current).toEqual({ second: 24 });
   expect(progress.update).toHaveBeenCalledWith(expect.objectContaining({ total: 1, current: 1 }));

@@ -27,6 +27,16 @@ export function mountExtractorStudio(doc: Document): Root | null {
   return root;
 }
 
-if (typeof document !== "undefined") {
-  mountExtractorStudio(document);
+/**
+ * 在浏览器运行态触发默认文档挂载；无文档对象或缺少 #root 容器时安全返回 null。
+ * @param doc 可选目标 DOM 文档对象。
+ * @returns 已创建的 React Root；不可挂载时返回 null。
+ */
+export function bootstrapExtractorStudio(
+  doc: Document | null | undefined,
+): Root | null {
+  if (!doc) return null;
+  return mountExtractorStudio(doc);
 }
+
+bootstrapExtractorStudio(typeof document !== "undefined" ? document : null);

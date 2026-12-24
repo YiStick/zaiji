@@ -34,7 +34,7 @@ it('恢复前和读取失败后都不挂载配置页面，重试成功后才允�
   expect(storage.childWrite).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole('button', { name: '重试' }));
   await screen.findByText('配置页面');
-  expect(storage.childWrite).toHaveBeenCalledOnce();
+  await waitFor(() => expect(storage.childWrite).toHaveBeenCalledOnce());
 });
 
 it('运行中的保存失败保持页面可用，用户重试成功后撤下错误', async () => {

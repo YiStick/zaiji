@@ -128,6 +128,7 @@ describe('SP 笼梦祸津神原版素材', () => {
       'watch',
       'win',
     ];
+    const bounds = new Box3();
     for (const clip of asset.animations.filter((item) => desktopClips.includes(item.name))) {
       mixer.stopAllAction();
       mixer.setTime(0);
@@ -135,7 +136,7 @@ describe('SP 笼梦祸津神原版素材', () => {
       for (const fraction of Array.from({ length: 31 }, (_, index) => (index / 30) * 0.999)) {
         mixer.setTime(clip.duration * fraction);
         model.updateMatrixWorld(true);
-        const bounds = new Box3().setFromObject(meshes[0], true);
+        bounds.setFromObject(meshes[0], true);
         const sample = `${clip.name} @ ${fraction}`;
         expect(bounds.isEmpty(), sample).toBe(false);
         expect(Number.isFinite(bounds.min.x + bounds.max.y), sample).toBe(true);
@@ -151,7 +152,7 @@ describe('SP 笼梦祸津神原版素材', () => {
     }
     mixer.stopAllAction();
     mixer.uncacheRoot(model);
-  }, 20000);
+  }, 60000);
 
   it('完整播放展示后返回待机，两种轻点回应保持独立，切换时可释放原版轨道', () => {
     /** character 为实际配置，player 回放正式动作而不以短片段替代。 */

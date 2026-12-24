@@ -11,10 +11,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Windows 全仓静态、单测与构建校验
+  frontend-static:
+    name: 前端静态、五子包覆盖率与源码构建
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -29,6 +29,66 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+
+      - name: 安装前端依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 仓库边界与文档链接检查
+        run: pnpm verify:repo
+
+      - name: 前端静态门禁检查
+        run: pnpm --dir apps/desktop check:static
+
+      - name: 五大内部子包 95% 覆盖率检查
+        run: pnpm --dir apps/desktop test:packages:coverage
+
+      - name: 前端生产构建与摇树检查（跳过全量图冷转码）
+        env:
+          ZAIJI_CI_SKIP_IMAGE_ENCODE: '1'
+        run: pnpm --dir apps/desktop build
+
+  desktop-coverage:
+    name: 桌面端单测与覆盖率
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: 安装 Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: 安装前端依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 桌面端全量单测与覆盖率门禁
+        run: pnpm --dir apps/desktop test:coverage
+
+  rust-and-reader:
+    name: Rust 原生内核、读取器与探针检查
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: 安装 Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
 
       - name: 安装 Python 3.12 与 Ruff
         uses: actions/setup-python@v5
@@ -50,12 +110,7 @@ jobs:
             apps/desktop/src-tauri -> target
             crates/multi-launch -> target
             crates/live-reader -> target
-
-      - name: 安装前端依赖
-        run: pnpm install --frozen-lockfile
-
-      - name: 仓库边界与文档链接检查
-        run: pnpm verify:repo
+            packages/asset-extractor/unpacker-rs -> target
 
       - name: 纯 Rust 多开核心库检查
         run: pnpm check:multi-launch
@@ -63,8 +118,30 @@ jobs:
       - name: 读取器构建、Python/Ruff 与模拟进程桥接检查
         run: pnpm check:reader
 
-      - name: 客户端静态、五子包覆盖率、原生与前端产物检查
-        run: pnpm --dir apps/desktop check
+      - name: 桌面端 Tauri 原生代码检查
+        run: pnpm --dir apps/desktop test:native
 
       - name: 独立探针与解包器检查
         run: pnpm check:probes
+
+  verify:
+    name: Windows 全仓静态、单测与构建校验
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [frontend-static, desktop-coverage, rust-and-reader]
+    if: always()
+    steps:
+      - name: 汇总三路并行门禁结果
+        shell: bash
+        env:
+          FRONTEND_RESULT: ${{ needs.frontend-static.result }}
+          DESKTOP_RESULT: ${{ needs.desktop-coverage.result }}
+          RUST_RESULT: ${{ needs.rust-and-reader.result }}
+        run: |
+          echo "frontend-static: $FRONTEND_RESULT"
+          echo "desktop-coverage: $DESKTOP_RESULT"
+          echo "rust-and-reader: $RUST_RESULT"
+          if [[ "$FRONTEND_RESULT" != "success" || "$DESKTOP_RESULT" != "success" || "$RUST_RESULT" != "success" ]]; then
+            echo "::error::存在未通过的 CI 并行门禁作业，请查看对应失败作业日志。"
+            exit 1
+          fi

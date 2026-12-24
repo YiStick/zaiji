@@ -1,76 +1,72 @@
 /** @file 验证 @zaiji/asset-extractor 本地可视化认领台组件与入口挂载分支。 */
-import { createRequire } from "node:module";
-import { resolve } from "node:path";
 import { act } from "react";
-import { afterAll, describe, expect, it, vi } from "vitest";
-
-interface JsdomCtor {
-  new (html: string): {
-    window: Window & typeof globalThis;
-  };
-}
-
-const uiRequire = createRequire(
-  resolve(import.meta.dirname, "../../ui/package.json"),
-);
-const { JSDOM } = uiRequire("jsdom") as { JSDOM: JsdomCtor };
-const dom = new JSDOM(
-  '<!doctype html><html><body><div id="root"></div></body></html>',
-);
-
-const g = globalThis as Record<string, unknown>;
-g.window = dom.window;
-g.document = dom.window.document;
-g.Node = dom.window.Node;
-g.Element = dom.window.Element;
-g.HTMLElement = dom.window.HTMLElement;
-g.HTMLInputElement = dom.window.HTMLInputElement;
-g.HTMLButtonElement = dom.window.HTMLButtonElement;
-g.HTMLCanvasElement = dom.window.HTMLCanvasElement;
-g.Event = dom.window.Event;
-g.InputEvent = dom.window.InputEvent;
-g.MouseEvent = dom.window.MouseEvent;
-g.KeyboardEvent = dom.window.KeyboardEvent;
-g.IS_REACT_ACT_ENVIRONMENT = true;
-
-const { createRoot } = await import("react-dom/client");
-const { ExtractorStudioApp } =
-  await import("../src/studio/ExtractorStudioApp.tsx");
-const { mountExtractorStudio } = await import("../src/studio/main.tsx");
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ExtractorStudioApp } from "../src/studio/ExtractorStudioApp.tsx";
+import {
+  bootstrapExtractorStudio,
+  mountExtractorStudio,
+} from "../src/studio/main.tsx";
 
 describe("@zaiji/asset-extractor 可视化认领工作台 UI 与挂载入口核验", () => {
-  afterAll(() => {
-    delete g.window;
-    delete g.document;
+  const mountedRoots: Root[] = [];
+  const capturedErrors: string[] = [];
+  let errorSpy: { mockRestore: () => void } | null = null;
+
+  beforeEach(() => {
+    capturedErrors.length = 0;
+    errorSpy = vi
+      .spyOn(console, "error")
+      .mockImplementation((...args: readonly unknown[]) => {
+        capturedErrors.push(args.map((item) => String(item)).join(" "));
+      });
   });
 
-  it("mountExtractorStudio 支持有/无 #root 节点挂载且注入默认外观变量", () => {
-    const emptyDom = new JSDOM("<!doctype html><html><body></body></html>");
-    expect(mountExtractorStudio(emptyDom.window.document)).toBeNull();
-    expect(
-      emptyDom.window.document.documentElement.getAttribute("data-style"),
-    ).toBe("glass");
+  afterEach(async () => {
+    try {
+      while (mountedRoots.length > 0) {
+        const root = mountedRoots.pop()!;
+        act(() => {
+          root.unmount();
+        });
+      }
+      document.body.innerHTML = "";
+      document.documentElement.removeAttribute("data-style");
+      await new Promise<void>((resolve) => {
+        setImmediate(resolve);
+      });
+    } finally {
+      errorSpy?.mockRestore();
+      errorSpy = null;
+    }
+    expect(capturedErrors).toEqual([]);
+  });
 
-    const rootEl = dom.window.document.getElementById("root")!;
-    rootEl.innerHTML = "";
+  it("mountExtractorStudio 支持无文档、无 #root 与有 #root 挂载且注入默认外观变量", () => {
+    expect(bootstrapExtractorStudio(null)).toBeNull();
+    expect(document.getElementById("root")).toBeNull();
+    expect(mountExtractorStudio(document)).toBeNull();
+    expect(document.documentElement.getAttribute("data-style")).toBe("glass");
+
+    const rootEl = document.createElement("div");
+    rootEl.id = "root";
+    document.body.appendChild(rootEl);
+
     let mountedRoot: ReturnType<typeof mountExtractorStudio> = null;
     act(() => {
-      mountedRoot = mountExtractorStudio(dom.window.document);
+      mountedRoot = mountExtractorStudio(document);
     });
     expect(mountedRoot).not.toBeNull();
-    expect(dom.window.document.body.textContent).toContain(
-      "崽记离线资产认领工作台",
-    );
-    act(() => {
-      mountedRoot?.unmount();
-    });
+    mountedRoots.push(mountedRoot!);
+    expect(document.body.textContent).toContain("崽记离线资产认领工作台");
   });
 
   it("ExtractorStudioApp 支持 2D 编号认领提交、空候选保护与 3D 双分支预览切换", () => {
     const onCommit = vi.fn();
-    const host = dom.window.document.createElement("div");
-    dom.window.document.body.appendChild(host);
+    const host = document.createElement("div");
+    document.body.appendChild(host);
     const root = createRoot(host);
+    mountedRoots.push(root);
 
     const sampleSha = "e".repeat(64);
     act(() => {
@@ -97,11 +93,11 @@ describe("@zaiji/asset-extractor 可视化认领工作台 UI 与挂载入口核�
         `input[aria-label="${label}"]`,
       ) as HTMLInputElement;
       const setter = Object.getOwnPropertyDescriptor(
-        dom.window.HTMLInputElement.prototype,
+        window.HTMLInputElement.prototype,
         "value",
       )?.set;
       setter?.call(inp, val);
-      inp.dispatchEvent(new dom.window.InputEvent("input", { bubbles: true }));
+      inp.dispatchEvent(new window.InputEvent("input", { bubbles: true }));
     };
 
     act(() => {
@@ -154,8 +150,5 @@ describe("@zaiji/asset-extractor 可视化认领工作台 UI 与挂载入口核�
       clickBtn("式神分支预览");
     });
     expect(host.textContent).toContain("式神舞台");
-
-    act(() => root.unmount());
-    host.remove();
   });
 });

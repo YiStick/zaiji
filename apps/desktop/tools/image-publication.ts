@@ -81,6 +81,9 @@ export async function prepareImagePublication(
   /** expected、publishedHashes 用于输出核对；截断哈希碰撞会明确失败。 */
   const expected = new Set<string>();
   const publishedHashes = new Map<string, string>();
+  /** startedAt、completed 用于大批量构建阶段输出编码进度，避免 CI 长时间无日志误判卡死。 */
+  const startedAt = performance.now();
+  let completed = 0;
   /** records 顺序与逻辑输入一致，不因并发完成时间改变。 */
   const records = await mapAssetWork(images, async (file) => {
     /** input、key、bounds 是元数据清理副本、编码身份和可选物理尺寸边界。 */
@@ -100,6 +103,11 @@ export async function prepareImagePublication(
     }
     /** image、hash、published 是实际发布内容及地址，原图保持在源目录。 */
     const image = await task;
+    completed += 1;
+    if (images.length >= 500 && (completed % 500 === 0 || completed === images.length)) {
+      const elapsedSec = ((performance.now() - startedAt) / 1000).toFixed(1);
+      console.info(`[图片发布] 编码进度 ${completed}/${images.length}（${elapsedSec}s）`);
+    }
     const hash = assetHash(image.data);
     const published = `assets/images/${hash.slice(0, 24)}.${image.format}`;
     /** previousHash 表示同批已有逻辑编号发布了这个内容地址。 */

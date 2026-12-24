@@ -5,6 +5,7 @@ import {
   loadLaunchPerformance,
 } from '../src/features/multi-launch/services/launch-performance';
 import { summarizeLaunchTimings } from '../src/features/multi-launch/model/launch-benchmark';
+import { stubHardwareConcurrency } from './helpers/batch-launch-context';
 
 beforeEach(() => localStorage.clear());
 
@@ -78,6 +79,21 @@ it('合法或损坏的历史测试策略均不再覆盖标准启动', () => {
     JSON.stringify({ profile: 'adaptive', asynchronous: true, concurrency: 0, scenario: 'warm' }),
   );
   expect(loadLaunchPerformance()).toEqual(standard);
+});
+
+it('默认初始化并发数按逻辑核心数一半取整并在四核与八核环境下分别落为二与四', () => {
+  const restoreFour = stubHardwareConcurrency(4);
+  try {
+    expect(loadLaunchPerformance().concurrency).toBe(2);
+  } finally {
+    restoreFour();
+  }
+  const restoreEight = stubHardwareConcurrency(8);
+  try {
+    expect(loadLaunchPerformance().concurrency).toBe(4);
+  } finally {
+    restoreEight();
+  }
 });
 
 it('统计按场景和策略分组，失败和取消不拉低成功中位数与P95', () => {

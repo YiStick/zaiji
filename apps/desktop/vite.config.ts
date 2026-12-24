@@ -22,6 +22,8 @@ export default defineConfig({
   oxc: { jsx: { runtime: 'automatic' } },
   /** 分别构建主页面、桌宠与独立逢魔查题浮窗；manifest 用于核对离线分片及其静态、动态依赖。 */
   build: {
+    /** CI 源码构建检查可显式跳过全仓 4,333 张图片冷转码（由专项单测与发版脚本兜底），本地与发版默认保持完整发布。 */
+    copyPublicDir: process.env.ZAIJI_CI_SKIP_IMAGE_ENCODE !== '1',
     manifest: true,
     rollupOptions: {
       input: {
