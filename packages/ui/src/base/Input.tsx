@@ -17,7 +17,7 @@ export interface InputProps extends Omit<
   readonly trailing?: ReactNode;
   /** 是否处于表单校验错误态。 */
   readonly invalid?: boolean;
-  /** 控件高度尺寸：'sm' (30px)、默认 'md' (36px) 或 'lg' (40px)。 */
+  /** 控件高度尺寸：'sm' (32px)、默认 'md' (36px) 或 'lg' (40px)。 */
   readonly controlSize?: "sm" | "md" | "lg";
   /** 视觉变体：默认 'default'，内嵌搜索栏可传 'bare' 移除壳层边框与阴影。 */
   readonly variant?: InputVariant;
@@ -42,7 +42,7 @@ export function Input({
   ...rest
 }: InputProps) {
   const isBare = variant === "bare";
-  const minHeight = controlSize === "lg" ? 40 : controlSize === "sm" ? 30 : 36;
+  const minHeight = controlSize === "lg" ? 40 : controlSize === "sm" ? 32 : 36;
   return (
     <div
       data-size={controlSize}

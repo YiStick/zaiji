@@ -143,7 +143,9 @@ describe("@zaiji/ui 6 类页面布局骨架原语", () => {
     );
     const choiceWrap = screen.getByRole("button", { name: "窄格下拉" })
       .parentElement as HTMLElement;
-    expect(choiceWrap.style.width).toBe("100%");
-    expect(choiceWrap.style.minWidth).toBe("0px");
+    expect(choiceWrap.className).toContain("z-choice-wrap");
+    expect(choiceWrap.className).toContain("z-choice-wrap--full");
+    expect(choiceWrap.style.width).toBe("");
+    expect(choiceWrap.style.minWidth).toBe("");
   });
 });
