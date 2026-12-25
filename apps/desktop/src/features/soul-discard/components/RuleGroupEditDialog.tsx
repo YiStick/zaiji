@@ -97,6 +97,7 @@ export function RuleGroupEditDialog({
             <span>所属式神流派（A1–A14）</span>
             <ChoiceMenu<SoulArchetypeCode>
               size="sm"
+              fullWidth
               ariaLabel="所属式神流派（A1–A14）"
               disabled={disabled}
               value={group.archetype ?? 'A1'}

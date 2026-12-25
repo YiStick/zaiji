@@ -82,6 +82,7 @@ export function RulePolicyPanel({ draft, disabled, onChange }: RulePolicyPanelPr
           <span>初始腿数门槛</span>
           <ChoiceMenu<LegPresetKey>
             size="sm"
+            fullWidth
             ariaLabel="初始腿数门槛"
             disabled={disabled}
             value={legPreset}

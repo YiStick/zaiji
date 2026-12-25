@@ -102,7 +102,44 @@
     font-variant-numeric: tabular-nums;
     opacity: 0.9;
   }
-  .discard-search-field {
-    flex: 1 1 200px;
+  /* +15 满级整理筛选区：6 个下拉 + 2 列宽搜索重置行组成 8 格满排网格，按容器宽度平滑降列无孤儿拉伸。 */
+  .discard-filters.discard-filters--review {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--z-space-3);
+  }
+  .discard-filters.discard-filters--review .discard-filter-field {
+    min-width: 0;
+  }
+  .discard-filters.discard-filters--review .discard-search-field {
+    grid-column: span 2;
+    min-width: 0;
+  }
+  .discard-search-row {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .discard-search-row > .z-input-shell {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .discard-filter-reset {
+    flex-shrink: 0;
+  }
+  @container page (max-width: 919px) {
+    .discard-filters.discard-filters--review {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .discard-filters.discard-filters--review .discard-search-field {
+      grid-column: 1 / -1;
+    }
+  }
+  @container page (max-width: 599px) {
+    .discard-filters.discard-filters--review {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }

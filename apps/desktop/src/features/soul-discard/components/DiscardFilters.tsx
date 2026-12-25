@@ -1,17 +1,16 @@
-/** @file +15 满级整理 v2 筛选条：三档独立严重度带计数页签、1~6 号位胶囊、初始底子、有效强化与联合搜索。 */
+/** @file +15 满级整理 v2 筛选条：三档严重度带计数页签、1~6 号位胶囊、6 维下拉网格（含可搜索流派）与联合检索重置。 */
 import { memo, useMemo } from 'react';
-import { Button, ChoiceMenu, Input } from '@zaiji/ui';
-import { ruleFilterError } from '../model/rule-preset-filter';
-import type { RuleDiscardFilters } from '../model/rule-preset-filter';
-import type { SoulArchetypeCode } from '../model/rule-preset-types';
+import { Button, ChoiceMenu, IconButton, Input, UiIcon } from '@zaiji/ui';
 import {
-  ARCHETYPE_FILTER_OPTIONS,
+  defaultRuleDiscardFilters,
+  hasActiveRuleDiscardFilters,
+  ruleFilterError,
+} from '../model/rule-preset-filter';
+import type { RuleDiscardFilters } from '../model/rule-preset-filter';
+import {
+  applyDiscardSelectFilter,
   DISCARD_POSITION_OPTIONS,
-  DISCARD_SORT_OPTIONS,
-  EFFECTIVE_UPGRADES_OPTIONS,
-  INITIAL_LEGS_OPTIONS,
-  INNATE_STAT_OPTIONS,
-  MAIN_ATTR_OPTIONS,
+  DISCARD_SELECT_FIELDS,
 } from './discard-filter-options';
 
 /** 候选三档严重度实时统计计数。 */
@@ -40,6 +39,7 @@ export const DiscardFilters = memo(function DiscardFilters({
   onChange,
 }: DiscardFiltersProps) {
   const error = useMemo(() => ruleFilterError(value), [value]);
+  const hasActiveFilters = useMemo(() => hasActiveRuleDiscardFilters(value), [value]);
 
   const severityTabs = useMemo(
     () =>
@@ -96,84 +96,61 @@ export const DiscardFilters = memo(function DiscardFilters({
         </div>
       </div>
 
-      <div className="discard-filters">
-        <div className="discard-filter-field">
-          <span>初始底子</span>
-          <ChoiceMenu
-            size="sm"
-            ariaLabel="初始底子"
-            value={value.initialLegs}
-            options={INITIAL_LEGS_OPTIONS}
-            onChange={(next) =>
-              onChange({ ...value, initialLegs: next as RuleDiscardFilters['initialLegs'] })
-            }
-          />
-        </div>
-        <div className="discard-filter-field">
-          <span>有效强化</span>
-          <ChoiceMenu
-            size="sm"
-            ariaLabel="有效强化"
-            value={value.effectiveUpgrades}
-            options={EFFECTIVE_UPGRADES_OPTIONS}
-            onChange={(next) =>
-              onChange({
-                ...value,
-                effectiveUpgrades: next as RuleDiscardFilters['effectiveUpgrades'],
-              })
-            }
-          />
-        </div>
-        <div className="discard-filter-field">
-          <span>主属性</span>
-          <ChoiceMenu
-            size="sm"
-            ariaLabel="主属性"
-            value={value.mainAttr}
-            options={MAIN_ATTR_OPTIONS}
-            onChange={(mainAttr) => onChange({ ...value, mainAttr })}
-          />
-        </div>
-        <div className="discard-filter-field">
-          <span>首领固有</span>
-          <ChoiceMenu
-            size="sm"
-            ariaLabel="首领固有"
-            value={value.innateStat}
-            options={INNATE_STAT_OPTIONS}
-            onChange={(innateStat) => onChange({ ...value, innateStat })}
-          />
-        </div>
-        <div className="discard-filter-field">
-          <span>式神流派</span>
-          <ChoiceMenu
-            size="sm"
-            ariaLabel="式神流派"
-            value={value.archetype}
-            options={ARCHETYPE_FILTER_OPTIONS}
-            onChange={(next) => onChange({ ...value, archetype: next as '' | SoulArchetypeCode })}
-          />
-        </div>
-        <div className="discard-filter-field">
-          <span>排序方式</span>
-          <ChoiceMenu
-            size="sm"
-            ariaLabel="排序方式"
-            value={value.sort}
-            options={DISCARD_SORT_OPTIONS}
-            onChange={(next) => onChange({ ...value, sort: next as RuleDiscardFilters['sort'] })}
-          />
-        </div>
+      <div className="discard-filters discard-filters--review">
+        {DISCARD_SELECT_FIELDS.map((field) => (
+          <div key={field.key} className="discard-filter-field">
+            <span>{field.label}</span>
+            <ChoiceMenu
+              size="sm"
+              fullWidth
+              ariaLabel={field.label}
+              value={value[field.key]}
+              options={field.options}
+              searchable={field.searchable}
+              searchPlaceholder={field.searchPlaceholder}
+              onChange={(next) => onChange(applyDiscardSelectFilter(value, field.key, next))}
+            />
+          </div>
+        ))}
         <div className="discard-search-field">
           <span>搜索套装 / 主属性 / 式神</span>
-          <Input
-            controlSize="sm"
-            type="search"
-            aria-label="搜索套装 / 主属性 / 式神"
-            placeholder="搜套装、主属性、流派或式神…"
-            value={value.query}
-            onChange={(event) => onChange({ ...value, query: event.target.value })}
-          />
+          <div className="discard-search-row">
+            <Input
+              controlSize="sm"
+              type="text"
+              aria-label="搜索套装 / 主属性 / 式神"
+              placeholder="搜套装、主属性、流派或式神…"
+              value={value.query}
+              leading={<UiIcon name="search" size="xs" />}
+              trailing={
+                value.query ? (
+                  <IconButton
+                    label="清空搜索关键词"
+                    icon="close"
+                    size="xs"
+                    onClick={() => onChange({ ...value, query: '' })}
+                  />
+                ) : undefined
+              }
+              onKeyDown={(event) => {
+                if (event.key === 'Escape' && value.query) {
+                  event.stopPropagation();
+                  onChange({ ...value, query: '' });
+                }
+              }}
+              onChange={(event) => onChange({ ...value, query: event.target.value })}
+            />
+            {hasActiveFilters && (
+              <Button
+                size="sm"
+                variant="secondary"
+                className="discard-filter-reset"
+                onClick={() => onChange({ ...defaultRuleDiscardFilters })}
+              >
+                重置筛选
+              </Button>
+            )}
+          </div>
         </div>
       </div>
       {error && <p role="alert">{error}</p>}

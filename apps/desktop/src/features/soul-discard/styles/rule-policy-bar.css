@@ -35,9 +35,11 @@
     color: var(--z-text-2);
     min-width: 0;
   }
-  .rule-param-pill .z-input-shell,
+  .rule-param-pill .z-input-shell {
+    font-variant-numeric: tabular-nums;
+  }
   .rule-param-pill select {
-    min-height: 34px;
+    min-height: 32px;
     font-variant-numeric: tabular-nums;
   }
   .rule-policy-toggles {
@@ -81,12 +83,13 @@
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: var(--z-space-3);
   }
-  .rule-policy-grid label {
+  .rule-policy-grid label,
+  .rule-field-stack {
     display: flex;
     flex-direction: column;
     gap: var(--z-space-1);
-    font-size: var(--z-type-control);
-    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    color: var(--z-text-2);
     min-width: 0;
   }
 }
