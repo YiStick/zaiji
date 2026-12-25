@@ -23,11 +23,11 @@
     gap: var(--z-space-3);
   }
   .discard-tabs {
-    margin-bottom: var(--z-space-4);
+    gap: var(--z-space-2);
   }
   .discard-workspace {
     display: grid;
-    gap: var(--z-space-4);
+    gap: var(--z-space-3);
   }
   .discard-workspace > .discard-soul-grid {
     margin-top: 0;
@@ -69,8 +69,8 @@
   .discard-soul-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--z-space-4);
-    margin-top: var(--z-space-4);
+    gap: var(--z-space-3);
+    margin-top: var(--z-space-3);
   }
   /* 只调整满级御魂卡片；博主二维码保持独立的两列布局。 */
   @container page (min-width: 620px) {

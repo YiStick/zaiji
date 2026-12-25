@@ -1,4 +1,5 @@
-/** @file 展示 v2 +15 满级规则报告、双色分级筛选、人工保留与整批复核。 */
+/** @file 展示 v2 +15 满级规则报告：融合顶栏操作、交互式 KPI 严重度条、号位批操作与分页卡片网格。 */
+import { useCallback, type ReactNode } from 'react';
 import { Button, ListPagination } from '@zaiji/ui';
 import type { AccountSnapshot } from '../../../shared/types/account-types';
 import { useDiscardReportState } from '../hooks/useDiscardReportState';
@@ -21,6 +22,8 @@ interface DiscardReportProps {
   readonly rows: readonly RuleEvaluationRow[];
   readonly summary: RuleAnalysisSummary;
   readonly preset: SoulRulePreset;
+  /** 可选顶部操作栏（当前档位、重新分析、调整规则与重读），合入统一控制卡减少垂直占用。 */
+  readonly headerBar?: ReactNode;
   readonly initialSelectedIds?: readonly string[];
   readonly initialManualKeptIds?: readonly string[];
   readonly initialFilters?: RuleDiscardFilters;
@@ -39,9 +42,9 @@ function resolveEmptyMessage(rowCount: number, skippedInPlan: number): string {
 }
 
 /**
- * 渲染满级整理报告主体：5 指标三色概览、增强筛选、分页卡片网格与整批复核。
+ * 渲染满级整理报告主体：统一紧凑控制卡（顶栏 + 交互式 KPI + 号位/批操作 + 6 维筛选网格）与分页卡片。
  * 使用独立状态 Hook 的稳定回调配合子组件 memo，确保单卡勾选只重渲染当前卡片。
- * @param props 快照、规则评估条目、汇总统计与方案引用。
+ * @param props 快照、规则评估条目、汇总统计、顶栏插槽与方案引用。
  * @returns 满级整理报告视图。
  */
 export function DiscardReport({
@@ -49,6 +52,7 @@ export function DiscardReport({
   rows,
   summary,
   preset,
+  headerBar,
   initialSelectedIds,
   initialManualKeptIds,
   initialFilters,
@@ -82,46 +86,60 @@ export function DiscardReport({
     onStateChange,
   });
 
+  const handleSeverityChange = useCallback(
+    (severity: RuleDiscardFilters['severity']) => {
+      updateFilters({ ...filters, severity });
+    },
+    [filters, updateFilters],
+  );
+
+  const batchActions = (
+    <div className="discard-actions discard-batch-inline">
+      <span className="discard-batch-count">
+        当前筛选 {filtered.length} 件 · 已选 {session.selected.length} 件
+      </span>
+      <Button
+        size="sm"
+        variant="primary"
+        className="primary"
+        disabled={!session.selected.length}
+        onClick={openDialog}
+      >
+        复核已选 ({session.selected.length})
+      </Button>
+      <Button
+        size="sm"
+        variant="secondary"
+        className="outline"
+        disabled={!session.selected.length}
+        onClick={clearSelection}
+      >
+        清空选择
+      </Button>
+      {session.kept.length > 0 && (
+        <Button size="sm" variant="secondary" className="outline" onClick={undoManualKept}>
+          撤销本次保留（{session.kept.length}）
+        </Button>
+      )}
+    </div>
+  );
+
   return (
     <>
-      <div className="discard-panel">
+      <div className="discard-panel discard-control-panel">
+        {headerBar}
         <DiscardSummary
           rows={rows}
           summary={summary}
           kept={session.kept}
+          totalCandidates={counts.total}
           strongCount={counts.strong}
           moderateCount={counts.moderate}
           redundancyCount={counts.redundancy}
+          severity={filters.severity}
+          onSeverityChange={handleSeverityChange}
         />
-        <DiscardFilters value={filters} counts={counts} onChange={updateFilters} />
-        <div className="discard-actions discard-batch-actions">
-          <span>
-            当前筛选 {filtered.length} 件 · 已选 {session.selected.length} 件
-          </span>
-          <Button
-            size="sm"
-            variant="primary"
-            className="primary"
-            disabled={!session.selected.length}
-            onClick={openDialog}
-          >
-            复核已选 ({session.selected.length})
-          </Button>
-          <Button
-            size="sm"
-            variant="secondary"
-            className="outline"
-            disabled={!session.selected.length}
-            onClick={clearSelection}
-          >
-            清空选择
-          </Button>
-          {session.kept.length > 0 && (
-            <Button size="sm" variant="secondary" className="outline" onClick={undoManualKept}>
-              撤销本次保留（{session.kept.length}）
-            </Button>
-          )}
-        </div>
+        <DiscardFilters value={filters} onChange={updateFilters} batchActions={batchActions} />
       </div>
 
       <div className="discard-soul-grid">
