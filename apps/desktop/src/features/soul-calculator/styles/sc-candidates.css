@@ -1,0 +1,120 @@
+/* sc-candidates：20 套候选方案阶梯序号卡片、前 3 名分色徽章与选中品牌渐变态。 */
+@layer features {
+  .sc-candidate-bar {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .sc-cand-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    min-width: 0;
+    height: auto;
+    padding: 6px 8px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-recessed);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--z-shadow-card);
+    transition:
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      box-shadow var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .sc-cand-tab:hover:not(.active) {
+    border-color: var(--z-brand-soft-border);
+    background: var(--z-brand-soft-bg);
+  }
+  .sc-cand-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .sc-cand-rank {
+    display: inline-grid;
+    place-items: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: var(--z-radius-pill);
+    border: 1px solid var(--z-border-subtle);
+    background: var(--z-bg-recessed);
+    color: var(--z-text-2);
+    font-family: var(--z-font-numeric);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .sc-cand-tab[data-rank='1'] .sc-cand-rank {
+    border-color: var(--z-brand-primary);
+    background: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+  }
+  .sc-cand-tab[data-rank='2'] .sc-cand-rank {
+    border-color: var(--z-accent-soft-border);
+    background: var(--z-accent-soft-bg);
+    color: var(--z-accent-fg);
+  }
+  .sc-cand-tab[data-rank='3'] .sc-cand-rank {
+    border-color: var(--z-brand-soft-border);
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+  }
+  .sc-cand-tag {
+    padding: 1px 5px;
+    border-radius: var(--z-radius-pill);
+    background: var(--z-brand-soft-bg);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--z-brand-primary);
+    line-height: 1.2;
+  }
+  .sc-cand-val {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--z-font-numeric);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    color: var(--z-text-1);
+  }
+  .sc-cand-tab.active {
+    background: var(--z-brand-gradient);
+    border-color: var(--z-brand-primary);
+    color: var(--z-text-on-brand);
+    box-shadow: 0 4px 12px var(--z-brand-glow);
+  }
+  .sc-cand-tab.active .sc-cand-rank,
+  .sc-cand-tab.active .sc-cand-tag {
+    border-color: color-mix(in srgb, var(--z-text-on-brand) 38%, transparent);
+    background: color-mix(in srgb, var(--z-text-on-brand) 22%, transparent);
+    color: var(--z-text-on-brand);
+  }
+  .sc-cand-tab.active .sc-cand-val {
+    color: var(--z-text-on-brand);
+  }
+  @container sc-result (max-width: 1080px) {
+    .sc-candidate-bar {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  @container sc-result (max-width: 640px) {
+    .sc-candidate-bar {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @container sc-result (max-width: 440px) {
+    .sc-candidate-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

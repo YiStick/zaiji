@@ -110,6 +110,7 @@ export const RecipeInputs = memo(function RecipeInputs({
                 <span>套装方向 {index + 1}</span>
                 <ChoiceMenu
                   size="sm"
+                  fullWidth
                   ariaLabel={`套装方向 ${index + 1}`}
                   value={set.direction}
                   onChange={(direction) =>
@@ -134,6 +135,9 @@ export const RecipeInputs = memo(function RecipeInputs({
                 <span>套装 {index + 1}</span>
                 <ChoiceMenu
                   size="sm"
+                  fullWidth
+                  searchable
+                  searchPlaceholder="输入御魂名称搜索…"
                   ariaLabel={`套装 ${index + 1}`}
                   value={selectedSuitValue}
                   onChange={(value) =>
@@ -152,6 +156,7 @@ export const RecipeInputs = memo(function RecipeInputs({
                 <span>件数</span>
                 <ChoiceMenu
                   size="sm"
+                  fullWidth
                   ariaLabel={`套装 ${index + 1} 至少件数`}
                   disabled={!set.id && !set.anyInDirection}
                   value={String(set.count)}

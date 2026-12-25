@@ -18,8 +18,8 @@ const mockAccount = {
   historyView: false,
 } as unknown as AccountReadState;
 
-describe('W2.4 御魂计算 2.0 双栏、六件套与六号位轮盘', () => {
-  it('挂载 SplitPane 42-58 预设，并在六件套模式下按数据清单过滤可选套装', () => {
+describe('W2.4 御魂计算 2.0 顶部横栏三列工作台、六件套与六号位轮盘', () => {
+  it('挂载 WorkbenchGrid 加权三列预设，并在六件套模式下按数据清单过滤可选套装', () => {
     const sixRules = buildSetRulesForMode('six-piece', [
       { id: '300048', count: 4, direction: '暴击套' },
     ]);
@@ -28,7 +28,9 @@ describe('W2.4 御魂计算 2.0 双栏、六件套与六号位轮盘', () => {
     const { container } = render(
       <SoulCalculatorPage account={mockAccount} goToReading={vi.fn()} />,
     );
-    expect(container.querySelector('.z-split-pane[data-preset="42-58"]')).not.toBeNull();
+    expect(
+      container.querySelector('.z-workbench-columns[data-columns="weighted-3"]'),
+    ).not.toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: '六件套' }));
     const listbox = openChoiceMenu('套装 1');

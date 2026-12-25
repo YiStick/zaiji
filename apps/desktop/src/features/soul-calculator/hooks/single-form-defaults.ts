@@ -3,6 +3,7 @@ import type { LineupHandoffMember } from '../model/lineup-handoff';
 import { createPanelBonus, emptyBonus } from '../model/panel';
 import type { PanelBonus, PanelStats } from '../model/panel';
 import type { SetRule } from '../model/recipe-types';
+import { maximumSearchResults } from '../model/search-ranking';
 import type { Constraint, DamageBonusMode, Metric, SearchOptions } from '../model/search-types';
 import { recommendedMainAttrs } from '../model/target-presets';
 import { handoffMemberToSetRules, initialSetRules } from './handoff-mapping';
@@ -84,6 +85,37 @@ export function buildSingleSearchOptions(
     damageBonusOptions:
       form.damageBonusMode === 'with-set-bonus' ? { kyokotsuOrbs: form.kyokotsuOrbs } : undefined,
     limit: 1000000,
-    resultLimit: 15,
+    resultLimit: maximumSearchResults,
+  };
+}
+
+/** 构造单式神表单各项稳定 setter 映射，供 useSoulCalculator 缓存复用。 */
+export function createSingleFormSetters(patchForm: (patch: Partial<SingleFormState>) => void) {
+  return {
+    setExtra: (extra: PanelBonus) => patchForm({ extra }),
+    setRules: (rules: Constraint[]) => patchForm({ rules }),
+    setSets: (sets: SetRule[]) => patchForm({ sets }),
+    setMainAttrs: (mainAttrs: Record<number, string[]>) => patchForm({ mainAttrs }),
+    setMaxLevel: (maxLevel: boolean) => patchForm({ maxLevel }),
+    setSixStarOnly: (sixStarOnly: boolean) => patchForm({ sixStarOnly }),
+    setUnequippedOnly: (unequippedOnly: boolean) => patchForm({ unequippedOnly }),
+    setExcludePresets: (excludePresets: boolean) => patchForm({ excludePresets }),
+    setDamageBonusMode: (damageBonusMode: DamageBonusMode) => patchForm({ damageBonusMode }),
+    setKyokotsuOrbs: (kyokotsuOrbs: number) => patchForm({ kyokotsuOrbs }),
+  };
+}
+
+/** 根据目标变化或联动开关变化计算新的表单状态。 */
+export function applyMetricOrLinkChange(
+  prev: SingleFormState,
+  patch: { readonly metric?: Metric; readonly linked?: boolean },
+): SingleFormState {
+  const metric = patch.metric ?? prev.metric;
+  const linked = patch.linked ?? prev.linked;
+  return {
+    ...prev,
+    metric,
+    linked,
+    mainAttrs: linked ? recommendedMainAttrs(metric) : prev.mainAttrs,
   };
 }

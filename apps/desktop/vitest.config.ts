@@ -32,6 +32,7 @@ const domTests = [
   'tests/startup-layout.test.ts',
   'tests/startup-native-pipeline.test.ts',
   'tests/startup-render-budget.test.ts',
+  'tests/team-result-cache.test.ts',
   'tests/window-frames.test.ts',
   'tests/window-preview-lifecycle.test.ts',
   'tests/window-tiling.test.ts',

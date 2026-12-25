@@ -10,6 +10,7 @@ import {
   publishLineupHandoff,
 } from '../../src/features/soul-calculator/handoff';
 import { resultCacheKey } from '../../src/features/soul-calculator/model/result-cache';
+import { teamResultCacheKey } from '../../src/features/soul-calculator/model/team-result-cache';
 import { searchSouls } from '../../src/features/soul-calculator/model/search';
 import type { SearchOptions } from '../../src/features/soul-calculator/model/search-types';
 import { searchTeamSouls } from '../../src/features/soul-calculator/model/team-search';
@@ -78,6 +79,7 @@ class SyncSearchWorker {
 afterEach(() => {
   vi.unstubAllGlobals();
   localStorage.removeItem(resultCacheKey);
+  localStorage.removeItem(teamResultCacheKey);
   clearLineupHandoff();
 });
 
@@ -149,11 +151,11 @@ describe('御魂计算整队编辑器、跨成员关系与单人基线对比覆�
     fireEvent.click(slot2Speed);
 
     fireEvent.click(screen.getByRole('button', { name: '开始计算' }));
-    const compareTrigger = getChoiceTrigger('选择对比基线方案');
-    const compareOptions = within(openChoiceMenu(compareTrigger)).getAllByRole('option');
-    expect(compareOptions.length).toBeGreaterThanOrEqual(2);
-    fireEvent.click(compareOptions[1]);
-    selectChoiceOption(compareTrigger, '不对比');
+    const sortTrigger = getChoiceTrigger('结果排序方式');
+    const sortOptions = within(openChoiceMenu(sortTrigger)).getAllByRole('option');
+    expect(sortOptions).toHaveLength(9);
+    selectChoiceOption(sortTrigger, '速度最高');
+    selectChoiceOption(sortTrigger, '评分最高');
   });
 
   it('覆盖整队成员切换/字段编辑、跨成员关系增删改、求解结果切换与重置', () => {

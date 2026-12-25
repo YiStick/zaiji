@@ -1,4 +1,4 @@
-/** @file 用真实搜索器验证切为散件清空套装限制，工作台与弹框均正确展示前十五套满暴结果。 */
+/** @file 用真实搜索器验证切为散件清空套装限制，结果弹框正确展示前二十套满暴结果与排序重排。 */
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { AccountReadState } from '../../src/features/account-read/overview';
@@ -29,7 +29,7 @@ afterEach(() => {
   localStorage.removeItem(resultCacheKey);
 });
 
-it('由具体套装切为散件清空限制、件数置灰，真实算法在工作台与弹框均展示十五套', async () => {
+it('由具体套装切为散件清空限制、件数置灰，真实算法在结果弹框展示二十套并支持指标重排', async () => {
   vi.stubGlobal('Worker', SearchWorker);
   requests.length = 0;
   const account = {
@@ -53,18 +53,26 @@ it('由具体套装切为散件清空限制、件数置灰，真实算法在工�
   fireEvent.click(screen.getByRole('button', { name: '开始计算' }));
   expect(requests[0].sets).toEqual([]);
   expect(requests[0].constraints).toEqual([{ metric: 'crit', min: 1, max: null }]);
-  expect(screen.getByText('当前找到的 15 套方案')).toBeTruthy();
+  const dialog = screen.getByRole('dialog', { name: '御魂计算结果' });
+  expect(within(dialog).getByText('当前找到的 20 套方案')).toBeTruthy();
 
-  const candTabs = within(screen.getByRole('tablist', { name: '候选方案切换' })).getAllByRole(
-    'tab',
-  );
-  expect(candTabs).toHaveLength(15);
+  const candTabs = within(
+    within(dialog).getByRole('tablist', { name: '候选方案切换' }),
+  ).getAllByRole('tab');
+  expect(candTabs).toHaveLength(20);
+  expect(candTabs[0].getAttribute('data-rank')).toBe('1');
+  expect(candTabs[0].textContent).toContain('最优');
+  expect(candTabs[0].textContent).not.toContain('#');
+  expect(candTabs[1].getAttribute('data-rank')).toBe('2');
   fireEvent.click(candTabs[1]);
   expect(candTabs[1].getAttribute('aria-selected')).toBe('true');
 
-  fireEvent.click(screen.getByRole('button', { name: '展开全部方案' }));
-  const dialog = screen.getByRole('dialog', { name: '御魂计算结果' });
-  expect(dialog.querySelectorAll('.soul-solution')).toHaveLength(15);
+  selectChoiceOption('结果排序方式', '速度最高', dialog);
+  expect(dialog.textContent).toContain('按速度最高重排');
+  expect(within(dialog).queryByText('查看本次计算条件')).toBeNull();
+  expect(within(dialog).queryByRole('button', { name: '展开全部方案' })).toBeNull();
+  expect(within(dialog).queryByRole('group', { name: '六号位御魂轮盘' })).toBeNull();
+
   fireEvent.click(screen.getByRole('button', { name: '关闭御魂计算结果' }));
   await waitForDialogClosed('dialog', '御魂计算结果');
   expect(screen.getByRole('button', { name: '查看上次结果' })).toBeTruthy();

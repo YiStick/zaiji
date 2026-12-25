@@ -1,22 +1,19 @@
-/** @file 御魂计算 2.0 双栏专业工作台（studio 骨架）：集成 SplitPane、NoticeBanner 与 EmptyState。 */
-import { useCallback, useEffect, useState } from 'react';
-import { Button, EmptyState, NoticeBanner, SplitPane } from '@zaiji/ui';
+/** @file 御魂计算 2.0 专业工作台：顶部模式切换与结果摘要胶囊，单式神与整队统一顶部横栏+三列+宽弹框。 */
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Button, EmptyState, NoticeBanner } from '@zaiji/ui';
 import { PageFrame } from '../../shared/components/PageFrame';
+import { useNumberFormat } from '../../shared/hooks/useNumberFormat';
 import { pageDefinitions } from '../../shared/page-definitions';
 import { updateWorkloadState } from '../../shared/stores/workload-store';
 import type { AccountReadState } from '../account-read/overview';
-import { AdvancedCard } from './components/AdvancedCard';
 import type { CalculatorMode } from './components/CalculatorTopbar';
 import { CalculatorTopbar } from './components/CalculatorTopbar';
-import { PanelInputs } from './components/PanelInputs';
-import { RecipeInputs } from './components/RecipeInputs';
-import { ResultDialog } from './components/ResultDialog';
-import { TargetSelect } from './components/TargetSelect';
+import { SingleWorkbench } from './components/SingleWorkbench';
 import { TeamWorkbench } from './components/TeamWorkbench';
-import { WorkbenchResultPanel } from './components/WorkbenchResultPanel';
 import { useLineupHandoff } from './hooks/useLineupHandoff';
 import { useSoulCalculator } from './hooks/useSoulCalculator';
 import { useTeamCalculator } from './hooks/useTeamCalculator';
+import { buildTopbarResultSummary } from './model/topbar-summary';
 import './soul-calculator.css';
 
 /** 页面读取状态与入口。 */
@@ -27,16 +24,22 @@ interface SoulCalculatorPageProps {
   readonly goToReading: () => void;
 }
 
-/** 计算顶部主按钮文案，避免嵌套三元表达式。 */
-function resolvePrimaryLabel(mode: CalculatorMode, heroLoading: boolean): string {
-  if (mode === 'team') return '开始整队配装';
+/** 计算顶部主按钮文案：已有缓存结果时切换为「重新计算 / 重新整队配装」。 */
+function resolvePrimaryLabel(
+  mode: CalculatorMode,
+  heroLoading: boolean,
+  hasSingleResult: boolean,
+  hasTeamResult: boolean,
+): string {
+  if (mode === 'team') return hasTeamResult ? '重新整队配装' : '开始整队配装';
   if (heroLoading) return '属性加载中…';
-  return '开始计算';
+  return hasSingleResult ? '重新计算' : '开始计算';
 }
 
-/** 展示御魂计算 2.0 双栏工作台。 */
+/** 展示御魂计算 2.0 顶部横栏 + 三列工作台与宽弹框结果。 */
 export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageProps) {
   const [mode, setMode] = useState<CalculatorMode>('single');
+  const { formatNumber } = useNumberFormat();
   const calculator = useSoulCalculator(account);
   const team = useTeamCalculator(account);
   const handoff = useLineupHandoff();
@@ -74,6 +77,32 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
         Boolean(calculator.constraintsError)
       : team.busy || !account.data || team.members.length === 0;
 
+  const topbarResultSummary = useMemo(
+    () =>
+      buildTopbarResultSummary({
+        mode,
+        singleLast: calculator.last,
+        singleBusy: calculator.busy,
+        singleChanged: calculator.changed,
+        singleHeroName: calculator.hero.selection.name,
+        teamOutcome: team.outcome,
+        teamBusy: team.busy,
+        teamTitle: team.cachedLineupTitle,
+        formatNumber,
+      }),
+    [
+      mode,
+      calculator.last,
+      calculator.busy,
+      calculator.changed,
+      calculator.hero.selection.name,
+      team.outcome,
+      team.busy,
+      team.cachedLineupTitle,
+      formatNumber,
+    ],
+  );
+
   return (
     <PageFrame
       page={pageDefinitions['soul-calculator']}
@@ -81,15 +110,6 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
       headerVariant="compact"
       className="game-assets-content soul-calculator-page sc-root"
     >
-      {calculator.last && calculator.resultOpen && (
-        <ResultDialog
-          value={calculator.last}
-          changed={calculator.changed}
-          persisted={calculator.persisted}
-          onClose={() => calculator.setResultOpen(false)}
-        />
-      )}
-
       {account.historyView && (
         <NoticeBanner tone="warning">正在使用历史快照计算，请留意读取时间。</NoticeBanner>
       )}
@@ -100,13 +120,20 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
         hasAccount={Boolean(account.data)}
         busy={activeBusy}
         calculateDisabled={calculateDisabled}
-        calculateLabel={resolvePrimaryLabel(mode, calculator.hero.loading)}
+        calculateLabel={resolvePrimaryLabel(
+          mode,
+          calculator.hero.loading,
+          Boolean(calculator.last),
+          Boolean(team.outcome),
+        )}
         onCalculate={mode === 'single' ? calculator.calculate : team.calculateTeam}
         onCancel={mode === 'single' ? calculator.cancel : team.cancelTeam}
         onLoadOwnedHero={calculator.hero.loadFromAccount}
         onReset={mode === 'single' ? calculator.resetAll : team.resetTeam}
-        hasSingleResult={Boolean(calculator.last)}
-        onOpenResultDialog={() => calculator.setResultOpen(true)}
+        resultSummary={topbarResultSummary}
+        onOpenResultDialog={() =>
+          mode === 'single' ? calculator.setResultOpen(true) : team.setResultOpen(true)
+        }
         pendingHandoff={handoff.pending}
         onAcceptHandoffTeam={acceptHandoffTeam}
         onAcceptHandoffSingle={acceptHandoffSingle}
@@ -138,65 +165,7 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
         />
       )}
 
-      {account.data && mode === 'single' && (
-        <SplitPane
-          preset="42-58"
-          className="sc-workbench"
-          primary={
-            <div className="sc-config-column">
-              <PanelInputs controller={calculator.hero} />
-              <TargetSelect
-                metric={calculator.metric}
-                setMetric={calculator.setMetric}
-                linked={calculator.linked}
-                setLinked={calculator.setLinked}
-                damageBonusMode={calculator.damageBonusMode}
-                setDamageBonusMode={calculator.setDamageBonusMode}
-                kyokotsuOrbs={calculator.kyokotsuOrbs}
-                setKyokotsuOrbs={calculator.setKyokotsuOrbs}
-              />
-              <RecipeInputs
-                sets={calculator.sets}
-                setSets={calculator.setSets}
-                mainAttrs={calculator.mainAttrs}
-                setMainAttrs={calculator.setMainAttrs}
-              />
-              <AdvancedCard
-                rules={calculator.rules}
-                setRules={calculator.setRules}
-                extra={calculator.extra}
-                setExtra={calculator.setExtra}
-                sixStarOnly={calculator.sixStarOnly}
-                setSixStarOnly={calculator.setSixStarOnly}
-                maxLevel={calculator.maxLevel}
-                setMaxLevel={calculator.setMaxLevel}
-                unequippedOnly={calculator.unequippedOnly}
-                setUnequippedOnly={calculator.setUnequippedOnly}
-                excludePresets={calculator.excludePresets}
-                setExcludePresets={calculator.setExcludePresets}
-                occupiedCount={calculator.occupiedCount}
-              />
-            </div>
-          }
-          secondary={
-            <WorkbenchResultPanel
-              busy={calculator.busy}
-              progress={calculator.progress}
-              onCancel={calculator.cancel}
-              last={calculator.last}
-              changed={calculator.changed}
-              persisted={calculator.persisted}
-              selectedIndex={calculator.selectedIndex}
-              onSelectIndex={calculator.setSelectedIndex}
-              baselineOptions={calculator.baselineOptions}
-              baselineId={calculator.baselineId}
-              onBaselineChange={calculator.setBaselineId}
-              comparison={calculator.comparison}
-              onOpenDialog={() => calculator.setResultOpen(true)}
-            />
-          }
-        />
-      )}
+      {account.data && mode === 'single' && <SingleWorkbench calculator={calculator} />}
 
       {account.data && mode === 'team' && <TeamWorkbench team={team} />}
     </PageFrame>

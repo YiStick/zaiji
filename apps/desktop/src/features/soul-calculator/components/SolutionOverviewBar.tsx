@@ -14,6 +14,8 @@ interface SolutionOverviewBarProps {
   readonly result: SearchResult;
   /** 排序目标指标。 */
   readonly metric: Metric;
+  /** 可选当前按面板属性重排时的高亮字段。 */
+  readonly highlightStat?: keyof PanelStats;
   /** 可选无障碍组标题。 */
   readonly ariaLabel?: string;
 }
@@ -29,6 +31,7 @@ function formatSetBadgeText(item: ActiveSetSummary): string {
 export const SolutionOverviewBar = memo(function SolutionOverviewBar({
   result,
   metric,
+  highlightStat,
   ariaLabel = '最终精准面板',
 }: SolutionOverviewBarProps) {
   const { formatNumber } = useNumberFormat();
@@ -94,9 +97,11 @@ export const SolutionOverviewBar = memo(function SolutionOverviewBar({
           const factor = item.percent ? 100 : 1;
           const raw = result.panel[key] * factor;
           const isWarnCrit = key === 'crit' && critState === 'near-full-white-hit';
+          const isSorted = highlightStat === key;
           const formatted = isWarnCrit ? raw.toFixed(2) : formatNumber(raw);
+          const cellClass = `sc-stat-cell${isWarnCrit ? ' warn' : ''}${isSorted ? ' sorted' : ''}`;
           return (
-            <div className={`sc-stat-cell${isWarnCrit ? ' warn' : ''}`} key={key}>
+            <div className={cellClass} key={key}>
               <span className="sc-stat-name">{item.name}</span>
               <span className="sc-stat-val">
                 {formatted}

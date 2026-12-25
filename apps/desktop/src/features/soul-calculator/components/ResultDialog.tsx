@@ -1,42 +1,64 @@
-/** @file 结果弹框始终按完成时的账号、式神与目标解释缓存。 */
+/** @file 统一单式神计算结果宽弹框：承载实时计算进度、Top 20 交互详览、9 项排序与 1×6 御魂明细。 */
+import { Button } from '@zaiji/ui';
 import type { CachedCalculation } from '../model/result-cache';
 import { CalculatorDialog } from './CalculatorDialog';
-import { CalculatorResult } from './CalculatorResult';
+import { WorkbenchResultPanel } from './WorkbenchResultPanel';
 
-/** 上次结果与当前条件的关系。 */
+/** 单式神统一结果弹框属性。 */
 interface ResultDialogProps {
-  /** 完整缓存。 */
-  value: CachedCalculation;
-  /** 表单是否已改变、是否落盘成功及关闭操作。 */
-  changed: boolean;
-  persisted: boolean;
-  onClose: () => void;
+  /** 是否正在搜索、实时进度与取消操作。 */
+  readonly busy: boolean;
+  readonly progress: { visited: number; checked: number } | null;
+  readonly onCancel: () => void;
+  /** 最近一次已完成计算结果及变更/落盘状态。 */
+  readonly value: CachedCalculation | null;
+  readonly changed: boolean;
+  readonly persisted: boolean;
+  /** 当前选中候选下标与切换操作。 */
+  readonly selectedIndex: number;
+  readonly onSelectIndex: (index: number) => void;
+  /** 关闭弹框返回修改条件。 */
+  readonly onClose: () => void;
 }
-/** 展示上次结果。@param props 缓存及关闭操作。@returns 结果模态。 */
-export function ResultDialog({ value, changed, persisted, onClose }: ResultDialogProps) {
+
+/** 展示单式神实时进度与前二十套交互式配装结果的统一宽弹框。 */
+export function ResultDialog({
+  busy,
+  progress,
+  onCancel,
+  value,
+  changed,
+  persisted,
+  selectedIndex,
+  onSelectIndex,
+  onClose,
+}: ResultDialogProps) {
+  const description = value
+    ? `${value.accountLabel} · ${value.heroLabel} · 计算时间：${new Date(value.computedAt).toLocaleString('zh-CN')}`
+    : '正在按当前配置搜索御魂库存，完成后将直接展示前 20 套精确配装方案。';
+
   return (
-    <CalculatorDialog title="御魂计算结果" wide onClose={onClose}>
-      <div className="calculator-result-context">
-        <strong>
-          {value.accountLabel} · {value.heroLabel}
-        </strong>
-        <p>计算时间：{new Date(value.computedAt).toLocaleString('zh-CN')}</p>
-        <p>
-          {changed
-            ? '当前条件已修改，下面仍是上次计算结果；重新计算完成后才会替换。'
-            : '结果对应上次完成计算时的条件。关闭弹框、切换页面不会清除。'}
-        </p>
-        {!persisted && <p role="status">本地存储不可用，本次结果在当前会话中保留。</p>}
-        <details>
-          <summary>查看本次计算条件</summary>
-          <ul>
-            {value.conditions.map((condition, index) => (
-              <li key={index}>{condition}</li>
-            ))}
-          </ul>
-        </details>
-      </div>
-      <CalculatorResult outcome={value.outcome} metric={value.metric} />
+    <CalculatorDialog
+      title="御魂计算结果"
+      description={description}
+      wide
+      onClose={onClose}
+      footer={
+        <Button size="sm" variant="secondary" onClick={onClose}>
+          返回修改条件
+        </Button>
+      }
+    >
+      <WorkbenchResultPanel
+        busy={busy}
+        progress={progress}
+        onCancel={onCancel}
+        last={value}
+        changed={changed}
+        persisted={persisted}
+        selectedIndex={selectedIndex}
+        onSelectIndex={onSelectIndex}
+      />
     </CalculatorDialog>
   );
 }

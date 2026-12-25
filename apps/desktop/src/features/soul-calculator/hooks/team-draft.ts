@@ -157,3 +157,28 @@ export function buildSpeedOrderRelations(members: readonly TeamDraftMember[]): T
   }
   return relations;
 }
+
+/** 构造一条默认的速度严格大于跨成员约束。 */
+export function createDefaultTeamRelation(left: string, right: string): TeamRelation {
+  return {
+    left,
+    leftStat: 'speed',
+    right,
+    rightStat: 'speed',
+    operator: 'gt',
+    scale: 1,
+    offset: 0,
+  };
+}
+
+/** 局部更新单名整队成员草稿；切换式神名时自动同步官网默认裸面板。 */
+export function patchTeamDraftMember(
+  item: TeamDraftMember,
+  patch: Partial<TeamDraftMember>,
+): TeamDraftMember {
+  if (patch.heroName && patch.heroName !== item.heroName && !patch.base) {
+    const info = resolveDefaultHeroData(patch.heroName);
+    return { ...item, ...patch, heroId: info.heroId, awake: info.awake, base: info.base };
+  }
+  return { ...item, ...patch };
+}

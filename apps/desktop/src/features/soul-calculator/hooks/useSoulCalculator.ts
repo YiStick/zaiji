@@ -3,29 +3,29 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { AccountReadState } from '../../account-read/overview';
 import { calculationContext, calculationSignature } from '../model/calculation-context';
 import { constraintError } from '../model/constraint-validation';
+import { defaultHeroName } from '../model/hero-reference';
 import type { LineupHandoffMember } from '../model/lineup-handoff';
-import type { PanelBonus } from '../model/panel';
-import type { SetRule } from '../model/recipe-types';
 import { cacheableOutcome } from '../model/result-cache';
-import type { Constraint, DamageBonusMode, Metric } from '../model/search-types';
+import type { Metric } from '../model/search-types';
 import { collectSnapshotOccupiedUids } from '../model/soul-filters';
 import { countMissingSoulData } from '../model/soul-data-check';
-import { recommendedMainAttrs } from '../model/target-presets';
 import { validateOptions } from '../model/validate-options';
 import { readCachedCalculation, writeCachedCalculation } from '../services/result-cache-store';
-import { evaluateBaselineDiff, extractBaselineLoadouts } from './baseline-loadout';
 import {
+  applyMetricOrLinkChange,
   buildSingleSearchOptions,
   createDefaultSingleForm,
+  createSingleFormSetters,
   handoffMemberToSingleForm,
+  type SingleFormState,
 } from './single-form-defaults';
-import type { SingleFormState } from './single-form-defaults';
 import { useHeroPanel } from './useHeroPanel';
 import { useSoulSearch } from './useSoulSearch';
 
 /** 管理单式神计算状态。@param account 账号快照状态。@returns 表单、结果、对比与任务操作。 */
 export function useSoulCalculator(account: AccountReadState) {
   const hero = useHeroPanel(account.data);
+  const { select: selectHero, applyExternal: applyHeroExternal } = hero;
   const [form, setForm] = useState<SingleFormState>(createDefaultSingleForm);
   const [last, setLast] = useState(readCachedCalculation);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -33,7 +33,6 @@ export function useSoulCalculator(account: AccountReadState) {
   const [persisted, setPersisted] = useState(true);
   const [error, setError] = useState('');
   const [needsRead, setNeedsRead] = useState(false);
-  const [baselineId, setBaselineId] = useState('');
   const search = useSoulSearch();
   const { cancel, setError: setSearchError } = search;
 
@@ -41,7 +40,6 @@ export function useSoulCalculator(account: AccountReadState) {
     (patch: Partial<SingleFormState>) => setForm((prev) => ({ ...prev, ...patch })),
     [],
   );
-
   const occupiedUids = useMemo(
     () => (form.excludePresets ? collectSnapshotOccupiedUids(account.data) : []),
     [account.data, form.excludePresets],
@@ -65,57 +63,30 @@ export function useSoulCalculator(account: AccountReadState) {
   const changed = !!last && last.signature !== calculationSignature(input);
   const constraintsError = constraintError(form.rules);
 
-  const baselineOptions = useMemo(
-    () => extractBaselineLoadouts(account.data, hero.hero?.id),
-    [account.data, hero.hero?.id],
-  );
-  const effectiveBaselineId = useMemo(() => {
-    if (baselineId === 'none') return '';
-    if (baselineId && baselineOptions.some((item) => item.id === baselineId)) return baselineId;
-    return baselineOptions.find((item) => item.matchesHero)?.id ?? '';
-  }, [baselineId, baselineOptions]);
-
   const activeResults =
     last?.outcome.results ?? (last?.outcome.result ? [last.outcome.result] : []);
   const selectedSolution = activeResults[selectedIndex] ?? activeResults[0] ?? null;
-  const comparison = useMemo(() => {
-    if (!selectedSolution || !effectiveBaselineId) return null;
-    const baseOption = baselineOptions.find((item) => item.id === effectiveBaselineId);
-    if (!baseOption) return null;
-    const snapshotId = account.data?.captured_at ?? account.data?.name ?? 'current';
-    return evaluateBaselineDiff(baseOption.pieces, selectedSolution.pieces, options, snapshotId);
-  }, [selectedSolution, effectiveBaselineId, baselineOptions, options, account.data]);
 
-  const setMetric = useCallback((metric: Metric): void => {
-    setForm((prev) => ({
-      ...prev,
-      metric,
-      mainAttrs: prev.linked ? recommendedMainAttrs(metric) : prev.mainAttrs,
-    }));
-  }, []);
-
-  const setLinked = useCallback((linked: boolean): void => {
-    setForm((prev) => ({
-      ...prev,
-      linked,
-      mainAttrs: linked ? recommendedMainAttrs(prev.metric) : prev.mainAttrs,
-    }));
-  }, []);
-
+  const setMetric = useCallback(
+    (metric: Metric) => setForm((prev) => applyMetricOrLinkChange(prev, { metric })),
+    [],
+  );
+  const setLinked = useCallback(
+    (linked: boolean) => setForm((prev) => applyMetricOrLinkChange(prev, { linked })),
+    [],
+  );
   const resetAll = useCallback((): void => {
+    selectHero({ name: defaultHeroName });
     setForm(createDefaultSingleForm());
     setError('');
-  }, []);
-
+  }, [selectHero]);
   const applyHandoffMember = useCallback(
     (member: LineupHandoffMember): void => {
-      hero.applyExternal(
-        { name: member.heroName, star: member.star, level: member.level, awake: member.awake },
-        member.base,
-      );
+      const { heroName: name, star, level, awake, base } = member;
+      applyHeroExternal({ name, star, level, awake }, base);
       setForm(handoffMemberToSingleForm(member));
     },
-    [hero],
+    [applyHeroExternal],
   );
 
   const calculate = useCallback((): void => {
@@ -140,34 +111,36 @@ export function useSoulCalculator(account: AccountReadState) {
     }
     const context = calculationContext(input);
     setError('');
-    search.start(souls, options, (outcome) => {
-      const completed = {
-        ...context,
-        computedAt: new Date().toISOString(),
-        outcome: cacheableOutcome(outcome),
-      };
-      setLast(completed);
-      setSelectedIndex(0);
-      setPersisted(writeCachedCalculation(completed));
-    });
+    let failed = false;
+    const started = search.start(
+      souls,
+      options,
+      (outcome) => {
+        const completed = {
+          ...context,
+          computedAt: new Date().toISOString(),
+          outcome: cacheableOutcome(outcome),
+        };
+        setLast(completed);
+        setSelectedIndex(0);
+        setPersisted(writeCachedCalculation(completed));
+        setResultOpen(true);
+      },
+      () => {
+        failed = true;
+        setResultOpen(false);
+      },
+    );
+    if (started && !failed) setResultOpen(true);
   }, [hero.loading, search, account.data?.souls, options, form.sets, input, setSearchError]);
 
-  /** 稳定包装单项表单更新回调，避免子组件无谓重渲染。 */
-  const setters = useMemo(
-    () => ({
-      setExtra: (extra: PanelBonus) => patchForm({ extra }),
-      setRules: (rules: Constraint[]) => patchForm({ rules }),
-      setSets: (sets: SetRule[]) => patchForm({ sets }),
-      setMainAttrs: (mainAttrs: Record<number, string[]>) => patchForm({ mainAttrs }),
-      setMaxLevel: (maxLevel: boolean) => patchForm({ maxLevel }),
-      setSixStarOnly: (sixStarOnly: boolean) => patchForm({ sixStarOnly }),
-      setUnequippedOnly: (unequippedOnly: boolean) => patchForm({ unequippedOnly }),
-      setExcludePresets: (excludePresets: boolean) => patchForm({ excludePresets }),
-      setDamageBonusMode: (damageBonusMode: DamageBonusMode) => patchForm({ damageBonusMode }),
-      setKyokotsuOrbs: (kyokotsuOrbs: number) => patchForm({ kyokotsuOrbs }),
-    }),
-    [patchForm],
-  );
+  /** 停止当前计算；若尚无上次结果则同步关闭空结果弹框。 */
+  const cancelSearch = useCallback((): void => {
+    cancel();
+    if (!last) setResultOpen(false);
+  }, [cancel, last]);
+
+  const setters = useMemo(() => createSingleFormSetters(patchForm), [patchForm]);
 
   return {
     hero,
@@ -180,10 +153,6 @@ export function useSoulCalculator(account: AccountReadState) {
     selectedIndex,
     setSelectedIndex,
     selectedSolution,
-    baselineOptions,
-    baselineId: effectiveBaselineId,
-    setBaselineId,
-    comparison,
     resultOpen,
     setResultOpen,
     changed,
@@ -194,7 +163,7 @@ export function useSoulCalculator(account: AccountReadState) {
     needsRead,
     constraintsError,
     calculate,
-    cancel,
+    cancel: cancelSearch,
     resetAll,
     applyHandoffMember,
   };

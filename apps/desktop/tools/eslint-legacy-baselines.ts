@@ -10,7 +10,6 @@ export const DESKTOP_LEGACY_INDEX_KEY_FILES: readonly string[] = [
   'src/features/realm-card-synthesis/components/SynthesisStepItem.tsx',
   'src/features/soul-calculator/components/CalculatorResult.tsx',
   'src/features/soul-calculator/components/RecipeInputs.tsx',
-  'src/features/soul-calculator/components/ResultDialog.tsx',
   'src/features/soul-calculator/components/TeamRelationEditor.tsx',
   'src/features/soul-calculator/components/WorkbenchResultPanel.tsx',
   'src/features/soul-discard/components/SchemeRulesDialog.tsx',

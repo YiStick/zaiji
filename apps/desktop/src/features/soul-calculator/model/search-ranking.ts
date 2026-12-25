@@ -1,10 +1,10 @@
 /** @file 保留有限数量的最高分配装，同分时保留稳定的搜索顺序。 */
 import type { SearchResult } from './search-types';
 
-/** 界面最多展示十五套，避免搜索结果无限占用内存。 */
-export const maximumSearchResults = 15;
+/** 界面最多展示二十套，避免搜索结果无限占用内存。 */
+export const maximumSearchResults = 20;
 
-/** 规范搜索的保留数量。@param value 请求数量。@returns 一至十五，未指定时保留原单套语义。 */
+/** 规范搜索的保留数量。@param value 请求数量。@returns 一至二十，未指定时保留原单套语义。 */
 export function searchResultLimit(value: number | undefined): number {
   return value !== undefined && Number.isFinite(value)
     ? Math.max(1, Math.min(maximumSearchResults, Math.trunc(value)))

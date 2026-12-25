@@ -1,18 +1,20 @@
-/** @file 整队联合配装防抢占结果总览：展示全员分配状态、零冲突核验与单成员 6 槽位明细。 */
+/** @file 整队联合配装防抢占结果总览：展示计算进度、全员分配状态、零冲突核验、轮盘与 6 槽位明细。 */
 import { memo, useMemo } from 'react';
-import { Button } from '@zaiji/ui';
+import { Button, ProgressBarBlock } from '@zaiji/ui';
 import type { TeamDraftMember } from '../hooks/team-draft';
 import type { SearchResult } from '../model/search-types';
+import type { CachedTeamMemberMeta } from '../model/team-result-cache';
 import type { TeamSearchOutcome, TeamSearchProgress } from '../model/team-search';
 import { CalculatorSoulPiece } from './CalculatorSoulPiece';
 import { SolutionOverviewBar } from './SolutionOverviewBar';
 import { TeamResultMemberTabs } from './TeamResultMemberTabs';
 
 /** 整队结果面板契约。 */
-interface TeamResultPanelProps {
-  /** 阵容标题与成员列表。 */
+export interface TeamResultPanelProps {
+  /** 阵容标题与成员列表（可选缓存成员快照兜底，确保重进页面仍能展示完整成员信息）。 */
   readonly lineupTitle: string;
   readonly members: readonly TeamDraftMember[];
+  readonly cachedMembers?: readonly CachedTeamMemberMeta[];
   /** 搜索中状态、实时进度与取消操作。 */
   readonly busy: boolean;
   readonly progress: TeamSearchProgress | null;
@@ -43,6 +45,7 @@ function phaseLabel(phase: TeamSearchProgress['phase']): string {
 export const TeamResultPanel = memo(function TeamResultPanel({
   lineupTitle,
   members,
+  cachedMembers = [],
   busy,
   progress,
   onCancel,
@@ -50,7 +53,12 @@ export const TeamResultPanel = memo(function TeamResultPanel({
   selectedResultId,
   onSelectResultId,
 }: TeamResultPanelProps) {
-  const memberMap = useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
+  const memberMap = useMemo(() => {
+    const map = new Map<string, Pick<TeamDraftMember, 'id' | 'heroId' | 'heroName' | 'metric'>>();
+    for (const m of cachedMembers) map.set(m.id, m);
+    for (const m of members) map.set(m.id, m);
+    return map;
+  }, [cachedMembers, members]);
 
   const activeEval = useMemo(() => {
     const list = outcome?.allocation.selected ?? [];
@@ -67,7 +75,7 @@ export const TeamResultPanel = memo(function TeamResultPanel({
         }
       : null;
 
-  /** 校验全队所有已分配御魂 UID 无重复，向玩家透明呈现零抢占证明。 */
+  /** 校验全队所有已分配御魂 UID 无重复，向玩家透明呈现零冲突证明。 */
   const uniqueSoulCount = useMemo(() => {
     const uids = new Set<string>();
     for (const item of outcome?.allocation.selected ?? []) {
@@ -79,35 +87,42 @@ export const TeamResultPanel = memo(function TeamResultPanel({
   return (
     <div className="sc-result-column" aria-label="整队联合配装结果">
       {busy && (
-        <div className="sc-progress-strip" role="status" aria-live="polite">
-          <div>
-            <strong>
-              {progress
+        <div className="sc-progress-strip">
+          <ProgressBarBlock
+            variant="plain"
+            className="sc-progress-bar-box"
+            label={
+              progress
                 ? `${phaseLabel(progress.phase)} · ${progress.memberName} (${progress.memberIndex + 1}/${progress.totalMembers})`
-                : '正在启动整队联合配装线程…'}
-            </strong>
-            {progress && (
-              <div className="sc-progress-meta">
-                <span>已访问 {progress.visited.toLocaleString('zh-CN')} 个分支</span>
-                <span>已核验 {progress.checked.toLocaleString('zh-CN')} 组</span>
-              </div>
-            )}
-          </div>
+                : '正在启动整队联合配装线程…'
+            }
+            progressLabel="整队联合配装进度"
+            value={progress?.phase === 'candidates' ? progress.memberIndex + 1 : undefined}
+            max={progress?.phase === 'candidates' ? progress.totalMembers : undefined}
+            statusText={
+              progress
+                ? `已访问 ${progress.visited.toLocaleString('zh-CN')} 个分支 · 已核验 ${progress.checked.toLocaleString('zh-CN')} 组`
+                : '初始化中…'
+            }
+            detail="正在为各成员生成候选池并执行零冲突联合分配。"
+          />
           <Button size="sm" variant="secondary" onClick={onCancel}>
             停止计算
           </Button>
         </div>
       )}
 
-      {!outcome ? (
+      {!outcome && !busy && (
         <section className="sc-empty-box">
           <h3>整队联合配装待命：{lineupTitle}</h3>
           <p>
             点击顶部「开始整队配装」，引擎将为每名成员生成独立候选池，并通过防抢占联合分配与跨成员配速约束一次性给出全队零冲突配装。
           </p>
         </section>
-      ) : (
-        <section className="sc-card" aria-label="整队防抢占结果总览">
+      )}
+
+      {outcome && (
+        <section className="sc-card sc-result-surface" aria-label="整队防抢占结果总览">
           <div className="sc-card-head">
             <div>
               <h2 className="sc-card-title">{statusLabel(outcome.allocation.status)}</h2>

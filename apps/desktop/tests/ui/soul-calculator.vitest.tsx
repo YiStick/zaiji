@@ -29,7 +29,7 @@ afterEach(() => {
   localStorage.removeItem(resultCacheKey);
 });
 
-it('覆盖官网全部稀有度及联动式神，工作台左侧按四卡清晰分区', () => {
+it('覆盖官网全部稀有度及联动式神，工作台按顶部式神行与下方三列清晰分区', () => {
   expect(heroReferences).toHaveLength(277);
   expect(
     heroReferences.every((hero) =>
@@ -37,20 +37,36 @@ it('覆盖官网全部稀有度及联动式神，工作台左侧按四卡清晰�
     ),
   ).toBe(true);
   const { container } = render(<SoulCalculatorPage account={account} goToReading={vi.fn()} />);
-  const cards = container.querySelector('.sc-config-column')?.children;
-  expect(Array.from(cards ?? []).map((card) => card.getAttribute('aria-label'))).toEqual([
-    '式神基础面板',
+  const headerBand = container.querySelector('.z-workbench-header-band')?.firstElementChild;
+  expect(headerBand?.getAttribute('aria-label')).toBe('式神基础面板');
+  const cols = container.querySelector('.z-workbench-columns')?.children;
+  expect(Array.from(cols ?? []).map((card) => card.getAttribute('aria-label'))).toEqual([
     '计算目标与口径',
     '套装与主属性',
-    '属性限制与额外加成',
+    '属性区间与额外属性',
   ]);
   expect(container.querySelector('.sc-topbar-actions .z-btn-primary')?.textContent).toBe(
     '开始计算',
   );
   const panel = screen.getByRole('region', { name: '式神基础面板' });
+  const allList = openChoiceMenu('选择式神参考面板', panel);
+  const allOptions = within(allList).getAllByRole('option');
+  /** 顶部置顶默认式神须佐之男与手动填写，随后按 UR→SP→SSR→SR→R→N 排列且每项含头像。 */
+  expect(allOptions[0]?.textContent).toContain('须佐之男（SSR）');
+  expect(allOptions[0]?.querySelector('img')).not.toBeNull();
+  expect(allOptions[1]?.textContent).toContain('手动填写');
+  expect(allOptions[2]?.textContent).toContain('（UR）');
+  const urImg = allOptions[2]?.querySelector('img') as HTMLImageElement | null;
+  expect(urImg?.getAttribute('src')).toBe('/assets/shikigami/611.webp');
+  fireEvent.keyDown(within(panel).getByRole('combobox', { name: '选择式神参考面板' }), {
+    key: 'Escape',
+  });
+
   fireEvent.click(within(panel).getByRole('radio', { name: 'SR' }));
   const heroList = openChoiceMenu('选择式神参考面板', panel);
   expect(within(heroList).getByRole('option', { name: '朽木露琪亚（SR）' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: '重置条件' }));
+  expect(getChoiceTrigger('选择式神参考面板', panel).textContent).toContain('须佐之男');
 });
 
 it('无账号提供读取入口；手动空面板阻止提交，稀有度切换清除不匹配对象', () => {
@@ -106,25 +122,25 @@ it('2/4/6主属性胶囊随目标联动，套装方向过滤，11项额外属性
   expect(within(list).queryByRole('option', { name: /破势/ })).toBeNull();
   fireEvent.click(within(list).getByRole('option', { name: /招财猫/ }));
 
-  const advanced = screen.getByRole('region', { name: '属性限制与额外加成' });
+  const boundsCol = screen.getByRole('region', { name: '属性区间与额外属性' });
   expect((screen.getByLabelText('限制 1 下限') as HTMLInputElement).value).toBe('100');
-  const extraToggle = within(advanced).getByRole('button', { name: /额外属性/ });
+  const extraToggle = within(boundsCol).getByRole('button', { name: /额外属性/ });
   expect(extraToggle.getAttribute('aria-expanded')).toBe('false');
   fireEvent.click(extraToggle);
   expect(extraToggle.getAttribute('aria-expanded')).toBe('true');
-  expect(advanced.querySelectorAll('.ebp-grid input')).toHaveLength(11);
-  commitNumberInput(within(advanced).getByLabelText('额外固定攻击'), '450');
-  fireEvent.click(within(advanced).getByRole('button', { name: '全部归零' }));
-  expect((within(advanced).getByLabelText('额外固定攻击') as HTMLInputElement).value).toBe('0');
+  expect(boundsCol.querySelectorAll('.ebp-grid input')).toHaveLength(11);
+  commitNumberInput(within(boundsCol).getByLabelText('额外固定攻击'), '450');
+  fireEvent.click(within(boundsCol).getByRole('button', { name: '全部归零' }));
+  expect((within(boundsCol).getByLabelText('额外固定攻击') as HTMLInputElement).value).toBe('0');
 
   commitNumberInput(screen.getByLabelText('限制 1 下限'), '120');
   commitNumberInput(screen.getByLabelText('限制 1 上限'), '50');
-  expect(within(advanced).getByRole('alert').textContent).toContain('下限不能大于上限');
+  expect(within(boundsCol).getByRole('alert').textContent).toContain('下限不能大于上限');
   expect((screen.getByRole('button', { name: '开始计算' }) as HTMLButtonElement).disabled).toBe(
     true,
   );
   fireEvent.click(screen.getByRole('button', { name: '清除限制 1 的范围' }));
-  expect(within(advanced).queryByRole('alert')).toBeNull();
+  expect(within(boundsCol).queryByRole('alert')).toBeNull();
   expect((screen.getByRole('button', { name: '开始计算' }) as HTMLButtonElement).disabled).toBe(
     false,
   );

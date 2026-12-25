@@ -1,105 +1,88 @@
-/* sc-pieces：99.9% 暴击预警、8 项面板网格与 6 槽位御魂明细卡响应式布局。 */
+/* sc-pieces：全宽 1×8 大字号面板与宽屏一行 6 件御魂明细卡响应式布局。 */
 @layer features {
-  .sc-crit-alert {
-    padding: 7px 10px;
-    border: 1px solid var(--sc-warn-border);
-    border-radius: 8px;
-    background: var(--sc-warn-bg);
-    color: var(--sc-warn-ink);
-    font-size: var(--z-type-meta);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .sc-crit-ok {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 8px;
-    border: 1px solid var(--sc-ok-border);
-    border-radius: 999px;
-    background: var(--sc-ok-bg);
-    color: var(--sc-ok-ink);
-    font-size: var(--z-type-meta);
-    font-weight: 700;
-  }
-
   .sc-stat-strip {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 7px;
   }
-
   .sc-stat-cell {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 6px 8px;
-    border: 1px solid var(--sc-border);
-    border-radius: 7px;
-    background: var(--sc-surface);
+    gap: 3px;
+    min-width: 0;
+    padding: 7px 9px;
+    border: 1px solid var(--z-border-subtle);
+    border-radius: 8px;
+    background: var(--z-bg-surface);
     color: var(--z-text-1);
   }
-
   .sc-stat-cell.warn {
     border-color: var(--sc-warn-border);
     background: var(--sc-warn-bg);
   }
-
+  .sc-stat-cell.sorted {
+    border-color: var(--z-brand-primary);
+    background: var(--z-brand-soft-bg);
+  }
+  .sc-stat-cell.sorted .sc-stat-val {
+    color: var(--z-brand-primary);
+  }
+  .sc-stat-name,
+  .sc-stat-val {
+    white-space: nowrap;
+  }
   .sc-stat-name {
-    font-size: 11px;
+    font-size: var(--z-type-meta);
     color: var(--z-text-2);
   }
-
   .sc-stat-val {
-    font-size: var(--z-type-body);
+    font-family: var(--z-font-numeric);
+    font-size: 1.0625rem;
     font-weight: 700;
+    line-height: 1.2;
     font-variant-numeric: tabular-nums;
     color: var(--z-text-1);
   }
-
   .sc-piece-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
     margin-top: 10px;
   }
-
   .sc-piece-card {
     display: grid;
-    gap: 6px;
+    align-content: start;
+    gap: 5px;
     min-width: 0;
-    padding: 10px;
-    border: 1px solid var(--sc-border);
+    padding: 8px;
+    border: 1px solid var(--z-border-default);
     border-radius: 9px;
-    background: var(--sc-surface);
+    background: var(--z-bg-surface);
+    box-shadow: var(--z-shadow-card);
     color: var(--z-text-1);
   }
-
   .sc-piece-head {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
   }
-
   .sc-piece-icon {
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     border: 1px solid var(--sc-border);
     object-fit: cover;
     background: var(--sc-surface-alt);
   }
-
   .sc-piece-icon-fallback {
     display: grid;
     place-items: center;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--z-text-2);
   }
-
   .sc-piece-title {
     flex: 1;
     min-width: 0;
@@ -107,69 +90,93 @@
     flex-direction: column;
     gap: 1px;
   }
-
+  .sc-piece-title strong,
+  .sc-piece-card .soul-stat > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .sc-piece-title strong {
     font-size: var(--z-type-control);
     color: var(--z-text-1);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
-
   .sc-piece-title small {
     font-size: 11px;
     color: var(--z-text-2);
+    white-space: nowrap;
   }
-
-  .sc-piece-lv {
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: var(--sc-accent-soft);
-    color: var(--sc-accent);
+  .sc-piece-lv,
+  .sc-piece-innate {
+    border-radius: 5px;
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
     font-size: 11px;
-    font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
-
+  .sc-piece-lv {
+    flex-shrink: 0;
+    padding: 1px 6px;
+    font-weight: 700;
+  }
   .sc-piece-innate {
     margin: 0;
-    padding: 4px 6px;
-    border-radius: 5px;
-    background: var(--sc-accent-soft);
-    color: var(--z-text-1);
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
+    padding: 3px 6px;
+    font-weight: 600;
   }
-
   .sc-piece-card .soul-stats {
     min-width: 0;
     gap: 3px;
   }
-
   .sc-piece-card .soul-stat {
     padding: 3px 5px;
-    gap: 6px;
+    gap: 4px;
     font-size: 12px;
-    color: var(--z-text-1);
-    background: var(--sc-surface-alt);
+    color: var(--z-text-2);
+    background: var(--z-row-stripe);
   }
-
-  .sc-piece-card .soul-stats-main .soul-stat {
-    background: var(--sc-accent-soft);
-    color: var(--sc-accent);
+  .sc-piece-card .soul-stat-value {
+    gap: 4px;
+    white-space: nowrap;
+    font-family: var(--z-font-numeric);
+    font-weight: 600;
+    color: var(--z-text-1);
+  }
+  .sc-piece-card .soul-roll-count {
+    min-width: 22px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 1.45;
+  }
+  .sc-piece-card .soul-roll-count:not(.enhanced) {
+    border-color: var(--z-border-subtle);
+    background: transparent;
+    color: var(--z-text-3);
+    font-weight: 500;
+  }
+  .sc-piece-card .soul-stats-main .soul-stat,
+  .sc-piece-card .soul-stats-main .soul-stat-value {
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+    font-size: 12.5px;
     font-weight: 700;
   }
-
-  @container page (max-width: 1220px) {
+  @container sc-result (max-width: 1080px) {
+    .sc-piece-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container sc-result (max-width: 860px) {
+    .sc-stat-strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @container sc-result (max-width: 640px) {
+    .sc-stat-strip,
     .sc-piece-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-
-  @container page (max-width: 640px) {
-    .sc-stat-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  @container sc-result (max-width: 420px) {
     .sc-piece-grid {
       grid-template-columns: minmax(0, 1fr);
     }

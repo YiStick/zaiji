@@ -48,7 +48,7 @@ it('存储关闭或已满时允许当前会话继续，读写不抛出错误', (
   expect(readCachedCalculation()).toBeNull();
 });
 
-it('非法单件、非有限面板及超出十五套的缓存被拒绝', () => {
+it('非法单件、非有限面板及超出二十套的缓存被拒绝，合法二十套被接受', () => {
   const result = cachedCalculation.outcome.results![0];
   for (const changed of [
     { ...result, value: NaN },
@@ -68,7 +68,13 @@ it('非法单件、非有限面板及超出十五套的缓存被拒绝', () => {
   expect(
     decodeCachedCalculation({
       ...cachedCalculation,
-      outcome: { ...cachedCalculation.outcome, results: Array(16).fill(result) },
+      outcome: { ...cachedCalculation.outcome, results: Array(20).fill(result) },
+    })?.outcome.results,
+  ).toHaveLength(20);
+  expect(
+    decodeCachedCalculation({
+      ...cachedCalculation,
+      outcome: { ...cachedCalculation.outcome, results: Array(21).fill(result) },
     }),
   ).toBeNull();
 });

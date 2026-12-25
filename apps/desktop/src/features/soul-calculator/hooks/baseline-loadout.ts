@@ -125,3 +125,27 @@ export function evaluateBaselineDiff(
     target: { kind: 'metric', metric: options.metric },
   });
 }
+
+/** 解析当前有效基线编号（支持显式不对比与自动匹配当前式神首项）。 */
+export function resolveEffectiveBaselineId(
+  baselineId: string,
+  options: readonly BaselineLoadoutOption[],
+): string {
+  if (baselineId === 'none') return '';
+  if (baselineId && options.some((item) => item.id === baselineId)) return baselineId;
+  return options.find((item) => item.matchesHero)?.id ?? '';
+}
+
+/** 计算当前选中方案与有效基线的面板差值；无匹配基线时返回 null。 */
+export function computeSelectedBaselineDiff(
+  candidatePieces: SoulRecord[] | undefined,
+  effectiveBaselineId: string,
+  baselineOptions: readonly BaselineLoadoutOption[],
+  options: SearchOptions,
+  snapshotId: string,
+): LoadoutImprovement | null {
+  if (!candidatePieces || !effectiveBaselineId) return null;
+  const baseOption = baselineOptions.find((item) => item.id === effectiveBaselineId);
+  if (!baseOption) return null;
+  return evaluateBaselineDiff(baseOption.pieces, candidatePieces, options, snapshotId);
+}

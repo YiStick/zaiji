@@ -1,5 +1,5 @@
-/** @file 左侧卡片 02：对齐阴阳师游戏内 15 项计算指标并复用共享对怪增伤口径控件。 */
-import { memo, useId, useMemo } from 'react';
+/** @file 计算目标与口径卡片：对齐游戏内 15 项指标、对怪增伤口径，并支持底部挂载筛选开关与额外属性。 */
+import { memo, useId, useMemo, type ReactNode } from 'react';
 import { DamageBonusFields } from '@zaiji/game-assets';
 import { Checkbox, ChoiceMenu } from '@zaiji/ui';
 import { metrics } from '../model/config';
@@ -32,40 +32,51 @@ interface TargetSelectProps {
   /** 开关仅在切换目标时应用主属性建议。 */
   readonly linked: boolean;
   readonly setLinked: (value: boolean) => void;
+  /** 是否显示「切换目标联动主属性」开关（整队模式无自动覆盖时可隐藏）。 */
+  readonly showLinkedToggle?: boolean;
   /** 可选伤害增伤口径与狂骨鬼火数。 */
   readonly damageBonusMode: DamageBonusMode;
   readonly setDamageBonusMode: (value: DamageBonusMode) => void;
   readonly kyokotsuOrbs: number;
   readonly setKyokotsuOrbs: (value: number) => void;
-  /** 可选卡片编号前缀（默认 02，整队模式中按顺序递增）。 */
+  /** 可选卡片编号前缀、标题与无障碍名称。 */
   readonly kicker?: string;
+  readonly title?: string;
+  readonly ariaLabel?: string;
+  /** 可选底部扩展插槽（单式神放 4 项筛选开关 + 额外属性，整队放成员额外属性）。 */
+  readonly footer?: ReactNode;
 }
 
 /**
- * 展示游戏内全部计算指标、计算公式与套装增伤口径切换。
- * @param props 当前指标、主属性联动开关、增伤口径及狂骨鬼火配置。
- * @returns 计算目标与口径卡片。
+ * 展示游戏内全部计算指标、计算公式、增伤口径及可选底部筛选/额外加成区域。
+ * @param props 指标配置、联动开关、增伤口径与底部插槽。
+ * @returns 第 1 列计算目标与筛选卡片。
  */
 export const TargetSelect = memo(function TargetSelect({
   metric,
   setMetric,
   linked,
   setLinked,
+  showLinkedToggle = true,
   damageBonusMode,
   setDamageBonusMode,
   kyokotsuOrbs,
   setKyokotsuOrbs,
   kicker = '02',
+  title = '计算目标与口径',
+  ariaLabel = '计算目标与口径',
+  footer,
 }: TargetSelectProps) {
   const selectId = useId();
   const activeDef = useMemo(() => metrics.find((item) => item.key === metric), [metric]);
   const supportsSetDamage = isDamageBonusMetric(metric);
 
   return (
-    <section className="sc-card" aria-label="计算目标与口径">
+    <section className="sc-card" aria-label={ariaLabel}>
       <div className="sc-card-head">
         <h2 className="sc-card-title">
-          <span className="sc-card-kicker">{kicker}</span>计算目标与口径
+          <span className="sc-card-kicker">{kicker}</span>
+          {title}
         </h2>
       </div>
       <div className="sc-field">
@@ -73,6 +84,7 @@ export const TargetSelect = memo(function TargetSelect({
         <ChoiceMenu
           id={selectId}
           size="sm"
+          fullWidth
           ariaLabel="计算目标"
           value={metric}
           onChange={(val) => setMetric(val as Metric)}
@@ -85,14 +97,16 @@ export const TargetSelect = memo(function TargetSelect({
           {activeDef.formula}
         </div>
       )}
-      <div className="sc-check-grid">
-        <Checkbox
-          className="sc-check-item"
-          checked={linked}
-          onChange={setLinked}
-          label="切换目标联动主属性"
-        />
-      </div>
+      {showLinkedToggle && (
+        <div className="sc-target-toggle-row">
+          <Checkbox
+            className="sc-check-item"
+            checked={linked}
+            onChange={setLinked}
+            label="切换目标联动主属性"
+          />
+        </div>
+      )}
       {supportsSetDamage && (
         <DamageBonusFields
           mode={damageBonusMode}
@@ -102,6 +116,7 @@ export const TargetSelect = memo(function TargetSelect({
           layout="standard"
         />
       )}
+      {footer && <div className="sc-card-footer-slot">{footer}</div>}
     </section>
   );
 });

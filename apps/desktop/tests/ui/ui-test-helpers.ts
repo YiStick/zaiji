@@ -4,36 +4,52 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 /** 可访问性名称匹配器类型。 */
 export type AccessibleNameMatcher = string | RegExp;
 
+/** ChoiceMenu 触发器元素类型（兼容普通按钮与顶框可搜索组合框壳层）。 */
+export type ChoiceTriggerElement = HTMLElement & { readonly disabled?: boolean };
+
 /**
- * 在指定容器或全局文档中查找 @zaiji/ui ChoiceMenu 触发按钮。
- * @param name 按钮的可访问性名称（对应 ariaLabel / aria-label / 关联 label）。
+ * 在指定容器或全局文档中查找 @zaiji/ui ChoiceMenu 触发器（普通 button 或可搜索 combobox 壳层）。
+ * @param name 控件的可访问性名称（对应 ariaLabel / aria-label / 关联 label）。
  * @param container 可选限定查询容器。
- * @returns 匹配的 button[aria-haspopup="listbox"] 元素。
+ * @returns 匹配的触发器元素。
  */
 export function getChoiceTrigger(
   name: AccessibleNameMatcher,
   container?: HTMLElement,
-): HTMLButtonElement {
+): ChoiceTriggerElement {
   const queries = container ? within(container) : screen;
-  const candidates = queries
+  const buttonMatches = queries
     .queryAllByRole('button', { name })
     .filter((node): node is HTMLButtonElement => node.getAttribute('aria-haspopup') === 'listbox');
-  if (candidates.length === 1) {
-    return candidates[0];
+  if (buttonMatches.length === 1) {
+    return buttonMatches[0];
   }
-  if (candidates.length > 1) {
-    throw new Error(`找到 ${candidates.length} 个匹配「${String(name)}」的 ChoiceMenu 触发器`);
+  const comboboxMatches = queries
+    .queryAllByRole('combobox', { name })
+    .filter((node) => node.getAttribute('aria-haspopup') === 'listbox');
+  if (comboboxMatches.length === 1) {
+    return (
+      (comboboxMatches[0].closest('.z-choice-trigger') as ChoiceTriggerElement | null) ??
+      comboboxMatches[0]
+    );
+  }
+  const total = buttonMatches.length + comboboxMatches.length;
+  if (total > 1) {
+    throw new Error(`找到 ${total} 个匹配「${String(name)}」的 ChoiceMenu 触发器`);
   }
   const labeled = queries.getByLabelText(name);
-  if (labeled instanceof HTMLButtonElement && labeled.getAttribute('aria-haspopup') === 'listbox') {
-    return labeled;
+  if (labeled.getAttribute('aria-haspopup') === 'listbox') {
+    return (
+      (labeled.closest('.z-choice-trigger') as ChoiceTriggerElement | null) ??
+      (labeled as ChoiceTriggerElement)
+    );
   }
   throw new Error(`未找到匹配「${String(name)}」的 ChoiceMenu 触发器`);
 }
 
 /**
  * 展开指定 ChoiceMenu 并返回其 Portal 渲染的 listbox 容器。
- * @param triggerOrName 触发按钮元素或可访问性名称。
+ * @param triggerOrName 触发器元素或可访问性名称。
  * @param container 可选限定查询容器。
  * @returns 展开后的 role="listbox" 元素。
  */
@@ -45,7 +61,10 @@ export function openChoiceMenu(
     typeof triggerOrName === 'string' || triggerOrName instanceof RegExp
       ? getChoiceTrigger(triggerOrName, container)
       : triggerOrName;
-  if (trigger.getAttribute('aria-expanded') !== 'true') {
+  const expanded =
+    trigger.getAttribute('aria-expanded') ??
+    trigger.querySelector('[role="combobox"]')?.getAttribute('aria-expanded');
+  if (expanded !== 'true') {
     fireEvent.click(trigger);
   }
   return screen.getByRole('listbox');

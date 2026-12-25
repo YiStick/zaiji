@@ -27,7 +27,7 @@ export function seedSearch(
 ): number {
   if (
     slots.reduce((count, slot) => count * slot.length, 1) < 1000000 ||
-    options.resultLimit !== 15 ||
+    (options.resultLimit ?? 1) < 15 ||
     options.limit < 10000
   )
     return 0;
