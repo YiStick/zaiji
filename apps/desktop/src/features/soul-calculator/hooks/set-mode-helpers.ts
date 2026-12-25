@@ -1,7 +1,7 @@
 /** @file 套装组合快捷模式（含数据驱动六件套）与表单 SetRule 到引擎的双向转换工具。 */
 import type { SetRule } from '../model/recipe-types';
 import type { SetGroupRule } from '../model/search-types';
-import { validSetGroupDirections } from '../model/set-groups';
+import { isBossSuit, validSetGroupDirections } from '../model/set-groups';
 
 /** 阴阳师配装套装结构（兼容五类经典模式与数据驱动六件套模式）。 */
 export type SetPresetMode =
@@ -79,7 +79,13 @@ export function detectSetPresetMode(rules: readonly SetRule[]): SetPresetMode {
     return 'scattered';
   }
   const second = rules[1];
-  if (second?.anyInDirection && second.direction === '首领御魂') return 'four-boss2';
+  if (
+    second &&
+    second.count === 2 &&
+    (second.direction === '首领御魂' || (Boolean(second.id) && isBossSuit(second.id)))
+  ) {
+    return 'four-boss2';
+  }
   if (second?.anyInDirection) return 'four-attr2';
   return 'four-two';
 }

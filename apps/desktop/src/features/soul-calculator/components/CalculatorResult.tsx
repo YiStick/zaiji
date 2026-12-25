@@ -1,4 +1,4 @@
-/** @file 显示按原始目标值排序的前十五套方案列表，以及截断和缺失数据说明。 */
+/** @file 显示按原始目标值排序的前二十套方案列表，以及截断和缺失数据说明。 */
 import { memo } from 'react';
 import { SectionHeader } from '@zaiji/ui';
 import { metrics } from '../model/config';
@@ -29,7 +29,7 @@ function resolveCompletionDetail(count: number, truncated: boolean, incomplete: 
   if (truncated) {
     baseText =
       count > 0
-        ? '达到搜索上限，仍有组合未检查；以下为已找到方案的排名，不保证是全库存最优的前 15 套。'
+        ? '达到搜索上限，仍有组合未检查；以下为已找到方案的排名，不保证是全库存最优的前 20 套。'
         : '达到搜索上限，尚未找到符合条件的方案；仍有组合未检查，不能据此判定库存无解。';
   } else if (incomplete > 0) {
     baseText = '仅完成已读取数据的搜索，不能判断全部库存是否有解。';
@@ -40,7 +40,7 @@ function resolveCompletionDetail(count: number, truncated: boolean, incomplete: 
   return baseText;
 }
 
-/** 展示实际找到的前十五套方案列表。 */
+/** 展示实际找到的前二十套方案列表。 */
 export const CalculatorResult = memo(function CalculatorResult({
   outcome,
   metric,
@@ -56,7 +56,7 @@ export const CalculatorResult = memo(function CalculatorResult({
         title={resolveResultTitle(results.length, truncated, incomplete)}
       />
       <p role="status" className="sc-help">
-        已检查 {checked.toLocaleString('zh-CN')} 组，按{metricName}从高到低排列，最多展示 15 套。
+        已检查 {checked.toLocaleString('zh-CN')} 组，按{metricName}从高到低排列，最多展示 20 套。
       </p>
       <p className="sc-help">{resolveCompletionDetail(results.length, truncated, incomplete)}</p>
       <p className="sc-help">

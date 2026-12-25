@@ -38,11 +38,7 @@ describe('soul-calculator 结果工作台、基线对比与整队 Hook 分支覆
   it('WorkbenchResultPanel 与 BaselineCompareBar 覆盖截断/缺属性/未持久化/百分比与正负差值分支', () => {
     const onCancel = vi.fn();
     const onBaseline = vi.fn();
-    const compPos = {
-      delta: 0.15,
-      changedPieces: 2,
-      panelDelta: { attack: 500, speed: -3.2, crit: 0, critDamage: 0.12 },
-    } as unknown as LoadoutImprovement;
+    const onSelect = vi.fn();
 
     const { rerender } = render(
       <WorkbenchResultPanel
@@ -53,18 +49,14 @@ describe('soul-calculator 结果工作台、基线对比与整队 Hook 分支覆
         changed={false}
         persisted={false}
         selectedIndex={5}
-        onSelectIndex={vi.fn()}
-        baselineOptions={[{ id: 'b1', label: '预设1', matchesHero: true, pieces: [] }]}
-        baselineId="b1"
-        onBaselineChange={onBaseline}
-        comparison={compPos}
-        onOpenDialog={vi.fn()}
+        onSelectIndex={onSelect}
       />,
     );
     expect(screen.getByText(/正在精确搜索/)).toBeTruthy();
     expect(screen.getByText(/达到 100 万分支上限/)).toBeTruthy();
     expect(screen.getByText(/本地存储不可用/)).toBeTruthy();
-    expect(screen.getByText(/更换 2 件/)).toBeTruthy();
+    selectChoiceOption('结果排序方式', '攻击最高');
+    expect(onSelect).toHaveBeenCalledWith(0);
     fireEvent.click(screen.getByRole('button', { name: '停止计算' }));
     expect(onCancel).toHaveBeenCalled();
 
@@ -81,12 +73,7 @@ describe('soul-calculator 结果工作台、基线对比与整队 Hook 分支覆
         changed
         persisted
         selectedIndex={0}
-        onSelectIndex={vi.fn()}
-        baselineOptions={[]}
-        baselineId=""
-        onBaselineChange={onBaseline}
-        comparison={null}
-        onOpenDialog={vi.fn()}
+        onSelectIndex={onSelect}
       />,
     );
     expect(screen.getByText(/达到搜索上限且暂未找到达标方案/)).toBeTruthy();
@@ -103,18 +90,28 @@ describe('soul-calculator 结果工作台、基线对比与整队 Hook 分支覆
         changed={false}
         persisted
         selectedIndex={0}
-        onSelectIndex={vi.fn()}
-        baselineOptions={[]}
-        baselineId=""
-        onBaselineChange={onBaseline}
-        comparison={null}
-        onOpenDialog={vi.fn()}
+        onSelectIndex={onSelect}
       />,
     );
     expect(screen.getByText(/有 3 件御魂属性缺失/)).toBeTruthy();
 
-    /** BaselineCompareBar 单独覆盖负 delta、非百分比指标与切换选择回调。 */
-    const { container: compareContainer } = render(
+    /** BaselineCompareBar 独立单测继续覆盖正负 delta、百分比/非百分比与切换选择回调。 */
+    const compPos = {
+      delta: 0.15,
+      changedPieces: 2,
+      panelDelta: { attack: 500, speed: -3.2, crit: 0, critDamage: 0.12 },
+    } as unknown as LoadoutImprovement;
+    const { container: compareContainer, rerender: rerenderCompare } = render(
+      <BaselineCompareBar
+        baselineOptions={[{ id: 'b1', label: '预设1', matchesHero: true, pieces: [] }]}
+        baselineId="b1"
+        onBaselineChange={onBaseline}
+        comparison={compPos}
+        metricIsPercent
+      />,
+    );
+    expect(compareContainer.textContent).toContain('更换 2 件');
+    rerenderCompare(
       <BaselineCompareBar
         baselineOptions={[{ id: 'b2', label: '方案2', matchesHero: false, pieces: [] }]}
         baselineId=""

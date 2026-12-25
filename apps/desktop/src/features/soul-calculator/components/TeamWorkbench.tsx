@@ -1,10 +1,9 @@
-/** @file 整队联合配装工作台：整合顶部配速顺序轴、左侧成员与关系编辑、右侧防抢占结果。 */
+/** @file 整队联合配装工作台：整合顶部配速轴+成员横栏、下方三列精调区与宽弹框防抢占结果。 */
 import { memo } from 'react';
 import type { useTeamCalculator } from '../hooks/useTeamCalculator';
 import { TeamMemberEditor } from './TeamMemberEditor';
 import { TeamRelationEditor } from './TeamRelationEditor';
-import { TeamResultPanel } from './TeamResultPanel';
-import { TeamSpeedAxis } from './TeamSpeedAxis';
+import { TeamResultDialog } from './TeamResultDialog';
 
 /** 整队工作台输入契约。 */
 interface TeamWorkbenchProps {
@@ -12,27 +11,36 @@ interface TeamWorkbenchProps {
   readonly team: ReturnType<typeof useTeamCalculator>;
 }
 
-/** 渲染整队联合配装双栏工作台。 */
+/** 渲染整队联合配装顶部横栏 + 三列工作台及按需弹出的整队结果宽弹框。 */
 export const TeamWorkbench = memo(function TeamWorkbench({ team }: TeamWorkbenchProps) {
   return (
     <>
-      <TeamSpeedAxis
-        members={team.members}
-        activeMemberId={team.activeMemberId}
-        onSelectMember={team.setActiveMemberId}
+      {(team.busy || team.outcome) && team.resultOpen && (
+        <TeamResultDialog
+          lineupTitle={team.cachedLineupTitle}
+          members={team.members}
+          cachedMembers={team.cachedMembers}
+          busy={team.busy}
+          progress={team.progress}
+          onCancel={team.cancelTeam}
+          outcome={team.outcome}
+          selectedResultId={team.selectedResultId}
+          onSelectResultId={team.setSelectedResultId}
+          onClose={() => team.setResultOpen(false)}
+        />
+      )}
+
+      <TeamMemberEditor
+        lineupTitle={team.lineupTitle}
         outcome={team.outcome}
-      />
-      <div className="sc-workbench">
-        <div className="sc-config-column">
-          <TeamMemberEditor
-            members={team.members}
-            activeMember={team.activeMember}
-            onSelect={team.setActiveMemberId}
-            onAdd={team.addMember}
-            onRemove={team.removeMember}
-            onMove={team.moveMember}
-            onUpdate={team.updateMember}
-          />
+        members={team.members}
+        activeMember={team.activeMember}
+        onSelect={team.setActiveMemberId}
+        onAdd={team.addMember}
+        onRemove={team.removeMember}
+        onMove={team.moveMember}
+        onUpdate={team.updateMember}
+        relationSlot={
           <TeamRelationEditor
             members={team.members}
             relations={team.relations}
@@ -43,18 +51,8 @@ export const TeamWorkbench = memo(function TeamWorkbench({ team }: TeamWorkbench
             onRemove={team.removeRelation}
             onGenerateSpeedChain={team.generateSpeedChain}
           />
-        </div>
-        <TeamResultPanel
-          lineupTitle={team.lineupTitle}
-          members={team.members}
-          busy={team.busy}
-          progress={team.progress}
-          onCancel={team.cancelTeam}
-          outcome={team.outcome}
-          selectedResultId={team.selectedResultId}
-          onSelectResultId={team.setSelectedResultId}
-        />
-      </div>
+        }
+      />
     </>
   );
 });

@@ -1,4 +1,4 @@
-/** @file 验证计算线程的十五套请求、真实进度、停止与过期回调隔离。 */
+/** @file 验证计算线程的二十套请求、真实进度、停止与过期回调隔离。 */
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { AccountReadState } from '../../src/features/account-read/overview';
@@ -30,14 +30,14 @@ afterEach(() => {
   localStorage.removeItem(resultCacheKey);
 });
 
-it('请求前十五套，真实访问量更新；停止后忽略旧消息、错误并允许重算', () => {
+it('请求前二十套，真实访问量更新；停止后忽略旧消息、错误并允许重算', () => {
   ControlledWorker.created = [];
   vi.stubGlobal('Worker', ControlledWorker);
   const { result, unmount } = renderHook(() => useSoulCalculator(account));
   act(() => result.current.calculate());
   const first = ControlledWorker.created[0];
   expect(first.postMessage).toHaveBeenCalledWith(
-    expect.objectContaining({ options: expect.objectContaining({ resultLimit: 15 }) }),
+    expect.objectContaining({ options: expect.objectContaining({ resultLimit: 20 }) }),
   );
   act(() => first.send({ type: 'progress', visited: 8192, checked: 200 }));
   expect(result.current.progress).toEqual({ type: 'progress', visited: 8192, checked: 200 });

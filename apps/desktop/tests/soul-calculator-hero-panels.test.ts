@@ -50,6 +50,19 @@ describe('式神离线面板与平安志规则转换边界', () => {
     await expect(loadHeroPanel(first.id, 1, 10, true)).rejects.toThrow('超出范围');
     await expect(loadHeroPanel(first.id, 6, 41, true)).rejects.toThrow('超出范围');
     await expect(loadHeroPanel('non-existent-id', 6, 40, true)).rejects.toThrow('没有此式神形态');
+
+    /** 式神顺序按品级（UR→SP→SSR→SR→R→N）及官方编号降序（新式神优先）排列。 */
+    const rankMap: Record<string, number> = { UR: 0, SP: 1, SSR: 2, SR: 3, R: 4, N: 5 };
+    for (let i = 1; i < heroReferences.length; i += 1) {
+      const prev = heroReferences[i - 1];
+      const curr = heroReferences[i];
+      const prevRank = rankMap[prev.rarity];
+      const currRank = rankMap[curr.rarity];
+      expect(prevRank).toBeLessThanOrEqual(currRank);
+      if (prevRank === currRank) {
+        expect(Number(prev.id)).toBeGreaterThanOrEqual(Number(curr.id));
+      }
+    }
   });
 
   it('convertPingAnZhiPreset 与 countRulePresetSets 覆盖空规则、单属性极限、描述解析与套数统计', () => {

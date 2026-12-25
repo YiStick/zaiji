@@ -42,8 +42,8 @@ export const CalculatorSoulPiece = memo(function CalculatorSoulPiece({
             className="sc-piece-icon"
             src={iconSrc}
             alt={`${displayName}头像`}
-            width={36}
-            height={36}
+            width={28}
+            height={28}
             loading="lazy"
             onError={() => setFailedId(iconSrc)}
           />

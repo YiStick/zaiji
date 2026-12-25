@@ -1,6 +1,7 @@
-/* sc-forms：左侧表单基础控件、式神头像与稀有度胶囊及基础面板网格。 */
+/* sc-forms：顶部式神横向身份条、胶囊操作行与表单基础标签样式。 */
 @layer features {
-  .sc-root label {
+  .sc-root label,
+  .sc-field-label {
     color: var(--z-text-1);
     font-size: var(--z-type-meta);
   }
@@ -14,17 +15,62 @@
     font-weight: 600;
   }
 
-  .sc-hero-banner {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .sc-panel-band-head {
     margin-bottom: 10px;
   }
 
+  .sc-panel-band-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px 10px;
+    min-width: 0;
+  }
+
+  .sc-panel-status,
+  .sc-panel-source {
+    margin: 0;
+  }
+
+  .sc-hero-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 14px;
+    min-width: 0;
+  }
+
+  .sc-hero-identity {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    flex: 1 1 250px;
+    min-width: 0;
+  }
+
+  .sc-hero-select-field {
+    flex: 1;
+    min-width: 170px;
+  }
+
+  .sc-hero-rarity-field {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .sc-hero-stage {
+    display: grid;
+    grid-template-columns: minmax(82px, 0.85fr) minmax(88px, 0.9fr) minmax(114px, 1.25fr);
+    gap: 8px;
+    flex: 0 1 316px;
+    min-width: min(100%, 300px);
+  }
+
   .sc-hero-avatar {
-    flex: 0 0 42px;
-    width: 42px;
-    height: 42px;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
     border-radius: 8px;
     border: 1px solid var(--sc-border);
     object-fit: cover;
@@ -39,24 +85,24 @@
     font-weight: 700;
   }
 
-  .sc-hero-meta {
-    flex: 1;
-    min-width: 0;
-    display: grid;
-    gap: 4px;
+  .sc-hero-option-avatar {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
   }
 
-  .sc-rarity-fieldset {
-    margin: 0 0 8px;
-    padding: 0;
-    border: 0;
-    min-width: 0;
-  }
-
-  .sc-rarity-fieldset legend {
-    margin-bottom: 4px;
-    font-size: var(--z-type-meta);
+  .sc-hero-option-manual-icon {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--z-border-default);
+    background: var(--z-bg-hover);
     color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    font-weight: 700;
   }
 
   .sc-pill-row {
@@ -95,30 +141,7 @@
     background: var(--sc-accent-soft);
   }
 
-  .sc-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 8px;
-    min-width: 0;
-  }
-
-  .sc-grid-4 {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .sc-base-fieldset {
-    margin: 10px 0 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .sc-base-fieldset legend {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .sc-target-toggle-row {
+    margin: 8px 0;
   }
 }

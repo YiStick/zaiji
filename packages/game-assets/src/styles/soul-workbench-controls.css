@@ -1,0 +1,185 @@
+/* 御魂计算工作台领域组件共享样式（BaseStatStrip / RarityFilterPills / SoulFilterSwitches / SoulMainAttrSelector / CalculationResultPill）。 */
+@layer features {
+  .bss-fieldset {
+    container-type: inline-size;
+    margin: 10px 0 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .bss-legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .bss-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+  }
+  @container (max-width: 860px) {
+    .bss-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+  }
+  @container (max-width: 480px) {
+    .bss-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .bss-cell {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+  .bss-label {
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    color: var(--z-text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rfp-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .rfp-pill,
+  .sma-pill-btn {
+    min-height: 26px;
+    padding: 2px 9px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-pill);
+    background: var(--z-bg-surface);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+  }
+  .rfp-pill {
+    background: var(--z-bg-recessed);
+  }
+  .rfp-pill.active,
+  .sma-pill-btn.active {
+    background: var(--z-brand-btn-bg);
+    border-color: var(--z-brand-btn-bg);
+    color: var(--z-text-on-brand);
+  }
+  .sfs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 8px;
+    min-width: 0;
+  }
+  .sfs-grid[data-columns="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sfs-grid[data-columns="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sfs-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
+    background: var(--z-bg-recessed);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+    cursor: pointer;
+  }
+  .sma-slots {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+  .sma-slot-box {
+    padding: 8px 10px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-recessed);
+    background: var(--z-bg-recessed);
+    min-width: 0;
+  }
+  .sma-slot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: var(--z-type-meta);
+    font-weight: 700;
+    color: var(--z-text-1);
+  }
+  .sma-slot-summary {
+    font-weight: 400;
+    color: var(--z-text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sma-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .crp-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 4px 8px 4px 10px;
+    border: 1px solid var(--z-brand-soft-border);
+    border-radius: var(--z-radius-recessed);
+    background: var(--z-brand-soft-bg);
+    color: var(--z-text-1);
+    font-size: var(--z-type-meta);
+  }
+  .crp-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .crp-label {
+    color: var(--z-text-2);
+    max-width: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .crp-metric {
+    font-weight: 700;
+    color: var(--z-brand-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .crp-badge {
+    padding: 1px 6px;
+    border-radius: var(--z-radius-pill);
+    font-size: var(--z-type-badge);
+    font-weight: 600;
+  }
+  .crp-badge--stale {
+    background: color-mix(
+      in srgb,
+      var(--z-warning-fg) 14%,
+      var(--z-bg-surface)
+    );
+    color: var(--z-warning-fg);
+    border: 1px solid var(--z-warning-bd);
+  }
+  .crp-badge--busy {
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+    border: 1px solid var(--z-brand-soft-border);
+  }
+}

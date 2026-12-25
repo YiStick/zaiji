@@ -100,7 +100,7 @@ export interface SearchOptions {
   damageBonusOptions?: DamageBonusOptions;
   /** 本次最多检查的完整组合数。 */
   limit: number;
-  /** 保留的最高分方案数，默认一套；界面请求十五套，上限十五。 */
+  /** 保留的最高分方案数，默认一套；界面请求二十套，上限二十。 */
   resultLimit?: number;
 }
 
@@ -117,7 +117,7 @@ export interface SearchResult {
   activeSets?: ActiveSetSummary[];
 }
 
-/** 一次搜索结果，保留旧的单套入口，列表用于前十五套展示。 */
+/** 一次搜索结果，保留旧的单套入口，列表用于前二十套展示。 */
 export interface SearchOutcome {
   /** 最高分方案，没有找到时为空。 */
   result: SearchResult | null;

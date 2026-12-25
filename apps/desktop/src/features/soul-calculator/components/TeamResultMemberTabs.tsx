@@ -11,8 +11,11 @@ import type { TeamSearchOutcome } from '../model/team-search';
 interface TeamResultMemberTabsProps {
   /** 已分配的整队成员结果列表。 */
   readonly selected: TeamSearchOutcome['allocation']['selected'];
-  /** 成员编号到草稿配置的映射。 */
-  readonly memberMap: ReadonlyMap<string, TeamDraftMember>;
+  /** 成员编号到展示摘要（草稿或缓存快照）的映射。 */
+  readonly memberMap: ReadonlyMap<
+    string,
+    Pick<TeamDraftMember, 'id' | 'heroId' | 'heroName' | 'metric'>
+  >;
   /** 当前选中的成员编号及切换回调。 */
   readonly activeProfileId: string | undefined;
   readonly onSelectResultId: (id: string) => void;

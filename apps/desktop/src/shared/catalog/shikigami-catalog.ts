@@ -25,3 +25,13 @@ const dateRecords = Object.values(dateShards).flat();
 for (const record of dateRecords) {
   if (shikigamiCatalog[record.id]) shikigamiCatalog[record.id].releaseDate = record.date;
 }
+
+/**
+ * 按式神编号解析图鉴登记的本地头像路径（兼容 .png 与 .webp 等不同扩展名）。
+ * @param heroId 游戏内部式神类型编号。
+ * @returns 头像静态路径。
+ */
+export function resolveShikigamiAvatar(heroId: string | number): string {
+  const key = String(heroId);
+  return shikigamiCatalog[key]?.avatar ?? `/assets/shikigami/${key}.png`;
+}

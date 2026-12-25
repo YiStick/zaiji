@@ -99,12 +99,25 @@ describe('soul-calculator 方向套装组与快捷模式', () => {
     ).toBe(true);
   });
 
-  it('set-mode-helpers 覆盖五种快捷模式生成、反推识别与 sets/setGroups 拆分', () => {
+  it('set-mode-helpers 覆盖五种快捷模式生成、具体首领两件套保态与 sets/setGroups 拆分', () => {
     const modes = ['four-two', 'four-attr2', 'four-boss2', 'two-two-two', 'scattered'] as const;
     for (const mode of modes) {
       const rules = buildSetRulesForMode(mode, [{ id: '300048', count: 4, direction: '攻击套' }]);
       expect(detectSetPresetMode(rules)).toBe(mode);
       expect(splitSetRulesForSearch(rules)).toBeDefined();
     }
+    /** 选择具体首领御魂（如鬼灵歌伎/荒骷髅）后仍识别为 4+首领2，不回跳 4+2 指定。 */
+    expect(
+      detectSetPresetMode([
+        { id: '300048', count: 4, direction: '暴击套', anyInDirection: false },
+        { id: '300077', count: 2, direction: '首领御魂', anyInDirection: false },
+      ]),
+    ).toBe('four-boss2');
+    expect(
+      detectSetPresetMode([
+        { id: '300030', count: 4, direction: '全部', anyInDirection: false },
+        { id: '300052', count: 2, direction: '全部', anyInDirection: false },
+      ]),
+    ).toBe('four-boss2');
   });
 });

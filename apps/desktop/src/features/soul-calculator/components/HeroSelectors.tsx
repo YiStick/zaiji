@@ -1,14 +1,14 @@
-/** @file 式神头像、稀有度筛选与星级/等级/觉醒选择，星级控制等级上限。 */
+/** @file 顶部横栏式神身份条：头像、式神选择、胶囊稀有度筛选与星级/等级/觉醒同行排布。 */
 import { memo, useId, useMemo, useState } from 'react';
-import { ChoiceMenu, RadioGroup } from '@zaiji/ui';
+import { RarityFilterPills } from '@zaiji/game-assets';
+import { ChoiceMenu } from '@zaiji/ui';
+import { resolveShikigamiAvatar } from '../../../shared/catalog/shikigami-catalog';
 import { AssetImage } from '../../../shared/components/AssetImage';
 import type { useHeroPanel } from '../hooks/useHeroPanel';
 import { heroLevelRange } from '../model/hero-levels';
-import { heroReferences, referenceRarity } from '../model/hero-reference';
+import { referenceRarity } from '../model/hero-reference';
+import { buildHeroChoiceOptions } from './HeroChoiceOptions';
 
-/** 稀有度筛选顺序。 */
-const RARITY_OPTIONS = ['全部', 'UR', 'SP', 'SSR', 'SR', 'R', 'N'] as const;
-const RARITY_RADIO_OPTIONS = RARITY_OPTIONS.map((item) => ({ value: item, label: item }));
 const STAR_OPTIONS = [2, 3, 4, 5, 6].map((item) => ({
   value: String(item),
   label: `${item} 星`,
@@ -25,23 +25,23 @@ interface HeroSelectorsProps {
   readonly controller: ReturnType<typeof useHeroPanel>;
 }
 
-/** 展示式神头像、稀有度胶囊与形态选择。 */
+/** 展示横向紧凑的式神头像、选择框、胶囊稀有度与星级/等级/觉醒控制条。 */
 export const HeroSelectors = memo(function HeroSelectors({ controller }: HeroSelectorsProps) {
   /** 分类只影响可选名单，不擅自替用户选择另一式神。 */
   const [rarity, setRarity] = useState<string>('全部');
   const [avatarErrorId, setAvatarErrorId] = useState<string | null>(null);
   const idPrefix = useId();
-  const { selection, select, hero, source } = controller;
+  const { selection, select, hero } = controller;
   const range = heroLevelRange(selection.star);
+  /** 外部重置或阵容交接切换到其他品级式神时，自动回显「全部」避免选项列表缺失当前式神。 */
+  const effectiveRarity =
+    rarity !== '全部' && selection.name && referenceRarity(selection.name) !== rarity
+      ? '全部'
+      : rarity;
 
   const heroOptions = useMemo(
-    () => [
-      { value: '', label: '手动填写' },
-      ...heroReferences
-        .filter((item) => rarity === '全部' || item.rarity === rarity)
-        .map((item) => ({ value: item.name, label: `${item.name}（${item.rarity}）` })),
-    ],
-    [rarity],
+    () => buildHeroChoiceOptions({ rarity: effectiveRarity, includeManual: true }),
+    [effectiveRarity],
   );
   const levelOptions = useMemo(
     () =>
@@ -52,48 +52,15 @@ export const HeroSelectors = memo(function HeroSelectors({ controller }: HeroSel
     [range.max, range.min],
   );
 
-  const avatarSrc = hero ? `/assets/shikigami/${hero.id}.png` : null;
+  const avatarSrc = hero ? resolveShikigamiAvatar(hero.id) : null;
   const showAvatar = !!avatarSrc && avatarErrorId !== hero?.id;
 
   return (
-    <>
-      <div className="sc-hero-banner">
-        {showAvatar && hero ? (
-          <AssetImage
-            className="sc-hero-avatar"
-            src={avatarSrc}
-            alt={`${hero.name}头像`}
-            width={42}
-            height={42}
-            onError={() => setAvatarErrorId(hero.id)}
-          />
-        ) : (
-          <span className="sc-hero-avatar sc-hero-avatar-fallback" aria-hidden="true">
-            {selection.name ? selection.name.slice(0, 1) : '式'}
-          </span>
-        )}
-        <div className="sc-hero-meta">
-          <div className="sc-field">
-            <label htmlFor={`${idPrefix}-hero`}>选择式神参考面板</label>
-            <ChoiceMenu
-              id={`${idPrefix}-hero`}
-              size="sm"
-              ariaLabel="选择式神参考面板"
-              value={selection.name}
-              onChange={(name) => select({ name })}
-              options={heroOptions}
-            />
-          </div>
-        </div>
-      </div>
-
-      <fieldset className="sc-rarity-fieldset">
-        <legend>稀有度筛选</legend>
-        <RadioGroup
-          ariaLabel="稀有度筛选"
-          className="sc-pill-row"
-          value={rarity}
-          options={RARITY_RADIO_OPTIONS}
+    <div className="sc-hero-strip">
+      <div className="sc-field sc-hero-rarity-field">
+        <span className="sc-field-label">稀有度筛选</span>
+        <RarityFilterPills
+          value={effectiveRarity}
           onChange={(item) => {
             setRarity(item);
             if (item !== '全部' && referenceRarity(selection.name) !== item) {
@@ -101,14 +68,47 @@ export const HeroSelectors = memo(function HeroSelectors({ controller }: HeroSel
             }
           }}
         />
-      </fieldset>
+      </div>
 
-      <div className="sc-grid-3">
+      <div className="sc-hero-identity">
+        {showAvatar && hero ? (
+          <AssetImage
+            className="sc-hero-avatar"
+            src={avatarSrc}
+            alt={`${hero.name}头像`}
+            width={40}
+            height={40}
+            onError={() => setAvatarErrorId(hero.id)}
+          />
+        ) : (
+          <span className="sc-hero-avatar sc-hero-avatar-fallback" aria-hidden="true">
+            {selection.name ? selection.name.slice(0, 1) : '式'}
+          </span>
+        )}
+        <div className="sc-field sc-hero-select-field">
+          <label htmlFor={`${idPrefix}-hero`}>选择式神参考面板</label>
+          <ChoiceMenu
+            id={`${idPrefix}-hero`}
+            size="sm"
+            fullWidth
+            searchable
+            showTriggerLeading={false}
+            searchPlaceholder="输入式神名称搜索…"
+            ariaLabel="选择式神参考面板"
+            value={selection.name}
+            onChange={(name) => select({ name })}
+            options={heroOptions}
+          />
+        </div>
+      </div>
+
+      <div className="sc-hero-stage">
         <div className="sc-field">
           <label htmlFor={`${idPrefix}-star`}>星级</label>
           <ChoiceMenu
             id={`${idPrefix}-star`}
             size="sm"
+            fullWidth
             ariaLabel="星级"
             value={String(selection.star)}
             onChange={(val) => select({ star: Number(val) })}
@@ -120,6 +120,7 @@ export const HeroSelectors = memo(function HeroSelectors({ controller }: HeroSel
           <ChoiceMenu
             id={`${idPrefix}-level`}
             size="sm"
+            fullWidth
             ariaLabel="等级"
             value={String(selection.level)}
             onChange={(val) => select({ level: Number(val) })}
@@ -131,6 +132,7 @@ export const HeroSelectors = memo(function HeroSelectors({ controller }: HeroSel
           <ChoiceMenu
             id={`${idPrefix}-awake`}
             size="sm"
+            fullWidth
             ariaLabel="觉醒状态"
             disabled={!hero?.canAwaken}
             value={selection.awake}
@@ -139,10 +141,6 @@ export const HeroSelectors = memo(function HeroSelectors({ controller }: HeroSel
           />
         </div>
       </div>
-      {source === 'owned' && <p className="sc-help">已自动采用当前角色该式神的最高星级与等级。</p>}
-      {source === 'fallback' && (
-        <p className="sc-help">当前角色未读取到该式神实例，默认采用六星 40 级官方面板。</p>
-      )}
-    </>
+    </div>
   );
 });

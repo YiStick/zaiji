@@ -161,7 +161,7 @@ it('游戏新增指标、对怪增伤开关、四项过滤开关、额外属性�
   fireEvent.click(screen.getByLabelText('仅未装备'));
   fireEvent.click(screen.getByLabelText(/排除预设占用/));
 
-  const advanced = screen.getByRole('region', { name: '属性限制与额外加成' });
+  const advanced = screen.getByRole('region', { name: '属性区间与额外属性' });
   fireEvent.click(within(advanced).getByRole('button', { name: /额外属性/ }));
   commitNumberInput(within(advanced).getByLabelText('额外固定攻击'), '600');
   commitNumberInput(within(advanced).getByLabelText('额外暴伤%'), '120');
@@ -180,9 +180,10 @@ it('游戏新增指标、对怪增伤开关、四项过滤开关、额外属性�
   expect(sent.extra.attack).toBe(600);
   expect(sent.extra.critDamage).toBeCloseTo(1.2, 6);
 
-  expect(getChoiceTrigger('选择对比基线方案')).toBeTruthy();
-  expect(screen.getByLabelText('与基线方案面板差值').textContent).toContain('更换 6 件');
+  expect(getChoiceTrigger('结果排序方式').textContent?.trim()).toBe('评分最高');
+  expect(screen.queryByLabelText('与基线方案面板差值')).toBeNull();
 
+  fireEvent.click(screen.getByRole('button', { name: '返回修改条件' }));
   fireEvent.click(screen.getByRole('button', { name: '重置条件' }));
   expect(getChoiceTrigger('计算目标').textContent?.trim()).toBe('伤害输出');
   expect((screen.getByLabelText('仅未装备') as HTMLInputElement).checked).toBe(false);

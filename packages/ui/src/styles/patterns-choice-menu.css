@@ -1,0 +1,183 @@
+/* @zaiji/ui ChoiceMenu 触发器、顶框内联搜索组合框与下拉选项列表样式。 */
+@layer patterns {
+  .z-choice-trigger {
+    width: 100%;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .z-choice-trigger:disabled,
+  .z-choice-combobox[data-disabled="true"] {
+    cursor: not-allowed;
+  }
+  .z-choice-trigger-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .z-choice-trigger-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .z-choice-combobox {
+    cursor: text;
+  }
+  .z-choice-combobox[data-open="true"] {
+    border-color: var(--z-brand-primary);
+  }
+  .z-choice-combobox-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .z-choice-combobox-leading {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .z-choice-combobox-leading[data-muted="true"] {
+    opacity: 0.45;
+  }
+  .z-choice-combobox[data-size="sm"] .z-choice-combobox-leading .choice-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .z-choice-combobox-field {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    align-items: center;
+  }
+  .z-choice-combobox-value,
+  .z-choice-combobox-input {
+    grid-area: 1 / 1;
+    min-width: 0;
+    font-family: inherit;
+    font-size: var(--z-type-control);
+    line-height: 1.4;
+  }
+  .z-choice-combobox-value {
+    pointer-events: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--z-text-1);
+  }
+  .z-choice-combobox-value[data-muted="true"] {
+    color: var(--z-text-3);
+  }
+  .z-choice-combobox-input {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: var(--z-text-1);
+    outline: none;
+    box-shadow: none;
+    caret-color: var(--z-brand-primary);
+  }
+  .z-choice-combobox-input::placeholder {
+    color: var(--z-text-3);
+    opacity: 1;
+  }
+  .z-choice-combobox-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--z-text-2);
+    cursor: pointer;
+  }
+  .z-choice-search-clear {
+    flex-shrink: 0;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--z-text-2);
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .z-choice-search-clear:hover {
+    color: var(--z-text-1);
+  }
+  .z-choice-menu {
+    position: fixed;
+    z-index: var(--z-idx-popover);
+    padding: 4px;
+    overflow-y: auto;
+    border-radius: var(--z-radius-recessed);
+    background: var(--z-bg-overlay);
+    border: 1px solid var(--z-border-default);
+    box-shadow: var(--z-shadow-overlay);
+    color: var(--z-text-1);
+  }
+  .z-choice-empty {
+    padding: 12px 10px;
+    text-align: center;
+    font-size: var(--z-type-meta);
+    color: var(--z-text-3);
+  }
+  .z-choice-batch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 6px 6px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--z-border-subtle);
+  }
+  .z-choice-group {
+    padding: 6px 10px 3px;
+    font-size: var(--z-type-badge);
+    font-weight: 600;
+    color: var(--z-text-3);
+    user-select: none;
+  }
+  .z-choice-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: var(--z-radius-ctrl);
+    font-size: var(--z-type-control);
+    color: var(--z-text-1);
+    cursor: pointer;
+  }
+  .z-choice-option[data-active="true"] {
+    background: var(--z-bg-hover);
+  }
+  .z-choice-option[aria-selected="true"] {
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+    font-weight: 600;
+  }
+  .z-choice-option[aria-disabled="true"] {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+  .z-choice-option-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .z-choice-option-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .z-choice-option-desc {
+    font-size: var(--z-type-badge);
+    font-weight: 400;
+    color: var(--z-text-3);
+  }
+}

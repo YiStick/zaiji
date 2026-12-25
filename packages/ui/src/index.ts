@@ -109,9 +109,17 @@ export type { SegmentedOption, TooltipProps } from "./base/index.ts";
 
 /** 页面级与区块级布局骨架原语。 */
 export { FilterToolbar, PageContainer, PageHeader } from "./layout/index.ts";
-export { ResponsiveGrid, ScrollTableBox } from "./layout/index.ts";
+export {
+  ResponsiveGrid,
+  ScrollTableBox,
+  WorkbenchGrid,
+} from "./layout/index.ts";
 export { SectionHeader, SplitPane, StickyActionBar } from "./layout/index.ts";
-export type { SectionHeaderProps } from "./layout/index.ts";
+export type {
+  SectionHeaderProps,
+  WorkbenchGridColumns,
+  WorkbenchGridProps,
+} from "./layout/index.ts";
 
 /** 复合公共组件（弹框、浮层、表格、检索、导航与引导）。 */
 export { Breadcrumb, CommandSearch, ConfirmDialog } from "./common/index.ts";

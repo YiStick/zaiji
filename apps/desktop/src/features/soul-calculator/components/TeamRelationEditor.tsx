@@ -28,6 +28,8 @@ interface TeamRelationEditorProps {
   readonly onUpdate: (index: number, next: TeamRelation) => void;
   readonly onRemove: (index: number) => void;
   readonly onGenerateSpeedChain: () => void;
+  /** 可选卡片编号前缀，默认 05。 */
+  readonly kicker?: string;
 }
 
 /** 展示整队跨成员约束编辑器。 */
@@ -40,6 +42,7 @@ export const TeamRelationEditor = memo(function TeamRelationEditor({
   onUpdate,
   onRemove,
   onGenerateSpeedChain,
+  kicker = '05',
 }: TeamRelationEditorProps) {
   const memberOptions = useMemo(
     () => members.map((member) => ({ value: member.id, label: member.heroName })),
@@ -50,7 +53,7 @@ export const TeamRelationEditor = memo(function TeamRelationEditor({
     <section className="sc-card" aria-label="跨成员配速与面板约束">
       <div className="sc-card-head">
         <h2 className="sc-card-title">
-          <span className="sc-card-kicker">06</span>跨成员约束与全局过滤
+          <span className="sc-card-kicker">{kicker}</span>跨成员约束与全局过滤
         </h2>
         <div className="sc-pill-row">
           <Button
@@ -84,6 +87,7 @@ export const TeamRelationEditor = memo(function TeamRelationEditor({
                 <span>左侧式神</span>
                 <ChoiceMenu
                   size="sm"
+                  fullWidth
                   ariaLabel={`关系 ${index + 1} 左侧式神`}
                   value={rel.left}
                   onChange={(left) => onUpdate(index, { ...rel, left })}
@@ -94,6 +98,7 @@ export const TeamRelationEditor = memo(function TeamRelationEditor({
                 <span>左侧属性</span>
                 <ChoiceMenu
                   size="sm"
+                  fullWidth
                   ariaLabel={`关系 ${index + 1} 左侧属性`}
                   value={rel.leftStat}
                   onChange={(leftStat) =>
@@ -106,6 +111,7 @@ export const TeamRelationEditor = memo(function TeamRelationEditor({
                 <span>右侧式神</span>
                 <ChoiceMenu
                   size="sm"
+                  fullWidth
                   ariaLabel={`关系 ${index + 1} 右侧式神`}
                   value={rel.right}
                   onChange={(right) => onUpdate(index, { ...rel, right })}
@@ -116,6 +122,7 @@ export const TeamRelationEditor = memo(function TeamRelationEditor({
                 <span>右侧属性</span>
                 <ChoiceMenu
                   size="sm"
+                  fullWidth
                   ariaLabel={`关系 ${index + 1} 右侧属性`}
                   value={rel.rightStat}
                   onChange={(rightStat) =>
@@ -127,6 +134,7 @@ export const TeamRelationEditor = memo(function TeamRelationEditor({
               <div className="sc-relation-op">
                 <ChoiceMenu
                   size="sm"
+                  fullWidth
                   ariaLabel={`关系 ${index + 1} 比较方式`}
                   value={rel.operator}
                   onChange={(operator) =>

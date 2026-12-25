@@ -1,4 +1,4 @@
-/* sc-layout：御魂计算根作用域令牌、双栏工作台骨架与卡片表面。 */
+/* sc-layout：御魂计算根作用域令牌、顶部横栏+三列工作台及弹框结果网格表面。 */
 @layer features {
   .sc-root,
   .calculator-dialog {
@@ -23,16 +23,7 @@
     min-width: 0;
   }
 
-  /* 主双栏工作台：左侧紧凑参数区 + 右侧高密度结果区。 */
-  .sc-workbench {
-    display: grid;
-    grid-template-columns: minmax(380px, 440px) minmax(0, 1fr);
-    gap: var(--z-space-4);
-    align-items: start;
-    min-width: 0;
-  }
-
-  .sc-config-column,
+  .sc-col-stack,
   .sc-result-column {
     display: grid;
     gap: var(--z-space-3);
@@ -52,6 +43,7 @@
 
   .sc-card-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--z-space-2);
@@ -79,6 +71,15 @@
     letter-spacing: 0.04em;
   }
 
+  .sc-card-footer-slot {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--sc-border);
+    min-width: 0;
+  }
+
   .sc-help {
     margin: 4px 0 0;
     font-size: var(--z-type-meta);
@@ -90,16 +91,9 @@
     font-variant-numeric: tabular-nums;
   }
 
-  @container page (max-width: 1120px) {
-    .sc-workbench {
-      grid-template-columns: minmax(340px, 390px) minmax(0, 1fr);
-      gap: var(--z-space-3);
-    }
-  }
-
-  @container page (max-width: 920px) {
-    .sc-workbench {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  /* 供结果弹框内 20 套候选签、1×8 面板与 1×6 御魂明细按弹框实际宽度自适应。 */
+  .sc-result-surface {
+    container-type: inline-size;
+    container-name: sc-result;
   }
 }

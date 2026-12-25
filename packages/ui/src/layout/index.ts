@@ -24,3 +24,8 @@ export {
   StickyActionBar,
   type StickyActionBarProps,
 } from "./StickyActionBar.tsx";
+export {
+  WorkbenchGrid,
+  type WorkbenchGridColumns,
+  type WorkbenchGridProps,
+} from "./WorkbenchGrid.tsx";

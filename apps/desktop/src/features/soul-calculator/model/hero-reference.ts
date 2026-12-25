@@ -9,10 +9,24 @@ const indices = import.meta.glob<HeroReference[]>('../hero-panels/index/*.json',
   import: 'default',
 });
 const tables = import.meta.glob<unknown>('../hero-panels/data/*.json', { import: 'default' });
-/** 官网全部可计算式神，不包含素材。 */
+/** 游戏稀有度展示排序权重：UR > SP > SSR > SR > R > N。 */
+const HERO_RARITY_ORDER: Readonly<Record<string, number>> = {
+  UR: 0,
+  SP: 1,
+  SSR: 2,
+  SR: 3,
+  R: 4,
+  N: 5,
+};
+
+/** 官网全部可计算式神，不包含素材；按品级（UR→N）与官方编号降序（新式神优先）排列。 */
 export const heroReferences = Object.values(indices)
   .flat()
-  .sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+  .sort((a, b) => {
+    const rarityDiff = (HERO_RARITY_ORDER[a.rarity] ?? 99) - (HERO_RARITY_ORDER[b.rarity] ?? 99);
+    if (rarityDiff !== 0) return rarityDiff;
+    return Number(b.id) - Number(a.id) || a.name.localeCompare(b.name, 'zh-CN');
+  });
 /** 初始式神。 */
 export const defaultHeroName = '须佐之男';
 

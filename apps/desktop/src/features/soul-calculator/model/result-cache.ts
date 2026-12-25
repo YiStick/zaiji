@@ -2,6 +2,7 @@
 import type { SoulRecord } from '../../../shared/types/account-types';
 import type { PanelStats } from './panel';
 import { metrics } from './config';
+import { maximumSearchResults } from './search-ranking';
 import type { Metric, SearchOutcome, SearchResult } from './search-types';
 
 /** 持久化键只包含本地最后一次计算，不写入账号快照数据库。 */
@@ -65,7 +66,7 @@ function validResult(value: unknown): value is SearchResult {
         (soul.strongLevel == null || nonnegative(soul.strongLevel)) &&
         (soul.singleAttr == null || nonnegative(soul.singleAttr)) &&
         attributes(soul.baseAttrs) &&
-        attributes(soul.randomAttrs)
+        (soul.randomAttrs == null || attributes(soul.randomAttrs))
       );
     })
   );
@@ -89,7 +90,7 @@ export function decodeCachedCalculation(value: unknown): CachedCalculation | nul
     !nonnegative(outcome.incomplete) ||
     typeof outcome.truncated !== 'boolean' ||
     !Array.isArray(outcome.results) ||
-    outcome.results.length > 15 ||
+    outcome.results.length > maximumSearchResults ||
     !outcome.results.every(validResult)
   )
     return null;

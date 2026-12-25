@@ -1,6 +1,7 @@
 /* 御魂动态上下限编辑器、对怪增伤口径与 11 项额外属性面板样式（严守 @layer features）。 */
 @layer features {
   .sbe-root {
+    container-type: inline-size;
     display: grid;
     gap: 6px;
     min-width: 0;
@@ -45,6 +46,18 @@
   }
   .sbe-row--standard .sbe-quick {
     grid-area: quick;
+  }
+  @container (max-width: 350px) {
+    .sbe-row--standard {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 28px;
+      grid-template-areas:
+        "metric metric metric del"
+        "min s1 max max"
+        "quick quick quick quick";
+    }
+    .sbe-row--standard .sbe-s2 {
+      display: none;
+    }
   }
   .sbe-row--compact {
     display: grid;

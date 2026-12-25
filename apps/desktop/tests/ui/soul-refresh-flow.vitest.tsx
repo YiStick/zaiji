@@ -101,7 +101,6 @@ it('读取新快照后保留四加二配方并计算首领固有属性', async (
   fireEvent.click(screen.getByRole('button', { name: '开始计算' }));
   expect(screen.getByText('当前找到的 1 套方案')).toBeTruthy();
   expect(screen.getAllByText('固有属性：暴击 +8%')).toHaveLength(2);
-  fireEvent.click(screen.getByRole('button', { name: '展开全部方案' }));
   expect(screen.getByRole('dialog', { name: '御魂计算结果' })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: '关闭御魂计算结果' }));
   await waitForDialogClosed('dialog', '御魂计算结果');

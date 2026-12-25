@@ -56,13 +56,16 @@ export function useSoulSearch() {
    * @param souls 账号御魂库存。
    * @param options 单人条件快照。
    * @param complete 完成回调。
+   * @param onError 线程报错回调。
+   * @returns 线程是否成功启动并派发任务。
    */
   const start = useCallback(
     (
       souls: SoulRecord[],
       options: SearchOptions,
       complete: (outcome: SearchOutcome) => void,
-    ): void => {
+      onError?: () => void,
+    ): boolean => {
       cancel();
       setError('');
       setBusy(true);
@@ -93,14 +96,18 @@ export function useSoulSearch() {
             context: { reason: event?.message || 'worker_error' },
           });
           setError('计算线程发生错误，请重试；上次结果仍保留。');
+          onError?.();
           cancel();
         };
         const payload: SearchWorkerRequest = { souls, options };
         next.postMessage(payload);
+        return true;
       } catch (cause) {
         getClientCategoryLogger('calc').captureError(cause, '启动单人御魂搜索线程失败');
         cancel();
         setError('无法启动计算线程，请重试；上次结果仍保留。');
+        onError?.();
+        return false;
       }
     },
     [cancel],
@@ -111,13 +118,16 @@ export function useSoulSearch() {
    * @param souls 账号御魂库存。
    * @param request 整队成员与跨成员关系请求。
    * @param complete 完成回调。
+   * @param onError 线程报错回调。
+   * @returns 线程是否成功启动并派发任务。
    */
   const startTeam = useCallback(
     (
       souls: SoulRecord[],
       request: TeamSearchRequest,
       complete: (outcome: TeamSearchOutcome) => void,
-    ): void => {
+      onError?: () => void,
+    ): boolean => {
       cancelTeam();
       setTeamError('');
       setTeamBusy(true);
@@ -148,14 +158,18 @@ export function useSoulSearch() {
             context: { reason: event?.message || 'worker_error' },
           });
           setTeamError('整队计算线程发生错误，请重试。');
+          onError?.();
           cancelTeam();
         };
         const payload: SearchWorkerRequest = { type: 'team-search', souls, request };
         next.postMessage(payload);
+        return true;
       } catch (cause) {
         getClientCategoryLogger('calc').captureError(cause, '启动整队御魂搜索线程失败');
         cancelTeam();
         setTeamError('无法启动整队计算线程，请重试。');
+        onError?.();
+        return false;
       }
     },
     [cancelTeam],

@@ -1,41 +1,21 @@
-/* 可关闭的属性与结果弹框；基于 @zaiji/ui Dialog 统一管理遮罩和焦点。 */
+/* 可关闭的属性与结果弹框；基于 @zaiji/ui Dialog（2xl 超宽档位）统一管理遮罩和焦点。 */
 @layer features {
   .calculator-dialog {
-    max-width: min(760px, calc(100vw - 32px));
-    max-height: min(90dvh, 1000px);
+    max-height: min(92dvh, 1000px);
     color: var(--z-text-1);
     overscroll-behavior: contain;
   }
-  .calculator-dialog-wide {
-    width: min(1440px, calc(100vw - 40px));
-    max-width: min(1440px, calc(100vw - 40px));
-  }
   .calculator-dialog-body {
-    padding: var(--z-space-5);
+    padding: var(--z-space-4);
   }
-  .calculator-dialog-body p,
-  .calculator-result-context {
-    font-size: var(--z-type-help);
-    line-height: var(--leading-body);
-  }
-  .calculator-result-context > p {
-    color: var(--z-text-2);
-  }
-  .calculator-result-context details {
-    margin-top: var(--z-space-3);
-  }
-  .calculator-result-context li {
-    margin-block: var(--z-space-2);
-    overflow-wrap: anywhere;
-  }
-  .calculator-dialog-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: var(--z-space-2);
-    margin-top: var(--z-space-5);
+  .calculator-dialog .sc-result-surface {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
   }
   .calculator-dialog .soul-calc-result {
+    margin-top: var(--z-space-3);
     padding: var(--z-space-4);
     box-shadow: none;
   }
@@ -43,7 +23,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     overflow-x: visible;
   }
-  @container (min-width: 1260px) {
+  @container (min-width: 1200px) {
     .calculator-dialog .soul-calc-pieces {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
@@ -58,20 +38,7 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  .calculator-dialog .soul-calc-check {
-    display: flex;
-    gap: var(--z-space-2);
-    align-items: center;
-  }
-  .calculator-dialog .soul-calc-target {
-    container-type: inline-size;
-  }
   @media (max-width: 600px) {
-    .calculator-dialog-wide,
-    .calculator-dialog {
-      width: calc(100vw - 16px);
-      max-height: calc(100dvh - 24px);
-    }
     .calculator-dialog-body {
       padding: var(--z-space-3);
     }

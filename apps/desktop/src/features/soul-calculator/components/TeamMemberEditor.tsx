@@ -1,21 +1,24 @@
-/** @file 整队成员编辑器：支持成员列表增删排序，以及对当前选中成员精调式神/指标/套装/限制。 */
-import { memo, useId } from 'react';
-import { Button, Checkbox, ChoiceMenu, IconButton } from '@zaiji/ui';
+/** @file 整队成员工作台编辑器：顶部横通栏配速轴+当前成员设置，下方三列配置目标、套装与限制/跨成员关系。 */
+import { memo, useId, type ReactNode } from 'react';
+import { SoulFilterSwitches } from '@zaiji/game-assets';
+import { ChoiceMenu, WorkbenchGrid } from '@zaiji/ui';
+import { useNumberFormat } from '../../../shared/hooks/useNumberFormat';
 import type { TeamDraftMember } from '../hooks/team-draft';
-import { heroReferences } from '../model/hero-reference';
-import { ExtraInputs } from './ExtraInputs';
+import type { TeamSearchOutcome } from '../model/team-search';
+import { AdvancedCard } from './AdvancedCard';
+import { buildHeroChoiceOptions } from './HeroChoiceOptions';
 import { RecipeInputs } from './RecipeInputs';
-import { TargetInputs } from './TargetInputs';
 import { TargetSelect } from './TargetSelect';
+import { TeamSpeedAxis } from './TeamSpeedAxis';
 
-/** 全部可选式神下拉选项缓存。 */
-const HERO_OPTIONS = heroReferences.map((item) => ({
-  value: item.name,
-  label: `${item.name}（${item.rarity}）`,
-}));
+/** 全部可选式神下拉选项缓存（含置顶默认式神、品级分组与式神头像）。 */
+const HERO_OPTIONS = buildHeroChoiceOptions({ rarity: '全部', includeManual: false });
 
 /** 整队成员编辑器契约。 */
 interface TeamMemberEditorProps {
+  /** 可选整队阵容标题与最新整队求解结果（用于顶栏配速轴回显终速）。 */
+  readonly lineupTitle?: string;
+  readonly outcome?: TeamSearchOutcome | null;
   /** 全部成员列表与当前编辑成员。 */
   readonly members: readonly TeamDraftMember[];
   readonly activeMember: TeamDraftMember | null;
@@ -24,10 +27,14 @@ interface TeamMemberEditorProps {
   readonly onRemove: (id: string) => void;
   readonly onMove: (id: string, delta: -1 | 1) => void;
   readonly onUpdate: (id: string, patch: Partial<TeamDraftMember>) => void;
+  /** 可选第 3 列下方挂载的跨成员约束与全局过滤面板。 */
+  readonly relationSlot?: ReactNode;
 }
 
-/** 展示成员队列管理与当前选中成员的条件编辑。 */
+/** 展示顶部配速轴/成员栏与下方三列成员精调工作台。 */
 export const TeamMemberEditor = memo(function TeamMemberEditor({
+  lineupTitle,
+  outcome = null,
   members,
   activeMember,
   onSelect,
@@ -35,112 +42,80 @@ export const TeamMemberEditor = memo(function TeamMemberEditor({
   onRemove,
   onMove,
   onUpdate,
+  relationSlot,
 }: TeamMemberEditorProps) {
   const heroSelectId = useId();
+  const { formatNumber } = useNumberFormat();
+  const activeIndex = activeMember ? members.findIndex((item) => item.id === activeMember.id) : -1;
 
-  return (
-    <>
-      <section className="sc-card" aria-label="整队成员队列">
-        <div className="sc-card-head">
-          <h2 className="sc-card-title">
-            <span className="sc-card-kicker">01</span>整队成员（{members.length}/5）
-          </h2>
-          <Button size="sm" variant="secondary" disabled={members.length >= 5} onClick={onAdd}>
-            ＋ 添加式神
-          </Button>
-        </div>
-        <div className="sc-team-member-list">
-          {members.map((member, index) => (
-            <div
-              key={member.id}
-              className={`sc-team-member-item${member.id === activeMember?.id ? ' active' : ''}`}
-            >
-              <Button
-                variant="ghost"
-                size="auto"
-                className="sc-team-member-select"
-                onClick={() => onSelect(member.id)}
-              >
-                <strong>
-                  #{index + 1} {member.heroName}
-                </strong>
-                {member.note && <span className="sc-help">{member.note}</span>}
-              </Button>
-              <div className="sc-team-member-actions">
-                <IconButton
-                  size="xs"
-                  shape="default"
-                  className="sc-icon-btn"
-                  label={`上移 ${member.heroName}`}
-                  customIcon="↑"
-                  disabled={index === 0}
-                  onClick={() => onMove(member.id, -1)}
-                />
-                <IconButton
-                  size="xs"
-                  shape="default"
-                  className="sc-icon-btn"
-                  label={`下移 ${member.heroName}`}
-                  customIcon="↓"
-                  disabled={index === members.length - 1}
-                  onClick={() => onMove(member.id, 1)}
-                />
-                <IconButton
-                  size="xs"
-                  shape="default"
-                  className="sc-icon-btn"
-                  label={`移除 ${member.heroName}`}
-                  customIcon="×"
-                  disabled={members.length <= 1}
-                  onClick={() => onRemove(member.id)}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+  const headerBand = (
+    <section className="sc-card sc-team-band" aria-label="整队成员队列">
+      <TeamSpeedAxis
+        lineupTitle={lineupTitle}
+        members={members}
+        activeMemberId={activeMember?.id ?? ''}
+        onSelectMember={onSelect}
+        outcome={outcome}
+        onAdd={onAdd}
+        onRemove={onRemove}
+        onMove={onMove}
+      />
 
       {activeMember && (
-        <>
-          <section className="sc-card" aria-label="当前成员式神设置">
-            <div className="sc-card-head">
-              <h2 className="sc-card-title">
-                <span className="sc-card-kicker">02</span>当前编辑：{activeMember.heroName}
-              </h2>
-            </div>
-            <div className="sc-field">
+        <div className="sc-team-active-bar" role="region" aria-label="当前成员式神设置">
+          <div className="sc-team-active-hero">
+            <span className="sc-team-active-tag">
+              当前编辑 #{activeIndex + 1}：{activeMember.heroName}
+            </span>
+            <div className="sc-field sc-team-hero-select">
               <label htmlFor={heroSelectId}>选择成员式神</label>
               <ChoiceMenu
                 id={heroSelectId}
                 size="sm"
+                fullWidth
+                searchable
+                searchPlaceholder="输入式神名称搜索…"
                 ariaLabel="选择成员式神"
                 value={activeMember.heroName}
                 onChange={(heroName) => onUpdate(activeMember.id, { heroName })}
                 options={HERO_OPTIONS}
               />
             </div>
-            <div className="sc-check-grid">
-              <Checkbox
-                className="sc-check-item"
-                checked={activeMember.sixStarOnly}
-                onChange={(sixStarOnly) => onUpdate(activeMember.id, { sixStarOnly })}
-                label="仅六星"
-              />
-              <Checkbox
-                className="sc-check-item"
-                checked={activeMember.maxLevel}
-                onChange={(maxLevel) => onUpdate(activeMember.id, { maxLevel })}
-                label="仅强化 +15"
-              />
-              <Checkbox
-                className="sc-check-item"
-                checked={activeMember.unequippedOnly}
-                onChange={(unequippedOnly) => onUpdate(activeMember.id, { unequippedOnly })}
-                label="仅未装备"
-              />
-            </div>
-          </section>
+          </div>
 
+          <SoulFilterSwitches
+            className="sc-team-member-filters"
+            columns={3}
+            sixStarOnly={activeMember.sixStarOnly}
+            onSixStarOnlyChange={(sixStarOnly) => onUpdate(activeMember.id, { sixStarOnly })}
+            maxLevel={activeMember.maxLevel}
+            onMaxLevelChange={(maxLevel) => onUpdate(activeMember.id, { maxLevel })}
+            unequippedOnly={activeMember.unequippedOnly}
+            onUnequippedOnlyChange={(unequippedOnly) =>
+              onUpdate(activeMember.id, { unequippedOnly })
+            }
+          />
+
+          <div className="sc-team-base-summary sc-num" aria-label="当前成员官方面板摘要">
+            <span>速 {formatNumber(activeMember.base.speed)}</span>
+            <span>攻 {formatNumber(activeMember.base.attack)}</span>
+            <span>暴 {formatNumber(activeMember.base.crit * 100)}%</span>
+            <span>暴伤 {formatNumber(activeMember.base.critDamage * 100)}%</span>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+
+  return (
+    <WorkbenchGrid
+      className="sc-workbench-layout"
+      headerBand={headerBand}
+      columns="weighted-3"
+      ariaLabel="整队联合配装配置工作台"
+    >
+      {activeMember ? (
+        <>
           <TargetSelect
             metric={activeMember.metric}
             setMetric={(metric) => onUpdate(activeMember.id, { metric })}
@@ -150,7 +125,8 @@ export const TeamMemberEditor = memo(function TeamMemberEditor({
             setDamageBonusMode={(damageBonusMode) => onUpdate(activeMember.id, { damageBonusMode })}
             kyokotsuOrbs={activeMember.kyokotsuOrbs}
             setKyokotsuOrbs={(kyokotsuOrbs) => onUpdate(activeMember.id, { kyokotsuOrbs })}
-            kicker="03"
+            kicker="02"
+            title="计算目标与口径"
           />
 
           <RecipeInputs
@@ -158,26 +134,25 @@ export const TeamMemberEditor = memo(function TeamMemberEditor({
             setSets={(sets) => onUpdate(activeMember.id, { sets })}
             mainAttrs={activeMember.mainAttrs}
             setMainAttrs={(mainAttrs) => onUpdate(activeMember.id, { mainAttrs })}
-            kicker="04"
+            kicker="03"
           />
 
-          <section className="sc-card" aria-label="成员属性限制与额外属性">
-            <div className="sc-card-head">
-              <h2 className="sc-card-title">
-                <span className="sc-card-kicker">05</span>成员属性限制
-              </h2>
-            </div>
-            <TargetInputs
+          <div className="sc-col-stack">
+            <AdvancedCard
               rules={activeMember.constraints}
               setRules={(constraints) => onUpdate(activeMember.id, { constraints })}
+              extra={activeMember.extra}
+              setExtra={(extra) => onUpdate(activeMember.id, { extra })}
+              kicker="04"
+              title="成员属性限制与额外属性"
+              ariaLabel="成员属性限制与额外属性"
             />
-            <ExtraInputs
-              value={activeMember.extra}
-              onChange={(extra) => onUpdate(activeMember.id, { extra })}
-            />
-          </section>
+            {relationSlot}
+          </div>
         </>
+      ) : (
+        (relationSlot ?? null)
       )}
-    </>
+    </WorkbenchGrid>
   );
 });
