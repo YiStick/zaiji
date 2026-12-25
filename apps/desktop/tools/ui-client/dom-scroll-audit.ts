@@ -31,15 +31,48 @@ export async function auditScrolledTopbarOcclusion(
 
     const violations: GeometryViolation[] = [];
     const seen = new Set<string>();
-    const pushUnique = (selector: string, detail: string): void => {
-      const key = `${selector}|${detail}`;
+    const pushUnique = (
+      selector: string,
+      detail: string,
+      kind: GeometryViolation['kind'] = 'topbar-occlusion',
+    ): void => {
+      const key = `${kind}|${selector}|${detail}`;
       if (seen.has(key)) return;
       seen.add(key);
-      violations.push({ kind: 'topbar-occlusion', context: ctx, selector, detail });
+      violations.push({ kind, context: ctx, selector, detail });
     };
 
+    // 校验满宽 Popover/Tooltip 锚点未被 inline-flex 塌缩且短键值标签未异常拆行
+    for (const host of main.querySelectorAll<HTMLElement>(
+      '.preset-equipment > span, [data-full-width="true"]',
+    )) {
+      const parent = host.parentElement;
+      if (!parent) continue;
+      const pr = parent.getBoundingClientRect();
+      const hr = host.getBoundingClientRect();
+      if (pr.width >= 60 && hr.width >= 4 && pr.width - hr.width > 12) {
+        pushUnique(
+          describe(host),
+          `满宽浮层触发器发生塌缩（wrapperWidth=${Math.round(hr.width)}px < parentWidth=${Math.round(pr.width)}px）`,
+          'trigger-collapsed',
+        );
+      }
+    }
+    for (const dt of main.querySelectorAll<HTMLElement>('dl dt')) {
+      const r = dt.getBoundingClientRect();
+      const text = (dt.textContent ?? '').trim();
+      const lh = Number.parseFloat(getComputedStyle(dt).lineHeight) || 20;
+      if (r.width >= 4 && text.length > 0 && text.length <= 12 && r.height > lh * 1.75) {
+        pushUnique(
+          describe(dt),
+          `键值短标签异常折行（"${text}" height=${Math.round(r.height)}px）`,
+          'trigger-collapsed',
+        );
+      }
+    }
+
     const maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
-    if (maxScroll < 8) return [];
+    if (maxScroll < 8) return violations;
 
     const mainRect = main.getBoundingClientRect();
     const stops = new Set<number>([
