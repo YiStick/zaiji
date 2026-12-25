@@ -4,6 +4,9 @@ import {
   GAME_NAV_ICONS,
   GAME_NAV_ICON_NAMES,
   GameNavIcon,
+  PET_MENU_ICONS,
+  PET_MENU_ICON_NAMES,
+  PetMenuIcon,
 } from "@zaiji/game-assets";
 import {
   Badge,
@@ -82,6 +85,48 @@ export function PlaygroundIconsView({
                 <GameNavIcon name={name} size={28} preferAsset />
                 <span style={{ fontSize: 12, fontWeight: 700 }}>
                   {def.pageTitle}
+                </span>
+                <span style={{ fontSize: 10, color: "var(--z-text-3)" }}>
+                  {def.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </Card>
+
+      <Card style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <div
+          style={{ display: "flex", justifyContent: "space-between", gap: 8 }}
+        >
+          <strong>
+            2. 桌崽右键扇形菜单和风图标（{PET_MENU_ICON_NAMES.length}{" "}
+            枚统一风格）
+          </strong>
+          <Badge tone="success">
+            {PET_MENU_ICON_NAMES.length} / {PET_MENU_ICON_NAMES.length} 统一 ✓
+          </Badge>
+        </div>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(136px, 1fr))",
+            gap: 8,
+          }}
+        >
+          {PET_MENU_ICON_NAMES.map((name) => {
+            const def = PET_MENU_ICONS[name];
+            return (
+              <button
+                key={name}
+                type="button"
+                onClick={() => onNotify(`${def.actionTitle} → ${def.label}`)}
+                className="z-focusable"
+                style={TILE_BTN}
+              >
+                <PetMenuIcon name={name} size={24} />
+                <span style={{ fontSize: 12, fontWeight: 700 }}>
+                  {def.actionTitle}
                 </span>
                 <span style={{ fontSize: 10, color: "var(--z-text-3)" }}>
                   {def.label}

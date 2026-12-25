@@ -23,6 +23,7 @@ export function CompPetFanMenuCard({ onNotify }: CompPetFanMenuCardProps) {
       id: "shiranui",
       label: "不知火 · 蝶步韶华",
       active: activePetId === "shiranui",
+      avatarSrc: "/assets/shikigami/330.png",
     },
     {
       id: "seimei",
