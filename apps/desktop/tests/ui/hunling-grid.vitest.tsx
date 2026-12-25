@@ -50,12 +50,15 @@ describe('契灵卡片', () => {
     const artwork = screen.getByRole('article').querySelector('.hunling-art img');
     expect(artwork?.getAttribute('src')).toContain('103-game.png');
   });
-  it('未识别的组和技能图标不猜测', () => {
+  it('已核实的术印返回对应技能图标，未识别的组和编号不猜测', () => {
     expect(markRole(3)).toBe('源博雅');
     expect(markRole(999)).toBe('角色未识别');
     expect(markIcon(2)).toContain('/assets/skills/');
     expect(markIcon('2')).toBe(markIcon(2));
-    expect(markIcon(40)).toBeNull();
+    expect(markIcon(40)).toBe(
+      '/assets/skills/game-ef2d9057eb63d2a5c3bd3c82a50036d7a0924c0343339762dbe539e5fe4f3f85.png',
+    );
+    expect(markIcon(0)).toBeNull();
     expect(markIcon(999)).toBeNull();
   });
 });

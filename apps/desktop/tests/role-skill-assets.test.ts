@@ -56,8 +56,8 @@ test('六位角色的技能说明和已确认素材可追溯', () => {
     ...readRows(sourceDir, 'role-skill-user-qingming'),
   ];
   assert.equal(new Set(skills.map((skill) => skill.heroId)).size, 6);
-  assert.equal(skills.length, 47);
-  assert.equal(sources.length, 47);
+  assert.equal(skills.length, 48);
+  assert.equal(sources.length, 48);
   for (const source of sources) {
     /**
      * bytes 为本地图片，校验值确保素材与来源一致。
@@ -73,4 +73,18 @@ test('六位角色的技能说明和已确认素材可追溯', () => {
       ),
     );
   }
+});
+
+test('源赖光八项技能（含 1505 无畏）资料、名称目录与本地图标完整', () => {
+  /** catalogNames 为技能名称目录；minamotoSkills 为源赖光的全部角色技能资料。 */
+  const catalogNames = JSON.parse(
+    readFileSync('src/shared/catalog/data/skill-catalog/001.json', 'utf8'),
+  ) as Record<string, Record<string, string>>;
+  const minamotoSkills = readRows(detailDir, 'skills-').filter((skill) => skill.heroId === '15');
+  const expectedIds = ['1501', '1502', '1503', '1504', '1505', '1506', '1507', '1508'];
+  assert.deepEqual(minamotoSkills.map((skill) => skill.id).sort(), expectedIds);
+  assert.equal(catalogNames['15']?.['1505'], '无畏');
+  const fearless = minamotoSkills.find((skill) => skill.id === '1505');
+  assert.ok(fearless?.icon);
+  assert.ok(readFileSync(join('public', fearless.icon)).length > 100);
 });
