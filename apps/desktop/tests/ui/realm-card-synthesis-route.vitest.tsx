@@ -49,7 +49,7 @@ it('按顶栏选中的最新角色直出合成顺序、两级目标与折叠模�
   render(<App />);
   fireEvent.click(screen.getByRole('button', { name: '养成规划' }));
   fireEvent.click(screen.getByRole('button', { name: '结界卡合成' }));
-  await screen.findByRole('heading', { name: '结界卡合成', level: 1 }, { timeout: 4000 });
+  await screen.findByRole('heading', { name: '结界卡合成', level: 1 });
   await screen.findByRole('button', { name: '切换角色' });
 
   /** main 与 breadcrumbs 确认页面位于养成规划子菜单且共用顶部角色切换。 */

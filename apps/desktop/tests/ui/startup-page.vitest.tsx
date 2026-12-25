@@ -94,9 +94,7 @@ it('设置页支持切换显式启动页并恢复自动推荐，清晰展示当�
 
 it('应用首屏按智能规则启动：新用户进多开窗口，已配置方案进工作台，显式配置优先', async () => {
   const fresh = render(<App />);
-  expect(
-    await screen.findByRole('heading', { name: '多开窗口', level: 1 }, { timeout: 5000 }),
-  ).toBeTruthy();
+  expect(await screen.findByRole('heading', { name: '多开窗口', level: 1 })).toBeTruthy();
   fresh.unmount();
 
   localStorage.setItem(
@@ -104,9 +102,7 @@ it('应用首屏按智能规则启动：新用户进多开窗口，已配置方�
     JSON.stringify({ version: 1, activeId: 'p1', presets: [{ id: 'p1' }] }),
   );
   const configured = render(<App />);
-  expect(
-    await screen.findByRole('heading', { name: '工作台', level: 1 }, { timeout: 5000 }),
-  ).toBeTruthy();
+  expect(await screen.findByRole('heading', { name: '工作台', level: 1 })).toBeTruthy();
   configured.unmount();
 
   writeStartupPage('reading');

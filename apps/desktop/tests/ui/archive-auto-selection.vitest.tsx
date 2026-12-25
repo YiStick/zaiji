@@ -56,7 +56,7 @@ describe('恢复快照后的默认角色', () => {
     fireEvent.click(screen.getByRole('button', { name: '数据分析' }));
     fireEvent.click(screen.getByRole('button', { name: '游戏资产' }));
     /** 等待惰性页面冷加载与档案恢复完成，核对顶栏唯一角色切换器及资产页签。 */
-    const switcher = await screen.findByRole('button', { name: '切换角色' }, { timeout: 5000 });
+    const switcher = await screen.findByRole('button', { name: '切换角色' });
     await waitFor(() => expect(switcher.textContent).toContain('新角色'));
     expect(await screen.findByRole('tab', { name: '资产盘点' })).toBeTruthy();
     expect(screen.queryByText('还没有读取游戏资产')).toBeNull();

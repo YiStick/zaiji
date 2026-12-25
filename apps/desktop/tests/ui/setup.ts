@@ -4,7 +4,7 @@ import 'fake-indexeddb/auto';
 import { afterEach } from 'vitest';
 
 /** 放宽异步查询超时以吸收 CI 覆盖率与惰性路由冷编译抖动，正常用例就绪即返回不增耗时。 */
-configure({ asyncUtilTimeout: process.env.CI ? 8000 : 3000 });
+configure({ asyncUtilTimeout: process.env.CI ? 15_000 : 6_000 });
 
 /** 模拟系统减少动态效果设置，避免普通组件测试启动背景动效。 */
 Object.defineProperty(window, 'matchMedia', {

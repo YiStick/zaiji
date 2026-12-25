@@ -18,7 +18,7 @@ it('从养成规划进入式神推荐，展示面包屑与顶栏角色上下文�
   fireEvent.click(screen.getByRole('button', { name: '养成规划' }));
   fireEvent.click(screen.getByRole('button', { name: '式神推荐' }));
 
-  await screen.findByRole('heading', { name: '式神推荐', level: 1 }, { timeout: 6000 });
+  await screen.findByRole('heading', { name: '式神推荐', level: 1 });
 
   /** 校验面包屑归属「养成规划」且顶栏展示角色切换器。 */
   const breadcrumbs = screen.getByRole('navigation', { name: '面包屑' });
@@ -31,7 +31,5 @@ it('从养成规划进入式神推荐，展示面包屑与顶栏角色上下文�
   fireEvent.click(screen.getAllByRole('button', { name: '详情与阵容' })[0]);
   const dialog = screen.getByRole('dialog');
   fireEvent.click(within(dialog).getByRole('button', { name: '前往阵容推荐页' }));
-  expect(
-    await screen.findByRole('heading', { name: '阵容推荐', level: 1 }, { timeout: 6000 }),
-  ).toBeTruthy();
-}, 15000);
+  expect(await screen.findByRole('heading', { name: '阵容推荐', level: 1 })).toBeTruthy();
+});

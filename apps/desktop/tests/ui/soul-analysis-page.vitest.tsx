@@ -67,9 +67,7 @@ describe('SoulAnalysisPage 集成交互', () => {
     fireEvent.click(startButtons[startButtons.length - 1]);
 
     // 1. 全板块分析完成后默认展示一速御魂：直出满速头/命中尾/抵抗尾、不再渲染冗余满速统计与门槛切换
-    const headTailCard = await screen.findByLabelText('头与命中抵抗满速概览', undefined, {
-      timeout: 5000,
-    });
+    const headTailCard = await screen.findByLabelText('头与命中抵抗满速概览');
     expect(within(headTailCard).getByText('头 / 命中尾 / 抵抗尾（满速）')).toBeTruthy();
     expect(within(headTailCard).getByText(/5 手全中速/)).toBeTruthy();
     expect(within(headTailCard).getByRole('button', { name: /招财猫.*\+17\.2/ })).toBeTruthy();

@@ -76,7 +76,7 @@ describe('顶栏角色上下文按页面职责显隐与原地更新数据', () =
     /** 在游戏资产页点击顶栏「更新数据」应原地弹出单角色读取弹框，不离开游戏资产页。 */
     fireEvent.click(screen.getByRole('button', { name: '数据分析' }));
     fireEvent.click(screen.getByRole('button', { name: '游戏资产' }));
-    await screen.findByRole('heading', { name: '游戏资产', level: 1 }, { timeout: 10000 });
+    await screen.findByRole('heading', { name: '游戏资产', level: 1 });
     expect(within(topbar).getByRole('button', { name: '切换角色' })).toBeTruthy();
     expect(within(topbar).getByText('账号数据已读取')).toBeTruthy();
     const refreshButton = within(topbar).getByRole('button', { name: '更新当前角色数据' });
@@ -95,5 +95,5 @@ describe('顶栏角色上下文按页面职责显隐与原地更新数据', () =
       expect(within(topbar).queryByRole('button', { name: '更新当前角色数据' })).toBeNull();
       expect(within(topbar).queryByText('账号数据已读取')).toBeNull();
     }
-  }, 15000);
+  });
 });
