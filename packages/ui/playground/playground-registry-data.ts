@@ -45,7 +45,7 @@ export const PLAYGROUND_COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] =
       "Card:L2 主卡 / L1 凹槽",
       "PageContainer:四骨架页面容器",
       "PageHeader:三形态标准页头",
-      "FilterToolbar:吸顶筛选工具条",
+      "FilterToolbar:筛选控制工具条（可选吸顶）",
       "SplitPane:容器查询双栏",
       "ResponsiveGrid:四预设响应网格",
       "StickyActionBar:实底吸底动作栏",

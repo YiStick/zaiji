@@ -1,10 +1,12 @@
-/** @file @zaiji/ui 全局 9 阶 Z-Index 堆叠栈、动效时长/曲线/三风格性格与 8 色定性图表色板。 */
+/** @file @zaiji/ui 全局 11 阶 Z-Index 堆叠栈、动效时长/曲线/三风格性格与 8 色定性图表色板。 */
 import type { DesignStyleId } from "./layout-tokens.ts";
 
-/** 全局 9 阶 Z-Index 命名令牌表（含第 9 阶 --z-idx-tour: 650 漫游式引导层）。 */
+/** 全局 11 阶 Z-Index 命名令牌表（清晰隔离页内吸顶 sticky、应用顶栏 topbar 与应用侧栏 sidebar）。 */
 export const Z_INDEX_TOKENS = {
   base: 0,
+  raised: 10,
   sticky: 100,
+  topbar: 150,
   sidebar: 200,
   drawer: 400,
   dialog: 500,

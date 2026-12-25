@@ -109,6 +109,12 @@ describe("@zaiji/ui 三大风格差异、DOM 注入与外部配方校验", () =>
     expect(host.style.getPropertyValue("--z-neutral-500")).toMatch(
       /^#[0-9A-Fa-f]{6}$/,
     );
+    expect(Z_INDEX_TOKENS.raised).toBe(10);
+    expect(Z_INDEX_TOKENS.sticky).toBe(100);
+    expect(Z_INDEX_TOKENS.topbar).toBe(150);
+    expect(Z_INDEX_TOKENS.sidebar).toBe(200);
+    expect(Z_INDEX_TOKENS.sticky).toBeLessThan(Z_INDEX_TOKENS.topbar);
+    expect(Z_INDEX_TOKENS.topbar).toBeLessThan(Z_INDEX_TOKENS.sidebar);
     expect(Z_INDEX_TOKENS.tour).toBe(650);
     expect(Object.keys(TYPOGRAPHY_SCALE)).toHaveLength(12);
   });

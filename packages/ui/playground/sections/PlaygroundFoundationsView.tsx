@@ -1,4 +1,4 @@
-/** @file 活体预览站视图 3「层级、动效与桌面交互」：Z-Index 9 阶、动效实验室、8 态交互与图表色板。 */
+/** @file 活体预览站视图 3「层级、动效与桌面交互」：Z-Index 11 阶、动效实验室、8 态交互与图表色板。 */
 import { useState, type CSSProperties } from "react";
 import {
   Badge,
@@ -44,7 +44,7 @@ const TRACK: CSSProperties = {
   padding: 2,
 };
 
-/** 渲染 L0-L4 高程与 9 阶 Z-Index、交互式动效实验室、8 态交互契约与桌面快捷键。 */
+/** 渲染 L0-L4 高程与 11 阶 Z-Index、交互式动效实验室、8 态交互契约与桌面快捷键。 */
 export function PlaygroundFoundationsView({
   loading,
   style,
@@ -67,7 +67,7 @@ export function PlaygroundFoundationsView({
         primary={
           <Card style={COL_GAP}>
             <strong>
-              1. 高程（L0–L4）与 9 阶命名 Z-Index 令牌（严禁手写 9999）
+              1. 高程（L0–L4）与 11 阶命名 Z-Index 令牌（严禁手写 9999）
             </strong>
             <div
               style={{

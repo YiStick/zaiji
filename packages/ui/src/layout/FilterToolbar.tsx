@@ -1,4 +1,4 @@
-/** @file 吸顶筛选工具条原语（低高屏 H<=600px 自动退回 static 防挤压）。 */
+/** @file 筛选与排序工具条原语：默认随内容自然滚动，显式开启 sticky 时基于 --z-sticky-top 吸顶并在低高屏退回静态流。 */
 import type { ReactNode } from "react";
 import { Button } from "../base/Button.tsx";
 
@@ -12,13 +12,15 @@ export interface FilterToolbarProps {
   readonly hasActiveFilters?: boolean;
   /** 一键重置全部筛选回调。 */
   readonly onReset?: () => void;
+  /** 是否启用吸顶停靠（默认 false，随页面内容自然滚走；开启后在低高屏 H<=600px 自动退回静态流）。 */
+  readonly sticky?: boolean;
   /** 附加类名。 */
   readonly className?: string;
 }
 
 /**
- * 渲染列表与图鉴页（catalog）标准吸顶筛选控制栏。
- * @param props 筛选控件、右侧动作与重置回调。
+ * 渲染列表与图鉴页（catalog）标准筛选控制栏。
+ * @param props 筛选控件、右侧动作、吸顶开关与重置回调。
  * @returns 筛选工具条。
  */
 export function FilterToolbar({
@@ -26,12 +28,14 @@ export function FilterToolbar({
   trailing,
   hasActiveFilters = false,
   onReset,
+  sticky = false,
   className,
 }: FilterToolbarProps) {
   return (
     <div
       role="region"
       aria-label="筛选与排序工具栏"
+      data-sticky={sticky ? "true" : "false"}
       className={
         className ? `z-filter-toolbar ${className}` : "z-filter-toolbar"
       }
