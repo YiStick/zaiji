@@ -1,126 +1,148 @@
-/* 虚拟定位页面：按操作台页面类型使用共享间距、圆角、字号和控件高度变量。
-   地图铺满舞台，搜索与应用面板浮在地图上；页面容器 ≥ 720 时应用面板悬浮在右侧，更窄时落到地图下方。 */
+/* 虚拟定位页面：单行 studio-bar 顶条 + 全视口铺满地图画布；< 1040px 按钮互斥唤起浮层，≥ 1040px 默认展开且可折叠。 */
 @layer features {
+  /* 全尺寸锁定主视口无外层滚动条，并取消滚动条留槽以实现边缘齐平的全屏地图。 */
+  .main-area:has(> main > .location-page) > main {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
+  .location-page > .z-page-header[data-variant='studio-bar'] {
+    flex: 0 0 auto;
+    min-height: 48px;
+    margin: 0;
+    padding: 6px 16px;
+    border-inline: 0;
+    border-top: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .location-bar-toggles {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+  .location-toggle-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--z-radius-pill);
+    background: color-mix(in srgb, currentColor 16%, transparent);
+    font-size: var(--z-type-badge);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
   .location-stage {
     position: relative;
     isolation: isolate;
-    display: grid;
-    gap: var(--z-space-4);
+    flex: 1 1 0;
+    width: 100%;
+    height: 100%;
     min-width: 0;
-  }
-  .location-map-wrap {
-    position: relative;
-    min-width: 0;
-    height: clamp(360px, 60vh, 560px);
-    border-radius: var(--z-radius-card);
+    min-height: 0;
     overflow: hidden;
   }
-  /* 浮层使用不透明面板表面，圆角与内边距沿用面板参数。 */
+  .location-map-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+  }
+  /* 地图悬浮卡片沿用语义面板表面与轻量阴影。 */
   .location-float {
     display: grid;
-    gap: var(--z-space-3);
+    gap: var(--z-space-2);
     min-width: 0;
-    padding: var(--z-space-4);
+    padding: var(--z-space-3) var(--z-space-4);
     border-radius: var(--z-radius-card);
     background: var(--z-bg-surface);
     color: var(--z-text-1);
-    box-shadow: 0 2px 12px color-mix(in srgb, var(--z-text-1) 20%, transparent);
+    box-shadow: var(--z-shadow-overlay);
   }
-  .location-search-float {
+  .location-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .location-panel-head > .location-search {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .location-search-panel {
+    position: absolute;
+    top: var(--z-space-3);
+    left: var(--z-space-3);
+    z-index: var(--z-idx-raised);
+    width: min(560px, calc(100% - var(--z-space-6)));
+    max-height: calc(100% - var(--z-space-6));
+    overflow-y: auto;
+  }
+  .location-stage[data-compact='false'] .location-search-panel {
+    width: min(640px, calc(100% - 356px));
+  }
+  /* 应用到游戏面板始终锚定地图右侧；中间表单独立滚动、底部按钮吸底固定。 */
+  .location-apply {
     position: absolute;
     top: var(--z-space-3);
     right: var(--z-space-3);
-    left: var(--z-space-3);
     z-index: var(--z-idx-raised);
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-2);
+    width: min(320px, calc(100% - var(--z-space-6)));
+    max-height: calc(100% - var(--z-space-6));
+    padding: var(--z-space-3) var(--z-space-4);
+    overflow: hidden;
+    container: location-aside / inline-size;
+  }
+  .location-apply-body {
+    display: grid;
+    align-content: start;
+    gap: var(--z-space-2);
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .location-apply-footer {
+    flex: 0 0 auto;
+    padding-top: var(--z-space-2);
+    border-top: 1px solid var(--z-border-subtle);
   }
   .location-pin-card {
     position: absolute;
-    right: var(--z-space-3);
     bottom: var(--z-space-3);
-    left: calc(var(--z-space-8) + var(--z-space-5));
+    left: calc(var(--z-space-8) + var(--z-space-4));
     z-index: var(--z-idx-raised);
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
+    width: min(360px, calc(100% - var(--z-space-8) - var(--z-space-7)));
+  }
+  .location-pin-card[data-apply-open='true'] {
+    max-width: calc(100% - 396px);
   }
   .location-pin-card div {
     display: grid;
-    gap: var(--z-space-1);
+    gap: 2px;
     min-width: 0;
     overflow-wrap: anywhere;
   }
   .location-pin-card strong {
-    font-size: var(--z-type-card);
+    font-size: var(--z-type-control);
     font-weight: 600;
     line-height: var(--leading-heading);
   }
   .location-pin-card small {
-    font-size: var(--z-type-help);
-    line-height: var(--leading-body);
+    font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
     color: var(--z-text-2);
-  }
-  .location-apply {
-    align-content: start;
-    container: location-aside / inline-size;
-    padding: var(--panel-padding);
-  }
-  /* 桌面视口下一屏铺满：关闭主视口纵向滚动条，让地图舞台按剩余高度伸展。 */
-  @media (min-width: 936px) and (min-height: 600px) {
-    .main-area:has(> main > .location-page) > main {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .content.page-frame.location-page {
-      display: flex;
-      flex: 1 1 0;
-      flex-direction: column;
-      width: 100%;
-      min-height: 0;
-      padding-block: var(--z-space-4);
-    }
-    .location-page > .page-heading {
-      flex: 0 0 auto;
-      margin-bottom: var(--z-space-3);
-      padding-block: var(--z-space-3);
-    }
-    .location-page > .page-heading .page-description {
-      max-width: none;
-      margin-top: var(--z-space-1);
-    }
-    .location-page > .page-body {
-      flex: 1 1 0;
-      min-height: 0;
-    }
-    .location-page .location-stage {
-      flex: 1 1 0;
-      height: 100%;
-      min-height: 0;
-    }
-  }
-  @container page (min-width: 720px) {
-    .location-stage {
-      height: clamp(460px, calc(100vh - 200px), 860px);
-    }
-    .location-map-wrap {
-      position: absolute;
-      inset: 0;
-      height: auto;
-    }
-    .location-search-float {
-      right: auto;
-      width: min(760px, calc(100% - 360px));
-    }
-    .location-pin-card {
-      right: calc(300px + var(--z-space-6));
-    }
-    .location-apply {
-      position: absolute;
-      top: var(--z-space-3);
-      right: var(--z-space-3);
-      z-index: var(--z-idx-raised);
-      width: 300px;
-      max-height: calc(100% - var(--z-space-3) - var(--z-space-6));
-      overflow-y: auto;
-    }
+    font-variant-numeric: tabular-nums;
   }
 }
