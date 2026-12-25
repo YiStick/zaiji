@@ -30,6 +30,10 @@ export {
   type SoulSuitMeta,
 } from "./soul-suits-catalog.ts";
 export {
+  SOUL_MAIN_SLOT_OPTIONS,
+  type SoulMainAttrOption,
+} from "./soul-main-attrs.ts";
+export {
   EMPTY_SOUL_PANEL_BONUS,
   SOUL_ALL_CONSTRAINT_METRICS,
   SOUL_BOUND_SHORTCUTS,

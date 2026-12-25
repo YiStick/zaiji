@@ -1,6 +1,7 @@
 /** @file 动态面板与组合指标上下限编辑器 DynamicStatBoundsEditor，100% 消费 @zaiji/ui 原语。 */
 import { memo } from "react";
 import { Button } from "@zaiji/ui";
+import "../styles/soul-editors.css";
 import {
   SOUL_ALL_CONSTRAINT_METRICS,
   SOUL_BOUND_SHORTCUTS,

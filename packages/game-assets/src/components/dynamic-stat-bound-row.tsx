@@ -97,6 +97,7 @@ export function DynamicStatBoundRow({
       className="sbe-metric"
       ariaLabel={`限制 ${index + 1} 属性`}
       size={controlSize}
+      fullWidth
       disabled={disabled}
       options={metricOptions}
       value={rule.metric}

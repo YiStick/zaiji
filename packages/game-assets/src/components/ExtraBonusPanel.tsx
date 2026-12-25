@@ -1,6 +1,7 @@
 /** @file 通用 11 项额外属性可折叠编辑面板 ExtraBonusPanel，消费 @zaiji/ui Collapse/Field/NumberInput/Button。 */
 import { memo, useId, useMemo } from "react";
 import { Button, Collapse, Field, NumberInput } from "@zaiji/ui";
+import "../styles/soul-editors.css";
 import {
   EMPTY_SOUL_PANEL_BONUS,
   SOUL_EXTRA_BONUS_FIELDS,

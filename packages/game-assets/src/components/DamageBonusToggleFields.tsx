@@ -1,6 +1,7 @@
 /** @file 套装/首领对怪增伤口径开关与狂骨鬼火输入组件，消费 @zaiji/ui Checkbox 与 NumberInput。 */
 import { memo, useId } from "react";
 import { Checkbox, NumberInput } from "@zaiji/ui";
+import "../styles/soul-editors.css";
 import type { SoulDamageBonusMode } from "../catalog/soul-metrics.ts";
 
 /** 默认对怪增伤连乘说明文案。 */

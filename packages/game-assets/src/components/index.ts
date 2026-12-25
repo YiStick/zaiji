@@ -172,6 +172,24 @@ export { RealmCardRecipeDisplay } from "./RealmCardRecipeDisplay.tsx";
 export type { RealmCardRecipeDisplayProps } from "./RealmCardRecipeDisplay.tsx";
 export type { RealmCardRecipeSlotData } from "./RealmCardRecipeDisplay.tsx";
 export { RoleSwitcher } from "./RoleSwitcher.tsx";
-export type { RolePrimaryControl } from "./RoleSwitcher.tsx";
-export type { RoleSwitcherOption } from "./RoleSwitcher.tsx";
-export type { RoleSwitcherProps } from "./RoleSwitcher.tsx";
+export type {
+  RolePrimaryControl,
+  RoleSwitcherOption,
+  RoleSwitcherProps,
+} from "./RoleSwitcher.tsx";
+export { BaseStatStrip } from "./BaseStatStrip.tsx";
+export type {
+  BaseStatStripItem,
+  BaseStatStripProps,
+} from "./BaseStatStrip.tsx";
+export {
+  DEFAULT_RARITY_FILTER_OPTIONS,
+  RarityFilterPills,
+} from "./RarityFilterPills.tsx";
+export type { RarityFilterPillsProps } from "./RarityFilterPills.tsx";
+export { SoulFilterSwitches } from "./SoulFilterSwitches.tsx";
+export type { SoulFilterSwitchesProps } from "./SoulFilterSwitches.tsx";
+export { SoulMainAttrSelector } from "./SoulMainAttrSelector.tsx";
+export type { SoulMainAttrSelectorProps } from "./SoulMainAttrSelector.tsx";
+export { CalculationResultPill } from "./CalculationResultPill.tsx";
+export type { CalculationResultPillProps } from "./CalculationResultPill.tsx";

@@ -11,6 +11,7 @@ import {
 } from "@zaiji/game-assets";
 import { Card, QrCodeCard, SkeletonScreen, SplitPane } from "@zaiji/ui";
 import { CompBusinessRulesCard } from "./CompBusinessRulesCard.tsx";
+import { CompSoulWorkbenchDemoCard } from "./CompSoulWorkbenchDemoCard.tsx";
 
 const SAMPLE_MEMBERS: readonly LineupMemberSlot[] = [
   {
@@ -181,6 +182,7 @@ export function CompBusinessPanelA({
         }
       />
 
+      <CompSoulWorkbenchDemoCard onNotify={onNotify} />
       <CompBusinessRulesCard onOpenDrawer={onOpenDrawer} onNotify={onNotify} />
     </SkeletonScreen>
   );
