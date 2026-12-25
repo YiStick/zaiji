@@ -13,13 +13,14 @@ import { useDialogOrigin, type DialogOriginPoint } from "./dialog-origin.ts";
 import { usePresence } from "./use-presence.ts";
 
 /** 对话框宽度档位。 */
-export type DialogSize = "sm" | "md" | "lg" | "xl";
+export type DialogSize = "sm" | "md" | "lg" | "xl" | "2xl";
 
 const DIALOG_WIDTH_PX: Readonly<Record<DialogSize, number>> = {
   sm: 420,
   md: 540,
   lg: 680,
   xl: 860,
+  "2xl": 1320,
 } as const;
 
 /** Dialog 组件属性。 */

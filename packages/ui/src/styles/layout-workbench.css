@@ -1,0 +1,62 @@
+/* @zaiji/ui 顶部通栏 + 下方响应式多列工作台网格骨架（基于 @container page 平滑降列）。 */
+@layer patterns {
+  .z-workbench-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-gap-grid);
+    min-width: 0;
+  }
+
+  .z-workbench-header-band {
+    min-width: 0;
+  }
+
+  .z-workbench-columns {
+    display: grid;
+    gap: var(--z-gap-grid);
+    align-items: start;
+    min-width: 0;
+  }
+
+  .z-workbench-columns > * {
+    min-width: 0;
+  }
+
+  .z-workbench-columns[data-columns="weighted-3"] {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr) minmax(0, 1.02fr);
+  }
+
+  .z-workbench-columns[data-columns="equal-3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .z-workbench-columns[data-columns="equal-2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container page (max-width: 1019px) {
+    .z-workbench-columns[data-columns="weighted-3"],
+    .z-workbench-columns[data-columns="equal-3"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .z-workbench-columns[data-columns="weighted-3"][data-span-last="true"]
+      > :nth-child(3),
+    .z-workbench-columns[data-columns="equal-3"][data-span-last="true"]
+      > :nth-child(3) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container page (max-width: 759px) {
+    .z-workbench-columns[data-columns="weighted-3"],
+    .z-workbench-columns[data-columns="equal-3"],
+    .z-workbench-columns[data-columns="equal-2"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .z-workbench-columns[data-span-last="true"] > :nth-child(3) {
+      grid-column: auto;
+    }
+  }
+}

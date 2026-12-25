@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from "vitest";
 import {
   Button,
   Card,
+  ChoiceMenu,
+  Dialog,
   FilterToolbar,
   PageContainer,
   PageHeader,
@@ -11,6 +13,7 @@ import {
   ScrollTableBox,
   SplitPane,
   StickyActionBar,
+  WorkbenchGrid,
 } from "../src/index.ts";
 
 describe("@zaiji/ui 6 类页面布局骨架原语", () => {
@@ -82,5 +85,65 @@ describe("@zaiji/ui 6 类页面布局骨架原语", () => {
     expect(pageRoot.style.maxWidth).toBe("");
     const toolbar = screen.getByRole("region", { name: "筛选与排序工具栏" });
     expect(toolbar.getAttribute("data-sticky")).toBe("true");
+  });
+
+  it("WorkbenchGrid 覆盖顶部横栏、三列/双列预设、附加类名与 Dialog 2xl 超宽档位", () => {
+    const { container, rerender } = render(
+      <PageContainer skeleton="studio">
+        <WorkbenchGrid
+          ariaLabel="配装配置工作台"
+          headerBand={<Card>顶部横栏</Card>}
+          className="custom-wb"
+          headerClassName="custom-header"
+          columnsClassName="custom-cols"
+        >
+          <Card>列 1</Card>
+          <Card>列 2</Card>
+          <Card>列 3</Card>
+        </WorkbenchGrid>
+        <Dialog open title="超宽结果弹框" size="2xl" onClose={vi.fn()}>
+          <div>结果正文</div>
+        </Dialog>
+      </PageContainer>,
+    );
+
+    const wb = screen.getByRole("region", { name: "配装配置工作台" });
+    expect(wb.className).toContain("custom-wb");
+    expect(container.querySelector(".custom-header")).not.toBeNull();
+    const cols = container.querySelector(".custom-cols") as HTMLElement;
+    expect(cols.getAttribute("data-columns")).toBe("weighted-3");
+    expect(cols.getAttribute("data-span-last")).toBe("true");
+
+    const dialog = screen.getByRole("dialog", { name: "超宽结果弹框" });
+    expect(dialog.getAttribute("data-size")).toBe("2xl");
+
+    rerender(
+      <PageContainer skeleton="studio">
+        <WorkbenchGrid columns="equal-2" spanLastOnTwoCol={false}>
+          <Card>左列</Card>
+          <Card>右列</Card>
+        </WorkbenchGrid>
+      </PageContainer>,
+    );
+    const plainCols = container.querySelector(
+      ".z-workbench-columns",
+    ) as HTMLElement;
+    expect(plainCols.getAttribute("data-columns")).toBe("equal-2");
+    expect(plainCols.getAttribute("data-span-last")).toBe("false");
+    expect(container.querySelector(".z-workbench-header-band")).toBeNull();
+
+    rerender(
+      <ChoiceMenu
+        fullWidth
+        ariaLabel="窄格下拉"
+        value="a"
+        onChange={vi.fn()}
+        options={[{ value: "a", label: "选项A" }]}
+      />,
+    );
+    const choiceWrap = screen.getByRole("button", { name: "窄格下拉" })
+      .parentElement as HTMLElement;
+    expect(choiceWrap.style.width).toBe("100%");
+    expect(choiceWrap.style.minWidth).toBe("0px");
   });
 });
