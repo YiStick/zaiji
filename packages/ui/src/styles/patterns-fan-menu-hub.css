@@ -56,7 +56,8 @@
     height: 100%;
     pointer-events: none;
   }
-  .z-fan-hub-avatar img {
+  .z-fan-hub-avatar img,
+  .z-fan-node-avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -84,5 +85,23 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .z-fan-node-avatar {
+    display: block;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 1.5px solid var(--z-brand-soft-border);
+    background: var(--z-bg-recessed);
+  }
+  .z-fan-node[data-active="true"] .z-fan-node-avatar,
+  .z-fan-node[aria-checked="true"] .z-fan-node-avatar {
+    border-color: var(--z-brand-primary);
+  }
+  .z-fan-node:disabled .z-fan-node-icon {
+    filter: saturate(0.45);
+  }
+  :root[data-style="obsidian"] .z-fan-node-icon .z-game-halo {
+    filter: drop-shadow(0 0 5px var(--z-brand-soft-border));
   }
 }
