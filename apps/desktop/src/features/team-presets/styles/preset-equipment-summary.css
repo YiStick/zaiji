@@ -102,14 +102,14 @@
     white-space: nowrap;
   }
   /* 足以容纳三个完整字段时，将号位与属性同行显示；窄列仍保持上下对应。 */
-  @container preset-equipment (min-width: 88px) {
+  @container preset-equipment (min-width: 96px) {
     .preset-equipment-attribute {
       grid-auto-flow: column;
       align-items: baseline;
-      gap: var(--z-space-1);
+      gap: 2px;
     }
   }
-  @container preset-equipment (min-width: 128px) {
+  @container preset-equipment (min-width: 136px) {
     .preset-equipment-sets {
       flex-direction: column;
       gap: var(--z-space-1);

@@ -21,13 +21,14 @@ export function TeamPresetCard({ team, groupName, members }: TeamPresetCardProps
         <h2>{team.name || '未命名队伍'}</h2>
         {groupName !== null && <span>{groupName}</span>}
       </header>
-      <LineupMemberGrid label={`${team.name}的成员`} columns={6}>
+      <LineupMemberGrid label={`${team.name}的成员`} columns={6} density="compact">
         {members.map((member) => (
           <LineupMemberCard
             key={member.key}
             name={member.name}
             avatar={member.avatar}
             avatarKind={member.role === 'onmyoji' ? 'onmyoji' : 'shikigami'}
+            density="compact"
             action={member.action}
             skills={member.skills}
             loadout={

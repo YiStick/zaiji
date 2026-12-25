@@ -60,11 +60,31 @@
     line-height: var(--leading-heading);
     overflow-wrap: anywhere;
   }
-  /* 成员名称是卡片标题，技能值是正文，等级与星级是元信息；不因双列缩小字号。 */
+  /* 成员网格统一采用紧凑密度与子网格行对齐，在 960×620 最小窗口单列卡片下同样保持六成员同排工整。 */
+  .team-preset-card .lineup-member-grid {
+    gap: var(--z-space-3);
+  }
+  .team-preset-card .lineup-member-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 6;
+    justify-items: center;
+    align-items: start;
+    gap: var(--z-space-2);
+  }
+  .team-preset-card .lineup-member-card[data-density='compact'] .lineup-member-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5em;
+    line-height: 1.3;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   .team-preset-card .lineup-member-skills {
     color: var(--z-text-1);
-    font-size: var(--z-type-body);
-    line-height: var(--leading-body);
+    font-size: var(--z-type-control);
+    line-height: var(--leading-meta);
   }
   .team-preset-card .lineup-member-speed {
     font-size: var(--z-type-meta);
@@ -72,31 +92,22 @@
   }
   .team-preset-card .lineup-member-loadout {
     display: flex;
-    flex: 1;
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
     margin-top: 0;
   }
-  /* 双列队伍始终保持六成员同排；子网格对齐名称、技能和御魂，长文字只在本列内换行。 */
+  /* 宽屏切双列队伍，同时保证每队六成员始终保持单行同排。 */
   @container page (min-width: 960px) {
     .team-preset-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .team-preset-card .lineup-member-grid {
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: var(--z-space-3);
+      gap: var(--z-space-2);
     }
-    .team-preset-card .lineup-member-card {
-      display: grid;
-      grid-template-rows: subgrid;
-      grid-row: span 6;
-      justify-items: center;
-      align-items: start;
-      gap: var(--z-space-3);
-    }
-    .team-preset-card .lineup-member-loadout {
-      align-self: stretch;
-    }
-    .team-preset-card .lineup-member-avatar {
-      width: min(64px, 100%);
+    .team-preset-card .lineup-member-card[data-density='compact'] .lineup-member-avatar {
+      width: min(56px, 100%);
     }
   }
   .team-preset-card-heading > span {
