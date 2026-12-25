@@ -40,6 +40,8 @@ export interface PopoverProps {
   readonly id?: string;
   /** 可选附加浮层类名。 */
   readonly className?: string;
+  /** 触发容器是否占满父容器宽度（用于满宽卡片按钮防收缩左偏），默认 false。 */
+  readonly fullWidth?: boolean;
   /** 触发元素节点（提供 anchorRect 时可省略）。 */
   readonly trigger?: ReactNode;
   /** 浮层卡片内容。 */
@@ -61,6 +63,7 @@ export function Popover({
   dismissOnScroll = false,
   id,
   className,
+  fullWidth = false,
   trigger,
   content,
 }: PopoverProps) {
@@ -168,7 +171,12 @@ export function Popover({
         <span
           ref={anchorRef}
           {...triggerHandlers}
-          style={{ display: "inline-flex" }}
+          data-full-width={fullWidth ? "true" : undefined}
+          style={
+            fullWidth
+              ? { display: "flex", width: "100%", minWidth: 0 }
+              : { display: "inline-flex" }
+          }
         >
           {trigger}
         </span>

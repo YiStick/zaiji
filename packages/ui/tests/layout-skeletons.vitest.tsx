@@ -69,8 +69,17 @@ describe("@zaiji/ui 6 类页面布局骨架原语", () => {
     expect(screen.getByText("已选中 3 项草稿")).toBeTruthy();
   });
 
-  it("FilterToolbar 仅在显式开启 sticky 时启用吸顶标记", () => {
-    render(<FilterToolbar sticky filters={<span>显式吸顶筛选</span>} />);
+  it("FilterToolbar 仅在显式开启 sticky 时启用吸顶标记，PageContainer 支持 fullBleed 全出血铺满", () => {
+    const { container } = render(
+      <PageContainer skeleton="studio" fullBleed>
+        <FilterToolbar sticky filters={<span>显式吸顶筛选</span>} />
+      </PageContainer>,
+    );
+    const pageRoot = container.querySelector(
+      ".z-page-container",
+    ) as HTMLElement;
+    expect(pageRoot.getAttribute("data-full-bleed")).toBe("true");
+    expect(pageRoot.style.maxWidth).toBe("");
     const toolbar = screen.getByRole("region", { name: "筛选与排序工具栏" });
     expect(toolbar.getAttribute("data-sticky")).toBe("true");
   });

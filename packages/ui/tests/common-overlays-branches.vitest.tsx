@@ -53,6 +53,7 @@ describe("@zaiji/ui 浮层定位、NavFlyout 与右键菜单边界分支", () =>
     render(
       <div>
         <Popover
+          fullWidth
           triggerMode="hover"
           className="pop-extra"
           maxHeight={180}
@@ -74,6 +75,8 @@ describe("@zaiji/ui 浮层定位、NavFlyout 与右键菜单边界分支", () =>
     );
 
     const triggerSpan = screen.getByText("非按钮触发器").parentElement!;
+    expect(triggerSpan.getAttribute("data-full-width")).toBe("true");
+    expect(triggerSpan.style.width).toBe("100%");
     // hover 进入 -> 离开启动关闭定时器 -> 重新进入面板取消定时器
     fireEvent.mouseEnter(triggerSpan);
     const innerBtn = screen.getByRole("button", { name: "浮层内按钮" });

@@ -12,8 +12,14 @@
     flex-direction: column;
     gap: var(--z-gap-section);
   }
+  .z-page-container[data-full-bleed="true"] {
+    max-width: none;
+    height: 100%;
+    padding: 0;
+    gap: 0;
+  }
   @media (max-width: 960px) {
-    .z-page-container {
+    .z-page-container:not([data-full-bleed="true"]) {
       padding-left: var(--z-pad-page-x-narrow);
       padding-right: var(--z-pad-page-x-narrow);
     }

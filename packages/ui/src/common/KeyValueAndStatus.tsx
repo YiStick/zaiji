@@ -64,10 +64,16 @@ export interface KeyValueItem {
 export interface KeyValueListProps {
   readonly items: readonly KeyValueItem[];
   readonly columns?: 1 | 2;
+  /** 右侧值文本对齐方式：默认 'right'（短数值表），长说明文本推荐 'left'。 */
+  readonly valueAlign?: "right" | "left";
 }
 
 /** 渲染严守四态诚实原则（绝不把未读取伪造为 0）的属性键值表。 */
-export function KeyValueList({ items, columns = 1 }: KeyValueListProps) {
+export function KeyValueList({
+  items,
+  columns = 1,
+  valueAlign = "right",
+}: KeyValueListProps) {
   return (
     <dl
       style={{
@@ -104,13 +110,26 @@ export function KeyValueList({ items, columns = 1 }: KeyValueListProps) {
               fontSize: "var(--z-type-data)",
             }}
           >
-            <dt style={{ color: "var(--z-text-2)" }}>{item.label}</dt>
+            <dt
+              style={{
+                color: "var(--z-text-2)",
+                flexShrink: 0,
+                whiteSpace: "nowrap",
+                minWidth: valueAlign === "left" ? "6.25rem" : undefined,
+              }}
+            >
+              {item.label}
+            </dt>
             <dd
               className={item.numeric !== false ? "z-num" : undefined}
               style={{
                 margin: 0,
-                fontWeight: 600,
-                textAlign: "right",
+                minWidth: 0,
+                flex: valueAlign === "left" ? "1 1 0" : undefined,
+                fontWeight: item.numeric !== false ? 600 : 500,
+                textAlign: valueAlign,
+                lineHeight: 1.5,
+                overflowWrap: "anywhere",
                 color: "var(--z-text-1)",
               }}
             >
