@@ -1,32 +1,14 @@
-/* +15 满级整理 v2 御魂卡片：净白主表面 + 顶边细语义色条 + Soft 分级徽章 + 中性状态胶囊与清爽底栏。 */
+/* +15 满级整理 v2 御魂卡片：纯洁净白主卡、柔和 Soft 分级徽章、轻盈状态行与清爽底栏。 */
 @layer features {
   .discard-soul {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--z-space-3);
     padding: var(--z-space-4);
-    overflow: hidden;
+    transition: border-color var(--z-dur-fast) var(--z-ease-standard);
   }
-  /* 仅用顶部 3px 细色条轻点分档语义，避免整张卡片与中下区块泛红喧宾夺主。 */
-  .discard-soul::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    pointer-events: none;
-  }
-  .discard-soul--strong::before {
-    background: color-mix(in srgb, var(--z-danger-fg) 72%, transparent);
-  }
-  .discard-soul--moderate::before {
-    background: color-mix(in srgb, var(--discard-amber) 72%, transparent);
-  }
-  .discard-soul--redundancy::before {
-    background: color-mix(in srgb, var(--discard-mild) 72%, transparent);
-  }
-  .discard-soul--keep::before {
-    background: color-mix(in srgb, var(--z-success-fg) 72%, transparent);
+  .discard-soul:hover {
+    border-color: var(--z-border-strong);
   }
   .discard-card-head {
     display: flex;
@@ -62,7 +44,7 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  /* 右上分级徽章采用柔和浅底 Soft Pill，三风格均满足高对比且不刺眼。 */
+  /* 右上分级徽章采用柔和浅底 Soft Pill，兼顾高对比与温和观感。 */
   .discard-severity-badge {
     display: inline-flex;
     align-items: center;
@@ -102,27 +84,26 @@
     align-items: center;
     gap: 6px;
   }
-  /* 强化腿数与游戏状态回归中性冷岩微胶囊，避免与右上分级徽章重复染红。 */
+  /* 强化腿数与游戏状态使用极轻中性标签，减少卡片上部色块堆叠。 */
   .discard-metric-pill {
     display: inline-flex;
     align-items: center;
-    padding: 2px 9px;
-    border: 1px solid var(--z-border-subtle);
-    border-radius: var(--z-radius-pill);
-    background: var(--z-bg-recessed);
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--z-bg-recessed) 72%, var(--z-bg-surface));
     color: var(--z-text-1);
     font-size: var(--z-type-meta);
-    font-weight: 600;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
   .discard-state-tag {
     display: inline-flex;
     align-items: center;
-    padding: 2px 8px;
+    padding: 1px 7px;
     border: 1px solid var(--z-border-subtle);
-    border-radius: var(--z-radius-pill);
-    background: var(--z-bg-surface);
+    border-radius: 6px;
+    background: transparent;
     color: var(--z-text-2);
     font-size: var(--z-type-meta);
     white-space: nowrap;
