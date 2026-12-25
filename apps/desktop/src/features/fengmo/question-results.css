@@ -163,7 +163,7 @@
   @container page (min-width: 720px) {
     .quiz-detail {
       position: sticky;
-      top: calc(var(--topbar-height) + var(--z-space-6));
+      top: var(--z-space-6);
       max-height: calc(100vh - var(--topbar-height) - var(--z-space-6) * 2);
       overflow: auto;
     }

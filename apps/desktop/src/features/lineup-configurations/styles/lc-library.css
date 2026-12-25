@@ -2,7 +2,7 @@
 @layer features {
   .lc-lib-sticky {
     position: sticky;
-    top: calc(var(--topbar-height) + 12px);
+    top: var(--z-space-3);
     max-height: calc(100vh - var(--topbar-height) - 28px);
     display: flex;
     flex-direction: column;

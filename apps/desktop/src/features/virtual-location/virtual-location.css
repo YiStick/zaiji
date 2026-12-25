@@ -3,6 +3,7 @@
 @layer features {
   .location-stage {
     position: relative;
+    isolation: isolate;
     display: grid;
     gap: var(--z-space-4);
     min-width: 0;
@@ -30,14 +31,14 @@
     top: var(--z-space-3);
     right: var(--z-space-3);
     left: var(--z-space-3);
-    z-index: var(--z-idx-dialog);
+    z-index: var(--z-idx-raised);
   }
   .location-pin-card {
     position: absolute;
     right: var(--z-space-3);
     bottom: var(--z-space-3);
     left: calc(var(--z-space-8) + var(--z-space-5));
-    z-index: var(--z-idx-dialog);
+    z-index: var(--z-idx-raised);
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
   }
@@ -62,19 +63,12 @@
     container: location-aside / inline-size;
     padding: var(--panel-padding);
   }
-  /* 桌面视口下一屏铺满：主内容区按剩余视口高度伸展，避免外层出现垂直滚动条。 */
+  /* 桌面视口下一屏铺满：关闭主视口纵向滚动条，让地图舞台按剩余高度伸展。 */
   @media (min-width: 936px) and (min-height: 600px) {
-    .main-area:has(> main > .location-page) {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-    }
     .main-area:has(> main > .location-page) > main {
       display: flex;
-      flex: 1 1 0;
       flex-direction: column;
-      min-height: 0;
+      overflow: hidden;
     }
     .content.page-frame.location-page {
       display: flex;
@@ -123,7 +117,7 @@
       position: absolute;
       top: var(--z-space-3);
       right: var(--z-space-3);
-      z-index: var(--z-idx-dialog);
+      z-index: var(--z-idx-raised);
       width: 300px;
       max-height: calc(100% - var(--z-space-3) - var(--z-space-6));
       overflow-y: auto;

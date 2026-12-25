@@ -4,7 +4,7 @@
     overflow-wrap: anywhere;
   }
   .page-frame .account-strip {
-    top: var(--topbar-height);
+    top: 0;
   }
   .page-frame .settings-section-heading {
     margin-bottom: var(--z-space-4);

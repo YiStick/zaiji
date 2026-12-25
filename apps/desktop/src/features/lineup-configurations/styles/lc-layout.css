@@ -109,4 +109,12 @@
       max-height: none;
     }
   }
+
+  @media (max-height: 600px) {
+    .lc-lib-sticky,
+    .lc-inspector-sticky {
+      position: static;
+      max-height: none;
+    }
+  }
 }

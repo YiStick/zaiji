@@ -1,5 +1,5 @@
 /**
- * @file 展示读取结果的分类标签、式神总览面板、吸顶筛选工具栏及御魂三档详情抽屉。
+ * @file 展示读取结果的分类标签、式神总览面板、筛选工具栏及御魂三档详情抽屉。
  */
 import { useMemo, useState } from 'react';
 import { ListPagination, NoticeBanner } from '@zaiji/ui';
@@ -31,7 +31,7 @@ const CARD_PAGE_SIZES = [8, 9, 12] as const;
 const CARD_SIZE_TABS = new Set(['souls', 'hunlings', 'skin_fragments']);
 
 /**
- * 显示读取结果、式神总览、吸顶筛选分页与御魂三档详情抽屉。
+ * 显示读取结果、式神总览、筛选分页与御魂三档详情抽屉。
  * @param props 账号数据、筛选状态、分页状态及对应更新函数。
  * @returns 账号数据面板。
  */

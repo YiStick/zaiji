@@ -9,6 +9,11 @@
     background: var(--z-bg-canvas);
     font-synthesis: none;
   }
+  /* 主窗口应用外壳由 #z-shell-main 承担独立纵向滚动，锁死根文档滚动与重复槽位。 */
+  html:has(.app-shell) {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
   body {
     margin: 0;
     /* 最窄窗口的垂直滚动条占用宽度时，页面仍应收缩到实际内容宽度。 */
@@ -16,7 +21,9 @@
   }
   .app-shell {
     --sidebar-width: 216px;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
     display: flex;
     align-items: stretch;
     background-color: var(--z-bg-canvas);
@@ -24,9 +31,7 @@
     color: var(--z-text-1);
   }
   .sidebar {
-    position: sticky;
-    top: 0;
-    height: 100vh;
+    height: 100%;
     flex: 0 0 var(--sidebar-width);
     width: var(--sidebar-width);
     background: var(--z-bg-shell);

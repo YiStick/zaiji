@@ -2,7 +2,7 @@
 @layer features {
   .synthesis-detail-target {
     min-width: 0;
-    scroll-margin-block-start: calc(var(--topbar-height) + var(--z-space-4));
+    scroll-margin-block-start: var(--z-space-4);
   }
 
   .synthesis-list-action {

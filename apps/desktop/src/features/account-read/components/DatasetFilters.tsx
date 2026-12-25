@@ -1,4 +1,4 @@
-/** @file 列表分类的吸顶筛选工具条（低高屏自动退回静态流）与查询控件。 */
+/** @file 列表分类的筛选工具条与查询控件（随内容自然滚动）。 */
 import { ChoiceMenu, FilterToolbar, Input, type ChoiceOption } from '@zaiji/ui';
 import { NumberPrecisionControl } from '../../../shared/components/NumberPrecisionControl';
 import { defaultHunlingFilters } from '../../assets/hunling-filters';
@@ -30,7 +30,7 @@ const SOUL_POS_OPTIONS: readonly ChoiceOption[] = [
   { value: '特殊/未识别', label: '特殊/未识别' },
 ];
 
-/** 展示并更新吸顶筛选条件。@param props 列表状态及操作。@returns 吸顶筛选工具栏。 */
+/** 展示并更新列表筛选条件。@param props 列表状态及操作。@returns 筛选工具栏。 */
 export function DatasetFilters({
   tab,
   lists,

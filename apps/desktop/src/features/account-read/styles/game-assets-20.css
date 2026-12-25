@@ -1,4 +1,4 @@
-/* 游戏资产页 Design System 2.0 语义令牌样式（吸顶筛选栏、式神卡/宽表双视图与现代通透层级）。 */
+/* 游戏资产页 Design System 2.0 语义令牌样式（筛选栏、式神卡/宽表双视图与现代通透层级）。 */
 @layer features {
   .game-assets-content .data-panel {
     background: var(--z-bg-surface);
@@ -65,7 +65,7 @@
   }
 
   .game-assets-content .dataset-tools {
-    background: var(--z-glass-bg-topbar);
+    background: var(--z-bg-surface);
     border: 1px solid var(--z-border-subtle);
     border-radius: var(--z-radius-recessed);
     padding: 10px 14px;

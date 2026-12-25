@@ -1,4 +1,4 @@
-/** @file 桌崽主页面（2.0 catalog 骨架）：全式神 3D 桌崽图鉴、吸顶筛选、按需下载与 3D 详情预览。 */
+/** @file 桌崽主页面（2.0 catalog 骨架）：全式神 3D 桌崽图鉴、筛选检索、按需下载与 3D 详情预览。 */
 import { useMemo, useState } from 'react';
 import { NoticeBanner } from '@zaiji/ui';
 import { PageFrame } from '../../shared/components/PageFrame';

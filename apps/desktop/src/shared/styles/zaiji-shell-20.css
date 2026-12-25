@@ -14,7 +14,7 @@
   }
 
   .zaiji-root .app-topbar {
-    z-index: var(--z-idx-sticky);
+    z-index: var(--z-idx-topbar);
     background: var(--z-glass-bg-topbar);
     backdrop-filter: var(--z-glass-filter-topbar);
     border-bottom: 1px solid var(--z-border-subtle);

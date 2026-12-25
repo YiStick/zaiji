@@ -1,8 +1,8 @@
-/* 游戏资产页的角色栏停靠在面包屑下方，窄屏时可滚动查看栏内内容。 */
+/* 角色栏停靠在独立滚动视口顶部，窄屏时可滚动查看栏内内容。 */
 @layer base {
   .game-assets-content .account-strip {
     position: sticky;
-    top: var(--topbar-height);
+    top: 0;
     z-index: var(--z-idx-raised);
     max-height: calc(100vh - var(--topbar-height) - var(--z-space-4));
     overflow-y: auto;

@@ -82,7 +82,7 @@
   .recommendation-notes-popover {
     position: absolute;
     inset-inline: 0;
-    z-index: var(--z-idx-sticky);
+    z-index: var(--z-idx-raised);
     display: none;
     flex-direction: column;
     gap: var(--z-space-2);

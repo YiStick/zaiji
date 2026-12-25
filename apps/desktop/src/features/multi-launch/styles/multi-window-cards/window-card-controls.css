@@ -92,7 +92,7 @@
     position: absolute;
     top: calc(100% + 6px);
     right: 0;
-    z-index: var(--z-idx-sticky);
+    z-index: var(--z-idx-raised);
     padding: 6px 9px;
     color: var(--z-text-1);
     background: var(--z-bg-surface);
