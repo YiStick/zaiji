@@ -109,14 +109,26 @@ export function HelpPage({ onOpenSection }: HelpPageProps) {
           <Card style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <strong>桌面端全局快捷键</strong>
             <KeyValueList
-              items={SHORTCUT_ITEMS.map((i) => ({ key: i.label, label: i.label, value: i.value }))}
+              valueAlign="left"
+              items={SHORTCUT_ITEMS.map((i) => ({
+                key: i.label,
+                label: i.label,
+                value: i.value,
+                numeric: false,
+              }))}
             />
           </Card>
 
           <Card style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <strong>安全红线与数据契约</strong>
             <KeyValueList
-              items={SAFETY_ITEMS.map((i) => ({ key: i.label, label: i.label, value: i.value }))}
+              valueAlign="left"
+              items={SAFETY_ITEMS.map((i) => ({
+                key: i.label,
+                label: i.label,
+                value: i.value,
+                numeric: false,
+              }))}
             />
           </Card>
         </ResponsiveGrid>
