@@ -127,6 +127,7 @@ export function CreatorSchemes() {
             <span>方案分类</span>
             <ChoiceMenu
               size="sm"
+              fullWidth
               ariaLabel="方案分类"
               value={kind}
               options={SCHEME_KIND_OPTIONS}
@@ -140,6 +141,7 @@ export function CreatorSchemes() {
             <span>适用练度</span>
             <ChoiceMenu
               size="sm"
+              fullWidth
               ariaLabel="适用练度"
               value={tier}
               options={SCHEME_TIER_OPTIONS}

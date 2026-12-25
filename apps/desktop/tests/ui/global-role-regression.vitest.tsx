@@ -1,7 +1,7 @@
 /** @file 从正式应用导航回归四个资产页面和工作台，验证顶栏唯一入口及当前角色一致性。 */
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { IDBFactory } from 'fake-indexeddb';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../../src/app/App';
 import { saveArchive } from '../../src/features/account-read/services/archive-store';
 import { pageDefinitions } from '../../src/shared/page-definitions';
@@ -12,6 +12,18 @@ import { getChoiceTrigger, selectChoiceOption } from './ui-test-helpers';
 const bridge = vi.hoisted(() => ({ invoke: vi.fn(), listen: vi.fn() }));
 vi.mock('@tauri-apps/api/core', () => ({ invoke: bridge.invoke }));
 vi.mock('@tauri-apps/api/event', () => ({ listen: bridge.listen }));
+
+/** 在独立隔离工作线程内并行预热 6 个真实惰性页面模块，避免测试中串行冷编译叠加 CI 覆盖率抖动触发查询超时。 */
+beforeAll(async () => {
+  await Promise.all([
+    import('../../src/app/ReadingPage'),
+    import('../../src/features/account-read/GameAssetsPage'),
+    import('../../src/features/soul-calculator/SoulCalculatorPage'),
+    import('../../src/features/soul-discard/SoulDiscardPage'),
+    import('../../src/features/team-presets/PlayerPlansPage'),
+    import('../../src/features/workbench/WorkbenchPage'),
+  ]);
+}, 60_000);
 
 beforeEach(async () => {
   vi.stubGlobal('indexedDB', new IDBFactory());
@@ -38,16 +50,13 @@ function switchRole(name: string): void {
 it('游戏资产、御魂计算、御魂整理和队伍预设共用唯一顶栏入口，互相切换后数据一致', async () => {
   render(<App />);
   await screen.findByRole('button', { name: '切换角色' });
+  const main = screen.getByRole('main');
   fireEvent.click(screen.getByRole('button', { name: '数据分析' }));
   for (const id of ['game-assets', 'soul-calculator', 'soul-discard', 'team-presets'] as const) {
     /** title 来自真实页面资料；frame 仅定位当前可见页面，排除常驻计算器。 */
     const title = pageDefinitions[id].title;
     fireEvent.click(screen.getByRole('button', { name: title }));
-    const heading = await screen.findByRole(
-      'heading',
-      { name: title, level: 1 },
-      { timeout: 10000 },
-    );
+    const heading = await within(main).findByRole('heading', { name: title, level: 1 });
     const frame = heading.closest('.page-frame');
     if (!(frame instanceof HTMLElement)) throw new Error('页面未使用公共框架');
     expect(screen.getAllByRole('button', { name: '切换角色' })).toHaveLength(1);
@@ -67,7 +76,7 @@ it('游戏资产、御魂计算、御魂整理和队伍预设共用唯一顶栏�
     expect(within(frame).queryByText('20 天')).toBeNull();
   }
   fireEvent.click(screen.getByRole('button', { name: '工作台' }));
-  await screen.findByRole('heading', { name: '工作台', level: 1 }, { timeout: 10000 });
+  await within(main).findByRole('heading', { name: '工作台', level: 1 });
   fireEvent.click(screen.getByRole('tab', { name: '寄养累计' }));
   switchRole('回归角色甲');
   expect(await within(screen.getByRole('tabpanel')).findByText('128')).toBeTruthy();

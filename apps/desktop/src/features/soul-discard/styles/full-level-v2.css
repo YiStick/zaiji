@@ -1,4 +1,4 @@
-/* +15 满级整理 v2 顶栏、三主题暖琥珀/轻度靛青/首领固有金语义令牌、5 指标色卡与筛选条样式。 */
+/* +15 满级整理 v2 紧凑操作顶栏、三主题语义令牌与 8 格响应式筛选网格（KPI 样式拆分至 discard-kpi-strip.css）。 */
 @layer features {
   .discard-workspace {
     --discard-amber: color-mix(in srgb, var(--z-warning-fg) 88%, var(--z-text-1));
@@ -8,88 +8,45 @@
     --discard-innate-border: var(--z-warning-bd);
     --discard-innate-bg: var(--z-warning-bg);
   }
-  .discard-kpi-strip {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--z-space-3);
-    margin-bottom: var(--z-space-4);
-  }
-  @media (max-width: 1080px) {
-    .discard-kpi-strip {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 680px) {
-    .discard-kpi-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  .discard-kpi-card {
+  .discard-review-head {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: var(--z-space-3) var(--z-space-4);
-    border: 1px solid var(--z-border-default);
-    border-radius: var(--z-radius-card);
-    background: var(--z-bg-surface);
+    gap: var(--z-space-2);
+    padding-bottom: var(--z-space-3);
+    border-bottom: 1px solid var(--z-border-subtle);
+  }
+  .discard-review-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+  }
+  .discard-review-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
     min-width: 0;
   }
-  .discard-kpi-card span {
-    color: var(--z-text-2);
-    font-size: var(--z-type-meta);
-  }
-  .discard-kpi-card strong {
-    color: var(--z-text-1);
-    font-size: var(--z-type-studio);
-    font-variant-numeric: tabular-nums;
-  }
-  .discard-kpi-card--success {
-    border-color: color-mix(in srgb, var(--z-success-fg) 42%, var(--z-border-default));
-    background: color-mix(in srgb, var(--z-success-fg) 10%, var(--z-bg-surface));
-  }
-  .discard-kpi-card--success strong {
-    color: var(--z-success-fg);
-  }
-  .discard-kpi-card--danger {
-    border-color: color-mix(in srgb, var(--z-danger-fg) 42%, var(--z-border-default));
-    background: color-mix(in srgb, var(--z-danger-fg) 10%, var(--z-bg-surface));
-  }
-  .discard-kpi-card--danger strong {
-    color: var(--z-danger-fg);
-  }
-  .discard-kpi-card--amber {
-    border-color: color-mix(in srgb, var(--discard-amber) 45%, var(--z-border-default));
-    background: color-mix(in srgb, var(--discard-amber) 11%, var(--z-bg-surface));
-  }
-  .discard-kpi-card--amber strong {
-    color: var(--discard-amber);
-  }
-  .discard-kpi-card--mild {
-    border-color: color-mix(in srgb, var(--discard-mild) 45%, var(--z-border-default));
-    background: color-mix(in srgb, var(--discard-mild) 10%, var(--z-bg-surface));
-  }
-  .discard-kpi-card--mild strong {
-    color: var(--discard-mild);
-  }
-  .rule-chip--mild.active {
-    border-color: var(--discard-mild);
-    background: var(--discard-mild);
-    color: var(--z-text-on-brand);
+  .discard-panel .discard-intro-hint {
+    margin: 0;
   }
   .discard-preset-pill {
     display: inline-flex;
     align-items: center;
     padding: var(--z-space-1) var(--z-space-3);
     border: 1px solid var(--z-border-default);
-    border-radius: 999px;
-    background: var(--z-bg-surface);
+    border-radius: var(--z-radius-pill);
+    background: var(--z-bg-recessed);
     color: var(--z-text-1);
-    font-size: var(--z-type-control);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
   }
   .discard-filter-stack {
     display: flex;
     flex-direction: column;
-    gap: var(--z-space-3);
+    gap: var(--z-space-2);
   }
   .discard-filter-top {
     display: flex;
@@ -98,11 +55,53 @@
     justify-content: space-between;
     gap: var(--z-space-2);
   }
-  .discard-tab-count {
-    font-variant-numeric: tabular-nums;
-    opacity: 0.9;
+  .discard-batch-inline {
+    gap: var(--z-space-2);
   }
-  .discard-search-field {
-    flex: 1 1 200px;
+  .discard-batch-count {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  /* +15 满级整理筛选区：6 个下拉 + 2 列宽搜索重置行组成 8 格满排网格，按容器宽度平滑降列无孤儿拉伸。 */
+  .discard-filters.discard-filters--review {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--z-space-2) var(--z-space-3);
+  }
+  .discard-filters.discard-filters--review .discard-filter-field,
+  .discard-filters.discard-filters--review .discard-search-field {
+    min-width: 0;
+  }
+  .discard-filters.discard-filters--review .discard-search-field {
+    grid-column: span 2;
+  }
+  .discard-search-row {
+    display: flex;
+    align-items: center;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .discard-search-row > .z-input-shell {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .discard-filter-reset {
+    flex-shrink: 0;
+  }
+  @container page (max-width: 919px) {
+    .discard-filters.discard-filters--review {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .discard-filters.discard-filters--review .discard-search-field {
+      grid-column: 1 / -1;
+    }
+  }
+  @container page (max-width: 599px) {
+    .discard-filters.discard-filters--review {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }

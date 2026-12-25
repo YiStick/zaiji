@@ -104,7 +104,7 @@ it('原生自动关闭完成后显示成功弹框，不要求用户点击完成�
   };
   /** 触发一次真实列表刷新来模拟原生监听完成事件。 */
   /** 后台轮询刷新真实关闭状态，用户无需点击确认读取。 */
-  const dialog = await screen.findByRole('dialog', { name: '账号绑定成功' }, { timeout: 4000 });
+  const dialog = await screen.findByRole('dialog', { name: '账号绑定成功' });
   expect(dialog.closest('details, [hidden]')).toBeNull();
   expect(screen.getByText(/专用绑定游戏窗口已自动关闭/)).toBeTruthy();
   expect(screen.queryByRole('button', { name: '我已进入庭院，完成绑定' })).toBeNull();
@@ -125,9 +125,7 @@ it('身份不一致时展示原生后台错误，保留待绑定状态且不显�
   fireEvent.click(await setup([role]));
   await screen.findByText('正在绑定：新账号');
   accounts[0].binding_error = '当前读取角色与预期角色不一致';
-  expect((await screen.findByRole('alert', {}, { timeout: 4000 })).textContent).toContain(
-    '角色不一致',
-  );
+  expect((await screen.findByRole('alert')).textContent).toContain('角色不一致');
   expect(accounts[0].binding_verified).toBe(false);
   expect(accounts[0].role).toBeNull();
   expect(screen.queryByText(/绑定完成：/)).toBeNull();

@@ -1,4 +1,4 @@
-/* @zaiji/ui 输入域原语样式（含 bare 零边框变体与 .z-input-shell > .z-input-el 防双层边框护栏）。 */
+/* @zaiji/ui 输入域原语样式（含 bare 零边框变体、.z-choice-wrap 容器与 .z-input-shell > .z-input-el 防双层边框护栏）。 */
 @layer primitives {
   .z-input-shell {
     display: flex;
@@ -12,6 +12,8 @@
     border: 1px solid var(--z-border-input);
     border-radius: var(--z-radius-ctrl);
     color: var(--z-text-1);
+    font-size: var(--z-type-control);
+    line-height: 1.4;
     transition:
       border-color var(--z-dur-fast) var(--z-ease-standard),
       background-color var(--z-dur-fast) var(--z-ease-standard),
@@ -29,8 +31,20 @@
     border-color: var(--z-danger-fg);
   }
   .z-input-shell[data-size="sm"] {
-    min-height: 30px;
-    padding: 0 8px;
+    min-height: 32px;
+    padding: 0 10px;
+  }
+  .z-choice-wrap {
+    position: relative;
+    display: inline-block;
+    min-width: 120px;
+    max-width: 100%;
+  }
+  .z-choice-wrap--full,
+  .z-field > .z-choice-wrap {
+    display: block;
+    width: 100%;
+    min-width: 0;
   }
   .z-input-shell[data-size="lg"] {
     min-height: 40px;

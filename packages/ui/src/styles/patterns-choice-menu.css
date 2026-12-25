@@ -23,9 +23,13 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .z-choice-trigger-caret {
+    color: var(--z-text-2);
+  }
   .z-choice-combobox {
     cursor: text;
   }
+  .z-choice-trigger[aria-expanded="true"],
   .z-choice-combobox[data-open="true"] {
     border-color: var(--z-brand-primary);
   }

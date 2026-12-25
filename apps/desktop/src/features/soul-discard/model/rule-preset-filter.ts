@@ -44,6 +44,26 @@ export const defaultRuleDiscardFilters: RuleDiscardFilters = {
   sort: 'severity',
 };
 
+/**
+ * 判断当前满级整理筛选条件是否偏离默认状态（用于控制「重置筛选」按钮显隐）。
+ * @param filters 当前筛选条件对象。
+ * @returns 任一维度、搜索词或排序非默认时返回 true。
+ */
+export function hasActiveRuleDiscardFilters(filters: RuleDiscardFilters): boolean {
+  return (
+    filters.severity !== defaultRuleDiscardFilters.severity ||
+    filters.position !== defaultRuleDiscardFilters.position ||
+    filters.initialLegs !== defaultRuleDiscardFilters.initialLegs ||
+    filters.effectiveUpgrades !== defaultRuleDiscardFilters.effectiveUpgrades ||
+    filters.mainAttr !== defaultRuleDiscardFilters.mainAttr ||
+    filters.innateStat !== defaultRuleDiscardFilters.innateStat ||
+    filters.archetype !== defaultRuleDiscardFilters.archetype ||
+    filters.groupId !== defaultRuleDiscardFilters.groupId ||
+    filters.query.trim() !== '' ||
+    filters.sort !== defaultRuleDiscardFilters.sort
+  );
+}
+
 /** 校验筛选条件中的号位与强化次数输入边界。@param filters 当前筛选条件。@returns 中文提示或 `null`。 */
 export function ruleFilterError(filters: RuleDiscardFilters): string | null {
   if (filters.position && !/^[1-6]$/.test(filters.position)) return '号位须为 1–6 或不限';

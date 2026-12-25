@@ -4,8 +4,8 @@ import { createPortal } from "react-dom";
 import { UiIcon } from "../icons/UiIcon.tsx";
 import { ChoiceComboboxTrigger } from "./choice-combobox-trigger.tsx";
 import {
+  buildChoiceWrapClass,
   filterChoiceOptions,
-  getChoiceWrapStyle,
   resolveChoiceSummary,
   type ChoiceMenuProps,
   type ChoiceOption,
@@ -88,31 +88,27 @@ export function ChoiceMenu<T extends string = string>(
     onResetSearch: resetSearch,
   });
 
-  const { singleSelected, summaryNode } = resolveChoiceSummary({
-    options,
-    multiple,
-    value,
-    values,
-    placeholder,
-    emptyText,
-    summaryFormatter,
-  });
+  const { singleSelected, summaryNode, hasConcreteSelection } =
+    resolveChoiceSummary({
+      options,
+      multiple,
+      value,
+      values,
+      placeholder,
+      emptyText,
+      summaryFormatter,
+    });
   const triggerLeading = showTriggerLeading
     ? singleSelected?.leading
     : undefined;
   const showSearchPlaceholder =
-    state.open &&
-    !searchQuery &&
-    !(multiple
-      ? values.length > 0
-      : Boolean(singleSelected && singleSelected.value !== ""));
+    state.open && !searchQuery && !hasConcreteSelection;
 
   return (
     <div
       ref={wrapRef}
       onKeyDown={state.handleKeyDown}
-      className={className}
-      style={getChoiceWrapStyle(fullWidth)}
+      className={buildChoiceWrapClass(fullWidth, className)}
     >
       {searchable ? (
         <ChoiceComboboxTrigger
@@ -154,7 +150,11 @@ export function ChoiceMenu<T extends string = string>(
             {triggerLeading}
             <span className="z-choice-trigger-label">{summaryNode}</span>
           </span>
-          <UiIcon name={state.open ? "chevron-up" : "chevron-down"} size="xs" />
+          <UiIcon
+            name={state.open ? "chevron-up" : "chevron-down"}
+            size="xs"
+            className="z-choice-trigger-caret"
+          />
         </button>
       )}
 

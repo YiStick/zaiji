@@ -1,0 +1,139 @@
+/* +15 满级整理紧凑 5 格交互式 KPI 严重度条样式（支持三主题语义描边与聚焦高亮）。 */
+@layer features {
+  .discard-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--z-space-2);
+  }
+  @container page (max-width: 899px) {
+    .discard-kpi-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container page (max-width: 599px) {
+    .discard-kpi-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .discard-kpi-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: var(--z-space-2) var(--z-space-3);
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-recessed);
+    background: var(--z-bg-surface);
+    min-width: 0;
+    text-align: left;
+  }
+  .discard-kpi-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .discard-kpi-head span {
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .discard-kpi-head strong {
+    color: var(--z-text-1);
+    font-size: var(--z-type-section);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .discard-kpi-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px;
+    color: var(--z-text-2);
+    font-size: var(--z-type-badge);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .discard-kpi-card--action {
+    cursor: pointer;
+    transition:
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      background-color var(--z-dur-fast) var(--z-ease-standard),
+      box-shadow var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .discard-kpi-card--action:focus-visible {
+    outline: 2px solid var(--z-brand-primary);
+    outline-offset: 2px;
+  }
+  .discard-kpi-card--all .discard-kpi-head strong,
+  .discard-kpi-card--all.active .discard-kpi-head span {
+    color: var(--z-brand-primary);
+  }
+  .discard-kpi-card--all:hover,
+  .discard-kpi-card--all.active {
+    border-color: var(--z-brand-primary);
+  }
+  .discard-kpi-card--all.active {
+    background: color-mix(in srgb, var(--z-brand-primary) 12%, var(--z-bg-surface));
+    box-shadow: 0 0 0 1px var(--z-brand-primary);
+  }
+  .discard-kpi-card--success {
+    border-color: color-mix(in srgb, var(--z-success-fg) 34%, var(--z-border-default));
+    background: color-mix(in srgb, var(--z-success-fg) 7%, var(--z-bg-surface));
+  }
+  .discard-kpi-card--success .discard-kpi-head strong {
+    color: var(--z-success-fg);
+  }
+  .discard-kpi-card--danger {
+    border-color: color-mix(in srgb, var(--z-danger-fg) 38%, var(--z-border-default));
+    background: color-mix(in srgb, var(--z-danger-fg) 7%, var(--z-bg-surface));
+  }
+  .discard-kpi-card--danger .discard-kpi-head strong,
+  .discard-kpi-card--danger.active .discard-kpi-head span {
+    color: var(--z-danger-fg);
+  }
+  .discard-kpi-card--danger:hover,
+  .discard-kpi-card--danger.active {
+    border-color: var(--z-danger-fg);
+  }
+  .discard-kpi-card--danger.active {
+    background: color-mix(in srgb, var(--z-danger-fg) 14%, var(--z-bg-surface));
+    box-shadow: 0 0 0 1px var(--z-danger-fg);
+  }
+  .discard-kpi-card--amber {
+    border-color: color-mix(in srgb, var(--discard-amber) 42%, var(--z-border-default));
+    background: color-mix(in srgb, var(--discard-amber) 8%, var(--z-bg-surface));
+  }
+  .discard-kpi-card--amber .discard-kpi-head strong,
+  .discard-kpi-card--amber.active .discard-kpi-head span {
+    color: var(--discard-amber);
+  }
+  .discard-kpi-card--amber:hover,
+  .discard-kpi-card--amber.active {
+    border-color: var(--discard-amber);
+  }
+  .discard-kpi-card--amber.active {
+    background: color-mix(in srgb, var(--discard-amber) 15%, var(--z-bg-surface));
+    box-shadow: 0 0 0 1px var(--discard-amber);
+  }
+  .discard-kpi-card--mild {
+    border-color: color-mix(in srgb, var(--discard-mild) 42%, var(--z-border-default));
+    background: color-mix(in srgb, var(--discard-mild) 8%, var(--z-bg-surface));
+  }
+  .discard-kpi-card--mild .discard-kpi-head strong,
+  .discard-kpi-card--mild.active .discard-kpi-head span {
+    color: var(--discard-mild);
+  }
+  .discard-kpi-card--mild:hover,
+  .discard-kpi-card--mild.active {
+    border-color: var(--discard-mild);
+  }
+  .discard-kpi-card--mild.active {
+    background: color-mix(in srgb, var(--discard-mild) 14%, var(--z-bg-surface));
+    box-shadow: 0 0 0 1px var(--discard-mild);
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "roleId": "15",
+    "skillId": "1505",
+    "name": "无畏",
+    "gamePath": "skill/1505.png",
+    "indexHash": "d4a98a4ea982145b61d275c0bb3af410",
+    "package": "icon2.wpk",
+    "note": "从本机游戏 script3/com.data.cdata.skill、thd/icon.thx 与 res/icon.idx 只读离线提取并核对",
+    "sha256": "ef2d9057eb63d2a5c3bd3c82a50036d7a0924c0343339762dbe539e5fe4f3f85",
+    "local": "/assets/skills/game-ef2d9057eb63d2a5c3bd3c82a50036d7a0924c0343339762dbe539e5fe4f3f85.png"
+  }
+]

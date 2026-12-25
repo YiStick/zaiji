@@ -7,8 +7,44 @@ import type { AccountSnapshot, BadgeRecord } from '../../../shared/types/account
 /** 成就条目类型（直接复用快照定义）。 */
 type HonorAchievement = NonNullable<AccountSnapshot['achievements']>[number];
 
-/** 用户关注的召唤与秘闻成就编号。 */
-export const HONOR_ACHIEVEMENT_IDS = new Set([235, 236, 237, 238, 239, 31004]);
+/** 用户关注的召唤与秘闻成就固定阶梯顺序（非酋/非洲 100→500 递进，末位为秘闻制霸）。 */
+export const HONOR_ACHIEVEMENT_ORDER = [235, 236, 237, 238, 239, 31004] as const;
+
+/** 用户关注的召唤与秘闻成就编号集合。 */
+export const HONOR_ACHIEVEMENT_IDS: ReadonlySet<number> = new Set(HONOR_ACHIEVEMENT_ORDER);
+
+/** 成就固定阶梯序号映射，未收录编号排在末尾并按编号升序兜底。 */
+const ACHIEVEMENT_ORDER_INDEX = new Map<number, number>(
+  HONOR_ACHIEVEMENT_ORDER.map((id, index) => [id, index]),
+);
+
+/** 计算单条成就的状态分组权重：待领奖(0) → 进行中(1) → 已完成已领奖(2)。 */
+function achievementStatusBucket(item: HonorAchievement): number {
+  if (item.finished && !item.claimed) return 0;
+  if (!item.finished) return 1;
+  return 2;
+}
+
+/**
+ * 筛选用户关注的成就并按「待领奖 → 未完成 → 已完成」及固定阶梯序稳定排序。
+ * @param list 账号快照中的原始成就列表；未读取时返回 undefined。
+ * @returns 排序后的目标成就列表。
+ */
+export function buildSortedAchievements(
+  list: readonly HonorAchievement[] | null | undefined,
+): HonorAchievement[] | undefined {
+  if (!list) return undefined;
+  return list
+    .filter((item) => HONOR_ACHIEVEMENT_IDS.has(item.id))
+    .sort((left, right) => {
+      const bucketDiff = achievementStatusBucket(left) - achievementStatusBucket(right);
+      if (bucketDiff !== 0) return bucketDiff;
+      const orderDiff =
+        (ACHIEVEMENT_ORDER_INDEX.get(left.id) ?? Number.MAX_SAFE_INTEGER) -
+        (ACHIEVEMENT_ORDER_INDEX.get(right.id) ?? Number.MAX_SAFE_INTEGER);
+      return orderDiff !== 0 ? orderDiff : left.id - right.id;
+    });
+}
 
 /** 游戏徽章配置的静态快照与静态编号集合。 */
 const badgeCatalog = [...badge1, ...badge2, ...badge3];

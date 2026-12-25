@@ -54,11 +54,7 @@ it('键盘切换四个标签，回来后保留勾选及筛选状态', async () =
   fireEvent.keyDown(screen.getByRole('tab', { name: '每周任务 4/10' }), { key: 'End' });
   expect(screen.getByRole('heading', { name: '寄养累计' })).toBeTruthy();
   fireEvent.keyDown(screen.getByRole('tab', { name: '寄养累计' }), { key: 'ArrowLeft' });
-  const calendarHeading = await screen.findByRole(
-    'heading',
-    { name: '版本活动日历' },
-    { timeout: 5000 },
-  );
+  const calendarHeading = await screen.findByRole('heading', { name: '版本活动日历' });
   expect(calendarHeading).toBeTruthy();
   expect(screen.queryByRole('checkbox', { name: '仅看未完成' })).toBeNull();
   fireEvent.keyDown(screen.getByRole('tab', { name: '版本活动 9' }), { key: 'ArrowLeft' });
@@ -77,11 +73,7 @@ it('两日活动显示名称，悬停与点击都能查看当期御魂收益', a
   fireEvent.click(screen.getByRole('tab', { name: '版本活动 9' }));
   /** panel 当前是版本活动，先检查没有核实资料的场景，再翻到周末御魂自选。 */
   const panel = within(screen.getByRole('tabpanel', { name: '版本活动 9' }));
-  const eventButton = await panel.findByRole(
-    'button',
-    { name: '查看飞羽凌云详情' },
-    { timeout: 5000 },
-  );
+  const eventButton = await panel.findByRole('button', { name: '查看飞羽凌云详情' });
   fireEvent.mouseEnter(eventButton);
   expect(screen.getByRole('tooltip').textContent).toContain('暂无已核实的奖励信息');
   fireEvent.keyDown(window, { key: 'Escape' });

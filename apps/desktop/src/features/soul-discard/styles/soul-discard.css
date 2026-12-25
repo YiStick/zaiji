@@ -23,11 +23,11 @@
     gap: var(--z-space-3);
   }
   .discard-tabs {
-    margin-bottom: var(--z-space-4);
+    gap: var(--z-space-2);
   }
   .discard-workspace {
     display: grid;
-    gap: var(--z-space-4);
+    gap: var(--z-space-3);
   }
   .discard-workspace > .discard-soul-grid {
     margin-top: 0;
@@ -35,21 +35,30 @@
   .discard-filters {
     align-items: end;
   }
-  .discard-filters label,
+  .discard-filters :is(label, .discard-filter-field, .discard-search-field),
   .discard-batch-actions > label {
     display: grid;
-    gap: var(--z-space-2);
-    font-size: var(--z-type-control);
-    min-width: 130px;
+    gap: var(--z-space-1);
+    color: var(--z-text-2);
+    font-size: var(--z-type-meta);
+    min-width: 0;
   }
-  .discard-filters .z-input-shell,
-  .discard-filters select,
-  .discard-batch-actions select {
-    min-height: 40px;
-    max-width: 100%;
+  .discard-filters .discard-filter-field {
+    min-width: 144px;
+  }
+  .discard-filters > .discard-help {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
   }
   .discard-filters .z-input-shell {
     min-width: 0;
+    max-width: 100%;
+  }
+  .discard-filters select,
+  .discard-batch-actions select {
+    min-height: 32px;
+    max-width: 100%;
   }
   .discard-stats {
     margin-bottom: var(--z-space-4);
@@ -60,8 +69,8 @@
   .discard-soul-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--z-space-4);
-    margin-top: var(--z-space-4);
+    gap: var(--z-space-3);
+    margin-top: var(--z-space-3);
   }
   /* 只调整满级御魂卡片；博主二维码保持独立的两列布局。 */
   @container page (min-width: 620px) {
@@ -142,8 +151,9 @@
     .discard-panel {
       padding: var(--z-space-4);
     }
-    .discard-filters label {
-      flex: 1 1 170px;
+    .discard-filters:not(.discard-filters--review)
+      :is(label, .discard-filter-field, .discard-search-field) {
+      flex: 1 1 150px;
       min-width: 0;
     }
   }

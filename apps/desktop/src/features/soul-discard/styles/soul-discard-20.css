@@ -1,5 +1,16 @@
-/* 御魂整理 Design System 2.0 语义令牌样式（三风格同心圆角、条件流积木与 8px 扫码白静区）。 */
+/* 御魂整理 Design System 2.0 语义令牌样式（紧凑首屏节奏、三风格同心圆角与 8px 扫码白静区）。 */
 @layer features {
+  .soul-discard-page {
+    --page-gap: var(--z-space-3);
+    padding-top: var(--z-space-3);
+    gap: var(--z-space-3);
+  }
+
+  .soul-discard-page > .z-page-header {
+    margin-bottom: 0;
+    padding-bottom: var(--z-space-2);
+  }
+
   .soul-discard-page .discard-panel {
     background: var(--z-bg-surface);
     border: var(--z-border-card);
@@ -7,6 +18,13 @@
     box-shadow: var(--z-shadow-card);
     padding: var(--z-pad-card);
     color: var(--z-text-1);
+  }
+
+  .soul-discard-page .discard-control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    padding: var(--z-space-3) var(--z-space-4);
   }
 
   .soul-discard-page .rule-flow-card {

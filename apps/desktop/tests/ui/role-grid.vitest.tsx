@@ -56,6 +56,30 @@ describe('阴阳师与英杰卡片', () => {
     expect(cards[1].textContent).toContain('等级未读取');
   });
 
+  it('源赖光技能 1505 正常显示无畏名称、图标与等级说明', () => {
+    render(
+      <RoleGrid
+        rows={[
+          {
+            heroId: 15,
+            heroUid: 'minamoto',
+            name: '源赖光',
+            level: 60,
+            spiritName: '鬼兵部',
+            spiritLevel: 40,
+            skills: [{ skill_id: 1505, level: 4 }],
+          },
+        ]}
+      />,
+    );
+    const button = screen.getByRole('button', { name: '无畏，4级' });
+    expect(button.querySelector('img')?.getAttribute('src')).toBe(
+      '/assets/skills/game-ef2d9057eb63d2a5c3bd3c82a50036d7a0924c0343339762dbe539e5fe4f3f85.png',
+    );
+    fireEvent.focus(button);
+    expect(screen.getByRole('tooltip').textContent).toContain('每层使速度提升2%');
+  });
+
   it('阴阳师和英杰分组排列，不遗漏未知类别', () => {
     render(
       <RoleGrid

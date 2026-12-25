@@ -120,6 +120,7 @@ export function resolveChoiceSummary<T extends string>(input: {
 }): {
   readonly singleSelected?: ChoiceOption<T>;
   readonly summaryNode: ReactNode;
+  readonly hasConcreteSelection: boolean;
 } {
   const { options, multiple, value, values, placeholder, emptyText } = input;
   const selectedList = multiple
@@ -136,17 +137,23 @@ export function resolveChoiceSummary<T extends string>(input: {
             ? `已选 ${values.length} 项`
             : placeholder
           : (singleSelected?.label ?? placeholder);
-  return { singleSelected, summaryNode };
+  const hasConcreteSelection = multiple
+    ? values.length > 0
+    : Boolean(singleSelected && singleSelected.value !== "");
+  return { singleSelected, summaryNode, hasConcreteSelection };
 }
 
-/** 返回 ChoiceMenu 根容器的内联布局样式（支持铺满网格列与默认行内最小宽）。 */
-export function getChoiceWrapStyle(fullWidth: boolean) {
-  return fullWidth
-    ? {
-        position: "relative" as const,
-        display: "block",
-        width: "100%",
-        minWidth: 0,
-      }
-    : { position: "relative" as const, display: "inline-block", minWidth: 120 };
+/**
+ * 拼接 ChoiceMenu 外层容器类名（收口至 .z-choice-wrap 与可选 .z-choice-wrap--full）。
+ * @param fullWidth 是否铺满父级列宽并解除 120px 最小宽限制。
+ * @param className 调用方附加类名。
+ * @returns 归一化后的完整类名串。
+ */
+export function buildChoiceWrapClass(
+  fullWidth: boolean,
+  className?: string,
+): string {
+  return ["z-choice-wrap", fullWidth ? "z-choice-wrap--full" : "", className]
+    .filter(Boolean)
+    .join(" ");
 }
