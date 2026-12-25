@@ -31,6 +31,7 @@ export function PresetEquipment({ member }: PresetEquipmentProps) {
   return (
     <div className="preset-equipment">
       <Popover
+        fullWidth
         open={open}
         onOpenChange={setOpen}
         triggerMode="hover"

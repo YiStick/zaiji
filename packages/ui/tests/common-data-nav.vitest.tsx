@@ -41,6 +41,24 @@ describe("@zaiji/ui 导航、数据表格、四态诚实展示与工具复合组
     expect(screen.getByText("未读取")).toBeTruthy();
     expect(screen.getByText("未知")).toBeTruthy();
     expect(screen.getByText("读取失败")).toBeTruthy();
+
+    const { container } = render(
+      <KeyValueList
+        valueAlign="left"
+        items={[
+          {
+            key: "shortcut",
+            label: "Ctrl + B",
+            value: "折叠侧边导航",
+            numeric: false,
+          },
+        ]}
+      />,
+    );
+    const dt = container.querySelector("dt") as HTMLElement;
+    const dd = container.querySelector("dd") as HTMLElement;
+    expect(dt.style.whiteSpace).toBe("nowrap");
+    expect(dd.style.textAlign).toBe("left");
   });
 
   it("DataTable 支持列排序切换与行勾选，QrCodeCard 强制挂载 8px 纯白静区", () => {

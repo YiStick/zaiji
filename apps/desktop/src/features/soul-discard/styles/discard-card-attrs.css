@@ -1,13 +1,14 @@
-/* +15 满级整理卡片统一属性面板：主属性置顶、首领固有属性暖金高亮行、副属性对齐列表与复核固有标签。 */
+/* +15 满级整理卡片统一属性凹槽：轻冷岩微底、清透香槟金固有行、定宽垂直对齐副属性与平直指示竖标。 */
 @layer features {
   .discard-attrs-panel {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
-    gap: 5px;
-    padding: 8px;
-    border: 1px solid color-mix(in srgb, var(--z-border-default) 55%, transparent);
-    border-radius: 10px;
-    background: color-mix(in srgb, var(--z-bg-recessed) 48%, var(--z-bg-surface));
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+    background: color-mix(in srgb, var(--z-bg-recessed) 58%, var(--z-bg-surface));
   }
   .discard-main-row,
   .discard-innate-row {
@@ -18,7 +19,7 @@
     font-variant-numeric: tabular-nums;
   }
   .discard-main-row {
-    padding: 2px 6px;
+    padding: 2px 4px;
     color: var(--z-text-1);
     font-size: var(--z-type-control);
     font-weight: 700;
@@ -33,23 +34,15 @@
   .discard-innate-val {
     text-align: right;
   }
+  /* 首领固有属性行采用清透浅香槟金底与细腻描边，取代发浑的重棕黄渐变。 */
   .discard-innate-row {
     padding: 4px 7px;
-    border: 1px solid
-      var(--discard-innate-border, color-mix(in srgb, var(--z-warning-fg) 48%, transparent));
-    border-left: 3px solid var(--discard-innate-badge, var(--z-warning-bd));
-    border-radius: 7px;
-    background: var(
-      --discard-innate-bg,
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--z-warning-fg) 24%, transparent),
-        color-mix(in srgb, var(--z-warning-fg) 8%, transparent)
-      )
-    );
+    border: 1px solid var(--discard-innate-border, var(--z-warning-bd));
+    border-radius: var(--z-radius-ctrl);
+    background: var(--discard-innate-bg, var(--z-warning-bg));
     color: var(--discard-innate-ink, var(--z-warning-fg));
     font-size: var(--z-type-help);
-    font-weight: 700;
+    font-weight: 600;
   }
   .discard-attr-kind {
     display: inline-flex;
@@ -63,39 +56,70 @@
     white-space: nowrap;
   }
   .discard-attr-kind--main {
-    background: color-mix(in srgb, var(--z-text-1) 12%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-text-1) 9%, var(--z-bg-surface));
     color: var(--z-text-1);
   }
   .discard-attr-kind--innate {
-    background: var(--discard-innate-badge, var(--z-warning-fg));
-    color: var(--z-text-on-brand);
+    background: color-mix(in srgb, var(--z-warning-fg) 14%, var(--z-warning-bg));
+    color: var(--discard-innate-ink, var(--z-warning-fg));
   }
   .discard-substat-list {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
     margin: 2px 0 0;
     padding: 6px 0 0;
-    border-top: 1px dashed color-mix(in srgb, var(--z-border-default) 60%, transparent);
+    border-top: 1px solid var(--z-border-subtle);
     list-style: none;
   }
+  /* 第三列定宽 56px，确保 4 条副属性的数值垂直成线、不因标签长短左右错位。 */
   .discard-substat-row {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto 56px;
     align-items: center;
     gap: var(--z-space-2);
-    padding: 3px 6px;
+    padding: 4px 4px 4px 10px;
     border-radius: 6px;
     font-size: var(--z-type-help);
     font-variant-numeric: tabular-nums;
   }
+  /* 有效副属性：平直居中短竖标 + 极淡主题透底，不套白卡、不产生圆角弯钩。 */
   .discard-substat-row--effective {
-    background: color-mix(in srgb, var(--z-brand-primary) 10%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-brand-primary) 6%, transparent);
+  }
+  .discard-substat-row--effective::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 50%;
+    width: 2.5px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--z-brand-primary);
+    transform: translateY(-50%);
+  }
+  .discard-substat-row--effective .discard-substat-name {
+    color: var(--z-text-1);
+    font-weight: 600;
+  }
+  .discard-substat-row--effective .discard-substat-val {
+    color: var(--z-brand-primary);
+    font-weight: 700;
+  }
+  .discard-substat-row--effective .discard-substat-tag {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--z-brand-soft-bg);
     color: var(--z-brand-primary);
     font-weight: 600;
   }
+  /* 歪属性不套灰块，以轻柔次级文字弱化，消除小方块套娃杂讯。 */
   .discard-substat-row--wasted {
     color: var(--z-text-2);
+  }
+  .discard-substat-row--wasted .discard-substat-tag {
+    color: var(--z-text-3);
   }
   .discard-substat-val,
   .discard-substat-tag {
@@ -103,27 +127,21 @@
     text-align: right;
   }
   .discard-substat-tag {
-    font-size: var(--z-type-meta);
+    justify-self: end;
+    font-size: var(--z-type-badge);
+    line-height: 1.35;
   }
   .discard-batch-innate {
     display: inline-flex;
     align-items: center;
     margin-left: 6px;
-    padding: 0 6px;
-    border: 1px solid
-      var(--discard-innate-border, color-mix(in srgb, var(--z-warning-fg) 48%, transparent));
+    padding: 1px 6px;
+    border: 1px solid var(--discard-innate-border, var(--z-warning-bd));
     border-radius: 4px;
-    background: var(
-      --discard-innate-bg,
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--z-warning-fg) 24%, transparent),
-        color-mix(in srgb, var(--z-warning-fg) 8%, transparent)
-      )
-    );
+    background: var(--discard-innate-bg, var(--z-warning-bg));
     color: var(--discard-innate-ink, var(--z-warning-fg));
     font-size: var(--z-type-meta);
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
   }
 }

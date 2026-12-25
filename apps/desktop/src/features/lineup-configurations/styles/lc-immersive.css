@@ -104,8 +104,14 @@
     color: var(--z-brand-primary);
   }
 
+  .lc-canvas-head > :first-child {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+
   .lc-root .z-input-shell.lc-canvas-title {
-    width: min(440px, 100%);
+    width: 100%;
+    max-width: 480px;
     padding: 2px 6px;
     border: 1px dashed transparent;
     background: transparent;
@@ -140,7 +146,7 @@
   .lc-drawer-backdrop {
     position: fixed;
     inset: 0;
-    z-index: var(--z-idx-sticky);
+    z-index: var(--z-idx-drawer);
     background: color-mix(in srgb, var(--z-brand-primary) 32%, transparent);
   }
 
@@ -149,7 +155,7 @@
     top: 0;
     right: 0;
     bottom: 0;
-    z-index: var(--z-idx-sticky);
+    z-index: var(--z-idx-drawer);
     width: min(392px, 94vw);
     display: flex;
     flex-direction: column;

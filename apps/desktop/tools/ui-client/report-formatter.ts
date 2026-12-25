@@ -76,7 +76,7 @@ export function formatAuditReport(report: ClientAuditReport, summary: GateSummar
     `门禁 2 [WCAG 2.1 对比度]：${summary.contrastPassed ? 'PASS' : 'FAIL'} (违规节点=${report.contrastViolations.length})`,
     `门禁 3 [零抖动与 CLS]：${summary.jitterPassed ? 'PASS' : 'FAIL'} (maxCLS=${summary.maxCls.toFixed(5)}, maxΔW=${summary.maxWidthDelta}px, maxΔH=${summary.maxHeightDelta}px)`,
     `门禁 4 [多视口零溢出]：${summary.overflowPassed ? 'PASS' : 'FAIL'} (溢出项=${report.overflowViolations.length})`,
-    `门禁 5 [几何压扁/重叠/双边框]：${summary.geometryPassed ? 'PASS' : 'FAIL'} (违规项=${report.geometryViolations.length})`,
+    `门禁 5 [几何压扁/重叠/双边框/滚动顶栏遮挡]：${summary.geometryPassed ? 'PASS' : 'FAIL'} (违规项=${report.geometryViolations.length})`,
     `关键交互态实测：${summary.interactionsPassed ? 'PASS' : 'FAIL'} (${report.interactionResults.filter((i) => i.opened && !i.error && i.violations.length === 0).length}/${report.interactionResults.length} 通过)`,
   ];
 

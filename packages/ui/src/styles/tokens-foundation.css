@@ -53,6 +53,7 @@
     --z-idx-base: 0;
     --z-idx-raised: 10;
     --z-idx-sticky: 100;
+    --z-idx-topbar: 150;
     --z-idx-sidebar: 200;
     --z-idx-drawer: 400;
     --z-idx-dialog: 500;
@@ -60,6 +61,7 @@
     --z-idx-tour: 650;
     --z-idx-tooltip: 700;
     --z-idx-toast: 800;
+    --z-sticky-top: 0px;
     --z-dur-instant: 80ms;
     --z-dur-fast: 150ms;
     --z-dur-normal: 220ms;

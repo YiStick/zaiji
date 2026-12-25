@@ -2,7 +2,7 @@
 import type { Page } from 'playwright-core';
 import type { ShellRects } from './types.ts';
 
-/** 检测当前页面根部是否发生横向溢出（允许表格内部 ScrollTableBox 独立滚动）。 */
+/** 检测根视口及独立主滚动容器 #z-shell-main 是否发生横向溢出（允许表格内部 ScrollTableBox 独立滚动）。 */
 export async function measureHorizontalOverflow(page: Page): Promise<{
   readonly scrollWidth: number;
   readonly clientWidth: number;
@@ -10,9 +10,21 @@ export async function measureHorizontalOverflow(page: Page): Promise<{
 }> {
   return page.evaluate(() => {
     const doc = document.documentElement;
-    const clientWidth = doc.clientWidth;
-    const scrollWidth = Math.max(doc.scrollWidth, document.body.scrollWidth);
-    return { scrollWidth, clientWidth, overflowPx: Math.max(0, scrollWidth - clientWidth) };
+    const docClient = doc.clientWidth;
+    const docScroll = Math.max(doc.scrollWidth, document.body.scrollWidth);
+    const docOverflow = Math.max(0, docScroll - docClient);
+    const main = document.querySelector<HTMLElement>('#z-shell-main');
+    if (main) {
+      const mainOverflow = Math.max(0, main.scrollWidth - main.clientWidth);
+      if (mainOverflow > docOverflow) {
+        return {
+          scrollWidth: main.scrollWidth,
+          clientWidth: main.clientWidth,
+          overflowPx: mainOverflow,
+        };
+      }
+    }
+    return { scrollWidth: docScroll, clientWidth: docClient, overflowPx: docOverflow };
   });
 }
 

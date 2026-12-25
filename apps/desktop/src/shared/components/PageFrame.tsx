@@ -23,6 +23,8 @@ interface PageFrameProps {
   readonly skeleton?: PageSkeletonKind;
   /** 顶头形态（integrated / compact / studio-bar）。 */
   readonly headerVariant?: PageHeaderVariant;
+  /** 是否开启全出血铺满模式（无最大宽度与外圈留白，供全屏地图等画布页使用）。 */
+  readonly fullBleed?: boolean;
 }
 
 /** 组合共享 @zaiji/ui 骨架容器与开放式标题栏。@param props 页面定义及业务插槽。@returns 单个功能页。 */
@@ -35,6 +37,7 @@ export function PageFrame({
   decoration,
   skeleton,
   headerVariant,
+  fullBleed = false,
 }: PageFrameProps) {
   const resolvedSkeleton: PageSkeletonKind =
     skeleton ?? (page.variant === 'workspace' ? 'studio' : 'catalog');
@@ -44,6 +47,7 @@ export function PageFrame({
   return (
     <PageContainer
       skeleton={resolvedSkeleton}
+      fullBleed={fullBleed}
       className={`content page-frame page--${page.variant} ${className}`.trim()}
     >
       <PageHeader

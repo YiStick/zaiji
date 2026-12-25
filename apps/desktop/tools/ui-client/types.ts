@@ -55,8 +55,13 @@ export interface OverflowViolation {
   readonly overflowPx: number;
 }
 
-/** 几何压扁、同级重叠与双层输入框边框违规分类。 */
-export type GeometryViolationKind = 'button-squashed' | 'sibling-overlap' | 'double-border-input';
+/** 几何压扁、同级重叠、双层输入框边框、滚动顶栏遮挡与满宽触发器塌缩违规分类。 */
+export type GeometryViolationKind =
+  | 'button-squashed'
+  | 'sibling-overlap'
+  | 'double-border-input'
+  | 'topbar-occlusion'
+  | 'trigger-collapsed';
 
 /** 单条 DOM 几何或双层边框违规明细。 */
 export interface GeometryViolation {
@@ -160,10 +165,11 @@ export const SHIKIGAMI_SPOTCHECK_RECIPES: ReadonlyArray<{
   { recipeId: 'asura', style: 'glass', label: 'asura(阿修罗·玻璃)' },
 ] as const;
 
-/** 三档视口横向溢出校验尺寸。 */
+/** 四档视口横向溢出与几何校验尺寸（含 tauri.conf.json 最小窗口 960×620）。 */
 export const AUDIT_VIEWPORTS: readonly ViewportSpec[] = [
   { width: 1440, height: 900 },
   { width: 1100, height: 800 },
+  { width: 960, height: 620 },
   { width: 900, height: 720 },
 ] as const;
 

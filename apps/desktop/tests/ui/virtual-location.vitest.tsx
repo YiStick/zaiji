@@ -146,3 +146,28 @@ it('主动上报成功与失败分别给出明确提示', async () => {
   fireEvent.click(screen.getByRole('button', { name: '恢复原位置' }));
   expect(await screen.findByText(/未能通知游戏同步服务端（missing sync_self_pos）/)).toBeTruthy();
 });
+
+it('主内容区小于 1040px 进入紧凑态：默认纯净全屏地图，顶条按钮互斥唤起搜索与右侧应用浮层且 Esc 收起', async () => {
+  const clientWidthSpy = vi
+    .spyOn(HTMLDivElement.prototype, 'clientWidth', 'get')
+    .mockReturnValue(784);
+  try {
+    render(<VirtualLocationPage />);
+    expect(screen.getByRole('button', { name: '查看虚拟定位使用说明' })).toBeTruthy();
+    expect(screen.queryByLabelText('搜索地点')).toBeNull();
+    expect(screen.queryByRole('button', { name: '启用虚拟定位' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /搜索 \/ LBS/ }));
+    expect(screen.getByLabelText('搜索地点')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: '启用虚拟定位' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /应用到游戏/ }));
+    expect(screen.queryByLabelText('搜索地点')).toBeNull();
+    expect(await screen.findByRole('button', { name: '启用虚拟定位' })).toBeTruthy();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('button', { name: '启用虚拟定位' })).toBeNull();
+  } finally {
+    clientWidthSpy.mockRestore();
+  }
+});

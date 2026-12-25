@@ -1,4 +1,4 @@
-/** @file 桌崽图鉴吸顶筛选与搜索条：委托 @zaiji/ui FilterToolbar、FilterChip、SearchBar 与 Badge。 */
+/** @file 桌崽图鉴筛选与搜索条：委托 @zaiji/ui FilterToolbar、FilterChip、SearchBar 与 Badge，随内容自然滚动。 */
 import { Badge, FilterChip, FilterToolbar, SearchBar } from '@zaiji/ui';
 
 /** 稀有度筛选取值类型。 */
@@ -40,9 +40,9 @@ interface PetFilterBarProps {
 }
 
 /**
- * 渲染桌崽图鉴吸顶筛选与搜索工具条，任一条件变更由父组件重置页码。
+ * 渲染桌崽图鉴筛选与搜索工具条，任一条件变更由父组件重置页码。
  * @param props 当前筛选值、计数及更新回调。
- * @returns 吸顶筛选工具栏。
+ * @returns 筛选工具栏。
  */
 export function PetFilterBar({
   rarity,

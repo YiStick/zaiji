@@ -13,6 +13,16 @@
     --page-gap: var(--z-gap-grid);
     --panel-padding: var(--z-pad-card);
   }
+  .content.page-frame[data-full-bleed='true'] {
+    height: 100%;
+    padding: 0;
+    gap: 0;
+  }
+  .content.page-frame[data-full-bleed='true'] > .page-body {
+    flex: 1 1 0;
+    min-height: 0;
+    gap: 0;
+  }
   .page-frame > .page-heading,
   .page-frame > .z-page-header {
     margin: 0 0 var(--page-gap);
@@ -68,7 +78,7 @@
     flex: 0 0 auto;
   }
   @media (max-width: 960px) {
-    .content.page-frame {
+    .content.page-frame:not([data-full-bleed='true']) {
       padding-inline: var(--z-pad-page-x-narrow);
     }
   }

@@ -46,6 +46,8 @@ export function SplitPane({
 export interface PageContainerProps {
   /** 绑定的四类标准页面骨架，默认 'dashboard'。 */
   readonly skeleton?: PageSkeletonKind;
+  /** 是否开启全出血铺满模式（解除 maxWidth 限制并填满主视口高度，适用于全屏地图/画布页），默认 false。 */
+  readonly fullBleed?: boolean;
   readonly className?: string;
   readonly children: ReactNode;
 }
@@ -53,6 +55,7 @@ export interface PageContainerProps {
 /** 渲染声明 @container page 查询上下文的标准页面宽度容器。 */
 export function PageContainer({
   skeleton = "dashboard",
+  fullBleed = false,
   className,
   children,
 }: PageContainerProps) {
@@ -60,10 +63,11 @@ export function PageContainer({
   return (
     <section
       data-skeleton={skeleton}
+      data-full-bleed={fullBleed ? "true" : undefined}
       className={
         className ? `z-page-container ${className}` : "z-page-container"
       }
-      style={{ maxWidth: maxWidthPx }}
+      style={fullBleed ? undefined : { maxWidth: maxWidthPx }}
     >
       {children}
     </section>

@@ -30,7 +30,9 @@
     }
     /* 页面轨道需要实色遮住文档底色；面板和菜单轨道仍保持透明。 */
     html::-webkit-scrollbar-track,
-    html::-webkit-scrollbar-corner {
+    html::-webkit-scrollbar-corner,
+    #z-shell-main::-webkit-scrollbar-track,
+    #z-shell-main::-webkit-scrollbar-corner {
       background: var(--scroll-page-track);
     }
     ::-webkit-scrollbar-thumb {
@@ -56,7 +58,8 @@
       scrollbar-width: thin;
       scrollbar-color: var(--scroll-thumb) transparent;
     }
-    html {
+    html,
+    #z-shell-main {
       scrollbar-color: var(--scroll-thumb) var(--scroll-page-track);
     }
   }

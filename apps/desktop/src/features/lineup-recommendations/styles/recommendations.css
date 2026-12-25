@@ -47,7 +47,7 @@
   }
   .recommendation-card:hover,
   .recommendation-card:focus-within {
-    z-index: var(--z-idx-sticky);
+    z-index: var(--z-idx-raised);
   }
   .recommendation-card > .z-section-header {
     margin-bottom: var(--z-space-4);

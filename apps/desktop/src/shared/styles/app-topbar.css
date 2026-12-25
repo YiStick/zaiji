@@ -124,10 +124,22 @@
   .topbar-refresh-button {
     white-space: nowrap;
   }
-  @media (max-width: 700px) {
+  @media (max-width: 1120px) {
+    .app-topbar {
+      padding-inline: 20px;
+      gap: 8px 12px;
+    }
+    .app-topbar-context {
+      gap: 8px 10px;
+    }
     .role-switcher-label {
       display: none;
     }
+    .role-switcher .choice-trigger {
+      width: clamp(160px, 21vw, 220px);
+    }
+  }
+  @media (max-width: 700px) {
     .role-switcher .choice-trigger {
       width: 220px;
     }

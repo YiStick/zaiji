@@ -5,12 +5,8 @@
     --discard-mild: color-mix(in srgb, var(--z-info-fg) 88%, var(--z-text-1));
     --discard-innate-ink: var(--z-warning-fg);
     --discard-innate-badge: var(--z-warning-fg);
-    --discard-innate-border: color-mix(in srgb, var(--z-warning-fg) 48%, transparent);
-    --discard-innate-bg: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--z-warning-fg) 24%, transparent),
-      color-mix(in srgb, var(--z-warning-fg) 8%, transparent)
-    );
+    --discard-innate-border: var(--z-warning-bd);
+    --discard-innate-bg: var(--z-warning-bg);
   }
   .discard-kpi-strip {
     display: grid;

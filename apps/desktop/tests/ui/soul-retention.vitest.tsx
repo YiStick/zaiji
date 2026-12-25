@@ -108,8 +108,8 @@ it('清晰分色展示强烈/一般/轻度（同款冗余）三档卡片，支�
   expect(redCards).toHaveLength(1);
   expect(within(redCards[0]).getByText('轻度建议弃置 · 同款冗余')).toBeTruthy();
   expect(within(redCards[0]).getByText('满4腿 · 有效强化 3/5 次')).toBeTruthy();
-  expect(within(redCards[0]).getByText('[有效 +2次]')).toBeTruthy();
-  expect(within(redCards[0]).getByText('[初始有效]')).toBeTruthy();
+  expect(within(redCards[0]).getByText('有效 +2次')).toBeTruthy();
+  expect(within(redCards[0]).getByText('初始有效')).toBeTruthy();
   expect(within(redCards[0]).getByText(/同款已有 3 个强化命中 ≥ 4 次/)).toBeTruthy();
 
   /** 验证一般建议弃置（满 4 腿中 2 次）页签与暖琥珀卡片徽标。 */
@@ -125,8 +125,8 @@ it('清晰分色展示强烈/一般/轻度（同款冗余）三档卡片，支�
   expect(strongCards).toHaveLength(1);
   expect(within(strongCards[0]).getByText('强烈建议弃置')).toBeTruthy();
   expect(within(strongCards[0]).getByText('2腿双瘸腿 · 有效强化 1/3 次')).toBeTruthy();
-  expect(within(strongCards[0]).getByText('[有效 +1次]')).toBeTruthy();
-  expect(within(strongCards[0]).getByText('[歪 +2次]')).toBeTruthy();
+  expect(within(strongCards[0]).getByText('有效 +1次')).toBeTruthy();
+  expect(within(strongCards[0]).getByText('歪 +2次')).toBeTruthy();
 
   /** 验证全部候选、底子下拉、有效强化次数、排序与代表式神联合检索。 */
   fireEvent.click(screen.getByRole('button', { name: /全部候选 3/ }));

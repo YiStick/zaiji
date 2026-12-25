@@ -152,7 +152,7 @@
   }
   .z-table-sticky thead .z-table-th {
     position: sticky;
-    top: 0;
+    top: var(--z-sticky-top, 0px);
     z-index: 1;
   }
   .z-copy-btn-wrap {

@@ -14,7 +14,7 @@
   }
 
   .zaiji-root .app-topbar {
-    z-index: var(--z-idx-sticky);
+    z-index: var(--z-idx-topbar);
     background: var(--z-glass-bg-topbar);
     backdrop-filter: var(--z-glass-filter-topbar);
     border-bottom: 1px solid var(--z-border-subtle);
@@ -37,6 +37,16 @@
   @media (max-width: 1180px) {
     .zaiji-root .app-shell {
       --sidebar-width: 176px;
+    }
+
+    .zaiji-root .z-sidebar-shell .sidebar-footer {
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .zaiji-root .z-sidebar-shell .sidebar-footer small {
+      font-size: 10px;
+      white-space: nowrap;
     }
   }
 

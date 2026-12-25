@@ -5,6 +5,7 @@ import type { Browser } from 'playwright-core';
 import { collectRawContrastSamples, evaluateRawContrastSamples } from './dom-auditors.ts';
 import { auditDomGeometry } from './dom-geometry-audit.ts';
 import { measureHorizontalOverflow } from './dom-layout-audit.ts';
+import { auditScrolledTopbarOcclusion } from './dom-scroll-audit.ts';
 import { runInteractionAudits } from './interactions.ts';
 import { runJitterAndClsAudit } from './jitter-audit.ts';
 import { buildMockSessionPayload } from './mock-bridge-data.ts';
@@ -106,7 +107,8 @@ export async function runFullClientAudit(
         overflowViolations.push({ viewport: '1440x900', pageId, style: preset.style, ...overflow });
       }
       const geomIssues = await auditDomGeometry(page, `${pageId} @ ${preset.style}`);
-      geometryViolations.push(...geomIssues);
+      const scrollIssues = await auditScrolledTopbarOcclusion(page, `${pageId} @ ${preset.style}`);
+      geometryViolations.push(...geomIssues, ...scrollIssues);
       if (screenshotDir && (SCREENSHOT_CORE_PAGES as readonly string[]).includes(pageId)) {
         const outPath = resolve(screenshotDir, `${pageId}-${preset.style}.png`);
         await page.screenshot({ path: outPath, fullPage: false });
@@ -155,7 +157,11 @@ export async function runFullClientAudit(
         page,
         `${pageId} @ glass(${vp.width}x${vp.height})`,
       );
-      geometryViolations.push(...vpGeomIssues);
+      const vpScrollIssues = await auditScrolledTopbarOcclusion(
+        page,
+        `${pageId} @ glass(${vp.width}x${vp.height})`,
+      );
+      geometryViolations.push(...vpGeomIssues, ...vpScrollIssues);
     }
   }
 

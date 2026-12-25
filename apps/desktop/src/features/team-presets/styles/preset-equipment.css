@@ -9,11 +9,13 @@
   .preset-equipment-trigger,
   .preset-equipment-empty {
     display: grid;
+    justify-items: center;
     gap: var(--z-space-1);
     width: 100%;
+    min-width: 0;
     height: auto;
     min-height: 88px;
-    padding: var(--z-space-2) 0;
+    padding: var(--z-space-2);
     border: 1px solid transparent;
     border-radius: var(--z-radius-card);
     background: var(--z-bg-recessed);

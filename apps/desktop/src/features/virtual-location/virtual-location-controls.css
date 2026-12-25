@@ -1,9 +1,8 @@
 /* 虚拟定位页表单字段、搜索条、常用位置与操作按钮区域样式。 */
 @layer features {
-  /* 字段标签 13 像素、辅助色，标签到控件 8，控件到帮助 4。 */
   .location-page label {
     display: grid;
-    gap: var(--z-space-2);
+    gap: var(--z-space-1);
     font-size: var(--z-type-control);
     line-height: var(--leading-meta);
     color: var(--z-text-2);
@@ -19,31 +18,50 @@
     line-height: var(--leading-body);
     color: var(--z-text-2);
   }
-  /* 备注、纬度、经度三行竖排；每行标签在左、输入框在右，标签列等宽对齐。 */
+  /* 地点备注独占一行，经纬度双列并排减少垂直占用，让最小窗口一屏可见全部控件。 */
   .location-fields {
     display: grid;
-    gap: var(--z-space-3);
+    gap: var(--z-space-2);
   }
-  .location-page .location-fields label {
-    grid-template-columns: 4.5rem minmax(0, 1fr);
+  .location-page .location-note-field {
+    grid-template-columns: 4rem minmax(0, 1fr);
     align-items: center;
-    gap: var(--z-space-3);
+    gap: var(--z-space-2);
+  }
+  .location-coords-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .location-coords-pair label {
+    min-width: 0;
   }
   .location-search {
     display: flex;
     flex-wrap: wrap;
-    align-items: end;
+    align-items: center;
     gap: var(--z-space-2);
   }
-  .location-search label {
-    flex: 1 1 200px;
+  .location-page .location-search-field {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    flex: 1 1 240px;
+    gap: var(--z-space-2);
+    min-width: 0;
+  }
+  .location-search-label {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--z-text-1);
   }
   /* 常用位置为单行横向滚动，操作台内按钮使用紧凑高度。 */
   .location-presets {
     display: flex;
     gap: var(--z-space-2);
     min-width: 0;
-    padding-bottom: var(--z-space-1);
+    padding-bottom: 2px;
     overflow-x: auto;
   }
   .location-presets button {

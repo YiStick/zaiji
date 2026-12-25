@@ -62,7 +62,7 @@
 
   .multi-sidebar {
     min-width: 0;
-    scroll-margin-top: calc(var(--topbar-height) + var(--z-space-4));
+    scroll-margin-top: var(--z-space-4);
   }
 
   .multi-list-filters {

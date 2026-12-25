@@ -2,7 +2,7 @@
 @layer base {
   .data-panel {
     margin-top: 18px;
-    overflow: hidden;
+    overflow: clip;
   }
   .data-heading {
     display: flex;

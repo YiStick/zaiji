@@ -1,7 +1,7 @@
 /**
  * @file 客户端主窗口 2.0 应用外壳：统筹双轴外观、可折叠导航、角色顶栏、快捷键与漫游引导。
  */
-import { lazy, Suspense, useCallback, useEffect } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef } from 'react';
 import { ensureDialogOriginTracker, Tour } from '@zaiji/ui';
 import { useAccountRead } from '../features/account-read/hooks/useAccountRead';
 import type { AccountReader } from '../features/account-read/services/account-reader';
@@ -76,10 +76,15 @@ export function App({ accountReader }: AppProps) {
   usePetPresetRequest(multiAccounts.accounts, pet.enabled);
 
   const shell = useAppShellState({ account, multiAccounts: multiAccounts.accounts });
+  const mainRef = useRef<HTMLElement>(null);
   const closeConnection = useCallback(() => shell.setConnectionOpen(false), [shell]);
   const closeSingleRoleRead = useCallback(() => shell.setSingleRoleReadOpen(false), [shell]);
   const startShellTour = useCallback(() => shell.setTourOpen(true), [shell]);
   const closeShellTour = useCallback(() => shell.setTourOpen(false), [shell]);
+
+  useEffect(() => {
+    mainRef.current?.scrollTo?.({ top: 0 });
+  }, [shell.section]);
 
   return (
     <div
@@ -106,7 +111,7 @@ export function App({ accountReader }: AppProps) {
           onReading={shell.goToReading}
           onRereadCurrentRole={shell.rereadCurrentRole}
         />
-        <main id="z-shell-main">
+        <main ref={mainRef} id="z-shell-main">
           <PetStartupNotice onOpenDesktopPet={shell.openDesktopPet} />
           <ActivePage
             section={shell.section}

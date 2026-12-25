@@ -118,7 +118,7 @@
     position: fixed;
     right: var(--z-space-6);
     bottom: var(--z-space-6);
-    z-index: var(--z-idx-sticky);
+    z-index: var(--z-idx-toast);
     display: inline-flex;
     align-items: center;
     gap: var(--z-space-3);

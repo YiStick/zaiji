@@ -1,7 +1,7 @@
 /* 版本日历的标题、筛选与精确时刻使用共享语义表面和文字。 */
 @layer features {
   .vcal {
-    scroll-margin-top: calc(var(--topbar-height) + var(--z-space-4));
+    scroll-margin-top: var(--z-space-4);
   }
   .vcal-version,
   .vcal-version > div,

@@ -132,7 +132,10 @@ describe('DiscardSoulCard 统一属性区块与首领固有高亮', () => {
 
     const substatList = within(attrsPanel).getByRole('list', { name: '副属性明细' });
     expect(within(substatList).getAllByRole('listitem')).toHaveLength(4);
-    expect(within(substatList).getByText('[初始有效]')).toBeTruthy();
+    expect(within(substatList).getByText('初始有效')).toBeTruthy();
+    expect(within(substatList).getByText('歪')).toBeTruthy();
+    expect(within(substatList).getAllByText('歪 +2次')).toHaveLength(2);
+    expect(container.querySelector('.discard-card-flow')?.textContent).toContain('A1 攻暴输出');
   });
 
   it('普通非首领御魂不渲染固有属性高亮行，缺失主属性时稳妥显示占位符', () => {
