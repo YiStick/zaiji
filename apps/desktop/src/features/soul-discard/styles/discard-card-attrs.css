@@ -1,13 +1,14 @@
-/* +15 满级整理卡片统一属性凹槽：冷岩内凹背景、清透浅香槟金固有行与克制科技风副属性微标。 */
+/* +15 满级整理卡片统一属性凹槽：轻冷岩微底、清透香槟金固有行、定宽垂直对齐副属性与平直指示竖标。 */
 @layer features {
   .discard-attrs-panel {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
-    gap: 5px;
+    gap: 6px;
     padding: 10px;
     border: 1px solid var(--z-border-subtle);
     border-radius: var(--z-radius-recessed);
-    background: var(--z-bg-recessed);
+    background: color-mix(in srgb, var(--z-bg-recessed) 58%, var(--z-bg-surface));
   }
   .discard-main-row,
   .discard-innate-row {
@@ -18,7 +19,7 @@
     font-variant-numeric: tabular-nums;
   }
   .discard-main-row {
-    padding: 2px 6px;
+    padding: 2px 4px;
     color: var(--z-text-1);
     font-size: var(--z-type-control);
     font-weight: 700;
@@ -55,37 +56,48 @@
     white-space: nowrap;
   }
   .discard-attr-kind--main {
-    background: color-mix(in srgb, var(--z-text-1) 10%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-text-1) 9%, var(--z-bg-surface));
     color: var(--z-text-1);
   }
   .discard-attr-kind--innate {
-    border: 1px solid var(--discard-innate-border, var(--z-warning-bd));
-    background: color-mix(in srgb, var(--z-warning-fg) 12%, var(--z-warning-bg));
+    background: color-mix(in srgb, var(--z-warning-fg) 14%, var(--z-warning-bg));
     color: var(--discard-innate-ink, var(--z-warning-fg));
   }
   .discard-substat-list {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
     margin: 2px 0 0;
     padding: 6px 0 0;
-    border-top: 1px dashed var(--z-border-default);
+    border-top: 1px solid var(--z-border-subtle);
     list-style: none;
   }
+  /* 第三列定宽 56px，确保 4 条副属性的数值垂直成线、不因标签长短左右错位。 */
   .discard-substat-row {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto 56px;
     align-items: center;
     gap: var(--z-space-2);
-    padding: 3px 6px 3px 8px;
+    padding: 4px 4px 4px 10px;
     border-radius: 6px;
     font-size: var(--z-type-help);
     font-variant-numeric: tabular-nums;
   }
-  /* 克制科技风：有效副属性以极淡微光底与左 2px 指示线承托，深黑属性名配主题蓝数值与柔和微标签。 */
+  /* 有效副属性：平直居中短竖标 + 极淡主题透底，不套白卡、不产生圆角弯钩。 */
   .discard-substat-row--effective {
-    background: color-mix(in srgb, var(--z-brand-primary) 5%, var(--z-bg-surface));
-    box-shadow: inset 2px 0 0 var(--z-brand-primary);
+    background: color-mix(in srgb, var(--z-brand-primary) 6%, transparent);
+  }
+  .discard-substat-row--effective::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 50%;
+    width: 2.5px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--z-brand-primary);
+    transform: translateY(-50%);
   }
   .discard-substat-row--effective .discard-substat-name {
     color: var(--z-text-1);
@@ -96,17 +108,18 @@
     font-weight: 700;
   }
   .discard-substat-row--effective .discard-substat-tag {
-    border: 1px solid var(--z-brand-soft-border);
+    padding: 1px 5px;
+    border-radius: 4px;
     background: var(--z-brand-soft-bg);
     color: var(--z-brand-primary);
     font-weight: 600;
   }
+  /* 歪属性不套灰块，以轻柔次级文字弱化，消除小方块套娃杂讯。 */
   .discard-substat-row--wasted {
     color: var(--z-text-2);
   }
   .discard-substat-row--wasted .discard-substat-tag {
-    background: color-mix(in srgb, var(--z-text-2) 8%, transparent);
-    color: var(--z-text-2);
+    color: var(--z-text-3);
   }
   .discard-substat-val,
   .discard-substat-tag {
@@ -114,10 +127,7 @@
     text-align: right;
   }
   .discard-substat-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 1px 6px;
-    border-radius: 4px;
+    justify-self: end;
     font-size: var(--z-type-badge);
     line-height: 1.35;
   }
