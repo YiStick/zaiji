@@ -214,10 +214,10 @@ jobs:
             "- Workflow Run: $($env:RUN_URL)"
             '- 代码签名状态：未签名（首次运行如遇 Windows SmartScreen 提示，请核对上方 SHA-256 后放行）'
             ''
-            '### 维护者发布前检查清单（半托管流程）'
-            "- [ ] 下载 ``zaiji-${ver}-x64-setup.exe`` 完成本机实机安装、启动与核心功能冒烟"
-            '- [ ] 若为正式版：本机使用仓库外私钥执行 `pnpm pack:update` 并上传增量补丁 `zaiji-delta-*.zip` 与 `update-manifest.json`'
-            '- [ ] 核对更新说明后点击 **Publish release**'
+            '### 维护者发布前检查清单（半托管流程，正式发布前务必全部打勾）'
+            "- [ ] 下载 ``zaiji-${ver}-x64-setup.exe`` 与 ``SHA256SUMS.txt`` 核对哈希，完成本机实机安装、启动与核心功能冒烟"
+            '- [ ] **⚠️ 严禁提前点 Publish release**：若为正式版，必须先在本机用仓库外私钥执行 `pnpm pack:update`，并将 `zaiji-delta-*.zip` 与 `update-manifest.json` 上传到本草稿附件区且等进度条 100% 后再发布（否则旧版客户端检查更新会报 HTTP 404）'
+            '- [ ] 核对更新说明并删掉本检查清单段落，确认附件列表包含 `update-manifest.json` 后再点击 **Publish release**'
           )
           $notesLines -join "`n" | Set-Content -LiteralPath $notesPath -Encoding utf8
 

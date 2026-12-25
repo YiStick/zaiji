@@ -65,8 +65,13 @@ jobs:
         if: github.event_name == 'pull_request'
         shell: bash
         env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: node tools/verify-commit-msg.ts "$PR_TITLE"
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EVENT_PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          LIVE_TITLE="$(gh pr view "$PR_NUMBER" --json title -q .title 2>/dev/null || true)"
+          TITLE="${LIVE_TITLE:-$EVENT_PR_TITLE}"
+          node tools/verify-commit-msg.ts "$TITLE"
 
   frontend-static:
     name: 前端静态、五子包覆盖率与源码构建
