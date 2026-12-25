@@ -144,12 +144,17 @@
   .role-primary-toggle.is-primary {
     color: var(--z-brand-primary);
   }
-  @media (max-width: 700px) {
+  @media (max-width: 1120px) {
     .role-switcher-label {
       display: none;
     }
     .role-switcher-menu {
-      width: 220px;
+      width: clamp(160px, 21vw, 220px);
+    }
+  }
+  @media (max-width: 700px) {
+    .role-switcher-menu {
+      width: 200px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
