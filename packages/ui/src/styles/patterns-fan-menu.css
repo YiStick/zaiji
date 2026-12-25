@@ -125,14 +125,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
   }
   .z-fan-sub-dot {
     position: absolute;
     top: -2px;
-    right: -4px;
+    right: -3px;
     width: 6px;
     height: 6px;
     border-radius: 9999px;

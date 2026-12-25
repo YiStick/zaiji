@@ -1,16 +1,29 @@
-/** @file 桌崽扇形右键菜单条目组装器：映射和风图标、形象与模型子扇面及多开启停/前置自适应扇叶。 */
+/** @file 桌崽扇形右键菜单条目组装器：全员统一精修和风图标、式神小头像形象子扇面及多开自适应扇叶。 */
 import { createElement, type ReactNode } from 'react';
-import { GameNavIcon } from '@zaiji/game-assets';
-import { UiIcon, type FanMenuItem } from '@zaiji/ui';
+import { PetCharacterAvatarIcon, PetMenuIcon, type PetMenuIconName } from '@zaiji/game-assets';
+import type { FanMenuItem } from '@zaiji/ui';
 import type { PetPresetMenuEntry, PetPresetMenuIntent } from '../../multi-launch/presets';
 import type { usePetMenuConfig } from '../hooks/usePetMenuConfig';
 import { getPetCharacter, type PetCharacterId } from '../model/pet-catalog';
 import type { PetMenuItemId } from '../model/pet-menu-config';
+import { resolvePetCharacterAvatar } from '../model/pet-shikigami-catalog';
 import type { PetMenuAction } from '../services/pet-menu-actions';
 import type { InstalledPetModel } from '../services/pet-model-bridge';
 
 /** 「形象与模型」子扇面最多直接展示的已下载形象数量。 */
 const MAX_SWITCH_ITEMS = 7;
+
+/** 桌崽主菜单项标识到精修和风图标名称的静态映射表。 */
+const PET_MENU_ACTION_ICON_MAP: Readonly<Record<PetMenuItemId | 'gallery', PetMenuIconName>> = {
+  workbench: 'workbench',
+  fengmo: 'fengmo',
+  switch: 'switch',
+  gallery: 'gallery',
+  multiLaunch: 'multi-launch',
+  multiFront: 'multi-front',
+  hide: 'hide',
+  quit: 'quit',
+};
 
 /** 桌崽扇形菜单构建入参。 */
 export interface BuildPetFanItemsInput {
@@ -30,16 +43,22 @@ export interface BuildPetFanItemsInput {
   readonly onPresetIntent: (intent: PetPresetMenuIntent) => void;
 }
 
-/** 映射桌崽右键菜单各动作对应的和风/工具图标。@param id 菜单项标识。@returns 图标节点。 */
+/** 映射桌崽右键菜单各动作对应的精修彩色和风图标。@param id 菜单项标识。@returns 和风图标节点。 */
 function actionIcon(id: PetMenuItemId | 'gallery'): ReactNode {
-  if (id === 'workbench') return createElement(GameNavIcon, { name: 'workbench', size: 'sm' });
-  if (id === 'fengmo') return createElement(GameNavIcon, { name: 'fengmo', size: 'sm' });
-  if (id === 'gallery') return createElement(GameNavIcon, { name: 'desktop-pet', size: 'sm' });
-  if (id === 'multiLaunch') return createElement(GameNavIcon, { name: 'multi-launch', size: 'sm' });
-  if (id === 'multiFront') return createElement(UiIcon, { name: 'window-grid', size: 'sm' });
-  if (id === 'switch') return createElement(UiIcon, { name: 'user-switch', size: 'sm' });
-  if (id === 'hide') return createElement(UiIcon, { name: 'eye-off', size: 'sm' });
-  return createElement(UiIcon, { name: 'close', size: 'sm' });
+  return createElement(PetMenuIcon, { name: PET_MENU_ACTION_ICON_MAP[id] });
+}
+
+/** 依据多开子菜单项的结构化意图选择对应的和风图标。@param intent 动作意图。@param danger 危险标记。@returns 和风图标节点。 */
+function presetSubmenuIcon(intent: PetPresetMenuIntent, danger?: boolean): ReactNode {
+  const name: PetMenuIconName =
+    danger || intent.kind === 'close'
+      ? 'preset-close'
+      : intent.kind === 'front'
+        ? 'multi-front'
+        : intent.kind === 'start'
+          ? 'preset-start'
+          : 'multi-launch';
+  return createElement(PetMenuIcon, { name });
 }
 
 /** 将多开状态机条目转换为 FanMenu 扇叶（直触动作或二级子扇面）。
@@ -65,10 +84,7 @@ function toPresetFanItem(
               label: sub.label,
               disabled: sub.disabled,
               danger: sub.danger,
-              icon: createElement(UiIcon, {
-                name: sub.danger ? 'close' : 'window-grid',
-                size: 'sm',
-              }),
+              icon: presetSubmenuIcon(sub.intent, sub.danger),
               onSelect: () => onPresetIntent(sub.intent),
             },
           ],
@@ -110,15 +126,17 @@ export function buildPetFanMenuItems({
           role: 'menuitemradio',
           checked: model.id === character,
           disabled: isSwitching,
-          icon: createElement(GameNavIcon, { name: 'desktop-pet', size: 'sm' }),
+          icon: createElement(PetCharacterAvatarIcon, {
+            avatarSrc: resolvePetCharacterAvatar(model.id),
+          }),
           onSelect: () => onSelectCharacter(model.id),
         };
       })
-    : [{ id: 'char-empty', label: '暂无已下载桌崽', disabled: true }];
+    : [{ id: 'char-empty', label: '暂无已下载桌崽', disabled: true, icon: actionIcon('gallery') }];
   switchChildren.push({
     id: 'switch-gallery',
     label: '模型管理 / 图鉴',
-    icon: createElement(GameNavIcon, { name: 'desktop-pet', size: 'sm' }),
+    icon: actionIcon('gallery'),
     onSelect: () => onSelectAction('gallery'),
   });
 

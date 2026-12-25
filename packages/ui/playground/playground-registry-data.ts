@@ -148,6 +148,7 @@ export const PLAYGROUND_COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] =
     ]),
     ...grp("@zaiji/game-assets", "业务 Domain", "icons", [
       "GameNavIcon:23 页和风导航标",
+      "PetMenuIcon:桌崽右键和风标",
       "GameAssetIcon:原画破图回退容器",
     ]),
     ...grp("@zaiji/game-assets", "业务 Domain", "dom-tools-scenes", [
