@@ -36,12 +36,19 @@ export type { SoulMetricKey, SoulPanelBonus } from "./catalog/index.ts";
 export type { SoulSuitKind, SoulSuitMeta } from "./catalog/index.ts";
 export type { SyncScopeId } from "./catalog/index.ts";
 
-/** 23 页和风导航图标与游戏位图容器。 */
+/** 23 页和风导航图标、桌崽右键和风图标与游戏位图容器。 */
 export { GAME_NAV_ICONS, GAME_NAV_ICON_NAMES } from "./icons/index.ts";
+export { PET_MENU_ICONS, PET_MENU_ICON_NAMES } from "./icons/index.ts";
 export { GameAssetIcon, GameNavIcon } from "./icons/index.ts";
+export { PetCharacterAvatarIcon, PetMenuIcon } from "./icons/index.ts";
 export type { GameAssetIconProps, GameNavIconDef } from "./icons/index.ts";
 export type { GameNavIconName, GameNavIconProps } from "./icons/index.ts";
-export type { NavSvgLayer } from "./icons/index.ts";
+export type {
+  NavSvgLayer,
+  PetCharacterAvatarIconProps,
+} from "./icons/index.ts";
+export type { PetMenuIconDef, PetMenuIconName } from "./icons/index.ts";
+export type { PetMenuIconProps, PetMenuSvgLayer } from "./icons/index.ts";
 export { AccountRoleAvatar, AccountRoleCapsule } from "./components/index.ts";
 export { AppearanceCard, CreatorPlatformCard } from "./components/index.ts";
 export { DamageBonusFields, DuelRankBadge } from "./components/index.ts";

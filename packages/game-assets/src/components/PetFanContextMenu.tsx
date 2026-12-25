@@ -1,12 +1,7 @@
-/** @file 桌崽专属和风扇形右键菜单 PetFanContextMenu（含多开方案与形象切换二级扇面）。 */
+/** @file 桌崽专属和风扇形右键菜单 PetFanContextMenu（全员统一和风矢量标与式神小头像二级扇面）。 */
 import { useMemo } from "react";
-import {
-  FanMenu,
-  UiIcon,
-  type FanMenuItem,
-  type FanMenuSpread,
-} from "@zaiji/ui";
-import { GameNavIcon } from "../icons/GameNavIcon.tsx";
+import { FanMenu, type FanMenuItem, type FanMenuSpread } from "@zaiji/ui";
+import { PetCharacterAvatarIcon, PetMenuIcon } from "../icons/PetMenuIcon.tsx";
 
 /** 桌崽扇形菜单标准动作标识。 */
 export type PetFanActionId =
@@ -17,6 +12,8 @@ export interface PetFanCharacterOption {
   readonly id: string;
   readonly label: string;
   readonly active?: boolean;
+  /** 可选式神本地原版头像路径，缺失或加载失败时自动回退瓷白狐面图标。 */
+  readonly avatarSrc?: string;
 }
 
 /** 多开快捷方案简项。 */
@@ -61,14 +58,14 @@ export function PetFanContextMenu({
           label: c.label,
           role: "menuitemradio" as const,
           checked: Boolean(c.active),
-          icon: <GameNavIcon name="desktop-pet" size="sm" />,
+          icon: <PetCharacterAvatarIcon avatarSrc={c.avatarSrc} />,
           onSelect: () => onSelectCharacter?.(c.id),
         }))
       : [
           {
             id: "char-gallery",
             label: "前往图鉴下载",
-            icon: <GameNavIcon name="desktop-pet" size="sm" />,
+            icon: <PetMenuIcon name="gallery" />,
             onSelect: () => onSelectAction("gallery"),
           },
         ];
@@ -77,7 +74,7 @@ export function PetFanContextMenu({
       ? presets.slice(0, 6).map((p) => ({
           id: `preset-${p.id}`,
           label: p.label,
-          icon: <UiIcon name="window-grid" size="sm" />,
+          icon: <PetMenuIcon name="preset-start" />,
           onSelect: () => onSelectPreset?.(p.id),
         }))
       : undefined;
@@ -86,45 +83,45 @@ export function PetFanContextMenu({
       {
         id: "workbench",
         label: "打开工作台",
-        icon: <GameNavIcon name="workbench" size="sm" />,
+        icon: <PetMenuIcon name="workbench" />,
         onSelect: () => onSelectAction("workbench"),
       },
       {
         id: "fengmo",
         label: "逢魔密信",
-        icon: <GameNavIcon name="fengmo" size="sm" />,
+        icon: <PetMenuIcon name="fengmo" />,
         onSelect: () => onSelectAction("fengmo"),
       },
       {
         id: "multiLaunch",
         label: "一键多开",
-        icon: <GameNavIcon name="multi-launch" size="sm" />,
+        icon: <PetMenuIcon name="multi-launch" />,
         children: presetChildren,
         onSelect: () => onSelectAction("multiLaunch"),
       },
       {
         id: "switch",
         label: "切换形象",
-        icon: <UiIcon name="user-switch" size="sm" />,
+        icon: <PetMenuIcon name="switch" />,
         children: switchChildren,
       },
       {
         id: "gallery",
         label: "模型图鉴",
-        icon: <GameNavIcon name="desktop-pet" size="sm" />,
+        icon: <PetMenuIcon name="gallery" />,
         onSelect: () => onSelectAction("gallery"),
       },
       {
         id: "hide",
         label: "暂时收起",
-        icon: <UiIcon name="pointer-through" size="sm" />,
+        icon: <PetMenuIcon name="hide" />,
         onSelect: () => onSelectAction("hide"),
       },
       {
         id: "quit",
         label: "退出崽记",
         danger: true,
-        icon: <UiIcon name="close" size="sm" />,
+        icon: <PetMenuIcon name="quit" />,
         onSelect: () => onSelectAction("quit"),
       },
     ];
@@ -139,7 +136,7 @@ export function PetFanContextMenu({
       spread={spread}
       inline={inline}
       centerLabel={activeCharacterName}
-      centerIcon={<GameNavIcon name="desktop-pet" size="sm" />}
+      centerIcon={<PetMenuIcon name="switch" />}
       ariaLabel="桌崽扇形快捷菜单"
     />
   );

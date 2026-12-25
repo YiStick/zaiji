@@ -45,7 +45,7 @@ describe("@zaiji/game-assets 品级字形色与桌崽扇形菜单核验", () => 
     host.remove();
   });
 
-  it("PetFanContextMenu 完整覆盖空列表兜底、多开子扇面、形象切换与全部快捷动作", () => {
+  it("PetFanContextMenu 完整覆盖和风图标统一、式神小头像、空列表兜底、多开子扇面与快捷动作", () => {
     const actions: PetFanActionId[] = [];
     const onClose = vi.fn();
     const onChar = vi.fn();
@@ -75,6 +75,12 @@ describe("@zaiji/game-assets 品级字形色与桌崽扇形菜单核验", () => 
         />,
       );
     });
+    expect(host.querySelectorAll("button.z-fan-node svg.z-icon")).toHaveLength(
+      0,
+    );
+    expect(
+      host.querySelectorAll("button.z-fan-node svg[data-pet-icon]").length,
+    ).toBe(7);
     for (const label of [
       "打开工作台",
       "逢魔密信",
@@ -108,7 +114,12 @@ describe("@zaiji/game-assets 品级字形色与桌崽扇形菜单核验", () => 
           onClose={onClose}
           onSelectAction={(a) => actions.push(a)}
           characters={[
-            { id: "shiranui", label: "蝶步韶华", active: true },
+            {
+              id: "shiranui",
+              label: "蝶步韶华",
+              active: true,
+              avatarSrc: "/assets/shikigami/330.png",
+            },
             { id: "seimei", label: "少时之约" },
           ]}
           onSelectCharacter={onChar}
@@ -118,10 +129,16 @@ describe("@zaiji/game-assets 品级字形色与桌崽扇形菜单核验", () => 
       );
     });
     clickLabel("切换形象");
+    expect(
+      host.querySelector('[data-pet-avatar="true"] img')?.getAttribute("src"),
+    ).toBe("/assets/shikigami/330.png");
     clickLabel("少时之约");
     expect(onChar).toHaveBeenCalledWith("seimei");
 
     clickLabel("一键多开");
+    expect(
+      host.querySelector('svg[data-pet-icon="preset-start"]'),
+    ).not.toBeNull();
     clickLabel("双开魂土");
     expect(onPreset).toHaveBeenCalledWith("hun11");
 
