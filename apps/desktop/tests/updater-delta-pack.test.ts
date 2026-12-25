@@ -8,6 +8,7 @@ import { validateAppUpdaterConfigPayload } from '../src/shared/preferences/app-u
 import { decodeZaijiDelta, encodeZaijiDelta } from '../tools/updater/delta-codec';
 import { formatPubkeyFileContent, generateUpdaterKeypair } from '../tools/updater/keygen';
 import { packUpdateRelease } from '../tools/updater/pack-update';
+import { assertPrivateKeyMatchesPubkey } from '../tools/updater/pack-update-cli';
 
 const tempDirs: string[] = [];
 
@@ -107,6 +108,21 @@ describe('ZJDELTA1 差分编解码与发版签名打包工具', () => {
       Buffer.from(envelope.signature, 'base64'),
     );
     expect(sigOk).toBe(true);
+  });
+
+  it('assertPrivateKeyMatchesPubkey 拦截不匹配的私钥，防止签出旧客户端无法验签的清单', () => {
+    const root = createTempWorkspace();
+    const expectedPair = generateUpdaterKeypair();
+    const wrongPair = generateUpdaterKeypair();
+    const pubPath = join(root, 'updater.pub');
+    writeFileSync(pubPath, formatPubkeyFileContent(expectedPair.publicKeyBase64), 'utf8');
+
+    expect(assertPrivateKeyMatchesPubkey(expectedPair.privateKeyPem, pubPath)).toBe(
+      expectedPair.publicKeyBase64,
+    );
+    expect(() => assertPrivateKeyMatchesPubkey(wrongPair.privateKeyPem, pubPath)).toThrow(
+      /签名私钥与公钥文件不匹配/,
+    );
   });
 
   it('app-updater-schema 严格校验版本、布尔开关与 HTTPS 镜像前缀', () => {
