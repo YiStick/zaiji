@@ -1,5 +1,4 @@
-/** @file 验证右键菜单动作、已下载形象切换、图鉴跳转、键盘导航与失败后的原形象保留。 */
-import { UI_ICONS_CATALOG } from '@zaiji/ui';
+/** @file 验证右键菜单和风图标统一、式神小头像形象切换、图鉴跳转、键盘导航与失败后的原形象保留。 */
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useWorkbenchRequest } from '../../src/app/useWorkbenchRequest';
@@ -100,7 +99,7 @@ describe('崽记右键菜单', () => {
     expect(screen.queryByRole('menu')).toBeNull();
   });
 
-  it('主扇面圆心展示式神头像，形象与模型子扇面支持方向键钻取、Escape 与直达图鉴', async () => {
+  it('主扇面统一使用精修和风图标，形象子扇面展示式神小头像并支持破图回退与方向键钻取', async () => {
     const selectPage = vi.fn();
     render(
       <>
@@ -114,18 +113,25 @@ describe('崽记右键菜单', () => {
     expect(menu.style.transform).toContain('translate3d(');
     expect(document.activeElement).toBe(menu);
     expect(menu.querySelector('.z-fan-hub')?.getAttribute('data-has-avatar')).toBe('true');
-    const hidePaths = Array.from(
-      screen.getByRole('menuitem', { name: '暂时收起桌宠' }).querySelectorAll('svg path'),
-    ).map((node) => node.getAttribute('d'));
-    expect(hidePaths).toEqual(UI_ICONS_CATALOG['eye-off'].paths);
+    expect(menu.querySelectorAll('button.z-fan-node svg.z-icon')).toHaveLength(0);
+    expect(
+      Array.from(menu.querySelectorAll('button.z-fan-node svg[data-pet-icon]')).map((n) =>
+        n.getAttribute('data-pet-icon'),
+      ),
+    ).toEqual(['workbench', 'fengmo', 'switch', 'multi-launch', 'multi-front', 'hide', 'quit']);
 
     fireEvent.keyDown(menu, { key: 'ArrowRight' });
     fireEvent.keyDown(menu, { key: 'ArrowRight' });
     fireEvent.keyDown(menu, { key: 'Enter' });
 
-    await screen.findByRole('menuitemradio', { name: /不知火 · 蝶步韶华/, checked: true });
-    expect(screen.getByRole('menuitem', { name: '模型管理 / 图鉴' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('menuitem', { name: '模型管理 / 图鉴' }));
+    const shiranuiItem = await screen.findByRole('menuitemradio', {
+      name: /不知火 · 蝶步韶华/,
+      checked: true,
+    });
+    expect(shiranuiItem.querySelector('[data-pet-avatar="true"] img')).toBeTruthy();
+    const galleryItem = screen.getByRole('menuitem', { name: '模型管理 / 图鉴' });
+    expect(galleryItem.querySelector('svg[data-pet-icon="gallery"]')).toBeTruthy();
+    fireEvent.click(galleryItem);
     expect(selectPage).toHaveBeenCalledWith('desktop-pet');
   });
 

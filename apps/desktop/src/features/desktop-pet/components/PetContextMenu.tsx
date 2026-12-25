@@ -1,6 +1,6 @@
 /** @file 桌崽和风扇形右键菜单：接入 @zaiji/ui FanMenu，圆心展示当前式神本地头像并动态呈现多开与形象子扇面。 */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { GameNavIcon } from '@zaiji/game-assets';
+import { PetMenuIcon } from '@zaiji/game-assets';
 import { FanMenu } from '@zaiji/ui';
 import { AssetImage } from '../../../shared/components/AssetImage';
 import { syncAppearanceFromStorage } from '../../../shared/stores/appearance-store';
@@ -119,7 +119,7 @@ export function PetContextMenu({
       spread={items.length >= 5 ? 'ring' : 'fan'}
       radiusPx={128}
       centerLabel={activeHeroName}
-      centerIcon={<GameNavIcon name="desktop-pet" size="sm" />}
+      centerIcon={<PetMenuIcon name="switch" />}
       centerAvatar={avatarSrc ? <AssetImage src={avatarSrc} alt="" /> : undefined}
       ariaLabel="崽记右键菜单"
       onClose={onClose}
