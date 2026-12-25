@@ -14,10 +14,10 @@ import {
 import { paginationRange } from '../../../shared/pagination';
 import type { AccountSnapshot } from '../../../shared/types/account-types';
 import {
+  buildSortedAchievements,
   buildSortedBadges,
   filterHonorAchievements,
   filterHonorBadges,
-  HONOR_ACHIEVEMENT_IDS,
 } from '../model/honors-catalog';
 import { AchievementCard } from './AchievementCard';
 import { BadgeCard } from './BadgeCard';
@@ -65,7 +65,7 @@ export function HonorsPanel({ data, pageSize = 12, onPageSizeChange }: HonorsPan
   const normalizedQuery = query.trim().toLowerCase();
 
   const selectedAchievements = useMemo(
-    () => data.achievements?.filter((item) => HONOR_ACHIEVEMENT_IDS.has(item.id)),
+    () => buildSortedAchievements(data.achievements),
     [data.achievements],
   );
   const achievements = useMemo(

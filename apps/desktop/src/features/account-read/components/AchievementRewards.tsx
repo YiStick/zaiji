@@ -32,7 +32,9 @@ export function AchievementRewards({ rewards }: AchievementRewardsProps) {
           title={reward.name || `物品 ${reward.id}`}
         >
           {rewardIcons[reward.id] ? (
-            <AssetImage src={rewardIcons[reward.id]} alt="" loading="lazy" />
+            <span className="honor-reward-icon">
+              <AssetImage src={rewardIcons[reward.id]} alt="" loading="lazy" />
+            </span>
           ) : (
             <span className="honor-reward-missing">暂无图标</span>
           )}
