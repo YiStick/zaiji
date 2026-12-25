@@ -9,11 +9,19 @@
     color: var(--z-text-1);
   }
 
-  .soul-discard-page .rule-flow-card,
-  .soul-discard-page .discard-soul {
+  .soul-discard-page .rule-flow-card {
     background: var(--z-bg-recessed);
     border: 1px solid var(--z-border-subtle);
     border-radius: var(--z-radius-recessed);
+  }
+
+  /* 满级御魂外卡坚持净白主表面 + 柔和阴影，与内部 --z-bg-recessed 属性凹槽形成「外白内凹」层级。 */
+  .soul-discard-page .discard-soul {
+    background: var(--z-bg-surface);
+    border: var(--z-border-card);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+    padding: var(--z-space-4);
   }
 
   .soul-discard-page .rule-view-btn {

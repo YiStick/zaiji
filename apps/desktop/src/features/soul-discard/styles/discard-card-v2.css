@@ -1,19 +1,32 @@
-/* +15 满级整理 v2 御魂卡片外框、防断字头部、强化状态胶囊行与贴底流派依据栏。 */
+/* +15 满级整理 v2 御魂卡片：净白主表面 + 顶边细语义色条 + Soft 分级徽章 + 中性状态胶囊与清爽底栏。 */
 @layer features {
   .discard-soul {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--z-space-2);
+    gap: var(--z-space-3);
     padding: var(--z-space-4);
+    overflow: hidden;
   }
-  .discard-soul--strong {
-    border-color: color-mix(in srgb, var(--z-danger-fg) 42%, var(--z-border-default));
+  /* 仅用顶部 3px 细色条轻点分档语义，避免整张卡片与中下区块泛红喧宾夺主。 */
+  .discard-soul::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    pointer-events: none;
   }
-  .discard-soul--moderate {
-    border-color: color-mix(in srgb, var(--discard-amber) 45%, var(--z-border-default));
+  .discard-soul--strong::before {
+    background: color-mix(in srgb, var(--z-danger-fg) 72%, transparent);
   }
-  .discard-soul--redundancy {
-    border-color: color-mix(in srgb, var(--discard-mild) 45%, var(--z-border-default));
+  .discard-soul--moderate::before {
+    background: color-mix(in srgb, var(--discard-amber) 72%, transparent);
+  }
+  .discard-soul--redundancy::before {
+    background: color-mix(in srgb, var(--discard-mild) 72%, transparent);
+  }
+  .discard-soul--keep::before {
+    background: color-mix(in srgb, var(--z-success-fg) 72%, transparent);
   }
   .discard-card-head {
     display: flex;
@@ -49,32 +62,38 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+  /* 右上分级徽章采用柔和浅底 Soft Pill，三风格均满足高对比且不刺眼。 */
   .discard-severity-badge {
     display: inline-flex;
     align-items: center;
     margin-left: auto;
-    padding: 2px var(--z-space-2);
-    border-radius: 999px;
+    padding: 2px 9px;
+    border-radius: var(--z-radius-pill);
+    border: 1px solid transparent;
     font-size: var(--z-type-meta);
-    font-weight: 700;
+    font-weight: 600;
+    line-height: 1.35;
     white-space: nowrap;
     flex-shrink: 0;
   }
   .discard-severity-badge--strong {
-    background: var(--z-danger-fg);
-    color: var(--z-text-on-brand);
+    background: var(--z-danger-bg);
+    border-color: var(--z-danger-bd);
+    color: var(--z-danger-fg);
   }
   .discard-severity-badge--moderate {
-    background: var(--discard-amber);
-    color: var(--z-text-on-brand);
+    background: var(--z-warning-bg);
+    border-color: var(--z-warning-bd);
+    color: var(--z-warning-fg);
   }
   .discard-severity-badge--redundancy {
-    background: var(--discard-mild);
-    color: var(--z-text-on-brand);
+    background: var(--z-info-bg);
+    border-color: var(--z-info-bd);
+    color: var(--z-info-fg);
   }
   .discard-severity-badge--keep {
-    border: 1px solid var(--z-success-fg);
-    background: color-mix(in srgb, var(--z-success-fg) 12%, var(--z-bg-surface));
+    background: var(--z-success-bg);
+    border-color: var(--z-success-bd);
     color: var(--z-success-fg);
   }
   .discard-status-row {
@@ -83,85 +102,78 @@
     align-items: center;
     gap: 6px;
   }
+  /* 强化腿数与游戏状态回归中性冷岩微胶囊，避免与右上分级徽章重复染红。 */
   .discard-metric-pill {
     display: inline-flex;
     align-items: center;
     padding: 2px 9px;
-    border-radius: 999px;
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-pill);
+    background: var(--z-bg-recessed);
+    color: var(--z-text-1);
     font-size: var(--z-type-meta);
-    font-weight: 700;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-  }
-  .discard-metric-pill--strong {
-    background: color-mix(in srgb, var(--z-danger-fg) 12%, var(--z-bg-surface));
-    color: var(--z-danger-fg);
-  }
-  .discard-metric-pill--moderate {
-    background: color-mix(in srgb, var(--discard-amber) 14%, var(--z-bg-surface));
-    color: var(--discard-amber);
-  }
-  .discard-metric-pill--redundancy {
-    background: color-mix(in srgb, var(--discard-mild) 12%, var(--z-bg-surface));
-    color: var(--discard-mild);
-  }
-  .discard-metric-pill--keep {
-    background: color-mix(in srgb, var(--z-success-fg) 12%, var(--z-bg-surface));
-    color: var(--z-success-fg);
   }
   .discard-state-tag {
     display: inline-flex;
     align-items: center;
-    padding: 1px 7px;
-    border: 1px solid var(--z-border-default);
-    border-radius: 6px;
+    padding: 2px 8px;
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-pill);
     background: var(--z-bg-surface);
     color: var(--z-text-2);
     font-size: var(--z-type-meta);
     white-space: nowrap;
   }
+  /* 底部流派依据采用清爽细分隔线与中性文字层级，彻底去除大面积红底。 */
   .discard-card-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--z-space-2);
+    gap: var(--z-space-3);
     margin-top: auto;
-    padding: var(--z-space-2) var(--z-space-3);
-    border-radius: var(--z-radius-ctrl);
+    padding: var(--z-space-2) 0 0;
+    border-top: 1px solid var(--z-border-subtle);
+    color: var(--z-text-2);
     font-size: var(--z-type-meta);
     line-height: var(--leading-meta);
-  }
-  .discard-card-footer--strong {
-    background: color-mix(in srgb, var(--z-danger-fg) 10%, var(--z-bg-surface));
-    color: var(--z-danger-fg);
-  }
-  .discard-card-footer--moderate {
-    background: color-mix(in srgb, var(--discard-amber) 12%, var(--z-bg-surface));
-    color: var(--discard-amber);
-  }
-  .discard-card-footer--redundancy {
-    background: color-mix(in srgb, var(--discard-mild) 11%, var(--z-bg-surface));
-    color: var(--discard-mild);
-  }
-  .discard-card-footer--keep {
-    background: color-mix(in srgb, var(--z-success-fg) 10%, var(--z-bg-surface));
-    color: var(--z-success-fg);
   }
   .discard-card-reason {
     min-width: 0;
   }
+  .discard-card-flow {
+    color: var(--z-text-1);
+    font-weight: 600;
+  }
+  /* 手动保留为正向保护操作，使用清爽中性二次按钮并在悬停给主题蓝正向反馈。 */
   .discard-keep-btn {
     min-height: 28px;
-    padding: 2px var(--z-space-2);
-    border: 1px solid currentColor;
-    border-radius: 6px;
+    padding: 2px 10px;
+    border: 1px solid var(--z-border-default);
+    border-radius: var(--z-radius-ctrl);
     background: var(--z-bg-surface);
-    color: inherit;
+    color: var(--z-text-1);
     font-size: var(--z-type-meta);
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
     flex-shrink: 0;
+    transition:
+      border-color var(--z-dur-fast) var(--z-ease-standard),
+      background var(--z-dur-fast) var(--z-ease-standard),
+      color var(--z-dur-fast) var(--z-ease-standard);
+  }
+  .discard-keep-btn:hover {
+    border-color: var(--z-brand-primary);
+    background: var(--z-brand-soft-bg);
+    color: var(--z-brand-primary);
+  }
+  .discard-keep-btn.is-kept {
+    border-color: var(--z-success-bd);
+    background: var(--z-success-bg);
+    color: var(--z-success-fg);
   }
   .discard-keep-btn:focus-visible {
     outline: 2px solid var(--z-brand-primary);

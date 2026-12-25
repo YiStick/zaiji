@@ -55,25 +55,27 @@ function resolveInitialLegsText(initialLegs: number | null): string {
   return '腿数未知';
 }
 
-/** 格式化单条副属性的有效/歪强化标签。 */
+/** 格式化单条副属性的有效/歪强化徽标文案（去掉方括号，配合紧凑微标签样式展示）。 */
 function formatSubstatTag(item: RuleEvaluationRow['substats'][number]): string {
   if (item.isEffective) {
-    return item.upgradeCount > 0 ? `[有效 +${item.upgradeCount}次]` : '[初始有效]';
+    return item.upgradeCount > 0 ? `有效 +${item.upgradeCount}次` : '初始有效';
   }
-  return item.upgradeCount > 0 ? `[歪 +${item.upgradeCount}次]` : '[歪]';
+  return item.upgradeCount > 0 ? `歪 +${item.upgradeCount}次` : '歪';
 }
 
-/** 生成卡片底部可追溯流派与代表式神前缀。@param row 评估结果。@returns 中文流派前缀。 */
-function formatMatchedLine(row: RuleEvaluationRow): string {
+/** 拆分卡片底部流派前缀与判定原因，方便层次化着色展示。@param row 评估结果。@returns 流派前缀与原因明细。 */
+function splitMatchedLine(row: RuleEvaluationRow): { heading: string; reason: string } {
   const flowName = row.bestArchetype
     ? `${row.bestArchetype} ${row.bestArchetypeName ?? row.bestGroupName ?? ''}`.trim()
     : (row.bestGroupName ?? '无匹配流派');
   const heroPart = row.bestHeroes.length > 0 ? `（${row.bestHeroes.slice(0, 2).join(' / ')}）` : '';
-  const reason = row.failReason ?? row.protectionReason ?? '已达保留线';
-  return `${flowName}${heroPart} · ${reason}`;
+  return {
+    heading: `${flowName}${heroPart}`,
+    reason: row.failReason ?? row.protectionReason ?? '已达保留线',
+  };
 }
 
-/** DiscardSoulCard 的输入与稳定操作回调契约（按 `uid` 回调以便父级复用稳定引用）。 */
+/** DiscardSoulCard 组件的评估行、勾选与保留回调契约。 */
 export interface DiscardSoulCardProps {
   readonly row: RuleEvaluationRow;
   readonly selected: boolean;
@@ -104,6 +106,7 @@ export const DiscardSoulCard = memo(function DiscardSoulCard({
   const tone = resolveCardTone(row, kept);
   const badgeText = resolveCardBadge(row, kept, tone);
   const legsText = resolveInitialLegsText(row.initialLegs);
+  const matchedLine = splitMatchedLine(row);
 
   return (
     <article className={`discard-panel discard-soul discard-soul--${tone}`} aria-label={label}>
@@ -176,12 +179,15 @@ export const DiscardSoulCard = memo(function DiscardSoulCard({
       </section>
 
       <footer className={`discard-card-footer discard-card-footer--${tone}`}>
-        <span className="discard-card-reason">{formatMatchedLine(row)}</span>
+        <span className="discard-card-reason">
+          <strong className="discard-card-flow">{matchedLine.heading}</strong> ·{' '}
+          {matchedLine.reason}
+        </span>
         {row.status === 'candidate' && (
           <Button
             size="xs"
             variant="secondary"
-            className="discard-keep-btn"
+            className={`discard-keep-btn ${kept ? 'is-kept' : ''}`.trim()}
             onClick={() => onKeep(row.uid)}
           >
             {kept ? '取消保留' : '手动保留'}

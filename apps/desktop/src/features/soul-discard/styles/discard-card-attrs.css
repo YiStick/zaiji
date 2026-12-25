@@ -1,13 +1,13 @@
-/* +15 满级整理卡片统一属性面板：主属性置顶、首领固有属性暖金高亮行、副属性对齐列表与复核固有标签。 */
+/* +15 满级整理卡片统一属性凹槽：冷岩内凹背景、清透浅香槟金固有行与克制科技风副属性微标。 */
 @layer features {
   .discard-attrs-panel {
     display: flex;
     flex-direction: column;
     gap: 5px;
-    padding: 8px;
-    border: 1px solid color-mix(in srgb, var(--z-border-default) 55%, transparent);
-    border-radius: 10px;
-    background: color-mix(in srgb, var(--z-bg-recessed) 48%, var(--z-bg-surface));
+    padding: 10px;
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-recessed);
+    background: var(--z-bg-recessed);
   }
   .discard-main-row,
   .discard-innate-row {
@@ -33,23 +33,15 @@
   .discard-innate-val {
     text-align: right;
   }
+  /* 首领固有属性行采用清透浅香槟金底与细腻描边，取代发浑的重棕黄渐变。 */
   .discard-innate-row {
     padding: 4px 7px;
-    border: 1px solid
-      var(--discard-innate-border, color-mix(in srgb, var(--z-warning-fg) 48%, transparent));
-    border-left: 3px solid var(--discard-innate-badge, var(--z-warning-bd));
-    border-radius: 7px;
-    background: var(
-      --discard-innate-bg,
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--z-warning-fg) 24%, transparent),
-        color-mix(in srgb, var(--z-warning-fg) 8%, transparent)
-      )
-    );
+    border: 1px solid var(--discard-innate-border, var(--z-warning-bd));
+    border-radius: var(--z-radius-ctrl);
+    background: var(--discard-innate-bg, var(--z-warning-bg));
     color: var(--discard-innate-ink, var(--z-warning-fg));
     font-size: var(--z-type-help);
-    font-weight: 700;
+    font-weight: 600;
   }
   .discard-attr-kind {
     display: inline-flex;
@@ -63,12 +55,13 @@
     white-space: nowrap;
   }
   .discard-attr-kind--main {
-    background: color-mix(in srgb, var(--z-text-1) 12%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-text-1) 10%, var(--z-bg-surface));
     color: var(--z-text-1);
   }
   .discard-attr-kind--innate {
-    background: var(--discard-innate-badge, var(--z-warning-fg));
-    color: var(--z-text-on-brand);
+    border: 1px solid var(--discard-innate-border, var(--z-warning-bd));
+    background: color-mix(in srgb, var(--z-warning-fg) 12%, var(--z-warning-bg));
+    color: var(--discard-innate-ink, var(--z-warning-fg));
   }
   .discard-substat-list {
     display: flex;
@@ -76,7 +69,7 @@
     gap: 3px;
     margin: 2px 0 0;
     padding: 6px 0 0;
-    border-top: 1px dashed color-mix(in srgb, var(--z-border-default) 60%, transparent);
+    border-top: 1px dashed var(--z-border-default);
     list-style: none;
   }
   .discard-substat-row {
@@ -84,17 +77,35 @@
     grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
     gap: var(--z-space-2);
-    padding: 3px 6px;
+    padding: 3px 6px 3px 8px;
     border-radius: 6px;
     font-size: var(--z-type-help);
     font-variant-numeric: tabular-nums;
   }
+  /* 克制科技风：有效副属性以极淡微光底与左 2px 指示线承托，深黑属性名配主题蓝数值与柔和微标签。 */
   .discard-substat-row--effective {
-    background: color-mix(in srgb, var(--z-brand-primary) 10%, var(--z-bg-surface));
+    background: color-mix(in srgb, var(--z-brand-primary) 5%, var(--z-bg-surface));
+    box-shadow: inset 2px 0 0 var(--z-brand-primary);
+  }
+  .discard-substat-row--effective .discard-substat-name {
+    color: var(--z-text-1);
+    font-weight: 600;
+  }
+  .discard-substat-row--effective .discard-substat-val {
+    color: var(--z-brand-primary);
+    font-weight: 700;
+  }
+  .discard-substat-row--effective .discard-substat-tag {
+    border: 1px solid var(--z-brand-soft-border);
+    background: var(--z-brand-soft-bg);
     color: var(--z-brand-primary);
     font-weight: 600;
   }
   .discard-substat-row--wasted {
+    color: var(--z-text-2);
+  }
+  .discard-substat-row--wasted .discard-substat-tag {
+    background: color-mix(in srgb, var(--z-text-2) 8%, transparent);
     color: var(--z-text-2);
   }
   .discard-substat-val,
@@ -103,27 +114,24 @@
     text-align: right;
   }
   .discard-substat-tag {
-    font-size: var(--z-type-meta);
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: var(--z-type-badge);
+    line-height: 1.35;
   }
   .discard-batch-innate {
     display: inline-flex;
     align-items: center;
     margin-left: 6px;
-    padding: 0 6px;
-    border: 1px solid
-      var(--discard-innate-border, color-mix(in srgb, var(--z-warning-fg) 48%, transparent));
+    padding: 1px 6px;
+    border: 1px solid var(--discard-innate-border, var(--z-warning-bd));
     border-radius: 4px;
-    background: var(
-      --discard-innate-bg,
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--z-warning-fg) 24%, transparent),
-        color-mix(in srgb, var(--z-warning-fg) 8%, transparent)
-      )
-    );
+    background: var(--discard-innate-bg, var(--z-warning-bg));
     color: var(--discard-innate-ink, var(--z-warning-fg));
     font-size: var(--z-type-meta);
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
   }
 }
