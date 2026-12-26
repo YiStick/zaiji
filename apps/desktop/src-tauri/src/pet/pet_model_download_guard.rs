@@ -21,6 +21,7 @@ use std::{
 // 单个活跃下载的取消令牌与即时唤醒器（纯 std，无外部运行时依赖）。
 struct CancelToken {
     flag: AtomicBool,
+    committing: AtomicBool,
     waker: Mutex<Option<Waker>>,
 }
 
@@ -53,6 +54,16 @@ impl DownloadGuard {
     /// 检查用户是否已请求取消当前模型下载。
     pub(crate) fn is_cancelled(&self) -> bool {
         self.token.flag.load(Ordering::Acquire)
+    }
+
+    /// 原子进入最终不可中断的模型切换阶段：若此前已取消则立即返回错误，进入后 `cancel()` 将诚实返回 `Ok(false)`。
+    pub(crate) fn try_enter_commit(&self) -> Result<(), String> {
+        let _reg = self.registry.lock().map_err(|error| error.to_string())?;
+        if self.is_cancelled() {
+            return Err("已取消下载。".into());
+        }
+        self.token.committing.store(true, Ordering::Release);
+        Ok(())
     }
 
     /// 竞争执行网络异步操作与取消信号，卡顿时可被 `cancel()` 立即唤醒中断。
@@ -110,6 +121,7 @@ impl PetDownloadState {
         }
         let token = Arc::new(CancelToken {
             flag: AtomicBool::new(false),
+            committing: AtomicBool::new(false),
             waker: Mutex::new(None),
         });
         reg.active.insert(model_id.to_owned(), Arc::clone(&token));
@@ -135,10 +147,13 @@ impl PetDownloadState {
         })
     }
 
-    /// 触发指定模型的取消标记并唤醒挂起中的网络流；若未在下载则返回 Ok(false)。
+    /// 触发指定模型的取消标记并唤醒挂起中的网络流；若未在下载或已进入原子提交阶段则诚实返回 `Ok(false)`。
     pub(crate) fn cancel(&self, model_id: &str) -> Result<bool, String> {
         let reg = self.registry.lock().map_err(|error| error.to_string())?;
         if let Some(token) = reg.active.get(model_id) {
+            if token.committing.load(Ordering::Acquire) {
+                return Ok(false);
+            }
             token.flag.store(true, Ordering::Release);
             if let Ok(mut slot) = token.waker.lock()
                 && let Some(waker) = slot.take()

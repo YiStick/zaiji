@@ -1,7 +1,10 @@
 // 提供受限只读协议 petmodel://，仅映射 app_data_dir()/pet-models/<model_id>/<rel_path>。
 use crate::{
     pet_character::validate_model_id,
-    protocol_utils::{allowed_origin, build_response, check_read_method, is_symlink_or_reparse},
+    protocol_utils::{
+        allowed_origin, build_response, canonicalize_safe_protocol_root, check_read_method,
+        is_symlink_or_reparse, read_bounded_protocol_file,
+    },
 };
 use std::{
     fs,
@@ -16,6 +19,20 @@ use tauri::{
 pub(crate) const ALLOWED_EXTENSIONS: [&str; 9] = [
     "glb", "gltf", "json", "png", "webp", "jpg", "jpeg", "bin", "tsv",
 ];
+pub(crate) const MAX_PET_TEXT_ASSET_BYTES: u64 = 4 * 1024 * 1024;
+pub(crate) const MAX_PET_BINARY_ASSET_BYTES: u64 = 128 * 1024 * 1024;
+
+/// 按文件扩展名返回单文件协议读取字节上限（文本描述 4 MiB，二进制网格与贴图 128 MiB）。
+pub(crate) fn max_bytes_for_model_asset(path: &Path) -> u64 {
+    let ext = path
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(str::to_ascii_lowercase);
+    match ext.as_deref() {
+        Some("json" | "tsv" | "gltf") => MAX_PET_TEXT_ASSET_BYTES,
+        _ => MAX_PET_BINARY_ASSET_BYTES,
+    }
+}
 
 /// 按扩展名返回标准 MIME 类型；不在白名单内的扩展名返回 None 予以拒绝。
 pub(crate) fn content_type_for(path: &Path) -> Option<&'static str> {
@@ -67,8 +84,7 @@ pub(crate) fn resolve_model_file(base_dir: &Path, uri_path: &str) -> Result<Path
     if content_type_for(&relative).is_none() {
         return Err("不允许读取该扩展名的模型文件。".into());
     }
-    let canonical_base =
-        fs::canonicalize(base_dir).map_err(|_| "模型存储根目录不存在。".to_string())?;
+    let canonical_base = canonicalize_safe_protocol_root(base_dir, "模型存储根目录不存在。")?;
     let model_root = base_dir.join(model_id);
     let root_meta =
         fs::symlink_metadata(&model_root).map_err(|_| "模型目录不存在。".to_string())?;
@@ -138,17 +154,27 @@ pub(crate) fn handle<R: tauri::Runtime>(
             }
         };
         let mime = content_type_for(&resolved).unwrap_or("application/octet-stream");
+        let max_bytes = max_bytes_for_model_asset(&resolved);
         if head_only {
-            responder.respond(build_response(
-                StatusCode::OK,
-                &origin,
-                mime,
-                "no-cache",
-                Vec::new(),
-            ));
+            match fs::symlink_metadata(&resolved) {
+                Ok(m) if m.len() > max_bytes => responder.respond(build_response(
+                    StatusCode::PAYLOAD_TOO_LARGE,
+                    &origin,
+                    "text/plain; charset=utf-8",
+                    "no-cache",
+                    b"payload too large".to_vec(),
+                )),
+                _ => responder.respond(build_response(
+                    StatusCode::OK,
+                    &origin,
+                    mime,
+                    "no-cache",
+                    Vec::new(),
+                )),
+            }
             return;
         }
-        match fs::read(&resolved) {
+        match read_bounded_protocol_file(&resolved, max_bytes) {
             Ok(bytes) => responder.respond(build_response(
                 StatusCode::OK,
                 &origin,
@@ -156,12 +182,12 @@ pub(crate) fn handle<R: tauri::Runtime>(
                 "no-cache",
                 bytes,
             )),
-            Err(_) => responder.respond(build_response(
-                StatusCode::NOT_FOUND,
+            Err(status) => responder.respond(build_response(
+                status,
                 &origin,
                 "text/plain; charset=utf-8",
                 "no-cache",
-                b"read failed".to_vec(),
+                b"read rejected".to_vec(),
             )),
         }
     });

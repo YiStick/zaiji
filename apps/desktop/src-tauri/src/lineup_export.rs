@@ -148,7 +148,9 @@ pub(crate) fn reveal_exported_file(app: AppHandle, path: String) -> Result<(), S
     let (current_dir, default_dir, _) = resolve_current_export_dir(&app)?;
     let allowed = vec![current_dir, default_dir];
     let verified = validate_reveal_png_path(&PathBuf::from(path.trim()), &allowed)?;
-    Command::new("explorer.exe")
+    let (win_dir, explorer) = crate::win_security::resolve_verified_explorer_exe()?;
+    Command::new(explorer)
+        .current_dir(win_dir)
         .raw_arg(format!("/select,\"{verified}\""))
         .spawn()
         .map_err(|error| format!("无法打开文件所在位置：{error}"))?;

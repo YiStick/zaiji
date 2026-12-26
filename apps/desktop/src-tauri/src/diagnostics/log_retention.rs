@@ -1,11 +1,16 @@
 //! 日志日期键提取、单文件 5MB 轮转与 7 天 / 50MB 容量裁剪辅助。
 
-use std::fs;
+use super::dest_guard::ensure_safe_append_target;
+use super::log_writer::ClientLogRecord;
+use crate::protocol_utils::is_forbidden_file_reparse;
+use std::fs::{self, OpenOptions};
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 /// 单个 JSONL 日志文件体积上限（5 MB）。
 const MAX_SINGLE_LOG_BYTES: u64 = 5 * 1024 * 1024;
+const MAX_ERROR_LOG_BYTES: u64 = 10 * 1024 * 1024;
 /// 日志目录总体积预算上限（50 MB）。
 const MAX_TOTAL_LOG_BYTES: u64 = 50 * 1024 * 1024;
 /// 日志文件最长保留天数（7 天）。
@@ -136,4 +141,55 @@ pub(crate) fn maybe_prune_expired_logs(logs_dir: &Path) {
     {
         prune_expired_logs(logs_dir, now);
     }
+}
+
+/// 将 ERROR 级别记录连同前情轨迹立即同步刷入独立 `error-YYYY-MM-DD.log`（超 10 MiB 轮转并防联接穿透）。
+pub(crate) fn write_error_sync_file(
+    logs_dir: &Path,
+    date_key: &str,
+    entry: &ClientLogRecord,
+) -> Result<(), String> {
+    let err_path = logs_dir.join(format!("error-{date_key}.log"));
+    ensure_safe_append_target(&err_path)?;
+    if fs::metadata(&err_path).is_ok_and(|m| m.len() >= MAX_ERROR_LOG_BYTES) {
+        let rotated = logs_dir.join(format!("error-{date_key}.1.log"));
+        if fs::symlink_metadata(&rotated)
+            .is_ok_and(|m| m.is_file() && !is_forbidden_file_reparse(&rotated, &m))
+        {
+            let _ = fs::remove_file(&rotated);
+        }
+        let _ = fs::rename(&err_path, &rotated);
+    }
+    ensure_safe_append_target(&err_path)?;
+    let mut file = OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&err_path)
+        .map_err(|err| format!("打开错误日志文件失败：{err}"))?;
+    let code = entry.code.as_deref().unwrap_or("UNSPECIFIED");
+    writeln!(
+        file,
+        "[{}] [ERROR] [{}] ({code}) {}",
+        entry.timestamp, entry.category, entry.message
+    )
+    .map_err(|err| format!("写入错误日志正文失败：{err}"))?;
+    if let Some(ctx) = &entry.context {
+        writeln!(file, "  context: {ctx}").map_err(|err| format!("写入错误上下文失败：{err}"))?;
+    }
+    if let Some(crumbs) = &entry.breadcrumbs
+        && !crumbs.is_empty()
+    {
+        writeln!(file, "  breadcrumbs ({}):", crumbs.len())
+            .map_err(|err| format!("写入前情轨迹头失败：{err}"))?;
+        for c in crumbs.iter().take(30) {
+            writeln!(
+                file,
+                "    - [{}] [{}::{}] {}",
+                c.timestamp, c.category, c.level, c.message
+            )
+            .map_err(|err| format!("写入前情轨迹项失败：{err}"))?;
+        }
+    }
+    file.sync_data()
+        .map_err(|err| format!("同步刷新错误日志磁盘缓冲失败：{err}"))
 }

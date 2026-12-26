@@ -150,7 +150,7 @@ describe('顶栏多开方案弹框与预览交互修复', () => {
 
       fireEvent.click(screen.getByRole('radio', { name: '错落排列' }));
       expect((screen.getByLabelText('显示游戏实际位置') as HTMLInputElement).checked).toBe(false);
-      expect(stage.querySelectorAll('[data-actual-window]')).toHaveLength(1);
+      await waitFor(() => expect(stage.querySelectorAll('[data-actual-window]')).toHaveLength(1));
 
       const workArea = stage.querySelector('[data-monitor-work-area="true"]')!;
       vi.spyOn(workArea, 'getBoundingClientRect').mockReturnValue({

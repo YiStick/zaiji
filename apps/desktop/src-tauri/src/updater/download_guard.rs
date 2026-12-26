@@ -25,6 +25,7 @@ pub(crate) struct UpdateProgress {
 
 struct CancelToken {
     flag: AtomicBool,
+    committing: AtomicBool,
     waker: Mutex<Option<Waker>>,
 }
 
@@ -43,6 +44,29 @@ pub(crate) struct UpdateGuard {
 impl UpdateGuard {
     pub(crate) fn is_cancelled(&self) -> bool {
         self.token.flag.load(Ordering::Acquire)
+    }
+
+    /// 检查用户是否已请求取消；若已取消则立即返回统一错误消息。
+    pub(crate) fn ensure_not_cancelled(&self) -> Result<(), String> {
+        if self.is_cancelled() {
+            return Err("已取消更新下载。".into());
+        }
+        Ok(())
+    }
+
+    /// 原子进入最终不可中断的落盘/拉起阶段：若此前已取消则中止，进入后 `cancel()` 将诚实返回 `Ok(false)`。
+    pub(crate) fn try_enter_commit(&self) -> Result<(), String> {
+        let _guard = self.active.lock().map_err(|e| e.to_string())?;
+        if self.is_cancelled() {
+            return Err("已取消更新下载。".into());
+        }
+        self.token.committing.store(true, Ordering::Release);
+        Ok(())
+    }
+
+    /// 在增量回退整包下载前重置不可中断标记，恢复整包下载阶段的取消能力。
+    pub(crate) fn reset_commit_phase(&self) {
+        self.token.committing.store(false, Ordering::Release);
     }
 
     pub(crate) async fn race_cancel<F, T, E>(&self, fut: F, err_prefix: &str) -> Result<T, String>
@@ -88,6 +112,7 @@ impl UpdaterState {
         }
         let token = Arc::new(CancelToken {
             flag: AtomicBool::new(false),
+            committing: AtomicBool::new(false),
             waker: Mutex::new(None),
         });
         *slot = Some(Arc::clone(&token));
@@ -97,10 +122,13 @@ impl UpdaterState {
         })
     }
 
-    /// 触发活跃更新任务取消并立即唤醒挂起中的下载流。
+    /// 触发活跃更新任务取消并立即唤醒挂起中的下载流；若已进入最终原子提交阶段则诚实返回 `Ok(false)`。
     pub(crate) fn cancel(&self) -> Result<bool, String> {
         let slot = self.active.lock().map_err(|e| e.to_string())?;
         if let Some(token) = slot.as_ref() {
+            if token.committing.load(Ordering::Acquire) {
+                return Ok(false);
+            }
             token.flag.store(true, Ordering::Release);
             if let Ok(mut waker_slot) = token.waker.lock()
                 && let Some(waker) = waker_slot.take()

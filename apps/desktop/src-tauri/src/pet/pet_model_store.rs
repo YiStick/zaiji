@@ -6,6 +6,7 @@ use crate::{
         validate_model_id,
     },
     pet_model_download_guard::PetDownloadState,
+    protocol_utils::is_symlink_or_reparse,
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -73,10 +74,16 @@ pub(crate) fn read_installed_in(root: &Path) -> Result<Vec<InstalledPetModel>, S
             continue;
         }
         let dir = entry.path();
-        if !dir.is_dir() {
+        if !fs::symlink_metadata(&dir).is_ok_and(|m| m.is_dir() && !is_symlink_or_reparse(&m)) {
             continue;
         }
-        let Ok(bytes) = fs::read(dir.join(META_FILE_NAME)) else {
+        let meta_path = dir.join(META_FILE_NAME);
+        if !fs::symlink_metadata(&meta_path)
+            .is_ok_and(|m| m.is_file() && !is_symlink_or_reparse(&m))
+        {
+            continue;
+        }
+        let Ok(bytes) = fs::read(&meta_path) else {
             continue;
         };
         let Ok(mut meta) = serde_json::from_slice::<InstalledPetModel>(&bytes) else {
@@ -175,23 +182,26 @@ pub(crate) fn remove_model_with_pref_in(
     }
 }
 
-/// 删除指定已安装模型；若正处于活跃角色则自动切换其他已安装式神或关闭桌宠。
+/// 异步删除指定已安装模型（在 Tokio 线程等待 `PetControl` 避免阻塞主 UI 线程）；若正处于活跃角色则自动回退或关闭桌宠。
 #[tauri::command]
-pub(crate) fn remove_pet_model(
+pub(crate) async fn remove_pet_model(
     app: AppHandle,
     control: State<'_, PetControl>,
     downloads: State<'_, PetDownloadState>,
     model_id: String,
 ) -> Result<(), String> {
-    let id = model_id.trim();
-    validate_model_id(id)?;
-    if downloads.is_active(id)? {
+    let id = model_id.trim().to_owned();
+    validate_model_id(&id)?;
+    if downloads.is_active(&id)? {
         return Err("该式神模型正在下载中，请先取消下载后再删除。".into());
     }
-    let _guard = control.0.lock().map_err(|error| error.to_string())?;
-    let root = models_root(&app)?;
-    let pref = preference_path(&app)?;
-    match remove_model_with_pref_in(&root, &pref, id)? {
+    let _guard = control.0.lock().await;
+    let (root, pref) = (models_root(&app)?, preference_path(&app)?);
+    let action =
+        tauri::async_runtime::spawn_blocking(move || remove_model_with_pref_in(&root, &pref, &id))
+            .await
+            .map_err(|error| format!("删除桌崽模型任务中止：{error}"))??;
+    match action {
         PostRemoveAction::KeepCurrent => {}
         PostRemoveAction::SwitchTo(next_id) => apply_character_locked(&app, &next_id)?,
         PostRemoveAction::ClearAndDisable => {

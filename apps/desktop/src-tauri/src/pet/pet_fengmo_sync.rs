@@ -1,8 +1,6 @@
-// 逢魔查题浮窗的显示器工作区查询、程序定位与桌崽实时跟随事件联动。
+// 逢魔查题浮窗的显示器工作区查询、无锁程序定位与桌崽实时跟随事件联动。
 use crate::{
-    pet_fengmo_follow::{
-        AreaRect, DOCK_GAP, FengmoFollowState, follow_position, popup_physical_size,
-    },
+    pet_fengmo_follow::{AreaRect, DOCK_GAP, follow_position, popup_physical_size},
     pet_fengmo_window::{FengmoPopupControl, PET_FENGMO_LABEL},
 };
 use tauri::{AppHandle, Manager, PhysicalPosition, Position, WebviewWindow};
@@ -45,44 +43,51 @@ pub(crate) fn pet_rect(app: &AppHandle) -> Option<AreaRect> {
     })
 }
 
-/// 由程序设置浮窗物理位置，并先行记录坐标以过滤自身引发的 `Moved` 回声。
-pub(crate) fn move_popup_programmatically(
+/// 先在叶子内存锁内登记预期坐标再在锁外设置窗口物理位置，过滤自身引发的 `Moved` 回声且零跨线程死锁。
+pub(crate) fn move_popup_unlocked(
+    control: &FengmoPopupControl,
     window: &WebviewWindow,
-    state: &mut FengmoFollowState,
     pos: (i32, i32),
 ) -> Result<(), String> {
-    state.last_programmatic_pos = Some(pos);
+    if let Ok(mut state) = control.state.lock() {
+        state.last_programmatic_pos = Some(pos);
+    }
     window
         .set_position(Position::Physical(PhysicalPosition::new(pos.0, pos.1)))
         .map_err(|error| format!("无法定位逢魔查题窗：{error}"))
 }
 
-/// 按当前跟随状态与展开高度计算浮窗目标坐标。
-pub(crate) fn compute_target_position(
+/// 按已快照的展开高度与手调偏移在锁外计算浮窗目标坐标。
+pub(crate) fn compute_target_for_snapshot(
     app: &AppHandle,
-    state: &FengmoFollowState,
+    popup_height: f64,
+    custom_offset: Option<(i32, i32)>,
 ) -> Result<Option<(i32, i32)>, String> {
     let pet_win = app.get_webview_window(crate::desktop_pet::PET_LABEL);
     let Some((work, scale)) = monitor_work_and_scale(app, pet_win.as_ref())? else {
         return Ok(None);
     };
-    let popup = popup_physical_size(state.popup_height(), scale);
+    let popup = popup_physical_size(popup_height, scale);
     let gap = (DOCK_GAP * scale).round() as i32;
     Ok(Some(follow_position(
         work,
         pet_rect(app),
         popup,
         gap,
-        state.custom_offset,
+        custom_offset,
     )))
 }
 
-/// 在已持有状态锁的情况下，将可见且开启跟随的逢魔浮窗同步到桌崽旁。
-pub(crate) fn apply_follow_locked(
+/// 在不持内存锁的前提下，将可见且开启跟随的逢魔浮窗同步到桌崽旁。
+pub(crate) fn apply_follow_unlocked(
     app: &AppHandle,
-    state: &mut FengmoFollowState,
+    control: &FengmoPopupControl,
 ) -> Result<(), String> {
-    if !state.follow_pet {
+    let (follow_pet, popup_height, custom_offset) = {
+        let state = control.state.lock().map_err(|error| error.to_string())?;
+        (state.follow_pet, state.popup_height(), state.custom_offset)
+    };
+    if !follow_pet {
         return Ok(());
     }
     let Some(popup) = app.get_webview_window(PET_FENGMO_LABEL) else {
@@ -91,25 +96,23 @@ pub(crate) fn apply_follow_locked(
     if !popup.is_visible().unwrap_or(false) {
         return Ok(());
     }
-    if let Some(target) = compute_target_position(app, state)? {
-        move_popup_programmatically(&popup, state, target)?;
+    if let Some(target) = compute_target_for_snapshot(app, popup_height, custom_offset)? {
+        move_popup_unlocked(control, &popup, target)?;
     }
     Ok(())
 }
 
-/// 桌崽移动或拖拽结束时同步逢魔浮窗位置；使用 `try_lock` 避免高频事件阻塞或死锁。
+/// 桌崽移动或拖拽结束时同步逢魔浮窗位置；状态锁仅纳秒级快照字段，绝不跨窗口调用持锁。
 pub(crate) fn sync_follow_pet(app: &AppHandle) {
     let control = app.state::<FengmoPopupControl>();
-    if let Ok(mut state) = control.0.try_lock() {
-        let _ = apply_follow_locked(app, &mut state);
-    }
+    let _ = apply_follow_unlocked(app, &control);
 }
 
-/// 逢魔浮窗移动时记录用户手调偏移；使用 `try_lock` 与程序坐标比对过滤回声。
+/// 逢魔浮窗移动时先在锁外读取桌崽坐标，再在叶子内存锁内更新手调偏移。
 pub(crate) fn on_fengmo_moved(app: &AppHandle, pos: PhysicalPosition<i32>) {
+    let pet_pos = pet_rect(app).map(|rect| (rect.left, rect.top));
     let control = app.state::<FengmoPopupControl>();
-    if let Ok(mut state) = control.0.try_lock() {
-        let pet_pos = pet_rect(app).map(|rect| (rect.left, rect.top));
+    if let Ok(mut state) = control.state.lock() {
         state.record_user_move((pos.x, pos.y), pet_pos);
     }
 }

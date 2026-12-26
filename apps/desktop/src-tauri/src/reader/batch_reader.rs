@@ -1,18 +1,22 @@
-// 单次管理员授权的批量账号读取、已绑定档案刷新与进度转发。
-use crate::live_reader::{acquire_read_pids, read_result_with_avatar_dir};
-use crate::multi::read_sync_bridge::ReadBindings;
-use crate::reader_paths::ReaderPaths;
-use std::collections::{HashMap, HashSet};
-use std::os::windows::ffi::OsStrExt;
-use std::time::{Duration, Instant};
+// 继承进程管理员令牌的批量账号读取、三重核验清单投递、超时子进程回收与临时目录清理。
+use crate::{
+    launcher_exec::{
+        FileCleanupGuard, check_bridge_cooldown, is_strict_uuid, record_bridge_timeout,
+        spawn_batch_launcher, spawn_stderr_drain, terminate_and_wait_launcher,
+    },
+    live_reader::{acquire_read_pids, read_result_with_avatar_dir},
+    multi::read_sync_bridge::ReadBindings,
+    reader_paths::ReaderPaths,
+};
+use std::{
+    collections::{HashMap, HashSet},
+    path::{Path, PathBuf},
+    time::{Duration, Instant, SystemTime},
+};
 use tauri::{Emitter, Manager};
-use windows_sys::Win32::Foundation::{CloseHandle, WAIT_OBJECT_0, WAIT_TIMEOUT};
-use windows_sys::Win32::System::Threading::{GetExitCodeProcess, WaitForSingleObject};
-use windows_sys::Win32::UI::Shell::{SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, ShellExecuteExW};
-use windows_sys::Win32::UI::WindowsAndMessaging::SW_HIDE;
-use zaiji_multi_launch::storage::safe_remove::safe_remove_tree;
+use zaiji_multi_launch::{AccountProcess, storage::safe_remove::safe_remove_tree};
 
-// 在后台执行批量读取；window 接收进度事件，pids 是目标进程，request_id 区分任务。
+/// 在后台执行批量读取；`window` 接收进度事件，`pids` 为目标进程，`request_id` 为标准 UUID。
 #[tauri::command]
 pub(crate) async fn read_batch_players(
     window: tauri::Window,
@@ -24,188 +28,170 @@ pub(crate) async fn read_batch_players(
         .map_err(|error| error.to_string())?
 }
 
-// 启动一次提权进程并转发各账号状态；失败时返回明确错误。
+fn build_done_event(
+    window: &tauri::Window,
+    bindings: &ReadBindings,
+    paths: &ReaderPaths,
+    req_id: &str,
+    pid: u32,
+    done_path: &Path,
+    before: Option<SystemTime>,
+) -> serde_json::Value {
+    let status = std::fs::read_to_string(done_path)
+        .ok()
+        .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok());
+    let res_path = paths.root.join(format!("result-{pid}.json"));
+    let result = match status {
+        Some(v) if v["ok"].as_bool() == Some(true) => {
+            read_result_with_avatar_dir(pid, &res_path, before, Some(&paths.avatars_dir))
+        }
+        Some(v) => Err(v["error"].as_str().unwrap_or("桥接读取失败").to_string()),
+        None => Err("无法解析读取状态".into()),
+    };
+    match result {
+        Ok(data) => {
+            let _ = bindings.sync(window.app_handle(), pid, &data);
+            serde_json::json!({"requestId":req_id,"pid":pid,"state":"success","data":data})
+        }
+        Err(err) => serde_json::json!({"requestId":req_id,"pid":pid,"state":"failed","error":err}),
+    }
+}
+
 fn run_batch(
     window: tauri::Window,
     pids: Vec<u32>,
     request_id: String,
 ) -> Result<Vec<serde_json::Value>, String> {
-    if pids.is_empty()
-        || pids.len() > 64
-        || pids.contains(&0)
-        || pids.iter().copied().collect::<HashSet<_>>().len() != pids.len()
-    {
+    let unique_count = pids.iter().copied().collect::<HashSet<_>>().len();
+    if pids.is_empty() || pids.len() > 64 || pids.contains(&0) || unique_count != pids.len() {
         return Err("客户端选择无效，请重新检测".into());
     }
-    if request_id.len() != 36
-        || !request_id
-            .chars()
-            .all(|c| c.is_ascii_hexdigit() || c == '-')
-    {
+    if !is_strict_uuid(&request_id) {
         return Err("读取任务标识无效".into());
     }
     let _pid_guard = acquire_read_pids(&pids)?;
-    let targets_manifest = pids
+    let mut verified_targets: Vec<AccountProcess> = Vec::with_capacity(pids.len());
+    for &pid in &pids {
+        let v = crate::reader_paths::verify_onmyoji_process(pid)?;
+        check_bridge_cooldown(&v)?;
+        verified_targets.push(v);
+    }
+    let manifest: Vec<_> = verified_targets
         .iter()
-        .map(|&pid| {
-            let v = crate::reader_paths::verify_onmyoji_process(pid)?;
-            Ok(serde_json::json!({"pid": v.pid, "created": v.created, "image": v.image}))
-        })
-        .collect::<Result<Vec<_>, String>>()?;
-    // root、avatars_dir、launcher、agent 与单次读取共用结果目录、头像缓存目录和读取组件。
+        .map(|v| serde_json::json!({"pid": v.pid, "created": v.created, "image": v.image}))
+        .collect();
     let paths = ReaderPaths::current()?;
-    let (root, avatars_dir, launcher, agent) = (
-        paths.root,
-        paths.avatars_dir,
-        paths.launcher,
-        paths.live_agent,
-    );
-    if !launcher.is_file() || !agent.is_file() {
+    if !paths.launcher.is_file() || !paths.live_agent.is_file() {
         return Err("批量读取组件不存在，请先编译".into());
     }
-    // bindings 固定读取开始时的已核对档案。档案不可用时，资产结果仍独立交付。
-    let bindings = ReadBindings::capture(window.app_handle(), &pids).unwrap_or_else(|error| {
-        crate::diagnostics::backend_log::warn(
-            "reader",
-            &format!("无法准备账号档案昵称同步：{error}"),
-        );
-        ReadBindings::default()
-    });
-    let temp_root = std::env::temp_dir();
-    let directory = temp_root.join(format!("yys-batch-{request_id}"));
-    std::fs::create_dir(&directory).map_err(|error| format!("无法创建读取任务：{error}"))?;
-    // 清理可能由历史单窗异常残留的 scopes 请求文件，避免静默污染全量批量读取。
-    for pid in &pids {
-        let _ = std::fs::remove_file(root.join(format!("scopes-{pid}.json")));
-    }
-    // before 记录每个账号的旧快照时间，用于验证结果确实由本次读取产生。
-    let before: HashMap<u32, _> = pids
+    let cleanup: Vec<PathBuf> = pids
         .iter()
-        .map(|pid| {
-            let path = root.join(format!("result-{pid}.json"));
-            (
-                *pid,
-                std::fs::metadata(path)
-                    .and_then(|metadata| metadata.modified())
-                    .ok(),
-            )
+        .flat_map(|pid| {
+            [
+                paths.root.join(format!("result-{pid}.json")),
+                paths.root.join(format!("launch-{pid}.txt")),
+            ]
         })
         .collect();
-    let targets_file = directory.join("targets.json");
-    let targets_bytes = serde_json::to_vec(&targets_manifest)
-        .map_err(|error| format!("序列化批量读取目标失败：{error}"))?;
-    if let Err(error) = std::fs::write(&targets_file, targets_bytes) {
-        let _ = safe_remove_tree(&directory, &temp_root);
-        return Err(format!("无法写入批量读取目标清单：{error}"));
+    let _cleanup_guard = FileCleanupGuard(cleanup);
+    let bindings = ReadBindings::capture(window.app_handle(), &pids).unwrap_or_default();
+    let temp_root = std::env::temp_dir();
+    let dir = temp_root.join(format!("yys-batch-{}", request_id.to_ascii_lowercase()));
+    std::fs::create_dir(&dir).map_err(|e| format!("无法创建读取任务：{e}"))?;
+    let mut before = HashMap::with_capacity(pids.len());
+    for &pid in &pids {
+        let _ = std::fs::remove_file(paths.root.join(format!("scopes-{pid}.json")));
+        let mtime = std::fs::metadata(paths.root.join(format!("result-{pid}.json")))
+            .and_then(|m| m.modified())
+            .ok();
+        before.insert(pid, mtime);
     }
-    let wide =
-        |value: &std::ffi::OsStr| -> Vec<u16> { value.encode_wide().chain(Some(0)).collect() };
-    let exe = wide(launcher.as_os_str());
-    let verb = wide(std::ffi::OsStr::new("runas"));
-    let params = wide(std::ffi::OsStr::new(&format!(
-        "--batch \"{}\" \"{}\" --targets-file \"{}\" --data-dir \"{}\"",
-        agent.display(),
-        directory.display(),
-        targets_file.display(),
-        root.display()
-    )));
-    // info 承载 Windows 授权启动参数及进程句柄。
-    let mut info: SHELLEXECUTEINFOW = unsafe { std::mem::zeroed() };
-    info.cbSize = std::mem::size_of::<SHELLEXECUTEINFOW>() as u32;
-    info.fMask = SEE_MASK_NOCLOSEPROCESS;
-    info.lpVerb = verb.as_ptr();
-    info.lpFile = exe.as_ptr();
-    info.lpParameters = params.as_ptr();
-    info.nShow = SW_HIDE;
-    if unsafe { ShellExecuteExW(&mut info) } == 0 || info.hProcess.is_null() {
-        let error = std::io::Error::last_os_error();
-        let _ = safe_remove_tree(&directory, &temp_root);
-        return Err(format!("未能获得管理员授权或启动读取器：{error}"));
+    let targets_file = dir.join("targets.json");
+    let write_targets = serde_json::to_vec(&manifest)
+        .map_err(|e| e.to_string())
+        .and_then(|b| std::fs::write(&targets_file, b).map_err(|e| e.to_string()));
+    if let Err(err) = write_targets {
+        let _ = safe_remove_tree(&dir, &temp_root);
+        return Err(format!("无法写入批量读取目标清单：{err}"));
     }
-    // deadline 是任务最长等待时间；started 和 finished 防止重复发送事件。
+    let mut child = match spawn_batch_launcher(
+        &paths.launcher,
+        &paths.live_agent,
+        &dir,
+        &targets_file,
+        &paths.root,
+    ) {
+        Ok(c) => c,
+        Err(err) => {
+            let _ = safe_remove_tree(&dir, &temp_root);
+            return Err(err);
+        }
+    };
+    let stderr_handle = spawn_stderr_drain(&mut child);
     let deadline = Instant::now() + Duration::from_secs(60 + 45 * pids.len() as u64);
-    let mut started = HashSet::new();
-    let mut finished = HashSet::new();
-    // outcomes 同时作为最终返回值，防止窗口漏收实时事件时丢失账号结果。
-    let mut outcomes = Vec::new();
-    // exit_code 在进程结束后保存退出码，以便再扫描一次最后写入的状态文件。
-    let mut exit_code = None;
-    // outcome 是批量进程的运行结果；每次循环同时检查已完成的状态文件。
+    let (mut started, mut finished, mut outcomes) = (HashSet::new(), HashSet::new(), Vec::new());
+    let (mut exit_code, mut launcher_exited) = (None::<i32>, false);
     let outcome = loop {
-        for pid in &pids {
-            if !started.contains(pid) && directory.join(format!("{pid}.start")).is_file() {
-                started.insert(*pid);
+        for &pid in &pids {
+            if !started.contains(&pid)
+                && dir.join(format!("{pid}.start")).is_file()
+                && started.insert(pid)
+            {
                 let _ = window.emit(
                     "batch-read-progress",
                     serde_json::json!({"requestId":request_id,"pid":pid,"state":"reading"}),
                 );
             }
-            let done = directory.join(format!("{pid}.done"));
-            if !finished.contains(pid) && done.is_file() {
-                finished.insert(*pid);
-                let status = std::fs::read_to_string(&done)
-                    .ok()
-                    .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok());
-                let result = match status {
-                    Some(value) if value["ok"].as_bool() == Some(true) => {
-                        read_result_with_avatar_dir(
-                            *pid,
-                            &root.join(format!("result-{pid}.json")),
-                            before[pid],
-                            Some(&avatars_dir),
-                        )
-                    }
-                    Some(value) => Err(value["error"]
-                        .as_str()
-                        .unwrap_or("桥接读取失败")
-                        .to_string()),
-                    None => Err("无法解析读取状态".into()),
-                };
-                let event = match result {
-                    Ok(data) => {
-                        if let Err(error) = bindings.sync(window.app_handle(), *pid, &data) {
-                            crate::diagnostics::backend_log::warn(
-                                "reader",
-                                &format!("账号资产已读取，档案昵称同步失败：{error}"),
-                            );
-                        }
-                        serde_json::json!({"requestId":request_id,"pid":pid,"state":"success","data":data})
-                    }
-                    Err(error) => {
-                        serde_json::json!({"requestId":request_id,"pid":pid,"state":"failed","error":error})
-                    }
-                };
-                let _ = window.emit("batch-read-progress", event.clone());
-                outcomes.push(event);
+            let done = dir.join(format!("{pid}.done"));
+            if !finished.contains(&pid) && done.is_file() && finished.insert(pid) {
+                let ev = build_done_event(
+                    &window,
+                    &bindings,
+                    &paths,
+                    &request_id,
+                    pid,
+                    &done,
+                    before[&pid],
+                );
+                let _ = window.emit("batch-read-progress", ev.clone());
+                outcomes.push(ev);
             }
         }
-        if let Some(exit) = exit_code {
-            if exit == 0 && finished.len() == pids.len() {
-                break Ok(outcomes);
-            }
-            if exit == 0 {
-                break Err("读取器结束但部分账号缺少状态结果".into());
-            }
-            break Err(format!("批量读取器异常退出（代码 {exit}）"));
+        if let Some(code) = exit_code {
+            launcher_exited = true;
+            break if code == 0 && finished.len() == pids.len() {
+                Ok(outcomes)
+            } else if code == 0 {
+                Err("读取器结束但部分账号缺少状态结果".into())
+            } else {
+                Err(format!("批量读取器异常退出（代码 {code}）"))
+            };
         }
-        // wait 表示提权进程状态；exit 为其退出码。
-        let wait = unsafe { WaitForSingleObject(info.hProcess, 150) };
-        if wait == WAIT_OBJECT_0 {
-            let mut exit = 1;
-            unsafe { GetExitCodeProcess(info.hProcess, &mut exit) };
-            exit_code = Some(exit);
-            continue;
-        }
-        if wait != WAIT_TIMEOUT {
-            break Err("无法等待批量读取器".into());
+        match child.try_wait() {
+            Ok(Some(s)) => {
+                exit_code = Some(s.code().unwrap_or(1));
+                continue;
+            }
+            Ok(None) => {}
+            Err(_) => break Err("无法等待批量读取器".into()),
         }
         if Instant::now() >= deadline {
+            launcher_exited = terminate_and_wait_launcher(&mut child, Duration::from_secs(2));
+            for t in verified_targets
+                .iter()
+                .filter(|t| !finished.contains(&t.pid))
+            {
+                record_bridge_timeout(t);
+            }
             break Err("批量读取超时，请检查游戏状态".into());
         }
+        std::thread::sleep(Duration::from_millis(120));
     };
-    unsafe { CloseHandle(info.hProcess) };
-    if exit_code.is_some() {
-        let _ = safe_remove_tree(&directory, &temp_root);
+    if launcher_exited {
+        if let Some(h) = stderr_handle {
+            let _ = h.join();
+        }
+        let _ = safe_remove_tree(&dir, &temp_root);
     }
     outcome
 }

@@ -65,7 +65,7 @@ pub(crate) async fn get_desktop_pet_render_precision(
     app: AppHandle,
     control: tauri::State<'_, PetControl>,
 ) -> Result<String, String> {
-    let _guard = control.0.lock().map_err(|error| error.to_string())?;
+    let _guard = control.0.lock().await;
     read_precision_at(&precision_path(&app)?)
 }
 
@@ -76,7 +76,7 @@ pub(crate) async fn set_desktop_pet_render_precision(
     control: tauri::State<'_, PetControl>,
     precision: String,
 ) -> Result<String, String> {
-    let _guard = control.0.lock().map_err(|error| error.to_string())?;
+    let _guard = control.0.lock().await;
     let normalized = normalize_stored_render_precision(&precision)?;
     save_precision_at(&precision_path(&app)?, normalized)?;
     let _ = app.emit(RENDER_PRECISION_EVENT, normalized);

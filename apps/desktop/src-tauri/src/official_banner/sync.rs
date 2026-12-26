@@ -122,7 +122,10 @@ pub(crate) fn ingest_verified_banner(
         .as_nanos();
     let temp = banners_dir.join(format!("{file_name}.{}-{stamp}.tmp", std::process::id()));
     fs::write(&temp, bytes).map_err(|err| format!("写入绘卷临时文件失败：{err}"))?;
-    fs::rename(&temp, &target).map_err(|err| format!("落盘绘卷文件失败：{err}"))?;
+    if let Err(err) = fs::rename(&temp, &target) {
+        let _ = fs::remove_file(&temp);
+        return Err(format!("落盘绘卷文件失败：{err}"));
+    }
 
     let item = BannerItem {
         id: id.clone(),

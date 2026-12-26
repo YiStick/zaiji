@@ -1,12 +1,18 @@
-// 通过受控桥接程序读取指定游戏进程的账号数据（支持全量与 8 域局部 Scope 采集）。
-use crate::reader_paths::ReaderPaths;
-use std::collections::HashSet;
-use std::path::{Path, PathBuf};
-use std::sync::{Mutex, OnceLock};
-use windows_sys::Win32::Foundation::{CloseHandle, WAIT_OBJECT_0};
-use windows_sys::Win32::System::Threading::{GetExitCodeProcess, WaitForSingleObject};
-use windows_sys::Win32::UI::Shell::{SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, ShellExecuteExW};
-use windows_sys::Win32::UI::WindowsAndMessaging::SW_HIDE;
+// 通过受控桥接程序读取指定游戏进程的账号数据（支持全量与 8 域局部 Scope 采集、超时回收与结果即用即焚）。
+use crate::{
+    launcher_exec::{
+        FileCleanupGuard, LauncherWaitOutcome, check_bridge_cooldown, record_bridge_timeout,
+        spawn_and_wait_launcher,
+    },
+    reader_paths::ReaderPaths,
+};
+use std::{
+    collections::HashSet,
+    path::{Path, PathBuf},
+    process::Command,
+    sync::{Mutex, OnceLock},
+    time::Duration,
+};
 
 #[path = "live_reader_result.rs"]
 mod result;
@@ -15,10 +21,11 @@ mod result;
 pub(crate) use result::read_result;
 pub(crate) use result::{LivePlayer, read_result_with_avatar_dir};
 
-// 读取结果校验的离线测试，不连接真实游戏进程。
 #[cfg(test)]
 #[path = "live_reader_tests.rs"]
 mod tests;
+
+const SINGLE_READ_TIMEOUT: Duration = Duration::from_secs(45);
 
 /// 允许的 8 大只读数据采集域白名单（与 `@zaiji/game-assets` EIGHT_SYNC_SCOPES 严格一致）。
 pub(crate) const ALLOWED_READ_SCOPES: [&str; 8] = [
@@ -94,7 +101,6 @@ pub(crate) fn acquire_read_pids(pids: &[u32]) -> Result<PidReadGuard, String> {
     Ok(PidReadGuard(pids.to_vec()))
 }
 
-/// `scopes-{pid}.json` 生命周期守卫：无论 UAC 取消、超时或异常退出均自动清理，防止污染后续全量读取。
 struct ScopesFileGuard(PathBuf);
 
 impl Drop for ScopesFileGuard {
@@ -103,7 +109,6 @@ impl Drop for ScopesFileGuard {
     }
 }
 
-/// 将本次局部采集域请求写入运行数据目录 `scopes-{pid}.json`，并返回离开作用域自动清理的守卫。
 fn write_scopes_request_file(
     root: &Path,
     pid: u32,
@@ -137,12 +142,11 @@ pub(crate) async fn read_live_player(
     .map_err(|e| e.to_string())?
 }
 
-// 以管理员权限运行桥接程序并验证输出；pid 为目标游戏进程。
 fn read_live_player_blocking(pid: u32, scopes: Option<&[String]>) -> Result<LivePlayer, String> {
-    use std::os::windows::ffi::OsStrExt;
+    // 锁序：_pid_guard 最先声明（最后 Drop），确保 _cleanup_guard 在释放 PID 互斥锁前删完本次结果碎片。
     let _pid_guard = acquire_read_pids(&[pid])?;
     let verified = crate::reader_paths::verify_onmyoji_process(pid)?;
-    // root 为请求结果目录，avatars_dir 为头像缓存目录，launcher 与 agent 为读取组件。
+    check_bridge_cooldown(&verified)?;
     let ReaderPaths {
         root,
         avatars_dir,
@@ -153,59 +157,41 @@ fn read_live_player_blocking(pid: u32, scopes: Option<&[String]>) -> Result<Live
     if !launcher.is_file() || !agent.is_file() {
         return Err("实时读取组件不存在，请先编译桥接程序。".into());
     }
-    let _scopes_guard = write_scopes_request_file(&root, pid, scopes)?;
     let output = root.join(format!("result-{pid}.json"));
-    let before = std::fs::metadata(&output).and_then(|m| m.modified()).ok();
-    let wide = |s: &std::ffi::OsStr| -> Vec<u16> { s.encode_wide().chain(Some(0)).collect() };
-    let quote = '"';
-    let exe = wide(launcher.as_os_str());
-    let verb = wide(std::ffi::OsStr::new("runas"));
-    let scopes_arg = scopes
-        .map(|list| format!(" --scopes {}", list.join(",")))
-        .unwrap_or_default();
-    let params = wide(std::ffi::OsStr::new(&format!(
-        "{pid} {quote}{}{quote}{scopes_arg} --data-dir {quote}{}{quote} --expected-created {} --expected-image {quote}{}{quote}",
-        agent.display(),
-        root.display(),
-        verified.created,
-        verified.image
-    )));
-    // SAFETY: SHELLEXECUTEINFOW 与所有 UTF-16 结尾指针在本调用栈内全程有效；返回的 hProcess 非空后必经 CloseHandle 关闭。
-    unsafe {
-        // info：Windows 启动参数与返回句柄。
-        let mut info: SHELLEXECUTEINFOW = std::mem::zeroed();
-        info.cbSize = std::mem::size_of::<SHELLEXECUTEINFOW>() as u32;
-        info.fMask = SEE_MASK_NOCLOSEPROCESS;
-        info.lpVerb = verb.as_ptr();
-        info.lpFile = exe.as_ptr();
-        info.lpParameters = params.as_ptr();
-        info.nShow = SW_HIDE;
-        if ShellExecuteExW(&mut info) == 0 {
-            return Err(format!(
-                "无法启动管理员读取组件：{}",
-                std::io::Error::last_os_error()
-            ));
+    let launch_log = root.join(format!("launch-{pid}.txt"));
+    let _ = std::fs::remove_file(&output);
+    let _ = std::fs::remove_file(&launch_log);
+    let _cleanup_guard = FileCleanupGuard(vec![output.clone(), launch_log.clone()]);
+    let _scopes_guard = write_scopes_request_file(&root, pid, scopes)?;
+    let mut cmd = Command::new(&launcher);
+    cmd.arg(pid.to_string()).arg(&agent);
+    if let Some(list) = scopes {
+        cmd.arg("--scopes").arg(list.join(","));
+    }
+    cmd.arg("--data-dir")
+        .arg(&root)
+        .arg("--expected-created")
+        .arg(verified.created.to_string())
+        .arg("--expected-image")
+        .arg(&verified.image);
+    match spawn_and_wait_launcher(&mut cmd, SINGLE_READ_TIMEOUT)? {
+        LauncherWaitOutcome::TimedOut { .. } => {
+            record_bridge_timeout(&verified);
+            Err("读取超时，请检查游戏状态。".into())
         }
-        if info.hProcess.is_null() {
-            return Err("未能获取读取组件状态".into());
-        }
-        // wait、exit：启动器等待状态与退出码。
-        let wait = WaitForSingleObject(info.hProcess, 45000);
-        let mut exit = 1u32;
-        if wait == WAIT_OBJECT_0 {
-            GetExitCodeProcess(info.hProcess, &mut exit);
-        }
-        CloseHandle(info.hProcess);
-        if wait != WAIT_OBJECT_0 {
-            return Err("读取超时，请检查游戏状态。".into());
-        }
-        if exit != 0 {
-            // details：桥接程序记录的错误信息。
-            let details =
-                std::fs::read_to_string(root.join(format!("launch-{pid}.txt"))).unwrap_or_default();
-            return Err(format!("读取组件失败：{details}。{}", result::VERSION_HINT));
+        LauncherWaitOutcome::Exited { status, stderr } => {
+            if !status.success() {
+                let file_details = std::fs::read_to_string(&launch_log).unwrap_or_default();
+                let stderr_text = String::from_utf8_lossy(&stderr);
+                let details = if !file_details.trim().is_empty() {
+                    file_details.trim().to_owned()
+                } else {
+                    stderr_text.trim().to_owned()
+                };
+                return Err(format!("读取组件失败：{details}。{}", result::VERSION_HINT));
+            }
+            drop(_scopes_guard);
+            read_result_with_avatar_dir(pid, &output, None, Some(&avatars_dir))
         }
     }
-    drop(_scopes_guard);
-    read_result_with_avatar_dir(pid, &output, before, Some(&avatars_dir))
 }

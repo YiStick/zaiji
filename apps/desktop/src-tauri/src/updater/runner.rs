@@ -8,10 +8,7 @@ use super::{
     manifest::{DeltaPackage, UpdateManifest, build_release_asset_url},
 };
 use crate::pet_model_archive::sha256_file;
-use std::{
-    fs,
-    path::{Path, PathBuf},
-};
+use std::path::{Path, PathBuf};
 use tauri::{AppHandle, Manager, ipc::Channel};
 
 const MAX_DELTA_DOWNLOAD_BYTES: u64 = 250 * 1024 * 1024;
@@ -31,14 +28,15 @@ pub(crate) fn current_install_context() -> Result<(PathBuf, PathBuf, bool), Stri
     Ok((exe, dir, is_dev))
 }
 
-/// 定位并准备应用更新暂存目录（`%LOCALAPPDATA%\com.zaiji.desktop\updater-staging`）。
+/// 定位并准备受管理员独占写 DACL 保护的应用更新暂存目录（`%LOCALAPPDATA%\com.zaiji.desktop\updater-staging`）。
 pub(crate) fn updater_staging_dir(app: &AppHandle) -> Result<PathBuf, String> {
     let local = app
         .path()
         .app_local_data_dir()
         .map_err(|e| format!("无法定位本地数据目录：{e}"))?;
     let staging = local.join("updater-staging");
-    fs::create_dir_all(&staging).map_err(|e| format!("无法创建更新暂存目录：{e}"))?;
+    crate::win_security::ensure_admin_locked_dir(&staging, false)
+        .map_err(|e| format!("无法创建受保护更新暂存目录：{e}"))?;
     Ok(staging)
 }
 
@@ -118,6 +116,7 @@ pub(crate) async fn run_delta_flow(
         on_event,
     )
     .await?;
+    guard.ensure_not_cancelled()?;
     emit_update_progress(
         on_event,
         "verifying",
@@ -133,6 +132,7 @@ pub(crate) async fn run_delta_flow(
     if actual_sha != delta.sha256 {
         return Err("增量补丁包 SHA-256 校验失败。".into());
     }
+    guard.ensure_not_cancelled()?;
     emit_update_progress(
         on_event,
         "patching",
@@ -145,10 +145,20 @@ pub(crate) async fn run_delta_flow(
     let out_dir = work_dir.join("outputs");
     let dir_clone = install_dir.to_path_buf();
     let delta_clone = delta.clone();
+    let zip_for_extract = zip_path.clone();
+    let extract_clone = extract_dir.clone();
+    let out_clone = out_dir.clone();
     tauri::async_runtime::spawn_blocking(move || -> Result<(), String> {
-        extract_delta_zip_safe(&zip_path, &extract_dir)?;
-        prepare_delta_outputs(&dir_clone, &delta_clone, &extract_dir, &out_dir)?;
-        commit_install_dir_swap(&dir_clone, &delta_clone, &out_dir)
+        extract_delta_zip_safe(&zip_for_extract, &extract_clone)?;
+        prepare_delta_outputs(&dir_clone, &delta_clone, &extract_clone, &out_clone)
+    })
+    .await
+    .map_err(|e| format!("差分还原任务中止：{e}"))??;
+    guard.try_enter_commit()?;
+    let dir_swap = install_dir.to_path_buf();
+    let delta_swap = delta.clone();
+    tauri::async_runtime::spawn_blocking(move || -> Result<(), String> {
+        commit_install_dir_swap(&dir_swap, &delta_swap, &out_dir)
     })
     .await
     .map_err(|e| format!("差分应用任务中止：{e}"))??;

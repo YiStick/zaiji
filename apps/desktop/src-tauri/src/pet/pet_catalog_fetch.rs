@@ -1,19 +1,37 @@
-//! 桌崽远程模型清单拉取命令：经 Rust 共享 HTTPS 客户端与 URL/DNS 守卫下载 `pet-catalog.json`，
-//! 既兼容 GitHub Releases 与用户自定义镜像源，又保持 WebView2 严格的 `connect-src` CSP。
+//! 桌崽远程模型清单拉取命令：经 HTTPS + DNS 守卫下载 `pet-catalog.signed.json`，
+//! 复用内置发布公钥执行 Ed25519 严格验签并缓存各模型可信哈希。
+
+#[path = "pet_catalog_verify.rs"]
+pub(crate) mod verify;
+
+pub(crate) use verify::{
+    VerifiedPetCatalogState, normalize_signed_catalog_url, verify_and_cache_pet_catalog,
+};
 
 use crate::{
-    pet_model_download_guard::validate_download_url,
     pet_model_download_stream::build_download_client,
+    updater::verify::{PublicKeyStatus, configured_public_key},
 };
 use std::time::Duration;
+use tauri::State;
 
-/// 远程模型清单 JSON 最大允许体积（2 MiB），防止异常响应耗尽内存。
+/// 远程模型清单信封最大允许体积（2 MiB），防止异常响应耗尽内存。
 const MAX_CATALOG_BYTES: usize = 2 * 1024 * 1024;
 
-/// 校验并拉取远程 `pet-catalog.json` 原始 JSON 文本，供前端解析与离线缓存。
+/// 校验并拉取远程 `pet-catalog.signed.json`，强制校验 Ed25519 签名后返回内部 JSON 清单文本。
 #[tauri::command]
-pub(crate) async fn fetch_remote_pet_catalog(url: String) -> Result<String, String> {
-    let parsed = validate_download_url(&url)?;
+pub(crate) async fn fetch_remote_pet_catalog(
+    state: State<'_, VerifiedPetCatalogState>,
+    url: String,
+) -> Result<String, String> {
+    let pubkey = match configured_public_key() {
+        PublicKeyStatus::Configured(key) => key,
+        PublicKeyStatus::Unconfigured => {
+            return Err("当前构建未配置发布验签公钥，已拒绝加载远程桌崽模型清单。".into());
+        }
+        PublicKeyStatus::Invalid(msg) => return Err(msg),
+    };
+    let parsed = normalize_signed_catalog_url(&url)?;
     let client = build_download_client()?;
     let mut response = client
         .get(parsed)
@@ -42,23 +60,25 @@ pub(crate) async fn fetch_remote_pet_catalog(url: String) -> Result<String, Stri
         }
         body.extend_from_slice(&chunk);
     }
-    String::from_utf8(body).map_err(|_| "远程模型清单不是合法的 UTF-8 JSON 文本。".into())
+    let raw_envelope =
+        String::from_utf8(body).map_err(|_| "远程模型清单不是合法的 UTF-8 JSON 文本。")?;
+    verify_and_cache_pet_catalog(&raw_envelope, &pubkey, &state)
 }
 
 #[cfg(test)]
 mod tests {
-    use super::validate_download_url;
+    use super::normalize_signed_catalog_url;
 
     #[test]
-    fn rejects_non_https_and_private_catalog_urls() {
-        assert!(validate_download_url("http://github.com/a/b/pet-catalog.json").is_err());
-        assert!(validate_download_url("https://127.0.0.1/pet-catalog.json").is_err());
-        assert!(validate_download_url("https://localhost/pet-catalog.json").is_err());
-        assert!(
-            validate_download_url(
-                "https://ghproxy.net/https://github.com/owner/repo/releases/download/v1/pet-catalog.json"
-            )
-            .is_ok()
-        );
+    fn rejects_non_https_private_or_unexpected_catalog_urls_and_upgrades_legacy_filename() {
+        assert!(normalize_signed_catalog_url("http://github.com/a/b/pet-catalog.json").is_err());
+        assert!(normalize_signed_catalog_url("https://127.0.0.1/pet-catalog.signed.json").is_err());
+        assert!(normalize_signed_catalog_url("https://localhost/pet-catalog.signed.json").is_err());
+        assert!(normalize_signed_catalog_url("https://github.com/a/b/other.json").is_err());
+        let upgraded = normalize_signed_catalog_url(
+            "https://ghproxy.net/https://github.com/owner/repo/releases/download/v1/pet-catalog.json",
+        )
+        .unwrap();
+        assert!(upgraded.path().ends_with("/pet-catalog.signed.json"));
     }
 }

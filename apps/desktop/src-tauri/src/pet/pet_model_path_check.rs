@@ -1,5 +1,6 @@
 // 桌崽模型目录路径规范化、Windows 大小写不敏感嵌套判定与目标目录可写校验。
 use crate::protocol_utils::is_forbidden_ancestor_reparse;
+use serde::{Deserialize, Serialize};
 use std::{
     collections::HashSet,
     fs,
@@ -7,6 +8,39 @@ use std::{
     sync::{Mutex, OnceLock},
     time::{SystemTime, UNIX_EPOCH},
 };
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct PetModelDirConfig {
+    pub(crate) custom_dir: Option<String>,
+}
+
+/// 从指定配置文件读取并严格复核自定义模型目录；缺失、为空或不满足安全边界时自动回退 `None`。
+pub(crate) fn read_validated_custom_dir(config_path: &Path) -> Result<Option<PathBuf>, String> {
+    if !config_path.exists() {
+        return Ok(None);
+    }
+    let bytes = fs::read(config_path).map_err(|e| format!("无法读取模型存储目录配置：{e}"))?;
+    let parsed: PetModelDirConfig =
+        serde_json::from_slice(&bytes).map_err(|e| format!("模型存储目录配置无法解析：{e}"))?;
+    let Some(raw) = parsed
+        .custom_dir
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+    else {
+        return Ok(None);
+    };
+    let candidate = PathBuf::from(raw);
+    if let Err(reason) = validate_custom_storage_dir_path(&candidate) {
+        crate::diagnostics::backend_log::warn(
+            "storage",
+            &format!("已忽略不安全桌崽模型目录配置：{reason}"),
+        );
+        return Ok(None);
+    }
+    Ok(Some(candidate))
+}
 
 /// 会话级已授权原生目录集合（防止 WebView IPC 传入未经系统目录选择器确认的任意路径）。
 pub(crate) struct ApprovedDirSet(OnceLock<Mutex<HashSet<String>>>);
@@ -99,21 +133,25 @@ fn is_strict_parent(parent: &str, child: &str) -> bool {
     }
 }
 
-/// 校验目标路径合法性、禁止符号链接与子/父目录嵌套，并探测目标目录可创建可写。
-pub(crate) fn validate_and_prepare_target(
-    current: &Path,
-    target: &Path,
-) -> Result<PathRelation, String> {
+/// 校验自定义桌崽模型存储目录边界（读配置与写迁移共用：拒绝盘符根、UNC、相对跳转、系统受保护目录与禁止重解析点）。
+pub(crate) fn validate_custom_storage_dir_path(target: &Path) -> Result<(), String> {
     let raw = target.to_string_lossy();
-    if raw.trim().is_empty() || raw.chars().any(char::is_control) {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() || raw.chars().any(char::is_control) {
         return Err("目标目录路径包含非法字符。".into());
+    }
+    if trimmed.starts_with(r"\\") || trimmed.starts_with("//") {
+        return Err("目标目录不支持网络 UNC 或设备路径。".into());
     }
     if !target.is_absolute()
         || target
             .components()
-            .any(|part| matches!(part, Component::ParentDir))
+            .any(|part| matches!(part, Component::ParentDir | Component::CurDir))
     {
         return Err("目标目录必须是规范的绝对路径。".into());
+    }
+    if trimmed.trim_end_matches(['\\', '/']).len() <= 3 {
+        return Err("安全限制：不能直接选择磁盘根目录作为桌崽模型存储目录。".into());
     }
     for ancestor in target.ancestors() {
         let s = ancestor.to_string_lossy();
@@ -129,6 +167,21 @@ pub(crate) fn validate_and_prepare_target(
             }
         }
     }
+    let key = path_key(target);
+    for sys in crate::win_security::known_protected_system_prefixes() {
+        if key == sys || is_strict_parent(&sys, &key) {
+            return Err("安全限制：禁止将桌崽模型存储在系统受保护目录内。".into());
+        }
+    }
+    Ok(())
+}
+
+/// 校验目标路径合法性、禁止符号链接与子/父目录嵌套，并探测目标目录可创建可写。
+pub(crate) fn validate_and_prepare_target(
+    current: &Path,
+    target: &Path,
+) -> Result<PathRelation, String> {
+    validate_custom_storage_dir_path(target)?;
     let current_key = path_key(current);
     let target_key = path_key(target);
     if current_key == target_key {

@@ -106,9 +106,17 @@ describe('批次 1 静态门禁防绕过对抗测试', () => {
       join(dir, 'crates/multi-launch/Cargo.toml'),
       '[package]\nname = "ml"\n[target.\'cfg(windows)\'.dependencies]\ntauri = "2"\n',
     );
-    const violations = auditConfigInvariants(dir, []);
+    mkdirSync(join(dir, 'apps/desktop/src-tauri/capabilities'), { recursive: true });
+    writeFileSync(
+      join(dir, 'apps/desktop/src-tauri/capabilities/default.json'),
+      JSON.stringify({ permissions: ['core:default', 'opener:default'] }),
+    );
+    const violations = auditConfigInvariants(dir, [
+      'apps/desktop/src-tauri/capabilities/default.json',
+    ]);
     expect(violations.some((v) => v.file.endsWith('vite.config.ts'))).toBe(true);
     expect(violations.some((v) => v.file.endsWith('Cargo.toml'))).toBe(true);
+    expect(violations.some((v) => v.file.endsWith('capabilities/default.json'))).toBe(true);
   });
 
   it('CI 与 Release 工作流钉死 40 位 Action SHA、最小权限并在无检出草稿发布中显式绑定 GH_REPO', () => {
