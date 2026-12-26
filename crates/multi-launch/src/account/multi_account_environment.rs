@@ -146,14 +146,10 @@ pub(crate) fn adopt_legacy_account_dir(
     adopt_legacy_dir_between(&legacy_dir, &accounts_root.join(account_id))
 }
 
-// 拒绝将登录缓存放进目录联接，避免多个账号共享可写缓存。
+// 逐级拒绝将登录缓存放进目录联接或符号链接（兼容 OneDrive 云同步根目录），避免多账号共享可写缓存。
 pub(crate) fn private_directory(path: &Path) -> Result<(), String> {
-    fs::create_dir_all(path).map_err(|error| format!("无法创建账号目录：{error}"))?;
-    let metadata = fs::symlink_metadata(path).map_err(|error| error.to_string())?;
-    if !metadata.is_dir() || metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
-        return Err("账号登录目录不是独立目录，已停止启动。".into());
-    }
-    Ok(())
+    crate::storage::reparse_guard::ensure_plain_dir_all(path)
+        .map_err(|_| "账号登录目录不是独立目录，已停止启动。".to_owned())
 }
 
 // command 为游戏命令，profile 为私有目录，desktop 为系统实际桌面；返回准备结果，父环境不变。

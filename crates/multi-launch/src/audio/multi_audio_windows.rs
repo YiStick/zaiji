@@ -1,6 +1,6 @@
 // 会话原值先持久保存，退出或异常重启后按完整进程身份恢复音量与独立静音状态。
 use crate::{
-    multi_account_process,
+    multi_account_process::{self, AccountProcess},
     multi_audio_sessions::visit,
     multi_audio_store::{self as store, Original},
 };
@@ -24,16 +24,16 @@ use windows::{
 use windows_sys::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId};
 
 pub struct SessionVolumes {
-    // 只复用线程内的枚举器，端点和会话继续实时读取；释放顺序必须早于CoUninitialize。
     devices: Option<IMMDeviceEnumerator>,
-    // 进程存活期间持有恢复文件的管理权。
     _lock: File,
     root: PathBuf,
     originals: HashMap<String, Original>,
     pub route_mismatches: usize,
 }
+
 // 仅比较窗口归属，不切换用户焦点。
 pub fn foreground_pid() -> Option<u32> {
+    // SAFETY: GetForegroundWindow 与 GetWindowThreadProcessId 为只读前台窗口归属查询。
     unsafe {
         let hwnd = GetForegroundWindow();
         if hwnd.is_null() {
@@ -44,23 +44,23 @@ pub fn foreground_pid() -> Option<u32> {
         (pid != 0).then_some(pid)
     }
 }
+
 impl SessionVolumes {
-    // wait 表示新客户端可等待旧恢复进程，监护进程不得抢占新管理器。
     pub fn new(root: PathBuf, wait: bool) -> Result<Self, String> {
         let lock = store::lock(&root, wait)?;
         let originals = store::load(&root)?;
+        // SAFETY: 当前音频工作线程初始化多线程 COM 公寓，析构时成对调用 CoUninitialize。
         unsafe {
             CoInitializeEx(None, COINIT_MULTITHREADED)
                 .ok()
                 .map_err(|e| e.to_string())?;
         }
-        // SAFETY：当前线程已初始化COM；创建失败时立即平衡初始化计数，不遗留对象。
+        // SAFETY: 当前线程已初始化 COM；创建失败时立即平衡初始化计数。
         let devices = match unsafe { CoCreateInstance(&MMDeviceEnumerator, None, CLSCTX_ALL) } {
             Ok(devices) => devices,
             Err(error) => {
-                unsafe {
-                    CoUninitialize();
-                }
+                // SAFETY: 与上方成功的 CoInitializeEx 配对卸载。
+                unsafe { CoUninitialize() };
                 return Err(error.to_string());
             }
         };
@@ -72,15 +72,38 @@ impl SessionVolumes {
             route_mismatches: 0,
         })
     }
-    // 调用者核实托管 PID；原值落盘成功前禁止修改任何会话。
-    pub fn apply(&mut self, pids: &[u32], target: impl Fn(u32) -> f32) -> Result<(), String> {
-        let owned: HashSet<_> = pids.iter().copied().collect();
+
+    fn prune_dead(&mut self, processes: &HashMap<u32, AccountProcess>) {
+        if self.originals.is_empty() {
+            return;
+        }
+        let before = self.originals.len();
+        self.originals.retain(|_, orig| {
+            processes.get(&orig.process.pid).is_some_and(|p| {
+                p.created == orig.process.created
+                    && p.image.eq_ignore_ascii_case(&orig.process.image)
+            }) || multi_account_process::is_running(&orig.process).unwrap_or(false)
+        });
+        if self.originals.len() != before {
+            let _ = store::save(&self.root, &self.originals);
+        }
+    }
+
+    // 调用者传入经核实的托管进程三元组表；清理已退历史记录且原值落盘前禁止修改任何会话。
+    pub fn apply(
+        &mut self,
+        processes: &HashMap<u32, AccountProcess>,
+        target: impl Fn(u32) -> f32,
+    ) -> Result<(), String> {
+        self.prune_dead(processes);
+        let owned: HashSet<_> = processes.keys().copied().collect();
         let mut mismatched = HashSet::new();
         let result = visit(
             self.devices.as_ref().ok_or("音频枚举器已释放。")?,
             &owned,
             |session, pid, key, is_default| {
                 let volume: ISimpleAudioVolume = session.cast().map_err(|e| e.to_string())?;
+                // SAFETY: COM 在本线程已初始化，session 与 volume 为本次枚举有效接口。
                 unsafe {
                     if !is_default && session.GetState().ok() == Some(AudioSessionStateActive) {
                         mismatched.insert(pid);
@@ -88,23 +111,24 @@ impl SessionVolumes {
                     let current = volume.GetMasterVolume().map_err(|e| e.to_string())?;
                     let muted = volume.GetMute().map_err(|e| e.to_string())?.as_bool();
                     if let Some(existing) = self.originals.get(&key) {
-                        // 修改已有会话前再次三重核验进程身份，防止 PID 复用误操作无关进程。
                         if existing.process.pid != pid
                             || !multi_account_process::is_running(&existing.process)?
                         {
                             return Ok(());
                         }
                     } else {
-                        let process = multi_account_process::inspect(pid, String::new())?
-                            .ok_or("游戏音频进程已退出。")?;
-                        self.originals.insert(
-                            key.clone(),
-                            Original {
-                                process,
-                                volume: current,
-                                muted,
-                            },
-                        );
+                        let Some(expected) = processes.get(&pid) else {
+                            return Ok(());
+                        };
+                        if !multi_account_process::is_running(expected)? {
+                            return Ok(());
+                        }
+                        let orig = Original {
+                            process: expected.clone(),
+                            volume: current,
+                            muted,
+                        };
+                        self.originals.insert(key.clone(), orig);
                         if let Err(error) = store::save(&self.root, &self.originals) {
                             self.originals.remove(&key);
                             return Err(error);
@@ -128,21 +152,19 @@ impl SessionVolumes {
         self.route_mismatches = mismatched.len();
         result
     }
+
     // 未重新出现的设备保留记录；已退出或 PID 复用的进程只移除记录，不修改其音频。
     pub fn restore(&mut self) -> Result<(), String> {
         let mut owned = HashSet::new();
-        let mut dead = Vec::new();
-        for (key, original) in &self.originals {
-            if multi_account_process::is_running(&original.process)? {
-                owned.insert(original.process.pid);
-            } else {
-                dead.push(key.clone());
+        let before = self.originals.len();
+        self.originals.retain(|_, orig| {
+            let live = multi_account_process::is_running(&orig.process).unwrap_or(false);
+            if live {
+                owned.insert(orig.process.pid);
             }
-        }
-        for key in &dead {
-            self.originals.remove(key);
-        }
-        let mut changed = !dead.is_empty();
+            live
+        });
+        let mut changed = self.originals.len() != before;
         let result = visit(
             self.devices.as_ref().ok_or("音频枚举器已释放。")?,
             &owned,
@@ -154,6 +176,7 @@ impl SessionVolumes {
                         return Ok(());
                     }
                     let volume: ISimpleAudioVolume = session.cast().map_err(|e| e.to_string())?;
+                    // SAFETY: COM 在本线程已初始化，恢复先前读取到的游戏会话原始音量与静音态。
                     unsafe {
                         volume
                             .SetMasterVolume(original.volume, ptr::null())
@@ -175,11 +198,11 @@ impl SessionVolumes {
         result
     }
 }
+
 impl Drop for SessionVolumes {
     fn drop(&mut self) {
         drop(self.devices.take());
-        unsafe {
-            CoUninitialize();
-        }
+        // SAFETY: 先释放 COM 接口指针再卸载本线程 COM 公寓。
+        unsafe { CoUninitialize() };
     }
 }

@@ -16,6 +16,12 @@ pub fn grid_positions(
     margin: i32,
     options: GridOptions,
 ) -> Result<Vec<(i32, i32)>, String> {
+    if windows.is_empty() {
+        return Ok(Vec::new());
+    }
+    if columns == 0 {
+        return Err("网格列数不能为 0。".into());
+    }
     let work_w = work.right - work.left;
     let work_h = work.bottom - work.top;
     let usable_w = (work_w - 2 * margin).max(1);
@@ -128,6 +134,9 @@ fn place_compact_row(
     align_x: GridAlign,
     points: &mut [(i32, i32)],
 ) {
+    if start >= end || end > windows.len() || end > points.len() {
+        return;
+    }
     let mut cursor_x = work.left + margin;
     let mut prev_right = 0;
     for i in start..end {

@@ -120,4 +120,24 @@ fn refuses_linked_documents_and_path_escape() {
     assert!(replace(&fixture.root, "../outside", b"blocked").is_err());
 }
 
+// 连续多次更新配置时，`.update-backups` 自动轮转清理并仅保留最近 10 份历史备份。
+#[test]
+fn prunes_update_backups_to_latest_ten_entries() {
+    let fixture = Fixture::new();
+    for idx in 0..15 {
+        let content = format!(r#"{{"rev":{idx}}}"#);
+        replace(&fixture.root, "Documents/clientconfig", content.as_bytes()).unwrap();
+    }
+    let mut dirs: Vec<_> = fs::read_dir(fixture.root.join(".update-backups"))
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .collect();
+    dirs.sort();
+    assert_eq!(dirs.len(), 10);
+    assert_eq!(
+        fs::read(dirs.last().unwrap().join("clientconfig")).unwrap(),
+        br#"{"rev":13}"#
+    );
+}
+
 // 公共初值保留编码；窗口后来保存的独立设置再次启动时保留，不产生额外备份。

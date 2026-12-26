@@ -16,6 +16,7 @@ use std::{
 
 // 界面设置和后台错误跨线程共享；音频 COM 对象只留在工作线程。
 pub struct AudioState {
+    config_lock: Mutex<()>,
     settings: Mutex<Settings>,
     error: Mutex<Option<String>>,
     route_mismatches: Mutex<usize>,
@@ -26,6 +27,7 @@ pub struct AudioState {
 impl Default for AudioState {
     fn default() -> Self {
         Self {
+            config_lock: Mutex::new(()),
             settings: Mutex::new(Settings {
                 enabled: false,
                 volume: 5,
@@ -49,6 +51,11 @@ pub fn configure_audio(enabled: bool, volume: u8, services: &MultiServices) -> R
     if volume > 100 {
         return Err("音量必须在 0 到 100 之间。".into());
     }
+    let _write_guard = services
+        .audio
+        .config_lock
+        .lock()
+        .map_err(|_| "音量设置不可用。")?;
     let settings = Settings { enabled, volume };
     store::save_settings(&services.paths.audio_dir(), settings)?;
     *services
@@ -112,9 +119,11 @@ pub fn start(services: MultiServices) {
             let result = if stopping || !settings.enabled {
                 sessions.restore()
             } else {
-                handle.launch.running_pids().and_then(|pids| {
+                handle.launch.running_processes().and_then(|processes| {
                     let foreground = crate::multi_audio_windows::foreground_pid();
-                    sessions.apply(&pids, |pid| target_volume(pid, foreground, settings.volume))
+                    sessions.apply(&processes, |pid| {
+                        target_volume(pid, foreground, settings.volume)
+                    })
                 })
             };
             *handle.audio.error.lock().unwrap_or_else(|e| e.into_inner()) = result.err();

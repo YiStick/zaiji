@@ -1,11 +1,14 @@
-// ZaijiCaptionPin 窗口类注册、无激活分层窗口创建及鼠标悬停/按下/点击窗口过程。
+// ZaijiCaptionPin 窗口类注册、无激活分层窗口创建及零 panic / try_borrow 鼠标交互窗口过程。
 use crate::{
     multi_caption_pin_store::{OVERLAYS, PinOverlay},
     multi_caption_pin_zorder::{
         commit_paint, handle_mouse_activate, restore_foreground_if_overlay, toggle_owner_topmost,
     },
 };
-use std::sync::OnceLock;
+use std::{
+    panic::{AssertUnwindSafe, catch_unwind},
+    sync::OnceLock,
+};
 use windows_sys::Win32::{
     Foundation::{HWND, LPARAM, LRESULT, WPARAM},
     UI::{
@@ -23,46 +26,38 @@ use windows_sys::Win32::{
 
 #[link(name = "kernel32")]
 unsafe extern "system" {
-    /// 获取当前可执行模块句柄，用于注册本进程独占的图钉窗口类。
     fn GetModuleHandleW(name: *const u16) -> *mut std::ffi::c_void;
 }
 
-// 本客户端自绘标题栏图钉浮层的唯一窗口类名。
 pub(crate) const PIN_CLASS_NAME: &str = "ZaijiCaptionPin";
-// Win32 TrackMouseEvent(TME_LEAVE) 投递的鼠标离开客户区消息编号（WinUser.h）。
 pub(crate) const WM_MOUSELEAVE: u32 = 0x02A3;
 
-/// 进程内仅注册一次 ZaijiCaptionPin 窗口类，返回带空终止符的 UTF-16 类名切片。
 fn ensure_window_class() -> Result<&'static [u16], String> {
     static CLASS_NAME: OnceLock<Result<Vec<u16>, String>> = OnceLock::new();
     let registered = CLASS_NAME.get_or_init(|| {
-        let wide: Vec<u16> = PIN_CLASS_NAME
-            .encode_utf16()
-            .chain(std::iter::once(0))
-            .collect();
-        // SAFETY: 仅读取进程模块句柄与系统内置箭头光标，不修改全局状态。
-        let desc = WNDCLASSEXW {
-            cbSize: std::mem::size_of::<WNDCLASSEXW>() as u32,
-            lpfnWndProc: Some(pin_wnd_proc),
-            hInstance: unsafe { GetModuleHandleW(std::ptr::null()) },
-            hCursor: unsafe { LoadCursorW(std::ptr::null_mut(), IDC_ARROW) },
-            lpszClassName: wide.as_ptr(),
-            ..Default::default()
-        };
-        // SAFETY: desc 全部字段已初始化，wide 生命周期覆盖 RegisterClassExW 调用。
-        if unsafe { RegisterClassExW(&desc) } == 0 {
-            return Err(std::io::Error::last_os_error().to_string());
+        let wide: Vec<u16> = PIN_CLASS_NAME.encode_utf16().chain(Some(0)).collect();
+        // SAFETY: 仅读取进程模块句柄与系统内置箭头光标，并注册本进程独占浮层窗口类。
+        unsafe {
+            let desc = WNDCLASSEXW {
+                cbSize: std::mem::size_of::<WNDCLASSEXW>() as u32,
+                lpfnWndProc: Some(pin_wnd_proc),
+                hInstance: GetModuleHandleW(std::ptr::null()),
+                hCursor: LoadCursorW(std::ptr::null_mut(), IDC_ARROW),
+                lpszClassName: wide.as_ptr(),
+                ..Default::default()
+            };
+            if RegisterClassExW(&desc) == 0 {
+                return Err(std::io::Error::last_os_error().to_string());
+            }
         }
         Ok(wide)
     });
     registered.as_deref().map_err(Clone::clone)
 }
 
-/// 在当前消息线程为 owner 创建无父分层浮窗（激活策略由 WM_MOUSEACTIVATE 精确控制）。
 pub(crate) fn create_overlay_window(owner: HWND) -> Result<HWND, String> {
     let class_name = ensure_window_class()?;
-    // SAFETY: 不传跨进程 owner 规避 AttachThreadInput 挂起；常驻 WS_EX_TOPMOST 防前台主窗压底，
-    //         配精准遮挡检测按需隐藏；不加 WS_EX_NOACTIVATE，由 WM_MOUSEACTIVATE 按需放行激活。
+    // SAFETY: 不传跨进程 owner 规避 AttachThreadInput 挂起；常驻 WS_EX_TOPMOST 配精准遮挡显隐控制。
     let hwnd = unsafe {
         CreateWindowExW(
             WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST,
@@ -87,7 +82,6 @@ pub(crate) fn create_overlay_window(owner: HWND) -> Result<HWND, String> {
     Ok(hwnd)
 }
 
-/// 从鼠标消息 LPARAM 拆出带符号客户区坐标，并判断是否位于当前浮层矩形内。
 fn is_inside(entry: &PinOverlay, lparam: LPARAM) -> bool {
     let (x, y) = (
         (lparam & 0xFFFF) as i16 as i32,
@@ -97,19 +91,18 @@ fn is_inside(entry: &PinOverlay, lparam: LPARAM) -> bool {
     x >= 0 && y >= 0 && x < w && y < h
 }
 
-/// 在脱离 RefCell 借用后重绘指定主窗的浮层（如存在且视觉状态已变化）。
-fn repaint_owner(owner_key: usize) {
-    let paint = OVERLAYS.with(|map| {
-        map.borrow_mut()
-            .get_mut(&owner_key)
-            .and_then(PinOverlay::prepare_paint)
-    });
-    commit_paint(paint, None);
+fn with_entry_mut<R>(owner_key: usize, f: impl FnOnce(&mut PinOverlay) -> R) -> Option<R> {
+    OVERLAYS.with(|map| map.try_borrow_mut().ok()?.get_mut(&owner_key).map(f))
 }
 
-/// 注册 TrackMouseEvent(TME_LEAVE)，确保指针离开浮层矩形时系统投递 WM_MOUSELEAVE。
+fn repaint_owner(owner_key: usize) {
+    commit_paint(
+        with_entry_mut(owner_key, PinOverlay::prepare_paint).flatten(),
+        None,
+    );
+}
+
 fn arm_mouse_leave(hwnd: HWND) {
-    // track 声明仅监听鼠标离开事件，悬停超时留零。
     let mut track = TRACKMOUSEEVENT {
         cbSize: std::mem::size_of::<TRACKMOUSEEVENT>() as u32,
         dwFlags: TME_LEAVE,
@@ -120,63 +113,41 @@ fn arm_mouse_leave(hwnd: HWND) {
     unsafe { TrackMouseEvent(&mut track) };
 }
 
-/// ZaijiCaptionPin 浮层窗口过程：拦截激活、跟踪悬停/按下高亮并响应左键点击置顶切换。
-unsafe extern "system" fn pin_wnd_proc(
-    hwnd: HWND,
-    msg: u32,
-    wparam: WPARAM,
-    lparam: LPARAM,
-) -> LRESULT {
-    // owner_key 由创建阶段写入 GWLP_USERDATA，用于在线程局部表索引当前浮层。
+fn handle_pin_message(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
     // SAFETY: GetWindowLongPtrW 只读查询本线程浮层绑定的主窗句柄值。
     let owner_key = unsafe { GetWindowLongPtrW(hwnd, GWLP_USERDATA) as usize };
     match msg {
         WM_MOUSEACTIVATE => handle_mouse_activate(owner_key, lparam),
         WM_NCHITTEST => HTCLIENT as LRESULT,
         WM_MOUSEMOVE => {
-            let need_track = OVERLAYS.with(|map| {
-                map.borrow_mut().get_mut(&owner_key).is_some_and(|entry| {
-                    let inside = is_inside(entry, lparam);
-                    entry.on_mouse_move(inside)
-                })
-            });
-            if need_track {
+            if with_entry_mut(owner_key, |e| e.on_mouse_move(is_inside(e, lparam))).unwrap_or(false)
+            {
                 arm_mouse_leave(hwnd);
             }
             repaint_owner(owner_key);
             0
         }
         WM_MOUSELEAVE => {
-            OVERLAYS.with(|map| {
-                if let Some(entry) = map.borrow_mut().get_mut(&owner_key) {
-                    entry.hovered = false;
-                }
-            });
+            let _ = with_entry_mut(owner_key, |e| e.hovered = false);
             repaint_owner(owner_key);
             0
         }
         WM_LBUTTONDOWN => {
-            // 先调用 SetCapture 再置按下态，防止已有捕获时同步派发的 WM_CAPTURECHANGED 误清状态。
+            // SAFETY: 先捕获鼠标再置按下态，防止同步派发的 WM_CAPTURECHANGED 误清状态。
             unsafe { SetCapture(hwnd) };
-            OVERLAYS.with(|map| {
-                if let Some(entry) = map.borrow_mut().get_mut(&owner_key) {
-                    entry.hovered = true;
-                    entry.pressed = true;
-                    entry.pressed_inside = true;
-                }
+            let _ = with_entry_mut(owner_key, |entry| {
+                entry.hovered = true;
+                entry.pressed = true;
+                entry.pressed_inside = true;
             });
             repaint_owner(owner_key);
             0
         }
         WM_LBUTTONUP => {
-            let (should_toggle, rearm_leave) = OVERLAYS.with(|map| {
-                map.borrow_mut()
-                    .get_mut(&owner_key)
-                    .map_or((false, false), |entry| {
-                        let inside = is_inside(entry, lparam);
-                        entry.on_lbutton_up(inside)
-                    })
-            });
+            let (should_toggle, rearm_leave) =
+                with_entry_mut(owner_key, |e| e.on_lbutton_up(is_inside(e, lparam)))
+                    .unwrap_or((false, false));
+            // SAFETY: 释放本线程鼠标捕获。
             unsafe { ReleaseCapture() };
             if rearm_leave {
                 arm_mouse_leave(hwnd);
@@ -190,17 +161,27 @@ unsafe extern "system" fn pin_wnd_proc(
             0
         }
         WM_CAPTURECHANGED => {
-            let was_pressed = OVERLAYS.with(|map| {
-                map.borrow_mut()
-                    .get_mut(&owner_key)
-                    .is_some_and(PinOverlay::on_capture_lost)
-            });
-            if was_pressed {
+            if with_entry_mut(owner_key, PinOverlay::on_capture_lost).unwrap_or(false) {
                 restore_foreground_if_overlay(owner_key, hwnd);
                 repaint_owner(owner_key);
             }
             0
         }
+        // SAFETY: 未拦截的其余消息转交系统默认窗口过程。
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
     }
+}
+
+/// ZaijiCaptionPin 浮层窗口过程：全程 `try_borrow` + `catch_unwind` 守护，严禁跨 FFI 边界展开。
+unsafe extern "system" fn pin_wnd_proc(
+    hwnd: HWND,
+    msg: u32,
+    wparam: WPARAM,
+    lparam: LPARAM,
+) -> LRESULT {
+    catch_unwind(AssertUnwindSafe(|| {
+        handle_pin_message(hwnd, msg, wparam, lparam)
+    }))
+    // SAFETY: 极端异常兜底交由系统默认窗口过程，防止跨 `extern "system"` 触发进程中止。
+    .unwrap_or_else(|_| unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) })
 }

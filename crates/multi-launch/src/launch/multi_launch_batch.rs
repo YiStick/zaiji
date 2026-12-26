@@ -1,5 +1,5 @@
 // 单次批量启动共享安装校验和公共设置快照；不跨批次缓存，不跳过逐实例目录及进程身份检查。
-use super::{LaunchState, check_root, validate_id};
+use super::{LaunchState, check_root, normalize_id};
 use crate::{
     multi_game_settings::GameSettings, multi_game_update::UpdateWeek, runtime::MultiServices,
 };
@@ -28,10 +28,12 @@ pub(crate) fn gate(
             crate::multi_startup_gate::InitializationGate::new(1),
         ));
     };
+    let token_norm = normalize_id(token)?;
+    let id_norm = normalize_id(id)?;
     let prepared = state.3.lock().map_err(|_| "批次状态不可用。")?;
     let batch = prepared
         .as_ref()
-        .filter(|batch| batch.token == token && batch.ids.contains(id))
+        .filter(|batch| batch.token == token_norm && batch.ids.contains(&id_norm))
         .ok_or("初始化批次已失效。")?;
     Ok(std::sync::Arc::clone(&batch.gate))
 }
@@ -72,7 +74,7 @@ pub fn begin_launch_batch(
 ) -> Result<bool, String> {
     // 固定本批次的周更时段，准备耗时不使时段外的请求进入检查。
     let update_week = UpdateWeek::at(requested_at);
-    validate_id(&token)?;
+    let token = normalize_id(&token)?;
     let concurrency = concurrency.unwrap_or(8);
     if !(1..=50).contains(&concurrency) {
         return Err("初始化并发数无效。".into());
@@ -80,12 +82,11 @@ pub fn begin_launch_batch(
     if ids.is_empty() || ids.len() > MAX_WINDOWS {
         return Err("批次窗口数量无效。".into());
     }
-    for id in &ids {
-        validate_id(id)?;
-    }
-    // allowed 不接受重复实例；state 的启动锁防止准备与单窗创建同时修改资源。
     let requested = ids.len();
-    let allowed: HashSet<_> = ids.into_iter().collect();
+    let mut allowed = HashSet::with_capacity(requested);
+    for raw_id in ids {
+        allowed.insert(normalize_id(&raw_id)?);
+    }
     if allowed.len() != requested {
         return Err("批次中存在重复窗口。".into());
     }
@@ -140,6 +141,7 @@ pub fn launch_batch_diagnostics(
     token: String,
     state: &LaunchState,
 ) -> Result<crate::multi_launch_prefetch::PrefetchReport, String> {
+    let token = normalize_id(&token)?;
     state
         .3
         .lock()
@@ -159,15 +161,17 @@ pub(crate) fn prepared(
     id: &str,
     now: SystemTime,
 ) -> Result<(PathBuf, GameSettings, Option<UpdateWeek>), String> {
+    let token_norm = normalize_id(token)?;
+    let id_norm = normalize_id(id)?;
     let batch = state
         .3
         .lock()
         .map_err(|_| "批次准备状态不可用。")?
         .clone()
         .ok_or("启动批次未准备，请重新启动。")?;
-    if batch.token != token
+    if batch.token != token_norm
         || batch.requested_root != root
-        || !batch.ids.contains(id)
+        || !batch.ids.contains(&id_norm)
         || batch.prepared.elapsed() >= BATCH_LIFETIME
     {
         return Err("启动批次已过期或配置不匹配，请重新启动。".into());
@@ -192,10 +196,11 @@ pub fn end_launch_batch(token: String, services: &MultiServices) -> Result<(), S
 
 /// state 为本客户端批次槽位；token 只清理它拥有的快照，并在无其他活跃批次时兜底恢复托管进程优先级。
 pub(super) fn release(state: &LaunchState, token: &str) -> Result<(), String> {
+    let token_norm = normalize_id(token)?;
     let should_restore = {
         let mut slot = state.3.lock().map_err(|_| "批次准备状态不可用。")?;
         match slot.as_ref() {
-            Some(batch) if batch.token == token => {
+            Some(batch) if batch.token == token_norm => {
                 *slot = None;
                 crate::multi_window_size_lock::preference::cancel_deferral();
                 true

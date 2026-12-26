@@ -20,3 +20,4 @@ pub mod multi_launch_size;
 pub mod multi_launch_state;
 pub mod multi_managed_process;
 pub mod multi_network_probe;
+pub mod multi_uuid;

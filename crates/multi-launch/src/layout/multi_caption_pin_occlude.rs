@@ -1,5 +1,6 @@
-// 四重真遮挡判定：透明边框剥离、核心框定向内缩、异形区域过滤与 WM_NCHITTEST/WindowFromPoint 核验。
+// 四重真遮挡判定：透明边框剥离、核心框定向内缩、异形区域过滤与有界预算（≤ 60ms）WM_NCHITTEST/WindowFromPoint 核验。
 use crate::{multi_caption_pin_proc::PIN_CLASS_NAME, multi_window_caption::is_cloaked};
+use std::time::{Duration, Instant};
 use windows_sys::Win32::{
     Foundation::{HWND, LPARAM, POINT, RECT},
     Graphics::Gdi::{
@@ -17,9 +18,10 @@ use windows_sys::Win32::{
 #[path = "multi_caption_pin_occlude_geom.rs"]
 mod geom;
 
-/// Z 序向上遍历上限与命中测试超时（毫秒）。
+/// Z 序向上遍历上限、单窗口命中测试超时及单轮遮挡检测累计最大等待预算（防挂起窗口拖慢线程）。
 const MAX_OCCLUDE_WALK_STEPS: usize = 128;
 const HITTEST_TIMEOUT_MS: u32 = 15;
+const MAX_OCCLUDE_BUDGET: Duration = Duration::from_millis(60);
 
 /// RAII 管理临时 Win32 区域句柄，确保每次异形窗区域查询零 GDI 泄漏。
 struct TempRgn(HRGN);
@@ -100,9 +102,10 @@ fn is_hit_transparent_at(cur: HWND, px: i32, py: i32) -> bool {
     ok != 0 && (hit as isize == HTTRANSPARENT as isize || hit as isize == HTNOWHERE as isize)
 }
 
-/// 检查 owner 上方是否存在实际不透明且真实拦截命中的窗口覆盖图钉核心框，命中时返回其句柄。
+/// 检查 owner 上方是否存在实际不透明且真实拦截命中的窗口覆盖图钉核心框（累计等待 ≤ 60ms）。
 pub(crate) fn find_occluder(owner: HWND, overlay: HWND, rect: &RECT) -> Option<HWND> {
     let core = geom::pin_core_rect(owner, rect)?;
+    let budget_start = Instant::now();
     // SAFETY: IsWindowVisible 与 GetWindow(GW_HWNDPREV) 均为只读状态与 Z 序链查询。
     let (overlay_hidden, mut cur) =
         unsafe { (IsWindowVisible(overlay) == 0, GetWindow(owner, GW_HWNDPREV)) };
@@ -116,21 +119,26 @@ pub(crate) fn find_occluder(owner: HWND, overlay: HWND, rect: &RECT) -> Option<H
             && bounds.bottom - bounds.top > 1
             && let Some((px, py)) = geom::intersection_center(&bounds, &core)
             && !is_excluded_by_region(cur, px, py)
-            && !is_hit_transparent_at(cur, px, py)
         {
-            if overlay_hidden {
-                // SAFETY: WindowFromPoint 与 GetAncestor 为纯只读屏幕命中查询。
-                let reaches_owner = unsafe {
-                    let hit = WindowFromPoint(POINT { x: px, y: py });
-                    !hit.is_null() && (hit == owner || GetAncestor(hit, GA_ROOT) == owner)
-                };
-                if reaches_owner {
-                    // SAFETY: cur 非空，跳过未真实阻挡主窗的候选句柄继续向上检查。
-                    cur = unsafe { GetWindow(cur, GW_HWNDPREV) };
-                    continue;
-                }
+            if budget_start.elapsed() >= MAX_OCCLUDE_BUDGET {
+                // 第三方窗口命中测试累计耗时已达上限，保守视为遮挡以避免阻塞图钉消息泵。
+                return Some(cur);
             }
-            return Some(cur);
+            if !is_hit_transparent_at(cur, px, py) {
+                if overlay_hidden {
+                    // SAFETY: WindowFromPoint 与 GetAncestor 为纯只读屏幕命中查询。
+                    let reaches_owner = unsafe {
+                        let hit = WindowFromPoint(POINT { x: px, y: py });
+                        !hit.is_null() && (hit == owner || GetAncestor(hit, GA_ROOT) == owner)
+                    };
+                    if reaches_owner {
+                        // SAFETY: cur 非空，跳过未真实阻挡主窗的候选句柄继续向上检查。
+                        cur = unsafe { GetWindow(cur, GW_HWNDPREV) };
+                        continue;
+                    }
+                }
+                return Some(cur);
+            }
         }
         // SAFETY: cur 非空，向上推进至前一个顶层窗口。
         cur = unsafe { GetWindow(cur, GW_HWNDPREV) };

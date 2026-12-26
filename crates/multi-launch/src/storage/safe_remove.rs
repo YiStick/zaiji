@@ -1,8 +1,11 @@
-//! 纯安全 Rust（零 `unsafe`）NTFS 重解析点零穿透递归删除器。
+//! NTFS 重解析点零穿透递归删除器（兼容 OneDrive 按需云同步标签，对联接与符号链接仅摘外壳）。
 //!
-//! 遇到任何 NTFS Junction、目录符号链接、文件符号链接或挂载点（`FILE_ATTRIBUTE_REPARSE_POINT`）
-//! 时仅摘除联接外壳并立即返回，绝不遍历或修改外部目标目录；严禁调用 `std::fs::remove_dir_all`。
+//! 遇到任何 NTFS Junction、目录符号链接、文件符号链接或未知重解析点时仅摘除联接外壳并立即返回，
+//! 绝不遍历或修改外部目标目录；对合法 OneDrive 云同步目录与云占位文件正常递归清理。
 
+use crate::storage::reparse_guard::{
+    FILE_ATTRIBUTE_REPARSE_POINT, is_cloud_reparse_tag, is_forbidden_reparse, read_reparse_tag,
+};
 use std::{
     fs,
     io::ErrorKind,
@@ -10,8 +13,6 @@ use std::{
     path::{Component, Path, PathBuf},
 };
 
-/// Windows 重解析点文件属性位（`FILE_ATTRIBUTE_REPARSE_POINT`）。
-const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
 /// Windows 目录文件属性位（`FILE_ATTRIBUTE_DIRECTORY`）；Rust `is_dir()` 对目录重解析点返回 false。
 const FILE_ATTRIBUTE_DIRECTORY: u32 = 0x10;
 
@@ -46,8 +47,7 @@ fn validate_boundary(target: &Path, allowed_parent: &Path) -> Result<PathBuf, St
     }
     let parent_meta = fs::symlink_metadata(allowed_parent)
         .map_err(|error| format!("无法核验清理父目录：{error}"))?;
-    if !parent_meta.is_dir() || (parent_meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0
-    {
+    if !parent_meta.is_dir() || is_forbidden_reparse(allowed_parent, &parent_meta) {
         return Err("清理父目录不是独立实体目录，已拒绝执行。".into());
     }
     let canonical_parent =
@@ -77,8 +77,11 @@ fn remove_node(path: &Path) -> Result<(), String> {
     let attrs = metadata.file_attributes();
     let is_reparse = (attrs & FILE_ATTRIBUTE_REPARSE_POINT) != 0;
     let is_dir_attr = (attrs & FILE_ATTRIBUTE_DIRECTORY) != 0;
-    if is_reparse {
-        // 严禁对重解析点调用 std::fs::set_permissions（在 Windows 上会穿透修改外部目标属性）。
+    let is_cloud = is_reparse
+        && !metadata.file_type().is_symlink()
+        && read_reparse_tag(&clean).is_some_and(is_cloud_reparse_tag);
+    if is_reparse && !is_cloud {
+        // 严禁对联接/符号链接调用 std::fs::set_permissions（在 Windows 上会穿透修改外部目标属性）。
         return if is_dir_attr {
             // Windows 上 `fs::remove_dir` 底层调用 RemoveDirectoryW，仅摘除目录联接/符号链接外壳。
             fs::remove_dir(&clean)
@@ -88,7 +91,7 @@ fn remove_node(path: &Path) -> Result<(), String> {
                 .map_err(|error| format!("无法摘除文件链接 {}：{error}", clean.display()))
         };
     }
-    if !metadata.is_dir() {
+    if !is_dir_attr && !metadata.is_dir() {
         clear_readonly_if_needed(&clean, &metadata);
         return fs::remove_file(&clean)
             .map_err(|error| format!("无法删除文件 {}：{error}", clean.display()));

@@ -1,7 +1,8 @@
 //! 残缺实例壳层非破坏性修复：补建缺失共享联接、顶层配置与就绪标记，保护已有 `Documents` 数据。
 
 use crate::{
-    multi_account_environment::private_directory, multi_launch::check_root, multi_resources::SHARED,
+    multi_account_environment::private_directory, multi_launch::check_root,
+    multi_resources::SHARED, storage::reparse_guard::is_forbidden_reparse,
 };
 use serde::Serialize;
 use std::{fs, io::ErrorKind, os::windows::fs::MetadataExt, path::Path};
@@ -99,8 +100,32 @@ pub fn repair_instance_shell(
             continue;
         }
         let destination = instance.join(&name);
-        if destination.exists() {
-            continue;
+        match fs::symlink_metadata(&destination) {
+            Ok(meta) if meta.is_file() && !is_forbidden_reparse(&destination, &meta) => continue,
+            Ok(meta) if is_forbidden_reparse(&destination, &meta) => {
+                // 先摘除悬空或异常符号链接/重解析点外壳，严禁通过悬空链接跟随写外部文件。
+                let res = if (meta.file_attributes() & 0x10) != 0 {
+                    fs::remove_dir(&destination)
+                } else {
+                    fs::remove_file(&destination)
+                };
+                res.map_err(|error| {
+                    format!("无法清理实例异常链接 {}：{error}", name.to_string_lossy())
+                })?;
+            }
+            Ok(_) => {
+                return Err(format!(
+                    "实例顶层文件位置存在同名目录 {}，已停止修复。",
+                    name.to_string_lossy()
+                ));
+            }
+            Err(error) if error.kind() == ErrorKind::NotFound => {}
+            Err(error) => {
+                return Err(format!(
+                    "无法检查实例顶层文件 {}：{error}",
+                    name.to_string_lossy()
+                ));
+            }
         }
         fs::copy(entry.path(), &destination)
             .map_err(|error| format!("无法补拷实例顶层文件 {}：{error}", name.to_string_lossy()))?;
@@ -117,3 +142,7 @@ pub fn repair_instance_shell(
     let _ = is_running;
     Ok(report)
 }
+
+#[cfg(test)]
+#[path = "multi_instance_repair_tests.rs"]
+mod tests;

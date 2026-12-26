@@ -1,4 +1,4 @@
-// 负责受管主窗的置顶状态查询、跨进程前景权移交置顶切换及取消点击时的焦点归还。
+// 负责受管主窗的置顶状态查询、跨进程前景权移交置顶切换及取消点击时的焦点归还（全程 try_borrow 零阻塞）。
 use crate::{
     multi_caption_pin_store::OVERLAYS,
     multi_caption_pin_theme::detect_titlebar_tone,
@@ -33,7 +33,9 @@ pub(crate) fn handle_mouse_activate(owner_key: usize, lparam: LPARAM) -> LRESULT
     let fg = unsafe { GetForegroundWindow() };
     if trigger_msg == WM_LBUTTONDOWN && fg != owner && !is_topmost(owner) {
         OVERLAYS.with(|map| {
-            if let Some(entry) = map.borrow_mut().get_mut(&owner_key) {
+            if let Ok(mut map) = map.try_borrow_mut()
+                && let Some(entry) = map.get_mut(&owner_key)
+            {
                 entry.prev_foreground = fg;
             }
         });
@@ -45,9 +47,10 @@ pub(crate) fn handle_mouse_activate(owner_key: usize, lparam: LPARAM) -> LRESULT
 /// 若取消点击或捕获丢失时焦点仍停留在图钉浮层上，归还给原前景窗口，绝不滞留浮层焦点。
 pub(crate) fn restore_foreground_if_overlay(owner_key: usize, overlay: HWND) {
     let prev = OVERLAYS.with(|map| {
-        map.borrow_mut()
-            .get_mut(&owner_key)
-            .map(|entry| std::mem::replace(&mut entry.prev_foreground, std::ptr::null_mut()))
+        map.try_borrow_mut().ok().and_then(|mut m| {
+            m.get_mut(&owner_key)
+                .map(|entry| std::mem::replace(&mut entry.prev_foreground, std::ptr::null_mut()))
+        })
     });
     let Some(prev) = prev else {
         return;
@@ -65,7 +68,7 @@ pub(crate) fn restore_foreground_if_overlay(owner_key: usize, overlay: HWND) {
     }
 }
 
-/// 切换所属主窗的 WS_EX_TOPMOST 置顶状态，并同步刷新浮层实心/描边图标与 Z 序。
+/// 切换所属主窗的 WS_EX_TOPMOST 置顶状态，并在零借用状态下完成 DWM 查询后同步刷新浮层图标与 Z 序。
 pub(crate) fn toggle_owner_topmost(owner_key: usize) {
     let owner = owner_key as HWND;
     // SAFETY: IsWindow 只读核实主窗句柄有效性，失效时直接返回。
@@ -73,15 +76,17 @@ pub(crate) fn toggle_owner_topmost(owner_key: usize) {
         return;
     }
     let (overlay_hwnd, prev_fg) = OVERLAYS.with(|map| {
-        map.borrow_mut().get_mut(&owner_key).map_or(
-            (std::ptr::null_mut(), std::ptr::null_mut()),
-            |entry| {
-                (
-                    entry.overlay,
-                    std::mem::replace(&mut entry.prev_foreground, std::ptr::null_mut()),
-                )
-            },
-        )
+        map.try_borrow_mut()
+            .ok()
+            .and_then(|mut m| {
+                m.get_mut(&owner_key).map(|entry| {
+                    (
+                        entry.overlay,
+                        std::mem::replace(&mut entry.prev_foreground, std::ptr::null_mut()),
+                    )
+                })
+            })
+            .unwrap_or((std::ptr::null_mut(), std::ptr::null_mut()))
     });
     let want_topmost = !is_topmost(owner);
     let target_insert = if want_topmost {
@@ -114,21 +119,20 @@ pub(crate) fn toggle_owner_topmost(owner_key: usize) {
             SetForegroundWindow(prev_fg);
         }
     }
-    // 先于 CPU 位图渲染立即恢复浮层 Z 序，消除主窗置顶后 1 帧 DWM 压盖浮层引起的轻微闪烁。
     if !overlay_hwnd.is_null() {
         sync_z_order(owner, overlay_hwnd, false);
     }
-    // 操作后重新读取主窗真实置顶与前景状态，避免图标与实际窗口层级脱节。
     let actual_pinned = is_topmost(owner);
     // SAFETY: GetForegroundWindow 仅只读获取当前前台窗口句柄。
     let fg = unsafe { GetForegroundWindow() };
     let active = fg == owner || fg == overlay_hwnd;
+    let tone = detect_titlebar_tone(owner, active);
     let paint = OVERLAYS.with(|map| {
-        let mut map = map.borrow_mut();
+        let mut map = map.try_borrow_mut().ok()?;
         let entry = map.get_mut(&owner_key)?;
         entry.pinned = actual_pinned;
         entry.active = active;
-        entry.tone = detect_titlebar_tone(owner, active);
+        entry.tone = tone;
         entry.prepare_paint()
     });
     commit_paint(paint, None);

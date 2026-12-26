@@ -43,30 +43,46 @@ pub fn lock(root: &Path, wait: bool) -> Result<fs::File, String> {
     unreachable!()
 }
 
-// 不按当前已被静音的状态覆盖历史基线；损坏时保留文件并停止修改。
+fn is_valid_recovery_entry(entry: &Original) -> bool {
+    entry.volume.is_finite()
+        && (0.0..=1.0).contains(&entry.volume)
+        && Path::new(&entry.process.image)
+            .file_name()
+            .is_some_and(|name| {
+                let s = name.to_string_lossy();
+                s.eq_ignore_ascii_case("onmyoji.exe")
+                    || s.eq_ignore_ascii_case("onmyoji_future.exe")
+            })
+}
+
+// 不按当前已被静音的状态覆盖历史基线；JSON 损坏或版本未知时保留原件报错，个别历史脏项自动剔除自愈。
 pub fn load(root: &Path) -> Result<HashMap<String, Original>, String> {
     let bytes = match fs::read(root.join("recovery.json")) {
         Ok(bytes) => bytes,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(HashMap::new()),
         Err(e) => return Err(e.to_string()),
     };
-    let file: RecoveryFile =
+    let mut file: RecoveryFile =
         serde_json::from_slice(&bytes).map_err(|e| format!("声音恢复记录损坏，已保留：{e}"))?;
-    if file.version != 1
-        || file.sessions.len() > 500
-        || file.sessions.values().any(|entry| {
-            !entry.volume.is_finite()
-                || !(0.0..=1.0).contains(&entry.volume)
-                || !Path::new(&entry.process.image)
-                    .file_name()
-                    .is_some_and(|name| {
-                        let s = name.to_string_lossy();
-                        s.eq_ignore_ascii_case("onmyoji.exe")
-                            || s.eq_ignore_ascii_case("onmyoji_future.exe")
-                    })
-        })
-    {
+    if file.version != 1 {
         return Err("声音恢复记录版本或内容无效。".into());
+    }
+    let before_len = file.sessions.len();
+    file.sessions
+        .retain(|_, entry| is_valid_recovery_entry(entry));
+    if file.sessions.len() > 500 {
+        let keep_keys: Vec<String> = file.sessions.keys().take(500).cloned().collect();
+        file.sessions.retain(|k, _| keep_keys.contains(k));
+    }
+    if file.sessions.len() != before_len {
+        crate::logging::warn(
+            "audio",
+            &format!(
+                "已清理声音恢复记录中的 {} 条异常或超限历史项",
+                before_len - file.sessions.len()
+            ),
+        );
+        let _ = save(root, &file.sessions);
     }
     Ok(file.sessions)
 }
@@ -83,14 +99,10 @@ pub fn save(root: &Path, sessions: &HashMap<String, Original>) -> Result<(), Str
         .map_err(|e| e.to_string())?,
     )
 }
+
 fn atomic_write(root: &Path, name: &str, bytes: &[u8]) -> Result<(), String> {
     crate::multi_account_environment::private_directory(root)?;
-    let temporary = root.join(format!("{name}.next"));
-    let mut file = fs::File::create(&temporary).map_err(|e| e.to_string())?;
-    std::io::Write::write_all(&mut file, bytes).map_err(|e| e.to_string())?;
-    file.sync_all().map_err(|e| e.to_string())?;
-    drop(file);
-    fs::rename(temporary, root.join(name)).map_err(|e| e.to_string())
+    crate::storage::json_store::write_atomic_synced(&root.join(name), bytes, name)
 }
 
 // 后台启动前恢复偏好，避免界面尚未挂载就使用默认开启状态。

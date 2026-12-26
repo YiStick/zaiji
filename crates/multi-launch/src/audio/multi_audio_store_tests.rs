@@ -118,3 +118,53 @@ fn recovery_load_accepts_onmyoji_future_executable() {
     assert_eq!(load(&root).unwrap().len(), 1);
     cleanup(root);
 }
+
+#[test]
+fn recovery_load_heals_dirty_non_game_or_out_of_range_entries() {
+    let root = fixture();
+    fs::create_dir_all(&root).unwrap();
+    let raw = serde_json::json!({
+        "version": 1,
+        "sessions": {
+            "valid": {
+                "process": {
+                    "pid": 10,
+                    "created": 111,
+                    "image": "C:/game/bin/onmyoji.exe",
+                    "window_id": "w1"
+                },
+                "volume": 0.5,
+                "muted": false
+            },
+            "non_game": {
+                "process": {
+                    "pid": 20,
+                    "created": 222,
+                    "image": "C:/Program Files/Browser/chrome.exe",
+                    "window_id": "w2"
+                },
+                "volume": 0.8,
+                "muted": false
+            },
+            "bad_vol": {
+                "process": {
+                    "pid": 30,
+                    "created": 333,
+                    "image": "C:/game/bin/onmyoji.exe",
+                    "window_id": "w3"
+                },
+                "volume": 2.5,
+                "muted": false
+            }
+        }
+    });
+    fs::write(
+        root.join("recovery.json"),
+        serde_json::to_vec(&raw).unwrap(),
+    )
+    .unwrap();
+    let loaded = load(&root).unwrap();
+    assert_eq!(loaded.len(), 1);
+    assert!(loaded.contains_key("valid"));
+    cleanup(root);
+}

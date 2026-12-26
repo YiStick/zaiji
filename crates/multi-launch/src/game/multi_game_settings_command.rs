@@ -55,26 +55,30 @@ fn resolve_valid_root(raw: Option<&str>) -> Option<PathBuf> {
 fn collect_running_sets(
     services: &MultiServices,
 ) -> Result<(HashSet<String>, HashSet<String>), String> {
-    // running_accounts 记录运行中账号档案 ID，account_windows 记录其绑定的窗口 ID。
     let mut running_accounts = HashSet::new();
     let mut account_windows = HashSet::new();
-    {
-        let _lock = services
+    let account_candidates = {
+        let _guard = services
             .account
             .0
             .lock()
             .map_err(|_| "账号档案状态暂不可用。")?;
         let accounts_root = account_store::root(&services.paths);
         if accounts_root.join("accounts.json").exists() {
+            let _file_lock = account_store::lock(&accounts_root)?;
             let file = account_store::load(&accounts_root)?;
-            for record in &file.accounts {
-                if let Some(active) = &record.active
-                    && multi_account_process::is_running(active)?
-                {
-                    running_accounts.insert(record.id.clone());
-                    account_windows.insert(active.window_id.clone());
-                }
-            }
+            file.accounts
+                .into_iter()
+                .filter_map(|record| record.active.map(|active| (record.id, active)))
+                .collect::<Vec<_>>()
+        } else {
+            Vec::new()
+        }
+    };
+    for (account_id, active) in account_candidates {
+        if multi_account_process::is_running(&active)? {
+            running_accounts.insert(account_id);
+            account_windows.insert(active.window_id);
         }
     }
     // identities 从 LaunchState 短锁复制，避免跨进程查询期间持有全局进程表锁。

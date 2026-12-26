@@ -2,7 +2,7 @@
 use crate::{
     multi_account_process::AccountProcess,
     multi_account_store::{self as store, AccountRecord, AccountRole},
-    multi_launch::{instance_status, validate_id},
+    multi_launch::{instance_status, normalize_id},
     runtime::{MultiServices, PlayerIdentity},
 };
 
@@ -25,8 +25,9 @@ pub fn prepare_identify_target(
     account_id: &str,
     services: &MultiServices,
 ) -> Result<IdentifyTarget, String> {
-    validate_id(account_id)?;
-    let pid = instance_status(id.to_owned(), &services.launch)?
+    let id = normalize_id(id)?;
+    let account_id = normalize_id(account_id)?;
+    let pid = instance_status(id.clone(), &services.launch)?
         .pid
         .ok_or("请先启动绑定账号的窗口并进入庭院。")?;
     let _guard = services
@@ -42,17 +43,17 @@ pub fn prepare_identify_target(
         .iter()
         .find(|record| record.id == account_id)
         .ok_or("账号档案不存在。")?;
-    if !record
+    let Some(active) = record
         .active
         .as_ref()
-        .is_some_and(|active| active.pid == pid && active.window_id == id)
-    {
+        .filter(|active| active.pid == pid && active.window_id == id)
+    else {
         return Err("该窗口与账号的运行绑定不一致。".into());
-    }
-    let process_identity = record.active.as_ref().unwrap().clone();
+    };
+    let process_identity = active.clone();
     Ok(IdentifyTarget {
-        window_id: id.to_owned(),
-        account_id: account_id.to_owned(),
+        window_id: id,
+        account_id,
         pid,
         process_identity,
     })
@@ -64,8 +65,10 @@ pub fn commit_identified_role(
     player: &PlayerIdentity,
     services: &MultiServices,
 ) -> Result<AccountRole, String> {
+    let window_id = normalize_id(&target.window_id)?;
+    let account_id = normalize_id(&target.account_id)?;
     let role = role_from_player(player)?;
-    if instance_status(target.window_id.clone(), &services.launch)?.pid != Some(target.pid) {
+    if instance_status(window_id.clone(), &services.launch)?.pid != Some(target.pid) {
         return Err("读取期间窗口已退出或重新启动。".into());
     }
     let _guard = services
@@ -79,23 +82,22 @@ pub fn commit_identified_role(
     let record = file
         .accounts
         .iter_mut()
-        .find(|record| record.id == target.account_id)
+        .find(|record| record.id == account_id)
         .ok_or("账号档案不存在。")?;
     if !record.active.as_ref().is_some_and(|active| {
         active.pid == target.process_identity.pid
             && active.created == target.process_identity.created
-            && active.window_id == target.window_id
+            && active.window_id == window_id
     }) {
         return Err("读取期间账号对应的进程发生变化，请重新核对。".into());
     }
-    finish_record(record, &role, &target.window_id)?;
+    finish_record(record, &role, &window_id)?;
     store::save(&root, &file)?;
     Ok(role)
 }
 
 /// 将 player 的实时读取结果收窄为角色身份，缺失或无效的字段返回核对错误。
 pub fn role_from_player(player: &PlayerIdentity) -> Result<AccountRole, String> {
-    // name 用于档案展示，空白和控制字符不能写入昵称或标题。
     let name = player
         .name
         .as_ref()
@@ -125,7 +127,11 @@ pub fn finish_record(
     ensure_role(record.expected_role.as_ref(), role)?;
     record.label =
         crate::multi_account_names::label(&role.name, role.server_id, role.old_server_id);
-    if record.binding_window_id.as_deref() == Some(window_id) {
+    if record
+        .binding_window_id
+        .as_deref()
+        .is_some_and(|wid| wid.eq_ignore_ascii_case(window_id))
+    {
         record.binding_verified = true;
     }
     record.expected_role = None;

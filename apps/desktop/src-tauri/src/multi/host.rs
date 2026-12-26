@@ -147,6 +147,7 @@ pub(crate) fn initialize_and_restore(app: &AppHandle) -> Result<(), String> {
 /// 退出前恢复所有纯享窗口原生标题栏并销毁自绘浮层。
 pub(crate) fn shutdown_windows(app: &AppHandle) {
     if let Ok(services) = app.state::<MultiHost>().services() {
+        services.binding_watch.shutdown();
         multi_window_pure_preference::shutdown_windows(&services.launch);
     }
 }

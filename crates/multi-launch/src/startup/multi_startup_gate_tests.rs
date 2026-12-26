@@ -49,3 +49,40 @@ fn a_dead_waiter_is_removed_and_does_not_block_the_next_window() {
     drop(held);
     assert!(gate.acquire(|| Ok(true)).is_ok());
 }
+
+#[test]
+fn wakes_without_timeout_stall_and_cleans_up_ticket_if_live_check_panics() {
+    let gate = Arc::new(InitializationGate::new(1));
+    let held = gate.acquire(|| Ok(true)).unwrap();
+    let in_live = Arc::new(Barrier::new(2));
+    let live_released = Arc::new(Barrier::new(2));
+
+    // 1. 在 waiter 执行锁外 `live()` 期间释放前一许可，重获锁后应立即放行而不睡满 250ms。
+    let (g1, b_enter, b_exit) = (gate.clone(), in_live.clone(), live_released.clone());
+    let began = Instant::now();
+    let waiter = std::thread::spawn(move || {
+        let _p = g1
+            .acquire(|| {
+                b_enter.wait();
+                b_exit.wait();
+                Ok(true)
+            })
+            .unwrap();
+    });
+    in_live.wait();
+    drop(held);
+    live_released.wait();
+    waiter.join().unwrap();
+    assert!(began.elapsed() < Duration::from_millis(150));
+
+    // 2. 若 `live()` 回调意外 panic，RAII 票号守卫必须移除排队项，绝不死锁后续窗口。
+    let held2 = gate.acquire(|| Ok(true)).unwrap();
+    let g2 = gate.clone();
+    let panicked = std::thread::spawn(move || {
+        let _ = g2.acquire(|| -> Result<bool, String> { panic!("simulated live panic") });
+    });
+    assert!(panicked.join().is_err());
+    assert!(gate.state.lock().unwrap().queue.is_empty());
+    drop(held2);
+    assert!(gate.acquire(|| Ok(true)).is_ok());
+}

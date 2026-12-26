@@ -112,7 +112,7 @@ pub fn apply(
         points.push((actual.visible.left, actual.visible.top));
         client_sizes.push(actual.client_size());
     }
-    points[0] = (work.left + x, work.top + y);
+    points[0] = (work.left.saturating_add(x), work.top.saturating_add(y));
     let row = plan(work, &windows, &frames, &mut points, 0)?;
     for &index in &row {
         place(inputs[index].1, points[index].0, points[index].1)?;
@@ -133,8 +133,8 @@ pub fn apply(
         crate::multi_window_maximize::record_normal_measured(inputs[index].1, &actual);
         positions.push(WindowPosition {
             id: inputs[index].0.clone(),
-            x: actual.visible.left - work.left,
-            y: actual.visible.top - work.top,
+            x: actual.visible.left.saturating_sub(work.left),
+            y: actual.visible.top.saturating_sub(work.top),
         });
     }
     Ok(MoveOutcome {

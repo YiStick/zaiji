@@ -8,16 +8,13 @@ use std::collections::BTreeSet;
 /// 单个窗口的期望物理几何（目标可见外框、客户区宽高及所属屏幕 DPI）。
 #[derive(Clone)]
 pub struct PlannedRect {
-    /// 窗口标识、目标显示器标识与有效 DPI（如 96/120/144/168/192）。
     pub id: String,
     pub monitor_id: String,
     pub dpi: u32,
-    /// 目标可见外框左上角坐标与完整可见宽高（物理像素）。
     pub x: i32,
     pub y: i32,
     pub width: i32,
     pub height: i32,
-    /// 目标客户区宽高与可共享细边框。
     pub client_width: i32,
     pub client_height: i32,
     pub frame: FrameInsets,
@@ -26,7 +23,6 @@ pub struct PlannedRect {
 /// 单个窗口实测（或模拟落位）的物理几何及系统判定结果。
 #[derive(Clone, Debug)]
 pub struct ObservedRect {
-    /// 对应窗口标识与实测可见外框/客户区几何。
     pub id: String,
     pub x: i32,
     pub y: i32,
@@ -34,9 +30,7 @@ pub struct ObservedRect {
     pub height: i32,
     pub client_width: i32,
     pub client_height: i32,
-    /// 核心判定逻辑是否接受本窗口为“排版/尺寸已精确完成”。
     pub accepted: bool,
-    /// 普通重试次数与跨 DPI 边框偏移纠偏次数。
     pub retries: usize,
     pub dpi_retries: usize,
 }
@@ -44,26 +38,19 @@ pub struct ObservedRect {
 /// DPI 与窗口几何配置精度汇总报告。
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GeometryAccuracyReport {
-    /// 评估批次数、窗口样本总数与覆盖的 DPI 档位列表（升序）。
     pub total_batches: usize,
     pub total_windows: usize,
     pub dpi_levels_tested: Vec<u32>,
-    /// 最大绝对位置误差（Δx/Δy）与尺寸误差（Δw/Δh），单位物理像素。
     pub max_abs_dx: i32,
     pub max_abs_dy: i32,
     pub max_abs_dw: i32,
     pub max_abs_dh: i32,
-    /// 位置与尺寸误差 P95（物理像素）。
     pub pos_err_p95_px: f64,
     pub size_err_p95_px: f64,
-    /// 误判统计：存在像素残差却判成功（false_positives）与精确达标却判失败（false_negatives）。
     pub false_positives: usize,
     pub false_negatives: usize,
-    /// 零误判率：1.0 - (false_positives + false_negatives) / total_windows。
     pub zero_false_positive_rate: f64,
-    /// 非重叠模式下扣除合法共享细边框后的客户区重叠面积比（重叠面积 / 总窗口面积）。
     pub overlap_area_ratio: f64,
-    /// 累计重试与跨 DPI 纠偏次数，以及整体精确达标成功率。
     pub total_retries: usize,
     pub total_dpi_retries: usize,
     pub success_rate: f64,
@@ -90,6 +77,11 @@ pub struct GeometryAccumulator {
     total_dpi_retries: usize,
 }
 
+/// 计算两个 `i32` 坐标/尺寸的无溢出绝对差（钳制在 `i32::MAX` 以消除 `i32::MIN.abs()` 溢出）。
+fn abs_diff_i32(a: i32, b: i32) -> i32 {
+    (i64::from(a) - i64::from(b)).abs().min(i64::from(i32::MAX)) as i32
+}
+
 impl GeometryAccumulator {
     /// 累加一个同屏批次的计划与实测几何；`expect_disjoint` 为真时计算去边框重叠面积。
     pub fn record_batch(
@@ -102,12 +94,13 @@ impl GeometryAccumulator {
         for (plan, obs) in planned.iter().zip(observed) {
             self.total_windows += 1;
             self.dpi_levels.insert(plan.dpi);
-            let dx = obs.x.saturating_sub(plan.x).abs();
-            let dy = obs.y.saturating_sub(plan.y).abs();
-            let dw = obs.client_width.saturating_sub(plan.client_width).abs();
-            let dh = obs.client_height.saturating_sub(plan.client_height).abs();
-            let outer_dw = obs.width.saturating_sub(plan.width).abs();
-            let outer_dh = obs.height.saturating_sub(plan.height).abs();
+            let (dx, dy) = (abs_diff_i32(obs.x, plan.x), abs_diff_i32(obs.y, plan.y));
+            let dw = abs_diff_i32(obs.client_width, plan.client_width);
+            let dh = abs_diff_i32(obs.client_height, plan.client_height);
+            let (outer_dw, outer_dh) = (
+                abs_diff_i32(obs.width, plan.width),
+                abs_diff_i32(obs.height, plan.height),
+            );
             self.max_abs_dx = self.max_abs_dx.max(dx);
             self.max_abs_dy = self.max_abs_dy.max(dy);
             self.max_abs_dw = self.max_abs_dw.max(dw).max(outer_dw);
@@ -116,15 +109,9 @@ impl GeometryAccumulator {
             self.size_errors
                 .push(f64::from(dw.max(dh).max(outer_dw).max(outer_dh)));
             let exact = dx == 0 && dy == 0 && dw == 0 && dh == 0 && outer_dw == 0 && outer_dh == 0;
-            if exact && obs.accepted {
-                self.succeeded_windows += 1;
-            }
-            if !exact && obs.accepted {
-                self.false_positives += 1;
-            }
-            if exact && !obs.accepted {
-                self.false_negatives += 1;
-            }
+            self.succeeded_windows += usize::from(exact && obs.accepted);
+            self.false_positives += usize::from(!exact && obs.accepted);
+            self.false_negatives += usize::from(exact && !obs.accepted);
             self.total_retries += obs.retries;
             self.total_dpi_retries += obs.dpi_retries;
         }
@@ -186,10 +173,9 @@ pub fn batch_content_overlap(planned: &[PlannedRect], observed: &[ObservedRect])
             [left, top, right.max(left), bottom.max(top)]
         })
         .collect();
-    let mut total_area = 0_u128;
-    for rect in &boxes {
-        total_area = total_area.saturating_add(rect_area(*rect));
-    }
+    let total_area = boxes
+        .iter()
+        .fold(0_u128, |acc, r| acc.saturating_add(rect_area(*r)));
     let mut overlap_area = 0_u128;
     for i in 0..boxes.len() {
         for j in (i + 1)..boxes.len() {
@@ -199,7 +185,6 @@ pub fn batch_content_overlap(planned: &[PlannedRect], observed: &[ObservedRect])
     (overlap_area, total_area)
 }
 
-/// 计算矩形面积（宽高均非负）。
 fn rect_area(rect: [i64; 4]) -> u128 {
     let w = (rect[2] - rect[0]).max(0) as u128;
     let h = (rect[3] - rect[1]).max(0) as u128;
@@ -208,10 +193,8 @@ fn rect_area(rect: [i64; 4]) -> u128 {
 
 /// 计算两矩形相交面积（物理像素平方）。
 pub fn rect_intersection_area(a: [i64; 4], b: [i64; 4]) -> u128 {
-    let left = a[0].max(b[0]);
-    let top = a[1].max(b[1]);
-    let right = a[2].min(b[2]);
-    let bottom = a[3].min(b[3]);
+    let (left, top) = (a[0].max(b[0]), a[1].max(b[1]));
+    let (right, bottom) = (a[2].min(b[2]), a[3].min(b[3]));
     if right <= left || bottom <= top {
         return 0;
     }

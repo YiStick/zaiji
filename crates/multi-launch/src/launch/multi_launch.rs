@@ -26,12 +26,14 @@ pub struct InstanceStatus {
     pub recovered: bool,
 }
 
-// 校验由界面生成的实例标识，避免路径穿越。
+// 严格校验 8-4-4-4-12 标准十六进制 UUID 实例标识，杜绝路径穿越与畸形连字符。
 pub fn validate_id(id: &str) -> Result<(), String> {
-    if id.len() != 36 || !id.chars().all(|c| c.is_ascii_hexdigit() || c == '-') {
-        return Err("实例标识无效。".into());
-    }
-    Ok(())
+    crate::multi_uuid::validate_uuid_id(id)
+}
+
+/// 严格校验并统一归一化为全小写 UUID 字符串，确保内存映射与 NTFS 目录大小写语义严格一致。
+pub fn normalize_id(id: &str) -> Result<String, String> {
+    crate::multi_uuid::normalize_uuid_id(id)
 }
 
 // 检查用户所选游戏根目录，返回规范化路径，不修改文件。
@@ -81,7 +83,7 @@ pub fn launch_instance(
 
 // 查询本工具已核实的进程，包括上次运行期间启动且尚未退出的窗口。
 pub fn instance_status(id: String, state: &LaunchState) -> Result<InstanceStatus, String> {
-    validate_id(&id)?;
+    let id = normalize_id(&id)?;
     state.ensure_recovered()?;
     if let Some((identity, recovered)) = state.identity(&id)?
         && multi_account_process::is_running(&identity)?
@@ -101,7 +103,7 @@ pub fn instance_status(id: String, state: &LaunchState) -> Result<InstanceStatus
 
 // 只结束已核实的托管进程，包括恢复的旧窗口，不按进程名批量结束游戏。
 pub fn force_close_instance(id: String, state: &LaunchState) -> Result<(), String> {
-    validate_id(&id)?;
+    let id = normalize_id(&id)?;
     state.ensure_recovered()?;
     let mut processes = state.0.lock().map_err(|_| "启动状态不可用。")?;
     let process = processes.get_mut(&id).ok_or("未找到已关联的窗口进程。")?;

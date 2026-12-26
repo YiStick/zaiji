@@ -2,14 +2,12 @@
 
 use crate::{
     launch::multi_instance_repair::InstanceRepairReport, multi_account_process::AccountProcess,
-    multi_account_store as accounts, multi_launch::validate_id,
+    multi_account_store as accounts, multi_launch::normalize_id,
     multi_process_claim::scan_claimable, runtime::MultiServices,
+    storage::reparse_guard::is_forbidden_reparse,
 };
 use serde::Serialize;
-use std::{
-    collections::HashSet, fs, io::ErrorKind, os::windows::fs::MetadataExt, path::Path,
-    time::UNIX_EPOCH,
-};
+use std::{collections::HashSet, fs, io::ErrorKind, path::Path, time::UNIX_EPOCH};
 
 #[path = "multi_account_orphan_purge.rs"]
 mod purge;
@@ -21,38 +19,26 @@ pub use reattach::reattach_orphan_account;
 /// 单个未在 `accounts.json` 登记的残存账号目录只读诊断条目（严禁读取或暴露登录凭据内容）。
 #[derive(Clone, Debug, Serialize)]
 pub struct OrphanAccountProfile {
-    /// 目录名对应的 36 位账号 UUID。
     pub account_id: String,
-    /// `profile/` 实体目录是否存在。
     pub has_profile_dir: bool,
-    /// `profile/game/` 实体目录是否存在。
     pub has_game_dir: bool,
-    /// `profile/game/.pinganchong-ready` 就绪标记是否完好。
     pub has_ready_marker: bool,
-    /// 是否检测到非空游戏登录缓存目录痕迹（纯存在性布尔，绝不读取文件内容）。
     pub has_login_cache_hint: bool,
-    /// 目录内统计到的 NTFS 重解析点（联接）数量。
     pub junction_count: usize,
-    /// 目录最近修改时间（Unix 毫秒）。
     pub last_modified_ms: Option<u64>,
-    /// 经 PEB 确定性交叉核实正占用此目录的运行中游戏进程身份。
     pub running_process: Option<AccountProcess>,
 }
 
 /// 孤儿账号目录重挂完成后的诚实结果摘要。
 #[derive(Clone, Debug, Serialize)]
 pub struct ReattachResult {
-    /// 已重挂回 `accounts.json` 的账号 UUID。
     pub account_id: String,
-    /// 若同时接管了运行中进程，返回绑定的窗口 UUID。
     pub window_id: Option<String>,
-    /// 若正运行中，返回已接管的进程 PID。
     pub running_pid: Option<u32>,
-    /// 若传入了游戏根目录，返回实例壳层非破坏性修复报告。
     pub shell_repaired: Option<InstanceRepairReport>,
 }
 
-/// 仅扫描 `multi-accounts/` 直接子目录，返回合法 UUID 且不在 `registered` 集合中的孤儿目录名。
+/// 仅扫描 `multi-accounts/` 直接子目录，返回合法小写 UUID 且不在 `registered` 集合中的孤儿目录名。
 pub(crate) fn scan_orphan_ids(
     accounts_root: &Path,
     registered: &HashSet<String>,
@@ -66,15 +52,20 @@ pub(crate) fn scan_orphan_ids(
     for entry in entries {
         let entry = entry.map_err(|error| error.to_string())?;
         let name = entry.file_name().to_string_lossy().into_owned();
-        if validate_id(&name).is_err() || registered.contains(&name.to_ascii_lowercase()) {
+        let Ok(norm_id) = normalize_id(&name) else {
+            continue;
+        };
+        if registered.contains(&norm_id) {
             continue;
         }
-        let meta = fs::symlink_metadata(entry.path()).map_err(|error| error.to_string())?;
-        if meta.is_dir() && (meta.file_attributes() & 0x400) == 0 {
-            ids.push(name);
+        let path = entry.path();
+        let meta = fs::symlink_metadata(&path).map_err(|error| error.to_string())?;
+        if meta.is_dir() && !is_forbidden_reparse(&path, &meta) {
+            ids.push(norm_id);
         }
     }
     ids.sort();
+    ids.dedup();
     Ok(ids)
 }
 
@@ -97,19 +88,19 @@ fn detect_login_cache_hint(profile: &Path) -> bool {
     })
 }
 
-/// 统计已知层级内（`Desktop`、`game/*`、`game/Documents/*`）的 NTFS 重解析点数量，绝不穿透跟随。
+/// 统计已知层级内（`Desktop`、`game/*`、`game/Documents/*`）的 NTFS 联接/符号链接数量，绝不穿透跟随。
 fn count_known_junctions(profile: &Path) -> usize {
-    let is_reparse = |path: &Path| {
+    let is_link = |path: &Path| {
         fs::symlink_metadata(path)
             .ok()
-            .is_some_and(|meta| (meta.file_attributes() & 0x400) != 0)
+            .is_some_and(|meta| is_forbidden_reparse(path, &meta))
     };
-    let mut count = usize::from(is_reparse(&profile.join("Desktop")));
+    let mut count = usize::from(is_link(&profile.join("Desktop")));
     for parent in [profile.join("game"), profile.join("game/Documents")] {
         if let Ok(entries) = fs::read_dir(&parent) {
             count += entries
                 .flatten()
-                .filter(|entry| is_reparse(&entry.path()))
+                .filter(|entry| is_link(&entry.path()))
                 .count();
         }
     }
@@ -142,7 +133,7 @@ pub fn list_orphan_accounts(services: &MultiServices) -> Result<Vec<OrphanAccoun
     let is_plain_dir = |path: &Path| {
         fs::symlink_metadata(path)
             .ok()
-            .is_some_and(|meta| meta.is_dir() && (meta.file_attributes() & 0x400) == 0)
+            .is_some_and(|meta| meta.is_dir() && !is_forbidden_reparse(path, &meta))
     };
     let mut profiles = Vec::with_capacity(orphan_ids.len());
     for account_id in orphan_ids {
@@ -150,6 +141,7 @@ pub fn list_orphan_accounts(services: &MultiServices) -> Result<Vec<OrphanAccoun
         let profile = dir.join("profile");
         let game = profile.join("game");
         let has_profile_dir = is_plain_dir(&profile);
+        let has_game_dir = has_profile_dir && is_plain_dir(&game);
         let last_modified_ms = fs::symlink_metadata(&dir)
             .ok()
             .and_then(|meta| meta.modified().ok())
@@ -166,8 +158,8 @@ pub fn list_orphan_accounts(services: &MultiServices) -> Result<Vec<OrphanAccoun
         profiles.push(OrphanAccountProfile {
             account_id,
             has_profile_dir,
-            has_game_dir: is_plain_dir(&game),
-            has_ready_marker: game.join(".pinganchong-ready").is_file(),
+            has_game_dir,
+            has_ready_marker: has_game_dir && game.join(".pinganchong-ready").is_file(),
             has_login_cache_hint: has_profile_dir && detect_login_cache_hint(&profile),
             junction_count: if has_profile_dir {
                 count_known_junctions(&profile)

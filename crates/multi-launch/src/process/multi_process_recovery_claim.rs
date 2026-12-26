@@ -1,134 +1,52 @@
-//! 确定性进程认领写入操作：负责自动接管 Level 1 进程及处理用户显式认领提交。
+//! 确定性进程显式认领提交：核验非绑定模式与窗口/PID 双向唯一性后落盘并接管。
 
-use super::{RecoverySummary, attach_verified_processes};
+use super::attach_verified_processes;
 use crate::{
-    multi_account_process::AccountProcess,
-    multi_account_store as accounts,
-    multi_launch::validate_id,
-    multi_process_claim::{ClaimConfidence, scan_claimable},
-    multi_process_marker::LaunchMode,
-    multi_process_store as store,
-    runtime::MultiServices,
-    storage::config_snapshot::{self, SLOT_ACCOUNTS, SLOT_PROCESSES, SLOT_SETTINGS},
+    multi_account_process::AccountProcess, multi_account_store as accounts,
+    multi_launch::normalize_id, multi_process_claim::scan_claimable,
+    multi_process_marker::LaunchMode, multi_process_store as store, runtime::MultiServices,
+    storage::config_snapshot,
 };
 use serde::{Deserialize, Serialize};
-use std::{collections::HashMap, fs};
+use std::collections::{HashMap, HashSet};
 
 /// 显式认领请求：由宿主/界面为已扫描到的运行中进程指定目标窗口标识。
 #[derive(Clone, Debug, Deserialize)]
 pub struct ClaimRequest {
-    /// 经 `scan_claimable` 确认的目标进程编号。
     pub pid: u32,
-    /// 要绑定的目标窗口 UUID（Level 1 必须与进程指纹一致，Level 2 由调用方分配）。
     pub window_id: String,
 }
 
 /// 显式认领成功后的单个窗口接管结果。
 #[derive(Clone, Debug, Serialize)]
 pub struct ClaimedWindow {
-    /// 接管后的窗口 UUID。
     pub window_id: String,
-    /// 若为账号隔离窗口，返回对应的账号 UUID。
     pub account_id: Option<String>,
-    /// 已接管的游戏进程编号。
     pub pid: u32,
 }
 
-/// 当主文件与 `.previous.json` 均缺失时，尝试从跨目录影子快照还原缺失的 JSON 槽位。
-pub(super) fn try_restore_from_snapshot(
-    services: &MultiServices,
-    summary: &mut RecoverySummary,
-) -> Result<(), String> {
-    let Some(backup_dir) = services.paths.backup_dir() else {
-        return Ok(());
-    };
-    let Some(bundle) = config_snapshot::load_latest_valid_snapshot(backup_dir)? else {
-        return Ok(());
-    };
-    let targets = [
-        (
-            SLOT_PROCESSES,
-            services.paths.windows_dir().join("processes.json"),
-        ),
-        (
-            SLOT_ACCOUNTS,
-            services.paths.accounts_dir().join("accounts.json"),
-        ),
-        (
-            SLOT_SETTINGS,
-            services.paths.settings_dir().join("multi-launch.json"),
-        ),
-    ];
-    for (slot, path) in targets {
-        let Some(bytes) = (!path.exists()).then(|| bundle.files.get(slot)).flatten() else {
-            continue;
-        };
-        if (slot == SLOT_PROCESSES && store::parse_bytes(bytes).is_err())
-            || (slot == SLOT_ACCOUNTS && accounts::parse_bytes(bytes).is_err())
-        {
-            continue;
+fn normalize_requests(requests: &[ClaimRequest]) -> Result<Vec<(u32, String)>, String> {
+    let (mut seen_pids, mut seen_wids) = (HashSet::new(), HashSet::new());
+    let mut out = Vec::with_capacity(requests.len());
+    for req in requests {
+        let norm_wid = normalize_id(&req.window_id)?;
+        if !seen_pids.insert(req.pid) {
+            return Err(format!("认领请求包含重复进程 {}。", req.pid));
         }
-        if let Some(parent) = path.parent() {
-            crate::multi_account_environment::private_directory(parent)?;
+        if !seen_wids.insert(norm_wid.clone()) {
+            return Err("认领请求包含重复窗口标识。".into());
         }
-        fs::write(&path, bytes).map_err(|error| format!("无法从快照还原 {slot}：{error}"))?;
-        summary.restored_from_snapshot = true;
+        out.push((req.pid, norm_wid));
     }
-    Ok(())
+    Ok(out)
 }
 
-/// 执行按需 PEB 确定性认领：仅自动接管 Level 1 非绑定进程，Level 2 记录待用户确认。
-pub(super) fn adopt_deterministic_processes(
-    services: &MultiServices,
-    verified: &mut HashMap<String, AccountProcess>,
-    account_file: &mut accounts::AccountFile,
-    summary: &mut RecoverySummary,
-) -> Result<(), String> {
-    let scan = scan_claimable(&services.paths, &[])?;
-    summary.access_denied_pids = scan.access_denied_pids;
-    summary.conflicts = scan.conflicts;
-    for item in scan.claimed {
-        if item.mode == LaunchMode::Binding {
-            continue;
-        }
-        match item.confidence {
-            ClaimConfidence::FullDeterministic => {
-                if verified.contains_key(&item.process.window_id)
-                    || verified.values().any(|other| other.pid == item.process.pid)
-                {
-                    continue;
-                }
-                if let Some(account_id) = &item.account_id
-                    && let Some(record) = account_file
-                        .accounts
-                        .iter_mut()
-                        .find(|record| record.id.eq_ignore_ascii_case(account_id))
-                {
-                    record.active = Some(item.process.clone());
-                }
-                summary
-                    .auto_claimed_windows
-                    .push(item.process.window_id.clone());
-                verified.insert(item.process.window_id.clone(), item.process);
-            }
-            ClaimConfidence::LegacyAccountOnly => {
-                if let Some(account_id) = item.account_id {
-                    summary.pending_claim_accounts.push(account_id);
-                }
-            }
-        }
-    }
-    Ok(())
-}
-
-/// 按用户显式确认的认领清单，将经 PEB 实证的运行中进程写入持久表并立即接管。
+/// 按用户显式确认的认领清单，校验唯一性与非绑定模式后写入持久表并立即接管。
 pub fn claim_processes(
     services: &MultiServices,
     requests: &[ClaimRequest],
 ) -> Result<Vec<ClaimedWindow>, String> {
-    for request in requests {
-        validate_id(&request.window_id)?;
-    }
+    let normalized_reqs = normalize_requests(requests)?;
     let scan = scan_claimable(&services.paths, &[])?;
     let root = store::root(&services.paths);
     let _file_lock = store::lock(&root)?;
@@ -142,46 +60,55 @@ pub fn claim_processes(
     let mut proc_file = store::load(&root)?;
     let mut live_map = store::live(std::mem::take(&mut proc_file.processes))?;
     let mut account_file = accounts::load(&account_root)?;
-    let mut claimed_windows = Vec::new();
-    let mut newly_attached = HashMap::new();
+    let mut claimed_windows = Vec::with_capacity(normalized_reqs.len());
+    let mut newly_attached = HashMap::with_capacity(normalized_reqs.len());
 
-    for request in requests {
-        let Some(item) = scan
-            .claimed
-            .iter()
-            .find(|entry| entry.process.pid == request.pid)
-        else {
-            return Err(format!(
-                "进程 {} 未通过确定性归属校验，已拒绝认领。",
-                request.pid
-            ));
+    for (pid, norm_wid) in normalized_reqs {
+        let Some(item) = scan.claimed.iter().find(|entry| entry.process.pid == pid) else {
+            return Err(format!("进程 {pid} 未通过确定性归属校验，已拒绝认领。"));
         };
+        if item.mode == LaunchMode::Binding {
+            return Err("专用扫码绑定窗口不支持认领为常规多开窗口。".into());
+        }
         if !item.process.window_id.is_empty()
-            && !item
-                .process
-                .window_id
-                .eq_ignore_ascii_case(&request.window_id)
+            && !item.process.window_id.eq_ignore_ascii_case(&norm_wid)
         {
             return Err("请求窗口标识与进程内核归属指纹不一致。".into());
         }
+        if live_map
+            .values()
+            .any(|o| o.pid == pid && o.window_id != norm_wid)
+        {
+            return Err(format!("进程 {pid} 已被其他窗口占用，已拒绝重复认领。"));
+        }
+        if live_map.get(&norm_wid).is_some_and(|o| o.pid != pid) {
+            return Err("目标窗口已关联其他运行中的游戏进程，请先刷新状态。".into());
+        }
+        if !live_map.contains_key(&norm_wid) && live_map.len() >= 100 {
+            return Err("托管窗口数量已达上限（100）。".into());
+        }
+        let norm_acct = item
+            .account_id
+            .as_deref()
+            .and_then(|id| normalize_id(id).ok());
         let identity = AccountProcess {
-            window_id: request.window_id.clone(),
+            window_id: norm_wid.clone(),
             ..item.process.clone()
         };
-        if let Some(account_id) = &item.account_id
-            && let Some(record) = account_file
+        if let Some(ref acct_id) = norm_acct
+            && let Some(rec) = account_file
                 .accounts
                 .iter_mut()
-                .find(|record| record.id.eq_ignore_ascii_case(account_id))
+                .find(|r| r.id.eq_ignore_ascii_case(acct_id))
         {
-            record.active = Some(identity.clone());
+            rec.active = Some(identity.clone());
         }
-        live_map.insert(identity.window_id.clone(), identity.clone());
-        newly_attached.insert(identity.window_id.clone(), identity);
+        live_map.insert(norm_wid.clone(), identity.clone());
+        newly_attached.insert(norm_wid.clone(), identity);
         claimed_windows.push(ClaimedWindow {
-            window_id: request.window_id.clone(),
-            account_id: item.account_id.clone(),
-            pid: request.pid,
+            window_id: norm_wid,
+            account_id: norm_acct,
+            pid,
         });
     }
     proc_file.processes = live_map.into_values().collect();

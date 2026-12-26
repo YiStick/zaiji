@@ -2,7 +2,7 @@
 
 use crate::{
     multi_account_store as accounts,
-    multi_launch::validate_id,
+    multi_launch::normalize_id,
     multi_process_claim::{ClaimScanReport, scan_claimable},
     runtime::MultiServices,
     storage::safe_remove::safe_remove_tree,
@@ -32,7 +32,7 @@ pub(crate) fn ensure_safe_to_purge(account_id: &str, scan: &ClaimScanReport) -> 
 
 /// 在严格核实未登记且无运行中进程占用后，以 NTFS 重解析点零穿透方式安全清理孤儿目录。
 pub fn purge_orphan_account(account_id: &str, services: &MultiServices) -> Result<(), String> {
-    validate_id(account_id)?;
+    let account_id = normalize_id(account_id)?;
     let accounts_root = accounts::root(&services.paths);
     let _guard = services
         .account
@@ -44,11 +44,11 @@ pub fn purge_orphan_account(account_id: &str, services: &MultiServices) -> Resul
     if file
         .accounts
         .iter()
-        .any(|record| record.id.eq_ignore_ascii_case(account_id))
+        .any(|record| record.id.eq_ignore_ascii_case(&account_id))
     {
         return Err("该账号仍在正式档案列表中，禁止按孤儿目录清理。".into());
     }
     let scan = scan_claimable(&services.paths, &[])?;
-    ensure_safe_to_purge(account_id, &scan)?;
-    safe_remove_tree(&accounts_root.join(account_id), &accounts_root)
+    ensure_safe_to_purge(&account_id, &scan)?;
+    safe_remove_tree(&accounts_root.join(&account_id), &accounts_root)
 }

@@ -115,6 +115,9 @@ pub fn autofit_client_size(
     frame: FrameInsets,
     keep_aspect: bool,
 ) -> Result<(i32, i32), String> {
+    if count == 0 || columns == 0 || index >= count {
+        return Err("自适应网格窗口数量或列数无效。".into());
+    }
     let rows = count.div_ceil(columns).max(1);
     let col = index % columns;
     let row = index / columns;
@@ -152,3 +155,38 @@ pub fn autofit_client_size(
 #[cfg(test)]
 #[path = "multi_layout_grid_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+mod zero_guard_tests {
+    use super::*;
+    use crate::multi_layout_math::WindowSize;
+
+    #[test]
+    fn guards_against_zero_columns_and_empty_windows() {
+        let work = RECT {
+            left: 0,
+            top: 0,
+            right: 1920,
+            bottom: 1080,
+        };
+        assert!(
+            autofit_client_size(work, 0, 0, 2, 0, 0, 0, 0, FrameInsets::default(), true).is_err()
+        );
+        assert!(
+            autofit_client_size(work, 2, 0, 0, 0, 0, 0, 0, FrameInsets::default(), true).is_err()
+        );
+        assert!(
+            grid_positions(work, &[], &[], 0, 0, 0, GridOptions::default())
+                .unwrap()
+                .is_empty()
+        );
+        let w = [WindowSize {
+            id: "1".into(),
+            width: 640,
+            height: 480,
+            x: 0,
+            y: 0,
+        }];
+        assert!(grid_positions(work, &w, &[], 0, 0, 0, GridOptions::default()).is_err());
+    }
+}
