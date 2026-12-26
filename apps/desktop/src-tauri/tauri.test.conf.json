@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "version": "0.1.0-test.133",
+  "version": "0.1.0-test.135",
   "bundle": {
     "targets": ["nsis"],
     "windows": {
@@ -11,7 +11,7 @@
         "compression": "zlib"
       },
       "webviewInstallMode": {
-        "type": "downloadBootstrapper",
+        "type": "embedBootstrapper",
         "silent": true
       }
     }

@@ -65,6 +65,7 @@ it('真实 makensis 实盘验证模式 1（仅摘联接保配置）与模式 0�
   const junctionRes = join(profileGame, 'res');
   const junctionDesktop = join(appdataTarget, 'multi-accounts', 'acc1', 'profile', 'Desktop');
   const junctionDirect = join(workRoot, 'direct-trailing-junction');
+  const junctionForwardSlash = join(workRoot, 'direct-forward-slash-junction');
 
   try {
     mkdirSync(externalGameBin, { recursive: true });
@@ -103,20 +104,29 @@ it('真实 makensis 实盘验证模式 1（仅摘联接保配置）与模式 0�
     expect(readFileSync(gameNpkPath, 'utf8')).toBe('REAL_GAME_RES_PAYLOAD_ABCDEFGHIJ');
     expect(readFileSync(desktopFilePath, 'utf8')).toBe('USER_DESKTOP_IMPORTANT_NOTE_中文保护');
 
-    /** 阶段 2：模式 0（$ZaijiUnlinkOnly = 0）传入带尾部反斜杠路径与直接联接尾斜杠路径，全量清空且外部无损。 */
+    /** 阶段 2：模式 0（$ZaijiUnlinkOnly = 0）传入带尾部反斜杠与正斜杠的联接路径，全量清空且外部无损。 */
     symlinkSync(externalGameRes, junctionRes, 'junction');
+    symlinkSync(externalDesktop, junctionForwardSlash, 'junction');
     runNsisHarness(makensisPath, workRoot, 'test-full-purge', [
       'StrCpy $ZaijiUnlinkOnly 0',
       `!insertmacro ZaijiSafeRmDirDir "" "${junctionDirect}\\\\"`,
-      `!insertmacro ZaijiSafeRmDirDir "" "${appdataTarget}\\"`,
+      `!insertmacro ZaijiSafeRmDirDir "" "${junctionForwardSlash}///"`,
+      `!insertmacro ZaijiSafeRmDirDir "" "${appdataTarget}\\/"`,
     ]);
     expect(existsSync(junctionDirect)).toBe(false);
+    expect(existsSync(junctionForwardSlash)).toBe(false);
     expect(existsSync(appdataTarget)).toBe(false);
     expect(readFileSync(gameExePath, 'utf8')).toBe('REAL_GAME_BINARY_BYTES_0123456789');
     expect(readFileSync(gameNpkPath, 'utf8')).toBe('REAL_GAME_RES_PAYLOAD_ABCDEFGHIJ');
     expect(readFileSync(desktopFilePath, 'utf8')).toBe('USER_DESKTOP_IMPORTANT_NOTE_中文保护');
   } finally {
-    for (const p of [junctionBin, junctionRes, junctionDesktop, junctionDirect]) {
+    for (const p of [
+      junctionBin,
+      junctionRes,
+      junctionDesktop,
+      junctionDirect,
+      junctionForwardSlash,
+    ]) {
       if (existsSync(p)) rmdirSync(p);
     }
     rmSync(workRoot, { recursive: true, force: true });

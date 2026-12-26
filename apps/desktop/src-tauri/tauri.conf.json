@@ -71,7 +71,7 @@
         "compression": "zlib"
       },
       "webviewInstallMode": {
-        "type": "downloadBootstrapper",
+        "type": "embedBootstrapper",
         "silent": true
       }
     }

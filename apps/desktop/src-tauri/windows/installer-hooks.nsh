@@ -1,8 +1,14 @@
 ; 升级安装时维护页默认选择“直接覆盖安装（请勿卸载）”，保留运行中多开联接与用户数据；同版本默认覆盖重装，降级默认先卸旧程序。
-; ZaijiUnlinkOnly 为 1 时仅摘除重解析点/联接外壳、保留普通文件与普通目录；为 0 时执行完整清空。
+; ZaijiUnlinkOnly 为 1 时仅摘除名代理重解析点（联接/符号链接）外壳、保留普通文件与 OneDrive 云占位文件；为 0 时执行完整清空。
 Var /GLOBAL ZaijiUnlinkOnly
-; ZaijiLegacyInstDir 记录升级前末尾为 \崽记 的旧版安装目录（如 E:\崽记），用于升级后安全清理旧程序文件。
+; ZaijiLegacyInstDir 记录升级前末尾为 \崽记 的旧版安装目录（如 E:\崽记），用于升级后迁移快捷方式并安全清理旧程序文件。
 Var /GLOBAL ZaijiLegacyInstDir
+; ZaijiOldUninstallResidual 记录维护页“安装前卸载”执行后旧安装目录 $4 中是否仍残留主程序文件（1 = 残留未卸净，0 = 已清理）。
+Var /GLOBAL ZaijiOldUninstallResidual
+; ZaijiVerifiedUninstallDir 记录卸载开始前（主程序尚未被 Section Uninstall 删除时）已通过崽记归属校验的 $INSTDIR。
+Var /GLOBAL ZaijiVerifiedUninstallDir
+; ZaijiMacroReturnTmp 供带输出寄存器的内部校验宏暂存返回值，确保全部暂存寄存器 Pop 恢复后再写入任意目标寄存器。
+Var /GLOBAL ZaijiMacroReturnTmp
 
 ; $ReinstallPageCheck 为 1 表示第一项、2 表示第二项，只在首次进入该页时设置，返回此页时保留用户选择。
 ; 升级页（$R0 = 1）默认选第二项（直接覆盖安装，不调旧版卸载器、不摘运行中多开联接）；
@@ -39,8 +45,51 @@ Var /GLOBAL ZaijiLegacyInstDir
   ${EndIf}
 !macroend
 
+; 剥离路径变量末尾所有 "\" 与 "/" 分隔符，统一目录比较与 Win32 属性读取口径。
+!macro ZaijiStripTrailingSeparators PATH_VAR
+  Push $R9
+  ${Do}
+    StrCpy $R9 ${PATH_VAR} "" -1
+    ${If} $R9 != "\"
+    ${AndIf} $R9 != "/"
+      ${ExitDo}
+    ${EndIf}
+    StrCpy ${PATH_VAR} ${PATH_VAR} -1
+  ${Loop}
+  Pop $R9
+!macroend
+
+; 按 Win32 IO_REPARSE_TAG_* 精确分类重解析标签（与 Rust protocol_utils.rs 严格同构，全部掩码限制在 31 位正整数内规避符号溢出）：
+; 1 = 名代理重解析点（IsReparseTagNameSurrogate: bit 29 = 0x20000000，含目录联接 0xA0000003 与符号链接 0xA000000C）；
+; 2 = Windows Cloud Files / OneDrive 云同步节点（0x8000001A、0x80000021、(tag & 0xFFFF0FFF) == 0x9000001A）；
+; 0 = 其他未知重解析标签（严格 fail-closed 跳过）。
+!macro ZaijiClassifyReparseTag TAG_VAR OUT_KIND_VAR
+  Push $R8
+  Push $R9
+  StrCpy $R8 ${TAG_VAR}
+  StrCpy $ZaijiMacroReturnTmp 0
+  IntOp $R9 $R8 & 0x20000000
+  ${If} $R9 <> 0
+    StrCpy $ZaijiMacroReturnTmp 1
+  ${ElseIf} $R8 < 0
+    IntOp $R9 $R8 & 0x7FFFFFFF
+    ${If} $R9 = 0x0000001A
+    ${OrIf} $R9 = 0x00000021
+      StrCpy $ZaijiMacroReturnTmp 2
+    ${Else}
+      IntOp $R9 $R8 & 0x7FFF0FFF
+      ${If} $R9 = 0x1000001A
+        StrCpy $ZaijiMacroReturnTmp 2
+      ${EndIf}
+    ${EndIf}
+  ${EndIf}
+  Pop $R9
+  Pop $R8
+  StrCpy ${OUT_KIND_VAR} $ZaijiMacroReturnTmp
+!macroend
+
 ; 生成纯 Win32 重解析点安全递归删除函数（UN 为 "" 生成安装段版本，为 "un." 生成卸载段版本）。
-; 遇到任何 NTFS Junction、符号链接或挂载点时仅摘除联接外壳并立即返回，绝不遍历或修改外部目标目录。
+; 名代理联接/符号链接仅摘除联接外壳并立即返回；OneDrive 云文件在模式 1 严格保留不删，未知重解析标签安全跳过。
 !macro DEFINE_ZAIJI_SAFE_RMDIR_TREE UN
 Function ${UN}ZaijiSafeRmDirTree
   Exch $0
@@ -48,17 +97,22 @@ Function ${UN}ZaijiSafeRmDirTree
   Push $2
   Push $3
   Push $4
+  Push $5
+  Push $6
+  Push $7
+  Push $8
 
-  ; 剥离尾部反斜杠，避免 GetFileAttributesW 对带尾斜杠的联接路径解析到目标目录属性。
+  ; 同时剥离尾部反斜杠 "\" 与正斜杠 "/"，避免尾分隔符绕过 GetFileAttributesW 与 FindFirstFileW 解析到联接目标。
   ${Do}
     StrCpy $1 $0 "" -1
     ${If} $1 != "\"
+    ${AndIf} $1 != "/"
       ${ExitDo}
     ${EndIf}
     StrCpy $0 $0 -1
   ${Loop}
 
-  ; 防御空路径与盘符根（如 C: / C:\），绝不触碰长度 <= 3 的顶层路径。
+  ; 防御空路径与盘符根（如 C: / C:\ / D:/），绝不触碰长度 <= 3 的顶层路径。
   StrLen $1 $0
   ${If} $1 <= 3
     Goto done
@@ -70,43 +124,73 @@ Function ${UN}ZaijiSafeRmDirTree
     Goto done
   ${EndIf}
 
-  ; 检查 FILE_ATTRIBUTE_REPARSE_POINT（0x400）：无论模式 0/1 一律仅摘除联接外壳并立即返回。
+  ; 检查 FILE_ATTRIBUTE_REPARSE_POINT（0x400）：通过 FindFirstFileW 读取 WIN32_FIND_DATAW 偏移 36 字节处的 dwReserved0 标签。
   IntOp $2 $1 & 0x400
   ${If} $2 <> 0
-    IntOp $2 $1 & 0x10
-    ${If} $2 <> 0
-      System::Call 'kernel32::RemoveDirectoryW(w r0) i .r2'
-      ${If} $2 = 0
-        System::Call 'kernel32::SetFileAttributesW(w r0, i 0x80)'
+    System::Alloc 608
+    Pop $5
+    ${If} $5 = 0
+      Goto done
+    ${EndIf}
+    System::Call 'kernel32::FindFirstFileW(w r0, p r5) p .r6'
+    ${If} $6 = -1
+    ${OrIf} $6 = 0
+      System::Free $5
+      Goto done
+    ${EndIf}
+    IntOp $7 $5 + 36
+    System::Call '*$7(i .r7)'
+    System::Call 'kernel32::FindClose(p r6)'
+    System::Free $5
+
+    !insertmacro ZaijiClassifyReparseTag $7 $8
+    ${If} $8 = 1
+      IntOp $2 $1 & 0x10
+      ${If} $2 <> 0
         System::Call 'kernel32::RemoveDirectoryW(w r0) i .r2'
         ${If} $2 = 0
-          RMDir /REBOOTOK "$0"
+          System::Call 'kernel32::SetFileAttributesW(w r0, i 0x80)'
+          System::Call 'kernel32::RemoveDirectoryW(w r0) i .r2'
+          ${If} $2 = 0
+            DetailPrint "跳过占用中的目录联接：$0"
+          ${EndIf}
         ${EndIf}
-      ${EndIf}
-    ${Else}
-      System::Call 'kernel32::DeleteFileW(w r0) i .r2'
-      ${If} $2 = 0
-        System::Call 'kernel32::SetFileAttributesW(w r0, i 0x80)'
+      ${Else}
         System::Call 'kernel32::DeleteFileW(w r0) i .r2'
         ${If} $2 = 0
-          Delete /REBOOTOK "$0"
+          System::Call 'kernel32::SetFileAttributesW(w r0, i 0x80)'
+          System::Call 'kernel32::DeleteFileW(w r0) i .r2'
+          ${If} $2 = 0
+            DetailPrint "跳过占用中的符号链接：$0"
+          ${EndIf}
         ${EndIf}
       ${EndIf}
+      Goto done
+    ${ElseIf} $8 <> 2
+      DetailPrint "跳过未知重解析点：$0"
+      Goto done
     ${EndIf}
-    Goto done
   ${EndIf}
 
-  ; 检查 FILE_ATTRIBUTE_DIRECTORY（0x10）：普通文件仅在非仅摘联接模式下删除。
+  ; 检查 FILE_ATTRIBUTE_DIRECTORY（0x10）：普通文件与 OneDrive 云占位文件在仅摘联接模式（$ZaijiUnlinkOnly = 1）下严格保留。
   IntOp $2 $1 & 0x10
   ${If} $2 = 0
     ${If} $ZaijiUnlinkOnly <> 1
-      SetFileAttributes "$0" NORMAL
-      Delete /REBOOTOK "$0"
+      ClearErrors
+      Delete "$0"
+      ${If} ${Errors}
+        SetFileAttributes "$0" NORMAL
+        ClearErrors
+        Delete "$0"
+        ${If} ${Errors}
+          DetailPrint "跳过占用中的文件：$0"
+        ${EndIf}
+      ${EndIf}
     ${EndIf}
     Goto done
   ${EndIf}
 
-  ; 普通目录（已确认非重解析点）：递归遍历子项；仅在非仅摘联接模式下移除空目录本身。
+  ; 普通目录或 OneDrive 云同步目录：递归遍历子项；仅在非仅摘联接模式下移除空目录本身。
   ClearErrors
   FindFirst $3 $4 "$0\*"
   ${IfNot} ${Errors}
@@ -126,11 +210,23 @@ Function ${UN}ZaijiSafeRmDirTree
   ${EndIf}
 
   ${If} $ZaijiUnlinkOnly <> 1
-    SetFileAttributes "$0" NORMAL
-    RMDir /REBOOTOK "$0"
+    ClearErrors
+    RMDir "$0"
+    ${If} ${Errors}
+      SetFileAttributes "$0" NORMAL
+      ClearErrors
+      RMDir "$0"
+      ${If} ${Errors}
+        DetailPrint "跳过非空或占用中的目录：$0"
+      ${EndIf}
+    ${EndIf}
   ${EndIf}
 
   done:
+  Pop $8
+  Pop $7
+  Pop $6
+  Pop $5
   Pop $4
   Pop $3
   Pop $2
@@ -145,7 +241,197 @@ FunctionEnd
   Call ${UN}ZaijiSafeRmDirTree
 !macroend
 
-; 在安装前卸载调用旧版 uninstall.exe 前，先仅摘除全部应用数据目录中的 NTFS 联接外壳（保留用户配置文件），
+; 判定已剥离尾斜杠的路径是否为禁止直接安装或禁止程序目录清理的顶层根路径（盘符根、系统目录、用户主目录顶层）。
+!macro ZaijiIsForbiddenRootDir CLEAN_PATH_VAR OUT_FORBIDDEN_VAR
+  Push $R8
+  Push $R9
+  StrCpy $R9 ${CLEAN_PATH_VAR}
+  StrCpy $ZaijiMacroReturnTmp 0
+  StrLen $R8 $R9
+  ${If} $R8 <= 3
+    StrCpy $ZaijiMacroReturnTmp 1
+  ${ElseIf} $R9 == "$WINDIR"
+  ${OrIf} $R9 == "$SYSDIR"
+  ${OrIf} $R9 == "$PROGRAMFILES"
+  ${OrIf} $R9 == "$PROGRAMFILES32"
+  ${OrIf} $R9 == "$PROGRAMFILES64"
+  ${OrIf} $R9 == "$PROFILE"
+  ${OrIf} $R9 == "$DESKTOP"
+  ${OrIf} $R9 == "$DOCUMENTS"
+  ${OrIf} $R9 == "$APPDATA"
+  ${OrIf} $R9 == "$LOCALAPPDATA"
+  ${OrIf} $R9 == "$TEMP"
+    StrCpy $ZaijiMacroReturnTmp 1
+  ${EndIf}
+  Pop $R9
+  Pop $R8
+  StrCpy ${OUT_FORBIDDEN_VAR} $ZaijiMacroReturnTmp
+!macroend
+
+; 校验目标目录是否确属崽记安装目录（通过非根黑名单，且末级目录名为 Zaiji/崽记、或含崽记专属二进制/资源标记、或匹配已登记安装路径）。
+!macro ZaijiIsSafeZaijiAppDir TARGET_PATH OUT_SAFE_VAR
+  Push $R5
+  Push $R6
+  Push $R7
+  Push $R8
+  Push $R9
+  StrCpy $R8 "${TARGET_PATH}"
+  StrCpy $R5 0
+  !insertmacro ZaijiStripTrailingSeparators $R8
+  !insertmacro ZaijiIsForbiddenRootDir $R8 $R9
+  ${If} $R9 = 0
+    StrLen $R6 $R8
+    !ifdef INSTALLDIRNAME
+      StrCpy $R7 "\${INSTALLDIRNAME}"
+    !else
+      StrCpy $R7 "\Zaiji"
+    !endif
+    StrLen $R9 $R7
+    ${If} $R6 > $R9
+      IntOp $R9 0 - $R9
+      StrCpy $R9 $R8 "" $R9
+      ${If} $R9 == $R7
+        StrCpy $R5 1
+      ${EndIf}
+    ${EndIf}
+    ${If} $R5 = 0
+      !ifdef PRODUCTNAME
+        StrCpy $R7 "\${PRODUCTNAME}"
+      !else
+        StrCpy $R7 "\崽记"
+      !endif
+      StrLen $R9 $R7
+      ${If} $R6 > $R9
+        IntOp $R9 0 - $R9
+        StrCpy $R9 $R8 "" $R9
+        ${If} $R9 == $R7
+          StrCpy $R5 1
+        ${EndIf}
+      ${EndIf}
+    ${EndIf}
+    ${If} $R5 = 0
+      !ifdef MAINBINARYNAME
+        ${If} ${FileExists} "$R8\${MAINBINARYNAME}.exe"
+          StrCpy $R5 1
+        ${EndIf}
+      !endif
+    ${EndIf}
+    ${If} $R5 = 0
+      ${If} ${FileExists} "$R8\Zaiji.exe"
+      ${OrIf} ${FileExists} "$R8\崽记.exe"
+      ${OrIf} ${FileExists} "$R8\yys-helper.exe"
+      ${OrIf} ${FileExists} "$R8\yys-helper-tauri.exe"
+      ${OrIf} ${FileExists} "$R8\zaiji-desktop.exe"
+      ${OrIf} ${FileExists} "$R8\readers\zaiji-live-launcher.exe"
+      ${OrIf} ${FileExists} "$R8\readers\yys-live-launcher.exe"
+      ${OrIf} ${FileExists} "$R8\pet-models\shiranui\shiranui.glb"
+        StrCpy $R5 1
+      ${EndIf}
+    ${EndIf}
+    ${If} $R5 = 0
+    ${AndIf} $ZaijiVerifiedUninstallDir != ""
+    ${AndIf} $R8 == $ZaijiVerifiedUninstallDir
+      StrCpy $R5 1
+    ${EndIf}
+    !ifdef MANUPRODUCTKEY
+      ${If} $R5 = 0
+        ReadRegStr $R7 SHCTX "${MANUPRODUCTKEY}" ""
+        !insertmacro ZaijiStripTrailingSeparators $R7
+        ${If} $R7 != ""
+        ${AndIf} $R8 == $R7
+          StrCpy $R5 1
+        ${EndIf}
+      ${EndIf}
+    !endif
+  ${EndIf}
+  StrCpy $ZaijiMacroReturnTmp $R5
+  Pop $R9
+  Pop $R8
+  Pop $R7
+  Pop $R6
+  Pop $R5
+  StrCpy ${OUT_SAFE_VAR} $ZaijiMacroReturnTmp
+!macroend
+
+; 目录选择页离开回调：拦截裸盘符根（如 D:\）或不含崽记标识的非空共享目录（如 D:\Games），自动引导安装至独立 \Zaiji 子目录。
+!macro DEFINE_ZAIJI_DIRECTORY_PAGE_LEAVE
+Function ZaijiDirectoryPageLeave
+  Push $6
+  Push $7
+  Push $8
+  Push $9
+  Push $R8
+  Push $R9
+
+  StrCpy $8 $INSTDIR
+  !insertmacro ZaijiStripTrailingSeparators $8
+  StrCpy $9 0
+  !insertmacro ZaijiIsForbiddenRootDir $8 $R9
+  ${If} $R9 <> 0
+    StrCpy $9 1
+  ${Else}
+    !insertmacro ZaijiIsSafeZaijiAppDir $8 $R8
+    ${If} $R8 = 0
+      System::Call 'kernel32::GetFileAttributesW(w r8) i .r6'
+      ${If} $6 <> -1
+        IntOp $7 $6 & 0x10
+        ${If} $7 = 0
+          StrCpy $9 1
+        ${Else}
+          ClearErrors
+          FindFirst $6 $7 "$8\*"
+          ${IfNot} ${Errors}
+            ${DoWhile} $7 != ""
+              ${If} $7 != "."
+              ${AndIf} $7 != ".."
+                StrCpy $9 1
+                ${ExitDo}
+              ${EndIf}
+              ClearErrors
+              FindNext $6 $7
+              ${If} ${Errors}
+                StrCpy $7 ""
+              ${EndIf}
+            ${Loop}
+            FindClose $6
+          ${EndIf}
+        ${EndIf}
+      ${EndIf}
+    ${EndIf}
+  ${EndIf}
+
+  ${If} $9 = 1
+    ${If} ${Silent}
+    ${OrIf} $PassiveMode = 1
+    ${OrIf} $UpdateMode = 1
+      StrCpy $INSTDIR "$8\${INSTALLDIRNAME}"
+    ${Else}
+      MessageBox MB_ICONQUESTION|MB_OKCANCEL "所选目录为磁盘根路径或已包含其他文件。为保护您的现有文件不被混放影响，${PRODUCTNAME} 将安装至独立子目录：$\r$\n$8\${INSTALLDIRNAME}$\r$\n$\r$\n点击“确定”使用该子目录继续安装，或点击“取消”重新选择。" IDOK zaiji_dir_accept IDCANCEL zaiji_dir_cancel
+      zaiji_dir_cancel:
+      Pop $R9
+      Pop $R8
+      Pop $9
+      Pop $8
+      Pop $7
+      Pop $6
+      Abort
+      zaiji_dir_accept:
+      StrCpy $INSTDIR "$8\${INSTALLDIRNAME}"
+    ${EndIf}
+  ${Else}
+    StrCpy $INSTDIR $8
+  ${EndIf}
+
+  Pop $R9
+  Pop $R8
+  Pop $9
+  Pop $8
+  Pop $7
+  Pop $6
+FunctionEnd
+!macroend
+
+; 在安装前卸载调用旧版 uninstall.exe 前，先仅摘除全部应用数据目录中的 NTFS 联接外壳（保留用户配置与 OneDrive 云占位文件），
 ; 防止旧版卸载器自带的递归删除穿透联接误删游戏目录或桌面文件。
 !macro ZaijiPrepareSafeOldUninstall
   ${If} $UpdateMode <> 1
@@ -164,8 +450,6 @@ FunctionEnd
   ${EndIf}
 !macroend
 
-; 维护页走“安装前卸载”（reinst_uninstall）调用旧版 uninstall.exe 时，统一在 _?=$4 之前追加 /UPDATE /P：
-; 彻底阻断旧版卸载器（含 9a5b5ab 等无条件清数据版本）删除 AppData/LocalAppData、原安装路径及自启项，并跳过恐吓性已勾选确认页。
 ; 读取当前或历史厂商键（Software\stick\崽记）记录的安装目录至 $4；兼容标识符从 com.stick.yys-tauri-smoke 迁移至 com.zaiji.desktop。
 !macro ZaijiReadPrevInstallLocation
   ReadRegStr $4 SHCTX "${MANUPRODUCTKEY}" ""
@@ -176,7 +460,7 @@ FunctionEnd
 
 ; 将注册表读取到的旧安装目录 $4 规范化应用至 $INSTDIR：
 ; 若末尾为 \${PRODUCTNAME}（如 E:\崽记 或 %LOCALAPPDATA%\崽记），自动迁移为同级英文目录 \${INSTALLDIRNAME}（如 E:\Zaiji），
-; 并将原旧目录保存到 $ZaijiLegacyInstDir，便于安装完成后清理旧目录程序文件；其他自定义目录保持不变。
+; 并将原旧目录保存到 $ZaijiLegacyInstDir，便于安装完成后迁移快捷方式并清理旧目录程序文件；其他自定义目录保持不变。
 !macro ZaijiApplyRestoredInstallLocation
   StrCpy $ZaijiLegacyInstDir ""
   ${If} $4 != ""
@@ -186,13 +470,7 @@ FunctionEnd
     Push $8
     Push $9
     StrCpy $5 $4
-    ${Do}
-      StrCpy $6 $5 "" -1
-      ${If} $6 != "\"
-        ${ExitDo}
-      ${EndIf}
-      StrCpy $5 $5 -1
-    ${Loop}
+    !insertmacro ZaijiStripTrailingSeparators $5
     StrCpy $6 "\${PRODUCTNAME}"
     StrLen $7 $6
     StrLen $8 $5
@@ -214,8 +492,28 @@ FunctionEnd
   ${EndIf}
 !macroend
 
+; 维护页走“安装前卸载”（reinst_uninstall）调用旧版 uninstall.exe 时，统一在 _?=$4 之前追加 /UPDATE /P。
 !macro ZaijiAppendSafeOldUninstallArgs
   StrCpy $R1 "$R1 /UPDATE /P"
+!macroend
+
+; 维护页“安装前卸载”执行后，核验真实旧安装目录 $4（而非已迁移为新路径的 $INSTDIR）是否仍残留主程序文件；零寄存器污染。
+!macro ZaijiCheckReinstallUninstallResidual
+  Push $R8
+  StrCpy $ZaijiOldUninstallResidual 0
+  ${If} $WixMode = 1
+    ${If} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
+      StrCpy $ZaijiOldUninstallResidual 1
+    ${EndIf}
+  ${ElseIf} $4 != ""
+    StrCpy $R8 $4
+    !insertmacro ZaijiStripTrailingSeparators $R8
+    ${If} ${FileExists} "$R8\${MAINBINARYNAME}.exe"
+    ${OrIf} ${FileExists} "$R8\崽记.exe"
+      StrCpy $ZaijiOldUninstallResidual 1
+    ${EndIf}
+  ${EndIf}
+  Pop $R8
 !macroend
 
 ; 覆写上游 Tauri 简体中文升级维护页文案，消除“推荐先卸载当前版本”的反向误导，明确推荐保留数据直接覆盖安装。
@@ -227,23 +525,31 @@ FunctionEnd
   !endif
 !macroend
 
-; 仅清理本项目已知安装程序文件与独占资源子目录（绝不触碰任何用户数据目录）。
-; UN 在安装段传 ""、在卸载段传 "un."；TARGET_DIR 在卸载段传 "$INSTDIR"、在安装前卸载段传 "$4"。
+; 仅在目标目录通过崽记归属与非根目录校验时，清理已知主程序文件与独占子目录（readers、pet-models）；
+; 绝不触碰任何用户数据目录，且绝不删除非 Tauri 产物的通用 resources 目录以保护历史混放目录中的其他文件。
 !macro ZaijiPurgeAppProgramFiles UN TARGET_DIR
+  Push $R7
+  Push $R9
   StrCpy $ZaijiUnlinkOnly 0
-  ${If} "${TARGET_DIR}" != ""
-    Delete /REBOOTOK "${TARGET_DIR}\${MAINBINARYNAME}.exe"
-    Delete /REBOOTOK "${TARGET_DIR}\崽记.exe"
-    Delete /REBOOTOK "${TARGET_DIR}\uninstall.exe"
-    Delete /REBOOTOK "${TARGET_DIR}\yys-helper.exe"
-    Delete /REBOOTOK "${TARGET_DIR}\yys-helper-tauri.exe"
-    Delete /REBOOTOK "${TARGET_DIR}\zaiji-desktop.exe"
+  StrCpy $R7 "${TARGET_DIR}"
+  !insertmacro ZaijiStripTrailingSeparators $R7
+  ${If} $R7 != ""
+    !insertmacro ZaijiIsSafeZaijiAppDir $R7 $R9
+    ${If} $R9 = 1
+      Delete "$R7\${MAINBINARYNAME}.exe"
+      Delete "$R7\崽记.exe"
+      Delete "$R7\uninstall.exe"
+      Delete "$R7\yys-helper.exe"
+      Delete "$R7\yys-helper-tauri.exe"
+      Delete "$R7\zaiji-desktop.exe"
 
-    !insertmacro ZaijiSafeRmDirDir "${UN}" "${TARGET_DIR}\readers"
-    !insertmacro ZaijiSafeRmDirDir "${UN}" "${TARGET_DIR}\pet-models"
-    !insertmacro ZaijiSafeRmDirDir "${UN}" "${TARGET_DIR}\resources"
-    RMDir /REBOOTOK "${TARGET_DIR}"
+      !insertmacro ZaijiSafeRmDirDir "${UN}" "$R7\readers"
+      !insertmacro ZaijiSafeRmDirDir "${UN}" "$R7\pet-models"
+      RMDir "$R7"
+    ${EndIf}
   ${EndIf}
+  Pop $R9
+  Pop $R7
 !macroend
 
 ; 仅在用户显式勾选“删除应用程序数据”时调用：安全清空当前与历史版本崽记用户数据及注册表项，绝不穿透 NTFS 联接。
@@ -285,6 +591,88 @@ FunctionEnd
   ${EndIf}
 !macroend
 
+; 检查单个快捷方式是否仍指向旧中文安装目录（$ZaijiLegacyInstDir）或历史主程序名（崽记.exe / yys-helper.exe），
+; 命中时重建为指向新版 "$INSTDIR\${MAINBINARYNAME}.exe"（同步更新起始目录与图标）并刷新 AppUserModelId，修复 /UPDATE 升级死快捷方式。
+!macro ZaijiMigrateSingleLegacyShortcut LNK_PATH
+  !ifmacrodef IsShortcutTarget
+    ${If} ${FileExists} "${LNK_PATH}"
+      StrCpy $R8 0
+      ${If} $ZaijiLegacyInstDir != ""
+        !insertmacro IsShortcutTarget "${LNK_PATH}" "$ZaijiLegacyInstDir\${MAINBINARYNAME}.exe"
+        Pop $0
+        ${If} $0 = 1
+          StrCpy $R8 1
+        ${EndIf}
+        ${If} $R8 = 0
+          !insertmacro IsShortcutTarget "${LNK_PATH}" "$ZaijiLegacyInstDir\崽记.exe"
+          Pop $0
+          ${If} $0 = 1
+            StrCpy $R8 1
+          ${EndIf}
+        ${EndIf}
+        ${If} $R8 = 0
+          !insertmacro IsShortcutTarget "${LNK_PATH}" "$ZaijiLegacyInstDir\yys-helper.exe"
+          Pop $0
+          ${If} $0 = 1
+            StrCpy $R8 1
+          ${EndIf}
+        ${EndIf}
+      ${EndIf}
+      ${If} $R8 = 0
+        !insertmacro IsShortcutTarget "${LNK_PATH}" "$INSTDIR\崽记.exe"
+        Pop $0
+        ${If} $0 = 1
+          StrCpy $R8 1
+        ${EndIf}
+      ${EndIf}
+      ${If} $R8 = 0
+        !insertmacro IsShortcutTarget "${LNK_PATH}" "$INSTDIR\yys-helper.exe"
+        Pop $0
+        ${If} $0 = 1
+          StrCpy $R8 1
+        ${EndIf}
+      ${EndIf}
+      ${If} $R8 = 1
+        SetOutPath "$INSTDIR"
+        CreateShortcut "${LNK_PATH}" "$INSTDIR\${MAINBINARYNAME}.exe"
+        !ifmacrodef SetLnkAppUserModelId
+          !insertmacro SetLnkAppUserModelId "${LNK_PATH}"
+        !endif
+      ${EndIf}
+    ${EndIf}
+  !endif
+!macroend
+
+; 迁移桌面与开始菜单中指向旧目录或旧文件名的历史快捷方式（覆盖 /UPDATE、被动与界面升级全路径）。
+!macro ZaijiMigrateLegacyShortcuts
+  !ifmacrodef IsShortcutTarget
+    Push $0
+    Push $1
+    Push $2
+    Push $3
+    Push $4
+    Push $5
+    Push $R8
+    !insertmacro ZaijiMigrateSingleLegacyShortcut "$DESKTOP\${PRODUCTNAME}.lnk"
+    !insertmacro ZaijiMigrateSingleLegacyShortcut "$SMPROGRAMS\${PRODUCTNAME}.lnk"
+    !insertmacro ZaijiMigrateSingleLegacyShortcut "$SMPROGRAMS\${PRODUCTNAME}\${PRODUCTNAME}.lnk"
+    !ifdef STARTMENUFOLDER
+      !if "${STARTMENUFOLDER}" != ""
+        ${If} $AppStartMenuFolder != ""
+          !insertmacro ZaijiMigrateSingleLegacyShortcut "$SMPROGRAMS\$AppStartMenuFolder\${PRODUCTNAME}.lnk"
+        ${EndIf}
+      !endif
+    !endif
+    Pop $R8
+    Pop $5
+    Pop $4
+    Pop $3
+    Pop $2
+    Pop $1
+    Pop $0
+  !endif
+!macroend
+
 !macro NSIS_HOOK_PREINSTALL
   ; 包内主程序和读取组件均为必需文件；覆盖升级前使用 LogicLib 检测当前及历史安装目录中运行中的旧版主程序。
   AllowSkipFiles off
@@ -310,11 +698,12 @@ FunctionEnd
   ${EndIf}
 !macroend
 
-; 安装完成后清理历史版本遗留主程序与读取组件，并将指向旧版主程序/旧目录的开机自启注册表项平滑改指新版主程序。
+; 安装完成后先将指向旧目录/旧主程序的快捷方式平滑迁移至新目录，再清理历史遗留主程序、读取组件与自启项。
 ; 当前读取组件在 LocalAppData 的 reader-runtime 中使用运行副本，安装目录里的旧文件名不再被任何代码引用；
 ; 旧版仍被游戏进程占用时 Delete 会失败，忽略即可，不阻断安装。
 ; 淘汰读取组件版本号时，把旧文件名加到这里；这里绝不能出现 reader_paths.rs 中的当前文件名。
 !macro NSIS_HOOK_POSTINSTALL
+  !insertmacro ZaijiMigrateLegacyShortcuts
   Delete "$INSTDIR\崽记.exe"
   Delete "$INSTDIR\yys-helper.exe"
   Delete "$INSTDIR\readers\yys_identity_agent_v5.dll"
@@ -342,6 +731,21 @@ FunctionEnd
       WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "${PRODUCTNAME}" '"$INSTDIR\${MAINBINARYNAME}.exe"'
     ${EndIf}
   ${EndIf}
+!macroend
+
+; 卸载起始阶段（Section Uninstall 删除主程序前）预先核验 $INSTDIR 是否确属崽记目录并记录，供卸载收尾清理安全放行。
+!macro NSIS_HOOK_PREUNINSTALL
+  Push $R8
+  Push $R9
+  StrCpy $ZaijiVerifiedUninstallDir ""
+  StrCpy $R8 "$INSTDIR"
+  !insertmacro ZaijiStripTrailingSeparators $R8
+  !insertmacro ZaijiIsSafeZaijiAppDir $R8 $R9
+  ${If} $R9 = 1
+    StrCpy $ZaijiVerifiedUninstallDir $R8
+  ${EndIf}
+  Pop $R9
+  Pop $R8
 !macroend
 
 ; 卸载完成后清理程序残留；严格遵循卸载页“删除应用程序数据”勾选状态，仅勾选且非 /UPDATE 更新时才清空用户数据。
