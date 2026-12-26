@@ -1,42 +1,10 @@
 /** @file 在 Tauri 封装前生成维护页模板，固定沿用官方安装流程及其余选项。 */
-import { ok } from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-
-/**
- * 校验模板定位点仍唯一并应用改动。
- * @param template 本轮模板内容。
- * @param anchor 预期仅出现一次的上游片段。
- * @param replacement 要写入的片段。
- * @returns 新的模板内容。上游结构不匹配时终止构建。
- */
-function replaceOnce(template: string, anchor: string, replacement: string): string {
-  /** position 是已核对的维护页位置，避免套用到其他模式的同名控件。 */
-  const position = template.indexOf(anchor);
-  ok(position >= 0 && position === template.lastIndexOf(anchor), `NSIS 模板定位失败：${anchor}`);
-  return template.replace(anchor, () => replacement);
-}
-
-/**
- * 校验模板定位点精确出现指定次数并全部替换为新片段。
- * @param template 本轮模板内容。
- * @param anchor 上游原始片段。
- * @param replacement 目标替换片段。
- * @param expectedCount 预期出现次数，不符时终止构建。
- * @returns 替换后的模板内容。
- */
-function replaceExactCount(
-  template: string,
-  anchor: string,
-  replacement: string,
-  expectedCount: number,
-): string {
-  const parts = template.split(anchor);
-  ok(
-    parts.length - 1 === expectedCount,
-    `NSIS 模板定位次数不符（期望 ${expectedCount}，实际 ${parts.length - 1}）：${anchor}`,
-  );
-  return parts.join(replacement);
-}
+import {
+  applyNsisSecurityAndDirGuards,
+  replaceTemplateExactCount as replaceExactCount,
+  replaceTemplateOnce as replaceOnce,
+} from './prepare-nsis-webview-and-guards.ts';
 
 /**
  * 在官方模板的维护页与卸载流程接入默认选项及彻底清理钩子。
@@ -175,11 +143,13 @@ export function prepareNsisTemplate(upstream: string): string {
       '    Push "$LOCALAPPDATA\\${BUNDLEID}"\n' +
       '    Call un.ZaijiSafeRmDirTree',
   );
+  template = applyNsisSecurityAndDirGuards(template);
   return replaceOnce(
     template,
     helperAnchor,
     '!insertmacro DEFINE_ZAIJI_SAFE_RMDIR_TREE ""\n' +
-      '!insertmacro DEFINE_ZAIJI_SAFE_RMDIR_TREE "un."\n\n' +
+      '!insertmacro DEFINE_ZAIJI_SAFE_RMDIR_TREE "un."\n' +
+      '!insertmacro DEFINE_ZAIJI_DIRECTORY_PAGE_LEAVE\n\n' +
       helperAnchor,
   );
 }

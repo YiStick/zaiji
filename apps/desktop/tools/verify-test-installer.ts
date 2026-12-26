@@ -96,6 +96,22 @@ ok(
     script.includes('un.ZaijiSafeRmDirTree'),
   '安装脚本未展开安装/卸载双版重解析点安全递归删除函数',
 );
+ok(
+  script.includes('!define INSTALLWEBVIEW2MODE "embedBootstrapper"') &&
+    script.includes('InitPluginsDir') &&
+    script.includes('"$PLUGINSDIR\\MicrosoftEdgeWebview2Setup.exe"') &&
+    script.includes('ExecWait `"$6" ${WEBVIEW2INSTALLERARGS} /install` $1') &&
+    !script.includes('$TEMP\\MicrosoftEdgeWebview2Setup.exe') &&
+    !script.includes('$TEMP\\MicrosoftEdgeWebView2RuntimeInstaller.exe'),
+  '安装脚本未启用内嵌 WebView2 引导器或未收口至私密 $PLUGINSDIR 双引号执行',
+);
+const bootstrapperMatch = /^!define WEBVIEW2BOOTSTRAPPERPATH "([^"]+)"$/m.exec(script);
+ok(bootstrapperMatch?.[1], '安装脚本缺少内嵌 WebView2 引导程序路径定义');
+const bootstrapperData = readFileSync(resolve(bootstrapperMatch[1]));
+ok(
+  bootstrapperData.subarray(0, 2).toString() === 'MZ' && bootstrapperData.length > 100_000,
+  '内嵌 WebView2 引导程序不是有效的 Windows PE 可执行文件',
+);
 
 /** expectedReaders 为允许携带的读取组件；expectedPetAssets 为内置默认桌崽模型运行期资源。 */
 const expectedReaders = [
@@ -164,6 +180,7 @@ const verified = [
   'x64-components',
   'no-extra-vc-runtime',
   'bundled-default-pet-model',
+  'embedded-webview2-bootstrapper',
   ...(isRelease ? ['updater-ed25519-pubkey'] : []),
 ];
 const record = {

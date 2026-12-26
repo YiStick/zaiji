@@ -68,6 +68,27 @@ export function auditConfigInvariants(
       });
     }
   }
+  for (const confRel of [
+    'apps/desktop/src-tauri/tauri.conf.json',
+    'apps/desktop/src-tauri/tauri.test.conf.json',
+  ]) {
+    const confAbs = resolve(root, confRel);
+    if (!existsSync(confAbs)) continue;
+    const raw = readJsonUnknown(confAbs);
+    const mode =
+      isRecord(raw) &&
+      isRecord(raw.bundle) &&
+      isRecord(raw.bundle.windows) &&
+      isRecord(raw.bundle.windows.webviewInstallMode)
+        ? raw.bundle.windows.webviewInstallMode.type
+        : undefined;
+    if (mode !== 'embedBootstrapper') {
+      violations.push({
+        file: confRel,
+        reason: `bundle.windows.webviewInstallMode.type 必须为 embedBootstrapper（禁止退回不安全 NSISdl 在线下载），当前为 ${String(mode)}。`,
+      });
+    }
+  }
 
   const vitePath = 'apps/desktop/vite.config.ts';
   const viteAbs = resolve(root, vitePath);

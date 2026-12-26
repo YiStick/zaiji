@@ -33,11 +33,14 @@ it('模板生成精准注入维护页与前置摘联接护盾，清零上游 RmD
     '!insertmacro ZaijiFocusMaintenanceOption',
     '!insertmacro ZaijiPrepareSafeOldUninstall',
     '!insertmacro ZaijiAppendSafeOldUninstallArgs',
+    '!insertmacro ZaijiCheckReinstallUninstallResidual',
     '!insertmacro ZaijiPurgeAfterReinstallUninstall',
     '!insertmacro ZaijiOverrideZhCnStrings',
     '!insertmacro NSIS_HOOK_POSTUNINSTALL',
     '!insertmacro DEFINE_ZAIJI_SAFE_RMDIR_TREE ""',
     '!insertmacro DEFINE_ZAIJI_SAFE_RMDIR_TREE "un."',
+    '!insertmacro DEFINE_ZAIJI_DIRECTORY_PAGE_LEAVE',
+    '!define MUI_PAGE_CUSTOMFUNCTION_LEAVE ZaijiDirectoryPageLeave',
   ];
 
   for (const item of expectedOnce) {
@@ -130,6 +133,7 @@ it('installer-hooks.nsh 默认覆盖升级、手选先卸强传 /UPDATE /P、仅
   for (const snippet of requiredSnippets) {
     expect(hooks, `缺少关键安全清理指令：${snippet}`).toContain(snippet);
   }
+  expect(hooks).not.toContain('\\resources"');
   expect(hooks).not.toContain('ZaijiInitUninstallConfirm');
   expect(hooks).not.toContain('ZaijiForceUninstallDeleteData');
   expect(hooks).not.toContain('ZaijiPurgeUserData ""');

@@ -51,11 +51,17 @@ try {
     $taskExpected = @($taskManifest.components | ForEach-Object name | Sort-Object)
     if (Compare-Object $taskActual $taskExpected) { throw '实际安装包存在额外或缺失组件' }
     if (-not (Test-Path -LiteralPath (Join-Path $taskDirectory 'pet-models/shiranui/shiranui.glb') -PathType Leaf)) { throw '安装包缺少内置默认桌崽模型 shiranui.glb' }
+    $taskWebviewBootstrapper = Join-Path $taskDirectory '$PLUGINSDIR/MicrosoftEdgeWebview2Setup.exe'
+    if (-not (Test-Path -LiteralPath $taskWebviewBootstrapper -PathType Leaf)) { throw '安装包缺少内嵌至 $PLUGINSDIR 的 WebView2 引导程序' }
+    $taskWebviewSig = Get-AuthenticodeSignature -LiteralPath $taskWebviewBootstrapper
+    if ($taskWebviewSig.Status -ne 'Valid' -or $null -eq $taskWebviewSig.SignerCertificate -or $taskWebviewSig.SignerCertificate.Subject -notmatch 'Microsoft Corporation') {
+        throw "内嵌 WebView2 引导程序微软数字签名校验失败（Status=$($taskWebviewSig.Status)）"
+    }
     & cargo build --locked --config (Join-Path $taskReader '.cargo/config.toml') --manifest-path (Join-Path $taskReader 'Cargo.toml') -p zaiji-live-mock -p zaiji-live-launcher --features zaiji-live-launcher/mock-test
     if ($LASTEXITCODE -ne 0) { throw '测试模拟宿主与测试启动器构建失败' }
     & (Join-Path $taskReader 'tests/test_bridge_smoke.ps1') -ComponentDirectory (Join-Path $taskDirectory 'readers') -TestLauncherPath (Join-Path $taskReader 'target/debug/zaiji-live-launcher.exe')
     if ($LASTEXITCODE -ne 0) { throw "安装包提取读取组件模拟桥接验证失败（exit=$LASTEXITCODE）" }
-    $taskManifest.verified = @($taskManifest.verified + @('nsis-compression-stream','extracted-component-sha256','extracted-reader-mock-bridge','production-launcher-rejects-test-flag') | Select-Object -Unique)
+    $taskManifest.verified = @($taskManifest.verified + @('nsis-compression-stream','extracted-component-sha256','extracted-reader-mock-bridge','production-launcher-rejects-test-flag','embedded-webview2-authenticode') | Select-Object -Unique)
     $taskManifest | Add-Member -NotePropertyName payloadVerified -NotePropertyValue $true -Force
     $taskManifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $taskManifestPath -Encoding utf8
     Write-Output "实际安装包验证通过：压缩流、全部 $($taskManifest.components.Count) 个应用组件与内置桌崽资源的 SHA-256、正式启动器拒绝 --test 参数及中文目录模拟桥接均正常。"
