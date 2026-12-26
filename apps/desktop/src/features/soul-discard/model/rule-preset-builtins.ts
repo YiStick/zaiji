@@ -10,7 +10,7 @@ import {
 } from './rule-preset-types';
 
 /** 当前出厂内置方案版本号时间戳。 */
-export const BUILTIN_PRESET_STAMP = '2026-11-29T03:00:00.000Z';
+export const BUILTIN_PRESET_STAMP = '2026-12-26T04:00:00.000Z';
 
 /** 中练度默认核心判定参数，也供迁移旧配置与导入方案兜底使用。 */
 export const DEFAULT_UPGRADE_POLICY: SoulUpgradePolicy = {

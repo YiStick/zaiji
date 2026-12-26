@@ -169,15 +169,17 @@ export function analyzeWithRulePreset(
     }
     const failReason = best?.failReason ?? (best ? '未达到当前档位保留线' : '无匹配流派规则');
     const failCategory: DiscardSeverity = best?.failCategory ?? 'strong';
-    const substats =
-      best?.evalResult.details ?? evaluateSubstatsForKeys(profile, [], [], []).details;
+    const evalRes = best?.evalResult ?? evaluateSubstatsForKeys(profile, [], [], []);
     return {
       ...baseRow,
       ...bestMeta,
+      effectiveUpgrades: evalRes.effectiveUpgrades,
+      wastedUpgrades: evalRes.wastedUpgrades,
+      effectiveScore: evalRes.effectiveScore,
       status: 'candidate',
       severity: failCategory,
       discardCategory: failCategory,
-      substats,
+      substats: evalRes.details,
       failReason,
       reasons: [failReason],
     };
@@ -194,10 +196,6 @@ export function reviewRuleBatch(
   selected: readonly string[],
   preset: SoulRulePreset,
 ) {
-  return verifyRuleBatchRows(
-    snapshot,
-    rows,
-    selected,
-    analyzeWithRulePreset(snapshot, preset).rows,
-  );
+  const freshRows = analyzeWithRulePreset(snapshot, preset).rows;
+  return verifyRuleBatchRows(snapshot, rows, selected, freshRows);
 }
