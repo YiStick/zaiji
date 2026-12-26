@@ -1,7 +1,7 @@
-// 只读枚举目标模块并定位系统加载函数，保留模块变化时的有界重试。
+// 只读枚举目标模块（按完整规范化路径核验桥接 DLL 防旧基址错配）并定位系统加载函数。
 use crate::bridge::err;
-use std::ptr;
-use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
+use std::{path::Path, ptr};
+use windows_sys::Win32::Foundation::{CloseHandle, HANDLE, INVALID_HANDLE_VALUE};
 use windows_sys::Win32::System::Diagnostics::ToolHelp::{
     CreateToolhelp32Snapshot, Module32FirstW, Module32NextW, MODULEENTRY32W, TH32CS_SNAPMODULE,
     TH32CS_SNAPMODULE32,
@@ -11,41 +11,46 @@ use windows_sys::Win32::System::LibraryLoader::{
     GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
 };
 
-// 查找目标进程中指定模块的基址；pid 为进程编号，name 为模块名。
-// SAFETY: CreateToolhelp32Snapshot 返回的有效句柄必在函数退出前 CloseHandle，MODULEENTRY32W.dwSize 已正确初始化。
-pub(crate) unsafe fn find_module(pid: u32, name: &str) -> Result<Option<usize>, String> {
-    // attempts：仅对模块列表正在变化的情况做有界退避。
+fn normalize_win_path(raw: &str) -> String {
+    raw.trim_start_matches(r"\\?\").replace('/', "\\")
+}
+
+fn read_wide_cstr(buf: &[u16]) -> String {
+    let n = buf.iter().position(|c| *c == 0).unwrap_or(buf.len());
+    String::from_utf16_lossy(&buf[..n])
+}
+
+// 获取目标进程模块快照句柄；对模块列表并发变更（ERROR_BAD_LENGTH=24）执行有界退避重试。
+// SAFETY: 仅调用只读系统快照 API，返回的有效句柄由调用方负责 CloseHandle。
+unsafe fn open_module_snapshot(pid: u32) -> Result<HANDLE, String> {
     let mut attempts = 0;
-    // snap：成功取得的模块快照，耗尽重试时由上层绑定监听稍后再次尝试。
-    let snap = loop {
-        // 游戏加载模块期间 Windows 可能暂时返回 ERROR_BAD_LENGTH，短暂退避后重新快照。
+    loop {
         let snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, pid);
         if snapshot != INVALID_HANDLE_VALUE {
-            break snapshot;
+            return Ok(snapshot);
         }
-        // error：必须立即保存系统错误，避免后续调用覆盖错误码。
         let error = std::io::Error::last_os_error();
         if error.raw_os_error() != Some(24) || attempts >= 23 {
             return Err(format!("枚举目标模块: {error}"));
         }
         attempts += 1;
         std::thread::sleep(std::time::Duration::from_millis(50));
-    };
-    // e：当前模块记录。
+    }
+}
+
+/// 按模块名查找系统模块（如 `kernel32.dll`）在目标进程中的基址。
+// SAFETY: 快照句柄在退出前必然关闭，`MODULEENTRY32W.dwSize` 按结构体字节长度初始化。
+pub(crate) unsafe fn find_system_module_by_name(
+    pid: u32,
+    name: &str,
+) -> Result<Option<usize>, String> {
+    let snap = open_module_snapshot(pid)?;
     let mut e: MODULEENTRY32W = std::mem::zeroed();
     e.dwSize = std::mem::size_of::<MODULEENTRY32W>() as u32;
-    // ok：模块枚举是否成功。
     let mut ok = Module32FirstW(snap, &mut e);
-    // found：查找到的模块基址。
     let mut found = None;
     while ok != 0 {
-        // n：模块名的有效长度。
-        let n = e
-            .szModule
-            .iter()
-            .position(|c| *c == 0)
-            .unwrap_or(e.szModule.len());
-        if String::from_utf16_lossy(&e.szModule[..n]).eq_ignore_ascii_case(name) {
+        if read_wide_cstr(&e.szModule).eq_ignore_ascii_case(name) {
             found = Some(e.modBaseAddr as usize);
             break;
         }
@@ -55,18 +60,48 @@ pub(crate) unsafe fn find_module(pid: u32, name: &str) -> Result<Option<usize>, 
     Ok(found)
 }
 
-// pid 为已经校验的目标进程；返回其系统加载入口，不假设跨进程模块基址相同。
-// SAFETY: 使用 UNCHANGED_REFCOUNT 查询本进程 kernel32 导出所属模块且不泄漏模块引用计数，路径缓冲按 WCHAR 容量传入。
+/// 按完整规范化路径查找已加载的桥接 DLL 基址；若发现同名但路径不同的模块立即报错拒绝偏移复用。
+// SAFETY: 快照句柄在退出前必然关闭，所有缓冲区均来自系统填充的固定大小数组。
+pub(crate) unsafe fn find_agent_module_by_path(
+    pid: u32,
+    canonical_dll: &Path,
+) -> Result<Option<usize>, String> {
+    let expected_full = normalize_win_path(&canonical_dll.to_string_lossy());
+    let expected_name = canonical_dll
+        .file_name()
+        .and_then(|n| n.to_str())
+        .ok_or("桥接路径无效")?;
+    let snap = open_module_snapshot(pid)?;
+    let mut e: MODULEENTRY32W = std::mem::zeroed();
+    e.dwSize = std::mem::size_of::<MODULEENTRY32W>() as u32;
+    let mut ok = Module32FirstW(snap, &mut e);
+    let mut outcome: Result<Option<usize>, String> = Ok(None);
+    while ok != 0 {
+        let mod_path = normalize_win_path(&read_wide_cstr(&e.szExePath));
+        let mod_name = read_wide_cstr(&e.szModule);
+        if mod_path.eq_ignore_ascii_case(&expected_full) {
+            outcome = Ok(Some(e.modBaseAddr as usize));
+            break;
+        }
+        if mod_name.eq_ignore_ascii_case(expected_name) {
+            outcome = Err("目标进程已从不同路径加载同名桥接模块，拒绝跨版本基址偏移复用".into());
+            break;
+        }
+        ok = Module32NextW(snap, &mut e);
+    }
+    CloseHandle(snap);
+    outcome
+}
+
+// pid 为已经校验的目标进程；返回其系统加载入口，使用 checked 算术并拦截路径截断。
+// SAFETY: 使用 UNCHANGED_REFCOUNT 查询本进程 kernel32 导出所属模块且不增减模块引用计数。
 pub(crate) unsafe fn loader_address(pid: u32) -> Result<usize, String> {
-    // kernel：本进程的系统模块句柄。
     let kernel = GetModuleHandleW("kernel32.dll\0".encode_utf16().collect::<Vec<_>>().as_ptr());
     if kernel.is_null() {
         return Err(err("查找 kernel32"));
     }
-    // loader：系统加载函数地址。
     let loader = GetProcAddress(kernel, c"LoadLibraryW".as_ptr().cast())
         .ok_or("找不到 LoadLibraryW")? as usize;
-    // owner：加载函数所属模块句柄。
     let mut owner = ptr::null_mut();
     if GetModuleHandleExW(
         GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
@@ -76,21 +111,24 @@ pub(crate) unsafe fn loader_address(pid: u32) -> Result<usize, String> {
     {
         return Err(err("查找系统函数所属模块"));
     }
-    // buf：模块路径缓冲区。
     let mut buf = [0u16; 1024];
-    // len：模块路径长度。
     let len = GetModuleFileNameW(owner, buf.as_mut_ptr(), buf.len() as u32) as usize;
     if len == 0 {
         return Err(err("读取系统模块名"));
     }
-    // path：系统模块完整路径。
+    if len >= buf.len() - 1 {
+        return Err("系统模块路径超出缓冲区，拒绝截断解析".into());
+    }
     let path = String::from_utf16_lossy(&buf[..len]);
-    // owner_name：系统模块文件名。
     let owner_name = path.rsplit(['\\', '/']).next().ok_or("无效的模块名")?;
-    // remote_owner：目标进程中对应系统模块基址。
-    let remote_owner = find_module(pid, owner_name)?.ok_or("目标进程缺少系统模块")?;
-    // remote_loader：目标进程中加载函数地址。
-    Ok(remote_owner + (loader - owner as usize))
+    let remote_owner =
+        find_system_module_by_name(pid, owner_name)?.ok_or("目标进程缺少系统模块")?;
+    let rva = loader
+        .checked_sub(owner as usize)
+        .ok_or("系统加载函数偏移计算下溢")?;
+    remote_owner
+        .checked_add(rva)
+        .ok_or_else(|| "系统加载函数远程地址计算溢出".to_string())
 }
 
 #[cfg(test)]

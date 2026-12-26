@@ -1,19 +1,20 @@
 # -*- coding: utf-8 -*-
-# 虚拟定位的坐标值工具：数字校验、两元组读取、顺序判断与比较，不访问游戏模块和文件。
-# 由 lib.rs 的 concat! 排在 location.py 之前；只用 Python 2.7 与 3 共有的内置能力，无第三方依赖。
-# 提供 number_types 供 location.py 校验请求坐标。
+# 虚拟定位的坐标值工具与严格 JSON 原子写盘辅助：只用 Python 2.7 与 3 共有的内置能力。
+import json
+import os
+import threading
+
 try:
     number_types = (int, long, float)
+    _loc_text_types = (basestring,)
 except NameError:
     number_types = (int, float)
+    _loc_text_types = (str,)
 
-
-# 请求未指明经纬度顺序、现值也无法判断时使用的默认顺序。
 DEFAULT_ORDER = 'lat_lng'
 
 
 def is_finite(value):
-    # 游戏 Python 2.7 没有 math.isfinite。
     return value == value and abs(value) != float('inf')
 
 
@@ -22,7 +23,6 @@ def is_number(value):
 
 
 def read_pair(value):
-    # None 表示尚无定位；只接受两个有限数字的 tuple 或 list，其他格式明确拒绝。
     if value is None:
         return None
     if type(value).__name__ not in ('tuple', 'list') or len(value) != 2:
@@ -33,7 +33,6 @@ def read_pair(value):
 
 
 def detect_order(pair, default):
-    # 经度绝对值可超过 90，借此从现值判断顺序；无法判断时使用请求默认值。
     if pair is not None:
         first, second = pair['values']
         if abs(first) > 90 and abs(second) <= 90:
@@ -44,7 +43,6 @@ def detect_order(pair, default):
 
 
 def build_pair(current, lat, lng, default_order):
-    # 按现值的容器类型与顺序生成新值；现值为空时使用 tuple。
     order = detect_order(current, default_order)
     values = [lat, lng] if order == 'lat_lng' else [lng, lat]
     kind = current['kind'] if current is not None else 'tuple'
@@ -58,7 +56,6 @@ def to_game_value(pair):
 
 
 def to_lat_lng(pair):
-    # 把坐标记录统一转为 [纬度, 经度]，供游戏 sync_self_pos 上报使用；无坐标返回 None。
     if pair is None:
         return None
     order = detect_order(pair, DEFAULT_ORDER)
@@ -75,7 +72,6 @@ def same_pair(left, right):
 
 
 def valid_coordinate(request):
-    # 返回 (纬度, 经度) 浮点数；缺失、非有限数字、布尔值或越界时返回 None。
     lat, lng = request.get('lat'), request.get('lng')
     if not (is_number(lat) and is_number(lng) and is_finite(lat) and is_finite(lng)):
         return None
@@ -85,7 +81,6 @@ def valid_coordinate(request):
 
 
 def valid_restore_pair(pair):
-    # 校验 restore 回退传入的单条坐标记录结构与经纬度合法范围，拒绝畸形或越界数值。
     if pair is None:
         return True
     if not isinstance(pair, dict) or pair.get('kind') not in ('tuple', 'list'):
@@ -100,10 +95,84 @@ def valid_restore_pair(pair):
 
 
 def matches_target(current, errors, target, default_order=DEFAULT_ORDER):
-    # 游戏内当前定位是否仍等于最后一次写入；格式有误或没有目标时一律视为不匹配。
     if not target or errors:
         return False
     return all(
         same_pair(current[name], build_pair(current[name], target[0], target[1], default_order))
         for name in current
     )
+
+
+def _decode_loc_bytes(val):
+    for enc in ('utf-8', 'gbk'):
+        try:
+            return val.decode(enc)
+        except Exception:
+            pass
+    return val.decode('utf-8', 'replace')
+
+
+def _sanitize_loc_tree(obj, depth=0):
+    if depth > 24 or obj is None or isinstance(obj, bool):
+        return obj if depth <= 24 else None
+    if isinstance(obj, float):
+        return obj if is_finite(obj) else None
+    if is_number(obj):
+        return obj
+    if isinstance(obj, bytes):
+        return _decode_loc_bytes(obj)
+    if isinstance(obj, _loc_text_types):
+        return obj
+    if isinstance(obj, (list, tuple)):
+        return [_sanitize_loc_tree(v, depth + 1) for v in list(obj)]
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in list(obj.items()):
+            key_text = (
+                _decode_loc_bytes(k)
+                if isinstance(k, bytes)
+                else (k if isinstance(k, _loc_text_types) else str(k))
+            )
+            out[key_text] = _sanitize_loc_tree(v, depth + 1)
+        return out
+    return repr(obj)
+
+
+def write_location_json(path, pid, result):
+    """在内存消毒并序列化为严格标准 JSON（禁 NaN），再经唯一临时文件原子落盘。"""
+    try:
+        raw = json.dumps(_sanitize_loc_tree(result), ensure_ascii=True, allow_nan=False).encode(
+            'utf-8'
+        )
+    except Exception as error:
+        req = result.get('request')
+        req_clean = _sanitize_loc_tree(req) if req is not None else None
+        raw = json.dumps(
+            {
+                'pid': pid,
+                'request': req_clean,
+                'status': 'error',
+                'error': 'result-encode: ' + repr(error),
+            },
+            ensure_ascii=True,
+            allow_nan=False,
+        ).encode('utf-8')
+    tid = threading.current_thread().ident or 0
+    tmp_path = '%s.%d.%d.tmp' % (path, pid, tid)
+    try:
+        with open(tmp_path, 'wb') as f:
+            f.write(raw)
+            f.flush()
+        if hasattr(os, 'replace'):
+            os.replace(tmp_path, path)
+        else:
+            if os.path.exists(path):
+                os.remove(path)
+            os.rename(tmp_path, path)
+    except Exception:
+        try:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+        except Exception:
+            pass
+        raise

@@ -1,5 +1,6 @@
 // 专用绑定监听每次只读取角色身份，独立请求编号防止误用旧结果。
 use crate::{
+    multi_account_process::AccountProcess,
     multi_account_store::AccountRole,
     runtime::{BindingReaderLocator, BindingReaderPaths},
 };
@@ -11,8 +12,12 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
-// 等待游戏初始化时返回空角色；读取器本身异常时返回明确错误。
-pub fn read(pid: u32, locator: &dyn BindingReaderLocator) -> Result<Option<AccountRole>, String> {
+// 等待游戏初始化时返回空角色；读取器本身异常时返回明确错误（强制传递目标进程三元组防 PID 复用）。
+pub fn read(
+    target: &AccountProcess,
+    locator: &dyn BindingReaderLocator,
+) -> Result<Option<AccountRole>, String> {
+    let pid = target.pid;
     // root 为请求结果目录，launcher 为共用启动器，agent 只读取角色身份。
     let BindingReaderPaths {
         root,
@@ -49,6 +54,10 @@ pub fn read(pid: u32, locator: &dyn BindingReaderLocator) -> Result<Option<Accou
         .arg(agent)
         .arg("--data-dir")
         .arg(&root)
+        .arg("--expected-created")
+        .arg(target.created.to_string())
+        .arg("--expected-image")
+        .arg(&target.image)
         .creation_flags(0x08000000)
         .stdout(Stdio::null())
         .stderr(Stdio::piped())

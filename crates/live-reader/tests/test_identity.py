@@ -1,14 +1,14 @@
 # 验证轻量绑定探测只认可完整 ClientAvatar 身份，不读取或输出账号资产和凭据。
-import contextlib
-import io
 import json
+import os
 import pathlib
 import sys
+import tempfile
 import types
 import unittest
 from unittest.mock import patch
 
-# 从维护的探测脚本读取真实代码，使用内存文件替换游戏输出。
+# 从维护的探测脚本读取真实代码，在真实临时目录验证原子写盘。
 SCRIPT = (pathlib.Path(__file__).parents[1] / 'identity-agent/src/identity.py').read_text(
     encoding='utf-8'
 )
@@ -19,21 +19,20 @@ class ClientAvatar:
     pass
 
 
-# 执行实际探测脚本，文件和 Globals 都使用受控替身。
+# 执行实际探测脚本，落盘请求与输出均在独立临时目录核验。
 def probe(player):
-    output = io.StringIO()
-
-    @contextlib.contextmanager
-    def open_file(path, mode):
-        if mode == 'r':
-            yield io.StringIO('{"request":"fresh"}')
-        else:
-            yield output
-
+    pid = os.getpid()
     module = types.SimpleNamespace(player1=player)
-    with patch.dict(sys.modules, {'Globals': module}), patch('builtins.open', open_file):
-        exec(compile(SCRIPT, 'identity.py', 'exec'), {'__reader_root__': 'C:/用户/读取 测试'})
-    return json.loads(output.getvalue())
+    with tempfile.TemporaryDirectory(prefix='读取 测试-') as tmp_dir:
+        root = pathlib.Path(tmp_dir)
+        (root / ('identity-request-%d.json' % pid)).write_text(
+            '{"request":"fresh"}', encoding='utf-8'
+        )
+        with patch.dict(sys.modules, {'Globals': module}):
+            exec(compile(SCRIPT, 'identity.py', 'exec'), {'__reader_root__': tmp_dir})
+        if list(root.glob('*.tmp')):
+            raise AssertionError('存在残留 .tmp 临时文件')
+        return json.loads((root / ('identity-result-%d.json' % pid)).read_text(encoding='utf-8'))
 
 
 # 各种登录阶段都必须明确区分，不能因窗口出现或昵称存在就完成绑定。

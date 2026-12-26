@@ -1,12 +1,9 @@
-# 月度运势礼包只读探针主流程：采样 player 属性、recordparam、头像框与成就，并落盘 JSON。
-# 严禁调用任何购买、刷新、修改或联网方法；采样输出保留本机排查，不得提交到 Git。
+# 月度运势礼包只读探针主流程：实时字典快照采样并在内存严格序列化后原子落盘 JSON。
 import json
 import os
 import sys
 
-# _H 读取前置 helpers.py 注入的只读工具集，兼容游戏 Python 2 与离线 Python 3。
 _H = globals()['_MF_HELPERS']
-# _MONTHLY_FRAMES 为已核实的 1–12 月运势头像框 3 阶编号（基础、相伴、相依），用于交叉对照。
 _MONTHLY_FRAMES = (
     (1, 901114, 901246, 901504),
     (2, 901117, 901261, 901507),
@@ -25,17 +22,16 @@ _ALL_FRAME_IDS = set(fid for row in _MONTHLY_FRAMES for fid in row[1:])
 
 
 def _is_small_int(value):
-    """判断是否为非布尔小整数（0–30）；value 为待检测元素。"""
     return isinstance(value, _H['INT']) and not isinstance(value, bool) and 0 <= value <= 30
 
 
 def _looks_like_12_months(value):
-    """检测值形态是否类似 1–12 月计数（长度 12 序列、1..12 键映射或含运势框编号）。"""
     if isinstance(value, (list, tuple)) and len(value) == 12:
-        return sum(1 for item in value if _is_small_int(item)) >= 6
+        return sum(1 for item in list(value) if _is_small_int(item)) >= 6
     if isinstance(value, dict) and 1 <= len(value) <= 24:
+        pairs = list(value.items())
         month_keys, frame_hits = 0, 0
-        for key, item in value.items():
+        for key, item in pairs:
             text = _H['safe_text'](key, 32)
             if text.isdigit():
                 num = int(text)
@@ -44,25 +40,24 @@ def _looks_like_12_months(value):
                 elif num in _ALL_FRAME_IDS:
                     frame_hits += 1
             elif isinstance(item, (list, tuple)) and len(item) == 12:
-                if sum(1 for sub in item if _is_small_int(sub)) >= 6:
+                if sum(1 for sub in list(item) if _is_small_int(sub)) >= 6:
                     return True
-        return frame_hits >= 2 or (month_keys >= 4 and len(value) <= 15)
+        return frame_hits >= 2 or (month_keys >= 4 and len(pairs) <= 15)
     return False
 
 
 def _inspect_player(player):
-    """只读提取 buy_info、候选属性、ParamNameDef/recordparam 命中与 36 个运势框对照。"""
     safe_text = _H['safe_text']
     snap = _H['snap']
     looks_like_12 = _looks_like_12_months
     code_summary = _H['code_summary']
     player_keys = _H['PLAYER_KEYS']
     code_keys = _H['CODE_KEYS']
-    hashable_types = _H['STR'] + _H['NUM']
-    num_types = _H['NUM']
+    hashable_types = _H['STR'] + _H['INT']
 
     records = getattr(player, 'recordparam', None)
     records = records if isinstance(records, dict) else {}
+    record_pairs = list(records.items())
     buy_info = getattr(player, 'buy_info', None)
     skip_names = ('buy_info', 'recordparam', 'currency', 'heroes', 'inventory')
     matched_attrs, shape_attrs, method_codes = {}, {}, {}
@@ -89,7 +84,8 @@ def _inspect_player(player):
             shape_attrs[name] = {'type': type(value).__name__, 'value': snap(value, 0, 24)}
 
     param_hits, rec_key_hits, rec_shape_hits = {}, {}, {}
-    pdef = getattr(sys.modules.get('com.param_def'), 'ParamNameDef', None)
+    pdef_mod = sys.modules.get('com.param_def')
+    pdef = getattr(pdef_mod, 'ParamNameDef', None) if pdef_mod is not None else None
     if pdef is not None:
         for pname in dir(pdef):
             if pname.startswith('_'):
@@ -104,7 +100,7 @@ def _inspect_player(player):
                     'value': snap(records[pval], 0, 30) if in_rec else None,
                 }
 
-    for rkey, rval in records.items():
+    for rkey, rval in record_pairs:
         rk_text = safe_text(rkey, 80)
         if any(token in rk_text.lower() for token in player_keys):
             rec_key_hits[rk_text] = {'type': type(rval).__name__, 'value': snap(rval, 0, 40)}
@@ -115,9 +111,9 @@ def _inspect_player(player):
     currency = currency if isinstance(currency, dict) else {}
     monthly_frames = []
     for month, f1, f2, f3 in _MONTHLY_FRAMES:
-        vals = [currency.get(fid) for fid in (f1, f2, f3)]
+        vals = [snap(currency.get(fid), 0, 4) for fid in (f1, f2, f3)]
         owned = sum(
-            1 for v in vals if isinstance(v, num_types) and not isinstance(v, bool) and v > 0
+            1 for v in vals if isinstance(v, _H['INT']) and not isinstance(v, bool) and v > 0
         )
         monthly_frames.append(
             {'month': month, 'ids': [f1, f2, f3], 'values': vals, 'owned_tier_count': owned}
@@ -126,15 +122,16 @@ def _inspect_player(player):
     ach_dict = getattr(player, 'AchieveDict', {})
     perm_ach = ach_dict.get(False, {}) if isinstance(ach_dict, dict) else {}
     achievements = {}
-    for aid in (70107, 70110, 70111):
-        item = perm_ach.get(aid)
-        if item is not None:
-            achievements[str(aid)] = {
-                'current': getattr(item, 'curCount', None),
-                'total': getattr(item, 'totalCount', None),
-                'finished': bool(getattr(item, 'isfinish', False)),
-                'claimed': bool(getattr(item, 'isgetreward', False)),
-            }
+    if isinstance(perm_ach, dict):
+        for aid in (70107, 70110, 70111):
+            item = perm_ach.get(aid)
+            if item is not None:
+                achievements[str(aid)] = {
+                    'current': snap(getattr(item, 'curCount', None), 0, 4),
+                    'total': snap(getattr(item, 'totalCount', None), 0, 4),
+                    'finished': bool(getattr(item, 'isfinish', False)),
+                    'claimed': bool(getattr(item, 'isgetreward', False)),
+                }
 
     return {
         'buy_info': snap(buy_info, 0, 200),
@@ -142,7 +139,7 @@ def _inspect_player(player):
         'shape_12_attrs': shape_attrs,
         'method_codes': method_codes,
         'param_def_hits': param_hits,
-        'recordparam_total_keys': len(records),
+        'recordparam_total_keys': len(record_pairs),
         'recordparam_key_hits': rec_key_hits,
         'recordparam_12_shape_hits': rec_shape_hits,
         'monthly_frames': monthly_frames,
@@ -150,7 +147,6 @@ def _inspect_player(player):
     }
 
 
-# out 汇总月度运势只读探测结果，不保存账号凭据或完整背包资产。
 out = {'ok': False, 'pid': os.getpid()}
 try:
     globals_mod = sys.modules.get('Globals')
@@ -160,7 +156,7 @@ try:
     else:
         raw_buy = getattr(player, 'buy_info', None)
         buy_keys = (
-            set(_H['safe_text'](k, 40) for k in raw_buy.keys())
+            set(_H['safe_text'](k, 40) for k in list(raw_buy.keys()))
             if isinstance(raw_buy, dict)
             else set()
         )
@@ -170,8 +166,16 @@ try:
 except Exception as error:
     out['error'] = _H['safe_text'](error, 400)
 
-# probe_root 来自 Rust probe_context 注入，结果写入当前探针目录并被 .gitignore 忽略。
 probe_root = globals().get('__probe_root__', '.')
 output_path = os.path.join(probe_root, 'monthly-fortune-probe-%d.json' % os.getpid())
-with open(output_path, 'w') as output:
-    json.dump(out, output, ensure_ascii=True, indent=2)
+tmp_path = '%s.%d.tmp' % (output_path, os.getpid())
+raw_bytes = json.dumps(out, ensure_ascii=True, allow_nan=False, indent=2).encode('utf-8')
+with open(tmp_path, 'wb') as output:
+    output.write(raw_bytes)
+    output.flush()
+if hasattr(os, 'replace'):
+    os.replace(tmp_path, output_path)
+else:
+    if os.path.exists(output_path):
+        os.remove(output_path)
+    os.rename(tmp_path, output_path)

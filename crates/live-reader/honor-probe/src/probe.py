@@ -1,46 +1,60 @@
 # -*- coding: utf-8 -*-
-# 从真实应援配置提取已存在的图标，保留来源与逐条失败原因，不修改游戏状态。
+# 只读提取应援配置静态资源路径元数据（严禁在远程线程调用非线程安全的 cc.Image）。
 import json
 import os
-import cc
 import traceback
 
-# reader_root、repo_root、image_root 从编译时工程位置定位结果与客户端图标目录，不使用旧开发机绝对路径。
+
+def _decode_honor_text(val):
+    if isinstance(val, bytes):
+        for enc in ('utf-8', 'gbk'):
+            try:
+                return val.decode(enc)
+            except Exception:
+                pass
+        return val.decode('utf-8', 'replace')
+    return val
+
+
+def _atomic_write_honor_file(path, raw_bytes):
+    tmp_path = '%s.%d.tmp' % (path, os.getpid())
+    try:
+        with open(tmp_path, 'wb') as f:
+            f.write(raw_bytes)
+            f.flush()
+        if hasattr(os, 'replace'):
+            os.replace(tmp_path, path)
+        else:
+            if os.path.exists(path):
+                os.remove(path)
+            os.rename(tmp_path, path)
+    except Exception:
+        try:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+        except Exception:
+            pass
+        raise
+
+
 reader_root = os.path.dirname(__probe_root__)
-repo_root = os.path.dirname(os.path.dirname(reader_root))
-image_root = os.path.join(repo_root, 'apps', 'desktop', 'public', 'assets', 'badge-support')
+out = []
 
 try:
     from com.data.cdata import clubid
 
-    # out 按配置顺序收集提取结果；i、config 分别为应援编号与实际配置。
-    out = []
-    for i in clubid.data:
-        config = clubid.data.get(i) or {}
-        # icon、name 仅使用当前条目提供的路径编号与名称，不从相邻条目推测。
-        icon = config.get('icon')
-        name = config.get('name')
+    for i, raw_cfg in list(clubid.data.items()):
+        config = raw_cfg if isinstance(raw_cfg, dict) else {}
+        icon = _decode_honor_text(config.get('icon'))
+        name = _decode_honor_text(config.get('name'))
         if not icon:
             continue
-        try:
-            # path、image、loaded 是原始素材地址、游戏图像对象和实际读取结果。
-            path = 'icon/yingyuan/%s.png' % icon
-            image = cc.Image.create()
-            loaded = image.initWithImageFile(path)
-            # saved 仅在真实图像读取成功后尝试输出，保留原有目标目录。
-            saved = (
-                bool(image.saveToFile(os.path.join(image_root, '%s.png' % i))) if loaded else False
-            )
-            out.append({'id': i, 'name': name, 'source': path, 'saved': saved})
-        except Exception as error:
-            # error 只影响本条资源，后续条目继续处理。
-            out.append(
-                {'id': i, 'name': name, 'source': path, 'saved': False, 'error': repr(error)}
-            )
-    # output 是本次探针输出，不包含账号读取快照。
-    with open(os.path.join(reader_root, 'support-images-v30.json'), 'w') as output:
-        json.dump(out, output, ensure_ascii=True)
+        path = 'icon/yingyuan/%s.png' % icon
+        out.append({'id': i, 'name': name, 'source': path, 'saved': False, 'mode': 'metadata-only'})
+    payload = json.dumps(out, ensure_ascii=True, allow_nan=False).encode('utf-8')
+    _atomic_write_honor_file(os.path.join(reader_root, 'support-images-v30.json'), payload)
 except Exception:
-    # output 保存顶层配置或文件错误，不把未完成提取当成成功。
-    with open(os.path.join(reader_root, 'support-error-v30.txt'), 'w') as output:
-        output.write(traceback.format_exc())
+    _atomic_write_honor_file(
+        os.path.join(reader_root, 'support-error-v30.txt'),
+        traceback.format_exc().encode('utf-8'),
+    )

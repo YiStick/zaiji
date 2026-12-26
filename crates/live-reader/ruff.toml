@@ -12,12 +12,15 @@ builtins = [
   "saved_soul_plans", "preset_uid",
   "_zaiji_realm_snapshotter", "_zaiji_realm_code_summary", "_zaiji_read_foster_reward",
   "_zaiji_sum_foster_rewards",
-  "read_foster_income", "read_foster_records", "read_activity_calendar", "read_workbench",
+  "read_foster_income", "read_foster_records", "read_activity_calendar",
+  "read_achievements", "read_badges", "_is_finite_num", "_decode_text_safe", "_safe_key_text",
+  "_zaiji_sanitize_json_tree", "_zaiji_atomic_write_json",
   "resolve_active_scopes", "read_profile_domain", "read_presets_domain", "read_shikigami_domain",
   "read_souls_domain", "read_resources_domain", "read_realm_domain", "read_cosmetics_domain",
   "read_activity_domain",
   "_zaiji_activity_public_value", "_zaiji_activity_public_rows",
-  "is_finite", "is_number", "read_pair", "build_pair", "to_game_value", "to_lat_lng", "same_pair", "get_original", "keep_original", "clear_original", "sync_server",
+  "is_finite", "is_number", "read_pair", "build_pair", "to_game_value", "to_lat_lng", "same_pair", "read_identity", "get_original", "keep_original", "clear_original", "sync_server", "run_on_main_thread_if_available", "write_location_json",
+  "_safe_pub_text",
   "valid_coordinate", "valid_restore_pair", "matches_target", "DEFAULT_ORDER",
 ]
 

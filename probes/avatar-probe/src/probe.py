@@ -1,37 +1,45 @@
-# 只读采样角色头像字段、轮换状态及 recommendhead/head_skin 公共配置结构。
-# 严禁调用游戏修改方法或联网接口；输出文件仅保留本机排查，不得提交到 Git。
+# 只读采样角色头像字段、轮换状态及 recommendhead/head_skin 公共配置结构（实时字典快照 + 原子写盘）。
 import json
 import os
 import sys
 
+try:
+    _av_str_types = (basestring,)
+except NameError:
+    _av_str_types = (str,)
+
+
+def _safe_key(val):
+    if isinstance(val, bytes):
+        for enc in ('utf-8', 'gbk'):
+            try:
+                return val.decode(enc)
+            except Exception:
+                pass
+        return val.decode('utf-8', 'replace')
+    if isinstance(val, _av_str_types):
+        return val
+    return str(val)
+
 
 def _safe_repr(value, limit=400):
-    """安全序列化未知对象摘要；value 为原始对象，limit 为最大字符数。"""
     try:
         text = repr(value)
     except Exception as error:
         text = '<repr error: %r>' % (error,)
-    return text[:limit]
+    return _safe_key(text)[:limit]
 
 
 def _dump_mapping(mapping, max_items=12):
-    """截取字典或 BindictProxy 的前若干项结构摘要；mapping 为目标映射。"""
     if mapping is None or not hasattr(mapping, 'items'):
         return None
-    # rows 保存键名与截断后的摘要值，避免导出过大的账号数据。
     rows = {}
-    count = 0
-    for key, value in mapping.items():
-        if count >= max_items:
-            break
-        rows[str(key)] = _safe_repr(value)
-        count += 1
+    for key, value in list(mapping.items())[:max_items]:
+        rows[_safe_key(key)] = _safe_repr(value)
     return rows
 
 
 def _inspect_config(module_name, extra_keys):
-    """检查已加载的公共配置表结构与示例行；module_name 为模块名，extra_keys 为额外查询键。"""
-    # module 为游戏内已加载配置模块，缺失时尝试只读导入。
     module = sys.modules.get(module_name)
     if module is None:
         try:
@@ -39,7 +47,8 @@ def _inspect_config(module_name, extra_keys):
             module = sys.modules.get(module_name)
         except Exception as error:
             return {'loaded': False, 'error': repr(error)}
-    # table 为模块内的 data 映射；sample_rows 保存前 10 条及命中的键。
+    if module is None:
+        return {'loaded': False, 'error': 'module cached as None'}
     table = getattr(module, 'data', None)
     info = {
         'loaded': True,
@@ -55,11 +64,10 @@ def _inspect_config(module_name, extra_keys):
     except Exception:
         info['total_count'] = None
     try:
-        # 迭代前 10 条记录，核实系统预设头像的真实字段名与资源路径规则。
         keys = list(table.keys())[:10] if hasattr(table, 'keys') else []
         for key in keys:
             row = table.get(key)
-            info['sample_rows'][str(key)] = (
+            info['sample_rows'][_safe_key(key)] = (
                 _dump_mapping(row, 24) if hasattr(row, 'items') else _safe_repr(row)
             )
     except Exception as error:
@@ -69,15 +77,14 @@ def _inspect_config(module_name, extra_keys):
             continue
         try:
             row = table.get(key)
-            info['extra_rows'][str(key)] = (
+            info['extra_rows'][_safe_key(key)] = (
                 _dump_mapping(row, 24) if hasattr(row, 'items') else _safe_repr(row)
             )
         except Exception as error:
-            info['extra_rows'][str(key)] = {'error': repr(error)}
+            info['extra_rows'][_safe_key(key)] = {'error': repr(error)}
     return info
 
 
-# out 汇总当前账号头像相关属性与配置表结构，不保存账号凭据或背包资产。
 out = {'ok': False, 'pid': os.getpid()}
 try:
     globals_module = sys.modules.get('Globals')
@@ -85,7 +92,6 @@ try:
     if type(player).__name__ != 'ClientAvatar':
         out['error'] = 'Globals.player1 is not a ClientAvatar'
     else:
-        # attrs 仅采集已核实或与头像/轮换相关的只读属性，不遍历全量敏感字段。
         attr_names = (
             'headIcon',
             'head_t',
@@ -106,7 +112,6 @@ try:
                 }
             except Exception as error:
                 attrs[name] = {'error': repr(error)}
-        # extra_attr_names 列出对象上包含 head/avatar/turn 且非方法的属性名摘要。
         extra_attrs = {}
         for name in dir(player):
             lower = name.lower()
@@ -121,22 +126,20 @@ try:
                 extra_attrs[name] = {'type': type(value).__name__, 'value': _safe_repr(value, 200)}
             except Exception as error:
                 extra_attrs[name] = {'error': repr(error)}
-        # record_hits 仅过滤 recordparam 中与头像相关的键。
         record_hits = {}
         records = getattr(player, 'recordparam', None)
         if isinstance(records, dict):
-            for key, value in records.items():
-                lower_key = str(key).lower()
-                if any(token in lower_key for token in ('head', 'avatar', 'icon', 'turn')):
-                    record_hits[str(key)] = {
+            for key, value in list(records.items()):
+                key_u = _safe_key(key)
+                if any(token in key_u.lower() for token in ('head', 'avatar', 'icon', 'turn')):
+                    record_hits[key_u] = {
                         'type': type(value).__name__,
                         'value': _safe_repr(value, 240),
                     }
-        # lookup_keys 收集当前 headSkin 与 headIcon 内的整型值用于反查配置表。
         lookup_keys = [getattr(player, 'headSkin', None)]
         head_icon = getattr(player, 'headIcon', None)
         if hasattr(head_icon, 'values'):
-            for item in head_icon.values():
+            for item in list(head_icon.values()):
                 if isinstance(item, int) and not isinstance(item, bool):
                     lookup_keys.append(item)
         out['player_avatar'] = {
@@ -153,7 +156,15 @@ try:
 except Exception as error:
     out['error'] = repr(error)
 
-# output_path 按进程编号输出到当前探针目录，已被根 .gitignore 忽略。
 output_path = os.path.join(__probe_root__, 'avatar-probe-%d.json' % os.getpid())
-with open(output_path, 'w') as output:
-    json.dump(out, output, ensure_ascii=True, indent=2)
+tmp_path = '%s.%d.tmp' % (output_path, os.getpid())
+raw_bytes = json.dumps(out, ensure_ascii=True, allow_nan=False, indent=2).encode('utf-8')
+with open(tmp_path, 'wb') as output:
+    output.write(raw_bytes)
+    output.flush()
+if hasattr(os, 'replace'):
+    os.replace(tmp_path, output_path)
+else:
+    if os.path.exists(output_path):
+        os.remove(output_path)
+    os.rename(tmp_path, output_path)

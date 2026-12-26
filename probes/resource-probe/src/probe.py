@@ -1,29 +1,60 @@
-# 导出游戏已加载的契灵公共配置；目录由 Rust 在构建时注入，不读取角色账号对象。
+# 导出游戏已加载的契灵公共配置；判空缓存模块、使用字典浅快照并原子写入本地 JSON。
 import json
 import os
 import sys
 
-# out 保存实际模块字段和配置，未加载或缺失项保留原有失败信息。
+try:
+    _res_str_types = (basestring,)
+except NameError:
+    _res_str_types = (str,)
+
+
+def _safe_res_key(val):
+    if isinstance(val, bytes):
+        for enc in ('utf-8', 'gbk'):
+            try:
+                return val.decode(enc)
+            except Exception:
+                pass
+        return val.decode('utf-8', 'replace')
+    if isinstance(val, _res_str_types):
+        return val
+    return str(val)
+
+
 out = {}
 for module_name in ('com.data.cdata.hunling_base', 'com.data.cdata.hunling_mark'):
     try:
-        # module、identifiers 是公共配置模块与已核实的待导出编号。
-        module = sys.modules[module_name]
+        module = sys.modules.get(module_name)
+        if module is None:
+            raise KeyError(module_name)
         identifiers = range(100, 108) if 'base' in module_name else range(1, 11)
         out[module_name] = {
             'members': [name for name in dir(module) if not name.startswith('_')],
             'rows': {},
         }
         for identifier in identifiers:
-            # value 为当前配置原始条目，不从相邻编号推测缺失数据。
             value = module.data.get(identifier)
             out[module_name]['rows'][str(identifier)] = (
-                {str(key): repr(field)[:600] for key, field in value.items()} if value else None
+                {
+                    _safe_res_key(key): _safe_res_key(repr(field))[:600]
+                    for key, field in list(value.items())
+                }
+                if (value and hasattr(value, 'items'))
+                else None
             )
     except Exception as error:
         out[module_name] = {'error': repr(error)}
 
-# output_path、output 仅保存公共配置结果，保留原有按 PID 区分的文件名。
 output_path = os.path.join(__probe_root__, 'hunling-config-%d.json' % os.getpid())
-with open(output_path, 'w') as output:
-    json.dump(out, output, ensure_ascii=True)
+tmp_path = '%s.%d.tmp' % (output_path, os.getpid())
+raw_bytes = json.dumps(out, ensure_ascii=True, allow_nan=False).encode('utf-8')
+with open(tmp_path, 'wb') as output:
+    output.write(raw_bytes)
+    output.flush()
+if hasattr(os, 'replace'):
+    os.replace(tmp_path, output_path)
+else:
+    if os.path.exists(output_path):
+        os.remove(output_path)
+    os.rename(tmp_path, output_path)

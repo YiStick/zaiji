@@ -1,35 +1,62 @@
 # -*- coding: utf-8 -*-
-# 检查指定技能的真实展示字段及素材路径；只读取配置，缺失记录保持空值。
-import sys
+# 检查指定技能的真实展示字段及素材路径；兼容 Py2 unicode/GBK 文本并原子落盘。
 import json
 import os
+import sys
 
-# skills 是游戏已载入的技能配置模块；out 保存本次探针结果。
-skills = sys.modules['com.data.cdata.skill']
+try:
+    _sk_text_types = (basestring,)
+except NameError:
+    _sk_text_types = (str,)
+
+
+def _sk_text(val):
+    if isinstance(val, bytes):
+        for enc in ('utf-8', 'gbk'):
+            try:
+                return val.decode(enc)
+            except Exception:
+                pass
+        return val.decode('utf-8', 'replace')
+    if isinstance(val, _sk_text_types):
+        return val
+    return repr(val)
+
+
+skills = sys.modules.get('com.data.cdata.skill')
 out = {}
-# skill_id 是已有待核对技能编号，不自动扩展或推测对应角色。
 for skill_id in (2731, 2732, 2733, 1003, 6111, 6112, 5931):
     try:
-        # value 为一级未觉醒版本；key、field、term 用于筛选实际的展示和图片字段。
+        if skills is None:
+            raise RuntimeError('com.data.cdata.skill is not loaded')
         value = skills.getSkillData(skill_id, 1, False)
-        out[str(skill_id)] = (
-            {
-                str(key): str(field)[:300]
-                for key, field in value.items()
+        if value and hasattr(value, 'items'):
+            filtered = {}
+            for key, field_val in list(value.items()):
+                key_u = _sk_text(key)
                 if any(
-                    term in str(key).lower()
-                    for term in ('icon', 'pic', 'skill_name', 'desc', 'image')
-                )
-            }
-            if value
-            else None
-        )
+                    term in key_u.lower() for term in ('icon', 'pic', 'skill_name', 'desc', 'image')
+                ):
+                    filtered[key_u] = _sk_text(field_val)[:300]
+            out[str(skill_id)] = filtered
+        else:
+            out[str(skill_id)] = None
     except Exception as error:
-        # error 归属当前技能，不阻断后续编号核对。
-        out[str(skill_id)] = {'error': str(error)}
-# 运行位置用于确认素材路径的解析环境，不包含账号身份。
-out['cwd'] = os.getcwd()
-out['executable'] = sys.executable
-# output 是探针的本地资料输出，保持原有文件名与 ASCII 转义约定。
-with open(os.path.join(os.path.dirname(__probe_root__), 'skill-icon-probe.json'), 'w') as output:
-    json.dump(out, output, ensure_ascii=True)
+        out[str(skill_id)] = {
+            'error': _sk_text(error.args[0]) if getattr(error, 'args', ()) else repr(error)
+        }
+
+out['cwd'] = _sk_text(os.getcwd())
+out['executable'] = _sk_text(sys.executable)
+target_path = os.path.join(os.path.dirname(__probe_root__), 'skill-icon-probe.json')
+tmp_path = '%s.%d.tmp' % (target_path, os.getpid())
+raw = json.dumps(out, ensure_ascii=True, allow_nan=False).encode('utf-8')
+with open(tmp_path, 'wb') as output:
+    output.write(raw)
+    output.flush()
+if hasattr(os, 'replace'):
+    os.replace(tmp_path, target_path)
+else:
+    if os.path.exists(target_path):
+        os.remove(target_path)
+    os.rename(tmp_path, target_path)

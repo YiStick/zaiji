@@ -1,10 +1,10 @@
 # 虚拟定位脚本测试的共用支撑：按 lib.rs 清单组合真实脚本、构造游戏模块替身并执行；不含测试用例。
-import contextlib
-import io
 import json
+import os
 import pathlib
 import re
 import sys
+import tempfile
 import types
 from unittest.mock import patch
 
@@ -57,17 +57,19 @@ def game(
     )
 
 
-# 执行真实脚本并返回结果 JSON；request 为一次操作请求。
+# 执行真实脚本并返回磁盘原子写出的结果 JSON；request 为一次操作请求。
 def run(request, modules):
-    output = io.StringIO()
-
-    @contextlib.contextmanager
-    def open_file(path, mode):
-        yield io.StringIO(json.dumps(request)) if mode == 'r' else output
-
-    with patch.dict(sys.modules, modules), patch('builtins.open', open_file):
-        exec(compile(SCRIPT, 'location.py', 'exec'), {'__reader_root__': 'C:/用户/读取 测试'})
-    return json.loads(output.getvalue())
+    pid = os.getpid()
+    with tempfile.TemporaryDirectory(prefix='读取 测试-') as tmp_dir:
+        root = pathlib.Path(tmp_dir)
+        (root / ('location-request-%d.json' % pid)).write_text(
+            json.dumps(request), encoding='utf-8'
+        )
+        with patch.dict(sys.modules, modules):
+            exec(compile(SCRIPT, 'location.py', 'exec'), {'__reader_root__': tmp_dir})
+        if list(root.glob('*.tmp')):
+            raise AssertionError('存在残留 .tmp 临时文件')
+        return json.loads((root / ('location-result-%d.json' % pid)).read_text(encoding='utf-8'))
 
 
 # 清除游戏进程内保存的原位置记录，避免用例之间互相影响。

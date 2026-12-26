@@ -1,29 +1,26 @@
-# 按已核实的公共路径导出主角图像，输出目录由 Rust 在构建时注入，不依赖游戏当前目录。
+# 只读登记主角静态图像在包内的公共路径元数据（严禁异线程调用 cc.Image，交由离线提取器解包）。
 import json
 import os
-import sys
+import traceback
 
-# out、cc、models 分别为结果、游戏图像模块及已有角色编号与资源后缀。
 out = {}
-cc = sys.modules['cc']
 models = ((10, '01'), (11, '02'), (12, '03'), (13, '04'), (15, '05'), (16, '06'))
-for identifier, code in models:
-    try:
-        # source、image、loaded 是原资源路径、解码对象和实际加载结果。
+try:
+    for identifier, code in models:
         source = 'ui/yaoguaibody/pic_zhujue%s.png' % code
-        image = cc.Image.create()
-        loaded = image.initWithImageFile(source)
-        record = {'source': source, 'loaded': loaded}
-        if loaded:
-            record['size'] = [image.getWidth(), image.getHeight()]
-            record['saved'] = image.saveToFile(
-                os.path.join(__probe_root__, 'role-%d.png' % identifier), False
-            )
-        out[identifier] = record
-    except Exception as error:
-        out[identifier] = {'error': repr(error)}
+        out[identifier] = {'source': source, 'saved': False, 'mode': 'metadata-only'}
+except Exception:
+    out['error'] = traceback.format_exc()
 
-# output_path、output 保留原有按 PID 区分的结果名称与 ASCII 转义格式。
 output_path = os.path.join(__probe_root__, 'role-export-%d.json' % os.getpid())
-with open(output_path, 'w') as output:
-    json.dump(out, output, ensure_ascii=True, indent=2)
+tmp_path = '%s.%d.tmp' % (output_path, os.getpid())
+raw_bytes = json.dumps(out, ensure_ascii=True, allow_nan=False, indent=2).encode('utf-8')
+with open(tmp_path, 'wb') as output:
+    output.write(raw_bytes)
+    output.flush()
+if hasattr(os, 'replace'):
+    os.replace(tmp_path, output_path)
+else:
+    if os.path.exists(output_path):
+        os.remove(output_path)
+    os.rename(tmp_path, output_path)

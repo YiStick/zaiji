@@ -1,13 +1,18 @@
-// 模拟宿主的链接配置：仅导出桥接离线验证所需的四个 Python C API 替身。
+// 模拟宿主的链接配置：导出桥接离线验证所需的 11 个标准 CPython 2.7 C API 替身符号。
 
-// 无输入参数；向 Cargo 输出链接参数，使本项目模拟进程可被 GetProcAddress 检查。
 fn main() {
-    // name 逐一登记初始化、获取锁、释放锁与执行脚本的测试导出。
     for name in [
         "Py_IsInitialized",
+        "PyEval_ThreadsInitialized",
         "PyGILState_Ensure",
         "PyGILState_Release",
-        "PyRun_SimpleStringFlags",
+        "PyDict_New",
+        "PyEval_GetBuiltins",
+        "PyDict_SetItemString",
+        "PyDict_Clear",
+        "PyRun_StringFlags",
+        "Py_DecRef",
+        "PyErr_Clear",
     ] {
         println!("cargo:rustc-link-arg=/EXPORT:{name}");
     }

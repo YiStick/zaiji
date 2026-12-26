@@ -9,5 +9,6 @@ mod reader_context;
 /// context 必须为空，或指向在线程执行期间有效、以 NUL 结束的 UTF-8 目录。
 #[no_mangle]
 pub unsafe extern "system" fn agent_run(context: *mut std::ffi::c_void) -> u32 {
+    // SAFETY: context 由启动器在远程线程存活期内保持有效，内部由 reader_context 包裹 catch_unwind 与空指针核验。
     unsafe { reader_context::run(include_str!("identity.py"), context) }
 }

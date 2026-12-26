@@ -1,48 +1,88 @@
-# 只列出已加载的静态题表模块及字段，不访问角色、聊天或登录数据。
+# 只列出已加载的静态题表模块及字段，不访问角色、聊天或登录数据（兼容 Py2.7 UTF-8/GBK 混合文本与原子落盘）。
 def _zaiji_probe_static_questions():
-    # 所有临时变量均限制在函数内，避免覆盖游戏主模块变量。
-    import sys
     import json
     import os
+    import sys
     import traceback
 
     try:
-        # names 是模块名快照，rows 保存与答题有关的静态模块描述。
-        names = list(sys.modules.keys())
+        text_types = (basestring,)
+        int_types = (int, long)
+    except NameError:
+        text_types = (str,)
+        int_types = (int,)
+
+    def _to_unicode(val):
+        if isinstance(val, bytes):
+            for enc in ('utf-8', 'gbk'):
+                try:
+                    return val.decode(enc)
+                except Exception:
+                    pass
+            return val.decode('utf-8', 'replace')
+        return val
+
+    def _safe_key(val):
+        if isinstance(val, bytes):
+            return _to_unicode(val)
+        if isinstance(val, text_types):
+            return val
+        return str(val)
+
+    def _sanitize_q(val, depth=0):
+        if depth > 12 or val is None or isinstance(val, bool):
+            return val if depth <= 12 else None
+        if isinstance(val, int_types):
+            return val
+        if isinstance(val, float):
+            return val if (val == val and val != float('inf') and val != float('-inf')) else None
+        if isinstance(val, bytes):
+            return _to_unicode(val)
+        if isinstance(val, text_types):
+            return val
+        if isinstance(val, (list, tuple)):
+            return [_sanitize_q(item, depth + 1) for item in list(val)]
+        if isinstance(val, dict):
+            return dict((_safe_key(k), _sanitize_q(v, depth + 1)) for k, v in list(val.items()))
+        return _to_unicode(repr(val))
+
+    try:
+        names = [
+            _to_unicode(n) for n in list(sys.modules.keys()) if isinstance(n, text_types + (bytes,))
+        ]
         rows = []
         for name in names:
-            if not isinstance(name, str):
-                continue
             if not any(
                 word in name.lower()
                 for word in ('question', 'quiz', 'answer', 'exam', 'wenda', 'dati')
             ):
                 continue
-            # module 和 fields 仅包含模块级字段，不枚举账号运行对象。
             module = sys.modules.get(name)
+            if module is None:
+                continue
             fields = []
             for key, value in list(getattr(module, '__dict__', {}).items()):
-                if key.startswith('__'):
+                key_u = _safe_key(key)
+                if key_u.startswith('__'):
                     continue
-                item = {'name': key, 'type': type(value).__name__}
+                item = {'name': key_u, 'type': type(value).__name__}
                 if isinstance(value, (dict, list, tuple)):
                     item['count'] = len(value)
                     if isinstance(value, dict):
-                        item['keys'] = [str(k) for k in list(value.keys())[:8]]
+                        item['keys'] = [_safe_key(k) for k in list(value.keys())[:8]]
                 fields.append(item)
             rows.append({'module': name, 'fields': fields})
         result = {
             'modules': rows,
             'static_module_count': len([n for n in names if n.startswith('com.data.')]),
         }
-        # dusk 是逢魔答题界面模块，仅分析函数引用和静态数据模块的结构。
         dusk = sys.modules.get('module.dusk.DuskAnswerPanel')
-        panel = getattr(dusk, 'DuskAnswerPanel', None)
+        panel = getattr(dusk, 'DuskAnswerPanel', None) if dusk is not None else None
         methods = []
         for key, value in list(getattr(panel, '__dict__', {}).items()):
-            code = getattr(value, '__code__', None)
+            code = getattr(value, '__code__', getattr(value, 'func_code', None))
             if code is not None:
-                methods.append({'name': key, 'references': list(code.co_names)})
+                methods.append({'name': _safe_key(key), 'references': list(code.co_names)})
         result['dusk_methods'] = methods
         result['static_candidates'] = [
             n
@@ -55,31 +95,33 @@ def _zaiji_probe_static_questions():
         ]
         tables = []
         for key in ('DATA_EVENTS', 'DATA_EVENT2'):
-            table = getattr(dusk, key, None)
+            table = getattr(dusk, key, None) if dusk is not None else None
             members = []
             for field, value in list(getattr(table, '__dict__', {}).items()):
-                if field.startswith('__'):
+                field_u = _safe_key(field)
+                if field_u.startswith('__'):
                     continue
-                item = {'name': field, 'type': type(value).__name__}
+                item = {'name': field_u, 'type': type(value).__name__}
                 if isinstance(value, (list, tuple, dict)):
                     item['count'] = len(value)
                     if isinstance(value, dict):
-                        item['keys'] = [str(k) for k in list(value.keys())[:5]]
+                        item['keys'] = [_safe_key(k) for k in list(value.keys())[:5]]
                 members.append(item)
             tables.append(
                 {'name': key, 'module': getattr(table, '__name__', None), 'fields': members}
             )
         result['dusk_tables'] = tables
-        # constants 仅用于核实界面如何取出题目及答案字段，不调用界面函数。
-        refresh = getattr(panel, 'refreshPanel', None)
+        refresh = getattr(panel, 'refreshPanel', None) if panel is not None else None
+        fn_obj = getattr(refresh, '__func__', getattr(refresh, 'im_func', refresh))
+        code_obj = getattr(fn_obj, '__code__', getattr(fn_obj, 'func_code', None))
         result['dusk_constants'] = [
-            str(v)[:400]
-            for v in getattr(getattr(refresh, '__code__', None), 'co_consts', ())
-            if isinstance(v, (str, int, tuple))
+            _sanitize_q(v)[:400] if isinstance(v, text_types + (bytes,)) else _sanitize_q(v)
+            for v in getattr(code_obj, 'co_consts', ())
+            if isinstance(v, text_types + (bytes,) + int_types + (tuple,))
         ]
         samples = []
         for key in ('DATA_EVENTS', 'DATA_EVENT2'):
-            table = getattr(dusk, key, None)
+            table = getattr(dusk, key, None) if dusk is not None else None
             data = getattr(table, 'data', None)
             try:
                 pairs = list(data.items())
@@ -87,47 +129,62 @@ def _zaiji_probe_static_questions():
                     {
                         'name': key,
                         'count': len(pairs),
-                        'sample': [repr(v)[:2500] for v in pairs[:3]],
+                        'sample': [_to_unicode(repr(v))[:2500] for v in pairs[:3]],
                     }
                 )
             except Exception as error:
                 samples.append(
                     {
                         'name': key,
-                        'error': str(error),
+                        'error': repr(error),
                         'methods': [v for v in dir(data) if not v.startswith('__')],
                     }
                 )
         result['dusk_samples'] = samples
-        # game_rows 仅保留题目、选项和题表明确给出的正确选项编号。
+        ev2_data = getattr(getattr(dusk, 'DATA_EVENT2', None), 'data', None)
         game_rows = []
-        for question_id, raw in getattr(getattr(dusk, 'DATA_EVENT2', None), 'data', {}).items():
-            game_rows.append(
-                dict(
-                    (key, raw.get(key))
-                    for key in (
-                        'id',
-                        'question',
-                        'answer1',
-                        'answer2',
-                        'answer3',
-                        'answer4',
-                        'correct',
+        if hasattr(ev2_data, 'items'):
+            for _question_id, raw in list(ev2_data.items()):
+                if not isinstance(raw, dict):
+                    continue
+                game_rows.append(
+                    dict(
+                        (k, _sanitize_q(raw.get(k)))
+                        for k in (
+                            'id',
+                            'question',
+                            'answer1',
+                            'answer2',
+                            'answer3',
+                            'answer4',
+                            'correct',
+                        )
                     )
                 )
-            )
-        result['game_questions'] = sorted(game_rows, key=lambda row: row['id'])
+        result['game_questions'] = sorted(game_rows, key=lambda row: row.get('id') or 0)
     except Exception:
         result = {'error': traceback.format_exc()}
 
-    # 结果仅写入本次进程专用的探测文件，不包含角色账号数据；以二进制 UTF-8 写盘兼容游戏 Py2.7 与测试 Py3。
-    payload = json.dumps(result, ensure_ascii=False)
-    data = payload.encode('utf-8') if not isinstance(payload, bytes) else payload
-    with open(
-        os.path.join(os.path.dirname(__probe_root__), 'questions-probe-%s.json' % os.getpid()),
-        'wb',
-    ) as output:
-        output.write(data)
+    out_path = os.path.join(
+        os.path.dirname(__probe_root__), 'questions-probe-%s.json' % os.getpid()
+    )
+    tmp_path = '%s.%d.tmp' % (out_path, os.getpid())
+    try:
+        clean = _sanitize_q(result)
+        raw_bytes = json.dumps(clean, ensure_ascii=False, allow_nan=False).encode('utf-8')
+    except Exception as enc_err:
+        raw_bytes = json.dumps({'error': repr(enc_err)}, ensure_ascii=True, allow_nan=False).encode(
+            'utf-8'
+        )
+    with open(tmp_path, 'wb') as output:
+        output.write(raw_bytes)
+        output.flush()
+    if hasattr(os, 'replace'):
+        os.replace(tmp_path, out_path)
+    else:
+        if os.path.exists(out_path):
+            os.remove(out_path)
+        os.rename(tmp_path, out_path)
 
 
 try:

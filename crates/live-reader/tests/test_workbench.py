@@ -1,10 +1,13 @@
 # 验证完整正式读取器的工作台字段、错误隔离与只读边界，不使用替代拼接清单。
+import json
+import os
 import pathlib
 import re
 import sys
+import tempfile
 import types
 import unittest
-from unittest.mock import Mock, mock_open, patch
+from unittest.mock import Mock, patch
 
 # SOURCE 使用真实 Rust include_str 顺序，包含共用寄养汇总脚本。
 SOURCE = pathlib.Path(__file__).resolve().parents[1] / 'agent' / 'src'
@@ -45,12 +48,18 @@ class WorkbenchReaderTests(unittest.TestCase):
             ),
             'com.data.cdata.Activity_UI': types.SimpleNamespace(data=table),
         }
-        namespace = {'__reader_root__': 'C:/test-results'}
-        with patch.dict(sys.modules, modules), patch('builtins.open', mock_open()):
-            exec(compile(script, '<formal-workbench-reader>', 'exec'), namespace)
+        with tempfile.TemporaryDirectory(prefix='zaiji-wb-') as tmp_dir:
+            namespace = {'__reader_root__': tmp_dir}
+            with patch.dict(sys.modules, modules):
+                exec(compile(script, '<formal-workbench-reader>', 'exec'), namespace)
+            out_path = pathlib.Path(tmp_dir) / ('result-%d.json' % os.getpid())
+            self.assertTrue(out_path.exists())
+            self.assertEqual(list(pathlib.Path(tmp_dir).glob('*.tmp')), [])
+            disk_result = json.loads(out_path.read_text(encoding='utf-8'))
         player.entity_get_param.assert_not_called()
         player.get_hero_set_other_reward.assert_not_called()
-        return namespace['result']
+        self.assertEqual(disk_result, namespace['result'])
+        return disk_result
 
     def test_accumulates_repeated_instances_without_preview_limit(self):
         """同一实例的多笔记录必须全部相加，不能按实例去重或受预览上限影响。"""

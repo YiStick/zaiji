@@ -1,44 +1,66 @@
-# 有界输出结界相关字段；仅展开已核实的结界模型，屏蔽身份与凭据。
-# 本文件由 lib.rs 先于 inspect_code.py 和 probe.py 嵌入，不独立访问游戏。
+# 有界输出结界相关字段；仅展开已核实的结界模型，屏蔽身份与凭据并拦截非有限浮点。
 
 
 def _zaiji_realm_snapshotter():
     """无参数；返回单次读取的序列化函数，限制深度、集合长度与总节点数。"""
-    # string_types、number_types 兼容实际游戏解释器；remaining 是共享节点预算。
     try:
         string_types = (basestring,)
+        int_types = (int, long)
         number_types = (int, long, float)
     except NameError:
         string_types = (str,)
+        int_types = (int,)
         number_types = (int, float)
     remaining = [12000]
+
+    def _safe_text(val):
+        if isinstance(val, bytes):
+            for enc in ('utf-8', 'gbk'):
+                try:
+                    return val.decode(enc)
+                except Exception:
+                    pass
+            return val.decode('utf-8', 'replace')
+        if isinstance(val, string_types):
+            return val
+        return str(val)
 
     def snapshot(value, depth=0):
         """value 是候选字段，depth 是当前层级；返回基础值或明确的截断标记。"""
         remaining[0] -= 1
         if remaining[0] < 0 or depth > 7:
             return {'__truncated__': True}
-        if value is None or isinstance(value, (bool,) + number_types):
+        if value is None or isinstance(value, bool):
             return value
-        if isinstance(value, string_types):
-            if len(value) == 24 and all(letter in '0123456789abcdef' for letter in value):
+        if isinstance(value, int_types):
+            return value
+        if isinstance(value, float):
+            return (
+                value
+                if (value == value and value != float('inf') and value != float('-inf'))
+                else None
+            )
+        if isinstance(value, string_types + (bytes,)):
+            text = _safe_text(value)
+            if len(text) == 24 and all(letter in '0123456789abcdef' for letter in text):
                 return '<redacted-id>'
-            return value[:500]
+            return text[:500]
         if isinstance(value, (list, tuple)):
-            # rows 保留原始顺序，尾部记录未展开数量。
-            rows = [snapshot(item, depth + 1) for item in value[:40]]
-            if len(value) > 40:
-                rows.append({'__remaining__': len(value) - 40})
+            seq = list(value)
+            rows = [snapshot(item, depth + 1) for item in seq[:40]]
+            if len(seq) > 40:
+                rows.append({'__remaining__': len(seq) - 40})
             return rows
         if isinstance(value, dict):
-            # rows、pairs 为输出和读取时的浅快照；不调用未知键的字符串转换。
             rows = {}
             pairs = list(value.items())
             for key_index, (key, item) in enumerate(pairs[:60]):
-                if not isinstance(key, string_types + number_types):
+                if not isinstance(key, string_types + (bytes,) + number_types) or isinstance(
+                    key, bool
+                ):
                     continue
-                # normalized 仅用于屏蔽身份或凭据，不改变实际奖励字段名称。
-                normalized = str(key).lower().replace('_', '')
+                output_key = _safe_text(key)
+                normalized = output_key.lower().replace('_', '')
                 if any(
                     word in normalized
                     for word in (
@@ -60,8 +82,6 @@ def _zaiji_realm_snapshotter():
                     )
                 ):
                     continue
-                # output_key 将实例标识替换为顺序标签，保留多个分组而不泄露编号。
-                output_key = str(key)
                 if len(output_key) == 24 and all(
                     letter in '0123456789abcdef' for letter in output_key
                 ):
@@ -70,9 +90,8 @@ def _zaiji_realm_snapshotter():
             if len(pairs) > 60:
                 rows['__remaining__'] = len(pairs) - 60
             return rows
-        # model_type 只允许结界数据模型展开自身字段，其他对象只记录类型。
         model_type = type(value)
-        if 'jiejie' in model_type.__module__.lower():
+        if 'jiejie' in getattr(model_type, '__module__', '').lower():
             return {
                 '__type__': model_type.__name__,
                 'fields': snapshot(getattr(value, '__dict__', {}), depth + 1),

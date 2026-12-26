@@ -1,10 +1,13 @@
 # 验证 Rust 实际嵌入顺序下的 Python 脚本能运行，分类异常不会中断资源读取。
+import json
+import os
 import pathlib
 import re
 import sys
+import tempfile
 import types
 import unittest
-from unittest.mock import mock_open, patch
+from unittest.mock import patch
 
 # SOURCE 指向实际脚本与 Rust 入口，防止测试与构建使用不同的嵌入顺序。
 SOURCE = pathlib.Path(__file__).resolve().parents[1] / 'agent' / 'src'
@@ -33,13 +36,16 @@ class ScriptTests(unittest.TestCase):
         script = '\n'.join(
             (SOURCE / filename).read_text(encoding='utf-8') for filename in filenames
         )
-        # namespace 接收输出结果；假文件阻止主脚本写入实际账号快照路径。
-        namespace = {'__reader_root__': 'C:/用户/读取 测试'}
-        with patch.dict(sys.modules, {'Globals': types.SimpleNamespace(player1=ClientAvatar())}):
-            with patch('builtins.open', mock_open()):
+        # namespace 接收输出结果；在真实中文带空格临时目录验证原子落盘。
+        with tempfile.TemporaryDirectory(prefix='读取 测试-') as tmp_dir:
+            namespace = {'__reader_root__': tmp_dir}
+            with patch.dict(
+                sys.modules, {'Globals': types.SimpleNamespace(player1=ClientAvatar())}
+            ):
                 exec(compile(script, '<embedded-agent>', 'exec'), namespace)
+            out_path = pathlib.Path(tmp_dir) / ('result-%d.json' % os.getpid())
+            result = json.loads(out_path.read_text(encoding='utf-8'))
         # result 的资源分类成功，其余读取错误如实保留，账号定位仍然有效。
-        result = namespace['result']
         self.assertTrue(result['ok'])
         self.assertEqual(result['items'], [{'id': 12345, 'amount': 6}])
         self.assertIn('heroes', result['errors'])

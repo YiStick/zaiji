@@ -1,10 +1,13 @@
 # 离线验证角色头像与头像框读取：覆盖主字段、回退字段、配置映射及异常隔离。
+import json
+import os
 import pathlib
 import re
 import sys
+import tempfile
 import types
 import unittest
-from unittest.mock import mock_open, patch
+from unittest.mock import patch
 
 # SOURCE 指向真实桥接脚本目录，测试与实际构建共用同一份源文件。
 SOURCE = pathlib.Path(__file__).resolve().parents[1] / 'agent' / 'src'
@@ -125,17 +128,18 @@ class AvatarProbeTests(unittest.TestCase):
             headSkin=756,
         )
         head_skin = types.SimpleNamespace(data={756: {'id': 756, 'itemid': 901756}})
-        namespace = {'__reader_root__': 'C:/用户/读取 测试'}
-        with patch.dict(
-            sys.modules,
-            {
-                'Globals': types.SimpleNamespace(player1=player),
-                'com.data.cdata.head_skin': head_skin,
-            },
-        ):
-            with patch('builtins.open', mock_open()):
+        with tempfile.TemporaryDirectory(prefix='读取 测试-') as tmp_dir:
+            namespace = {'__reader_root__': tmp_dir}
+            with patch.dict(
+                sys.modules,
+                {
+                    'Globals': types.SimpleNamespace(player1=player),
+                    'com.data.cdata.head_skin': head_skin,
+                },
+            ):
                 exec(compile(script, '<embedded-agent>', 'exec'), namespace)
-        result = namespace['result']
+            out_path = pathlib.Path(tmp_dir) / ('result-%d.json' % os.getpid())
+            result = json.loads(out_path.read_text(encoding='utf-8'))
         self.assertTrue(result['ok'])
         self.assertEqual(
             result['player']['avatar_url'], 'http://onmyoji.fp.ps.netease.com/file/embedded99'

@@ -1,27 +1,11 @@
-# 在游戏内按全量或 8 域（scopes）只读采集角色快照并写入本地 JSON。
+# 在游戏内按全量或 8 域（scopes）只读采集角色快照并原子写入严格标准本地 JSON。
 import datetime
-import json
 import os
 import sys
 
-try:
-    string_types = (basestring,)
-    numeric_types = (int, long, float)
-except NameError:
-    string_types = (str,)
-    numeric_types = (int, float)
-
-
-def _zaiji_dump_json_safe(payload):
-    """在内存中完成 JSON 序列化，兼容 Py2 非 UTF-8 字节串，避免截断结果文件。"""
-    try:
-        return json.dumps(payload, ensure_ascii=True)
-    except UnicodeDecodeError:
-        return json.dumps(payload, ensure_ascii=True, encoding='gbk')
-
 
 def _zaiji_run_probe():
-    """在独立局部作用域执行快照采集，避免污染游戏 __main__ 或强引用玩家对象。"""
+    """在独立局部作用域执行快照采集，内存消毒序列化后原子落盘，零污染游戏状态。"""
     pid = os.getpid()
     result = {'ok': False, 'stage': 'locate_player', 'pid': pid}
     try:
@@ -70,17 +54,15 @@ def _zaiji_run_probe():
     except Exception as e:
         result['error'] = repr(e)
 
-    try:
-        serialized = _zaiji_dump_json_safe(result)
-    except Exception as enc_err:
-        serialized = json.dumps(
-            {'ok': False, 'stage': 'encode_error', 'pid': pid, 'error': repr(enc_err)},
-            ensure_ascii=True,
-        )
     path = os.path.join(__reader_root__, 'result-%d.json' % pid)
-    with open(path, 'w') as f:
-        f.write(serialized)
-    return result
+    try:
+        _zaiji_atomic_write_json(path, result)
+    except Exception as enc_err:
+        _zaiji_atomic_write_json(
+            path,
+            {'ok': False, 'stage': 'encode_error', 'pid': pid, 'error': repr(enc_err)},
+        )
+    return _zaiji_sanitize_json_tree(result)
 
 
 try:
