@@ -25,6 +25,8 @@ export function Tour({
   const [internalStep, setInternalStep] = useState(defaultStep);
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const callbacksRef = useRef({ onClose, onFinish, onStepChange });
+  callbacksRef.current = { onClose, onFinish, onStepChange };
 
   const activeIdx = Math.max(
     0,
@@ -44,19 +46,19 @@ export function Tour({
     (next: number): void => {
       const clamped = Math.max(0, Math.min(steps.length - 1, next));
       if (currentStep === undefined) setInternalStep(clamped);
-      onStepChange?.(clamped);
+      callbacksRef.current.onStepChange?.(clamped);
     },
-    [currentStep, onStepChange, steps.length],
+    [currentStep, steps.length],
   );
 
   const handleNext = useCallback((): void => {
     if (activeIdx >= steps.length - 1) {
-      onFinish?.();
-      onClose();
+      callbacksRef.current.onFinish?.();
+      callbacksRef.current.onClose();
     } else {
       goStep(activeIdx + 1);
     }
-  }, [activeIdx, goStep, onClose, onFinish, steps.length]);
+  }, [activeIdx, goStep, steps.length]);
 
   const measureAndPosition = useCallback(
     (allowScroll: boolean): void => {
@@ -87,7 +89,7 @@ export function Tour({
   );
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open || typeof document === "undefined") return undefined;
     triggerRef.current = document.activeElement as HTMLElement | null;
     return () => {
       triggerRef.current?.focus?.();
@@ -95,15 +97,18 @@ export function Tour({
   }, [open]);
 
   useEffect(() => {
-    if (!open || !activeStep) return undefined;
+    if (open) popoverRef.current?.focus();
+  }, [open, activeIdx]);
+
+  useEffect(() => {
+    if (!open || !activeStep || typeof window === "undefined") return undefined;
     measureAndPosition(true);
-    popoverRef.current?.focus();
 
     const onViewportChange = (): void => measureAndPosition(false);
     const onKeyDown = (e: KeyboardEvent): void => {
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        callbacksRef.current.onClose();
       } else if (e.key === "ArrowRight" || e.key === "Enter") {
         e.preventDefault();
         handleNext();
@@ -121,15 +126,7 @@ export function Tour({
       window.removeEventListener("scroll", onViewportChange, true);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [
-    activeIdx,
-    activeStep,
-    goStep,
-    handleNext,
-    measureAndPosition,
-    onClose,
-    open,
-  ]);
+  }, [activeIdx, activeStep, goStep, handleNext, measureAndPosition, open]);
 
   if (!open || !activeStep || typeof document === "undefined") return null;
 

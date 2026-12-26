@@ -85,20 +85,40 @@ export function useMonitorTileInteraction(args: UseMonitorTileInteractionArgs) {
     }
   }
 
+  useEffect(() => {
+    if (args.disabled && gestureRef.current) {
+      finishGesture(false);
+    }
+  }, [args.disabled]);
+
   const activeGestureId = gesture?.id ?? null;
   useEffect(() => {
     if (!activeGestureId) return;
-    const onWinMove = (event: PointerEvent) =>
-      applyPointerMove(event.clientX, event.clientY);
-    const onWinUp = () => finishGesture(true);
-    const onWinCancel = () => finishGesture(false);
+    const onWinMove = (event: PointerEvent) => {
+      if (event.pointerId === gestureRef.current?.pointerId) {
+        applyPointerMove(event.clientX, event.clientY);
+      }
+    };
+    const onWinUp = (event: PointerEvent) => {
+      if (event.pointerId === gestureRef.current?.pointerId) {
+        finishGesture(true);
+      }
+    };
+    const onWinCancel = (event: PointerEvent) => {
+      if (event.pointerId === gestureRef.current?.pointerId) {
+        finishGesture(false);
+      }
+    };
+    const onWinBlur = () => finishGesture(false);
     window.addEventListener("pointermove", onWinMove);
     window.addEventListener("pointerup", onWinUp);
     window.addEventListener("pointercancel", onWinCancel);
+    window.addEventListener("blur", onWinBlur);
     return () => {
       window.removeEventListener("pointermove", onWinMove);
       window.removeEventListener("pointerup", onWinUp);
       window.removeEventListener("pointercancel", onWinCancel);
+      window.removeEventListener("blur", onWinBlur);
     };
   }, [activeGestureId]);
 
@@ -149,13 +169,23 @@ export function useMonitorTileInteraction(args: UseMonitorTileInteractionArgs) {
   }
 
   function moveGesture(event: ReactPointerEvent<HTMLElement>): void {
-    if (!gestureRef.current) return;
+    if (
+      !gestureRef.current ||
+      event.pointerId !== gestureRef.current.pointerId
+    ) {
+      return;
+    }
     event.stopPropagation();
     applyPointerMove(event.clientX, event.clientY);
   }
 
   function endGesture(event: ReactPointerEvent<HTMLElement>): void {
-    if (!gestureRef.current) return;
+    if (
+      !gestureRef.current ||
+      event.pointerId !== gestureRef.current.pointerId
+    ) {
+      return;
+    }
     event.stopPropagation();
     finishGesture(true);
   }

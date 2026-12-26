@@ -1,5 +1,5 @@
 /** @file 异步二次确认模态弹框 ConfirmDialog（支持加载锁闭、失败内联提示与危险/主色变体）。 */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "../base/Button.tsx";
 import { Dialog } from "./Dialog.tsx";
 import type { DialogOriginPoint } from "./dialog-origin.ts";
@@ -60,34 +60,44 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const sessionRef = useRef(0);
 
   useEffect(() => {
+    sessionRef.current += 1;
     if (!open) {
       setPending(false);
       setError("");
     }
+    return () => {
+      sessionRef.current += 1;
+    };
   }, [open]);
 
-  /** 提交确认动作，失败或返回 false 时保持弹框并提示错误。 */
+  /** 提交确认动作，使用会话序号隔离关窗重开后的陈旧异步结果。 */
   const handleConfirm = async (): Promise<void> => {
     if (pending) return;
+    const sid = sessionRef.current;
     setPending(true);
     setError("");
     try {
       const result = await onConfirm();
+      if (sid !== sessionRef.current) return;
       if (result === false) {
         setError(errorMessage);
       } else {
         onClose();
       }
     } catch (reason: unknown) {
+      if (sid !== sessionRef.current) return;
       const msg =
         reason instanceof Error && reason.message.trim()
           ? reason.message
           : errorMessage;
       setError(msg);
     } finally {
-      setPending(false);
+      if (sid === sessionRef.current) {
+        setPending(false);
+      }
     }
   };
 

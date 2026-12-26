@@ -38,6 +38,8 @@ export function FanMenu({
   ariaLabel = "扇形快捷菜单",
 }: FanMenuProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [stackIds, setStackIds] = useState<readonly string[]>([]);
   const [activeIdx, setActiveIdx] = useState(0);
 
@@ -67,16 +69,15 @@ export function FanMenu({
       return undefined;
     }
     setActiveIdx(0);
-    if (inline) return undefined;
+    if (inline || typeof document === "undefined") return undefined;
     rootRef.current?.focus();
-
     const onPointerDown = (e: MouseEvent): void => {
-      if (!rootRef.current?.contains(e.target as Node)) onClose();
+      if (!rootRef.current?.contains(e.target as Node)) onCloseRef.current();
     };
     const onGlobalKey = (e: globalThis.KeyboardEvent): void => {
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
       }
     };
     document.addEventListener("mousedown", onPointerDown);
@@ -85,10 +86,10 @@ export function FanMenu({
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onGlobalKey);
     };
-  }, [open, inline, onClose]);
+  }, [open, inline]);
 
-  const vw = window.innerWidth || 1280;
-  const vh = window.innerHeight || 800;
+  const vw = typeof window !== "undefined" ? window.innerWidth || 1280 : 1280;
+  const vh = typeof window !== "undefined" ? window.innerHeight || 800 : 800;
   const layout = useMemo(
     () =>
       computeFanLayout({
@@ -188,5 +189,8 @@ export function FanMenu({
     </div>
   );
 
-  return inline ? content : createPortal(content, document.body);
+  if (inline) return content;
+  return typeof document !== "undefined"
+    ? createPortal(content, document.body)
+    : null;
 }

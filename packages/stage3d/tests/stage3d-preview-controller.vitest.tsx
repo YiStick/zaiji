@@ -120,9 +120,11 @@ describe("@zaiji/stage3d 统一预览舞台与零重建热切", () => {
     expect(onReady).toHaveBeenCalledOnce();
     stage.resetView();
     stage.dispose();
+    stage.dispose();
     stage.setQuality("eco");
     mocks.resizeCb?.();
-    expect(mocks.forceContextLoss).toHaveBeenCalledOnce();
+    expect(mocks.dispose).toHaveBeenCalledOnce();
+    expect(mocks.forceContextLoss).not.toHaveBeenCalled();
 
     mocks.loadAsync.mockResolvedValueOnce(makeGltf());
     const onAuto = vi.fn();

@@ -109,6 +109,7 @@ export function startSortablePointerSession(
     window.removeEventListener("pointerup", onUp);
     window.removeEventListener("pointercancel", onCancel);
     window.removeEventListener("keydown", onKeyDown);
+    window.removeEventListener("blur", onBlur);
     safePointerCapture(captureEl, pointerId, "release");
   };
 
@@ -181,6 +182,7 @@ export function startSortablePointerSession(
   const onKeyDown = (e: KeyboardEvent): void => {
     if (e.key === "Escape") finish(false);
   };
+  const onBlur = (): void => finish(false);
 
   safePointerCapture(captureEl, pointerId, "set");
   if (thresholdPx <= 0) activate(startX, startY);
@@ -188,6 +190,7 @@ export function startSortablePointerSession(
   window.addEventListener("pointerup", onUp);
   window.addEventListener("pointercancel", onCancel);
   window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("blur", onBlur);
 
   return cleanup;
 }

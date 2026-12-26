@@ -76,7 +76,28 @@ export interface FileDropzoneProps {
   readonly disabled?: boolean;
 }
 
-/** 渲染支持拖拽悬停高亮与键盘点击触发的文件导入槽。 */
+/** 校验单个拖拽或选择的文件是否匹配 HTML accept 过滤规则（支持 `.ext`、`type/*` 与精确 MIME）。 */
+export function matchesFileAccept(file: File, accept: string): boolean {
+  const trimmed = accept.trim();
+  if (!trimmed || trimmed === "*" || trimmed === "*/*") return true;
+  const rules = trimmed
+    .split(",")
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+  if (rules.length === 0) return true;
+  const lowerName = file.name.toLowerCase();
+  const lowerType = file.type.toLowerCase();
+  return rules.some((rule) => {
+    if (rule === "*" || rule === "*/*") return true;
+    if (rule.startsWith(".")) return lowerName.endsWith(rule);
+    if (rule.endsWith("/*")) {
+      return lowerType.startsWith(rule.slice(0, -1));
+    }
+    return lowerType === rule;
+  });
+}
+
+/** 渲染支持拖拽悬停高亮、accept 过滤对齐与键盘点击触发的文件导入槽。 */
 export function FileDropzone({
   accept = ".json",
   multiple = false,
@@ -90,8 +111,11 @@ export function FileDropzone({
 
   const emitFiles = (list: FileList | null): void => {
     if (!list || list.length === 0 || disabled) return;
-    const arr = Array.from(list);
-    onFiles(multiple ? arr : arr.slice(0, 1));
+    const matched = Array.from(list).filter((file) =>
+      matchesFileAccept(file, accept),
+    );
+    if (matched.length === 0) return;
+    onFiles(multiple ? matched : matched.slice(0, 1));
   };
 
   return (

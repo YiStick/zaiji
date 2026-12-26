@@ -1,5 +1,5 @@
 /** @file 支持保头保尾中间省略与一键复制状态反馈的文本复制原语。 */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { UiIcon } from "../icons/UiIcon.tsx";
 
 /**
@@ -51,18 +51,45 @@ export function CopyText({
   onCopied,
 }: CopyTextProps) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mountedRef = useRef(true);
   const shown =
     displayText ?? (middleEllipsis ? truncateMiddle(value, maxChars) : value);
 
-  const handleCopy = async (): Promise<void> => {
-    try {
-      await navigator.clipboard?.writeText(value);
-    } catch {
-      // 测试环境或非安全上下文剪贴板不可用时保持状态回馈不抛异常。
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
+    setCopied(false);
+  }, [value]);
+
+  const handleCopy = async (): Promise<void> => {
+    if (!navigator.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      return;
+    }
+    if (!mountedRef.current) return;
+    if (timerRef.current !== null) clearTimeout(timerRef.current);
     setCopied(true);
     onCopied?.(value);
-    setTimeout(() => setCopied(false), 1600);
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null;
+      if (mountedRef.current) setCopied(false);
+    }, 1600);
   };
 
   return (

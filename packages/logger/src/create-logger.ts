@@ -42,19 +42,19 @@ export function createLogger(options: CreateLoggerOptions = {}): ZaijiLogger {
   const clock = options.now ?? (() => new Date().toISOString());
   const categoryCache = new Map<LogCategory, CategoryLogger>();
 
-  /** 写入一条结构化日志并分发至各传输通道。 */
+  /** 写入一条结构化日志并分发至各传输通道；低于当前级别阈值的日志直接早退跳过脱敏开销。 */
   function writeLog(
     level: LogLevel,
     cat: LogCategory,
     rawMessage: string,
     meta?: LogWriteMeta,
   ): LogRecord | null {
-    const safeMessage = redactMessageText(rawMessage);
-    const timestamp = clock();
-
     if (LOG_LEVEL_WEIGHT[level] < LOG_LEVEL_WEIGHT[minLevel]) {
       return null;
     }
+
+    const safeMessage = redactMessageText(rawMessage);
+    const timestamp = clock();
 
     const safeContext = redactLogContext(meta?.context);
     const breadcrumbsSnapshot =
@@ -166,6 +166,15 @@ export function createLogger(options: CreateLoggerOptions = {}): ZaijiLogger {
       await Promise.allSettled(
         transports.map((item) => Promise.resolve(item.flush?.())),
       );
+    },
+    dispose(): void {
+      for (const transport of transports) {
+        try {
+          transport.dispose?.();
+        } catch {
+          // 单个传输通道清理异常不得阻断其余通道释放。
+        }
+      }
     },
   };
 }

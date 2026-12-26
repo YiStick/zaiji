@@ -1,15 +1,13 @@
 /** @file 供图鉴详情区与单模型预览复用的统一 3D 轨道预览控制器（零上下文重建热切 4 档 + 高刷/空闲节能）。 */
 import {
-  AnimationMixer,
-  Box3,
-  LoopOnce,
-  LoopRepeat,
   PerspectiveCamera,
   Scene,
   Vector3,
   type AnimationAction,
   type AnimationClip,
+  type AnimationMixer,
   type Object3D,
+  type WebGLRenderer,
 } from "three";
 import {
   DEFAULT_STAGE3D_QUALITY,
@@ -20,9 +18,14 @@ import {
   normalizeStage3DQuality,
   readStageMaterialQuality,
   resolveStage3DPixelRatio,
-  type Stage3DQualityTier,
+  watchDevicePixelRatio,
 } from "../core/index.ts";
 import { disposeThreeSubtree } from "./dispose-three.ts";
+import {
+  NOOP_PREVIEW_STAGE,
+  loadAndMountPreviewModel,
+  transitionPreviewClip,
+} from "./preview-loader.ts";
 import { attachOrbitCamera } from "./viewport-orbit.ts";
 import type {
   StagePreviewOptions,
@@ -31,22 +34,26 @@ import type {
 
 export type { StagePreviewOptions, StagePreviewStage };
 
-/** 创建可交互的统一 3D 模型预览舞台，支持 4 档热切换、高刷休眠与 15 秒空闲降帧。 */
+/** 创建可交互的统一 3D 模型预览舞台，支持 4 档热切换、真实 MSAA 查询、跨屏 DPR 同步与幂等销毁。 */
 export function createStagePreviewStage(
   canvas: HTMLCanvasElement,
   options: StagePreviewOptions,
 ): StagePreviewStage {
-  const { modelUrl, scale = 1, yaw = 0, floorOffset = 0 } = options;
-  let quality: Stage3DQualityTier = normalizeStage3DQuality(
+  let quality = normalizeStage3DQuality(
     options.quality ?? DEFAULT_STAGE3D_QUALITY,
   );
-  const renderer = createStageWebGLRenderer(canvas, {
-    antialias: true,
-    powerPreference: "low-power",
-  });
+  let renderer: WebGLRenderer;
+  try {
+    renderer = createStageWebGLRenderer(canvas, {
+      antialias: true,
+      powerPreference: "low-power",
+    });
+  } catch (reason) {
+    options.onError?.(`3D 预览初始化失败：${String(reason)}`);
+    return NOOP_PREVIEW_STAGE;
+  }
   const scene = new Scene();
   const camera = new PerspectiveCamera(30, 1, 0.1, 400);
-  const target = new Vector3(0, 4, 0);
   const power = createStagePowerTracker(quality, "stage");
   let model: Object3D | undefined;
   let mixer: AnimationMixer | undefined;
@@ -55,9 +62,15 @@ export function createStagePreviewStage(
   let currentAction: AnimationAction | null = null;
   let currentActionName: string | undefined;
   let pendingAction: string | undefined;
-  let disposed = false;
+  let halted = false;
+  let fullyDisposed = false;
   let readyEmitted = false;
-
+  const isStopped = (): boolean => halted || fullyDisposed;
+  const applyModelQuality = (root: Object3D): void =>
+    applyStageModelQuality(
+      root,
+      readStageMaterialQuality(renderer, undefined, quality),
+    );
   const loop = createStageFrameLoop(
     (delta, time) => {
       try {
@@ -69,7 +82,7 @@ export function createStagePreviewStage(
           options.onReady?.();
         }
       } catch (reason) {
-        disposed = true;
+        halted = true;
         loop.dispose();
         options.onError?.(`3D 预览绘制失败：${String(reason)}`);
       }
@@ -78,112 +91,95 @@ export function createStagePreviewStage(
     () => false,
     power.initialFps,
   );
-
   const wake = (): void => {
-    power.markActive(quality, loop.setFps);
-    loop.invalidate();
+    if (!isStopped()) {
+      power.markActive(quality, loop.setFps);
+      loop.invalidate();
+    }
   };
-  const orbit = attachOrbitCamera(canvas, camera, target, 24, {
-    initialYaw: yaw,
+  const orbit = attachOrbitCamera(canvas, camera, new Vector3(0, 4, 0), 24, {
+    initialYaw: options.yaw ?? 0,
     onInteract: wake,
   });
-
   function resize(): void {
-    if (disposed) return;
+    if (isStopped()) return;
     const w = Math.max(canvas.clientWidth, 1);
     const h = Math.max(canvas.clientHeight, 1);
-    const dpr = window.devicePixelRatio || 1;
     renderer.setPixelRatio(
-      resolveStage3DPixelRatio(w, h, dpr, quality, "stage"),
+      resolveStage3DPixelRatio(
+        w,
+        h,
+        window.devicePixelRatio || 1,
+        quality,
+        "stage",
+      ),
     );
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     loop.invalidate();
   }
-
   function startClip(name: string): boolean {
-    const clip = clipByName.get(name);
-    if (!mixer || !clip) return false;
-    const nextAct = mixer.clipAction(clip);
-    const isIdle = name === fallbackClipName;
-    nextAct.reset();
-    nextAct.setLoop(isIdle ? LoopRepeat : LoopOnce, isIdle ? Infinity : 1);
-    nextAct.clampWhenFinished = !isIdle;
-    if (currentAction && currentAction !== nextAct) currentAction.fadeOut(0.18);
-    nextAct.fadeIn(0.18).play();
+    const nextAct = transitionPreviewClip(
+      mixer,
+      clipByName,
+      fallbackClipName,
+      currentAction,
+      name,
+    );
+    if (!nextAct) return false;
     currentAction = nextAct;
     currentActionName = name;
     options.onActionChange?.(name);
     wake();
     return true;
   }
-
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
+  const stopDpr =
+    typeof window.matchMedia === "function"
+      ? watchDevicePixelRatio(resize)
+      : () => undefined;
   resize();
-
-  void import("three/addons/loaders/GLTFLoader.js")
-    .then(({ GLTFLoader }) => new GLTFLoader().loadAsync(modelUrl))
-    .then((gltf) => {
-      if (disposed) return void disposeThreeSubtree(gltf.scene);
-      model = gltf.scene;
-      applyStageModelQuality(
-        model,
-        readStageMaterialQuality(renderer, 0, quality),
-      );
-      model.scale.setScalar(scale);
-      options.onClipsLoaded?.(gltf.animations);
-      clipByName = new Map(
-        gltf.animations.filter((c) => c.duration > 0).map((c) => [c.name, c]),
-      );
-      fallbackClipName = clipByName.has("idle")
-        ? "idle"
-        : (clipByName.keys().next().value ?? "idle");
-      if (clipByName.size > 0) {
-        mixer = new AnimationMixer(model);
-        mixer.addEventListener("finished", () => {
-          if (!disposed && currentActionName !== fallbackClipName)
-            startClip(fallbackClipName);
-        });
-      }
-      model.updateMatrixWorld(true);
-      const bounds = new Box3().setFromObject(model, true);
-      const center = bounds.getCenter(new Vector3());
-      const size = bounds.getSize(new Vector3());
-      model.position.set(-center.x, -bounds.min.y + floorOffset, -center.z);
-      const maxDim = Math.max(size.y, size.x * 0.85, 8);
-      orbit.fit(
-        Math.max(size.y * 0.48, 2),
-        (maxDim / (2 * Math.tan((camera.fov * Math.PI) / 360))) * 1.38,
-      );
-      scene.add(model);
+  loadAndMountPreviewModel({
+    modelUrl: options.modelUrl,
+    scale: options.scale ?? 1,
+    floorOffset: options.floorOffset ?? 0,
+    scene,
+    camera,
+    orbit,
+    isStopped,
+    applyModelQuality,
+    onClipsLoaded: options.onClipsLoaded,
+    onFinishedNonFallback: (fb) => {
+      if (currentActionName !== fb) startClip(fb);
+    },
+    onLoaded: (loaded) => {
+      ({ model, mixer, clipByName, fallbackClipName } = loaded);
       const req = pendingAction;
       pendingAction = undefined;
       if (!req || !startClip(req)) startClip(fallbackClipName);
       loop.invalidate();
-    })
-    .catch((reason) => {
-      if (!disposed) options.onError?.(`3D 预览加载失败：${String(reason)}`);
-    });
-
+    },
+    onError: (reason) =>
+      options.onError?.(`3D 预览加载失败：${String(reason)}`),
+  });
   return {
     playAction: (clipName) =>
       mixer ? startClip(clipName) : ((pendingAction = clipName), true),
     setQuality(next) {
-      if (disposed) return;
+      if (isStopped()) return;
       quality = normalizeStage3DQuality(next);
-      if (model)
-        applyStageModelQuality(
-          model,
-          readStageMaterialQuality(renderer, 0, quality),
-        );
+      if (model) applyModelQuality(model);
       wake();
       resize();
     },
     resetView: () => orbit.reset(),
     dispose() {
-      disposed = true;
+      if (fullyDisposed) return;
+      fullyDisposed = true;
+      halted = true;
+      stopDpr();
       loop.dispose();
       observer.disconnect();
       orbit.dispose();
@@ -192,9 +188,12 @@ export function createStagePreviewStage(
         mixer?.uncacheRoot(model);
         disposeThreeSubtree(model);
       }
+      model = undefined;
+      mixer = undefined;
+      currentAction = null;
+      clipByName.clear();
       scene.clear();
       renderer.dispose();
-      renderer.forceContextLoss();
     },
   };
 }

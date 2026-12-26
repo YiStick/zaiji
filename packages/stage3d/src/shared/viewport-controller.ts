@@ -1,14 +1,5 @@
-/** @file Three.js 骨骼动画混合器、零重建 4 档画质热切换与高刷/空闲节能渲染循环控制器。 */
-import {
-  AnimationMixer,
-  LoopOnce,
-  LoopRepeat,
-  NoToneMapping,
-  PCFSoftShadowMap,
-  SRGBColorSpace,
-  WebGLRenderer,
-  type AnimationAction,
-} from "three";
+/** @file 单画布持久 Three.js 渲染器、零重建模型/尺寸/4 档画质热切换与节能帧循环控制器。 */
+import type { Object3D } from "three";
 import {
   STAGE3D_QUALITY_PROFILES,
   applyStageModelQuality,
@@ -16,15 +7,21 @@ import {
   createStagePowerTracker,
   normalizeStage3DQuality,
   resolveStage3DPixelRatio,
+  watchDevicePixelRatio,
   type Stage3DQualityTier,
 } from "../core/index.ts";
-import type { Stage3DLoadedPayload, StageLoopMode } from "../types.ts";
+import type { Stage3DLoadedPayload } from "../types.ts";
 import { createStageSceneDecor } from "./stage-effects.ts";
 import {
-  applySubtreeWireframe,
-  attachOrbitCamera,
+  createViewportModelSlot,
+  resolveViewportMaterialQuality,
+} from "./viewport-model-slot.ts";
+import { attachOrbitCamera } from "./viewport-orbit.ts";
+import {
   buildFramedStageScene,
-} from "./viewport-orbit.ts";
+  initViewportRenderer,
+  syncStageLightingQuality,
+} from "./viewport-scene-framing.ts";
 import type {
   MountedViewportHandle,
   StageWebGLRendererLike,
@@ -37,10 +34,10 @@ export type {
   ViewportDynamicState,
 };
 
-/** 在目标 canvas 上初始化透明 WebGL 渲染器、4 档超采样过滤、骨骼动画混合器与节能帧循环。 */
+/** 在目标 canvas 上挂载持久透明 WebGL 渲染器，支持模型、尺寸与 4 档画质原地热切换。 */
 export function mountStageViewport(
   canvas: HTMLCanvasElement,
-  payload: Stage3DLoadedPayload,
+  payload: Stage3DLoadedPayload | null,
   quality: Stage3DQualityTier,
   width: number,
   height: number,
@@ -49,81 +46,68 @@ export function mountStageViewport(
 ): MountedViewportHandle | null {
   let curQuality = normalizeStage3DQuality(quality);
   let profile = STAGE3D_QUALITY_PROFILES[curQuality];
-  let renderer: StageWebGLRendererLike;
-  try {
-    renderer = rendererFactory
-      ? rendererFactory()
-      : new WebGLRenderer({
-          canvas,
-          alpha: true,
-          antialias: profile.antialias,
-          powerPreference: profile.powerPreference,
-        });
-  } catch {
-    return null;
-  }
-
-  renderer.outputColorSpace = SRGBColorSpace;
-  renderer.toneMapping = NoToneMapping;
-  if (renderer.shadowMap) {
-    renderer.shadowMap.enabled = profile.contactShadow;
-    renderer.shadowMap.type = PCFSoftShadowMap;
-  }
-  renderer.setClearColor(0x000000, 0);
+  let curW = Math.max(1, Math.round(width));
+  let curH = Math.max(1, Math.round(height));
+  const initialAntialias = profile.antialias;
+  const renderer = initViewportRenderer(canvas, profile, rendererFactory);
+  if (!renderer) return null;
   const applyResolution = (): void => {
-    const dpr = window.devicePixelRatio || 1;
     renderer.setPixelRatio(
-      resolveStage3DPixelRatio(width, height, dpr, profile, "stage"),
+      resolveStage3DPixelRatio(
+        curW,
+        curH,
+        window.devicePixelRatio || 1,
+        profile,
+        "stage",
+      ),
     );
-    renderer.setSize(width, height, false);
+    renderer.setSize(curW, curH, false);
   };
-  const applyQualityToModel = (): void => {
+  const applyQualityToRoot = (root: Object3D): void =>
     applyStageModelQuality(
-      payload.root,
-      profile,
+      root,
+      resolveViewportMaterialQuality(renderer, curQuality, initialAntialias),
       renderer.capabilities?.getMaxAnisotropy() ?? 16,
     );
-  };
   applyResolution();
-  applyQualityToModel();
-
   const { scene, camera, keyLight, rimLight, target, baseDist, maxSpan } =
-    buildFramedStageScene(payload.root, width, height, profile);
+    buildFramedStageScene(payload?.root ?? null, curW, curH, profile);
   const power = createStagePowerTracker(curQuality, "stage");
   const decor = createStageSceneDecor(scene, maxSpan, {
     particleCount: profile.particleCount,
     contactShadow: profile.contactShadow,
   });
-
-  const mixer = new AnimationMixer(payload.root);
-  const clipByName = new Map(payload.animations.map((c) => [c.name, c]));
-  let currentClipAction: AnimationAction | null = null;
   let curState = initial;
-
-  const playAction = (name: string, loopMode: StageLoopMode): void => {
-    const clip = clipByName.get(name) ?? payload.animations[0];
-    if (!clip) return;
-    const nextAct = mixer.clipAction(clip);
-    nextAct.reset();
-    nextAct.setLoop(
-      loopMode === "once" ? LoopOnce : LoopRepeat,
-      loopMode === "once" ? 1 : Infinity,
-    );
-    nextAct.clampWhenFinished = loopMode === "once";
-    if (currentClipAction && currentClipAction !== nextAct) {
-      currentClipAction.fadeOut(0.18);
+  let disposed = false;
+  const wake = (): void => {
+    if (!disposed) {
+      power.markActive(curQuality, loop.setFps);
+      loop.invalidate();
     }
-    nextAct.fadeIn(0.18).play();
-    currentClipAction = nextAct;
   };
-  applySubtreeWireframe(payload.root, curState.wireframe);
-  playAction(curState.activeAction, curState.loopMode);
-
+  const orbit = attachOrbitCamera(canvas, camera, target, baseDist, {
+    onInteract: wake,
+  });
+  const slot = createViewportModelSlot(
+    scene,
+    camera,
+    orbit,
+    applyQualityToRoot,
+  );
+  if (payload) {
+    slot.replacePayload(
+      payload,
+      curState.wireframe,
+      curState.activeAction,
+      curState.loopMode,
+      false,
+    );
+  }
   const loop = createStageFrameLoop(
     (delta, time) => {
       if (!curState.paused) {
         const dt = Math.min(delta, 0.06);
-        mixer.update(dt);
+        slot.updateMixer(dt);
         if (curState.autoRotate && !orbit.isDragging())
           orbit.rotateAuto(dt * 0.45);
         decor.update({
@@ -137,64 +121,77 @@ export function mountStageViewport(
       renderer.render(scene, camera);
       power.sync(curQuality, time, curState.activeAction, loop.setFps);
     },
-    () => !curState.paused,
+    () => !curState.paused && slot.currentPayload() !== null,
     () => false,
     power.initialFps,
   );
-
-  const wake = (): void => {
-    power.markActive(curQuality, loop.setFps);
-    loop.invalidate();
-  };
-  const orbit = attachOrbitCamera(canvas, camera, target, baseDist, {
-    onInteract: wake,
-  });
+  const stopDpr =
+    typeof window.matchMedia === "function"
+      ? watchDevicePixelRatio(() => {
+          applyResolution();
+          wake();
+        })
+      : () => undefined;
   renderer.render(scene, camera);
-
   return {
+    setPayload(next) {
+      if (disposed || next === slot.currentPayload()) return;
+      slot.replacePayload(
+        next,
+        curState.wireframe,
+        curState.activeAction,
+        curState.loopMode,
+        true,
+      );
+      renderer.render(scene, camera);
+      wake();
+    },
+    resize(nextW, nextH) {
+      if (disposed) return;
+      const safeW = Math.max(1, Math.round(nextW));
+      const safeH = Math.max(1, Math.round(nextH));
+      if (safeW === curW && safeH === curH) return;
+      curW = safeW;
+      curH = safeH;
+      camera.aspect = curW / curH;
+      camera.updateProjectionMatrix();
+      applyResolution();
+      wake();
+    },
     syncState(next) {
+      if (disposed) return;
       const changed =
         next.activeAction !== curState.activeAction ||
         next.loopMode !== curState.loopMode;
-      if (next.wireframe !== curState.wireframe) {
-        applySubtreeWireframe(payload.root, next.wireframe);
-      }
+      if (next.wireframe !== curState.wireframe)
+        slot.setWireframe(next.wireframe);
       curState = next;
-      if (changed) playAction(next.activeAction, next.loopMode);
+      if (changed) slot.playAction(next.activeAction, next.loopMode);
       wake();
     },
     setQuality(next) {
+      if (disposed) return;
       const normalized = normalizeStage3DQuality(next);
       if (normalized === curQuality) return;
       curQuality = normalized;
       profile = STAGE3D_QUALITY_PROFILES[curQuality];
-      if (renderer.shadowMap)
-        renderer.shadowMap.enabled = profile.contactShadow;
-      keyLight.castShadow = profile.contactShadow;
-      if (!profile.contactShadow && keyLight.shadow.map) {
-        keyLight.shadow.map.dispose();
-        keyLight.shadow.map = null;
-      }
+      syncStageLightingQuality(keyLight, rimLight, profile, renderer.shadowMap);
       decor.setContactShadow(profile.contactShadow);
-      rimLight.intensity = profile.rimLightIntensity;
-      rimLight.visible = profile.rimLightIntensity > 0;
       applyResolution();
-      applyQualityToModel();
+      slot.refreshQuality();
       wake();
     },
     resetCamera: () => orbit.reset(),
     dispose() {
+      if (disposed) return;
+      disposed = true;
+      stopDpr();
       loop.dispose();
       orbit.dispose();
-      mixer.stopAllAction();
-      mixer.uncacheRoot(payload.root);
-      if (keyLight.shadow.map) {
-        keyLight.shadow.map.dispose();
-        keyLight.shadow.map = null;
-      }
-      scene.remove(payload.root);
+      slot.clear();
+      keyLight.shadow.map?.dispose();
+      keyLight.shadow.map = null;
       decor.dispose();
-      // 仅释放 Three.js 内部缓存与着色器程序，不调用 forceContextLoss 以避免在 React StrictMode 二次挂载时毒化同一 canvas。
       renderer.dispose();
     },
   };

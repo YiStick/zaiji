@@ -47,6 +47,7 @@ export function SkeletonScreen({
 
   useEffect(() => {
     if (loading) {
+      if (visible) return undefined;
       if (delayMs <= 0) {
         shownAtRef.current = Date.now();
         setVisible(true);

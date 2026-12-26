@@ -1,27 +1,17 @@
-/** @file 敏感凭据、本机用户路径与大体积玩家快照自动脱敏器。 */
-
-/** 命中即强制掩码的敏感字段名模式（忽略大小写与连字符）。 */
-const SENSITIVE_KEY_RE =
-  /(?:token|cookie|password|passwd|secret|sauth|session|credential|authorization|api[-_]?key)/i;
-
-/** 整份账号快照常见大集合字段名，防止数千枚御魂或式神原样刷入日志。 */
-const SNAPSHOT_COLLECTION_KEY_RE =
-  /^(?:souls|soul_list|heroes|shikigami|hero_equips|equip_presets|realm_cards|skin_list|head_frames)$/i;
-
-/** 匹配 Windows 与类 Unix 用户主目录中的真实系统用户名段落。 */
-const BS = String.fromCharCode(92);
-const SEP_CLASS = `[/${BS}${BS}]`;
-const NOT_SEP_CLASS = `[^/${BS}${BS} "'`;
-const WINDOWS_USER_PATH_RE = new RegExp(
-  `([A-Za-z]:${SEP_CLASS}+Users${SEP_CLASS}+)(${NOT_SEP_CLASS}]+)`,
-  "gi",
-);
-const UNIX_USER_PATH_RE = /(\/(?:Users|home)\/)([^/\s"']+)/g;
-
-/** 匹配 URL 查询串、JSON 键值对或 Bearer 头中的内联凭据。 */
-const INLINE_SECRET_TEXT_RE =
-  /(["']?(?:token|cookie|password|secret|sauth|session_id|api[-_]?key)["']?\s*[=:]\s*["']?)([^\s&"',;]+)/gi;
-const BEARER_SECRET_RE = /\b(Bearer\s+)([A-Za-z0-9._~+/=-]+)/gi;
+/** @file 敏感凭据、本机用户路径、二进制视图与大体积玩家快照自动脱敏器。 */
+import {
+  AUTH_HEADER_RE,
+  BEARER_SECRET_RE,
+  COOKIE_HEADER_RE,
+  INLINE_SECRET_TEXT_RE,
+  SENSITIVE_KEY_RE,
+  SNAPSHOT_COLLECTION_KEY_RE,
+  UNIX_USER_PATH_LEAF_RE,
+  UNIX_USER_PATH_WITH_SUB_RE,
+  URL_CREDENTIAL_RE,
+  WINDOWS_USER_PATH_LEAF_RE,
+  WINDOWS_USER_PATH_WITH_SUB_RE,
+} from "./redactor-patterns.ts";
 
 /** 单字段字符串允许保留的最大字符长度。 */
 const MAX_STRING_LENGTH = 512;
@@ -29,15 +19,23 @@ const MAX_STRING_LENGTH = 512;
 /** 普通数组在日志中保留的最大预览元素数。 */
 const MAX_ARRAY_ITEMS = 20;
 
+/** 普通对象在日志中保留的最大键数量，超出部分折叠计数防大字典刷屏。 */
+const MAX_OBJECT_KEYS = 50;
+
 /**
- * 脱敏单段消息或字符串值中的本机用户名路径、内联凭据并限制超长文本。
+ * 脱敏单段消息或字符串值中的本机用户名路径、协议头、URL 凭据与内联密钥并限制超长文本。
  * @param text 原始字符串。
  * @returns 脱敏且限长后的安全字符串。
  */
 export function redactMessageText(text: string): string {
   const masked = text
-    .replace(WINDOWS_USER_PATH_RE, "$1[USER]")
-    .replace(UNIX_USER_PATH_RE, "$1[USER]")
+    .replace(WINDOWS_USER_PATH_WITH_SUB_RE, "$1[USER]")
+    .replace(WINDOWS_USER_PATH_LEAF_RE, "$1[USER]")
+    .replace(UNIX_USER_PATH_WITH_SUB_RE, "$1[USER]")
+    .replace(UNIX_USER_PATH_LEAF_RE, "$1[USER]")
+    .replace(URL_CREDENTIAL_RE, "$1[REDACTED]$3")
+    .replace(COOKIE_HEADER_RE, "$1[REDACTED]")
+    .replace(AUTH_HEADER_RE, "$1[REDACTED]")
     .replace(BEARER_SECRET_RE, "$1[REDACTED]")
     .replace(INLINE_SECRET_TEXT_RE, "$1[REDACTED]");
   return masked.length > MAX_STRING_LENGTH
@@ -69,6 +67,19 @@ function sanitizeValue(
   }
   if (value instanceof Map) return `[Map(size=${value.size})]`;
   if (value instanceof Set) return `[Set(size=${value.size})]`;
+  if (value instanceof ArrayBuffer) {
+    return `[ArrayBuffer(byteLength=${value.byteLength})]`;
+  }
+  if (
+    typeof SharedArrayBuffer !== "undefined" &&
+    value instanceof SharedArrayBuffer
+  ) {
+    return `[SharedArrayBuffer(byteLength=${value.byteLength})]`;
+  }
+  if (ArrayBuffer.isView(value)) {
+    const tag = value.constructor?.name || "TypedArray";
+    return `[${tag}(byteLength=${value.byteLength})]`;
+  }
 
   if (seen.has(value)) return "[Circular]";
   if (depth <= 0) return "[MaxDepthExceeded]";
@@ -102,12 +113,17 @@ function sanitizeValue(
     }
 
     const output: Record<string, unknown> = {};
-    for (const key of keys) {
+    const visibleKeys =
+      keys.length > MAX_OBJECT_KEYS ? keys.slice(0, MAX_OBJECT_KEYS) : keys;
+    for (const key of visibleKeys) {
       if (SENSITIVE_KEY_RE.test(key)) {
         output[key] = "[REDACTED]";
       } else {
         output[key] = sanitizeValue(record[key], depth - 1, seen, key);
       }
+    }
+    if (keys.length > MAX_OBJECT_KEYS) {
+      output.__truncatedKeys = keys.length - MAX_OBJECT_KEYS;
     }
     return output;
   } finally {

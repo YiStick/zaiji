@@ -66,6 +66,12 @@ describe("@zaiji/ui 多级导航、防抖复选与原子交互补强核验", () 
   });
 
   it("ChoiceMenu 键盘上下导航、Collapse/Accordion 多开、DraggableBox/DropZone 与 CopyText", async () => {
+    const origClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: vi.fn().mockResolvedValue(undefined) },
+      configurable: true,
+      writable: true,
+    });
     const onDrop = vi.fn();
     const onRemove = vi.fn();
     const onCopied = vi.fn();
@@ -121,6 +127,11 @@ describe("@zaiji/ui 多级导航、防抖复选与原子交互补强核验", () 
 
     fireEvent.click(screen.getByRole("button", { name: "复制内容" }));
     await waitFor(() => expect(onCopied).toHaveBeenCalledTimes(1));
+    Object.defineProperty(navigator, "clipboard", {
+      value: origClipboard,
+      configurable: true,
+      writable: true,
+    });
 
     const trigger = screen.getByRole("button", { name: "测试下拉" });
     fireEvent.keyDown(trigger, { key: "ArrowDown" });

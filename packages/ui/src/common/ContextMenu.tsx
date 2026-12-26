@@ -50,6 +50,8 @@ export function ContextMenu({
   ariaLabel = "上下文快捷菜单",
 }: ContextMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [activeIndex, setActiveIndex] = useState(0);
   const { mounted, state } = usePresence(open, 140);
   const actionable = items.filter(
@@ -58,24 +60,22 @@ export function ContextMenu({
   );
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open || typeof document === "undefined") return undefined;
     setActiveIndex(0);
     menuRef.current?.focus();
-
     const handleOutside = (e: MouseEvent): void => {
-      if (!menuRef.current?.contains(e.target as Node)) onClose();
+      if (!menuRef.current?.contains(e.target as Node)) onCloseRef.current();
     };
     const handleEsc = (e: KeyboardEvent | globalThis.KeyboardEvent): void => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current();
     };
-
     document.addEventListener("mousedown", handleOutside);
     document.addEventListener("keydown", handleEsc);
     return () => {
       document.removeEventListener("mousedown", handleOutside);
       document.removeEventListener("keydown", handleEsc);
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!mounted || typeof document === "undefined") return null;
 

@@ -52,6 +52,8 @@ export function isWorkerLogEnvelope(
     return false;
   const record = rec as Record<string, unknown>;
   return (
+    typeof record.timestamp === "string" &&
+    record.timestamp.length > 0 &&
     typeof record.level === "string" &&
     Object.hasOwn(LOG_LEVEL_WEIGHT, record.level as LogLevel) &&
     typeof record.category === "string" &&

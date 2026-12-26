@@ -36,6 +36,7 @@ export function SearchBar({
       onChange={(e) => onChange(e.target.value)}
       onKeyDown={(e) => {
         if (e.key === "Escape" && value) {
+          e.preventDefault();
           e.stopPropagation();
           onChange("");
         }

@@ -50,10 +50,11 @@ export function createStageWebGLRenderer(
 
 /** 只读查询真实渲染能力并按画质档位收敛材质质量；eco 档强制关闭透明覆盖采样。 */
 export function readStageMaterialQuality(
-  renderer: Pick<
-    WebGLRenderer,
-    "getContext" | "getContextAttributes" | "capabilities"
-  >,
+  renderer: {
+    readonly getContext: () => WebGLRenderingContext | WebGL2RenderingContext;
+    readonly getContextAttributes: () => WebGLContextAttributes | null;
+    readonly capabilities: { readonly getMaxAnisotropy: () => number };
+  },
   targetSamples?: number,
   tier: Stage3DQualityTier = DEFAULT_STAGE3D_QUALITY,
 ): StageMaterialQuality {

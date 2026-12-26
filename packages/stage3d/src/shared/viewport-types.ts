@@ -1,7 +1,7 @@
 /** @file 舞台视口与统一预览控制器的共享接口类型定义。 */
 import type { AnimationClip, PerspectiveCamera, Scene } from "three";
 import type { Stage3DQualityTier } from "../core/quality-profiles.ts";
-import type { StageLoopMode } from "../types.ts";
+import type { Stage3DLoadedPayload, StageLoopMode } from "../types.ts";
 
 /** 运行时视口动态参数快照。 */
 export interface ViewportDynamicState {
@@ -21,6 +21,8 @@ export interface StageWebGLRendererLike {
   toneMapping: number;
   shadowMap?: { enabled: boolean; type?: number };
   capabilities?: { getMaxAnisotropy: () => number };
+  getContext?: () => WebGLRenderingContext | WebGL2RenderingContext;
+  getContextAttributes?: () => WebGLContextAttributes | null;
   setClearColor: (color: number, alpha: number) => void;
   setPixelRatio: (value: number) => void;
   setSize: (width: number, height: number, updateStyle?: boolean) => void;
@@ -29,8 +31,10 @@ export interface StageWebGLRendererLike {
   forceContextLoss?: () => void;
 }
 
-/** 已挂载的 Three.js 舞台实例控制柄（支持运行期零重建热切 4 档画质）。 */
+/** 已挂载的 Three.js 舞台实例控制柄（支持单画布持久渲染器原地换模、缩放与 4 档热切）。 */
 export interface MountedViewportHandle {
+  readonly setPayload: (next: Stage3DLoadedPayload | null) => void;
+  readonly resize: (width: number, height: number) => void;
   readonly syncState: (next: ViewportDynamicState) => void;
   readonly setQuality: (next: Stage3DQualityTier) => void;
   readonly resetCamera: () => void;

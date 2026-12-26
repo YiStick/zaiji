@@ -58,15 +58,20 @@ export interface TourOverlayGeometry {
   readonly arrowOffsetPx: number;
 }
 
-/** 解析当前步骤对应的真实可见 DOM 元素。 */
+/** 解析当前步骤对应的真实可见 DOM 元素（非法 CSS 选择器安全返回 null）。 */
 export function resolveStepElement(
   target: TourStep["target"],
 ): HTMLElement | null {
   if (!target || typeof document === "undefined") return null;
-  const el =
-    typeof target === "function"
-      ? target()
-      : document.querySelector<HTMLElement>(target);
+  let el: HTMLElement | null = null;
+  try {
+    el =
+      typeof target === "function"
+        ? target()
+        : document.querySelector<HTMLElement>(target);
+  } catch {
+    return null;
+  }
   if (!el) return null;
   const rect = el.getBoundingClientRect();
   return rect.width === 0 && rect.height === 0 && el.offsetParent === null
