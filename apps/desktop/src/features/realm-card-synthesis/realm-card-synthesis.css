@@ -5,6 +5,12 @@
     padding: var(--panel-padding);
   }
 
+  .synthesis-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+  }
+
   .synthesis-inventory-overview,
   .synthesis-workspace-bar {
     display: flex;
@@ -61,8 +67,8 @@
   }
 
   .synthesis-tabs button {
-    min-height: var(--control-min-height);
-    padding-inline: var(--z-space-4);
+    min-height: 32px;
+    padding-inline: var(--z-space-3);
     border: 1px solid transparent;
     border-radius: var(--z-radius-ctrl);
     background: transparent;
@@ -82,7 +88,7 @@
   }
 
   .synthesis-workspace > [role='tabpanel'] {
-    padding-top: var(--z-space-4);
+    padding-top: var(--z-space-1);
   }
 
   .synthesis-view-empty {
@@ -141,11 +147,13 @@
     display: inline-flex;
     gap: var(--z-space-1);
     align-items: baseline;
-    padding: var(--z-space-1) var(--z-space-2);
-    border-radius: var(--z-radius-ctrl);
-    background: var(--z-bg-surface);
+    padding: 3px 10px;
+    border: 1px solid var(--z-border-subtle);
+    border-radius: var(--z-radius-pill);
+    background: var(--z-bg-recessed);
     color: var(--z-text-1);
-    font-size: var(--z-type-control);
+    font-size: var(--z-type-meta);
+    white-space: nowrap;
   }
 
   .synthesis-note,
