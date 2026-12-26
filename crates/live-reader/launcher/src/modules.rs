@@ -1,21 +1,15 @@
-// 只读枚举目标模块（按完整规范化路径与内核 FileId 核验桥接 DLL 防旧基址错配）并定位系统加载函数。
+// 基于已校验进程句柄的原版 UTF-16 模块枚举（规避 ToolHelp32 在非中文 ACP 系统将中文路径损毁为 '?'）与加载函数重定位。
 use crate::bridge::err;
 use crate::file_identity::{normalize_win_path, paths_refer_to_same_target};
 use std::{path::Path, ptr};
-use windows_sys::Win32::Foundation::{CloseHandle, HANDLE, INVALID_HANDLE_VALUE};
-use windows_sys::Win32::System::Diagnostics::ToolHelp::{
-    CreateToolhelp32Snapshot, Module32FirstW, Module32NextW, MODULEENTRY32W, TH32CS_SNAPMODULE,
-    TH32CS_SNAPMODULE32,
-};
+use windows_sys::Win32::Foundation::{HANDLE, HMODULE};
 use windows_sys::Win32::System::LibraryLoader::{
     GetModuleFileNameW, GetModuleHandleExW, GetModuleHandleW, GetProcAddress,
     GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
 };
-
-fn read_wide_cstr(buf: &[u16]) -> String {
-    let n = buf.iter().position(|c| *c == 0).unwrap_or(buf.len());
-    String::from_utf16_lossy(&buf[..n])
-}
+use windows_sys::Win32::System::ProcessStatus::{
+    K32EnumProcessModulesEx, K32GetModuleFileNameExW, LIST_MODULES_ALL,
+};
 
 /// 判定枚举到的模块项是否为目标桥接 DLL（兼容 `\??\`/`\\?\`/8.3 短路径与内核 FileId），同名异文件立即报错。
 pub(crate) fn classify_module_match(
@@ -39,80 +33,104 @@ pub(crate) fn classify_module_match(
     Ok(false)
 }
 
-// 获取目标进程模块快照句柄；对模块列表并发变更（ERROR_BAD_LENGTH=24）执行有界退避重试。
-// SAFETY: 仅调用只读系统快照 API，返回的有效句柄由调用方负责 CloseHandle。
-unsafe fn open_module_snapshot(pid: u32) -> Result<HANDLE, String> {
+// 直接从已打开进程句柄读取 PEB->Ldr 原生 UTF-16 模块列表，杜绝 TlHelp32 ANSI 代码页损毁与 MAX_PATH 截断。
+// SAFETY: `process` 为已具备 `PROCESS_QUERY_INFORMATION | PROCESS_VM_READ` 的有效进程句柄。
+unsafe fn enum_process_modules_utf16(process: HANDLE) -> Result<Vec<(usize, String)>, String> {
     let mut attempts = 0;
     loop {
-        let snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, pid);
-        if snapshot != INVALID_HANDLE_VALUE {
-            return Ok(snapshot);
+        let mut capacity = 256usize;
+        let retry_transient = loop {
+            let mut mods: Vec<HMODULE> = vec![ptr::null_mut(); capacity];
+            let cb = (capacity * std::mem::size_of::<HMODULE>()) as u32;
+            let mut needed = 0u32;
+            if K32EnumProcessModulesEx(
+                process,
+                mods.as_mut_ptr(),
+                cb,
+                &mut needed,
+                LIST_MODULES_ALL,
+            ) != 0
+            {
+                let count = (needed as usize) / std::mem::size_of::<HMODULE>();
+                if count > capacity {
+                    capacity = count + 64;
+                    if capacity > 16384 {
+                        return Err("目标进程模块数量异常超限".into());
+                    }
+                    continue;
+                }
+                mods.truncate(count);
+                let mut out = Vec::with_capacity(count);
+                let mut path_buf = vec![0u16; 32768];
+                for hmod in mods {
+                    if hmod.is_null() {
+                        continue;
+                    }
+                    let len = K32GetModuleFileNameExW(
+                        process,
+                        hmod,
+                        path_buf.as_mut_ptr(),
+                        path_buf.len() as u32,
+                    ) as usize;
+                    if len > 0 && len < path_buf.len() - 1 {
+                        out.push((hmod as usize, String::from_utf16_lossy(&path_buf[..len])));
+                    }
+                }
+                return Ok(out);
+            }
+            let error = std::io::Error::last_os_error();
+            // ERROR_PARTIAL_COPY (299) 或 ERROR_BAD_LENGTH (24) 可能在目标进程并发加载模块瞬间短暂出现。
+            if !matches!(error.raw_os_error(), Some(24 | 299)) || attempts >= 23 {
+                return Err(format!("枚举目标模块: {error}"));
+            }
+            break true;
+        };
+        if retry_transient {
+            attempts += 1;
+            std::thread::sleep(std::time::Duration::from_millis(50));
         }
-        let error = std::io::Error::last_os_error();
-        if error.raw_os_error() != Some(24) || attempts >= 23 {
-            return Err(format!("枚举目标模块: {error}"));
-        }
-        attempts += 1;
-        std::thread::sleep(std::time::Duration::from_millis(50));
     }
 }
 
-/// 按模块名查找系统模块（如 `kernel32.dll`）在目标进程中的基址。
-// SAFETY: 快照句柄在退出前必然关闭，`MODULEENTRY32W.dwSize` 按结构体字节长度初始化。
+/// 按模块名在已验证进程句柄中查找系统模块（如 `kernel32.dll`）基址。
+// SAFETY: 调用方保证 `process` 为有效进程句柄且具备模块查询权限。
 pub(crate) unsafe fn find_system_module_by_name(
-    pid: u32,
+    process: HANDLE,
     name: &str,
 ) -> Result<Option<usize>, String> {
-    let snap = open_module_snapshot(pid)?;
-    let mut e: MODULEENTRY32W = std::mem::zeroed();
-    e.dwSize = std::mem::size_of::<MODULEENTRY32W>() as u32;
-    let mut ok = Module32FirstW(snap, &mut e);
-    let mut found = None;
-    while ok != 0 {
-        if read_wide_cstr(&e.szModule).eq_ignore_ascii_case(name) {
-            found = Some(e.modBaseAddr as usize);
-            break;
+    for (base, full_path) in enum_process_modules_utf16(process)? {
+        let file_name = Path::new(&full_path)
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("");
+        if file_name.eq_ignore_ascii_case(name) {
+            return Ok(Some(base));
         }
-        ok = Module32NextW(snap, &mut e);
     }
-    CloseHandle(snap);
-    Ok(found)
+    Ok(None)
 }
 
-/// 按完整规范化路径与物理 FileId 查找已加载的桥接 DLL 基址；同名异文件立即报错拒绝偏移复用。
-// SAFETY: 快照句柄在退出前必然关闭，所有缓冲区均来自系统填充的固定大小数组。
+/// 按原生 UTF-16 完整路径与物理 FileId 查找已加载桥接 DLL 基址；同名异文件立即报错拒绝偏移复用。
+// SAFETY: 调用方保证 `process` 为已验证的目标进程句柄。
 pub(crate) unsafe fn find_agent_module_by_path(
-    pid: u32,
+    process: HANDLE,
     canonical_dll: &Path,
 ) -> Result<Option<usize>, String> {
-    let snap = open_module_snapshot(pid)?;
-    let mut e: MODULEENTRY32W = std::mem::zeroed();
-    e.dwSize = std::mem::size_of::<MODULEENTRY32W>() as u32;
-    let mut ok = Module32FirstW(snap, &mut e);
-    let mut outcome: Result<Option<usize>, String> = Ok(None);
-    while ok != 0 {
-        let mod_path = read_wide_cstr(&e.szExePath);
-        let mod_name = read_wide_cstr(&e.szModule);
-        match classify_module_match(&mod_name, &mod_path, canonical_dll) {
-            Ok(true) => {
-                outcome = Ok(Some(e.modBaseAddr as usize));
-                break;
-            }
-            Ok(false) => {}
-            Err(conflict) => {
-                outcome = Err(conflict);
-                break;
-            }
+    for (base, full_path) in enum_process_modules_utf16(process)? {
+        let mod_name = Path::new(&full_path)
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("");
+        if classify_module_match(mod_name, &full_path, canonical_dll)? {
+            return Ok(Some(base));
         }
-        ok = Module32NextW(snap, &mut e);
     }
-    CloseHandle(snap);
-    outcome
+    Ok(None)
 }
 
-// pid 为已经校验的目标进程；返回其系统加载入口，使用 checked 算术并拦截路径截断。
+// process 为已校验的目标进程句柄；返回其系统加载入口，使用 checked 算术并拦截路径截断。
 // SAFETY: 使用 UNCHANGED_REFCOUNT 查询本进程 kernel32 导出所属模块且不增减模块引用计数。
-pub(crate) unsafe fn loader_address(pid: u32) -> Result<usize, String> {
+pub(crate) unsafe fn loader_address(process: HANDLE) -> Result<usize, String> {
     let kernel = GetModuleHandleW("kernel32.dll\0".encode_utf16().collect::<Vec<_>>().as_ptr());
     if kernel.is_null() {
         return Err(err("查找 kernel32"));
@@ -139,7 +157,7 @@ pub(crate) unsafe fn loader_address(pid: u32) -> Result<usize, String> {
     let path = String::from_utf16_lossy(&buf[..len]);
     let owner_name = path.rsplit(['\\', '/']).next().ok_or("无效的模块名")?;
     let remote_owner =
-        find_system_module_by_name(pid, owner_name)?.ok_or("目标进程缺少系统模块")?;
+        find_system_module_by_name(process, owner_name)?.ok_or("目标进程缺少系统模块")?;
     let rva = loader
         .checked_sub(owner as usize)
         .ok_or("系统加载函数偏移计算下溢")?;

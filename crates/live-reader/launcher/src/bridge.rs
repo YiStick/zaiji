@@ -89,10 +89,10 @@ pub(crate) unsafe fn run(
 
     let result = (|| -> Result<(), String> {
         validate_open_handle(h, target)?;
-        let remote_base = if let Some(base) = find_agent_module_by_path(pid, &dll)? {
+        let remote_base = if let Some(base) = find_agent_module_by_path(h, &dll)? {
             base
         } else {
-            let remote_loader = loader_address(pid)?;
+            let remote_loader = loader_address(h)?;
             let path_w = wide(&dll);
             let bytes = path_w.len() * 2;
             let mem = VirtualAllocEx(
@@ -132,7 +132,7 @@ pub(crate) unsafe fn run(
             }
             CloseHandle(thread);
             VirtualFreeEx(h, mem, 0, MEM_RELEASE);
-            find_agent_module_by_path(pid, &dll)?.ok_or("桥接 DLL 未加载成功")?
+            find_agent_module_by_path(h, &dll)?.ok_or("桥接 DLL 未加载成功")?
         };
 
         let target_addr = remote_base

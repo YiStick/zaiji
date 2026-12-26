@@ -24,7 +24,8 @@ $taskTestLauncherSrc = (Resolve-Path -LiteralPath $TestLauncherPath).Path
 
 $taskDirectory = Join-Path ([IO.Path]::GetTempPath()) ('zaiji-bridge-smoke-' + [guid]::NewGuid().ToString())
 $taskComponents = Join-Path $taskDirectory '安装 组件'
-$taskRuntime = Join-Path $taskDirectory '运行 组件'
+# 同时包含中文与超出 CP936/CP1252 双代码页的 Unicode 字符（Ա），在本地中文系统也能立即揪出任何隐式 ANSI API 路径损毁。
+$taskRuntime = Join-Path $taskDirectory '运行 组件 Ա'
 $taskData = Join-Path $taskDirectory '用户 读取结果'
 [IO.Directory]::CreateDirectory($taskComponents) | Out-Null
 [IO.Directory]::CreateDirectory($taskRuntime) | Out-Null
