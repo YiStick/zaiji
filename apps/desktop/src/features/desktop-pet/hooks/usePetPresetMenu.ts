@@ -3,6 +3,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLaunchWorkload } from '../../../shared/hooks/useLaunchWorkload';
+import { getClientCategoryLogger } from '../../../shared/logging/client-logger';
 import {
   buildPetFrontMenuEntry,
   buildPetPresetMenuEntry,
@@ -184,10 +185,16 @@ export function usePetPresetFeedback(
       let unlisten: (() => void) | undefined;
       void listen<unknown>(PET_PRESET_FEEDBACK_EVENT, (event) => {
         handlePayload(event.payload);
-      }).then((stop) => {
-        if (cancelled) stop();
-        else unlisten = stop;
-      });
+      })
+        .then((stop) => {
+          if (cancelled) stop();
+          else unlisten = stop;
+        })
+        .catch((reason: unknown) => {
+          getClientCategoryLogger('ui').warn('注册桌宠多开反馈监听失败', {
+            context: { reason: String(reason) },
+          });
+        });
       return () => {
         cancelled = true;
         unlisten?.();

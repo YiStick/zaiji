@@ -19,9 +19,13 @@ import {
   saveAppUpdateConfig,
 } from '../services/update-bridge';
 
+/** 当前客户端版本号读取四态。 */
+export type AppVersionStatus = 'loading' | 'ready' | 'unavailable' | 'failed';
+
 /** 应用更新全局视图状态。 */
 export interface AppUpdateStoreState {
   readonly currentVersion: string | null;
+  readonly versionStatus: AppVersionStatus;
   readonly config: AppUpdateConfig;
   readonly checking: boolean;
   readonly updating: boolean;
@@ -38,6 +42,7 @@ let startupCheckExecuted = false;
 
 let state: AppUpdateStoreState = {
   currentVersion: null,
+  versionStatus: 'loading',
   config: defaultAppUpdateConfig(),
   checking: false,
   updating: false,
@@ -68,15 +73,23 @@ export function useAppUpdateStore(): AppUpdateStoreState {
   return useSyncExternalStore(subscribe, getAppUpdateSnapshot, getAppUpdateSnapshot);
 }
 
-/** 从原生设置同步配置与当前版本号（幂等，页面首次打开或启动时调用）。 */
+/** 从原生设置同步配置与当前版本号（幂等，诚实区分加载中、就绪、Web 预览未启用与读取失败四态）。 */
 export async function hydrateAppUpdateState(): Promise<void> {
   const config = readAppUpdateConfig();
+  if (!isDesktopUpdaterAvailable()) {
+    setState({ config, currentVersion: null, versionStatus: 'unavailable' });
+    return;
+  }
   setState({ config });
   try {
     const version = await fetchAppVersion();
-    if (version) setState({ currentVersion: version });
+    if (version && version.trim()) {
+      setState({ currentVersion: version.trim(), versionStatus: 'ready' });
+    } else {
+      setState({ versionStatus: 'failed' });
+    }
   } catch {
-    /* 版本读取失败保持未知，不伪造版本号。 */
+    setState({ versionStatus: 'failed' });
   }
 }
 
@@ -95,6 +108,7 @@ export async function checkForAppUpdate(
     const result = await invokeCheckAppUpdate(config.mirrorPrefix);
     setState({
       currentVersion: result.currentVersion,
+      versionStatus: isDesktopUpdaterAvailable() ? 'ready' : 'unavailable',
       checking: false,
       lastCheckedAt: new Date().toLocaleTimeString('zh-CN', { hour12: false }),
       checkResult: result,
@@ -147,7 +161,7 @@ export async function updateAppUpdaterConfig(next: AppUpdateConfig): Promise<boo
 
 /** 开始下载并应用更新（默认增量优先，支持显式强制完整覆盖安装包）。 */
 export async function startAppUpdateInstall(preferFull = false): Promise<boolean> {
-  if (state.updating) return false;
+  if (state.checking || state.updating) return false;
   setState({ updating: true, error: '', progress: null, applyResult: null });
   try {
     const applied = await invokeDownloadAndApplyUpdate(
@@ -165,9 +179,15 @@ export async function startAppUpdateInstall(preferFull = false): Promise<boolean
   }
 }
 
-/** 取消进行中的更新下载。 */
+/** 取消进行中的更新下载（捕获底层异常写入错误态，禁止未处理拒绝外泄）。 */
 export async function cancelAppUpdateInstall(): Promise<void> {
-  await invokeCancelAppUpdate();
+  try {
+    await invokeCancelAppUpdate();
+  } catch (reason) {
+    const message = reason instanceof Error ? reason.message : String(reason);
+    getClientCategoryLogger('ui').warn('取消应用更新失败', { context: { reason: message } });
+    setState({ error: message });
+  }
 }
 
 /** 增量更新落盘完成后一键重启新版客户端。 */
@@ -184,6 +204,7 @@ export function resetAppUpdateStoreForTest(): void {
   startupCheckExecuted = false;
   state = {
     currentVersion: null,
+    versionStatus: 'loading',
     config: defaultAppUpdateConfig(),
     checking: false,
     updating: false,

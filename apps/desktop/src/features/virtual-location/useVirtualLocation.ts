@@ -16,6 +16,23 @@ export interface WindowResult {
   readonly text: string;
 }
 
+function pruneExitedPidRecord<T>(
+  record: Record<number, T>,
+  alivePids: ReadonlySet<number>,
+): Record<number, T> {
+  let changed = false;
+  const next: Record<number, T> = {};
+  for (const [key, val] of Object.entries(record)) {
+    const pid = Number(key);
+    if (alivePids.has(pid)) {
+      next[pid] = val;
+    } else {
+      changed = true;
+    }
+  }
+  return changed ? next : record;
+}
+
 /** 提供页面需要的状态与动作。@returns 状态与操作函数。 */
 export function useVirtualLocation() {
   /** clients 为最近一次检测到的游戏窗口，selected 为勾选的进程编号。 */
@@ -29,6 +46,8 @@ export function useVirtualLocation() {
   /** busy 表示原生操作进行中，期间禁用所有操作，保证同一时刻只有一个。 */
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
+  const mountedRef = useRef(true);
+  const refreshSeqRef = useRef(0);
   const selectedRef = useRef<number[]>([]);
   selectedRef.current = selected;
   /** results、current、applied 都按进程编号记录：结果文案、游戏当前坐标文本、是否保留还原记录。 */
@@ -40,26 +59,40 @@ export function useVirtualLocation() {
   /** available 为是否运行在桌面客户端；浏览器联调时不假装可操作。 */
   const available = locationAvailable();
 
-  /** 重新检测窗口；失败时保留旧列表，已不存在的窗口自动取消勾选，并返回过滤后的有效选中列表。 */
+  /** 重新检测窗口；带单调序号防乱序覆盖，已退出的旧 PID 同步从勾选、生效徽章与结果映射中剔除。 */
   const refresh = useCallback(async (): Promise<number[]> => {
+    const seq = ++refreshSeqRef.current;
     try {
       const found = await detectLocationClients();
-      const filtered = selectedRef.current.filter((pid) => found.some((item) => item.pid === pid));
+      if (!mountedRef.current || seq !== refreshSeqRef.current) {
+        return selectedRef.current;
+      }
+      const alivePids = new Set(found.map((item) => item.pid));
+      const filtered = selectedRef.current.filter((pid) => alivePids.has(pid));
       setClients(found);
       setSelected(filtered);
       selectedRef.current = filtered;
+      setApplied((old) => pruneExitedPidRecord(old, alivePids));
+      setResults((old) => pruneExitedPidRecord(old, alivePids));
+      setCurrent((old) => pruneExitedPidRecord(old, alivePids));
       setError('');
       return filtered;
     } catch (reason) {
-      setError(String(reason));
+      if (mountedRef.current && seq === refreshSeqRef.current) {
+        setError(String(reason));
+      }
       return selectedRef.current;
     }
   }, []);
   useEffect(() => {
+    mountedRef.current = true;
     if (available) void refresh();
+    return () => {
+      mountedRef.current = false;
+    };
   }, [available, refresh]);
 
-  /** 对所有勾选窗口依次执行同一操作；单个窗口失败不影响其他窗口。 */
+  /** 对所有勾选窗口依次执行同一操作；单个窗口失败不影响其他窗口，卸载时立即中止后续队列。 */
   const runAll = async (
     action: LocationAction,
     latitude?: number,
@@ -73,10 +106,11 @@ export function useVirtualLocation() {
     setError('');
     try {
       for (const pid of targets) {
+        if (!mountedRef.current) break;
         try {
           const outcome = await requestLocation({ pid, action, lat: latitude, lng: longitude });
+          if (!mountedRef.current) break;
           const base = describeStatus(outcome.status);
-          // 脚本异常时附带游戏内给出的原因，便于定位。
           const message = outcome.error
             ? { ...base, text: `${base.text}（${outcome.error}）` }
             : base;
@@ -92,7 +126,6 @@ export function useVirtualLocation() {
                       ? `本地位置已更新，但未能通知游戏同步服务端（${outcome.sync_error}）。`
                       : '本地位置已更新，但未能通知游戏同步服务端。',
                   };
-          // 刷新状态成功时只更新坐标，不用“操作成功”覆盖窗口原有结果。
           if (action !== 'probe' || outcome.status !== 'ok') {
             setResults((old) => ({
               ...old,
@@ -108,12 +141,14 @@ export function useVirtualLocation() {
           const text = formatCurrent(outcome);
           if (text) setCurrent((old) => ({ ...old, [pid]: text }));
         } catch (reason) {
-          setResults((old) => ({ ...old, [pid]: { tone: 'bad', text: String(reason) } }));
+          if (mountedRef.current) {
+            setResults((old) => ({ ...old, [pid]: { tone: 'bad', text: String(reason) } }));
+          }
         }
       }
     } finally {
       busyRef.current = false;
-      setBusy(false);
+      if (mountedRef.current) setBusy(false);
     }
   };
 

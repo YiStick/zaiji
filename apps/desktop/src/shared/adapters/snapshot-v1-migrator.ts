@@ -1,6 +1,7 @@
 /** @file 1.0 历史快照与分域导出 JSON 安全迁移器（严守 unknown 校验与四态诚实数值）。 */
 import type { SyncScopeId } from '@zaiji/game-assets';
 import { EIGHT_SYNC_SCOPES } from '@zaiji/game-assets';
+import { validateSnapshotFields } from './snapshot-schema-validator';
 
 /** 标准化的 2.0 角色快照封装信封。 */
 export interface MigratedSnapshotEnvelope {
@@ -42,7 +43,7 @@ export function migrateSnapshotPayload(raw: unknown): MigratedSnapshotEnvelope {
       migratedFromVersion: 2,
       scopes: scopes.length > 0 ? scopes : EIGHT_SYNC_SCOPES.map((s) => s.id),
       exportedAt: typeof raw.exportedAt === 'string' ? raw.exportedAt : new Date().toISOString(),
-      snapshot: { ...raw.snapshot },
+      snapshot: validateSnapshotFields(raw.snapshot),
     };
   }
 
@@ -67,6 +68,6 @@ export function migrateSnapshotPayload(raw: unknown): MigratedSnapshotEnvelope {
     migratedFromVersion: 1,
     scopes: EIGHT_SYNC_SCOPES.map((s) => s.id),
     exportedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
-    snapshot: normalized,
+    snapshot: validateSnapshotFields(normalized),
   };
 }

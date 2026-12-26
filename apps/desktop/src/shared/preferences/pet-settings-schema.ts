@@ -1,4 +1,5 @@
 /** @file 校验桌宠右键菜单配置与按需模型下载源配置，阻止损坏内容进入持久化设置。 */
+import { validateHttpsMirrorPrefix } from './https-mirror-url';
 
 /** 允许出现在桌宠右键菜单中的稳定菜单项标识（7 项规范结构）。 */
 export const petMenuItemIds = [
@@ -91,13 +92,21 @@ export function validatePetDownloadSourcePayload(parsed: unknown): void {
   /** repo、tag、mirror 经去空白后按严格格式核验。 */
   const repo = parsed.repo.trim();
   const tag = parsed.releaseTag.trim();
-  const mirror = parsed.mirrorPrefix.trim();
-  if (repo.length > 0 && (repo.length > 120 || !githubRepoPattern.test(repo)))
+  const hasDot = (seg: string): boolean => seg === '.' || seg === '..';
+  if (
+    repo.length > 0 &&
+    (repo.length > 120 || !githubRepoPattern.test(repo) || repo.split('/').some(hasDot))
+  ) {
     throw new Error('桌宠下载源仓库格式无效，应为 owner/repo。');
-  if (tag.length > 0 && !releaseTagPattern.test(tag))
+  }
+  if (tag.length > 0 && (!releaseTagPattern.test(tag) || hasDot(tag))) {
     throw new Error('桌宠下载源 Release 标签格式无效。');
-  if (mirror.length > 0) {
-    if (mirror.length > 200 || !/^https:\/\/[^\s]+$/i.test(mirror))
-      throw new Error('桌宠下载源镜像前缀必须为有效的 HTTPS 地址。');
+  }
+  if (parsed.mirrorPrefix.length > 200) {
+    throw new Error('桌宠下载源镜像前缀长度超出上限。');
+  }
+  const mirrorError = validateHttpsMirrorPrefix(parsed.mirrorPrefix);
+  if (mirrorError) {
+    throw new Error(mirrorError);
   }
 }

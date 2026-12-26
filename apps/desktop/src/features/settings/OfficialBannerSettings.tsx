@@ -33,13 +33,22 @@ export function OfficialBannerSettings() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    let active = true;
     void fetchBannerManifest()
-      .then(setManifest)
-      .catch(() => {});
+      .then((loaded) => {
+        if (active) setManifest(loaded);
+      })
+      .catch((reason: unknown) => {
+        if (active) setStatusMsg(`读取本地绘卷列表失败：${String(reason)}`);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   /** 手动触发官网首屏绘卷检查与去重同步。 */
   async function handleForceSync(): Promise<void> {
+    if (busy) return;
     if (!hasTauriBannerBridge()) {
       setStatusMsg('桌面端运行环境下可在线同步每周三官网首屏绘卷。');
       return;
@@ -57,11 +66,34 @@ export function OfficialBannerSettings() {
 
   /** 切换当前使用的背景绘卷版本。@param bannerId 目标绘卷编号。 */
   async function handleSelectBanner(bannerId: string): Promise<void> {
+    if (busy) return;
     if (!hasTauriBannerBridge()) {
       setManifest((prev) => ({ ...prev, activeId: bannerId }));
       return;
     }
-    setManifest(await mutateBannerManifest('set_active_official_banner', bannerId));
+    setBusy(true);
+    try {
+      setManifest(await mutateBannerManifest('set_active_official_banner', bannerId));
+      setStatusMsg('');
+    } catch (reason) {
+      setStatusMsg(`切换背景绘卷失败：${String(reason)}`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** 清理指定的非当前缓存绘卷。@param bannerId 目标绘卷编号。 */
+  async function handleRemoveBanner(bannerId: string): Promise<void> {
+    if (busy) return;
+    setBusy(true);
+    try {
+      setManifest(await mutateBannerManifest('remove_cached_banner', bannerId));
+      setStatusMsg('已清理缓存绘卷版本。');
+    } catch (reason) {
+      setStatusMsg(`清理缓存绘卷失败：${String(reason)}`);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -80,7 +112,13 @@ export function OfficialBannerSettings() {
           onChange={(bannerMode) => updateAppearanceState({ bannerMode })}
           options={BANNER_MODE_OPTIONS}
         />
-        <Button size="sm" variant="secondary" loading={busy} onClick={() => void handleForceSync()}>
+        <Button
+          size="sm"
+          variant="secondary"
+          loading={busy}
+          disabled={busy}
+          onClick={() => void handleForceSync()}
+        >
           立即检查官网绘卷
         </Button>
       </div>
@@ -103,6 +141,7 @@ export function OfficialBannerSettings() {
                   <Button
                     size="sm"
                     variant="ghost"
+                    disabled={busy}
                     onClick={() => void handleSelectBanner(item.id)}
                   >
                     选用
@@ -112,9 +151,8 @@ export function OfficialBannerSettings() {
                   <Button
                     size="sm"
                     variant="danger"
-                    onClick={() =>
-                      void mutateBannerManifest('remove_cached_banner', item.id).then(setManifest)
-                    }
+                    disabled={busy}
+                    onClick={() => void handleRemoveBanner(item.id)}
                   >
                     清理
                   </Button>

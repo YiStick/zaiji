@@ -29,6 +29,9 @@ interface PendingImportFile {
   readonly summary: ImportedSnapshotSummary;
 }
 
+/** 单次允许解析的快照 JSON 文件体积上限（32 MiB），阻断超大畸形文件耗尽前端内存。 */
+export const MAX_SNAPSHOT_IMPORT_BYTES = 32 * 1024 * 1024;
+
 /** 8 域编号到中文标签的快速索引。 */
 const SCOPE_LABEL_MAP: Readonly<Record<SyncScopeId, string>> = Object.fromEntries(
   EIGHT_SYNC_SCOPES.map((item) => [item.id, item.label]),
@@ -52,6 +55,10 @@ export function SnapshotImportPane({ onImportSnapshot }: SnapshotImportPaneProps
     setError('');
     setFeedback('');
     setPending(null);
+    if (file.size > MAX_SNAPSHOT_IMPORT_BYTES) {
+      setError('快照文件体积超出 32 MB 安全上限，已拒绝解析。');
+      return;
+    }
     setParsing(true);
     try {
       const content = await file.text();

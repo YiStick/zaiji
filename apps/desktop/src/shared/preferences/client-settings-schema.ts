@@ -121,12 +121,28 @@ export function parseClientSettings(value: unknown): ClientSettings {
     Array.isArray(value.values)
   )
     throw new Error('本机设置文件格式或版本无效。');
-  /** values 仅接收已验证的白名单条目。 */
+  /** values 仅接收已验证的白名单条目；存量旧配置若仅镜像前缀不满足新安全基线则自动回退直连而不报废整份设置文件。 */
   const values: Record<string, string> = {};
   for (const [key, entry] of Object.entries(value.values)) {
     if (typeof entry !== 'string') throw new Error('本机设置内容无效。');
-    validateClientSetting(key, entry);
-    values[key] = entry;
+    try {
+      validateClientSetting(key, entry);
+      values[key] = entry;
+    } catch (error) {
+      if (key === 'zaiji-app-updater-v1' || key === 'zaiji-pet-download-source-v1') {
+        const parsed: unknown = JSON.parse(entry);
+        if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
+          const healed = JSON.stringify({
+            ...(parsed as Record<string, unknown>),
+            mirrorPrefix: '',
+          });
+          validateClientSetting(key, healed);
+          values[key] = healed;
+          continue;
+        }
+      }
+      throw error;
+    }
   }
   return { version: 1, values };
 }

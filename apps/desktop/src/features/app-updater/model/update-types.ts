@@ -1,4 +1,5 @@
 /** @file 应用增量更新前端数据模型、偏好序列化、镜像校验与体积节省格式化。 */
+import { validateHttpsMirrorPrefix } from '../../../shared/preferences/https-mirror-url';
 
 /** 持久化在独立设置文件中的更新偏好键名。 */
 export const APP_UPDATER_CONFIG_KEY = 'zaiji-app-updater-v1';
@@ -59,26 +60,12 @@ export function normalizeAppUpdateConfig(input: Partial<AppUpdateConfig>): AppUp
   };
 }
 
-function hasControlChar(value: string): boolean {
-  for (let i = 0; i < value.length; i++) {
-    const code = value.charCodeAt(i);
-    if (code <= 0x1f || code === 0x7f) return true;
-  }
-  return false;
-}
-
 /** 校验镜像加速前缀，合法返回 `null`，非法返回可读中文提示。 */
 export function validateUpdateMirrorPrefix(raw: string): string | null {
-  const trimmed = raw.trim();
-  if (!trimmed) return null;
-  if (trimmed.length > 200) return '镜像加速前缀长度不能超过 200 个字符。';
-  if (!/^https:\/\/[^\s]+$/i.test(trimmed) || hasControlChar(trimmed)) {
-    return '镜像加速前缀必须以 https:// 开头且不能包含空白字符。';
-  }
-  return null;
+  return validateHttpsMirrorPrefix(raw);
 }
 
-/** 解析已保存的更新偏好 JSON，缺失或损坏时安全回退默认值。 */
+/** 解析已保存的更新偏好 JSON，缺失或损坏时回退默认值；仅旧镜像前缀不合规时保留开关并回退直连。 */
 export function parseAppUpdateConfig(raw: string | null | undefined): AppUpdateConfig {
   if (!raw) return defaultAppUpdateConfig();
   try {
@@ -88,7 +75,7 @@ export function parseAppUpdateConfig(raw: string | null | undefined): AppUpdateC
     }
     const clean = normalizeAppUpdateConfig(parsed as Partial<AppUpdateConfig>);
     if (validateUpdateMirrorPrefix(clean.mirrorPrefix) !== null) {
-      return defaultAppUpdateConfig();
+      return { ...clean, mirrorPrefix: '' };
     }
     return clean;
   } catch {

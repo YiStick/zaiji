@@ -58,9 +58,10 @@ export function usePetStorageDir(
     };
   }, [onError]);
 
-  /** 统一执行目录变更或恢复默认，并在成功后刷新已安装模型清单。@param targetDir 目标目录或 null。@returns 无返回值。 */
+  /** 统一执行目录变更或恢复默认，并在成功后刷新已安装模型清单。@param targetDir 目标目录或 null。@param alreadyLocked 是否已由外层弹窗预先持有互斥锁。 */
   const applyStorageDir = useCallback(
-    async (targetDir: string | null): Promise<void> => {
+    async (targetDir: string | null, alreadyLocked = false): Promise<void> => {
+      if (!alreadyLocked && migratingRef.current) return;
       const isReset = targetDir === null;
       migratingRef.current = true;
       setMigratingDir(true);
@@ -91,21 +92,26 @@ export function usePetStorageDir(
 
   const pickAndChangeStorageDir = useCallback(async (): Promise<void> => {
     if (migratingRef.current) return;
+    migratingRef.current = true;
     onError('');
     let picked: string | null;
     try {
       picked = await choosePetModelStorageDir();
     } catch (reason) {
+      migratingRef.current = false;
       if (mounted.current) onError(`选择存储目录失败：${String(reason)}`);
       return;
     }
-    if (!picked || !mounted.current) return;
-    await applyStorageDir(picked);
+    if (!picked || !mounted.current) {
+      migratingRef.current = false;
+      return;
+    }
+    await applyStorageDir(picked, true);
   }, [applyStorageDir, onError]);
 
   const resetStorageDir = useCallback(async (): Promise<void> => {
     if (migratingRef.current) return;
-    await applyStorageDir(null);
+    await applyStorageDir(null, false);
   }, [applyStorageDir]);
 
   const dismissMigrationNotice = useCallback((): void => {

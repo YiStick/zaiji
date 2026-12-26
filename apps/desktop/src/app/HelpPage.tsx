@@ -32,19 +32,43 @@ const SAFETY_ITEMS = [
 /** 渲染帮助与指南中心页面。 */
 export function HelpPage({ onOpenSection }: HelpPageProps) {
   const [diagNotice, setDiagNotice] = useState('');
+  const [diagError, setDiagError] = useState(false);
+  const [diagBusy, setDiagBusy] = useState(false);
 
   function replayShellTour(): void {
     dispatchClientIntent({ type: 'start-roaming-tour', tourId: 'shell' });
   }
 
   async function handleOpenLogs(): Promise<void> {
-    const dir = await openClientLogsDirectory();
-    setDiagNotice(dir ? `已打开日志目录：${dir}` : '当前为预览环境，桌面端运行后可直达日志目录。');
+    if (diagBusy) return;
+    setDiagBusy(true);
+    setDiagError(false);
+    try {
+      const dir = await openClientLogsDirectory();
+      setDiagNotice(
+        dir ? `已打开日志目录：${dir}` : '当前为预览环境，桌面端运行后可直达日志目录。',
+      );
+    } catch (reason) {
+      setDiagError(true);
+      setDiagNotice(`打开日志目录失败：${String(reason)}`);
+    } finally {
+      setDiagBusy(false);
+    }
   }
 
   async function handleExportDiag(): Promise<void> {
-    const saved = await exportClientDiagnosticBundle();
-    setDiagNotice(saved ? `已导出脱敏诊断包：${saved}` : '当前未选择保存路径或处于非桌面环境。');
+    if (diagBusy) return;
+    setDiagBusy(true);
+    setDiagError(false);
+    try {
+      const saved = await exportClientDiagnosticBundle();
+      setDiagNotice(saved ? `已导出脱敏诊断包：${saved}` : '当前未选择保存路径或处于非桌面环境。');
+    } catch (reason) {
+      setDiagError(true);
+      setDiagNotice(`导出诊断包失败：${String(reason)}`);
+    } finally {
+      setDiagBusy(false);
+    }
   }
 
   return (
@@ -90,17 +114,29 @@ export function HelpPage({ onOpenSection }: HelpPageProps) {
               遇到读取或界面异常时，可一键导出脱敏 `.zip` 诊断包（含最近操作轨迹与错误堆栈）：
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              <Button size="sm" variant="secondary" onClick={() => void handleOpenLogs()}>
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={diagBusy}
+                onClick={() => void handleOpenLogs()}
+              >
                 打开日志文件夹
               </Button>
-              <Button size="sm" variant="secondary" onClick={() => void handleExportDiag()}>
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={diagBusy}
+                onClick={() => void handleExportDiag()}
+              >
                 导出脱敏诊断包 (.zip)
               </Button>
               <Button size="sm" variant="ghost" onClick={() => onOpenSection('settings')}>
                 前往设置中心
               </Button>
             </div>
-            {diagNotice && <NoticeBanner tone="info">{diagNotice}</NoticeBanner>}
+            {diagNotice && (
+              <NoticeBanner tone={diagError ? 'danger' : 'info'}>{diagNotice}</NoticeBanner>
+            )}
           </Card>
         </ResponsiveGrid>
 

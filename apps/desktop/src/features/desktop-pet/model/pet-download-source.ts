@@ -1,4 +1,5 @@
 /** @file 桌宠按需模型下载源配置与 GitHub Release / 加速镜像地址拼装纯函数。 */
+import { validateHttpsMirrorPrefix } from '../../../shared/preferences/https-mirror-url';
 
 /** 桌宠模型下载源配置，支持自定义 GitHub 仓库、Release 标签与可选国内加速前缀。 */
 export interface PetDownloadSourceConfig {
@@ -73,13 +74,13 @@ export function validatePetDownloadSourceInput(config: PetDownloadSourceConfig):
   }
   if (!tagPattern.test(clean.releaseTag) || hasDotSegment(clean.releaseTag))
     return 'Release 标签仅支持字母、数字、点、下划线和连字符。';
-  if (clean.mirrorPrefix.length > 0 && !/^https:\/\/[^\s]+$/i.test(clean.mirrorPrefix))
-    return '镜像加速前缀必须以 https:// 开头且不能包含空格。';
+  const mirrorError = validateHttpsMirrorPrefix(clean.mirrorPrefix);
+  if (mirrorError) return mirrorError;
   return null;
 }
 
 /**
- * 解析持久化 JSON 字符串为下载源配置，缺失或损坏时回退默认值。
+ * 解析持久化 JSON 字符串为下载源配置，缺失或损坏时回退默认值；仅旧镜像前缀不合规时自动回退直连。
  * @param raw 原始 JSON 字符串。
  * @returns 可用的下载源配置。
  */
@@ -91,8 +92,10 @@ export function parsePetDownloadSource(raw: string | null | undefined): PetDownl
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed))
       return defaultPetDownloadSource();
     const clean = normalizePetDownloadSource(parsed as Partial<PetDownloadSourceConfig>);
-    if (validatePetDownloadSourceInput(clean) !== null) return defaultPetDownloadSource();
-    return clean;
+    if (validatePetDownloadSourceInput(clean) === null) return clean;
+    const withoutMirror = { ...clean, mirrorPrefix: '' };
+    if (validatePetDownloadSourceInput(withoutMirror) === null) return withoutMirror;
+    return defaultPetDownloadSource();
   } catch {
     return defaultPetDownloadSource();
   }

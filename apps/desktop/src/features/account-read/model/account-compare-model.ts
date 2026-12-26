@@ -42,20 +42,30 @@ export function buildAccountCompareModel(snapshots: Record<string, AccountSnapsh
     },
     {
       label: '满级御魂 (+15)',
-      resolve: (snap) =>
-        Array.isArray(snap.souls)
-          ? {
-              state: 'ready',
-              value: snap.souls.filter((s) => s.strongLevel === 15).length,
-            }
-          : toHonestCell(null, snap.errors?.souls),
+      resolve: (snap) => {
+        if (snap.errors?.souls) return { state: 'failed' };
+        if (!Array.isArray(snap.souls)) return { state: 'unread' };
+        if (
+          snap.souls.length > 0 &&
+          !snap.souls.some(
+            (s) => typeof s.strongLevel === 'number' && Number.isFinite(s.strongLevel),
+          )
+        ) {
+          return { state: 'unread' };
+        }
+        return {
+          state: 'ready',
+          value: snap.souls.filter((s) => s.strongLevel === 15).length,
+        };
+      },
     },
     {
       label: '已收录式神种类',
-      resolve: (snap) =>
-        Array.isArray(snap.collected_hero_ids)
-          ? { state: 'ready', value: snap.collected_hero_ids.length }
-          : toHonestCell(null, snap.errors?.heroes),
+      resolve: (snap) => {
+        if (snap.errors?.collected_hero_ids) return { state: 'failed' };
+        if (!Array.isArray(snap.collected_hero_ids)) return { state: 'unread' };
+        return { state: 'ready', value: snap.collected_hero_ids.length };
+      },
     },
   ];
 

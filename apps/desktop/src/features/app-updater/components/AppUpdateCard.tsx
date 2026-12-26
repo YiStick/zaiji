@@ -71,7 +71,14 @@ export function AppUpdateCard() {
         <div style={ROW}>
           <strong>版本检查与增量更新</strong>
           <Badge tone="neutral">
-            当前版本：{store.currentVersion ? `v${store.currentVersion}` : '读取中'}
+            当前版本：
+            {store.versionStatus === 'ready' && store.currentVersion
+              ? `v${store.currentVersion}`
+              : store.versionStatus === 'unavailable'
+                ? 'Web 预览未启用'
+                : store.versionStatus === 'failed'
+                  ? '读取失败'
+                  : '读取中'}
           </Badge>
           {renderStatusBadge(store.checking, check)}
         </div>

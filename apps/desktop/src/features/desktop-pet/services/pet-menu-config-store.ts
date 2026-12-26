@@ -1,6 +1,7 @@
 /** @file 桌宠右键菜单外部订阅仓库，支持主窗口与桌宠独立窗口跨窗口实时同步。 */
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
+import { getClientCategoryLogger } from '../../../shared/logging/client-logger';
 import {
   persistClientSetting,
   readClientSetting,
@@ -23,8 +24,9 @@ const listeners = new Set<() => void>();
 let snapshot: PetMenuConfig = parsePetMenuConfig(readClientSetting(PET_MENU_CONFIG_KEY));
 let serializedSnapshot = serializePetMenuConfig(snapshot);
 
-/** 跨窗口监听引用计数与清理函数。 */
+/** 跨窗口监听引用计数、单调写操作序号与清理函数。 */
 let activeWatchers = 0;
+let mutationSeq = 0;
 let stopCrossWindow: (() => void) | undefined;
 
 /** 通知所有 React 订阅方重新读取快照。@returns 无返回值。 */
@@ -48,37 +50,42 @@ function applyRawConfig(raw: string | null | undefined): void {
  * @returns 同步后的最新菜单配置。
  */
 export async function refreshPetMenuConfig(): Promise<PetMenuConfig> {
+  const seqAtStart = mutationSeq;
   if (isPetDesktop()) {
     try {
       const restored = parseClientSettings(await invoke<unknown>('get_client_settings'));
+      if (mutationSeq !== seqAtStart) return snapshot;
       applyRawConfig(restored.values[PET_MENU_CONFIG_KEY] ?? null);
       return snapshot;
     } catch {
       /* 独立窗口在测试环境未模拟 get_client_settings 时回退至本地读取。 */
     }
   }
+  if (mutationSeq !== seqAtStart) return snapshot;
   applyRawConfig(readClientSetting(PET_MENU_CONFIG_KEY));
   return snapshot;
 }
 
 /**
  * 保存最新菜单配置至持久化设置并广播跨窗口更新事件。
- * 桌面端等待 `persistClientSetting` 落盘完成后再通知桌宠窗口，杜绝读写竞态。
+ * 携带单调 `mutationSeq` 防止先发后至的旧保存或并发刷新回包覆盖最新配置。
  * @param next 新的菜单配置。
  * @returns 落盘与广播完成任务。
  */
 export async function savePetMenuConfig(next: PetMenuConfig): Promise<PetMenuConfig> {
-  /** normalized 再次经解析规范化，确保不丢失隐藏或新增条目。 */
+  const seq = ++mutationSeq;
   const raw = serializePetMenuConfig(next);
   const normalized = parsePetMenuConfig(raw);
   const finalRaw = serializePetMenuConfig(normalized);
   await persistClientSetting(PET_MENU_CONFIG_KEY, finalRaw);
-  snapshot = normalized;
-  serializedSnapshot = finalRaw;
-  emitChange();
+  if (seq === mutationSeq) {
+    snapshot = normalized;
+    serializedSnapshot = finalRaw;
+    emitChange();
+  }
   if (isPetDesktop()) {
     await invoke<void>('notify_pet_menu_config_changed');
-  } else {
+  } else if (seq === mutationSeq) {
     window.dispatchEvent(new Event(PET_MENU_CONFIG_EVENT));
   }
   return snapshot;
@@ -100,10 +107,16 @@ function ensureCrossWindowSync(): void {
     let unlisten: (() => void) | undefined;
     void listen<unknown>(PET_MENU_CONFIG_EVENT, () => {
       void refreshPetMenuConfig();
-    }).then((stop) => {
-      if (cancelled) stop();
-      else unlisten = stop;
-    });
+    })
+      .then((stop) => {
+        if (cancelled) stop();
+        else unlisten = stop;
+      })
+      .catch((reason: unknown) => {
+        getClientCategoryLogger('ui').warn('注册桌宠右键菜单跨窗同步监听失败', {
+          context: { reason: String(reason) },
+        });
+      });
     stopCrossWindow = () => {
       cancelled = true;
       unlisten?.();
@@ -149,6 +162,7 @@ export function getPetMenuConfigSnapshot(): PetMenuConfig {
  * @returns 无返回值。
  */
 export function resetPetMenuStoreForTest(): void {
+  mutationSeq = 0;
   snapshot = parsePetMenuConfig(readClientSetting(PET_MENU_CONFIG_KEY));
   serializedSnapshot = serializePetMenuConfig(snapshot);
 }

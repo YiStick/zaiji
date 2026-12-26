@@ -27,22 +27,35 @@ export function fitPetCamera(
   camera.updateProjectionMatrix();
 }
 
+/** 台词头部锚点控制器：包含每帧坐标更新与卸载期 ResizeObserver 断开句柄。 */
+export interface PetSpeechAnchorHandle {
+  /** 随头部世界坐标同步气泡位置 CSS 变量。 */
+  readonly update: () => void;
+  /** 断开画布与根节点尺寸观察器并释放闭包引用。 */
+  readonly dispose: () => void;
+}
+
+const NOOP_SPEECH_ANCHOR: PetSpeechAnchorHandle = {
+  update: () => {},
+  dispose: () => {},
+};
+
 /**
  * 创建台词头部锚点，缓存尺寸并按 0.5px 量化写入 CSS 变量，避免每帧强制重排与重复样式重算。
  * @param canvas 角色画布。
  * @param model 已加载的原版骨骼模型。
  * @param camera 完成绘制的场景相机。
- * @returns 每帧位置更新方法；没有对应界面或骨骼时不执行。
+ * @returns 包含每帧更新方法与观察器清理句柄的对象。
  */
 export function createPetSpeechAnchor(
   canvas: HTMLCanvasElement,
   model: Object3D,
   camera: OrthographicCamera,
-): () => void {
+): PetSpeechAnchorHandle {
   const root = canvas.closest<HTMLElement>('.desktop-pet');
   const head = model.getObjectByName('bip01_head');
   const point = new Vector3();
-  if (!root || !head) return () => {};
+  if (!root || !head) return NOOP_SPEECH_ANCHOR;
   const character = canvas.parentElement;
 
   /** 缓存容器和画布尺寸；尺寸变化时经 ResizeObserver 刷新，避免每帧回读布局。 */
@@ -64,8 +77,9 @@ export function createPetSpeechAnchor(
       rootH: root.clientHeight,
     };
   };
+  let observer: ResizeObserver | undefined;
   if (typeof ResizeObserver !== 'undefined') {
-    const observer = new ResizeObserver(syncMetrics);
+    observer = new ResizeObserver(syncMetrics);
     observer.observe(canvas);
     observer.observe(root);
   }
@@ -73,25 +87,30 @@ export function createPetSpeechAnchor(
   let lastX = '';
   let lastY = '';
 
-  /** 随头部更新气泡底边；量化值未变化时跳过 CSS 变量写入。@returns 无返回值。 */
-  return () => {
-    if (metrics.canvasW === 0 || metrics.rootW === 0) syncMetrics();
-    head.getWorldPosition(point);
-    point.y += 3;
-    point.project(camera);
-    const x = ((point.x + 1) * metrics.canvasW) / 2 + metrics.offsetL;
-    const y = ((1 - point.y) * metrics.canvasH) / 2 + metrics.offsetT - 24;
-    const clampedX = Math.max(148, Math.min(x, metrics.rootW - 148));
-    const clampedY = Math.max(70, Math.min(y, metrics.rootH - 50));
-    const nextX = `${(Math.round(clampedX * 2) / 2).toFixed(1)}px`;
-    const nextY = `${(Math.round(clampedY * 2) / 2).toFixed(1)}px`;
-    if (nextX !== lastX) {
-      lastX = nextX;
-      root.style.setProperty('--pet-speech-x', nextX);
-    }
-    if (nextY !== lastY) {
-      lastY = nextY;
-      root.style.setProperty('--pet-speech-y', nextY);
-    }
+  return {
+    update: () => {
+      if (metrics.canvasW === 0 || metrics.rootW === 0) syncMetrics();
+      head.getWorldPosition(point);
+      point.y += 3;
+      point.project(camera);
+      const x = ((point.x + 1) * metrics.canvasW) / 2 + metrics.offsetL;
+      const y = ((1 - point.y) * metrics.canvasH) / 2 + metrics.offsetT - 24;
+      const clampedX = Math.max(148, Math.min(x, metrics.rootW - 148));
+      const clampedY = Math.max(70, Math.min(y, metrics.rootH - 50));
+      const nextX = `${(Math.round(clampedX * 2) / 2).toFixed(1)}px`;
+      const nextY = `${(Math.round(clampedY * 2) / 2).toFixed(1)}px`;
+      if (nextX !== lastX) {
+        lastX = nextX;
+        root.style.setProperty('--pet-speech-x', nextX);
+      }
+      if (nextY !== lastY) {
+        lastY = nextY;
+        root.style.setProperty('--pet-speech-y', nextY);
+      }
+    },
+    dispose: () => {
+      observer?.disconnect();
+      observer = undefined;
+    },
   };
 }
