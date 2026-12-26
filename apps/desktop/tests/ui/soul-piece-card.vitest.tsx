@@ -58,7 +58,7 @@ it('整理卡片与预设均展示同一件首领的固定属性与图标', () =
     soulCardSnapshot(),
     defaultRulePresetsStore().presets[0],
   ).rows.find((item) => item.soul.singleAttr === 4)!;
-  render(
+  const { container } = render(
     <>
       <DiscardSoulCard
         row={row}
@@ -70,10 +70,10 @@ it('整理卡片与预设均展示同一件首领的固定属性与图标', () =
       <PresetEquipmentPiece soul={row.soul} position={2} />
     </>,
   );
-  const attrsPanel = screen.getByRole('region', { name: '御魂属性明细' });
-  const innateRow = within(attrsPanel).getByLabelText('首领固有属性');
-  expect(within(innateRow).getByText('固有')).toBeTruthy();
-  expect(within(innateRow).getByText('暴击')).toBeTruthy();
-  expect(within(innateRow).getByText('+8%')).toBeTruthy();
+  const cardHead = container.querySelector<HTMLElement>('header.discard-card-head')!;
+  const innatePill = within(cardHead).getByLabelText('首领固有属性');
+  expect(within(innatePill).getByText('固有')).toBeTruthy();
+  expect(within(innatePill).getByText('暴击')).toBeTruthy();
+  expect(within(innatePill).getByText('+8%')).toBeTruthy();
   expect(screen.getAllByAltText('土蜘蛛头像')).toHaveLength(2);
 });
