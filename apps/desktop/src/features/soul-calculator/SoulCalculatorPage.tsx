@@ -107,7 +107,6 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
     <PageFrame
       page={pageDefinitions['soul-calculator']}
       skeleton="studio"
-      headerVariant="compact"
       className="game-assets-content soul-calculator-page sc-root"
     >
       {account.historyView && (

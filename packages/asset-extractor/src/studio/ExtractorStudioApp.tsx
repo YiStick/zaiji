@@ -46,7 +46,13 @@ export function ExtractorStudioApp({
     <PageContainer skeleton="studio">
       <PageHeader
         title="崽记离线资产认领工作台"
-        subtitle="只读扫描本机 .idx/.npk 差集 · 人工核对游戏编号原子落盘 · 0 字节打入安装包"
+        help={{
+          label: "查看资产认领工作台说明",
+          title: "离线资产认领说明",
+          lines: [
+            "只读扫描本机 .idx/.npk 差集 · 人工核对游戏编号原子落盘 · 0 字节打入安装包",
+          ],
+        }}
         meta={<Badge tone="brand">@zaiji/asset-extractor</Badge>}
       />
 

@@ -59,7 +59,6 @@ export function ShikigamiRecommendationsPage({
       page={pageDefinitions['shikigami-recommendations']}
       className="shikigami-recommendations-page"
       skeleton="catalog"
-      headerVariant="integrated"
     >
       <ShikigamiOverviewPanel overview={overview} />
 

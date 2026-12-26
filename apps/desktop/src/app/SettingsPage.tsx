@@ -25,7 +25,7 @@ interface SettingsPageProps {
 /** 展示 5 分区设置中心（启动与常规 / 主题设置 / 布局设置 / 字体设置 / 数据与存储）。 */
 export function SettingsPage({ theme, onTheme, archive, busy }: SettingsPageProps) {
   return (
-    <PageFrame page={pageDefinitions.settings} skeleton="utility" headerVariant="integrated">
+    <PageFrame page={pageDefinitions.settings} skeleton="utility">
       <StartupPageSettings />
       <ThemeSettingsCard theme={theme} selectTheme={onTheme} />
       <LayoutSettingsCard />

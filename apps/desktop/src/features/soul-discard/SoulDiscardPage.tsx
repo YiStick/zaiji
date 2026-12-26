@@ -1,6 +1,6 @@
 /** @file 御魂整理主页面（2.0 catalog 紧凑骨架）：页头与三页签同行合一，释放首屏卡片空间。 */
 import { useState } from 'react';
-import { EmptyState, FilterChip, HelpTooltip, NoticeBanner } from '@zaiji/ui';
+import { EmptyState, FilterChip, NoticeBanner } from '@zaiji/ui';
 import { PageFrame } from '../../shared/components/PageFrame';
 import { pageDefinitions } from '../../shared/page-definitions';
 import type { AccountReadState } from '../account-read/overview';
@@ -47,23 +47,14 @@ export function SoulDiscardPage({
     setTab('rules');
   }
 
-  const basePage = pageDefinitions['soul-discard'];
-  const compactPage = { ...basePage, description: '' };
-
   return (
     <PageFrame
-      page={compactPage}
+      page={pageDefinitions['soul-discard']}
       skeleton="catalog"
-      headerVariant="compact"
       className="soul-discard-page"
-      meta={
-        <HelpTooltip
-          label="查看御魂整理功能说明"
-          title="御魂整理说明"
-          placement="bottom"
-          lines={SOUL_DISCARD_HELP_LINES}
-        />
-      }
+      helpLabel="查看御魂整理功能说明"
+      helpTitle="御魂整理说明"
+      helpLines={SOUL_DISCARD_HELP_LINES}
       actions={
         <div className="discard-tabs" role="group" aria-label="御魂整理功能">
           <FilterChip active={tab === 'review'} onToggle={() => setTab('review')}>

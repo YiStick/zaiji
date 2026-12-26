@@ -20,7 +20,6 @@ export function GroupHubPage({ page, onOpenSection }: GroupHubPageProps) {
     <PageFrame
       page={page}
       skeleton="catalog"
-      headerVariant="integrated"
       actions={
         <div style={{ display: 'inline-flex', gap: 8 }}>
           <Button

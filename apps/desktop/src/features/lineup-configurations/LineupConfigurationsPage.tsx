@@ -82,7 +82,6 @@ export function LineupConfigurationsPage({
       page={pageDefinitions['lineup-configurations']}
       className="lc-page-frame"
       skeleton="studio"
-      headerVariant="compact"
       actions={
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
           <Button size="sm" variant="secondary" onClick={() => setBoardDrawerOpen(true)}>

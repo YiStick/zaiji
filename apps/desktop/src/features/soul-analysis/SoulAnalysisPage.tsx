@@ -100,7 +100,6 @@ export function SoulAnalysisPage({ account, goToReading, onOpenSection }: SoulAn
     <PageFrame
       page={pageDefinitions['soul-analysis']}
       skeleton="dashboard"
-      headerVariant="integrated"
       className="soul-analysis-page"
     >
       {!hasSouls || !snapshot ? (

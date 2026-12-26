@@ -36,7 +36,6 @@ export function CreatorRecommendationsPage({ onOpenSection }: CreatorRecommendat
       page={pageDefinitions['creator-recommendations']}
       className="creator-recommendations-page cr-root"
       skeleton="catalog"
-      headerVariant="integrated"
       actions={
         <div className="cr-top-actions">
           <Button size="sm" variant="secondary" onClick={() => setDirectoryOpen(true)}>
