@@ -108,7 +108,6 @@ export function DesktopPetPage({ pet }: DesktopPetPageProps) {
     <PageFrame
       page={pageDefinitions['desktop-pet']}
       skeleton="catalog"
-      headerVariant="compact"
       className="pet-page"
       actions={
         <PetHeaderActions

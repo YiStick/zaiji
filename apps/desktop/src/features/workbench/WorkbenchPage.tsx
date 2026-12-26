@@ -89,7 +89,6 @@ export function WorkbenchPage({
       <PageFrame
         page={pageDefinitions.workbench}
         skeleton="dashboard"
-        headerVariant="integrated"
         className="wb-page"
         actions={
           <div

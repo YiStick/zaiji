@@ -87,7 +87,6 @@ export function MultiLaunchPage({
       page={pageDefinitions['windows']}
       className="multi-page"
       skeleton="studio"
-      headerVariant="compact"
       actions={<MultiLaunch20Controls launching={Boolean(busy)} />}
     >
       {launch.error && <NoticeBanner tone="danger">{launch.error}</NoticeBanner>}

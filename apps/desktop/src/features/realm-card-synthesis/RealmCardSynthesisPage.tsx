@@ -75,7 +75,6 @@ function RealmCardSynthesisRole({
       page={pageDefinitions['realm-card-synthesis']}
       className="synthesis-page"
       skeleton="utility"
-      headerVariant="compact"
       actions={
         !waiting && (
           <div className="synthesis-header-actions">

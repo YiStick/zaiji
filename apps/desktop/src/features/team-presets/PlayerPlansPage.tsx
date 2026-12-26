@@ -73,7 +73,6 @@ export function PlayerPlansPage({ account, goToReading }: PlayerPlansPageProps) 
     <PageFrame
       page={pageDefinitions['team-presets']}
       skeleton="catalog"
-      headerVariant="compact"
       className="player-plans-page"
     >
       {account.historyView && (

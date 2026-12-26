@@ -1,16 +1,17 @@
-/* 页面骨架和密度统一维护：对齐 @zaiji/ui PageContainer 与开放式 PageHeader，消除多余嵌套边框。 */
+/* 页面骨架和密度统一维护：全站对齐 @zaiji/ui 紧凑单行 PageHeader，消除页头双重间距叠加。 */
 @layer base {
   .content.page-frame {
-    --page-gap: var(--z-gap-section);
+    --page-gap: var(--z-space-3);
     --panel-padding: var(--z-pad-card);
     width: 100%;
     min-width: 0;
     margin: 0 auto;
-    padding: var(--z-gap-section) var(--z-pad-page-x);
+    padding: var(--z-space-3) var(--z-pad-page-x) var(--z-gap-section);
+    gap: var(--z-space-3);
     container: page / inline-size;
   }
   .page-frame.page--workspace {
-    --page-gap: var(--z-gap-grid);
+    --page-gap: var(--z-space-3);
     --panel-padding: var(--z-pad-card);
   }
   .content.page-frame[data-full-bleed='true'] {
@@ -23,15 +24,18 @@
     min-height: 0;
     gap: 0;
   }
-  .page-frame > .page-heading,
   .page-frame > .z-page-header {
-    margin: 0 0 var(--page-gap);
-    padding: 0 0 14px;
+    margin: 0;
+    padding: 0 0 var(--z-space-2);
     border-bottom: 1px solid var(--z-border-subtle);
   }
-  .page-frame > .z-page-header[data-variant='studio-bar'] {
-    padding: 8px 14px;
-    border: 1px solid var(--z-glass-border);
+  .content.page-frame[data-full-bleed='true'] > .z-page-header {
+    padding: 6px var(--z-space-4);
+    border-inline: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--z-border-subtle);
+    border-radius: 0;
+    box-shadow: none;
   }
   .page-heading-copy,
   .section-heading-copy {

@@ -50,7 +50,6 @@ export function LineupRecommendationsPage() {
       page={pageDefinitions['lineup-recommendations']}
       className="recommendations-page"
       skeleton="catalog"
-      headerVariant="integrated"
     >
       <section className="recommendation-browser" aria-label="副本阵容浏览">
         <SectionHeader title="副本阵容" />

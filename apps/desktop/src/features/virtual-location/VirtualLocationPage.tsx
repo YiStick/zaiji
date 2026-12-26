@@ -1,6 +1,6 @@
 /** @file 工具箱中的虚拟定位页：单行 studio-bar 顶条集成说明气泡与面板开关，下方为 100% 全出血地图画布。 */
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { Badge, Button, HelpTooltip, UiIcon } from '@zaiji/ui';
+import { Badge, Button, UiIcon } from '@zaiji/ui';
 import { PageFrame } from '../../shared/components/PageFrame';
 import { pageDefinitions } from '../../shared/page-definitions';
 import { beijingDay } from '../../shared/time/beijing-date';
@@ -65,20 +65,12 @@ export function VirtualLocationPage() {
       page={pageDefinitions['virtual-location']}
       className="location-page"
       skeleton="studio"
-      headerVariant="studio-bar"
       fullBleed
-      meta={
-        <>
-          <HelpTooltip
-            label="查看虚拟定位使用说明"
-            title="使用说明"
-            placement="bottom"
-            maxWidth={340}
-            lines={LOCATION_HELP_LINES}
-          />
-          {appliedCount > 0 && <Badge tone="success">已生效 {appliedCount} 窗</Badge>}
-        </>
-      }
+      helpLabel="查看虚拟定位使用说明"
+      helpTitle="使用说明"
+      helpMaxWidth={340}
+      helpLines={LOCATION_HELP_LINES}
+      meta={appliedCount > 0 ? <Badge tone="success">已生效 {appliedCount} 窗</Badge> : undefined}
       actions={
         <div className="location-bar-toggles">
           <Button
