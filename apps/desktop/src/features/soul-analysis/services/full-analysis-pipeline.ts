@@ -162,7 +162,7 @@ export function executeFullAnalysisPipeline(
   };
 
   emitProgress(makeProgress('radar', completed, total, '正在生成账号八维与分套装多维雷达…'));
-  const radarCache = extractRadarPveCache(matrix);
+  const radarCache = extractRadarPveCache(matrix, req.matrixOptions);
   const radarReport = analyzeAccountRadar(req.souls, {
     pveCache: radarCache ?? undefined,
     buckets,

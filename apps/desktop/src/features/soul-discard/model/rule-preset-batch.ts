@@ -1,6 +1,6 @@
 /** @file 提供 P4 同款库存冗余自适应降级、指标汇总及批次复核，与主分析引擎职责解耦。 */
-import type { AccountSnapshot } from '../../../shared/types/account-types';
-import { presetProtection } from './preset-protection';
+import type { AccountSnapshot, SoulRecord } from '../../../shared/types/account-types';
+import { presetProtection, soulUid } from './preset-protection';
 import type { RuleAnalysisSummary, RuleEvaluationRow } from './rule-preset-engine';
 import { BOSS_SOUL_SET_NAMES, type SoulRulePreset } from './rule-preset-types';
 import { savedSoulPlanUids } from './saved-soul-plans';
@@ -100,6 +100,52 @@ export function applySameKindRedundancy(rows: RuleEvaluationRow[], preset: SoulR
   }
 }
 
+function sameAttrRecord(
+  left: Readonly<Record<string, unknown>> | null | undefined,
+  right: Readonly<Record<string, unknown>> | null | undefined,
+): boolean {
+  const a = left ?? {};
+  const b = right ?? {};
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  return keysA.every((key) => Object.hasOwn(b, key) && a[key] === b[key]);
+}
+
+/** 核对缓存或报告中的御魂记录与当前实时库存实例是否拥有完全一致的 UID 与关键属性指纹。 */
+export function hasSameSoulFingerprint(left: SoulRecord, right: SoulRecord): boolean {
+  const uidA = soulUid(left.uid);
+  const uidB = soulUid(right.uid);
+  return (
+    uidA !== null &&
+    uidA === uidB &&
+    Number(left.suitId ?? 0) === Number(right.suitId ?? 0) &&
+    Number(left.equipId ?? 0) === Number(right.equipId ?? 0) &&
+    left.strongLevel === right.strongLevel &&
+    left.inPlan === right.inPlan &&
+    (left.singleAttr ?? 0) === (right.singleAttr ?? 0) &&
+    sameAttrRecord(left.baseAttrs, right.baseAttrs) &&
+    sameAttrRecord(left.randomAttrs, right.randomAttrs)
+  );
+}
+
+/** 按唯一 UID 建立当前快照御魂查找表；存在重复 UID 的异常条目自动剔除拒绝匹配。 */
+export function indexUniqueLiveSouls(snapshot: AccountSnapshot): Map<string, SoulRecord> {
+  const map = new Map<string, SoulRecord>();
+  const dup = new Set<string>();
+  for (const soul of snapshot.souls ?? []) {
+    const uid = soulUid(soul.uid);
+    if (!uid || dup.has(uid)) continue;
+    if (map.has(uid)) {
+      map.delete(uid);
+      dup.add(uid);
+    } else {
+      map.set(uid, soul);
+    }
+  }
+  return map;
+}
+
 /**
  * 复核用户在规则引擎报告中勾选的待弃置批次，防止误含方案中、未知或已达保留线的御魂。
  * @param snapshot 当前角色快照。
@@ -116,7 +162,7 @@ export function verifyRuleBatchRows(
 ): { ready: boolean; reasons: string[]; preservedPresets: number } {
   const byUid = new Map(rows.map((r) => [r.uid, r]));
   const current = new Map(freshRows.map((r) => [r.uid, r]));
-  const inventory = new Set(snapshot.souls ?? []);
+  const inventoryByUid = indexUniqueLiveSouls(snapshot);
   const planned = savedSoulPlanUids(snapshot);
   const presets = presetProtection(snapshot);
   const reasons: string[] = [];
@@ -124,10 +170,17 @@ export function verifyRuleBatchRows(
     reasons.push('批次为空或存在重复编号');
   for (const uid of selected) {
     const row = byUid.get(uid);
-    if (!row || row.status !== 'candidate' || !inventory.has(row.soul))
+    const liveSoul = inventoryByUid.get(uid);
+    if (
+      !row ||
+      row.status !== 'candidate' ||
+      !liveSoul ||
+      !hasSameSoulFingerprint(row.soul, liveSoul)
+    )
       reasons.push('批次包含未知、已保留或其他快照的实例');
     if (planned.has(uid)) reasons.push('批次包含游戏“方案中”的御魂');
-    if (row?.soul.inPlan !== false) reasons.push('方案占用状态未读全，请重新读取角色');
+    if (row?.soul.inPlan !== false || liveSoul?.inPlan !== false)
+      reasons.push('方案占用状态未读全，请重新读取角色');
     if (current.get(uid)?.status !== 'candidate')
       reasons.push('本批部分御魂已达到保留线或资料发生变化，请重新分析');
   }

@@ -45,6 +45,68 @@ function validMemberMeta(value: unknown): value is CachedTeamMemberMeta {
   );
 }
 
+const PANEL_STAT_KEYS = [
+  'attack',
+  'hp',
+  'defense',
+  'speed',
+  'crit',
+  'critDamage',
+  'effectHit',
+  'effectResist',
+] as const;
+const ALLOCATION_STATUSES = new Set([
+  'optimal-in-pools',
+  'feasible-in-pools',
+  'no-solution-in-pools',
+  'budget-without-solution',
+  'invalid',
+]);
+const EVAL_STATUSES = new Set(['valid', 'infeasible', 'incomplete', 'invalid']);
+
+function validPanel(value: unknown): boolean {
+  const item = asRecord(value);
+  if (!item) return false;
+  return PANEL_STAT_KEYS.every(
+    (key) => typeof item[key] === 'number' && Number.isFinite(item[key] as number),
+  );
+}
+
+function validSelectedEvaluation(value: unknown): boolean {
+  const item = asRecord(value);
+  if (!item) return false;
+  return (
+    typeof item.profileId === 'string' &&
+    typeof item.snapshotId === 'string' &&
+    typeof item.status === 'string' &&
+    EVAL_STATUSES.has(item.status) &&
+    (item.score === null || (typeof item.score === 'number' && Number.isFinite(item.score))) &&
+    (item.panel === null || validPanel(item.panel)) &&
+    Array.isArray(item.pieces) &&
+    item.pieces.every((piece) => asRecord(piece) !== null) &&
+    Array.isArray(item.uids) &&
+    item.uids.every((uid) => typeof uid === 'string') &&
+    Array.isArray(item.reasons) &&
+    item.reasons.every((r) => typeof r === 'string')
+  );
+}
+
+function validMemberSummary(value: unknown): boolean {
+  const item = asRecord(value);
+  return (
+    !!item &&
+    typeof item.id === 'string' &&
+    typeof item.name === 'string' &&
+    typeof item.candidateCount === 'number' &&
+    Number.isFinite(item.candidateCount) &&
+    typeof item.checked === 'number' &&
+    Number.isFinite(item.checked) &&
+    typeof item.truncated === 'boolean' &&
+    typeof item.incomplete === 'number' &&
+    Number.isFinite(item.incomplete)
+  );
+}
+
 /**
  * 严格解码本地整队缓存，损坏或结构非法时安全返回 null。
  * @param value JSON.parse 产出的未知数据。
@@ -65,11 +127,15 @@ export function decodeCachedTeamCalculation(value: unknown): CachedTeamCalculati
     item.members.length > 5 ||
     !item.members.every(validMemberMeta) ||
     typeof allocation.status !== 'string' ||
+    !ALLOCATION_STATUSES.has(allocation.status) ||
     typeof allocation.visited !== 'number' ||
     !Number.isFinite(allocation.visited) ||
     !Array.isArray(allocation.selected) ||
+    !allocation.selected.every(validSelectedEvaluation) ||
     !Array.isArray(allocation.reasons) ||
+    !allocation.reasons.every((r) => typeof r === 'string') ||
     !Array.isArray(outcome.memberSummaries) ||
+    !outcome.memberSummaries.every(validMemberSummary) ||
     typeof outcome.usedResidualExpansion !== 'boolean'
   ) {
     return null;

@@ -162,19 +162,43 @@ function writeValue(out: number[], value: MsgPackValue): void {
     for (const item of value) writeValue(out, item);
     return;
   }
-  const size = value.size;
-  if (size <= 15) out.push(0x80 | size);
-  else if (size <= 0xffff) {
-    out.push(0xde);
-    pushBigEndian(out, size, 2);
-  } else {
-    out.push(0xdf);
-    pushBigEndian(out, size, 4);
+  if (value instanceof Map) {
+    const size = value.size;
+    if (size <= 15) out.push(0x80 | size);
+    else if (size <= 0xffff) {
+      out.push(0xde);
+      pushBigEndian(out, size, 2);
+    } else {
+      out.push(0xdf);
+      pushBigEndian(out, size, 4);
+    }
+    for (const [k, v] of value.entries()) {
+      writeValue(out, k);
+      writeValue(out, v);
+    }
+    return;
   }
-  for (const [k, v] of value.entries()) {
-    writeValue(out, k);
-    writeValue(out, v);
+  if (typeof value === 'object') {
+    const entries = Object.entries(value as Record<string, unknown>).filter(
+      ([, v]) => v !== undefined,
+    );
+    const size = entries.length;
+    if (size <= 15) out.push(0x80 | size);
+    else if (size <= 0xffff) {
+      out.push(0xde);
+      pushBigEndian(out, size, 2);
+    } else {
+      out.push(0xdf);
+      pushBigEndian(out, size, 4);
+    }
+    for (const [k, v] of entries) {
+      const key: MsgPackKey = /^-?\d+$/.test(k) ? Number(k) : k;
+      writeValue(out, key);
+      writeValue(out, v as MsgPackValue);
+    }
+    return;
   }
+  out.push(0xc0);
 }
 
 /** 将结构化值编码为 MessagePack 二进制流。@param value 待编码值。@returns 二进制字节。 */

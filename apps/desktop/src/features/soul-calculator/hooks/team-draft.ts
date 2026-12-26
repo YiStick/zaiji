@@ -7,6 +7,8 @@ import type { SetRule } from '../model/recipe-types';
 import type { Constraint, DamageBonusMode, Metric } from '../model/search-types';
 import { recommendedMainAttrs } from '../model/target-presets';
 import type { TeamSearchMember } from '../model/team-search';
+import { stampResolvedMemberForm } from './useTeamMemberPanels';
+
 import { splitSetRulesForSearch } from './set-mode-helpers';
 
 /** 整队编辑器中的单名式神配置草稿。 */
@@ -35,6 +37,8 @@ export interface TeamDraftMember {
   floor?: number;
   requiredUids?: string[];
   note?: string;
+  customBase?: boolean;
+  resolvedFormKey?: string;
 }
 
 /** 按式神名查找官网默认六星面板，找不到时使用兜底面板。@param heroName 式神名。 */
@@ -171,14 +175,37 @@ export function createDefaultTeamRelation(left: string, right: string): TeamRela
   };
 }
 
-/** 局部更新单名整队成员草稿；切换式神名时自动同步官网默认裸面板。 */
+/** 局部更新单名整队成员草稿；切换式神名或形态时同步更新裸面板与待水合标记。 */
 export function patchTeamDraftMember(
   item: TeamDraftMember,
   patch: Partial<TeamDraftMember>,
 ): TeamDraftMember {
-  if (patch.heroName && patch.heroName !== item.heroName && !patch.base) {
+  if (patch.base) return stampResolvedMemberForm({ ...item, ...patch, customBase: true });
+  if (patch.heroName && patch.heroName !== item.heroName) {
     const info = resolveDefaultHeroData(patch.heroName);
-    return { ...item, ...patch, heroId: info.heroId, awake: info.awake, base: info.base };
+    return stampResolvedMemberForm({
+      ...item,
+      ...patch,
+      heroId: patch.heroId ?? info.heroId,
+      awake: patch.awake ?? info.awake,
+      base: info.base,
+      customBase: false,
+      resolvedFormKey: undefined,
+    });
+  }
+  const formChanged =
+    (patch.star !== undefined && patch.star !== item.star) ||
+    (patch.level !== undefined && patch.level !== item.level) ||
+    (patch.awake !== undefined && patch.awake !== item.awake);
+  if (formChanged) {
+    const info = resolveDefaultHeroData(item.heroName);
+    return stampResolvedMemberForm({
+      ...item,
+      ...patch,
+      base: info.base,
+      customBase: false,
+      resolvedFormKey: undefined,
+    });
   }
   return { ...item, ...patch };
 }

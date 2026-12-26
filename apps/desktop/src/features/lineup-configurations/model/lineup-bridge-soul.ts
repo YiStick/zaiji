@@ -5,6 +5,7 @@ import soulCatalog from '../../../shared/catalog/data/soul-catalog.json';
 import { suitDirections } from '../../../shared/catalog/soul-directions';
 import type { SoulRecord } from '../../../shared/types/account-types';
 import type { CharacterRecord } from '../../../shared/types/character-types';
+import { singleBonus } from '../../soul-calculator/bonuses';
 import {
   calculatePanel,
   emptyBonus,
@@ -24,7 +25,7 @@ const SNAPSHOT_KEY_TO_MAIN = new Map<string, SoulMainAttrKey>(
   MAIN_ATTR_META.map((item) => [item.snapshotKey, item.key]),
 );
 
-/** 汇总实穿御魂的主副属性及普通两件套速度/暴击增量。@param souls 实穿御魂。@param counts 套装计数表。@returns 面板增量。 */
+/** 汇总实穿御魂的主副属性、首领单件固有属性及普通两件套速度/暴击增量。@param souls 实穿御魂。@param counts 套装计数表。@returns 面板增量。 */
 function sumEquippedBonus(
   souls: readonly SoulRecord[],
   counts: ReadonlyMap<string, { count: number; boss: boolean }>,
@@ -35,6 +36,10 @@ function sumEquippedBonus(
       if (!attrs) continue;
       if (typeof attrs.speedAdditionVal === 'number') bonus.speed += attrs.speedAdditionVal;
       if (typeof attrs.critRateAdditionVal === 'number') bonus.crit += attrs.critRateAdditionVal;
+    }
+    const innate = singleBonus(soul);
+    if (innate) {
+      bonus[innate.key] += innate.value;
     }
   }
   for (const [suitId, info] of counts.entries()) {

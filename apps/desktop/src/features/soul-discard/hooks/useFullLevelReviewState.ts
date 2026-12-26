@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { AccountSnapshot } from '../../../shared/types/account-types';
 import type { DiscardReportStateSnapshot } from '../components/DiscardReport';
+import { hasSameSoulFingerprint, indexUniqueLiveSouls } from '../model/rule-preset-batch';
 import { analyzeWithRulePreset } from '../model/rule-preset-engine';
 import type { RuleAnalysisSummary, RuleEvaluationRow } from '../model/rule-preset-engine';
 import { defaultRuleDiscardFilters } from '../model/rule-preset-filter';
@@ -49,11 +50,18 @@ function restoreCachedReport(
     cached.capturedAt !== meta.capturedAt ||
     cached.snapshotSignature !== meta.snapshotSignature ||
     cached.presetSignature !== presetSig;
+  const liveByUid = indexUniqueLiveSouls(snapshot);
+  const reboundRows = cached.rows.map((row) => {
+    const liveSoul = liveByUid.get(row.uid);
+    return liveSoul && hasSameSoulFingerprint(row.soul, liveSoul)
+      ? { ...row, soul: liveSoul }
+      : row;
+  });
   return {
     accountKey,
     snapshot,
     preset,
-    rows: cached.rows,
+    rows: reboundRows,
     summary: cached.summary,
     analyzedAt: cached.analyzedAt,
     restored: true,

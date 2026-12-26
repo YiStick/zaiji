@@ -1,8 +1,9 @@
 /** @file 实现御魂规则方案的双格式 JSON 导出与导入（兼容崽记 v2/v1 `zaiji-soul-rule-preset` 与平安志 `yys-rule-preset`）。 */
 import { validateSingleSoulRulePreset } from '../../../shared/preferences/soul-rule-presets-schema';
 import { DEFAULT_UPGRADE_POLICY, isBuiltinPresetId } from './rule-preset-builtins';
+import { hydrateCompactPreset } from './rule-preset-compact';
 import { convertPingAnZhiPreset, countRulePresetSets } from './rule-preset-pinganzhi';
-import type { SoulRulePreset, SoulUpgradePolicy } from './rule-preset-types';
+import type { CompactSoulRulePreset, SoulRulePreset, SoulUpgradePolicy } from './rule-preset-types';
 
 /** 崽记标准导出 JSON 外壳结构（v2）。 */
 export interface ZaijiRulePresetExport {
@@ -93,24 +94,38 @@ export function parseImportedRulePreset(rawText: string): RulePresetImportPrevie
         : record.version === 1
           ? migrateLegacyPresetPolicy(rawPreset)
           : { ...DEFAULT_UPGRADE_POLICY };
-    const groups = Array.isArray(rawPreset.groups)
-      ? (rawPreset.groups as SoulRulePreset['groups'])
-      : [];
     const baseId =
       typeof rawPreset.baseBuiltinId === 'string' && isBuiltinPresetId(rawPreset.baseBuiltinId)
         ? rawPreset.baseBuiltinId
         : undefined;
-    const preset: SoulRulePreset = {
-      id: `imported-${Date.now()}`,
-      name: String(rawPreset.name),
-      description: String(rawPreset.description ?? ''),
-      builtin: false,
-      ...(baseId ? { baseBuiltinId: baseId } : {}),
-      updatedAt: new Date().toISOString(),
-      upgradePolicy,
-      extremeProtection: rawPreset.extremeProtection as SoulRulePreset['extremeProtection'],
-      groups,
-    };
+    const now = new Date().toISOString();
+    const id = `imported-${Date.now()}`;
+    const name = String(rawPreset.name);
+    const description = String(rawPreset.description ?? '');
+    const extremeProtection = rawPreset.extremeProtection as SoulRulePreset['extremeProtection'];
+    const preset: SoulRulePreset = Array.isArray(rawPreset.groups)
+      ? {
+          id,
+          name,
+          description,
+          builtin: false,
+          ...(baseId ? { baseBuiltinId: baseId } : {}),
+          updatedAt: now,
+          upgradePolicy,
+          extremeProtection,
+          groups: rawPreset.groups as SoulRulePreset['groups'],
+        }
+      : hydrateCompactPreset({
+          ...(rawPreset as unknown as CompactSoulRulePreset),
+          id,
+          name,
+          description,
+          builtin: false,
+          baseBuiltinId: baseId,
+          updatedAt: now,
+          upgradePolicy,
+          extremeProtection,
+        });
     return {
       sourceFormat: 'zaiji-soul-rule-preset',
       preset,

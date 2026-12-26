@@ -1,4 +1,5 @@
 /** @file 整队草稿聚合态、成员增删排序、默认初始化与求解请求组装纯函数。 */
+import { useMemo, type Dispatch, type SetStateAction } from 'react';
 import type { AccountSnapshot } from '../../../shared/types/account-types';
 import type { TeamRelation } from '../model/evaluation-types';
 import { collectSnapshotOccupiedUids } from '../model/soul-filters';
@@ -112,4 +113,34 @@ export function buildTeamSearchRequest(
     excludedUids: excludedUids.length > 0 ? excludedUids : undefined,
     candidateLimit: 15,
   };
+}
+
+/** 生成稳定引用的整队草稿基础字段与成员/配速关系编辑动作集合。 */
+export function useTeamDraftActions(setDraft: Dispatch<SetStateAction<TeamDraftBundle>>) {
+  return useMemo(
+    () => ({
+      setLineupTitle: (lineupTitle: string) => setDraft((cur) => ({ ...cur, lineupTitle })),
+      setActiveMemberId: (activeMemberId: string) =>
+        setDraft((cur) => ({ ...cur, activeMemberId })),
+      setExcludePresets: (excludePresets: boolean) =>
+        setDraft((cur) => ({ ...cur, excludePresets })),
+      updateMember: (id: string, patch: Partial<TeamDraftMember>) =>
+        setDraft((cur) => patchTeamBundleMember(cur, id, patch)),
+      addMember: () => setDraft(appendTeamDraftMember),
+      removeMember: (id: string) => setDraft((cur) => deleteTeamDraftMember(cur, id)),
+      moveMember: (id: string, delta: -1 | 1) =>
+        setDraft((cur) => ({ ...cur, members: moveTeamMember(cur.members, id, delta) })),
+      generateSpeedChain: () =>
+        setDraft((cur) => ({ ...cur, relations: buildSpeedOrderRelations(cur.members) })),
+      addRelation: () => setDraft(appendTeamDraftRelation),
+      updateRelation: (index: number, next: TeamRelation) =>
+        setDraft((cur) => ({
+          ...cur,
+          relations: cur.relations.map((item, idx) => (idx === index ? next : item)),
+        })),
+      removeRelation: (index: number) =>
+        setDraft((cur) => ({ ...cur, relations: cur.relations.filter((_, idx) => idx !== index) })),
+    }),
+    [setDraft],
+  );
 }

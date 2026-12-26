@@ -122,9 +122,11 @@ export function analyzeWithRulePreset(
     const assistEnabled =
       preset.upgradePolicy.includeAssist &&
       base.status === 'protected' &&
-      base.reasons.some((r) => r.includes('助势'));
+      base.soul.inPlan === false &&
+      !base.scoreIssue &&
+      base.reasons.length === 1 &&
+      base.reasons[0] === '助势六件套尚未纳入此满级标准，先保留';
     if ((!assistEnabled && base.status !== 'keep') || !profile) return baseRow;
-
     const protectionReason = checkExtremeProtection(base.soul, profile, position, mainAttr, preset);
     const evaluations = collectMatchedGroups(
       bySet.get(setName),

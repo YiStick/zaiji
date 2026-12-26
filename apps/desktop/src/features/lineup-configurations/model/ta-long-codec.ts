@@ -19,6 +19,7 @@ import {
 } from './ta-long-mapping';
 import { MsgPackExt, decodeMsgPack, encodeMsgPack } from './ta-msgpack';
 import type { MsgPackKey, MsgPackValue } from './ta-msgpack';
+import { deserializeJsonToMsgPack, serializeMsgPackForJson } from './ta-preserved-serde';
 import { deflateZlib } from './zlib-deflate';
 import { inflateZlib } from './zlib-inflate';
 
@@ -63,7 +64,7 @@ export function decodeTaLongCode(raw: string): DecodedTaLongResult {
   const slotTails: Array<readonly unknown[]> = [];
   const slots = [1, 2, 3, 4, 5].map((index) => {
     const decoded = decodeTaShikigamiSlot(rawSlots[index] ?? null, index);
-    slotTails.push(decoded.tail);
+    slotTails.push(decoded.tail.map(serializeMsgPackForJson));
     return decoded.slot;
   });
   const rawDesc = typeof root.get(3) === 'string' ? String(root.get(3)) : '';
@@ -79,7 +80,9 @@ export function decodeTaLongCode(raw: string): DecodedTaLongResult {
   const extraTopEntries: Array<readonly [number, unknown]> = [];
   const knownTopKeys = new Set<MsgPackKey>([1, 2, 3, 4, 6, 8, 9]);
   for (const [key, value] of root.entries()) {
-    if (typeof key === 'number' && !knownTopKeys.has(key)) extraTopEntries.push([key, value]);
+    if (typeof key === 'number' && !knownTopKeys.has(key)) {
+      extraTopEntries.push([key, serializeMsgPackForJson(value)]);
+    }
   }
   const preservedMeta: TaPreservedMeta = {
     version: typeof root.get(1) === 'number' ? Number(root.get(1)) : BASELINE_TA_META.version,
@@ -89,7 +92,7 @@ export function decodeTaLongCode(raw: string): DecodedTaLongResult {
       extField instanceof MsgPackExt ? bytesToHex(extField.data) : BASELINE_TA_META.extBytesHex,
     revision: typeof root.get(9) === 'number' ? Number(root.get(9)) : BASELINE_TA_META.revision,
     extraTopEntries: extraTopEntries.length > 0 ? extraTopEntries : undefined,
-    onmyojiTail: onmyojiDecoded.tail,
+    onmyojiTail: onmyojiDecoded.tail.map(serializeMsgPackForJson),
     slotTails,
   };
   const now = new Date().toISOString();
@@ -132,10 +135,12 @@ export function encodeTaLongCode(doc: LineupDocument, variantId?: string): Encod
   const root = new Map<MsgPackKey, MsgPackValue>();
   root.set(1, meta?.version ?? BASELINE_TA_META.version);
   const slotArray: MsgPackValue[] = [
-    encodeTaOnmyojiSlot(variant.onmyoji, meta?.onmyojiTail),
+    encodeTaOnmyojiSlot(variant.onmyoji, meta?.onmyojiTail?.map(deserializeJsonToMsgPack)),
     ...variant.slots
       .slice(0, 5)
-      .map((slot, idx) => encodeTaShikigamiSlot(slot, meta?.slotTails?.[idx])),
+      .map((slot, idx) =>
+        encodeTaShikigamiSlot(slot, meta?.slotTails?.[idx]?.map(deserializeJsonToMsgPack)),
+      ),
   ];
   while (slotArray.length < 6) slotArray.push(null);
   root.set(2, slotArray);
@@ -152,7 +157,7 @@ export function encodeTaLongCode(doc: LineupDocument, variantId?: string): Encod
   root.set(9, meta?.revision ?? BASELINE_TA_META.revision);
   if (meta?.extraTopEntries) {
     for (const [key, value] of meta.extraTopEntries) {
-      if (!root.has(key)) root.set(key, value as MsgPackValue);
+      if (!root.has(key)) root.set(key, deserializeJsonToMsgPack(value));
     }
   }
   const msgpackBytes = encodeMsgPack(root);

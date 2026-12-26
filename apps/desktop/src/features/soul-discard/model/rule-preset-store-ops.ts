@@ -86,3 +86,37 @@ export function deleteGroupFromStore(
     groups: target.groups.filter((g) => g.id !== groupId),
   });
 }
+
+/** 计算外部导入方案在追加或覆盖模式下的目标方案库与实际落盘方案对象。 */
+export function buildImportedPresetMutation(
+  cur: SoulRulePresetsStore,
+  preset: SoulRulePreset,
+  activate: boolean,
+  mergeMode: 'append' | 'replace',
+): { next: SoulRulePresetsStore; value: SoulRulePreset } {
+  if (mergeMode === 'replace') {
+    const target = cur.presets.find((p) => p.id === cur.activeId) ?? cur.presets[0];
+    const overwritten: SoulRulePreset = {
+      ...preset,
+      id: target.id,
+      name: target.builtin ? target.name : preset.name || target.name,
+      builtin: target.builtin,
+      updatedAt: new Date().toISOString(),
+    };
+    return { next: replacePresetInStore(cur, overwritten), value: overwritten };
+  }
+  const imported: SoulRulePreset = {
+    ...preset,
+    id: cur.presets.some((p) => p.id === preset.id) ? `${preset.id}-copy` : preset.id,
+    builtin: false,
+    updatedAt: new Date().toISOString(),
+  };
+  return {
+    next: {
+      ...cur,
+      activeId: activate ? imported.id : cur.activeId,
+      presets: [...cur.presets, imported],
+    },
+    value: imported,
+  };
+}

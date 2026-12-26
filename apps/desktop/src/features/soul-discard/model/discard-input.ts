@@ -77,6 +77,15 @@ function initialRow(soul: SoulRecord, index: number): DiscardRow {
   if (unsupported) reasons.push('低星或特殊编号御魂不套用六星标准，本次保留');
   if (assist) reasons.push('助势六件套尚未纳入此满级标准，先保留');
   if (discardInnateBonus(soul) === null) missing.push('首领固有属性未读取或无法识别，请重新读取');
+  const status = unsupported
+    ? !uid || typeof soul.inPlan !== 'boolean'
+      ? 'needs-data'
+      : 'protected'
+    : missing.length
+      ? 'needs-data'
+      : reasons.length
+        ? 'protected'
+        : 'keep';
   return {
     soul,
     order: index + 1,
@@ -84,7 +93,7 @@ function initialRow(soul: SoulRecord, index: number): DiscardRow {
     group: null,
     scores: null,
     scoreIssue,
-    status: reasons.length ? 'protected' : missing.length ? 'needs-data' : 'keep',
+    status,
     reasons: [...reasons, ...missing],
   };
 }
@@ -115,9 +124,10 @@ export function prepareDiscardRows(snapshot: AccountSnapshot): DiscardRow[] {
       row.status = 'needs-data';
       row.reasons.push('库存实例编号缺失或重复，阻断清理');
     }
+    const isLowStarProtected = row.reasons.some((r) => r.includes('低星或特殊编号'));
     if (
       (presets.invalid || (presetReasons && typeof row.soul.inPlan !== 'boolean')) &&
-      row.status !== 'protected'
+      !isLowStarProtected
     ) {
       row.status = 'needs-data';
       row.reasons.push(presets.invalid ? '预设资料损坏，请重新读取角色' : '预设用途覆盖不足');

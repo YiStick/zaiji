@@ -1,10 +1,15 @@
 /** @file 严格解码并校验阵容配置送入御魂计算器的外部交接载荷。 */
-import { metrics } from './config';
-import type { TeamRelation } from './evaluation-types';
-import { emptyBonus } from './panel';
-import type { PanelBonus, PanelStats } from './panel';
-import type { Constraint, DamageBonusOptions, Metric, SetGroupRule } from './search-types';
-import { validSetGroupDirections } from './set-groups';
+import type { Constraint, Metric } from './search-types';
+import {
+  asRecord,
+  decodeBase,
+  decodeConstraint,
+  decodeDamageOptions,
+  decodeExtra,
+  decodeRelations,
+  decodeSuitRules,
+  validMetricSet,
+} from './lineup-handoff-decoders';
 import type { LineupHandoffMember, LineupHandoffPayload } from './lineup-handoff-types';
 export {
   LINEUP_HANDOFF_EVENT,
@@ -15,114 +20,6 @@ export {
   handoffToTeamSearchRequest,
 } from './lineup-handoff-types';
 export type { LineupHandoffMember, LineupHandoffPayload } from './lineup-handoff-types';
-
-/** 合法指标集合。 */
-const validMetricSet = new Set<string>(metrics.map((item) => item.key));
-/** 基础面板八项字段。 */
-const baseStatKeys: readonly (keyof PanelStats)[] = [
-  'attack',
-  'hp',
-  'defense',
-  'speed',
-  'crit',
-  'critDamage',
-  'effectHit',
-  'effectResist',
-];
-/** 额外属性十一项字段。 */
-const bonusKeys = Object.keys(emptyBonus) as (keyof PanelBonus)[];
-
-/** 将未知输入转为对象。@param value 未知值。@returns 普通对象或空。 */
-function asRecord(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : null;
-}
-
-/** 校验可选裸面板。@param raw 原始对象。@returns 合法面板或未提供。 */
-function decodeBase(raw: unknown): PanelStats | undefined {
-  const item = asRecord(raw);
-  if (!item) return undefined;
-  const panel = {} as PanelStats;
-  for (const key of baseStatKeys) {
-    const value = item[key];
-    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return undefined;
-    panel[key] = value;
-  }
-  return panel;
-}
-
-/** 校验可选额外属性局部对象。@param raw 原始对象。@returns 合法局部额外属性或未提供。 */
-function decodeExtra(raw: unknown): Partial<PanelBonus> | undefined {
-  const item = asRecord(raw);
-  if (!item) return undefined;
-  const extra: Partial<PanelBonus> = {};
-  for (const key of bonusKeys) {
-    const value = item[key];
-    if (typeof value === 'number' && Number.isFinite(value) && value >= 0) extra[key] = value;
-  }
-  return Object.keys(extra).length > 0 ? extra : undefined;
-}
-
-/** 校验单条属性约束。@param raw 原始条目。@returns 合法约束或空。 */
-function decodeConstraint(raw: unknown): Constraint | null {
-  const item = asRecord(raw);
-  if (!item || typeof item.metric !== 'string' || !validMetricSet.has(item.metric)) return null;
-  const min = item.min === null || item.min === undefined ? null : Number(item.min);
-  const max = item.max === null || item.max === undefined ? null : Number(item.max);
-  if ((min !== null && !Number.isFinite(min)) || (max !== null && !Number.isFinite(max))) {
-    return null;
-  }
-  if (min !== null && max !== null && min > max) return null;
-  return { metric: item.metric as Metric, min, max };
-}
-
-/** 校验具体套装与方向套装组。@param rawSets 原始套装。@param rawGroups 原始方向组。@returns 清洗结果。 */
-function decodeSuitRules(rawSets: unknown, rawGroups: unknown) {
-  const sets: { id: string; count: number }[] = [];
-  if (Array.isArray(rawSets)) {
-    for (const entry of rawSets) {
-      const rule = asRecord(entry);
-      if (
-        rule &&
-        typeof rule.id === 'string' &&
-        rule.id.trim() &&
-        typeof rule.count === 'number' &&
-        Number.isInteger(rule.count) &&
-        rule.count >= 1 &&
-        rule.count <= 6
-      ) {
-        sets.push({ id: rule.id, count: rule.count });
-      }
-    }
-  }
-  const setGroups: SetGroupRule[] = [];
-  if (Array.isArray(rawGroups)) {
-    for (const entry of rawGroups) {
-      const group = asRecord(entry);
-      if (
-        group &&
-        typeof group.direction === 'string' &&
-        validSetGroupDirections.includes(group.direction) &&
-        (group.count === 2 || group.count === 4)
-      ) {
-        setGroups.push({ direction: group.direction, count: group.count });
-      }
-    }
-  }
-  return { sets, setGroups: setGroups.length > 0 ? setGroups : undefined };
-}
-
-/** 校验增伤口径参数。@param raw 原始对象。@returns 合法增伤参数或未提供。 */
-function decodeDamageOptions(raw: unknown): DamageBonusOptions | undefined {
-  const item = asRecord(raw);
-  if (!item) return undefined;
-  const orbs = item.kyokotsuOrbs;
-  if (typeof orbs === 'number' && Number.isFinite(orbs)) {
-    return { kyokotsuOrbs: Math.max(0, Math.min(8, orbs)) };
-  }
-  return undefined;
-}
 
 /** 校验单个交接成员。@param raw 原始成员对象。@returns 合法成员或空。 */
 function decodeMember(raw: unknown): LineupHandoffMember | null {
@@ -189,6 +86,7 @@ export function decodeLineupHandoff(raw: unknown): LineupHandoffPayload | null {
     .map(decodeMember)
     .filter((member): member is LineupHandoffMember => member !== null);
   if (members.length === 0 || members.length > 5) return null;
+  const memberIds = new Set(members.map((m) => m.id));
   const source =
     item.source === 'lineup-configurations' ||
     item.source === 'team-presets' ||
@@ -196,7 +94,7 @@ export function decodeLineupHandoff(raw: unknown): LineupHandoffPayload | null {
       ? item.source
       : 'lineup-configurations';
   const mode = item.mode === 'single' ? 'single' : 'team';
-  const relations = Array.isArray(item.relations) ? (item.relations as TeamRelation[]) : [];
+  const relations = decodeRelations(item.relations, memberIds);
   const excludedUids = Array.isArray(item.excludedUids)
     ? item.excludedUids.filter((uid): uid is string => typeof uid === 'string')
     : undefined;

@@ -27,12 +27,12 @@ interface SoulCalculatorPageProps {
 /** 计算顶部主按钮文案：已有缓存结果时切换为「重新计算 / 重新整队配装」。 */
 function resolvePrimaryLabel(
   mode: CalculatorMode,
-  heroLoading: boolean,
+  panelLoading: boolean,
   hasSingleResult: boolean,
   hasTeamResult: boolean,
 ): string {
+  if (panelLoading) return '属性加载中…';
   if (mode === 'team') return hasTeamResult ? '重新整队配装' : '开始整队配装';
-  if (heroLoading) return '属性加载中…';
   return hasSingleResult ? '重新计算' : '开始计算';
 }
 
@@ -63,6 +63,8 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
 
   const activeBusy = mode === 'single' ? calculator.busy : team.busy;
   const activeError = mode === 'single' ? calculator.error : team.error;
+  const activePanelLoading = mode === 'single' ? calculator.hero.loading : team.panelLoading;
+  const activeNeedsRead = mode === 'single' ? calculator.needsRead : team.needsRead;
 
   useEffect(() => {
     updateWorkloadState({ calculatingSouls: activeBusy });
@@ -75,7 +77,7 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
         calculator.hero.loading ||
         !account.data ||
         Boolean(calculator.constraintsError)
-      : team.busy || !account.data || team.members.length === 0;
+      : team.busy || team.panelLoading || !account.data || team.members.length === 0;
 
   const topbarResultSummary = useMemo(
     () =>
@@ -121,7 +123,7 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
         calculateDisabled={calculateDisabled}
         calculateLabel={resolvePrimaryLabel(
           mode,
-          calculator.hero.loading,
+          activePanelLoading,
           Boolean(calculator.last),
           Boolean(team.outcome),
         )}
@@ -143,7 +145,7 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
         <NoticeBanner
           tone="danger"
           action={
-            calculator.needsRead && mode === 'single' ? (
+            activeNeedsRead ? (
               <Button size="sm" variant="secondary" onClick={goToReading}>
                 前往数据档案
               </Button>

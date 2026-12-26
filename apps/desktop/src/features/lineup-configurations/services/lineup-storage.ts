@@ -9,7 +9,9 @@ import {
 } from '../../soul-calculator/handoff';
 import type { LineupHandoffPayload } from '../../soul-calculator/handoff';
 import { createBuiltinLineupDocuments } from '../data/lineup-builtins';
-import type { LineupDocument } from '../model/lineup-types';
+import type { LineupDocument, ShikigamiSlotConfig } from '../model/lineup-types';
+import { updateTargetedDocumentSlot } from '../utils/lineup-mutations';
+import { sanitizeLineupDocument, validateLineupDocumentIssue } from './lineup-document-validator';
 
 /** 本地阵容库存储键。 */
 export const LINEUP_LIBRARY_STORAGE_KEY = 'zaiji-lineup-configurations-v1';
@@ -26,26 +28,13 @@ export interface LineupLibraryStore {
   readonly documents: readonly LineupDocument[];
 }
 
-/** 校验对象是否为合法阵容文档。@param value 待校验数据。@returns 是否合法。 */
-function isLineupDocument(value: unknown): value is LineupDocument {
-  if (!value || typeof value !== 'object') return false;
-  const record = value as Record<string, unknown>;
-  return (
-    typeof record.id === 'string' &&
-    record.id.trim().length > 0 &&
-    typeof record.title === 'string' &&
-    Array.isArray(record.variants) &&
-    record.variants.length > 0
-  );
-}
-
 /** 创建默认内置阵容库。@returns 包含 2 套内置范例的初始库。 */
 export function createDefaultLineupLibrary(): LineupLibraryStore {
   const documents = createBuiltinLineupDocuments();
   return { version: 1, activeDocId: documents[0].id, documents };
 }
 
-/** 从 localStorage 读取本地阵容库；首次使用或损坏时回退至内置范例库。@returns 本地阵容库状态。 */
+/** 从 localStorage 读取本地阵容库；自动跳过损坏文档并归一化激活档位，全损或首次使用时回退内置范例库。@returns 本地阵容库状态。 */
 export function loadLineupLibrary(): LineupLibraryStore {
   try {
     const raw = localStorage.getItem(LINEUP_LIBRARY_STORAGE_KEY);
@@ -54,7 +43,9 @@ export function loadLineupLibrary(): LineupLibraryStore {
     if (!parsed || typeof parsed !== 'object') return createDefaultLineupLibrary();
     const store = parsed as Record<string, unknown>;
     if (!Array.isArray(store.documents)) return createDefaultLineupLibrary();
-    const documents = store.documents.filter(isLineupDocument);
+    const documents = store.documents
+      .map(sanitizeLineupDocument)
+      .filter((doc): doc is LineupDocument => doc !== null);
     if (documents.length === 0) return createDefaultLineupLibrary();
     const activeDocId =
       typeof store.activeDocId === 'string' && documents.some((d) => d.id === store.activeDocId)
@@ -66,9 +57,14 @@ export function loadLineupLibrary(): LineupLibraryStore {
   }
 }
 
-/** 将本地阵容库持久化至 localStorage。@param store 阵容库状态。 */
-export function saveLineupLibrary(store: LineupLibraryStore): void {
-  localStorage.setItem(LINEUP_LIBRARY_STORAGE_KEY, JSON.stringify(store));
+/** 将本地阵容库安全持久化至 localStorage（捕获配额超限异常防致死界面）。@param store 阵容库状态。@returns 是否写盘成功。 */
+export function saveLineupLibrary(store: LineupLibraryStore): boolean {
+  try {
+    localStorage.setItem(LINEUP_LIBRARY_STORAGE_KEY, JSON.stringify(store));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** 新增或更新单套阵容并立即写盘。@param store 当前库。@param doc 目标阵容文档。@returns 更新后的库状态。 */
@@ -82,6 +78,24 @@ export function upsertLineupDocument(
     ? store.documents.map((item) => (item.id === doc.id ? updatedDoc : item))
     : [updatedDoc, ...store.documents];
   const next: LineupLibraryStore = { version: 1, activeDocId: updatedDoc.id, documents };
+  saveLineupLibrary(next);
+  return next;
+}
+
+/** 按精确 `(docId, variantId, slotId)` 更新阵容库中的指定槽位并立即写盘。 */
+export function updateSlotInStoredLibrary(
+  store: LineupLibraryStore,
+  docId: string,
+  variantId: string,
+  slotId: string,
+  updater: (slot: ShikigamiSlotConfig) => ShikigamiSlotConfig,
+): LineupLibraryStore {
+  const updated = updateTargetedDocumentSlot(store.documents, docId, variantId, slotId, updater);
+  if (!updated) return store;
+  const next: LineupLibraryStore = {
+    ...store,
+    documents: store.documents.map((doc) => (doc.id === docId ? updated : doc)),
+  };
   saveLineupLibrary(next);
   return next;
 }
@@ -136,22 +150,35 @@ export function exportLineupLibraryJson(documents: readonly LineupDocument[]): s
   return JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), documents }, null, 2);
 }
 
-/** 从 JSON 文本导入单套或多套阵容文档。@param raw JSON 字符串。@returns 校验通过的文档列表。 */
+/** 从 JSON 文本导入单套或多套阵容文档（存在任何损坏文档直接报错拦截）。@param raw JSON 字符串。@returns 校验通过的文档列表。 */
 export function importLineupLibraryJson(raw: string): readonly LineupDocument[] {
   const parsed: unknown = JSON.parse(raw);
-  if (isLineupDocument(parsed)) return [parsed];
   if (Array.isArray(parsed)) {
-    const valid = parsed.filter(isLineupDocument);
-    if (valid.length === 0) throw new Error('导入数组中未找到合法的阵容文档');
-    return valid;
+    if (parsed.length === 0) throw new Error('导入数组中未找到合法的阵容文档');
+    const valid = parsed.map((item) => sanitizeLineupDocument(item));
+    const badIdx = valid.findIndex((doc) => doc === null);
+    if (badIdx >= 0) {
+      throw new Error(
+        `导入数组中未找到合法的阵容文档（第 ${badIdx + 1} 项：${validateLineupDocumentIssue(parsed[badIdx])}）`,
+      );
+    }
+    return valid as LineupDocument[];
   }
   if (parsed && typeof parsed === 'object') {
     const container = parsed as Record<string, unknown>;
     if (Array.isArray(container.documents)) {
-      const valid = container.documents.filter(isLineupDocument);
-      if (valid.length === 0) throw new Error('导入文件中不包含有效的阵容文档');
-      return valid;
+      if (container.documents.length === 0) throw new Error('导入文件中不包含有效的阵容文档');
+      const valid = container.documents.map((item) => sanitizeLineupDocument(item));
+      const badIdx = valid.findIndex((doc) => doc === null);
+      if (badIdx >= 0) {
+        throw new Error(
+          `导入文件中不包含有效的阵容文档（第 ${badIdx + 1} 项：${validateLineupDocumentIssue(container.documents[badIdx])}）`,
+        );
+      }
+      return valid as LineupDocument[];
     }
+    const single = sanitizeLineupDocument(parsed);
+    if (single) return [single];
   }
   throw new Error('JSON 结构不符合崽记阵容导入格式');
 }

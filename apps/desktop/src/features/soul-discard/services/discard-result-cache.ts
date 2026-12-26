@@ -10,10 +10,11 @@ export {
 } from '../model/discard-cache-meta';
 export type { DiscardSnapshotMeta } from '../model/discard-cache-meta';
 
-/** localStorage 持久化键名、结构版本、最大保留账号数与交互态防抖落盘间隔（毫秒）。 */
+/** localStorage 持久化键名、结构版本、最大保留账号数、内存 LRU 上限与交互态防抖落盘间隔（毫秒）。 */
 const storageKey = 'zaiji-soul-discard-cache-v1';
 const cacheVersion = 1;
 const maxPersistedAccounts = 3;
+const maxMemoryAccounts = 5;
 const persistDebounceMs = 300;
 
 /** 按账号保存的完整 +15 满级整理缓存条目。 */
@@ -46,9 +47,8 @@ function ensurePageHideFlushBound(): void {
     pageHideBound ||
     typeof window === 'undefined' ||
     typeof window.addEventListener !== 'function'
-  ) {
+  )
     return;
-  }
   pageHideBound = true;
   window.addEventListener('pagehide', flushDiscardResultCache);
 }
@@ -94,12 +94,11 @@ function readPersistedMap(): Record<string, DiscardResultCacheEntry> {
 
 /** 仅保留需要展示与统计复核的行（跳过已达标保留的明细），大幅降低 localStorage 体积。 */
 function compactEntryForStorage(entry: DiscardResultCacheEntry): DiscardResultCacheEntry {
-  const rows = entry.rows.filter(
-    (row) => row.status === 'candidate' || row.status === 'needs-data',
-  );
-  return { ...entry, rows };
+  return {
+    ...entry,
+    rows: entry.rows.filter((row) => row.status === 'candidate' || row.status === 'needs-data'),
+  };
 }
-
 /** 将多账号缓存表按最近分析时间截断并持久化至 localStorage，超出配额时安全降级。 */
 function writePersistedMap(entries: Record<string, DiscardResultCacheEntry>): void {
   try {
@@ -114,7 +113,6 @@ function writePersistedMap(entries: Record<string, DiscardResultCacheEntry>): vo
     /* localStorage 不可用或配额不足时保留内存缓存即可。 */
   }
 }
-
 /** 立即将待落盘的交互态变更合并写入 localStorage，并清理防抖定时器。@returns 无返回值。 */
 export function flushDiscardResultCache(): void {
   if (persistTimer !== null) {
@@ -131,21 +129,36 @@ export function flushDiscardResultCache(): void {
   writePersistedMap(persisted);
 }
 
-/** 读取指定账号上一次的满级整理缓存（优先命中内存，其次恢复 localStorage）。 */
+/** 写入或刷新内存 LRU 缓存（最多保留最近访问的 5 个账号，淘汰前自动刷盘未持久化脏键）。 */
+function setMemoryEntry(accountKey: string, entry: DiscardResultCacheEntry): void {
+  memoryCache.delete(accountKey);
+  memoryCache.set(accountKey, entry);
+  while (memoryCache.size > maxMemoryAccounts) {
+    const oldest = memoryCache.keys().next().value;
+    if (oldest === undefined) break;
+    if (dirtyAccountKeys.has(oldest)) flushDiscardResultCache();
+    memoryCache.delete(oldest);
+  }
+}
+
+/** 读取指定账号上一次的满级整理缓存（优先命中内存并刷新 LRU，其次恢复 localStorage）。 */
 export function readDiscardResultCache(accountKey: string): DiscardResultCacheEntry | null {
   if (!accountKey || accountKey === 'none') return null;
   const mem = memoryCache.get(accountKey);
-  if (mem) return mem;
+  if (mem) {
+    setMemoryEntry(accountKey, mem);
+    return mem;
+  }
   const persisted = readPersistedMap()[accountKey];
   if (!persisted) return null;
-  memoryCache.set(accountKey, persisted);
+  setMemoryEntry(accountKey, persisted);
   return persisted;
 }
 
 /** 写入指定账号的满级整理缓存，立即刷新内存并持久化至 localStorage（分析完成时调用）。 */
 export function writeDiscardResultCache(entry: DiscardResultCacheEntry): void {
   if (!entry.accountKey || entry.accountKey === 'none') return;
-  memoryCache.set(entry.accountKey, entry);
+  setMemoryEntry(entry.accountKey, entry);
   dirtyAccountKeys.delete(entry.accountKey);
   const persisted = readPersistedMap();
   persisted[entry.accountKey] = entry;
@@ -167,7 +180,7 @@ export function updateDiscardResultCacheState(
 ): void {
   const existing = readDiscardResultCache(accountKey);
   if (!existing) return;
-  memoryCache.set(accountKey, {
+  setMemoryEntry(accountKey, {
     ...existing,
     manualKeptIds: [...patch.manualKeptIds],
     selectedIds: [...patch.selectedIds],

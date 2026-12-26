@@ -100,6 +100,6 @@ describe('一键提升筛选 · PVE 综合排序与满属性多有效扫描', ()
     const grouped = buildGlobalUpgradeBuckets(null, emptyPve, buckets, 20);
     const flat = flattenGlobalUpgradeBuckets(grouped);
     expect(new Set(flat.map((i) => i.embryo.uid)).size).toBe(flat.length);
-    expect(fullAnalysisCacheVersion).toBe(6);
+    expect(fullAnalysisCacheVersion).toBe(7);
   });
 });

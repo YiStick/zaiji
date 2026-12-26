@@ -11,6 +11,7 @@ import {
 } from './pve-hero-stats';
 import { solveLinearPve } from './pve-linear-solver';
 import { createTaskProjection } from './pve-prune';
+import { solveScatterBranchAndBoundPve } from './pve-scatter-branch-solver';
 import type {
   PveAssistCardResult,
   PveBatchProgress,
@@ -114,6 +115,20 @@ export function solvePveTask(index: PveSoulIndex, task: PveSolveTask): PveLoadou
       validInnateOnly: task.validInnateOnly,
       maxBranches,
       pruneCache: task.pruneCache,
+    });
+    items = matched.items;
+    visited = matched.visited;
+    truncated = matched.truncated;
+  } else {
+    const matched = solveScatterBranchAndBoundPve({
+      index,
+      projection,
+      requireFullCrit: task.requireFullCrit,
+      minSpeed: task.minSpeed,
+      strictMinSpeed: task.strictMinSpeed,
+      mainAttrs: task.mainAttrs,
+      validInnateOnly: task.validInnateOnly,
+      maxBranches,
     });
     items = matched.items;
     visited = matched.visited;
