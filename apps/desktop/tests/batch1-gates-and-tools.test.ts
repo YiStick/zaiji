@@ -127,4 +127,29 @@ describe('批次 1 静态门禁防绕过对抗测试', () => {
     expect(publishSection).toContain('GH_REPO: ${{ github.repository }}');
     expect(publishSection).toContain('update-manifest.json');
   });
+
+  it('CI detect-and-guard 预检脚本传递导入闭包仅依赖 node:* 内置模块（无需 pnpm install 即可冷跑）', () => {
+    const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+    const queue = [
+      join(repoRoot, 'tools/ci-change-scope.ts'),
+      join(repoRoot, 'tools/verify-commit-msg.ts'),
+      join(repoRoot, 'apps/desktop/tools/verify-monorepo.ts'),
+    ];
+    const visited = new Set<string>();
+    const importRe = /(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]/g;
+
+    while (queue.length > 0) {
+      const current = queue.pop()!;
+      if (visited.has(current)) continue;
+      visited.add(current);
+      const src = readFileSync(current, 'utf8');
+      for (const match of src.matchAll(importRe)) {
+        const spec = match[1]!;
+        if (spec.startsWith('node:')) continue;
+        expect(spec.startsWith('.'), `${current} 严禁在预检闭包中导入第三方包 ${spec}`).toBe(true);
+        queue.push(resolve(dirname(current), spec));
+      }
+    }
+    expect(visited.size).toBeGreaterThanOrEqual(12);
+  });
 });

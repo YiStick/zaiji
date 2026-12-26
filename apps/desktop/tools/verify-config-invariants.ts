@@ -1,11 +1,11 @@
-/** @file 校验单仓库关键配置与架构不变量：Tauri 标识、Vite AST 热更新排除、子包依赖规范与多开纯 Rust 边界。 */
+/** @file 校验单仓库关键配置与架构不变量：Tauri 标识、Vite 词法/结构热更新排除、子包依赖规范与多开纯 Rust 边界。 */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   cargoTomlDependsOnTauri,
-  extractViteOptimizeExcludeFromAst,
+  extractViteOptimizeExclude,
   isRecord,
 } from './verify-config-parsers.ts';
 
@@ -71,9 +71,9 @@ export function auditConfigInvariants(
 
   const vitePath = 'apps/desktop/vite.config.ts';
   const viteAbs = resolve(root, vitePath);
-  const excludedSet = extractViteOptimizeExcludeFromAst(readFileSync(viteAbs, 'utf8'), viteAbs);
+  const excludedSet = extractViteOptimizeExclude(readFileSync(viteAbs, 'utf8'));
   if (!excludedSet) {
-    violations.push({ file: vitePath, reason: '缺少有效的 optimizeDeps.exclude AST 数组配置段。' });
+    violations.push({ file: vitePath, reason: '缺少有效的 optimizeDeps.exclude 数组配置段。' });
   } else {
     for (const pkg of REQUIRED_OPTIMIZE_EXCLUDE) {
       if (!excludedSet.has(pkg)) {
