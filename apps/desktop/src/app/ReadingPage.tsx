@@ -45,7 +45,6 @@ export function ReadingPage({
     <PageFrame
       page={pageDefinitions.reading}
       skeleton="utility"
-      headerVariant="integrated"
       className="archive-page"
       actions={
         <Button

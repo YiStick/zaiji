@@ -1,4 +1,4 @@
-/** @file 验证御魂整理卡片头部防断字、主/首领固有/副属性统一区块、固有独立高亮及批量复核弹窗固有展示。 */
+/** @file 验证御魂整理卡片头部首领固有上移、等高属性区、副属性有效/歪四级对比类名及批量复核弹窗展示。 */
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { DiscardBatchDialog } from '../../src/features/soul-discard/components/DiscardBatchDialog';
@@ -6,6 +6,23 @@ import { DiscardSoulCard } from '../../src/features/soul-discard/components/Disc
 import { defaultRulePresetsStore } from '../../src/features/soul-discard/model/rule-preset-builtins';
 import type { RuleEvaluationRow } from '../../src/features/soul-discard/model/rule-preset-engine';
 import type { AccountSnapshot } from '../../src/shared/types/account-types';
+
+/** 构造单条副属性测试样本。@param attrKey 属性键。@param value 数值。@param upgradeCount 强化次数。@param isEffective 是否有效。@param isCore 是否核心。@returns 副属性明细。 */
+const sub = (
+  attrKey: string,
+  value: number,
+  upgradeCount: number,
+  isEffective: boolean,
+  isCore = false,
+) => ({
+  attrKey,
+  value,
+  totalCount: upgradeCount + 1,
+  upgradeCount,
+  isEffective,
+  isCore,
+  isForbidden: false,
+});
 
 /** 构造 +15 御魂整理行样本。@param patch 覆盖字段。@returns 评估行。 */
 function makeRow(patch: Partial<RuleEvaluationRow>): RuleEvaluationRow {
@@ -26,7 +43,7 @@ function makeRow(patch: Partial<RuleEvaluationRow>): RuleEvaluationRow {
       randomAttrs: {
         attackAdditionRate: 0.0254,
         attackAdditionVal: 21.84,
-        maxHpAdditionRate: 0.0803,
+        maxHpAdditionRate: 0.0553,
         maxHpAdditionVal: 298.29,
       },
     },
@@ -39,42 +56,11 @@ function makeRow(patch: Partial<RuleEvaluationRow>): RuleEvaluationRow {
     wastedUpgrades: 4,
     effectiveScore: 0,
     substats: [
-      {
-        attrKey: 'attackAdditionRate',
-        value: 0.0254,
-        totalCount: 1,
-        upgradeCount: 0,
-        isEffective: true,
-        isCore: true,
-        isForbidden: false,
-      },
-      {
-        attrKey: 'attackAdditionVal',
-        value: 21.84,
-        totalCount: 1,
-        upgradeCount: 0,
-        isEffective: false,
-        isCore: false,
-        isForbidden: false,
-      },
-      {
-        attrKey: 'maxHpAdditionRate',
-        value: 0.0803,
-        totalCount: 3,
-        upgradeCount: 2,
-        isEffective: false,
-        isCore: false,
-        isForbidden: false,
-      },
-      {
-        attrKey: 'maxHpAdditionVal',
-        value: 298.29,
-        totalCount: 3,
-        upgradeCount: 2,
-        isEffective: false,
-        isCore: false,
-        isForbidden: false,
-      },
+      sub('speedAdditionVal', 8.35, 2, true),
+      sub('attackAdditionRate', 0.0254, 0, true, true),
+      sub('attackAdditionVal', 21.84, 0, false),
+      sub('maxHpAdditionRate', 0.0553, 1, false),
+      sub('maxHpAdditionVal', 298.29, 2, false),
     ],
     bestGroupId: 'g1',
     bestGroupName: 'A1 攻暴输出',
@@ -92,8 +78,8 @@ function makeRow(patch: Partial<RuleEvaluationRow>): RuleEvaluationRow {
   };
 }
 
-describe('DiscardSoulCard 统一属性区块与首领固有高亮', () => {
-  it('首领御魂将主属性、暖金高亮固有属性与副属性收在统一属性区内，头部清爽不塞属性', () => {
+describe('DiscardSoulCard 头部固有上移与副属性有效/歪四级对比', () => {
+  it('首领固有属性上移至头部副信息行，属性区保持纯净主+副排布并区分有效/歪强化四级对比类名', () => {
     const row = makeRow({});
     const { container } = render(
       <DiscardSoulCard
@@ -105,40 +91,54 @@ describe('DiscardSoulCard 统一属性区块与首领固有高亮', () => {
       />,
     );
 
-    // 头部仅含套装名与号位等级，不再塞主属性或固有属性文本。
+    // 头部含套装名、号位等级与上移后的首领固有香槟金胶囊，不混入主属性数值。
     const header = container.querySelector<HTMLElement>('header.discard-card-head')!;
     expect(within(header).getByRole('heading', { name: '土蜘蛛' })).toBeTruthy();
     expect(within(header).getByText('2号位 · +15')).toBeTruthy();
     expect(within(header).queryByText(/\+55%/)).toBeNull();
-    expect(within(header).queryByText(/固有/)).toBeNull();
+
+    const innatePill = within(header).getByLabelText('首领固有属性');
+    expect(innatePill.classList.contains('discard-innate-pill')).toBe(true);
+    expect(within(innatePill).getByText('固有')).toBeTruthy();
+    expect(within(innatePill).getByText('暴击')).toBeTruthy();
+    expect(within(innatePill).getByText('+8%')).toBeTruthy();
 
     // 强化胶囊与游戏内锁定状态位于同一状态行。
     const statusRow = screen.getByLabelText('强化与游戏状态');
     expect(within(statusRow).getByText(/3腿单瘸腿 · 有效强化 0\/4 次/)).toBeTruthy();
     expect(within(statusRow).getByText('游戏内已锁定')).toBeTruthy();
 
-    // 主属性、首领固有属性与 4 条副属性全部位于统一属性区（aria-label="御魂属性明细"）。
+    // 属性区仅含主属性与副属性，不再被首领固有行顶开错位。
     const attrsPanel = screen.getByRole('region', { name: '御魂属性明细' });
+    expect(within(attrsPanel).queryByLabelText('首领固有属性')).toBeNull();
     const mainRow = attrsPanel.querySelector<HTMLElement>('[data-attr-row="main"]')!;
     expect(within(mainRow).getByText('主')).toBeTruthy();
     expect(within(mainRow).getByText('攻击加成')).toBeTruthy();
     expect(within(mainRow).getByText('+55%')).toBeTruthy();
 
-    const innateRow = within(attrsPanel).getByLabelText('首领固有属性');
-    expect(innateRow.classList.contains('discard-innate-row')).toBe(true);
-    expect(within(innateRow).getByText('固有')).toBeTruthy();
-    expect(within(innateRow).getByText('暴击')).toBeTruthy();
-    expect(within(innateRow).getByText('+8%')).toBeTruthy();
-
     const substatList = within(attrsPanel).getByRole('list', { name: '副属性明细' });
-    expect(within(substatList).getAllByRole('listitem')).toHaveLength(4);
+    const items = within(substatList).getAllByRole('listitem');
+    expect(items).toHaveLength(5);
+    expect(items[0]?.classList.contains('discard-substat-row--effective-hit')).toBe(true);
+    expect(items[1]?.classList.contains('discard-substat-row--effective')).toBe(true);
+    expect(items[1]?.classList.contains('discard-substat-row--effective-hit')).toBe(false);
+    expect(items[2]?.classList.contains('discard-substat-row--wasted')).toBe(true);
+    expect(items[2]?.classList.contains('discard-substat-row--wasted-warn')).toBe(false);
+    expect(items[3]?.classList.contains('discard-substat-row--wasted-warn')).toBe(true);
+    expect(items[3]?.classList.contains('discard-substat-row--wasted-danger')).toBe(false);
+    expect(items[4]?.classList.contains('discard-substat-row--wasted-danger')).toBe(true);
+    expect(within(substatList).getByText('攻击')).toBeTruthy();
+    expect(within(substatList).getByText('生命')).toBeTruthy();
+    expect(within(substatList).queryByText(/固定(?:攻击|防御|生命)/)).toBeNull();
+    expect(within(substatList).getByText('有效 +2次')).toBeTruthy();
     expect(within(substatList).getByText('初始有效')).toBeTruthy();
     expect(within(substatList).getByText('歪')).toBeTruthy();
-    expect(within(substatList).getAllByText('歪 +2次')).toHaveLength(2);
+    expect(within(substatList).getByText('歪 +1次')).toBeTruthy();
+    expect(within(substatList).getByText('歪 +2次')).toBeTruthy();
     expect(container.querySelector('.discard-card-flow')?.textContent).toContain('A1 攻暴输出');
   });
 
-  it('普通非首领御魂不渲染固有属性高亮行，缺失主属性时稳妥显示占位符', () => {
+  it('普通非首领御魂头部不渲染固有属性胶囊，缺失主属性时稳妥显示占位符', () => {
     const row = makeRow({
       uid: 's-2',
       setName: '珍珠',
@@ -154,7 +154,7 @@ describe('DiscardSoulCard 统一属性区块与首领固有高亮', () => {
         randomAttrs: {},
       },
     });
-    render(
+    const { container } = render(
       <DiscardSoulCard
         row={row}
         selected={false}
@@ -163,7 +163,9 @@ describe('DiscardSoulCard 统一属性区块与首领固有高亮', () => {
         onKeep={vi.fn()}
       />,
     );
+    const header = container.querySelector<HTMLElement>('header.discard-card-head')!;
     const attrsPanel = screen.getByRole('region', { name: '御魂属性明细' });
+    expect(within(header).queryByLabelText('首领固有属性')).toBeNull();
     expect(within(attrsPanel).queryByLabelText('首领固有属性')).toBeNull();
     expect(within(attrsPanel).getByText('—')).toBeTruthy();
   });

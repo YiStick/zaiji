@@ -47,8 +47,8 @@
     display: inline-flex;
     align-items: center;
     gap: var(--z-space-1);
-    min-height: var(--control-compact-min-height);
-    padding: var(--z-space-1) var(--z-space-2);
+    min-height: 32px;
+    padding: 0 10px;
     border: 1px solid var(--z-border-default);
     border-radius: var(--z-radius-ctrl);
     background: var(--z-bg-surface);
@@ -60,9 +60,9 @@
   .synthesis-keep-toggle {
     display: inline-flex;
     align-items: center;
-    gap: var(--z-space-1);
-    min-height: var(--control-compact-min-height);
-    padding: var(--z-space-1) var(--z-space-2);
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 10px;
     border: 1px solid var(--z-border-default);
     border-radius: var(--z-radius-ctrl);
     background: var(--z-bg-surface);

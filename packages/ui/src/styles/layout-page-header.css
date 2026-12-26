@@ -1,0 +1,86 @@
+/* @zaiji/ui 全站统一紧凑单行页头样式（标题 + 问号悬浮说明 + 胶囊 + 右侧动作）。 */
+@layer patterns {
+  .z-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--z-space-2) var(--z-space-3);
+    min-height: 36px;
+  }
+
+  .z-page-header-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .z-page-header-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .z-page-header-title {
+    margin: 0;
+    font-size: var(--z-type-studio);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--z-text-1);
+  }
+
+  .z-page-header[data-variant="integrated"] .z-page-header-title {
+    font-size: 1.375rem;
+  }
+
+  .z-page-header-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .z-page-header-subtitle {
+    margin: 0;
+    max-width: 60ch;
+    font-size: var(--z-type-help);
+    line-height: 1.45;
+    color: var(--z-text-2);
+  }
+
+  .z-page-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--z-space-2);
+  }
+
+  .z-page-header[data-variant="compact"] {
+    padding: 0 0 var(--z-space-2);
+    border-bottom: 1px solid var(--z-border-subtle);
+  }
+
+  .z-page-header[data-variant="studio-bar"] {
+    min-height: 44px;
+    padding: 6px 14px;
+    background: var(--z-glass-bg-topbar);
+    backdrop-filter: var(--z-glass-filter-topbar);
+    border: 1px solid var(--z-glass-border);
+    border-radius: var(--z-radius-card);
+    box-shadow: var(--z-shadow-card);
+  }
+
+  .z-page-container[data-full-bleed="true"] > .z-page-header {
+    flex: 0 0 auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 6px var(--z-space-4);
+    border-inline: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--z-border-subtle);
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

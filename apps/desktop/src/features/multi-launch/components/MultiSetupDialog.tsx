@@ -37,6 +37,7 @@ export function MultiSetupDialog({
   return (
     <>
       <Button
+        size="auto"
         variant="ghost"
         className="panel multi-setup-entry"
         aria-label={title}

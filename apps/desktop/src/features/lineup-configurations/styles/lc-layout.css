@@ -2,12 +2,7 @@
 @layer features {
   .content.page-frame.lc-page-frame {
     max-width: 1580px;
-    padding: var(--z-space-4) var(--z-space-5) var(--z-space-5);
-  }
-
-  .lc-page-frame > .page-heading {
-    margin-bottom: var(--z-space-3);
-    padding: 12px 16px;
+    padding: var(--z-space-3) var(--z-space-5) var(--z-space-5);
   }
 
   .lc-root {

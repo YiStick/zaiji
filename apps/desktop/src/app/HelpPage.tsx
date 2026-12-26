@@ -51,7 +51,6 @@ export function HelpPage({ onOpenSection }: HelpPageProps) {
     <PageFrame
       page={pageDefinitions.help}
       skeleton="utility"
-      headerVariant="integrated"
       actions={
         <Button size="sm" variant="primary" onClick={replayShellTour}>
           重播主界面漫游引导

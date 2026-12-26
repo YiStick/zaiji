@@ -131,7 +131,10 @@ export function RuleGroupConditions({ group, disabled, onChange }: RuleGroupCond
       </div>
 
       {renderSubstatRow('核心有效副属性（2 腿全中核心校验以此为准）', 'coreSubstats')}
-      {renderSubstatRow('一般有效副属性（共同计入有效强化与收益分）', 'generalSubstats')}
+      {renderSubstatRow(
+        '一般有效副属性（共同计入有效强化；默认始终将速度计为有效）',
+        'generalSubstats',
+      )}
       {renderSubstatRow('必含副属性组合（须同时具备才算达标）', 'requiredAllSubstats')}
       {renderSubstatRow('雷区副属性（命中强化将阻止本组保留）', 'forbiddenSubstats', true)}
     </>

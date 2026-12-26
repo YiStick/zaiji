@@ -85,7 +85,7 @@ describe('soul-discard UI 格式化、参数面板、条件矩阵与报告 Hook 
     };
     const onGroupChange = vi.fn();
     render(<RuleGroupConditions group={group} disabled={false} onChange={onGroupChange} />);
-    const fixedAtkBtn = screen.getByRole('button', { name: '固定攻击' });
+    const fixedAtkBtn = screen.getByRole('button', { name: '攻击' });
     fireEvent.click(fixedAtkBtn);
     const critBtns = screen.getAllByRole('button', { name: '暴击' });
     fireEvent.click(critBtns[0]);

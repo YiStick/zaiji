@@ -8,8 +8,7 @@ export const UI_UPSTREAM_LOGGER = LOGGER_PACKAGE_ID;
 
 /** 布局、字体与动效层级令牌。 */
 export { DENSITY_PRESETS, RADIUS_PRESETS } from "./tokens/layout-tokens.ts";
-export { PAGE_SKELETON_SPECS } from "./tokens/layout-tokens.ts";
-export { SPACE_SCALE_PX } from "./tokens/layout-tokens.ts";
+export { PAGE_SKELETON_SPECS, SPACE_SCALE_PX } from "./tokens/layout-tokens.ts";
 export { normalizeDesignStyleId } from "./tokens/layout-tokens.ts";
 export { resolveRadiusPreset } from "./tokens/layout-tokens.ts";
 export type { DensityMode, DesignStyleId } from "./tokens/layout-tokens.ts";
@@ -97,10 +96,9 @@ export { CopyButton, CopyText, Divider, DragHandle } from "./base/index.ts";
 export { DraggableBox, DropZone, Field, FilterChip } from "./base/index.ts";
 export { IconButton, Input, Kbd, NumberInput } from "./base/index.ts";
 export { ProgressBar, ProgressBarBlock, ProgressRing } from "./base/index.ts";
-export { RadioGroup, SegmentedControl } from "./base/index.ts";
-export { Skeleton, Slider } from "./base/index.ts";
-export { SpeechBubble, Spinner, Stamp, Switch, Tabs } from "./base/index.ts";
-export { Textarea, Tooltip, truncateMiddle } from "./base/index.ts";
+export { RadioGroup, SegmentedControl, Skeleton } from "./base/index.ts";
+export { Slider, SpeechBubble, Spinner, Stamp, Tabs } from "./base/index.ts";
+export { Switch, Textarea, Tooltip, truncateMiddle } from "./base/index.ts";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./base/index.ts";
 export type { InputProps, InputVariant } from "./base/index.ts";
 export type { ChoiceMenuProps, ChoiceOption } from "./base/index.ts";
@@ -109,17 +107,13 @@ export type { SegmentedOption, TooltipProps } from "./base/index.ts";
 
 /** 页面级与区块级布局骨架原语。 */
 export { FilterToolbar, PageContainer, PageHeader } from "./layout/index.ts";
-export {
-  ResponsiveGrid,
-  ScrollTableBox,
-  WorkbenchGrid,
-} from "./layout/index.ts";
-export { SectionHeader, SplitPane, StickyActionBar } from "./layout/index.ts";
-export type {
-  SectionHeaderProps,
-  WorkbenchGridColumns,
-  WorkbenchGridProps,
-} from "./layout/index.ts";
+export { ResponsiveGrid, ScrollTableBox, SplitPane } from "./layout/index.ts";
+export { SectionHeader, StickyActionBar } from "./layout/index.ts";
+export { WorkbenchGrid } from "./layout/index.ts";
+export type { PageHeaderHelp, PageHeaderProps } from "./layout/index.ts";
+export type { PageHeaderVariant, SectionHeaderProps } from "./layout/index.ts";
+export type { WorkbenchGridColumns } from "./layout/index.ts";
+export type { WorkbenchGridProps } from "./layout/index.ts";
 
 /** 复合公共组件（弹框、浮层、表格、检索、导航与引导）。 */
 export { Breadcrumb, CommandSearch, ConfirmDialog } from "./common/index.ts";

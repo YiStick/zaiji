@@ -57,7 +57,6 @@ export function FengmoPage() {
       page={pageDefinitions['fengmo']}
       className="quiz-page"
       skeleton="utility"
-      headerVariant="integrated"
       actions={
         <Button size="sm" variant="secondary" onClick={() => setMiniPreviewOpen(true)}>
           悬浮微窗预览

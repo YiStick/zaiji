@@ -4,7 +4,7 @@
 import { formatDisplayNumber } from '../../shared/number-format';
 export { soulDisplayIdentity } from './soul-identity';
 
-/** 已核对属性的中文名称与百分比显示标记。 */
+/** 已核对属性的中文名称与百分比显示标记（严格沿用游戏原版词条文字）。 */
 const attributes: Record<string, [string, boolean]> = {
   attackAdditionVal: ['攻击', false],
   attackAdditionRate: ['攻击加成', true],
@@ -18,6 +18,11 @@ const attributes: Record<string, [string, boolean]> = {
   debuffEnhance: ['效果命中', true],
   debuffResist: ['效果抵抗', true],
 };
+
+/** 全部 11 项御魂主/副属性原版中文名称（全仓御魂展示唯一真相源）。 */
+export const SOUL_ATTR_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(attributes).map(([key, [label]]) => [key, label]),
+);
 
 /**
  * 根据装备类型编号返回普通御魂的 1 至 6 号位；特殊编号返回空值。

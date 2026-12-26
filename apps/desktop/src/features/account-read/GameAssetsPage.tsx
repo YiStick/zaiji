@@ -36,7 +36,6 @@ export function GameAssetsPage({ account, goToReading }: GameAssetsPageProps) {
     <PageFrame
       page={pageDefinitions['game-assets']}
       skeleton="catalog"
-      headerVariant="compact"
       className="game-assets-content"
     >
       {data ? (

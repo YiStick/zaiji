@@ -147,5 +147,23 @@ describe("@zaiji/ui 6 类页面布局骨架原语", () => {
     expect(choiceWrap.className).toContain("z-choice-wrap--full");
     expect(choiceWrap.style.width).toBe("");
     expect(choiceWrap.style.minWidth).toBe("");
+
+    rerender(
+      <PageHeader
+        title="游戏资产"
+        subtitle="被问号收起的副标题"
+        help={{
+          label: "查看游戏资产说明",
+          title: "游戏资产说明",
+          lines: ["查看当前角色的式神、御魂与资源。"],
+        }}
+      />,
+    );
+    expect(
+      screen.getByRole("heading", { level: 1, name: "游戏资产" }),
+    ).toBeTruthy();
+    expect(screen.queryByText("被问号收起的副标题")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "查看游戏资产说明" }));
+    expect(screen.getByText("查看当前角色的式神、御魂与资源。")).toBeTruthy();
   });
 });

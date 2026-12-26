@@ -80,7 +80,7 @@ describe('御魂规则 v2 双视图编辑器与弹框完整交互覆盖', () => 
         name: '暴击 +8%',
       }),
     );
-    fireEvent.click(within(editDialog).getAllByRole('button', { name: '固定攻击' })[0]);
+    fireEvent.click(within(editDialog).getAllByRole('button', { name: '攻击' })[0]);
     fireEvent.click(within(editDialog).getByRole('button', { name: '复制规则' }));
     expect(screen.queryByRole('dialog')).toBeNull();
 

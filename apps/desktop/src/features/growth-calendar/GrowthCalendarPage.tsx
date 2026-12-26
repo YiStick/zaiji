@@ -101,7 +101,6 @@ export function GrowthCalendarPage() {
       page={pageDefinitions['growth-calendar']}
       className="growth-calendar"
       skeleton="catalog"
-      headerVariant="integrated"
     >
       <div className="growth-calendar-tabs-row">
         <div className="growth-calendar-tablist" role="tablist" aria-label="御魂日历视图">

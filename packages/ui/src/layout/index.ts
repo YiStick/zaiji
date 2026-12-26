@@ -3,6 +3,7 @@
 export { FilterToolbar, type FilterToolbarProps } from "./FilterToolbar.tsx";
 export {
   PageHeader,
+  type PageHeaderHelp,
   type PageHeaderProps,
   type PageHeaderVariant,
 } from "./PageHeader.tsx";
