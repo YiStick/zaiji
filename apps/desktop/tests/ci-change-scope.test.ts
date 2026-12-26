@@ -11,6 +11,7 @@ describe('CI 变更路径甄别器', () => {
       'AGENTS.md',
       'docs/soul-scoring-rulebook.md',
       'crates/multi-launch/README.md',
+      'apps/desktop/references/notes.md',
       '.github/ISSUE_TEMPLATE/config.yml',
       '.github/PULL_REQUEST_TEMPLATE.md',
     ]);
@@ -18,6 +19,15 @@ describe('CI 变更路径甄别器', () => {
     expect(scope.runDesktop).toBe(false);
     expect(scope.runRust).toBe(false);
     expect(scope.forceAll).toBe(false);
+
+    const nsisScope = classifyChangedFiles([
+      'README.md',
+      'apps/desktop/references/tauri-nsis-2.12.4/installer.nsi',
+    ]);
+    expect(nsisScope.forceAll).toBe(true);
+    expect(nsisScope.runFrontend).toBe(true);
+    expect(nsisScope.runDesktop).toBe(true);
+    expect(nsisScope.runRust).toBe(true);
   });
 
   it('独立离线提取台 TS 仅触发前端静态与五子包覆盖率，不触发桌面端覆盖率或 Rust', () => {

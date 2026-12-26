@@ -115,6 +115,7 @@ fn main() {
         created: expected_created,
         image: expected_image.as_deref(),
     };
+    // SAFETY: agent_path、target 与经 validate_output_dir 校验的 root 在本次同步等待期内全程有效。
     let result = unsafe { run(pid, agent_path, &target, &root) };
     if args.len() == 3 {
         // message：写入日志的执行状态。

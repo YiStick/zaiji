@@ -79,6 +79,7 @@ impl Listener {
 }
 
 /// 系统回调只记录目标进程窗口自身的事件；不进行枚举、几何读取或窗口写入。
+// SAFETY: 签名符合 Win32 WINEVENTPROC 调用约定，仅在注册钩子的消息线程内访问线程局部 LISTENERS。
 pub(super) unsafe extern "system" fn changed(
     hook: HWINEVENTHOOK,
     _: u32,

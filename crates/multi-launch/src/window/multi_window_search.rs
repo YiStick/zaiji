@@ -46,6 +46,7 @@ fn main_window_area(hwnd: HWND) -> Option<i64> {
 }
 
 // hwnd 是枚举项，data 只借用当前Search；回调不改变窗口或进程。
+// SAFETY: 签名符合 WNDENUMPROC，由同线程 EnumWindows 同步调用且 data 指向栈上存活的 Search。
 unsafe extern "system" fn visit(hwnd: HWND, data: LPARAM) -> i32 {
     // SAFETY: data 指向find调用期间存活的Search，EnumWindows同步执行回调。
     let search = unsafe { &mut *(data as *mut Search) };

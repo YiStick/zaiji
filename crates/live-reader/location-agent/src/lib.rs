@@ -19,5 +19,6 @@ pub unsafe extern "system" fn agent_run(context: *mut std::ffi::c_void) -> u32 {
         "\n",
         include_str!("location.py")
     );
+    // SAFETY: context 由启动器在远程线程存活期内保持有效并交由共用目录解析器校验空指针与 UTF-8。
     unsafe { reader_context::run(script, context) }
 }

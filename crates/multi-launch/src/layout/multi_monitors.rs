@@ -70,6 +70,7 @@ pub fn work_for_window(hwnd: windows_sys::Win32::Foundation::HWND) -> Result<REC
 }
 
 // 回调只收集操作系统返回的显示器；工作区可位于主屏幕左侧或上方。
+// SAFETY: 签名匹配 MONITORENUMPROC；data 由同栈帧同步执行的 EnumDisplayMonitors 传入有效 Vec<LayoutMonitor> 指针。
 unsafe extern "system" fn collect(monitor: HMONITOR, _: HDC, _: *mut RECT, data: LPARAM) -> i32 {
     let monitors = unsafe { &mut *(data as *mut Vec<LayoutMonitor>) };
     let mut info = MONITORINFOEXW::default();

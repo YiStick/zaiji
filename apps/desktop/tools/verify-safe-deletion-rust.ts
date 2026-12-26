@@ -1,77 +1,99 @@
-/** @file 提取生产 Rust 源码中的非测试代码行，精准跳过内联或单行 `#[cfg(test)]` 而不致盲后续生产代码。 */
-
-/** 剥离 Rust 字符串字面量、字符字面量与行尾 `//` 注释，防止 `"https://..."` 或 `'}'` 干扰分号与花括号计数。 */
-function stripRustLiteralsAndLineComment(trimmed: string): string {
-  let out = '';
-  let inString = false;
-  for (let i = 0; i < trimmed.length; i++) {
-    const ch = trimmed[i]!;
-    const next = trimmed[i + 1];
-    if (inString) {
-      if (ch === '\\') i += 1;
-      else if (ch === '"') inString = false;
-      continue;
-    }
-    if (ch === '/' && next === '/') break;
-    if (ch === '"') {
-      inString = true;
-      continue;
-    }
-    if (ch === "'" && (next === '\\' || trimmed[i + 2] === "'")) {
-      i += next === '\\' ? 3 : 2;
-      continue;
-    }
-    out += ch;
-  }
-  return out;
-}
-
-/** 计算已剥离字面量与注释的单行 Rust 代码中的花括号净深度变化。 */
-function braceDelta(code: string): number {
-  let delta = 0;
-  for (const ch of code) {
-    if (ch === '{') delta += 1;
-    else if (ch === '}') delta -= 1;
-  }
-  return delta;
-}
+/** @file 复用词法感知扫描器提取生产 Rust、JS/TS 与 PowerShell 非注释代码行，供安全删除门禁消费。 */
+import { scanProductionRustLines } from './rust-production-scanner.ts';
 
 /**
- * 过滤 Rust 源码中的 `#[cfg(test)]` 单条声明与内联测试模块，仅返回需要门禁审计的生产行与 1-based 行号。
+ * 过滤 Rust 源码中的 `#[cfg(test)]` 单条声明与内联测试模块，返回含纯代码骨架的生产行列表。
  * @param lines 原始源码行数组。
- * @returns 仅包含生产代码行的 `{ lineNo, trimmed }` 列表。
+ * @returns 仅包含生产代码行的 `{ lineNo, trimmed, code }` 列表。
  */
 export function collectProductionRustLines(
   lines: readonly string[],
-): readonly { readonly lineNo: number; readonly trimmed: string }[] {
-  const result: { readonly lineNo: number; readonly trimmed: string }[] = [];
-  let pending = false;
-  let braceDepth = 0;
+): readonly { readonly lineNo: number; readonly trimmed: string; readonly code: string }[] {
+  return scanProductionRustLines(lines.join('\n')).map(({ lineNo, trimmed, code }) => ({
+    lineNo,
+    trimmed,
+    code,
+  }));
+}
 
-  for (let index = 0; index < lines.length; index++) {
-    const trimmed = lines[index]!.trim();
-    const code = stripRustLiteralsAndLineComment(trimmed).trim();
-    if (braceDepth > 0) {
-      braceDepth = Math.max(0, braceDepth + braceDelta(code));
+/**
+ * 剥离 PowerShell `<# ... #>` 块注释与 `#` 行注释，并合并反引号续行（保留起始 1-based 行号）。
+ * @param lines 原始脚本行数组。
+ * @returns 合并续行后的逻辑代码行。
+ */
+export function collectPs1LogicalLines(
+  lines: readonly string[],
+): readonly { readonly lineNo: number; readonly code: string }[] {
+  const stripped = lines
+    .join('\n')
+    .replace(/<#[\s\S]*?#>/g, (m) => '\n'.repeat(m.split('\n').length - 1));
+  const rawLines = stripped.split('\n');
+  const logical: { lineNo: number; code: string }[] = [];
+  let acc = '';
+  let startLine = 1;
+  for (let i = 0; i < rawLines.length; i += 1) {
+    const clean = rawLines[i]!.replace(/#.*$/, '').trim();
+    if (!acc) startLine = i + 1;
+    if (clean.endsWith('`')) {
+      acc += `${clean.slice(0, -1)} `;
       continue;
     }
-    if (pending) {
-      if (!code || /^#\[/.test(code)) continue;
-      if (code.includes('{')) {
-        braceDepth = Math.max(0, braceDelta(code));
-        pending = false;
-      } else if (code.includes(';')) {
-        pending = false;
+    const merged = `${acc}${clean}`.trim();
+    acc = '';
+    if (merged && !/^rem\b/i.test(merged)) logical.push({ lineNo: startLine, code: merged });
+  }
+  if (acc.trim()) logical.push({ lineNo: startLine, code: acc.trim() });
+  return logical;
+}
+
+/**
+ * 剥离 JS/TS 源码中的跨行 `/* ... *\/` 块注释与行尾 `//` 注释（保留字符串字面量用于识别壳命令拼接）。
+ * @param lines 原始源码行数组。
+ * @returns 每行剥离注释后的 `{ lineNo, code }` 列表。
+ */
+export function collectJsCodeLines(
+  lines: readonly string[],
+): readonly { readonly lineNo: number; readonly code: string }[] {
+  const result: { readonly lineNo: number; readonly code: string }[] = [];
+  let inBlockComment = false;
+  let stringQuote: '"' | "'" | '`' | null = null;
+
+  for (let idx = 0; idx < lines.length; idx += 1) {
+    const line = lines[idx]!;
+    let out = '';
+    for (let i = 0; i < line.length; i += 1) {
+      const ch = line[i]!;
+      const next = line[i + 1];
+      if (inBlockComment) {
+        if (ch === '*' && next === '/') {
+          inBlockComment = false;
+          out += ' ';
+          i += 1;
+        }
+        continue;
       }
-      continue;
+      if (stringQuote !== null) {
+        out += ch;
+        if (ch === '\\' && next !== undefined) {
+          out += next;
+          i += 1;
+        } else if (ch === stringQuote) {
+          stringQuote = null;
+        }
+        continue;
+      }
+      if (ch === '/' && next === '/') break;
+      if (ch === '/' && next === '*') {
+        inBlockComment = true;
+        i += 1;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === '`') stringQuote = ch;
+      out += ch;
     }
-    if (/^#\[cfg\(test\)\]/.test(code)) {
-      const rest = code.replace(/^#\[cfg\(test\)\]\s*/, '');
-      if (rest.includes('{')) braceDepth = Math.max(0, braceDelta(rest));
-      else if (!rest.includes(';')) pending = true;
-      continue;
-    }
-    result.push({ lineNo: index + 1, trimmed });
+    if (stringQuote === '"' || stringQuote === "'") stringQuote = null;
+    const trimmed = out.trim();
+    if (trimmed) result.push({ lineNo: idx + 1, code: trimmed });
   }
   return result;
 }

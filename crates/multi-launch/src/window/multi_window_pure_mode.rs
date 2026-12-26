@@ -83,7 +83,7 @@ fn enable_pure(hwnd: HWND) -> Result<(), String> {
     }
     let operation = WindowOperation::claim(hwnd)?;
     let _dpi = DpiScope::new()?;
-    // 若窗口处于最大化态，先还原为常规态，防止无标题栏后卡在放大态无法还原。
+    // SAFETY: hwnd 为调用方已核实的受管窗口句柄，IsIconic 与 IsZoomed 仅执行只读状态查询。
     if unsafe { IsIconic(hwnd) == 0 && IsZoomed(hwnd) != 0 } {
         crate::multi_layout_prepare::restore_normal(hwnd)?;
     }
@@ -96,7 +96,7 @@ fn enable_pure(hwnd: HWND) -> Result<(), String> {
     if already_pure && current & PURE_STRIP_STYLE == 0 && current_ex & PURE_STRIP_EXSTYLE == 0 {
         return Ok(());
     }
-    // before 仅在非最小化态测量，用于剥离边框后保持原客户区坐标与精确宽高。
+    // SAFETY: hwnd 仍受 WindowOperation 互斥保护，IsIconic 仅执行无副作用只读查询。
     let before = (unsafe { IsIconic(hwnd) == 0 })
         .then(|| bounds(hwnd))
         .transpose()?;
@@ -154,6 +154,7 @@ fn disable_pure(
     let stored_ex = win32::prop_bits(hwnd, PURE_EXSTYLE_PROP) & PURE_STRIP_EXSTYLE;
     let current = win32::get_long(hwnd, GWL_STYLE)?;
     let current_ex = win32::get_long(hwnd, GWL_EXSTYLE)?;
+    // SAFETY: hwnd 受 WindowOperation 保护，IsIconic 与 IsZoomed 仅只读查询当前最小化/最大化位。
     let before = (unsafe { IsIconic(hwnd) == 0 && IsZoomed(hwnd) == 0 })
         .then(|| bounds(hwnd))
         .transpose()?;

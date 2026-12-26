@@ -12,6 +12,7 @@ use windows_sys::Win32::System::LibraryLoader::{
 };
 
 // 查找目标进程中指定模块的基址；pid 为进程编号，name 为模块名。
+// SAFETY: CreateToolhelp32Snapshot 返回的有效句柄必在函数退出前 CloseHandle，MODULEENTRY32W.dwSize 已正确初始化。
 pub(crate) unsafe fn find_module(pid: u32, name: &str) -> Result<Option<usize>, String> {
     // attempts：仅对模块列表正在变化的情况做有界退避。
     let mut attempts = 0;
@@ -55,6 +56,7 @@ pub(crate) unsafe fn find_module(pid: u32, name: &str) -> Result<Option<usize>, 
 }
 
 // pid 为已经校验的目标进程；返回其系统加载入口，不假设跨进程模块基址相同。
+// SAFETY: 使用 UNCHANGED_REFCOUNT 查询本进程 kernel32 导出所属模块且不泄漏模块引用计数，路径缓冲按 WCHAR 容量传入。
 pub(crate) unsafe fn loader_address(pid: u32) -> Result<usize, String> {
     // kernel：本进程的系统模块句柄。
     let kernel = GetModuleHandleW("kernel32.dll\0".encode_utf16().collect::<Vec<_>>().as_ptr());

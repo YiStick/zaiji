@@ -2,6 +2,7 @@
 use std::ffi::{c_void, CStr};
 
 // script 为入口原脚本；context 指向调用方保持有效的 NUL 结尾 UTF-8 目录，空值拒绝执行。
+// SAFETY: 调用方保证非空 context 在当前远程线程结束前指向以 NUL 终止的有效内存块。
 unsafe fn contextual_script(script: &str, context: *mut c_void) -> Result<String, ()> {
     if context.is_null() {
         return Err(());
@@ -15,6 +16,8 @@ unsafe fn contextual_script(script: &str, context: *mut c_void) -> Result<String
 }
 
 // context 必须由本项目启动器提供并在线程结束前保持有效；格式错误返回原有脚本失败码 4。
+/// # Safety
+/// `context` 必须为空指针，或指向在本次调用完成前保持有效的 NUL 结尾字节串。
 pub unsafe fn run(script: &str, context: *mut c_void) -> u32 {
     match contextual_script(script, context) {
         Ok(script) => crate::bridge_runtime::run_script(&script),

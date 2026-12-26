@@ -2,6 +2,7 @@
 # 在独立中文临时目录验证组件可迁移性，只连接本脚本创建的模拟进程。
 # ReaderRoot 为开发读取器目录；ComponentDirectory 可指定从安装包提取的三种组件。
 param([string]$ReaderRoot = (Split-Path -Parent $PSScriptRoot), [string]$ComponentDirectory = '')
+Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 # 强制以无 BOM UTF-8 解码原生工具标准输出/错误流，消除中文 Windows 默认 CP936 终端乱码误判。
 $taskUtf8 = [System.Text.UTF8Encoding]::new($false)

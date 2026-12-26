@@ -15,6 +15,7 @@ struct PythonApi {
 
 // script 是当前入口已嵌入的只读脚本；返回 0 成功、1 宿主缺失、2 导出缺失、3 尚未初始化、4 执行失败。
 pub fn run_script(script: &str) -> u32 {
+    // SAFETY: 仅只读查询当前宿主进程已加载主模块及其公开 CPython C ABI 导出符号，四个符号齐全后按 C ABI 调用。
     unsafe {
         // module 仅为当前宿主主模块，不按磁盘路径加载另一份 Python。
         let module = GetModuleHandleW(std::ptr::null());
@@ -55,6 +56,7 @@ pub fn run_script(script: &str) -> u32 {
 }
 
 // api 必须是有效宿主导出或测试替身；script 为完整脚本。所有执行结果都先释放 GIL 再返回状态码。
+// SAFETY: 调用方保证 api 函数表来自已核实的宿主 CPython 导出或单测替身，且 GIL 获取与释放严格成对执行。
 unsafe fn execute(api: &PythonApi, script: &str) -> u32 {
     if (api.initialized)() == 0 {
         return 3;

@@ -26,6 +26,7 @@ pub(crate) fn run_batch(
         safe_write_file(&directory.join(format!("{pid}.start")), b"")
             .map_err(|error| format!("无法写入读取进度：{error}"))?;
         // result 是当前进程的桥接结果，不会中断后续进程。
+        // SAFETY: dll、target 与已校验实体目录 root 在整个桥接调用期间有效，句柄由 bridge::run 内部闭环释放。
         let result = unsafe { run(pid, dll, &target, root) };
         // status 为当前进程的完成信息；使用防重解析点原子替换发布。
         let status = match result {

@@ -38,6 +38,21 @@ export function assertPrivateKeyMatchesPubkey(privateKeyPem: string, pubkeyPath:
   return derivedPub;
 }
 
+/**
+ * 解析 `--prev-dir <版本>=<目录路径>` 参数，仅按首个 `=` 切分以完整保留含 `=` 的本地目录路径。
+ * @param raw 原始参数文本。
+ * @returns 版本号与基准目录对。
+ */
+export function parsePrevDirArg(raw: string): { version: string; dir: string } {
+  const eq = raw.indexOf('=');
+  const ver = eq > 0 ? raw.slice(0, eq).trim() : '';
+  const dir = eq > 0 ? raw.slice(eq + 1).trim() : '';
+  if (!ver || !dir) {
+    throw new Error('--prev-dir 格式必须为 <版本>=<解压目录>');
+  }
+  return { version: ver, dir };
+}
+
 /** 解析命令行参数并执行发版增量更新产物生成。 */
 function runCli(): void {
   const args = process.argv.slice(2);
@@ -48,9 +63,7 @@ function runCli(): void {
   const prevDirs: { version: string; dir: string }[] = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--prev-dir' && args[i + 1]) {
-      const [ver, dir] = args[i + 1]!.split('=');
-      if (!ver || !dir) throw new Error('--prev-dir 格式必须为 <版本>=<解压目录>');
-      prevDirs.push({ version: ver, dir });
+      prevDirs.push(parsePrevDirArg(args[i + 1]!));
     }
   }
   const version = readFlag('--version');
