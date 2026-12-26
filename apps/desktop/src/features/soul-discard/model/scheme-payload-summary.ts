@@ -18,24 +18,43 @@ function decodeBase64(base64: string): Uint8Array {
   return bytes;
 }
 
-/** 使用 Web 标准 `DecompressionStream('deflate')` 解压 zlib 载荷，无需第三方依赖。@param compressed 压缩字节。@returns 解压后的原始二进制块。 */
-async function inflateZlibBytes(compressed: Uint8Array): Promise<Uint8Array> {
+const MAX_INFLATED_SCHEME_BYTES = 16 * 1024 * 1024;
+const MAX_SUMMARY_CACHE_ENTRIES = 64;
+
+/** 使用 Web 标准 `DecompressionStream('deflate')` 有界解压 zlib 载荷（16 MiB 上限且捕获写入流异常）。@param compressed 压缩字节。@returns 解压后的原始二进制块。 */
+export async function inflateZlibBytes(compressed: Uint8Array): Promise<Uint8Array> {
   if (typeof DecompressionStream === 'undefined')
     throw new Error('当前运行环境不支持 DecompressionStream 解压');
   const stream = new DecompressionStream('deflate');
   const writer = stream.writable.getWriter();
   const payload = new Uint8Array(compressed.byteLength);
   payload.set(compressed);
-  void writer.write(payload);
-  void writer.close();
+  let writeError: unknown = null;
+  const writePromise = writer
+    .write(payload)
+    .then(() => writer.close())
+    .catch((err: unknown) => {
+      writeError = err;
+    });
   const reader = stream.readable.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    total += value.byteLength;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_INFLATED_SCHEME_BYTES) {
+        await reader.cancel().catch(() => undefined);
+        throw new Error('方案载荷解压体积超出 16 MB 安全上限');
+      }
+      chunks.push(value);
+    }
+  } finally {
+    await writePromise;
+  }
+  if (writeError !== null) {
+    throw writeError instanceof Error ? writeError : new Error(String(writeError));
   }
   const merged = new Uint8Array(total);
   let offset = 0;
@@ -92,10 +111,19 @@ const summaryCache = new Map<string, SchemePayloadSummary>();
  */
 export async function decodeSchemePayloadSummary(payload: string): Promise<SchemePayloadSummary> {
   const cached = summaryCache.get(payload);
-  if (cached) return cached;
+  if (cached) {
+    summaryCache.delete(payload);
+    summaryCache.set(payload, cached);
+    return cached;
+  }
   if (!/^eN[A-Za-z0-9+/=]+$/.test(payload)) throw new Error('方案载荷格式无效');
   const raw = await inflateZlibBytes(decodeBase64(payload));
   const summary = parseSchemeBinaryBuffer(raw);
   summaryCache.set(payload, summary);
+  while (summaryCache.size > MAX_SUMMARY_CACHE_ENTRIES) {
+    const oldest = summaryCache.keys().next().value;
+    if (oldest === undefined) break;
+    summaryCache.delete(oldest);
+  }
   return summary;
 }

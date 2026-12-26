@@ -117,8 +117,8 @@ export function decodeTaSoulConfig(raw: MsgPackValue | undefined): SlotSoulRequi
       if (!Array.isArray(item) || item.length < 3 || typeof item[0] !== 'number') continue;
       const stat = CODE_TO_STAT.get(Math.trunc(item[0]));
       if (!stat) continue;
-      const min = typeof item[1] === 'number' ? item[1] : null;
-      const max = typeof item[2] === 'number' ? item[2] : null;
+      const min = typeof item[1] === 'number' && Number.isFinite(item[1]) ? item[1] : null;
+      const max = typeof item[2] === 'number' && Number.isFinite(item[2]) ? item[2] : null;
       bounds.push({ stat, min, max });
     }
   }
@@ -198,8 +198,10 @@ export function encodeTaSoulConfig(soul: SlotSoulRequirement): MsgPackValue {
   if (soul.extra.attackFlat) extraMap.set(2, soul.extra.attackFlat);
   if (soul.extra.crit) extraMap.set(3, soul.extra.crit);
   if (soul.extra.critDamage) extraMap.set(4, soul.extra.critDamage);
-  if (soul.targetScore !== null) extraMap.set(5, soul.targetScore);
-  if (soul.highestStat !== null) extraMap.set(6, LINEUP_STAT_META[soul.highestStat].taCode);
+  if (typeof soul.targetScore === 'number' && Number.isFinite(soul.targetScore))
+    extraMap.set(5, soul.targetScore);
+  if (soul.highestStat != null && Object.hasOwn(LINEUP_STAT_META, soul.highestStat))
+    extraMap.set(6, LINEUP_STAT_META[soul.highestStat].taCode);
   const encodeMain = (list: readonly SoulMainAttrKey[]): number[] =>
     list.map((key) => MAIN_ATTR_TO_CODE.get(key)).filter((v): v is number => v !== undefined);
   return [

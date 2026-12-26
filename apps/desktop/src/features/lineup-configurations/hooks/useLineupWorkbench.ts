@@ -18,6 +18,7 @@ import {
   loadLineupLibrary,
   saveLineupLibrary,
   saveSoulCalculatorHandoff,
+  updateSlotInStoredLibrary,
   upsertLineupDocument,
 } from '../services/lineup-storage';
 import type { LineupLibraryStore } from '../services/lineup-storage';
@@ -66,51 +67,55 @@ export function useLineupWorkbench({ snapshot, onOpenSection }: UseLineupWorkben
     saveLineupViewMode(nextMode);
   }, []);
 
-  const selectDocument = useCallback((docId: string) => {
-    setStore((prev) => {
-      const next: LineupLibraryStore = { ...prev, activeDocId: docId };
-      saveLineupLibrary(next);
-      return next;
-    });
-    setSelectedSlotId('slot-1');
-  }, []);
-
-  const updateActiveDocument = useCallback((updater: (doc: LineupDocument) => LineupDocument) => {
-    setStore((prev) => {
-      const current =
-        prev.documents.find((doc) => doc.id === prev.activeDocId) ?? prev.documents[0];
-      return upsertLineupDocument(prev, updater(current));
-    });
-  }, []);
-
-  const updateActiveVariant = useCallback(
-    (updater: (variant: LineupVariant) => LineupVariant) => {
-      updateActiveDocument((doc) => mapActiveVariant(doc, updater));
+  const selectDocument = useCallback(
+    (docId: string) => {
+      setStore((prev) => {
+        const next: LineupLibraryStore = { ...prev, activeDocId: docId };
+        if (!saveLineupLibrary(next)) showToast('本地存储空间不足，切换状态仅在当前会话生效');
+        return next;
+      });
+      setSelectedSlotId('slot-1');
     },
+    [showToast],
+  );
+  const updateActiveDocument = useCallback((updater: (doc: LineupDocument) => LineupDocument) => {
+    setStore((prev) =>
+      upsertLineupDocument(
+        prev,
+        updater(prev.documents.find((doc) => doc.id === prev.activeDocId) ?? prev.documents[0]),
+      ),
+    );
+  }, []);
+  const updateDocumentSlot = useCallback(
+    (
+      docId: string,
+      variantId: string,
+      slotId: string,
+      updater: (slot: ShikigamiSlotConfig) => ShikigamiSlotConfig,
+    ) => setStore((prev) => updateSlotInStoredLibrary(prev, docId, variantId, slotId, updater)),
+    [],
+  );
+  const updateActiveVariant = useCallback(
+    (updater: (variant: LineupVariant) => LineupVariant) =>
+      updateActiveDocument((doc) => mapActiveVariant(doc, updater)),
     [updateActiveDocument],
   );
-
   const updateSlot = useCallback(
-    (slotId: string, updater: (slot: ShikigamiSlotConfig) => ShikigamiSlotConfig) => {
+    (slotId: string, updater: (slot: ShikigamiSlotConfig) => ShikigamiSlotConfig) =>
       updateActiveVariant((variant) => ({
         ...variant,
         slots: variant.slots.map((slot) => (slot.id === slotId ? updater(slot) : slot)),
-      }));
-    },
+      })),
     [updateActiveVariant],
   );
-
   const updateOnmyoji = useCallback(
-    (updater: (onmyoji: OnmyojiSlotConfig) => OnmyojiSlotConfig) => {
-      updateActiveVariant((variant) => ({ ...variant, onmyoji: updater(variant.onmyoji) }));
-    },
+    (updater: (onmyoji: OnmyojiSlotConfig) => OnmyojiSlotConfig) =>
+      updateActiveVariant((variant) => ({ ...variant, onmyoji: updater(variant.onmyoji) })),
     [updateActiveVariant],
   );
-
   const moveSlot = useCallback(
-    (index: number, delta: -1 | 1) => {
-      updateActiveVariant((variant) => swapVariantSlots(variant, index, delta));
-    },
+    (index: number, delta: -1 | 1) =>
+      updateActiveVariant((variant) => swapVariantSlots(variant, index, delta)),
     [updateActiveVariant],
   );
 
@@ -183,6 +188,7 @@ export function useLineupWorkbench({ snapshot, onOpenSection }: UseLineupWorkben
     updateActiveDocument,
     updateActiveVariant,
     updateSlot,
+    updateDocumentSlot,
     updateOnmyoji,
     moveSlot,
     addVariant,

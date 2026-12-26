@@ -6,40 +6,51 @@ export const MAX_SOUL_RULE_GROUPS = 600;
 const VALID_LEG_MODES = new Set(['never', 'full-only', 'normal']);
 const VALID_BUILTIN_BASES = new Set(['high-strict', 'medium-balanced', 'low-novice']);
 const VALID_RULE_TIERS = new Set(['L1', 'L2', 'L3']);
-const VALID_ARCHETYPES = new Set([
-  'A1',
-  'A2',
-  'A3',
-  'A4',
-  'A5',
-  'A6',
-  'A7',
-  'A8',
-  'A9',
-  'A10',
-  'A11',
-  'A12',
-  'A13',
-  'A14',
-]);
+const VALID_ARCHETYPES = new Set(Array.from({ length: 14 }, (_, idx) => `A${idx + 1}`));
+const VALID_SOUL_ATTR_KEYS = new Set(
+  'attackAdditionVal,attackAdditionRate,defenseAdditionVal,defenseAdditionRate,maxHpAdditionVal,maxHpAdditionRate,speedAdditionVal,critRateAdditionVal,critPowerAdditionVal,debuffEnhance,debuffResist,攻击,攻击加成,防御,防御加成,生命,生命加成,速度,暴击,暴击伤害,效果命中,效果抵抗'.split(
+    ',',
+  ),
+);
+const LEGACY_V1_SLOT_MAIN_RE = /^[1-6]:[^:\s]{1,16}$/;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
-
 function isIntInRange(value: unknown, min: number, max: number): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
 }
-
 function isNumInRange(value: unknown, min: number, max: number): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
 }
-
-function isStringArray(value: unknown, maxLen: number): value is string[] {
+function isStringArray(value: unknown, maxLen: number, maxItemLen = 64): value is string[] {
   return (
     Array.isArray(value) &&
     value.length <= maxLen &&
-    value.every((item) => typeof item === 'string')
+    value.every(
+      (item) => typeof item === 'string' && item.trim().length > 0 && item.length <= maxItemLen,
+    )
+  );
+}
+function isAttrKeyArray(value: unknown, maxLen = 16): value is string[] {
+  return (
+    Array.isArray(value) &&
+    value.length <= maxLen &&
+    value.every((item) => typeof item === 'string' && VALID_SOUL_ATTR_KEYS.has(item))
+  );
+}
+function isSlotMainPairArray(value: unknown): boolean {
+  return (
+    Array.isArray(value) &&
+    value.length <= 36 &&
+    value.every(
+      (item) =>
+        (typeof item === 'string' && LEGACY_V1_SLOT_MAIN_RE.test(item)) ||
+        (isRecord(item) &&
+          isIntInRange(item.slot, 1, 6) &&
+          typeof item.main === 'string' &&
+          VALID_SOUL_ATTR_KEYS.has(item.main)),
+    )
   );
 }
 
@@ -49,17 +60,20 @@ export function validateRuleGroup(group: unknown): void {
     !isRecord(group) ||
     typeof group.id !== 'string' ||
     !group.id.trim() ||
+    group.id.length > 80 ||
     typeof group.name !== 'string' ||
     !group.name.trim() ||
+    group.name.length > 80 ||
     typeof group.enabled !== 'boolean' ||
     typeof group.description !== 'string' ||
-    !Array.isArray(group.setNames) ||
-    !Array.isArray(group.slotMainPairs) ||
-    !Array.isArray(group.innateStats) ||
-    !Array.isArray(group.coreSubstats) ||
-    !Array.isArray(group.generalSubstats) ||
-    !Array.isArray(group.requiredAllSubstats) ||
-    !Array.isArray(group.forbiddenSubstats) ||
+    group.description.length > 240 ||
+    !isStringArray(group.setNames, 100, 64) ||
+    !isSlotMainPairArray(group.slotMainPairs) ||
+    !isAttrKeyArray(group.innateStats) ||
+    !isAttrKeyArray(group.coreSubstats) ||
+    !isAttrKeyArray(group.generalSubstats) ||
+    !isAttrKeyArray(group.requiredAllSubstats) ||
+    !isAttrKeyArray(group.forbiddenSubstats) ||
     !isIntInRange(group.minEffectiveScore, 0, 9) ||
     !isIntInRange(group.minEffectiveUpgrades, 0, 5) ||
     typeof group.extremeSingleAttr !== 'boolean'
@@ -121,6 +135,11 @@ function validateLegacyV1Policy(preset: Record<string, unknown>): void {
     throw new Error('旧版御魂规则方案策略参数无效。');
 }
 
+function validateGroupList(value: unknown, errorMsg: string): void {
+  if (!Array.isArray(value) || value.length > MAX_SOUL_RULE_GROUPS) throw new Error(errorMsg);
+  for (const group of value) validateRuleGroup(group);
+}
+
 /** 校验单套御魂规则方案（支持 v2 全量/紧凑增量及 v1 旧版导入）。@param preset 未知方案对象。@returns 无返回值。 */
 export function validateSingleSoulRulePreset(preset: unknown): void {
   if (
@@ -138,11 +157,11 @@ export function validateSingleSoulRulePreset(preset: unknown): void {
   validateExtremeProtection(preset.extremeProtection);
   if (preset.upgradePolicy !== undefined) validateUpgradePolicy(preset.upgradePolicy);
   else validateLegacyV1Policy(preset);
-
-  if (preset.baseBuiltinId !== undefined) {
-    if (typeof preset.baseBuiltinId !== 'string' || !VALID_BUILTIN_BASES.has(preset.baseBuiltinId))
-      throw new Error('关联内置模板编号无效。');
-  }
+  if (
+    preset.baseBuiltinId !== undefined &&
+    (typeof preset.baseBuiltinId !== 'string' || !VALID_BUILTIN_BASES.has(preset.baseBuiltinId))
+  )
+    throw new Error('关联内置模板编号无效。');
   if (
     preset.disabledGroupIds !== undefined &&
     !isStringArray(preset.disabledGroupIds, MAX_SOUL_RULE_GROUPS)
@@ -153,21 +172,11 @@ export function validateSingleSoulRulePreset(preset: unknown): void {
     !isStringArray(preset.deletedGroupIds, MAX_SOUL_RULE_GROUPS)
   )
     throw new Error('删除规则编号列表无效。');
-  if (preset.overrideGroups !== undefined) {
-    if (
-      !Array.isArray(preset.overrideGroups) ||
-      preset.overrideGroups.length > MAX_SOUL_RULE_GROUPS
-    )
-      throw new Error('覆写规则组数量超出上限。');
-    for (const group of preset.overrideGroups) validateRuleGroup(group);
-  }
-  if (preset.groups !== undefined) {
-    if (!Array.isArray(preset.groups) || preset.groups.length > MAX_SOUL_RULE_GROUPS)
-      throw new Error(`御魂规则组数量不能超过 ${MAX_SOUL_RULE_GROUPS} 条。`);
-    for (const group of preset.groups) validateRuleGroup(group);
-  } else if (!preset.baseBuiltinId) {
-    throw new Error('非模板方案必须包含完整规则组列表。');
-  }
+  if (preset.overrideGroups !== undefined)
+    validateGroupList(preset.overrideGroups, '覆写规则组数量超出上限。');
+  if (preset.groups !== undefined)
+    validateGroupList(preset.groups, `御魂规则组数量不能超过 ${MAX_SOUL_RULE_GROUPS} 条。`);
+  else if (!preset.baseBuiltinId) throw new Error('非模板方案必须包含完整规则组列表。');
 }
 
 /** 校验 `zaiji-soul-rule-presets-v1` 持久化仓库（同时兼容 v1 旧格式与 v2 紧凑格式）。@param parsed 已解析 JSON。@returns 无返回值。 */

@@ -2,8 +2,8 @@
 import type { LineupHandoffMember, LineupHandoffPayload } from '../model/lineup-handoff';
 import { createPanelBonus } from '../model/panel';
 import type { SetRule } from '../model/recipe-types';
-import { resolveDefaultHeroData } from './team-draft';
-import type { TeamDraftMember } from './team-draft';
+import { resolveDefaultHeroData, type TeamDraftMember } from './team-draft';
+import { stampResolvedMemberForm } from './useTeamMemberPanels';
 
 /** 初始套装规则：四件套与两件套均默认不限。 */
 export function initialSetRules(): SetRule[] {
@@ -35,7 +35,8 @@ export function handoffMemberToSetRules(member: LineupHandoffMember): SetRule[] 
 /** 将交接成员转换为整队可编辑草稿。@param member 交接成员。@returns 整队草稿。 */
 export function handoffMemberToDraft(member: LineupHandoffMember): TeamDraftMember {
   const fallback = resolveDefaultHeroData(member.heroName);
-  return {
+  const customBase = member.base !== undefined;
+  const draft: TeamDraftMember = {
     id: member.id,
     heroName: member.heroName,
     heroId: member.heroId ?? fallback.heroId,
@@ -56,7 +57,9 @@ export function handoffMemberToDraft(member: LineupHandoffMember): TeamDraftMemb
     floor: member.floor,
     requiredUids: member.requiredUids,
     note: member.note,
+    ...(customBase ? { customBase: true } : {}),
   };
+  return stampResolvedMemberForm(draft);
 }
 
 /** 将阵容交接载荷完整映射为整队草稿、跨成员约束与预设排除开关。@param payload 交接载荷。 */

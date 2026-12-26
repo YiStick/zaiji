@@ -7,7 +7,7 @@ import type { SpeedAnalysisReport, SpeedSolveModes } from '../model/speed-types'
 import type { GlobalUpgradeBuckets, GlobalUpgradeFilterItem } from '../model/upgrade-advisor-types';
 
 /** 统一全板块分析缓存版本号；任意板块规则或预设变更时递增以自动失效旧缓存。 */
-export const fullAnalysisCacheVersion = 6;
+export const fullAnalysisCacheVersion = 7;
 
 /** 全板块后台计算的阶段标识，按实际求解顺序推进。 */
 export type FullAnalysisPhase =

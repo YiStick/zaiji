@@ -51,17 +51,29 @@ export function resolveExportPalette(theme: string): ExportPalette {
   return THEME_PALETTES[theme] ?? THEME_PALETTES.dream;
 }
 
-/** 异步加载并解析逻辑图片路径，失败时返回 null。@param logicalSrc 逻辑路径。@returns 图片或 null。 */
+/** 异步加载并解析逻辑图片路径，取消或失败时即时返回 null。@param logicalSrc 逻辑路径。@param signal 可选取消信号。@returns 图片或 null。 */
 export async function loadLogicalImage(
   logicalSrc: string | null,
+  signal?: AbortSignal,
 ): Promise<HTMLImageElement | null> {
-  if (!logicalSrc || typeof Image === 'undefined') return null;
+  if (!logicalSrc || typeof Image === 'undefined' || signal?.aborted) return null;
   try {
     const resolved = await publishedImages.resolve(logicalSrc);
+    if (signal?.aborted) return null;
     return await new Promise<HTMLImageElement | null>((resolve) => {
       const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
+      const finish = (value: HTMLImageElement | null): void => {
+        signal?.removeEventListener('abort', onAbort);
+        resolve(value);
+      };
+      const onAbort = (): void => {
+        img.onload = null;
+        img.onerror = null;
+        finish(null);
+      };
+      signal?.addEventListener('abort', onAbort, { once: true });
+      img.onload = () => finish(img);
+      img.onerror = () => finish(null);
       img.src = resolved;
     });
   } catch {

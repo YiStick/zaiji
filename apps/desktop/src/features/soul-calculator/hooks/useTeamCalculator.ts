@@ -1,7 +1,6 @@
 /** @file 管理整队联合配装状态、跨成员关系、阵容配置导入、结果持久化缓存与 Web Worker 求解。 */
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { AccountReadState } from '../../account-read/overview';
-import type { TeamRelation } from '../model/evaluation-types';
 import type { LineupHandoffPayload } from '../model/lineup-handoff';
 import { buildCachedTeamCalculation, type CachedTeamCalculation } from '../model/team-result-cache';
 import type { TeamSearchOutcome } from '../model/team-search';
@@ -11,18 +10,14 @@ import {
   writeCachedTeamCalculation,
 } from '../services/team-result-cache-store';
 import { handoffPayloadToTeamState } from './handoff-mapping';
-import { buildSpeedOrderRelations, type TeamDraftMember } from './team-draft';
 import {
-  appendTeamDraftMember,
-  appendTeamDraftRelation,
   buildTeamSearchRequest,
   createInitialTeamBundle,
-  deleteTeamDraftMember,
-  moveTeamMember,
-  patchTeamBundleMember,
+  useTeamDraftActions,
   type TeamDraftBundle,
 } from './team-draft-ops';
 import { useSoulSearch } from './useSoulSearch';
+import { precheckTeamMembers, useTeamMemberPanels } from './useTeamMemberPanels';
 
 /** 管理整队联合配装工作台的完整交互、结果缓存与异步求解。@param account 当前账号快照状态。 */
 export function useTeamCalculator(account: AccountReadState) {
@@ -35,134 +30,116 @@ export function useTeamCalculator(account: AccountReadState) {
   );
   const [resultOpen, setResultOpen] = useState(false);
   const [error, setError] = useState('');
+  const [needsRead, setNeedsRead] = useState(false);
+  const runSeqRef = useRef(0);
   const search = useSoulSearch();
+  const { cancelTeam: cancelTeamWorker, setTeamError } = search;
+  const panelLoading = useTeamMemberPanels(draft.members, setDraft);
   const outcome: TeamSearchOutcome | null = cachedTeam?.outcome ?? null;
+
+  useEffect(() => {
+    runSeqRef.current += 1;
+    cancelTeamWorker();
+    setError('');
+    setTeamError('');
+    setNeedsRead(false);
+  }, [account.data, cancelTeamWorker, setTeamError]);
 
   const activeMember = useMemo(
     () =>
       draft.members.find((item) => item.id === draft.activeMemberId) ?? draft.members[0] ?? null,
     [draft.members, draft.activeMemberId],
   );
+  const actions = useTeamDraftActions(setDraft);
+  const abortActiveTeam = useCallback((): void => {
+    runSeqRef.current += 1;
+    cancelTeamWorker();
+    setTeamError('');
+    setNeedsRead(false);
+  }, [cancelTeamWorker, setTeamError]);
 
-  const setLineupTitle = useCallback(
-    (lineupTitle: string) => setDraft((cur) => ({ ...cur, lineupTitle })),
-    [],
+  const importFromHandoff = useCallback(
+    (payload: LineupHandoffPayload): void => {
+      abortActiveTeam();
+      const next = handoffPayloadToTeamState(payload);
+      setDraft({
+        lineupTitle: next.title,
+        members: next.members,
+        activeMemberId: next.members[0]?.id ?? '',
+        relations: next.relations,
+        excludePresets: next.excludePresets,
+        extraExcludedUids: next.excludedUids,
+      });
+      setCachedTeam(null);
+      clearCachedTeamCalculation();
+      setResultOpen(false);
+      setError('');
+    },
+    [abortActiveTeam],
   );
-  const setActiveMemberId = useCallback(
-    (activeMemberId: string) => setDraft((cur) => ({ ...cur, activeMemberId })),
-    [],
-  );
-  const setExcludePresets = useCallback(
-    (excludePresets: boolean) => setDraft((cur) => ({ ...cur, excludePresets })),
-    [],
-  );
-  const updateMember = useCallback(
-    (id: string, patch: Partial<TeamDraftMember>) =>
-      setDraft((cur) => patchTeamBundleMember(cur, id, patch)),
-    [],
-  );
-  const addMember = useCallback(() => setDraft(appendTeamDraftMember), []);
-  const removeMember = useCallback(
-    (id: string) => setDraft((cur) => deleteTeamDraftMember(cur, id)),
-    [],
-  );
-  const moveMember = useCallback(
-    (id: string, delta: -1 | 1) =>
-      setDraft((cur) => ({ ...cur, members: moveTeamMember(cur.members, id, delta) })),
-    [],
-  );
-  const generateSpeedChain = useCallback(
-    () => setDraft((cur) => ({ ...cur, relations: buildSpeedOrderRelations(cur.members) })),
-    [],
-  );
-  const addRelation = useCallback(() => setDraft(appendTeamDraftRelation), []);
-  const updateRelation = useCallback(
-    (index: number, next: TeamRelation) =>
-      setDraft((cur) => ({
-        ...cur,
-        relations: cur.relations.map((item, idx) => (idx === index ? next : item)),
-      })),
-    [],
-  );
-  const removeRelation = useCallback(
-    (index: number) =>
-      setDraft((cur) => ({ ...cur, relations: cur.relations.filter((_, idx) => idx !== index) })),
-    [],
-  );
-
-  const importFromHandoff = useCallback((payload: LineupHandoffPayload): void => {
-    const next = handoffPayloadToTeamState(payload);
-    setDraft({
-      lineupTitle: next.title,
-      members: next.members,
-      activeMemberId: next.members[0]?.id ?? '',
-      relations: next.relations,
-      excludePresets: next.excludePresets,
-      extraExcludedUids: next.excludedUids,
-    });
-    setCachedTeam(null);
-    clearCachedTeamCalculation();
-    setResultOpen(false);
-    setError('');
-  }, []);
 
   const resetTeam = useCallback((): void => {
+    abortActiveTeam();
     setDraft(createInitialTeamBundle());
     setCachedTeam(null);
     clearCachedTeamCalculation();
     setResultOpen(false);
     setError('');
-  }, []);
+  }, [abortActiveTeam]);
 
   const calculateTeam = useCallback((): void => {
-    if (search.teamBusy) return;
+    if (search.teamBusy || panelLoading) return;
+    setNeedsRead(false);
+    setTeamError('');
     const souls = account.data?.souls;
     if (!souls) {
       setError('当前快照未读取御魂，请先重新读取账号。');
       return;
     }
     const request = buildTeamSearchRequest(account.data, draft);
+    const check = precheckTeamMembers(souls, draft, request);
+    if (check) {
+      setNeedsRead(check.needsRead);
+      setError(check.error);
+      return;
+    }
+    const seq = ++runSeqRef.current;
+    const titleSnap = draft.lineupTitle;
+    const membersSnap = draft.members;
     setError('');
     let failed = false;
     const started = search.startTeam(
       souls,
       request,
       (nextOutcome) => {
-        const snapshot = buildCachedTeamCalculation(draft.lineupTitle, draft.members, nextOutcome);
+        if (seq !== runSeqRef.current) return;
+        const snapshot = buildCachedTeamCalculation(titleSnap, membersSnap, nextOutcome);
         setCachedTeam(snapshot);
         writeCachedTeamCalculation(snapshot);
         setSelectedResultId(
-          nextOutcome.allocation.selected[0]?.profileId ?? draft.members[0]?.id ?? '',
+          nextOutcome.allocation.selected[0]?.profileId ?? membersSnap[0]?.id ?? '',
         );
         setResultOpen(true);
       },
       () => {
+        if (seq !== runSeqRef.current) return;
         failed = true;
         setResultOpen(false);
       },
     );
     if (started && !failed) setResultOpen(true);
-  }, [account.data, draft, search]);
+  }, [account.data, draft, panelLoading, search, setTeamError]);
 
   const cancelTeam = useCallback((): void => {
-    search.cancelTeam();
+    runSeqRef.current += 1;
+    cancelTeamWorker();
     if (!outcome) setResultOpen(false);
-  }, [search, outcome]);
+  }, [cancelTeamWorker, outcome]);
 
   return {
     ...draft,
-    setLineupTitle,
+    ...actions,
     activeMember,
-    setActiveMemberId,
-    updateMember,
-    addMember,
-    removeMember,
-    moveMember,
-    addRelation,
-    updateRelation,
-    removeRelation,
-    generateSpeedChain,
-    setExcludePresets,
     outcome,
     cachedMembers: cachedTeam?.members ?? [],
     cachedLineupTitle: cachedTeam?.lineupTitle ?? draft.lineupTitle,
@@ -171,6 +148,8 @@ export function useTeamCalculator(account: AccountReadState) {
     resultOpen,
     setResultOpen,
     busy: search.teamBusy,
+    panelLoading,
+    needsRead,
     progress: search.teamProgress,
     error: error || search.teamError,
     calculateTeam,

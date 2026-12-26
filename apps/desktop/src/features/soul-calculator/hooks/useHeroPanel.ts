@@ -19,13 +19,23 @@ function immediatePanel(selection: HeroSelection): PanelStats | null {
     : null;
 }
 
+function selectionKey(sel: HeroSelection): string {
+  return `${sel.name}:${sel.star}:${sel.level}:${sel.awake}`;
+}
+
 /** 管理式神裸面板。@param account 当前角色快照。@returns 形态、数据、加载状态及编辑操作。 */
 export function useHeroPanel(account?: AccountSnapshot | null) {
   /** choice 负责形态及持有默认；base 保留实际参与计算的完整精度数据。 */
   const choice = useHeroSelection(account);
-  const { selection, applySelection } = choice;
-  /** pendingBase 用于外部交接直接注入自定义面板，跳过紧随其后的自动重载覆盖。 */
-  const pendingBase = useRef<PanelStats | null>(null);
+  const {
+    selection,
+    applySelection,
+    select: rawSelect,
+    loadFromAccount: rawLoad,
+    refresh: rawRefresh,
+  } = choice;
+  /** pendingBase 绑定目标形态键，在 React StrictMode 双次执行下幂等保留导入裸面板，切形态或显式重选时自动失效。 */
+  const pendingBase = useRef<{ readonly key: string; readonly base: PanelStats } | null>(null);
   const [base, setBase] = useState(() => immediatePanel(selection) ?? { ...blankPanel });
   /** loading 防止资料未就绪时提交；edited 标记当前面板被玩家覆盖。 */
   const [loading, setLoading] = useState(() => !!selection.name && !immediatePanel(selection));
@@ -36,13 +46,18 @@ export function useHeroPanel(account?: AccountSnapshot | null) {
   useEffect(() => {
     /** active 使快速切换时晚到的旧资料失效。 */
     let active = true;
+    const currentKey = selectionKey(selection);
     if (pendingBase.current) {
-      setBase(pendingBase.current);
+      if (pendingBase.current.key === currentKey) {
+        setBase({ ...pendingBase.current.base });
+        setEdited(true);
+        setError('');
+        setLoading(false);
+        return () => {
+          active = false;
+        };
+      }
       pendingBase.current = null;
-      setEdited(true);
-      setError('');
-      setLoading(false);
-      return;
     }
     setEdited(false);
     setError('');
@@ -50,7 +65,9 @@ export function useHeroPanel(account?: AccountSnapshot | null) {
     if (!hero || ready) {
       setBase(ready ?? { ...blankPanel });
       setLoading(false);
-      return;
+      return () => {
+        active = false;
+      };
     }
     setLoading(true);
     setBase({ ...blankPanel });
@@ -75,10 +92,30 @@ export function useHeroPanel(account?: AccountSnapshot | null) {
     setEdited(true);
   }, []);
 
+  const select = useCallback(
+    (...args: Parameters<typeof rawSelect>) => {
+      pendingBase.current = null;
+      rawSelect(...args);
+    },
+    [rawSelect],
+  );
+
+  const loadFromAccount = useCallback(() => {
+    pendingBase.current = null;
+    rawLoad();
+  }, [rawLoad]);
+
+  const restore = useCallback(() => {
+    pendingBase.current = null;
+    rawRefresh();
+  }, [rawRefresh]);
+
   /** 外部交接导入形态与可选面板。@param next 形态。@param customBase 可选裸面板。 */
   const applyExternal = useCallback(
     (next: HeroSelection, customBase?: PanelStats): void => {
-      pendingBase.current = customBase ? { ...customBase } : null;
+      pendingBase.current = customBase
+        ? { key: selectionKey(next), base: { ...customBase } }
+        : null;
       applySelection(next);
     },
     [applySelection],
@@ -87,8 +124,8 @@ export function useHeroPanel(account?: AccountSnapshot | null) {
   return {
     selection,
     source: choice.source,
-    select: choice.select,
-    loadFromAccount: choice.loadFromAccount,
+    select,
+    loadFromAccount,
     applyExternal,
     hero,
     base,
@@ -96,6 +133,6 @@ export function useHeroPanel(account?: AccountSnapshot | null) {
     loading,
     edited,
     error,
-    restore: choice.refresh,
+    restore,
   };
 }

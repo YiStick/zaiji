@@ -33,6 +33,21 @@ export interface SuitPveHint {
   pieces?: SoulRecord[];
 }
 
+function resolveHintParsedPieces(
+  hintPieces: readonly SoulRecord[] | undefined,
+  globalSlots: readonly ParsedRadarSoul[][],
+): ParsedRadarSoul[] {
+  if (!hintPieces || hintPieces.length === 0) return [];
+  const flat = globalSlots.flat();
+  const matched: ParsedRadarSoul[] = [];
+  for (const raw of hintPieces) {
+    const rawUid = raw.uid != null ? String(raw.uid) : '';
+    const hit = flat.find((item) => item.soul === raw || (rawUid !== '' && item.uid === rawUid));
+    if (hit) matched.push(hit);
+  }
+  return matched;
+}
+
 /** 计算单个套装的完整十一维雷达报告。 */
 export function analyzeSingleSuit(
   suitId: string,
@@ -115,7 +130,16 @@ export function analyzeSingleSuit(
       return buildUnavailableAxis(meta, 'unformed', `仅持有 ${nonEmptySlots} 个号位，未满 4 件套`);
     }
     if (axisId === 'atk_cdmg' && pveHint?.atkCdmg !== undefined) {
-      return buildOkAxis({ ...meta, weakestSlot: null }, pveHint.atkCdmg, pveHint.pieces ?? []);
+      const hintParsed = resolveHintParsedPieces(pveHint.pieces, globalSlots);
+      const weakestSlot =
+        hintParsed.length > 0 ? findWeakestSlot(hintParsed, axisId, singleStatKind) : firstMissing;
+      return buildOkAxis({ ...meta, weakestSlot }, pveHint.atkCdmg, pveHint.pieces ?? []);
+    }
+    if (axisId === 'def_cdmg' && pveHint?.defCdmg !== undefined) {
+      const hintParsed = resolveHintParsedPieces(pveHint.pieces, globalSlots);
+      const weakestSlot =
+        hintParsed.length > 0 ? findWeakestSlot(hintParsed, axisId, singleStatKind) : firstMissing;
+      return buildOkAxis({ ...meta, weakestSlot }, pveHint.defCdmg, pveHint.pieces ?? []);
     }
     const solved = solveRegularAxis(
       axisId,

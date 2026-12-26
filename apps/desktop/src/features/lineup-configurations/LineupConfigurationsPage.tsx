@@ -42,8 +42,10 @@ export function LineupConfigurationsPage({
   const [boardDrawerOpen, setBoardDrawerOpen] = useState(false);
   const wb = useLineupWorkbench({ snapshot, onOpenSection });
   const dialogs = useLineupDialogs({
+    activeDocId: wb.activeDoc.id,
     activeVariant: wb.activeVariant,
     updateSlot: wb.updateSlot,
+    updateDocumentSlot: wb.updateDocumentSlot,
     updateOnmyoji: wb.updateOnmyoji,
     updateActiveVariant: wb.updateActiveVariant,
     showToast: wb.showToast,

@@ -1,6 +1,7 @@
-/** @file 纯模型跨板块聚合工具：提取 PVE→雷达缓存提示与全量分析条件签名。 */
+/** @file 纯模型跨板块聚合工具：提取同口径 PVE→雷达缓存提示与全量分析条件签名。 */
 import { buildPveOptionsSignature } from './pve-options';
 import type { PveAssistOptions, PveMatrixOptions, PveMatrixResult } from './pve-types';
+import { RADAR_REF_BASE } from './radar-config';
 import type { RadarPveCacheHint } from './radar-types';
 import type { SpeedSolveModes } from './speed-types';
 
@@ -28,15 +29,59 @@ export function buildFullAnalysisSignature(
   });
 }
 
+function isRadarCompatiblePveMatrix(
+  matrix: PveMatrixResult,
+  matrixOptions?: PveMatrixOptions,
+): boolean {
+  if (matrix.panelMode !== undefined && matrix.panelMode !== 'total') return false;
+  if (matrix.canCrit === false) return false;
+  if (matrix.basePanel) {
+    const b = matrix.basePanel;
+    if (
+      b.attack !== RADAR_REF_BASE.attack ||
+      b.defense !== RADAR_REF_BASE.defense ||
+      b.hp !== RADAR_REF_BASE.hp ||
+      b.speed !== RADAR_REF_BASE.speed ||
+      b.crit !== RADAR_REF_BASE.crit ||
+      b.critDamage !== RADAR_REF_BASE.critDamage ||
+      b.effectHit !== RADAR_REF_BASE.effectHit ||
+      b.effectResist !== RADAR_REF_BASE.effectResist
+    ) {
+      return false;
+    }
+  }
+  if (Array.isArray(matrix.columns) && !matrix.columns.some((col) => col.kind === 'scatter')) {
+    return false;
+  }
+  if (matrixOptions) {
+    if (
+      !matrixOptions.fullCritOnly ||
+      matrixOptions.superStar ||
+      (matrixOptions.minSpeed ?? 0) > 0 ||
+      matrixOptions.validInnateOnly ||
+      !matrixOptions.maxLevelOnly ||
+      !matrixOptions.sixStarOnly
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
 /**
- * 从 PVE 输出矩阵中提取各四件套已算出的最优满暴面板，供御魂雷达直接复用以减少重复搜索。
+ * 仅当 PVE 输出矩阵的基础面板与筛选条件严格对齐 `RADAR_REF_BASE` 雷达锚点口径时，提取各四件套已算面板供雷达复用；
+ * 跨式神面板（如须佐之男/季）或带额外速度/首领过滤的矩阵返回 `undefined`，交由雷达按 `RADAR_REF_BASE` 独立求解。
  * @param matrix 已完成的 PVE 输出矩阵结果。
- * @returns 雷达可复用的缓存提示或 undefined。
+ * @param matrixOptions 可选 PVE 矩阵求解参数。
+ * @returns 雷达可安全复用的同口径缓存提示或 undefined。
  */
 export function extractRadarPveCache(
   matrix: PveMatrixResult | null | undefined,
+  matrixOptions?: PveMatrixOptions,
 ): RadarPveCacheHint | undefined {
-  if (!matrix || matrix.rows.length === 0) return undefined;
+  if (!matrix || matrix.rows.length === 0 || !isRadarCompatiblePveMatrix(matrix, matrixOptions)) {
+    return undefined;
+  }
   const isAtk = matrix.metric === 'attackCritDamage';
   const isDef = matrix.metric === 'defenseCritDamage';
   if (!isAtk && !isDef) return undefined;

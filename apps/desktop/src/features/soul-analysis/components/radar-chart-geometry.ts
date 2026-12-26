@@ -44,12 +44,20 @@ const MAX_R = 112;
 const SCALE_CAP = 108;
 const GRID_LEVELS = [25, 60, 85, 100] as const;
 
-/** 计算指定顶点在给定刻度下的 SVG 坐标。@param index 序号。@param total 总数。@param score 刻度。@returns 坐标点。 */
-function polarPoint(index: number, total: number, score: number): { x: number; y: number } {
+/** 计算指定顶点在未钳制比例刻度下的纯几何 SVG 极坐标（供外圈标签半径定位使用）。 */
+function polarPointAtScale(
+  index: number,
+  total: number,
+  scaleValue: number,
+): { x: number; y: number } {
   const angle = -Math.PI / 2 + (index * 2 * Math.PI) / total;
-  const clamped = Math.max(0, Math.min(SCALE_CAP, score));
-  const radius = (clamped / SCALE_CAP) * MAX_R;
+  const radius = (scaleValue / SCALE_CAP) * MAX_R;
   return { x: RADAR_CX + Math.cos(angle) * radius, y: RADAR_CY + Math.sin(angle) * radius };
+}
+
+/** 计算指定顶点在给定数据刻度（钳制在 [0, SCALE_CAP]）下的 SVG 坐标。@param index 序号。@param total 总数。@param score 刻度。@returns 坐标点。 */
+function polarPoint(index: number, total: number, score: number): { x: number; y: number } {
+  return polarPointAtScale(index, total, Math.max(0, Math.min(SCALE_CAP, score)));
 }
 
 /** 将刻度数组拼接为 SVG polygon points 属性字符串。 */
@@ -114,7 +122,7 @@ export function computeRadarGeometry(
   const vertices = axes.map((axis, idx) => ({
     axis,
     pt: polarPoint(idx, count, axis.score ?? 0),
-    lbl: polarPoint(idx, count, 121),
+    lbl: polarPointAtScale(idx, count, 121),
   }));
   return { gridRings, spokes, basePoints, potentialPoints, overlayPolygons, vertices };
 }

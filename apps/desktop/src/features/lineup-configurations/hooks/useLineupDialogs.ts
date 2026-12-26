@@ -19,9 +19,16 @@ export interface PickerModalState {
 
 /** 弹窗状态 Hook 入参。 */
 interface UseLineupDialogsOptions {
-  /** 当前档位、槽位更新器、阴阳师更新器、档位更新器与提示函数。 */
+  /** 当前文档编号、档位、槽位更新器、精确定位更新器、阴阳师更新器、档位更新器与提示函数。 */
+  readonly activeDocId?: string;
   readonly activeVariant: LineupVariant;
   readonly updateSlot: (
+    slotId: string,
+    updater: (prev: ShikigamiSlotConfig) => ShikigamiSlotConfig,
+  ) => void;
+  readonly updateDocumentSlot?: (
+    docId: string,
+    variantId: string,
     slotId: string,
     updater: (prev: ShikigamiSlotConfig) => ShikigamiSlotConfig,
   ) => void;
@@ -30,14 +37,20 @@ interface UseLineupDialogsOptions {
   readonly showToast: (message: string) => void;
 }
 
+function sameSkills(left: readonly number[], right: readonly number[]): boolean {
+  return left.length === right.length && left.every((val, idx) => val === right[idx]);
+}
+
 /**
  * 统一维护阵容配置四大模态框的打开状态及资产回写逻辑。
  * @param options 档位及写入回调。
  * @returns 弹窗状态与打开/应用回调。
  */
 export function useLineupDialogs({
+  activeDocId,
   activeVariant,
   updateSlot,
+  updateDocumentSlot,
   updateOnmyoji,
   updateActiveVariant,
   showToast,
@@ -115,48 +128,63 @@ export function useLineupDialogs({
         return;
       }
       if (!pickerState.slotId) return;
-      if (pickerState.target === 'mainHero') {
-        const nextHeroId = Number(value) || null;
-        const targetSlotId = pickerState.slotId;
-        const currentAwake =
-          activeVariant.slots.find((item) => item.id === targetSlotId)?.awake ?? true;
-        updateSlot(targetSlotId, (prev) => ({ ...prev, heroId: nextHeroId }));
-        if (nextHeroId !== null) {
-          void loadHeroSkillMeta(nextHeroId, currentAwake).then((skillSlots) => {
-            if (skillSlots.length === 0) return;
-            updateSlot(targetSlotId, (prev) => {
-              if (prev.heroId !== nextHeroId) return prev;
-              return {
-                ...prev,
-                skills: normalizeHeroSkillLevels(prev.skills, skillSlots),
-                aiSkill: isAiSkillValidForHero(prev.aiSkill, skillSlots) ? prev.aiSkill : 'auto',
-              };
-            });
-          });
-        }
-      } else if (pickerState.target === 'subHero') {
-        updateSlot(pickerState.slotId, (prev) => ({
-          ...prev,
-          substitutes: Number(value) ? [Number(value)] : [],
-        }));
-      } else if (pickerState.target === 'mainSet') {
-        updateSlot(pickerState.slotId, (prev) => ({
-          ...prev,
-          soul: { ...prev.soul, mainSetId: value },
-        }));
-      } else if (pickerState.target === 'subSet') {
-        updateSlot(pickerState.slotId, (prev) => ({
-          ...prev,
-          soul: { ...prev.soul, subSetId: value },
-        }));
-      } else {
-        updateSlot(pickerState.slotId, (prev) => ({
-          ...prev,
-          soul: { ...prev.soul, thirdSetId: value },
-        }));
+      if (pickerState.target === 'subHero') {
+        const subId = Number(value);
+        updateSlot(pickerState.slotId, (prev) => ({ ...prev, substitutes: subId ? [subId] : [] }));
+        return;
       }
+      if (pickerState.target !== 'mainHero') {
+        const soulField =
+          pickerState.target === 'mainSet'
+            ? 'mainSetId'
+            : pickerState.target === 'subSet'
+              ? 'subSetId'
+              : 'thirdSetId';
+        updateSlot(pickerState.slotId, (prev) => ({
+          ...prev,
+          soul: { ...prev.soul, [soulField]: value },
+        }));
+        return;
+      }
+      const nextHeroId = Number(value) || null;
+      const targetSlotId = pickerState.slotId;
+      const targetVariantId = activeVariant.id;
+      const targetDocId = activeDocId;
+      const targetSlot = activeVariant.slots.find((item) => item.id === targetSlotId);
+      const currentAwake = targetSlot?.awake ?? true;
+      const initialSkills = [...(targetSlot?.skills ?? [])];
+      updateSlot(targetSlotId, (prev) => ({ ...prev, heroId: nextHeroId }));
+      if (nextHeroId === null) return;
+      void loadHeroSkillMeta(nextHeroId, currentAwake)
+        .then((skillSlots) => {
+          if (skillSlots.length === 0) return;
+          const applyMeta = (prev: ShikigamiSlotConfig): ShikigamiSlotConfig =>
+            prev.heroId !== nextHeroId ||
+            prev.awake !== currentAwake ||
+            !sameSkills(prev.skills, initialSkills)
+              ? prev
+              : {
+                  ...prev,
+                  skills: normalizeHeroSkillLevels(prev.skills, skillSlots),
+                  aiSkill: isAiSkillValidForHero(prev.aiSkill, skillSlots) ? prev.aiSkill : 'auto',
+                };
+          if (targetDocId && updateDocumentSlot) {
+            updateDocumentSlot(targetDocId, targetVariantId, targetSlotId, applyMeta);
+          } else {
+            updateSlot(targetSlotId, applyMeta);
+          }
+        })
+        .catch(() => undefined);
     },
-    [activeVariant.slots, pickerState, updateOnmyoji, updateSlot],
+    [
+      activeDocId,
+      activeVariant.id,
+      activeVariant.slots,
+      pickerState,
+      updateDocumentSlot,
+      updateOnmyoji,
+      updateSlot,
+    ],
   );
 
   return {

@@ -39,10 +39,15 @@ export function convertPingAnZhiPreset(raw: Record<string, unknown>): {
     throw new Error('平安志方案缺少有效的 rules 列表。');
   const warnings: string[] = [];
   const groups: SoulRuleGroup[] = [];
+  let overflowCount = 0;
 
   for (let i = 0; i < raw.rules.length; i++) {
     const item = raw.rules[i];
     if (typeof item !== 'object' || item === null || Array.isArray(item)) continue;
+    if (groups.length >= MAX_SOUL_RULE_GROUPS) {
+      overflowCount += 1;
+      continue;
+    }
     const rule = item as Record<string, unknown>;
     const selector =
       typeof rule.selector === 'object' && rule.selector !== null
@@ -63,29 +68,45 @@ export function convertPingAnZhiPreset(raw: Record<string, unknown>): {
       if (typeof pair !== 'object' || pair === null) continue;
       const p = pair as Record<string, unknown>;
       const main = mapPingAnZhiAttr(p.mainAttribute ?? p.main);
-      if (typeof p.slot === 'number' && p.slot >= 1 && p.slot <= 6 && main)
+      if (
+        typeof p.slot === 'number' &&
+        Number.isInteger(p.slot) &&
+        p.slot >= 1 &&
+        p.slot <= 6 &&
+        main
+      )
         slotMainPairs.push({ slot: p.slot, main });
     }
-    const coreSubstats = (Array.isArray(scoring.coreAttributes) ? scoring.coreAttributes : [])
-      .map(mapPingAnZhiAttr)
-      .filter((k): k is string => k !== null);
-    const generalSubstats = (
-      Array.isArray(scoring.generalAttributes) ? scoring.generalAttributes : []
-    )
-      .map(mapPingAnZhiAttr)
-      .filter((k): k is string => k !== null && !coreSubstats.includes(k));
+    const coreSet = new Set<string>();
+    for (const attr of Array.isArray(scoring.coreAttributes) ? scoring.coreAttributes : []) {
+      const mapped = mapPingAnZhiAttr(attr);
+      if (mapped) coreSet.add(mapped);
+    }
+    const coreSubstats = [...coreSet];
+    const generalSet = new Set<string>();
+    for (const attr of Array.isArray(scoring.generalAttributes) ? scoring.generalAttributes : []) {
+      const mapped = mapPingAnZhiAttr(attr);
+      if (mapped && !coreSet.has(mapped)) generalSet.add(mapped);
+    }
+    const generalSubstats = [...generalSet];
     const reqObj =
       typeof selector.requiredSubstats === 'object' && selector.requiredSubstats !== null
         ? (selector.requiredSubstats as Record<string, unknown>)
         : {};
-    const requiredAllSubstats = (Array.isArray(reqObj.allOf) ? reqObj.allOf : [])
-      .map(mapPingAnZhiAttr)
-      .filter((k): k is string => k !== null);
-    const forbiddenSubstats = (
-      Array.isArray(selector.forbiddenSubstats) ? selector.forbiddenSubstats : []
-    )
-      .map(mapPingAnZhiAttr)
-      .filter((k): k is string => k !== null);
+    const requiredAllSubstats = [
+      ...new Set(
+        (Array.isArray(reqObj.allOf) ? reqObj.allOf : [])
+          .map(mapPingAnZhiAttr)
+          .filter((k): k is string => k !== null),
+      ),
+    ];
+    const forbiddenSubstats = [
+      ...new Set(
+        (Array.isArray(selector.forbiddenSubstats) ? selector.forbiddenSubstats : [])
+          .map(mapPingAnZhiAttr)
+          .filter((k): k is string => k !== null),
+      ),
+    ];
 
     if (coreSubstats.length === 0 && generalSubstats.length === 0) continue;
     const totalKeys = coreSubstats.length + generalSubstats.length;
@@ -118,8 +139,10 @@ export function convertPingAnZhiPreset(raw: Record<string, unknown>): {
   }
 
   if (groups.length === 0) throw new Error('平安志方案中没有可导入的有效规则。');
-  if (groups.length > MAX_SOUL_RULE_GROUPS)
-    warnings.push(`原方案包含 ${groups.length} 条规则，已截断前 ${MAX_SOUL_RULE_GROUPS} 条。`);
+  if (overflowCount > 0)
+    warnings.push(
+      `原方案包含 ${groups.length + overflowCount} 条规则，已截断前 ${MAX_SOUL_RULE_GROUPS} 条。`,
+    );
   const name =
     (typeof raw.name === 'string' && raw.name.trim()) ||
     (typeof raw.title === 'string' && raw.title.trim()) ||

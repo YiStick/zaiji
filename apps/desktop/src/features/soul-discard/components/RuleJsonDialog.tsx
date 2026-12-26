@@ -66,9 +66,19 @@ export function RuleJsonDialog({
   async function handleFileUpload(files: readonly File[]): Promise<void> {
     const file = files[0];
     if (!file) return;
-    const text = await file.text();
-    setRawInput(text);
-    runPreview(text);
+    if (file.size > 4 * 1024 * 1024) {
+      setPreview(null);
+      setError('规则 JSON 文件不能超过 4 MB。');
+      return;
+    }
+    try {
+      const text = await file.text();
+      setRawInput(text);
+      runPreview(text);
+    } catch (reason) {
+      setPreview(null);
+      setError(`读取规则文件失败：${reason instanceof Error ? reason.message : String(reason)}`);
+    }
   }
 
   function runPreview(text: string): void {

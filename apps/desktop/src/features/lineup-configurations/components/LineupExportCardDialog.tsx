@@ -45,13 +45,34 @@ export const LineupExportCardDialog = memo(function LineupExportCardDialog({
     watermark: `崽记 · ${doc.author || '自建攻略'}`,
     watermarkOpacity: 10,
   });
+  const [rendering, setRendering] = useState(true);
   const save = useLineupExportSave(onExported);
   const taCode = useMemo(() => encodeTaLongCode(doc, variant.id).code, [doc, variant.id]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    void renderGuideCardCanvas(canvas, doc, variant, speedOrder, taCode, theme, options);
+    if (!canvas) return undefined;
+    const controller = new AbortController();
+    setRendering(true);
+    void Promise.resolve(
+      renderGuideCardCanvas(
+        canvas,
+        doc,
+        variant,
+        speedOrder,
+        taCode,
+        theme,
+        options,
+        controller.signal,
+      ),
+    )
+      .catch(() => undefined)
+      .finally(() => {
+        if (!controller.signal.aborted) setRendering(false);
+      });
+    return () => {
+      controller.abort();
+    };
   }, [doc, variant, speedOrder, taCode, theme, options]);
 
   return (
@@ -71,6 +92,7 @@ export const LineupExportCardDialog = memo(function LineupExportCardDialog({
             size="sm"
             variant="primary"
             disabled={save.saving}
+            aria-busy={save.saving || rendering}
             onClick={() => void save.exportCanvas(canvasRef.current, doc.title)}
           >
             {save.saving ? '正在保存…' : '下载高清攻略 PNG'}

@@ -24,7 +24,20 @@ export interface ExportCardOptions {
   readonly watermarkOpacity: number;
 }
 
-/** 将当前阵容与档位渲染为 2x 高清攻略一图流 Canvas。@param canvas 目标画布。@param doc 阵容文档。@param variant 档位。@param speedOrder 配速链。@param taLongCode 实时 #TA# 长码。@param theme 主题名。@param options 导出配置。 */
+/**
+ * 将当前阵容与档位渲染为 2x 高清攻略一图流 Canvas：
+ * 第一阶段纯异步预加载全部头像与二维码贴片（期间绝不触碰画布尺寸或上下文），
+ * 第二阶段经 `signal?.aborted` 核验后一次性原子同步完成全部光栅化，彻底消除并发重绘踩踏与闪烁。
+ * @param canvas 目标画布。
+ * @param doc 阵容文档。
+ * @param variant 档位。
+ * @param speedOrder 配速链。
+ * @param taLongCode 实时 #TA# 长码。
+ * @param theme 主题名。
+ * @param options 导出配置。
+ * @param signal 可选取消信号。
+ * @returns 是否实际完成绘制（中途取消或无 2D 上下文时返回 false）。
+ */
 export async function renderGuideCardCanvas(
   canvas: HTMLCanvasElement,
   doc: LineupDocument,
@@ -33,7 +46,20 @@ export async function renderGuideCardCanvas(
   taLongCode: string,
   theme: string,
   options: ExportCardOptions,
-): Promise<void> {
+  signal?: AbortSignal,
+): Promise<boolean> {
+  if (signal?.aborted) return false;
+  const roleAvatar = resolveRoleDisplay(variant.onmyoji.roleId).avatar;
+  const images = await Promise.all([
+    ...variant.slots.map((slot) =>
+      loadLogicalImage(resolveHeroDisplay(slot.heroId).avatar, signal),
+    ),
+    loadLogicalImage(roleAvatar, signal),
+  ]);
+  if (signal?.aborted) return false;
+  const qrCanvas = options.showCodes ? createQrCanvas(taLongCode, 92) : null;
+  if (signal?.aborted) return false;
+
   const palette = resolveExportPalette(theme);
   const width = 1040;
   const flowRows = options.showFlow ? Math.ceil(variant.flowSteps.length / 2) : 0;
@@ -46,7 +72,7 @@ export async function renderGuideCardCanvas(
   canvas.width = width * scale;
   canvas.height = height * scale;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) return false;
   ctx.scale(scale, scale);
   ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, width, height);
@@ -97,11 +123,6 @@ export async function renderGuideCardCanvas(
     cursorY += 56;
   }
 
-  const roleAvatar = resolveRoleDisplay(variant.onmyoji.roleId).avatar;
-  const images = await Promise.all([
-    ...variant.slots.map((slot) => loadLogicalImage(resolveHeroDisplay(slot.heroId).avatar)),
-    loadLogicalImage(roleAvatar),
-  ]);
   drawSixSlotCards(ctx, variant, images, palette, cursorY, width);
   cursorY += 280;
 
@@ -135,7 +156,6 @@ export async function renderGuideCardCanvas(
   }
 
   if (options.showCodes) {
-    const qrCanvas = createQrCanvas(taLongCode, 92);
     drawRoundRect(ctx, 36, cursorY, width - 72, 108, 10);
     ctx.fillStyle = palette.wash;
     ctx.fill();
@@ -167,4 +187,5 @@ export async function renderGuideCardCanvas(
     options.watermark,
     options.watermarkOpacity,
   );
+  return true;
 }
