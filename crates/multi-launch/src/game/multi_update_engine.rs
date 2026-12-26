@@ -2,6 +2,7 @@
 use super::multi_update_process::{find_restarted_game, is_launcher_running};
 use crate::multi_account_process::AccountProcess;
 use std::{
+    collections::HashSet,
     ffi::OsString,
     fs, io,
     path::{Path, PathBuf},
@@ -68,12 +69,13 @@ impl EngineBaseline {
         is_launcher_running(&self.game_root, Some(&self.instance))
     }
 
-    /// original 为本次启动的原首窗进程；查找由 Launch.exe 替换引擎后重新拉起的游戏进程。
+    /// original 为本次启动的原首窗进程；按 PEB 核实同实例重启的新游戏进程并排除其他受管 PID。
     pub(super) fn find_restarted(
         &self,
         original: &AccountProcess,
+        excluded_pids: &HashSet<u32>,
     ) -> Result<Option<AccountProcess>, String> {
-        find_restarted_game(&self.game_root, original)
+        find_restarted_game(&self.game_root, &self.instance, original, excluded_pids)
     }
 }
 

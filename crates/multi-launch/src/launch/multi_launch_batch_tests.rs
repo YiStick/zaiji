@@ -10,6 +10,10 @@ use std::{
 
 // 北京时间 2026-11-18 周三 07:00 的 Unix 时间偏移。
 const UPDATE_START: Duration = Duration::from_secs(1_794_956_400);
+const BATCH_ID: &str = "11111111-1111-4111-8111-111111111111";
+const OTHER_BATCH_ID: &str = "22222222-2222-4222-8222-222222222222";
+const WIN_ID: &str = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const OTHER_WIN_ID: &str = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
 
 // 夹具仅拥有此次创建的临时目录；state 使用内存快照，没有持久进程记录。
 struct Fixture {
@@ -34,10 +38,10 @@ impl Fixture {
             _workload: None,
             prefetch: Default::default(),
             gate: std::sync::Arc::new(crate::multi_startup_gate::InitializationGate::new(2)),
-            token: "batch".into(),
+            token: BATCH_ID.into(),
             requested_root: "fixture-install".into(),
             root: root.clone(),
-            ids: HashSet::from(["window".into()]),
+            ids: HashSet::from([WIN_ID.into()]),
             settings: GameSettings::default(),
             prepared: Instant::now(),
             update_week: UpdateWeek::at(UNIX_EPOCH + UPDATE_START),
@@ -55,20 +59,38 @@ impl Drop for Fixture {
 }
 
 #[test]
-// 只有标识、安装目录和实例均匹配的调用可以复用准备结果。
+// 只有标识、安装目录和实例均匹配的调用可以复用准备结果（含大写 UUID 归一化兼容）。
 fn rejects_foreign_batch_root_and_window() {
     let fixture = Fixture::new();
-    // now 固定在有效时段，下面只改变批次、目录和窗口的归属。
     let now = UNIX_EPOCH + UPDATE_START;
-    assert!(prepared(&fixture.state, "batch", "fixture-install", "window", now).is_ok());
-    assert!(prepared(&fixture.state, "other", "fixture-install", "window", now).is_err());
-    assert!(prepared(&fixture.state, "batch", "other-install", "window", now).is_err());
+    assert!(prepared(&fixture.state, BATCH_ID, "fixture-install", WIN_ID, now).is_ok());
     assert!(
         prepared(
             &fixture.state,
-            "batch",
+            &BATCH_ID.to_ascii_uppercase(),
             "fixture-install",
-            "other-window",
+            &WIN_ID.to_ascii_uppercase(),
+            now
+        )
+        .is_ok()
+    );
+    assert!(
+        prepared(
+            &fixture.state,
+            OTHER_BATCH_ID,
+            "fixture-install",
+            WIN_ID,
+            now
+        )
+        .is_err()
+    );
+    assert!(prepared(&fixture.state, BATCH_ID, "other-install", WIN_ID, now).is_err());
+    assert!(
+        prepared(
+            &fixture.state,
+            BATCH_ID,
+            "fixture-install",
+            OTHER_WIN_ID,
             now
         )
         .is_err()
@@ -79,10 +101,9 @@ fn rejects_foreign_batch_root_and_window() {
 // 批次发起和新建窗口都在同一检查时段才会等待更新。
 fn batch_checks_both_request_and_creation_times() {
     let fixture = Fixture::new();
-    // now 为周三 07:00，prepared_week 返回指定创建时间下仍可用的周更编号。
     let now = UNIX_EPOCH + UPDATE_START;
     let prepared_week = |time| {
-        prepared(&fixture.state, "batch", "fixture-install", "window", time)
+        prepared(&fixture.state, BATCH_ID, "fixture-install", WIN_ID, time)
             .unwrap()
             .2
     };
@@ -92,7 +113,6 @@ fn batch_checks_both_request_and_creation_times() {
         prepared_week(now)
     );
     assert!(prepared_week(now + Duration::from_secs(17 * 60 * 60)).is_none());
-    // 模拟 07:00 前发起的批次，首窗在时段内创建也直接走常规流程。
     fixture
         .state
         .3
@@ -112,9 +132,9 @@ fn version_change_invalidates_preparation() {
     assert!(
         prepared(
             &fixture.state,
-            "batch",
+            BATCH_ID,
             "fixture-install",
-            "window",
+            WIN_ID,
             UNIX_EPOCH
         )
         .is_err()
@@ -124,9 +144,9 @@ fn version_change_invalidates_preparation() {
     assert!(
         prepared(
             &engine_fixture.state,
-            "batch",
+            BATCH_ID,
             "fixture-install",
-            "window",
+            WIN_ID,
             UNIX_EPOCH
         )
         .is_err()
@@ -141,9 +161,9 @@ fn startup_template_change_invalidates_preparation() {
     assert!(
         prepared(
             &fixture.state,
-            "batch",
+            BATCH_ID,
             "fixture-install",
-            "window",
+            WIN_ID,
             UNIX_EPOCH
         )
         .is_err()
@@ -159,15 +179,15 @@ fn expires_and_only_releases_matching_token() {
     assert!(
         prepared(
             &fixture.state,
-            "batch",
+            BATCH_ID,
             "fixture-install",
-            "window",
+            WIN_ID,
             UNIX_EPOCH
         )
         .is_err()
     );
-    release(&fixture.state, "other").unwrap();
+    release(&fixture.state, OTHER_BATCH_ID).unwrap();
     assert!(fixture.state.3.lock().unwrap().is_some());
-    release(&fixture.state, "batch").unwrap();
+    release(&fixture.state, &BATCH_ID.to_ascii_uppercase()).unwrap();
     assert!(fixture.state.3.lock().unwrap().is_none());
 }

@@ -47,32 +47,43 @@ pub fn visit(
                     .Activate(CLSCTX_ALL, None)
                     .map_err(|e| e.to_string())?;
                 let sessions = manager.GetSessionEnumerator().map_err(|e| e.to_string())?;
+                let mut session_error = None;
                 for index in 0..sessions.GetCount().map_err(|e| e.to_string())? {
-                    let session = sessions.GetSession(index).map_err(|e| e.to_string())?;
-                    let info: IAudioSessionControl2 = match session.cast() {
-                        Ok(info) => info,
-                        Err(_) => continue,
-                    };
-                    let mut pid = 0;
-                    let result =
-                        (Interface::vtable(&info).GetProcessId)(Interface::as_raw(&info), &mut pid);
-                    if result.0 != 0 {
-                        if owned.contains(&pid) {
-                            return Err("游戏音频会话由多个进程共享，暂不修改。".into());
+                    let single = (|| -> Result<(), String> {
+                        let session = sessions.GetSession(index).map_err(|e| e.to_string())?;
+                        let info: IAudioSessionControl2 = match session.cast() {
+                            Ok(info) => info,
+                            Err(_) => return Ok(()),
+                        };
+                        let mut pid = 0;
+                        let result = (Interface::vtable(&info).GetProcessId)(
+                            Interface::as_raw(&info),
+                            &mut pid,
+                        );
+                        if result.0 != 0 {
+                            if owned.contains(&pid) {
+                                return Err("游戏音频会话由多个进程共享，暂不修改。".into());
+                            }
+                            return Ok(());
                         }
-                        continue;
+                        if !owned.contains(&pid) {
+                            return Ok(());
+                        }
+                        let raw = info
+                            .GetSessionInstanceIdentifier()
+                            .map_err(|e| e.to_string())?;
+                        let key = raw.to_string().map_err(|e| e.to_string());
+                        CoTaskMemFree(Some(raw.0.cast()));
+                        action(&session, pid, key?, is_default)
+                    })();
+                    // 单会话瞬时退出或共享异常不阻断同端点其余多开窗口的静音控制。
+                    if let Err(err) = single
+                        && session_error.is_none()
+                    {
+                        session_error = Some(err);
                     }
-                    if !owned.contains(&pid) {
-                        continue;
-                    }
-                    let raw = info
-                        .GetSessionInstanceIdentifier()
-                        .map_err(|e| e.to_string())?;
-                    let key = raw.to_string().map_err(|e| e.to_string());
-                    CoTaskMemFree(Some(raw.0.cast()));
-                    action(&session, pid, key?, is_default)?;
                 }
-                Ok::<(), String>(())
+                session_error.map_or(Ok(()), Err)
             })();
             if let Err(error) = result
                 && first_error.is_none()

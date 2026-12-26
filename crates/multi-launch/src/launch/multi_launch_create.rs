@@ -1,18 +1,17 @@
 // 单窗与批量共用身份登记，首窗更新确认之前通过持久记录阻塞其他启动。
-use super::{apply_dpi, batch, check_root, validate_id};
+use super::{apply_dpi, batch, check_root, normalize_id};
 use crate::{
-    multi_account_process,
-    multi_game_update::{
-        UpdateOutcome, UpdateStage, UpdateWatch, UpdateWeek, close_updated, preflight_engine_patch,
-    },
+    multi_game_update::{UpdateStage, UpdateWatch, UpdateWeek, preflight_engine_patch},
     multi_instance::prepare_instance,
-    multi_managed_process::ManagedProcess,
     multi_process_store as store,
     multi_resource_repair::repair_existing,
     runtime::MultiServices,
 };
 use serde::Serialize;
 use std::{path::Path, process::Command, time::SystemTime};
+
+#[path = "multi_launch_update_sync.rs"]
+mod update_sync;
 
 /// 开窗成功返回原进程编号。首窗更新完成并关闭时，返回需要重新启动的通知。
 #[derive(Serialize)]
@@ -40,13 +39,13 @@ pub fn launch_recorded(
     notify: Option<&mut dyn FnMut(UpdateStage)>,
 ) -> Result<(LaunchResult, crate::multi_launch_phases::LaunchPhases), String> {
     let state = &services.launch;
-    // requested_week 在等待启动锁和准备文件前记录，07:00 前发起的单窗按常规启动。
     let requested_week = UpdateWeek::at(SystemTime::now());
     let began = std::time::Instant::now();
-    // phases记录本窗已完成阶段，checkpoint使用单调时钟并在各阶段边界重建。
     let mut phases = crate::multi_launch_phases::LaunchPhases::default();
     let checkpoint = std::time::Instant::now();
-    validate_id(&id)?;
+    let id = normalize_id(&id)?;
+    let account_id = account_id.as_deref().map(normalize_id).transpose()?;
+    let batch_token = batch_token.as_deref().map(normalize_id).transpose()?;
     if let Some(size) = initial_size {
         size.validate()?;
     }
@@ -62,9 +61,8 @@ pub fn launch_recorded(
     }
     let registry_root = store::root(&services.paths);
     let registry_lock = store::lock(&registry_root)?;
-    // 保留同一记录中的周更完成标记，进程列表在登记新进程时统一替换。
     let mut file = store::load(&registry_root)?;
-    let mut records = store::live(std::mem::take(&mut file.processes))?;
+    let records = store::live(std::mem::take(&mut file.processes))?;
     if file
         .update_window
         .as_deref()
@@ -75,10 +73,8 @@ pub fn launch_recorded(
     if records.contains_key(&id) {
         return Err("该窗口已在运行，请重启崽记恢复关联。".into());
     }
-    // game_root、settings 仅在显式批次内复用；单窗仍即时准备，实例已有设置继续优先。
     phases.registry_read_ms = checkpoint.elapsed().as_secs_f64() * 1000.0;
     let checkpoint = std::time::Instant::now();
-    // update_week 同时核对发起和准备创建的时刻，批次沿用发起时记录的周更编号。
     let (game_root, settings, update_week) = if let Some(token) = &batch_token {
         batch::prepared(state, token, &root, &id, SystemTime::now())?
     } else {
@@ -91,20 +87,18 @@ pub fn launch_recorded(
             requested_week.filter(|week| Some(*week) == UpdateWeek::at(SystemTime::now())),
         )
     };
-    // 启动器正在拷贝 bin_patch 或存在未应用引擎补丁时，阻止并发多开避免拷贝冲突。
     let pending_engine_patch = preflight_engine_patch(&game_root)?;
-    // 检查决定与进程登记使用同一文件锁，单窗和新批次读取相同的本周标志。
     let check_week = update_week.filter(|week| {
         notify.is_some() && (pending_engine_patch || file.needs_update_check(&game_root, *week))
     });
     let check_update = notify.is_some() && (check_week.is_some() || pending_engine_patch);
     phases.prepare_ms = checkpoint.elapsed().as_secs_f64() * 1000.0;
     let checkpoint = std::time::Instant::now();
-    let (mut child, watch) = if let Some(account_id) = account_id {
+    let (child, watch) = if let Some(ref acct_id) = account_id {
         let (child, account_phases, watch) = crate::multi_account_launch::launch_recorded(
             &game_root,
             &id,
-            &account_id,
+            acct_id,
             high_dpi.unwrap_or(true),
             services,
             &settings,
@@ -139,75 +133,35 @@ pub fn launch_recorded(
     };
     phases.instance_spawn_ms = checkpoint.elapsed().as_secs_f64() * 1000.0;
     let pid = child.id();
-    // 先保存系统身份；写入失败只回收本次新进程，不留下无法恢复的游戏。
-    let commit = (|| {
-        let checkpoint = std::time::Instant::now();
-        let identity =
-            multi_account_process::inspect(pid, id.clone())?.ok_or("游戏启动后已退出。")?;
-        phases.identity_ms = checkpoint.elapsed().as_secs_f64() * 1000.0;
-        let checkpoint = std::time::Instant::now();
-        records.insert(id.clone(), identity.clone());
-        file.processes = records.into_values().collect();
-        file.update_window = check_update.then(|| id.clone());
-        store::save(&registry_root, &file)?;
-        let _ = crate::storage::config_snapshot::capture_from_storage(&services.paths);
-        phases.registry_write_ms = checkpoint.elapsed().as_secs_f64() * 1000.0;
-        Ok::<_, String>(identity)
-    })();
-    let identity = match commit {
-        Ok(identity) => identity,
-        Err(error) => {
-            let _ = child.kill();
-            let _ = child.wait();
-            return Err(error);
-        }
-    };
-    match state.0.lock() {
-        Ok(mut processes) => {
-            processes.insert(
-                id,
-                ManagedProcess {
-                    child: Some(child),
-                    identity: identity.clone(),
-                    recovered: false,
-                },
-            );
-        }
-        Err(_) => {
-            let _ = child.kill();
-            let _ = child.wait();
-            return Err("无法登记启动进程，已回收本次窗口。".into());
-        }
-    }
+    let (identity, other_managed_pids) = update_sync::register_spawned_process(
+        child,
+        &id,
+        check_update,
+        records,
+        &mut file,
+        &registry_root,
+        services,
+        &mut phases,
+    )?;
     phases.total_ms = began.elapsed().as_secs_f64() * 1000.0;
-    // 等待可能持续到补丁应用结束。这里释放两个启动锁，其他调用读取持久标记后快速返回。
     drop(registry_lock);
     drop(starting);
-    if let (Some(mut watch), Some(notify)) = (watch, notify) {
-        // 先保存确认结果；若引擎自重启，关闭与阻塞标记一并切换到新进程。
-        let completed = watch.wait(&identity, notify)?;
-        store::record_update_check(
-            &registry_root,
+    if let (Some(watch), Some(notify)) = (watch, notify)
+        && let Some(updated_result) = update_sync::finalize_update_watch(
+            watch,
             &identity,
-            &completed.process,
+            &other_managed_pids,
+            &id,
+            account_id.as_deref(),
+            batch_token.as_deref(),
+            &registry_root,
             &game_root,
             check_week,
-            completed.outcome,
-        )?;
-        if completed.outcome == UpdateOutcome::Updated {
-            notify(UpdateStage::Closing);
-            close_updated(&completed.process)
-                .map_err(|error| format!("游戏已更新，请关闭首窗后重新启动多开。{error}"))?;
-            if let Some(token) = &batch_token {
-                batch::release(state, token)?;
-            }
-            return Ok((
-                LaunchResult::Updated {
-                    restart_required: true,
-                },
-                phases,
-            ));
-        }
+            services,
+            notify,
+        )?
+    {
+        return Ok((updated_result, phases));
     }
     Ok((LaunchResult::Started(pid), phases))
 }

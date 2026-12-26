@@ -15,9 +15,10 @@ pub struct LaunchState(
 );
 
 impl LaunchState {
-    // 获取身份仍有效的托管进程，不按进程名或窗口标题推断归属。
-    pub fn running_pids(&self) -> Result<Vec<u32>, String> {
-        // identities 在短锁内复制，跨进程查询不再持有整张进程表。
+    /// 获取身份仍有效的完整托管进程三元组映射（`pid -> AccountProcess`），供音频会话做三重核验。
+    pub fn running_processes(
+        &self,
+    ) -> Result<HashMap<u32, crate::multi_account_process::AccountProcess>, String> {
         let identities: Vec<_> = self
             .0
             .lock()
@@ -25,26 +26,31 @@ impl LaunchState {
             .values()
             .map(|process| process.identity.clone())
             .collect();
-        let mut pids = Vec::new();
+        let mut active = HashMap::with_capacity(identities.len());
         for identity in identities {
             if crate::multi_account_process::is_running(&identity)? {
-                pids.push(identity.pid);
+                active.insert(identity.pid, identity);
             }
         }
-        Ok(pids)
+        Ok(active)
     }
 
-    /// id 为稳定实例标识；返回短锁取得的身份及恢复标记，不在锁内访问外部进程。
+    // 获取身份仍有效的托管进程，不按进程名或窗口标题推断归属。
+    pub fn running_pids(&self) -> Result<Vec<u32>, String> {
+        Ok(self.running_processes()?.into_keys().collect())
+    }
+
+    /// id 为稳定实例标识；按小写归一化键返回短锁取得的身份及恢复标记，不在锁内访问外部进程。
     pub(crate) fn identity(
         &self,
         id: &str,
     ) -> Result<Option<(crate::multi_account_process::AccountProcess, bool)>, String> {
         self.ensure_recovered()?;
-        Ok(self
-            .0
-            .lock()
-            .map_err(|_| "启动状态不可用。")?
-            .get(id)
+        let norm = id.to_ascii_lowercase();
+        let guard = self.0.lock().map_err(|_| "启动状态不可用。")?;
+        Ok(guard
+            .get(&norm)
+            .or_else(|| guard.get(id))
             .map(|process| (process.identity.clone(), process.recovered)))
     }
 

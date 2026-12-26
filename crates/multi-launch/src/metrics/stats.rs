@@ -28,6 +28,9 @@ pub fn compute_percentiles(samples: &[f64]) -> Option<Percentiles> {
 
 /// 在已升序的非空数组中按线性插值法（Type-7 / R-7）提取指定分位点 `q ∈ [0.0, 1.0]`。
 pub fn quantile_sorted(sorted: &[f64], q: f64) -> f64 {
+    if sorted.is_empty() {
+        return 0.0;
+    }
     let clamped = q.clamp(0.0, 1.0);
     if sorted.len() == 1 {
         return sorted[0];
@@ -68,4 +71,47 @@ pub fn signed_delta_u32(start: u32, end: u32) -> i64 {
 /// 将字节数换算为 MiB（1024 * 1024）。
 pub fn bytes_to_mib(bytes: i64) -> f64 {
     (bytes as f64) / (1024.0 * 1024.0)
+}
+
+#[cfg(test)]
+mod edge_tests {
+    use super::*;
+    use crate::{
+        layout::multi_layout_math::FrameInsets,
+        metrics::geometry::{GeometryAccumulator, ObservedRect, PlannedRect},
+    };
+
+    #[test]
+    fn handles_empty_quantile_and_extreme_i32_min_geometry_without_overflow() {
+        assert_eq!(quantile_sorted(&[], 0.5), 0.0);
+        let mut acc = GeometryAccumulator::default();
+        let planned = [PlannedRect {
+            id: "1".into(),
+            monitor_id: "m".into(),
+            dpi: 96,
+            x: i32::MAX,
+            y: 0,
+            width: 800,
+            height: 600,
+            client_width: 800,
+            client_height: 600,
+            frame: FrameInsets::default(),
+        }];
+        let observed = [ObservedRect {
+            id: "1".into(),
+            x: i32::MIN,
+            y: i32::MIN,
+            width: 800,
+            height: 600,
+            client_width: 800,
+            client_height: 600,
+            accepted: false,
+            retries: 0,
+            dpi_retries: 0,
+        }];
+        acc.record_batch(&planned, &observed, true);
+        let report = acc.finish();
+        assert_eq!(report.max_abs_dx, i32::MAX);
+        assert_eq!(report.max_abs_dy, i32::MAX);
+    }
 }

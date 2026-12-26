@@ -103,6 +103,30 @@ fn rejects_stale_or_invalid_identity_results() {
             .unwrap()
             .is_none()
     );
+    let dirty = serde_json::json!({"pid":12,"request":"new","ready":true,"role":{"name":"晴明\u{0007}\n","server_id":10017,"short_id":345}});
+    let parsed = multi_binding_reader::parse(12, "new", &dirty)
+        .unwrap()
+        .unwrap();
+    assert_eq!(parsed.name, "晴明");
+    let generated_label = crate::multi_account_names::label("神乐\u{0000}\r\n", 10017, None);
+    assert!(crate::multi_account_store::validate_label(&generated_label).is_ok());
+
+    let only_ctrl = serde_json::json!({"pid":12,"request":"new","ready":true,"role":{"name":"\n\t\u{0007}","server_id":10017,"short_id":345}});
+    assert!(multi_binding_reader::parse(12, "new", &only_ctrl).is_err());
+}
+
+#[test]
+fn shutdown_interrupts_watch_cancel_signal_immediately() {
+    let state = crate::multi_binding_watch::BindingWatchState::default();
+    let sig = state.try_register("k1".into()).unwrap();
+    assert!(state.try_register("k1".into()).is_none());
+    let waiter = sig.clone();
+    let began = std::time::Instant::now();
+    let th = std::thread::spawn(move || waiter.wait_for(std::time::Duration::from_secs(60)));
+    std::thread::sleep(std::time::Duration::from_millis(20));
+    state.shutdown();
+    assert!(th.join().unwrap());
+    assert!(began.elapsed() < std::time::Duration::from_secs(2));
 }
 
 // 两个同名测试进程中只结束经身份核实的目标，伪造创建时间会被拒绝。

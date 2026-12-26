@@ -5,6 +5,7 @@ use super::{
 };
 use crate::multi_account_process::{self, AccountProcess};
 use std::{
+    collections::HashSet,
     thread,
     time::{Duration, Instant},
 };
@@ -33,8 +34,8 @@ pub(super) trait UpdateMonitor {
     fn sleep(&mut self, duration: Duration);
 }
 
-/// 真实运行环境的探测适配器，不持有额外全局状态。
-pub(super) struct LiveMonitor<'a>(pub(super) &'a EngineBaseline);
+/// 真实运行环境的探测适配器，携带其他受管窗口的已登记 PID 集合防误接管。
+pub(super) struct LiveMonitor<'a>(pub(super) &'a EngineBaseline, pub(super) &'a HashSet<u32>);
 
 impl UpdateMonitor for LiveMonitor<'_> {
     fn is_running(&mut self, process: &AccountProcess) -> Result<bool, String> {
@@ -56,7 +57,7 @@ impl UpdateMonitor for LiveMonitor<'_> {
         &mut self,
         original: &AccountProcess,
     ) -> Result<Option<AccountProcess>, String> {
-        self.0.find_restarted(original)
+        self.0.find_restarted(original, self.1)
     }
     fn sleep(&mut self, duration: Duration) {
         thread::sleep(duration);
@@ -152,15 +153,14 @@ pub(super) fn wait_with(
                 _ => {}
             }
             if !monitor.is_running(&active)? {
-                let restarted = monitor.find_restarted(&active)?;
                 let handoff = engine_seen
                     || monitor.has_patch_activity()?
                     || monitor.has_engine_changed()?
-                    || monitor.launcher_running()?
-                    || restarted.is_some();
+                    || monitor.launcher_running()?;
                 if !handoff {
                     return Err("首窗已退出，游戏更新结果未确认。请重新启动多开。".into());
                 }
+                let restarted = monitor.find_restarted(&active)?;
                 log.reset_for_restart()?;
                 engine_seen = true;
                 updated = true;

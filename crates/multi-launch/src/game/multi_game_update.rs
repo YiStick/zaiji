@@ -2,6 +2,7 @@
 use crate::multi_account_process::{self, AccountProcess};
 use serde::{Deserialize, Serialize};
 use std::{
+    collections::HashSet,
     path::Path,
     thread,
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
@@ -128,9 +129,10 @@ impl UpdateWatch {
     pub(crate) fn wait(
         &mut self,
         process: &AccountProcess,
+        excluded_pids: &HashSet<u32>,
         notify: &mut dyn FnMut(UpdateStage),
     ) -> Result<UpdateResult, String> {
-        let mut monitor = LiveMonitor(&self.engine);
+        let mut monitor = LiveMonitor(&self.engine, excluded_pids);
         wait_with(
             &mut self.log,
             process,

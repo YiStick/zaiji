@@ -2,5 +2,6 @@
 
 pub mod config_snapshot;
 pub mod json_store;
+pub(crate) mod reparse_guard;
 pub mod safe_remove;
 pub mod sha256;

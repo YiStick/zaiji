@@ -1,8 +1,8 @@
 // 根据每个实例的尺寸在选中显示器工作区排列新启动或核实恢复的窗口。
 use crate::{
-    multi_launch::{LaunchState, instance_status},
+    multi_launch::{LaunchState, normalize_id},
     multi_layout_math::valid_size,
-    multi_window::find_main_window,
+    multi_window::verified_main_window,
 };
 use serde::Serialize;
 use windows_sys::Win32::{
@@ -74,16 +74,11 @@ pub fn resize_instance(
     tuning: crate::multi_window_resize::ResizeTuning,
     state: &LaunchState,
 ) -> Result<Option<ResizeOutcome>, String> {
-    // began 覆盖完整原生操作，以便与尺寸收敛及前端 IPC 耗时区分。
     let _dpi = DpiScope::new()?;
     if !valid_size(width, height) {
         return Err("窗口宽高超出允许范围。".into());
     }
-    let status = instance_status(id, state)?;
-    let Some(pid) = status.pid else {
-        return Ok(None);
-    };
-    let Some(hwnd) = find_main_window(pid) else {
+    let Some((hwnd, _)) = verified_main_window(&id, state)? else {
         return Ok(None);
     };
     Ok(Some(crate::multi_window_sizing::resize_known(
@@ -105,15 +100,17 @@ pub fn move_instance(
     state: &LaunchState,
 ) -> Result<crate::multi_drag_layout::MoveOutcome, String> {
     let _dpi = DpiScope::new()?;
+    let primary_id = normalize_id(&id)?;
     let work = crate::multi_monitors::work_area(&monitor_id)?;
     let candidates = snap_ids.unwrap_or_default();
     if candidates.len() > 50 {
         return Err("邻窗数量超出限制。".into());
     }
-    let mut ids = vec![id.clone()];
+    let mut ids = vec![primary_id.clone()];
     for candidate in candidates {
-        if !ids.contains(&candidate) {
-            ids.push(candidate);
+        let norm = normalize_id(&candidate)?;
+        if !ids.contains(&norm) {
+            ids.push(norm);
         }
     }
     if ids.len() > 50 {
@@ -121,9 +118,8 @@ pub fn move_instance(
     }
     let mut inputs = Vec::new();
     for candidate in ids {
-        let status = instance_status(candidate.clone(), state)?;
-        let hwnd = status.pid.and_then(find_main_window);
-        if candidate == id && hwnd.is_none() {
+        let hwnd = verified_main_window(&candidate, state)?.map(|(h, _)| h);
+        if candidate == primary_id && hwnd.is_none() {
             return Ok(crate::multi_drag_layout::MoveOutcome {
                 moved: false,
                 positions: Vec::new(),
@@ -131,7 +127,7 @@ pub fn move_instance(
         }
         // 被拖窗口允许从最小化/最大化/跨屏恢复；邻窗候选跳过最小化与最大化窗口以免误参接缝校正。
         if let Some(hwnd) = hwnd
-            && (candidate == id
+            && (candidate == primary_id
                 || (is_normal_snap_neighbor(hwnd)
                     && crate::multi_monitors::id_for_window(hwnd)? == monitor_id))
         {

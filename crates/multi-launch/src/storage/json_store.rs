@@ -3,8 +3,71 @@
 use std::{
     fs,
     io::{ErrorKind, Write},
-    path::Path,
+    path::{Path, PathBuf},
+    sync::atomic::{AtomicU64, Ordering},
+    thread,
+    time::{Duration, SystemTime, UNIX_EPOCH},
 };
+
+static TEMP_SEQ: AtomicU64 = AtomicU64::new(0);
+
+/// 生成进程与线程并发安全的唯一临时文件路径（`<name>.<pid>.<nanos>.<seq>.tmp`）。
+pub(crate) fn unique_temp_path(target: &Path) -> PathBuf {
+    let stamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let seq = TEMP_SEQ.fetch_add(1, Ordering::Relaxed);
+    let file_name = target
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "file".into());
+    target.with_file_name(format!(
+        ".{file_name}.{}.{stamp}.{seq}.tmp",
+        std::process::id()
+    ))
+}
+
+/// 执行带短退避重试的原子重命名，抵御 Windows 杀软实时扫描瞬时句柄占用（`os error 5/32`）。
+pub(crate) fn rename_atomic_retry(from: &Path, to: &Path) -> std::io::Result<()> {
+    let mut last_err = None;
+    for attempt in 0..4 {
+        match fs::rename(from, to) {
+            Ok(()) => return Ok(()),
+            Err(err)
+                if attempt < 3
+                    && (err.kind() == ErrorKind::PermissionDenied
+                        || matches!(err.raw_os_error(), Some(5 | 32 | 33))) =>
+            {
+                last_err = Some(err);
+                thread::sleep(Duration::from_millis(20));
+            }
+            Err(err) => return Err(err),
+        }
+    }
+    Err(last_err.unwrap_or_else(|| std::io::Error::other("rename retry exhausted")))
+}
+
+/// 将字节写入新建唯一临时文件、`sync_all` 刷盘后原子替换目标路径；失败自动清理临时文件。
+pub(crate) fn write_atomic_synced(target: &Path, bytes: &[u8], label: &str) -> Result<(), String> {
+    let temp = unique_temp_path(target);
+    let res = (|| -> Result<(), String> {
+        let mut file = fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(&temp)
+            .map_err(|error| format!("无法创建{label}临时文件：{error}"))?;
+        file.write_all(bytes)
+            .and_then(|_| file.sync_all())
+            .map_err(|error| format!("无法写入{label}：{error}"))?;
+        drop(file);
+        rename_atomic_retry(&temp, target).map_err(|error| format!("无法提交{label}：{error}"))
+    })();
+    if res.is_err() {
+        let _ = fs::remove_file(&temp);
+    }
+    res
+}
 
 /// 配置文件实际读取来源，用于区分首次缺失、正常主件与上一版备份自愈。
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -55,8 +118,8 @@ pub fn load_with_previous<T>(
     }
 }
 
-/// 先校验既有主文件未损坏并备份为 `.previous.json`，再写入 `.next.json` 刷盘并原子替换。
-/// 写入或替换失败时清理临时 `.next.json`，原有主文件与上一版备份均保持完好。
+/// 先校验既有主文件未损坏并原子备份为 `.previous.json`，再写入唯一临时文件刷盘后原子替换主文件。
+/// 写入或替换失败时自动清理临时文件，原有主文件与上一版备份均保持完好。
 pub fn save_atomic_with_previous(
     primary: &Path,
     previous: &Path,
@@ -70,22 +133,12 @@ pub fn save_atomic_with_previous(
     }
     if primary.exists() {
         validate_existing()?;
-        fs::copy(primary, previous).map_err(|error| format!("无法备份{label}：{error}"))?;
+        let existing =
+            fs::read(primary).map_err(|error| format!("无法读取{label}原件：{error}"))?;
+        write_atomic_synced(previous, &existing, &format!("{label}备份"))?;
     }
-    let write_result = (|| -> Result<(), String> {
-        let mut file = fs::OpenOptions::new()
-            .create(true)
-            .truncate(true)
-            .write(true)
-            .open(next)
-            .map_err(|error| format!("无法创建{label}临时文件：{error}"))?;
-        file.write_all(bytes)
-            .and_then(|_| file.sync_all())
-            .map_err(|error| format!("无法写入{label}：{error}"))?;
-        drop(file);
-        fs::rename(next, primary).map_err(|error| format!("无法提交{label}：{error}"))
-    })();
-    if write_result.is_err() {
+    let write_result = write_atomic_synced(primary, bytes, label);
+    if next.exists() {
         let _ = fs::remove_file(next);
     }
     write_result

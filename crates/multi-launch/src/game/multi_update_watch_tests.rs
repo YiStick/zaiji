@@ -159,3 +159,31 @@ fn returns_current_only_after_login_ui_opens() {
     assert_eq!(result.outcome, UpdateOutcome::Current);
     assert_eq!(result.process.pid, 100);
 }
+
+// 无引擎更新迹象时首窗主动退出，不进入盲目 handoff 轮询接管其他进程，立即报告首窗已关闭。
+#[test]
+fn does_not_enter_handoff_when_window_closes_without_engine_update_signals() {
+    let fixture = LogFixture::new();
+    let mut log = UpdateLog::capture(&fixture.0).unwrap();
+    let first = fake_process(100, 10);
+    fixture.write_log("log.txt", &[START]);
+    let mut monitor = ScriptedMonitor {
+        state: ScriptedState {
+            running_pid: None,
+            ..Default::default()
+        },
+        advance: |_: &mut ScriptedState| {},
+    };
+    let err = wait_with(
+        &mut log,
+        &first,
+        &mut monitor,
+        &mut |_| {},
+        Duration::from_secs(5),
+        Duration::from_secs(5),
+        Duration::from_secs(5),
+    )
+    .err()
+    .unwrap();
+    assert!(err.contains("首窗已退出"));
+}

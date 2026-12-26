@@ -1,17 +1,45 @@
 // 统一读写实例的小型配置文件；保留编码、无变化时不落盘，替换前留存本地备份。
+use crate::storage::{
+    json_store::{rename_atomic_retry, unique_temp_path},
+    reparse_guard::is_forbidden_reparse,
+    safe_remove::safe_remove_tree,
+};
 use serde_json::Value;
 use std::{
     fs,
     io::Write,
-    os::windows::fs::MetadataExt,
-    path::Path,
+    path::{Path, PathBuf},
+    sync::atomic::{AtomicU64, Ordering},
     time::{SystemTime, UNIX_EPOCH},
 };
 
-// path 是待检查文件；返回是否存在，拒绝目录、符号链接及其他重解析点。
+const MAX_CONFIG_BACKUPS: usize = 10;
+static BACKUP_SEQ: AtomicU64 = AtomicU64::new(0);
+
+fn prune_old_backups(backups_root: &Path) {
+    let Ok(entries) = fs::read_dir(backups_root) else {
+        return;
+    };
+    let mut dirs: Vec<PathBuf> = entries
+        .filter_map(Result::ok)
+        .map(|e| e.path())
+        .filter(|p| {
+            fs::symlink_metadata(p).is_ok_and(|m| m.is_dir() && !is_forbidden_reparse(p, &m))
+        })
+        .collect();
+    if dirs.len() <= MAX_CONFIG_BACKUPS {
+        return;
+    }
+    dirs.sort_by(|a, b| b.file_name().cmp(&a.file_name()));
+    for stale in dirs.into_iter().skip(MAX_CONFIG_BACKUPS) {
+        let _ = safe_remove_tree(&stale, backups_root);
+    }
+}
+
+// path 是待检查文件；返回是否存在，拒绝目录、符号链接及非云同步重解析点。
 pub(crate) fn ordinary(path: &Path) -> Result<bool, String> {
     match fs::symlink_metadata(path) {
-        Ok(metadata) if metadata.is_file() && metadata.file_attributes() & 0x400 == 0 => Ok(true),
+        Ok(metadata) if metadata.is_file() && !is_forbidden_reparse(path, &metadata) => Ok(true),
         Ok(_) => Err("游戏配置位置异常，已停止写入。".into()),
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
         Err(error) => Err(error.to_string()),
@@ -37,20 +65,20 @@ pub(crate) fn replace(instance: &Path, relative: &str, bytes: &[u8]) -> Result<(
         .duration_since(UNIX_EPOCH)
         .map_err(|error| error.to_string())?
         .as_nanos();
+    let seq = BACKUP_SEQ.fetch_add(1, Ordering::Relaxed);
     if existed {
-        // backup 位于当前实例，可能含本账号设置，不能收集或提交到项目资料。
-        let backup = instance.join(".update-backups");
-        crate::multi_account_environment::private_directory(&backup)?;
-        let backup = backup.join(stamp.to_string());
+        let backups_root = instance.join(".update-backups");
+        crate::multi_account_environment::private_directory(&backups_root)?;
+        let backup = backups_root.join(format!("{stamp:020}-{seq:06}"));
         crate::multi_account_environment::private_directory(&backup)?;
         fs::copy(
             &target,
             backup.join(target.file_name().ok_or("游戏配置文件名无效。")?),
         )
         .map_err(|error| error.to_string())?;
+        prune_old_backups(&backups_root);
     }
-    // temporary 只允许新建，避免误跟随预先存在的临时链接；提交失败时移除本次临时文件。
-    let temporary = target.with_extension(format!("sync-{stamp}"));
+    let temporary = unique_temp_path(&target);
     let mut file = fs::OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -61,7 +89,8 @@ pub(crate) fn replace(instance: &Path, relative: &str, bytes: &[u8]) -> Result<(
             .and_then(|_| file.sync_all())
             .map_err(|error| error.to_string())?;
         drop(file);
-        fs::rename(&temporary, &target).map_err(|error| format!("无法保存游戏配置：{error}"))
+        rename_atomic_retry(&temporary, &target)
+            .map_err(|error| format!("无法保存游戏配置：{error}"))
     })();
     if result.is_err() {
         let _ = fs::remove_file(&temporary);

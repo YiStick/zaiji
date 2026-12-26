@@ -1,8 +1,9 @@
 // 准备常规窗口或账号档案的游戏目录，安装资源共享，可写配置保持独立。
 use crate::{
     multi_game_settings::GameSettings,
-    multi_launch::validate_id,
+    multi_launch::normalize_id,
     multi_resources::{needs_sync, sync_resources},
+    storage::reparse_guard::{ensure_plain_subdir_chain, is_forbidden_reparse},
 };
 use std::{
     fs, io,
@@ -17,10 +18,9 @@ pub(crate) fn prepare_instance(
     id: &str,
     settings: &GameSettings,
 ) -> Result<PathBuf, String> {
-    validate_id(id)?;
-    let parent = root.join(".pinganchong-instances");
-    fs::create_dir_all(&parent).map_err(|error| error.to_string())?;
-    prepare_at(root, &parent.join(id), settings)
+    let norm_id = normalize_id(id)?;
+    let parent = ensure_plain_subdir_chain(root, &[".pinganchong-instances"])?;
+    prepare_at(root, &parent.join(norm_id), settings)
 }
 
 /// 校验已有实例的顶层与公共资源联接，必要时在确认该实例未被游戏进程占用后完成同步。
@@ -48,14 +48,21 @@ pub(crate) fn prepare_at(
     settings: &GameSettings,
 ) -> Result<PathBuf, String> {
     let marker = instance.join(".pinganchong-ready");
-    if instance.exists() {
-        if !marker.is_file() {
-            return Err("实例目录未初始化完成，请检查后手动处理。".into());
+    match fs::symlink_metadata(instance) {
+        Ok(meta) => {
+            if !meta.is_dir() || is_forbidden_reparse(instance, &meta) {
+                return Err("实例目录不是独立实体目录，已停止启动。".into());
+            }
+            if !marker.is_file() {
+                return Err("实例目录未初始化完成，请检查后手动处理。".into());
+            }
+            sync_existing_resources(root, instance)?;
+            crate::multi_update_cache::sync(root, instance)?;
+            crate::multi_game_defaults::apply(instance, settings)?;
+            return Ok(instance.to_path_buf());
         }
-        sync_existing_resources(root, instance)?;
-        crate::multi_update_cache::sync(root, instance)?;
-        crate::multi_game_defaults::apply(instance, settings)?;
-        return Ok(instance.to_path_buf());
+        Err(err) if err.kind() == io::ErrorKind::NotFound => {}
+        Err(err) => return Err(format!("无法核验实例目录：{err}")),
     }
     fs::create_dir(instance).map_err(|e| format!("无法创建实例：{e}"))?;
     for name in ["bin", "bin_patch", "res", "thd", "thdext1", "zipres"] {
@@ -116,6 +123,9 @@ fn ensure_shared_dir(root: &Path, instance: &Path, name: &str) -> Result<(), Str
         )),
     }
 }
+
+#[cfg(test)]
+use crate::multi_launch::validate_id;
 
 #[cfg(test)]
 #[path = "multi_instance_tests.rs"]

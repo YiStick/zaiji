@@ -3,22 +3,27 @@
 use crate::{
     multi_account_environment::private_directory,
     runtime::StoragePaths,
-    storage::{safe_remove::safe_remove_tree, sha256::sha256_hex},
+    storage::{json_store::rename_atomic_retry, safe_remove::safe_remove_tree, sha256::sha256_hex},
 };
 use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeMap,
-    fs,
-    io::{ErrorKind, Write},
-    os::windows::fs::MetadataExt,
-    path::{Path, PathBuf},
+    path::Path,
+    sync::atomic::{AtomicU64, Ordering},
     time::{SystemTime, UNIX_EPOCH},
 };
+
+#[path = "config_snapshot_io.rs"]
+mod io;
+pub(crate) use io::{list_snapshot_dirs, snapshots_dir};
+use io::{lock_snapshots, read_ordinary_bounded, write_synced};
+
+static SNAP_SEQ: AtomicU64 = AtomicU64::new(0);
 
 /// 最多滚动保留的影子快照份数。
 pub const SNAPSHOT_KEEP_COUNT: usize = 5;
 /// 单个配置快照文件体积上限（1 MiB），防止异常大文件或缓存进入备份。
-const MAX_SNAPSHOT_FILE_BYTES: u64 = 1_048_576;
+pub(super) const MAX_SNAPSHOT_FILE_BYTES: u64 = 1_048_576;
 /// 托管进程记录快照槽位名。
 pub const SLOT_PROCESSES: &str = "processes.json";
 /// 账号档案记录快照槽位名。
@@ -28,7 +33,6 @@ pub const SLOT_SETTINGS: &str = "multi-launch.json";
 /// 允许进入影子快照的白名单槽位集合，严格排除任何游戏登录缓存。
 const ALLOWED_SLOTS: [&str; 3] = [SLOT_PROCESSES, SLOT_ACCOUNTS, SLOT_SETTINGS];
 
-/// 影子快照清单，记录版本、时间戳与各槽位 SHA-256 校验摘要。
 #[derive(Clone, Debug, Serialize, Deserialize)]
 struct SnapshotManifest {
     version: u32,
@@ -39,57 +43,8 @@ struct SnapshotManifest {
 /// 已通过 SHA-256 完整性校验的影子快照数据包。
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SnapshotBundle {
-    /// 快照生成时的 Unix 毫秒时间戳。
     pub created_at_ms: u64,
-    /// 各槽位对应的原始 UTF-8 JSON 字节内容。
     pub files: BTreeMap<String, Vec<u8>>,
-}
-
-/// 校验文件为非重解析点且不超过上限的普通文件后读取字节。
-fn read_ordinary_bounded(path: &Path) -> Result<Option<Vec<u8>>, String> {
-    let meta = match fs::symlink_metadata(path) {
-        Ok(meta) => meta,
-        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
-        Err(error) => return Err(format!("无法检查快照文件 {}：{error}", path.display())),
-    };
-    if !meta.is_file()
-        || (meta.file_attributes() & 0x400) != 0
-        || meta.len() > MAX_SNAPSHOT_FILE_BYTES
-    {
-        return Err(format!("快照文件属性或体积异常：{}", path.display()));
-    }
-    fs::read(path)
-        .map(Some)
-        .map_err(|error| format!("无法读取快照文件 {}：{error}", path.display()))
-}
-
-/// 返回快照根目录下的 `snapshots` 子目录路径。
-pub(crate) fn snapshots_dir(backup_dir: &Path) -> PathBuf {
-    backup_dir.join("snapshots")
-}
-
-/// 按目录名倒序列出全部已提交的 `snap-*` 快照目录（最新在前）。
-pub(crate) fn list_snapshot_dirs(root: &Path) -> Result<Vec<PathBuf>, String> {
-    let entries = match fs::read_dir(root) {
-        Ok(entries) => entries,
-        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(Vec::new()),
-        Err(error) => return Err(format!("无法遍历影子快照目录：{error}")),
-    };
-    let mut dirs = Vec::new();
-    for entry in entries {
-        let entry = entry.map_err(|error| format!("读取快照条目失败：{error}"))?;
-        let name = entry.file_name().to_string_lossy().into_owned();
-        if !name.starts_with("snap-") || name.ends_with(".next") {
-            continue;
-        }
-        let path = entry.path();
-        let meta = fs::symlink_metadata(&path).map_err(|error| error.to_string())?;
-        if meta.is_dir() && (meta.file_attributes() & 0x400) == 0 {
-            dirs.push(path);
-        }
-    }
-    dirs.sort_by(|left, right| right.file_name().cmp(&left.file_name()));
-    Ok(dirs)
 }
 
 /// 读取并校验单个快照目录；校验失败返回 `None` 供上层自动回退更早份。
@@ -116,15 +71,6 @@ fn read_verified_snapshot(dir: &Path) -> Option<SnapshotBundle> {
     })
 }
 
-/// 将字节写入普通文件并执行 `sync_all` 刷盘。
-fn write_synced(path: &Path, bytes: &[u8]) -> Result<(), String> {
-    let mut file = fs::File::create(path)
-        .map_err(|error| format!("无法写入快照文件 {}：{error}", path.display()))?;
-    file.write_all(bytes)
-        .and_then(|_| file.sync_all())
-        .map_err(|error| format!("无法刷盘快照文件 {}：{error}", path.display()))
-}
-
 /// 将白名单槽位字节集合原子保存为一份新快照，内容与最新有效快照完全相同时跳过冗余写盘。
 pub fn save_snapshot(backup_dir: &Path, files: &BTreeMap<String, Vec<u8>>) -> Result<bool, String> {
     if files.is_empty() {
@@ -137,7 +83,7 @@ pub fn save_snapshot(backup_dir: &Path, files: &BTreeMap<String, Vec<u8>>) -> Re
         }
         hashes.insert(slot.clone(), sha256_hex(bytes));
     }
-    private_directory(backup_dir)?;
+    let _snap_lock = lock_snapshots(backup_dir)?;
     let root = snapshots_dir(backup_dir);
     private_directory(&root)?;
     if load_latest_valid_snapshot(backup_dir)?.is_some_and(|latest| latest.files == *files) {
@@ -146,8 +92,9 @@ pub fn save_snapshot(backup_dir: &Path, files: &BTreeMap<String, Vec<u8>>) -> Re
     let now = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|e| e.to_string())?;
-    let stamp = now.as_nanos();
-    let staging = root.join(format!("snap-{stamp:020}.next"));
+    let seq = SNAP_SEQ.fetch_add(1, Ordering::Relaxed);
+    let final_name = format!("snap-{:020}-{seq:06}", now.as_nanos());
+    let staging = root.join(format!("{final_name}.{}.next", std::process::id()));
     private_directory(&staging)?;
     let write_result = (|| -> Result<(), String> {
         for (slot, bytes) in files {
@@ -160,12 +107,12 @@ pub fn save_snapshot(backup_dir: &Path, files: &BTreeMap<String, Vec<u8>>) -> Re
         };
         let bytes = serde_json::to_vec_pretty(&manifest).map_err(|e| e.to_string())?;
         write_synced(&staging.join("manifest.json"), &bytes)?;
-        fs::rename(&staging, root.join(format!("snap-{stamp:020}")))
+        rename_atomic_retry(&staging, &root.join(final_name))
             .map_err(|e| format!("无法提交影子快照：{e}"))
     })();
-    if write_result.is_err() {
+    if let Err(err) = write_result {
         let _ = safe_remove_tree(&staging, &root);
-        return write_result.map(|()| false);
+        return Err(err);
     }
     for old_dir in list_snapshot_dirs(&root)?
         .into_iter()
@@ -209,6 +156,9 @@ pub fn capture_from_storage(paths: &StoragePaths) -> Result<bool, String> {
     }
     save_snapshot(backup_dir, &files)
 }
+
+#[cfg(test)]
+use std::{fs, path::PathBuf};
 
 #[cfg(test)]
 #[path = "config_snapshot_tests.rs"]

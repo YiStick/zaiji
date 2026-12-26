@@ -1,123 +1,117 @@
-// 专用绑定监听：稳定读到身份后先保存，再校验并结束对应游戏进程。
+// 专用绑定监听：持只读内核句柄锁定 PID、加锁读取档案、稳定读到身份后先保存再结束绑定进程。
 use crate::{
     multi_account_identity::ensure_role,
     multi_account_process::{self as process, AccountProcess},
-    multi_account_store::{self as store, AccountRole},
     multi_binding_reader, multi_binding_state as state,
+    multi_launch::normalize_id,
     runtime::MultiServices,
 };
 use std::{
-    collections::HashSet,
-    sync::{
-        Arc, Mutex,
-        atomic::{AtomicBool, Ordering},
-    },
+    sync::Arc,
     time::{Duration, Instant},
 };
 
-// 每个客户端中同一轮绑定最多启动一个监听。
-#[derive(Default)]
-pub struct BindingWatchState(Mutex<HashSet<String>>);
+#[path = "multi_binding_task.rs"]
+mod task;
+pub use task::BindingWatchState;
+pub(crate) use task::StableRole;
+use task::{CancelSignal, PinnedProcessHandle, WatchKeyGuard, load_accounts_locked};
 
 #[cfg(test)]
 #[path = "multi_binding_watch_tests.rs"]
 mod tests;
 
-// 两次连续读取同一稳定身份后才自动结束游戏，避免读取初始化中的暂态对象。
-#[derive(Default)]
-pub(crate) struct StableRole {
-    previous: Option<(u64, u64)>,
-    count: u8,
-}
-impl StableRole {
-    pub fn observe(&mut self, role: Option<&AccountRole>) -> bool {
-        let identity = role.map(|role| (role.server_id, role.short_id));
-        if identity.is_some() && identity == self.previous {
-            self.count = self.count.saturating_add(1);
-        } else {
-            self.previous = identity;
-            self.count = u8::from(identity.is_some());
-        }
-        self.count >= 2
-    }
-}
-
-// 在后台启动监听，账号和专用窗口组成唯一任务标识。
+// 在后台启动监听，账号和专用窗口归一化后组成唯一任务标识。
 pub fn start(services: MultiServices, account_id: String, window_id: String) {
-    let key = format!("{account_id}:{window_id}");
-    if !services
-        .binding_watch
-        .0
-        .lock()
-        .unwrap_or_else(|e| e.into_inner())
-        .insert(key.clone())
-    {
+    let (Ok(account_id), Ok(window_id)) = (normalize_id(&account_id), normalize_id(&window_id))
+    else {
         return;
-    }
-    std::thread::spawn(move || {
-        if let Err((process, error)) = watch(&services, &account_id, &window_id) {
-            state::error(&services, &account_id, &process, error);
+    };
+    let key = format!("{account_id}:{window_id}");
+    let Some(task_signal) = services.binding_watch.try_register(key.clone()) else {
+        return;
+    };
+    let runner = services.clone();
+    let handle = std::thread::spawn(move || {
+        let reminder_cancel = Arc::new(CancelSignal::default());
+        let _key_guard = WatchKeyGuard {
+            services: runner.clone(),
+            key,
+            reminder_cancel: reminder_cancel.clone(),
+        };
+        if let Err((process, error)) = watch(
+            &runner,
+            &account_id,
+            &window_id,
+            &task_signal,
+            &reminder_cancel,
+        ) && !task_signal.is_cancelled()
+        {
+            state::error(&runner, &account_id, &process, error);
         }
-        services
-            .binding_watch
-            .0
-            .lock()
-            .unwrap_or_else(|e| e.into_inner())
-            .remove(&key);
     });
+    services.binding_watch.push_handle(handle);
 }
 
-// 提醒独立计时，给用户一分钟完成扫码，后台身份读取仍持续进行。
 fn watch(
     services: &MultiServices,
     id: &str,
     window_id: &str,
+    task_signal: &Arc<CancelSignal>,
+    reminder_cancel: &Arc<CancelSignal>,
 ) -> Result<(), (AccountProcess, String)> {
-    let target = match store::load(&store::root(&services.paths)) {
-        Ok(file) => file
-            .accounts
-            .into_iter()
-            .find(|record| record.id == id)
-            .and_then(|record| record.active),
-        Err(_) => None,
-    };
-    let Some(target) = target.filter(|process| process.window_id == window_id) else {
+    let target = load_accounts_locked(services)
+        .ok()
+        .and_then(|file| {
+            file.accounts
+                .into_iter()
+                .find(|record| record.id == id)
+                .and_then(|record| record.active)
+        })
+        .filter(|proc_info| proc_info.window_id.eq_ignore_ascii_case(window_id));
+    let Some(target) = target else {
         return Ok(());
     };
-    // 新版恢复同一绑定窗口时清除旧监听错误，再继续读取当前已登录角色。
+    let _pinned_handle = PinnedProcessHandle::open_readonly(target.pid);
+    if !process::is_running(&target).unwrap_or(false) {
+        return Ok(());
+    }
     state::update(services, id, &target, |record| {
         let changed = record.binding_error.take().is_some();
         Ok(((), changed))
     })
     .map_err(|error| (target.clone(), error))?;
-    let authenticated = Arc::new(AtomicBool::new(false));
-    let reminder_services = services.clone();
-    let reminder_id = id.to_owned();
-    let reminder_target = target.clone();
-    let reminder_cancel = authenticated.clone();
-    std::thread::spawn(move || {
-        std::thread::sleep(Duration::from_secs(60));
-        if !reminder_cancel.load(Ordering::Acquire)
-            && state::remind(&reminder_services, &reminder_id, &reminder_target).unwrap_or(false)
+
+    let (rem_services, rem_id, rem_target) = (services.clone(), id.to_owned(), target.clone());
+    let (rem_task_sig, rem_cancel) = (task_signal.clone(), reminder_cancel.clone());
+    let rem_handle = std::thread::spawn(move || {
+        if !rem_cancel.wait_for(Duration::from_secs(60))
+            && !rem_task_sig.is_cancelled()
+            && state::remind(&rem_services, &rem_id, &rem_target).unwrap_or(false)
         {
-            state::foreground(&reminder_services);
+            state::foreground(&rem_services);
         }
     });
-    let result = run(services, id, &target, &authenticated);
-    authenticated.store(true, Ordering::Release);
+    services.binding_watch.push_handle(rem_handle);
+
+    let result = run(services, id, &target, task_signal, reminder_cancel);
+    reminder_cancel.cancel();
     result.map_err(|error| (target, error))
 }
 
-// 每轮只读取少量身份字段，普通多开不会进入本流程。
 fn run(
     services: &MultiServices,
     id: &str,
     target: &AccountProcess,
-    authenticated: &AtomicBool,
+    task_signal: &CancelSignal,
+    reminder_cancel: &CancelSignal,
 ) -> Result<(), String> {
     let deadline = Instant::now() + Duration::from_secs(900);
     let mut stable = StableRole::default();
     while Instant::now() < deadline {
+        if task_signal.is_cancelled() {
+            return Ok(());
+        }
         let (verified, expected, previous) = state::update(services, id, target, |record| {
             Ok((
                 (
@@ -129,7 +123,7 @@ fn run(
             ))
         })?;
         if verified {
-            authenticated.store(true, Ordering::Release);
+            reminder_cancel.cancel();
             process::terminate(target)?;
             state::update(services, id, target, |record| {
                 record.binding_closed = true;
@@ -143,8 +137,14 @@ fn run(
             return Err("绑定窗口已关闭，尚未完成绑定，可点击继续绑定。".into());
         }
         let role = multi_binding_reader::read(target, services.binding_reader.as_ref())?;
+        if task_signal.is_cancelled() {
+            return Ok(());
+        }
         if let Some(role) = role.as_ref() {
-            authenticated.store(true, Ordering::Release);
+            if !process::is_running(target)? {
+                return Err("绑定窗口在身份核对期间已关闭，可点击继续绑定。".into());
+            }
+            reminder_cancel.cancel();
             state::logged_in(services, id, target)?;
             if let Err(error) = ensure_role(expected.as_ref(), role)
                 .and_then(|_| ensure_role(previous.as_ref(), role))
@@ -157,26 +157,29 @@ fn run(
         } else {
             stable.observe(None);
         }
-        std::thread::sleep(Duration::from_secs(2));
+        if task_signal.wait_for(Duration::from_secs(2)) {
+            return Ok(());
+        }
     }
     Err("等待扫码绑定已超时，请关闭绑定窗口后继续绑定。".into())
 }
 
-// 更新重启后恢复尚未结束的绑定监听，不接管普通多开。
+// 更新重启后加锁读取并恢复尚未结束的绑定监听，不接管普通多开。
 pub fn resume(services: MultiServices) {
-    std::thread::spawn(move || {
-        let root = store::root(&services.paths);
-        let Ok(file) = store::load(&root) else {
+    let runner = services.clone();
+    let handle = std::thread::spawn(move || {
+        let Ok(file) = load_accounts_locked(&runner) else {
             return;
         };
         for record in file.accounts {
             if !record.binding_closed
                 && let (Some(window), Some(active)) = (record.binding_window_id, record.active)
-                && window == active.window_id
+                && window.eq_ignore_ascii_case(&active.window_id)
                 && process::is_running(&active).unwrap_or(false)
             {
-                start(services.clone(), record.id, window);
+                start(runner.clone(), record.id, window);
             }
         }
     });
+    services.binding_watch.push_handle(handle);
 }
