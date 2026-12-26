@@ -1,44 +1,35 @@
-// 区分安装组件、游戏持有的 DLL 运行副本与读取结果目录。
+// 区分安装组件、受管理员独占写 DACL 保护且按次复核哈希的 DLL 运行副本与读取结果目录。
 #[path = "reader_runtime.rs"]
-mod runtime;
+pub(crate) mod runtime;
 
 use std::{
     path::{Path, PathBuf},
-    sync::OnceLock,
+    sync::{
+        OnceLock,
+        atomic::{AtomicBool, Ordering},
+    },
 };
 use tauri::Manager;
 
-// LIVE_AGENT 为完整资产库，IDENTITY_AGENT 为轻量身份库；更新版本时维护对应名称。
 const LIVE_AGENT: &str = "zaiji_live_agent_v1.dll";
 const IDENTITY_AGENT: &str = "zaiji_identity_agent_v1.dll";
-// LOCATION_AGENT 为虚拟定位库，只改写游戏进程内缓存的定位属性。
 const LOCATION_AGENT: &str = "zaiji_location_agent_v1.dll";
-// RESOURCES 由启动时确认。PATHS 在首个读取任务准备好副本后供各读取入口共用。
 static RESOURCES: OnceLock<ReaderResources> = OnceLock::new();
-static PATHS: OnceLock<ReaderPaths> = OnceLock::new();
+static PRUNED_STALE_COPIES: AtomicBool = AtomicBool::new(false);
 
-// 安装来源及运行目录，供后台任务首次读取时准备副本。
 struct ReaderResources {
-    // packaged 包含安装器写入且客户端启动时已校验的组件。
     packaged: ReaderPaths,
-    // directory 专放供读取器加载的 DLL，可与新旧安装包并存。
     directory: PathBuf,
 }
 
-// 读取结果根目录、启动器与两种桥接库的路径，不含任何账号数据。
+/// 读取结果根目录、启动器与三种桥接库的路径，不含任何账号数据。
 #[derive(Clone)]
 pub(crate) struct ReaderPaths {
-    // 当前用户的可写结果目录，不位于安装资源或游戏登录缓存中。
     pub(crate) root: PathBuf,
-    // 当前用户的自定义角色头像缓存目录，供 avatar:// 协议与读取结果解析共用。
     pub(crate) avatars_dir: PathBuf,
-    // 单次、批量及绑定读取共用的启动器。
     pub(crate) launcher: PathBuf,
-    // 完整账号资产读取 DLL。分发给读取入口时已切换到运行副本。
     pub(crate) live_agent: PathBuf,
-    // 轻量身份读取 DLL。分发给读取入口时已切换到运行副本。
     pub(crate) identity_agent: PathBuf,
-    // 虚拟定位 DLL。分发给定位入口时已切换到运行副本。
     pub(crate) location_agent: PathBuf,
 }
 
@@ -63,22 +54,20 @@ fn resolve_dev_components(_resource: &Path) -> Option<PathBuf> {
 }
 
 impl ReaderPaths {
-    // app 提供安装资源与用户目录；只有本项目调试可执行文件允许使用开发输出。
+    /// 初始化读取组件基准路径、锁定 `reader-runtime` DACL 并清扫历史残留读取文件。
     pub(crate) fn initialize(app: &tauri::AppHandle) -> Result<(), String> {
-        // resource 是安装资源目录，与用户目录中的结果及运行副本独立。
         let resource = app
             .path()
             .resource_dir()
             .map_err(|e| e.to_string())?
             .join("readers");
         let user_data = app.path().app_local_data_dir().map_err(|e| e.to_string())?;
-        // root 存读取结果；avatars_dir 存自定义头像缓存；directory 存随版本并存的 DLL 副本。
         let root = user_data.join("reader-results");
         let avatars_dir = user_data.join("avatars");
         let directory = user_data.join("reader-runtime");
-        std::fs::create_dir_all(&root).map_err(|e| format!("无法准备读取目录：{e}"))?;
+        crate::launcher_exec::prepare_and_sweep_reader_dirs(&root)?;
+        crate::win_security::ensure_admin_locked_dir(&directory, true)?;
         let components = resolve_dev_components(&resource).unwrap_or(resource);
-        // paths 必须指向完整组件；安装副本缺少任何一项时明确拒绝，不借用源码掩盖漏包。
         let paths = Self::at(root, avatars_dir, components);
         for file in [
             &paths.launcher,
@@ -98,12 +87,8 @@ impl ReaderPaths {
             .map_err(|_| "读取路径已初始化".into())
     }
 
-    // 从读取任务的工作线程取得路径。首次成功才记录运行副本，失败时可再次尝试。
+    /// 每次启动读取/定位前实时复核 `reader-runtime` 目录 DACL、非重解析点属性与三个暂存 DLL 完整内容一致性。
     pub(crate) fn current() -> Result<Self, String> {
-        if let Some(paths) = PATHS.get() {
-            return Ok(paths.clone());
-        }
-        // resources 保存已经校验的安装来源；paths 准备用于本次后台任务的运行路径。
         let resources = RESOURCES.get().ok_or("读取组件尚未初始化")?;
         let mut paths = resources.packaged.clone();
         for agent in [
@@ -112,12 +97,21 @@ impl ReaderPaths {
             &mut paths.location_agent,
         ] {
             *agent = runtime::stage(&resources.directory, agent)
-                .map_err(|error| format!("无法准备读取组件 {}：{error}", agent.display()))?;
+                .map_err(|error| format!("无法准备或校验读取组件 {}：{error}", agent.display()))?;
         }
-        Ok(PATHS.get_or_init(|| paths).clone())
+        if !PRUNED_STALE_COPIES.swap(true, Ordering::AcqRel) {
+            runtime::prune_stale_copies(
+                &resources.directory,
+                &[
+                    &paths.live_agent,
+                    &paths.identity_agent,
+                    &paths.location_agent,
+                ],
+            );
+        }
+        Ok(paths)
     }
 
-    // root 为读取器根目录，avatars_dir 为头像缓存目录；仅组装路径，不创建、移动或删除现有构建产物。
     fn at(root: PathBuf, avatars_dir: PathBuf, components: PathBuf) -> Self {
         Self {
             root,
@@ -130,7 +124,7 @@ impl ReaderPaths {
     }
 }
 
-/// 核实目标 PID 存活且映像为阴阳师客户端 `onmyoji.exe`，供实机读取与虚拟定位共用前置防线。
+/// 核实目标 PID 存活且映像为阴阳师客户端 `onmyoji.exe` 或 `onmyoji_future.exe`，返回完整进程三元组。
 pub(crate) fn verify_onmyoji_process(
     pid: u32,
 ) -> Result<zaiji_multi_launch::AccountProcess, String> {
@@ -140,7 +134,9 @@ pub(crate) fn verify_onmyoji_process(
     let is_game = Path::new(&process.image)
         .file_name()
         .and_then(|n| n.to_str())
-        .is_some_and(|n| n.eq_ignore_ascii_case("onmyoji.exe"));
+        .is_some_and(|n| {
+            n.eq_ignore_ascii_case("onmyoji.exe") || n.eq_ignore_ascii_case("onmyoji_future.exe")
+        });
     if !is_game {
         return Err("目标游戏进程不是有效的阴阳师客户端或已退出。".into());
     }
@@ -150,7 +146,7 @@ pub(crate) fn verify_onmyoji_process(
 #[cfg(test)]
 mod tests {
     use super::*;
-    // 安装目录与用户结果目录可含中文和空格，且不要求开发工作区存在。
+
     #[test]
     fn separates_installed_components_from_user_results() {
         let paths = ReaderPaths::at(

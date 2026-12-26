@@ -85,6 +85,13 @@ fn corrupt_primary_fails_without_overwriting_or_masking_with_backup() {
     let _ = safe_remove_tree(&workspace, &std::env::temp_dir());
 }
 
+fn seed_snapshot_slots(
+    backup_dir: &Path,
+    slots: BTreeMap<String, Vec<u8>>,
+) -> Result<bool, String> {
+    save_snapshot(backup_dir, &slots)
+}
+
 #[test]
 fn snapshot_sync_preserves_other_slots_and_never_blocks_primary_save() {
     let (workspace, path, backup_dir) = create_workspace("merge");

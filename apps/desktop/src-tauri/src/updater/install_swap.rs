@@ -1,19 +1,22 @@
-//! 安装目录同卷两阶段原子替换、异常回滚、残留备份安全清理与 HKCU 版本号同步。
+//! 安装目录同卷两阶段原子替换与落位前二次哈希核验（回滚与残留清理见 `install_rollback`）。
+
+#[path = "install_rollback.rs"]
+mod rollback;
+
+use rollback::{BACKUP_PREFIX, STAGE_PREFIX};
+pub(crate) use rollback::{cleanup_stale_backups, cleanup_stale_staging, rollback_failed_swap};
 
 use super::{
     manifest::{DeltaOpKind, DeltaPackage},
     manifest_validate::validate_install_rel_path,
 };
-use crate::protocol_utils::is_symlink_or_reparse;
+use crate::{pet_model_archive::sha256_file, protocol_utils::is_symlink_or_reparse};
 use std::{
     fs,
     path::{Path, PathBuf},
     time::{SystemTime, UNIX_EPOCH},
 };
 use zaiji_multi_launch::storage::safe_remove::safe_remove_tree;
-
-const STAGE_PREFIX: &str = ".update-stage-";
-const BACKUP_PREFIX: &str = ".update-backup-";
 
 /// 检查目标目录及其到 `root` 之间的所有祖先均不是 NTFS 重解析点或符号链接。
 fn ensure_no_reparse_in_tree(root: &Path, target: &Path) -> Result<(), String> {
@@ -54,7 +57,7 @@ pub(crate) fn probe_install_dir_writable(install_dir: &Path) -> bool {
     }
 }
 
-/// 将已校验的产出目录原子提交至安装目录：同卷暂存 → 备份旧文件 → 替换新文件；任一步失败全量回滚。
+/// 将已校验的产出目录原子提交至安装目录：受保护同卷暂存 → 二次哈希核验 → 备份旧文件 → 替换新文件。
 pub(crate) fn commit_install_dir_swap(
     install_dir: &Path,
     delta: &DeltaPackage,
@@ -67,14 +70,21 @@ pub(crate) fn commit_install_dir_swap(
         .as_millis();
     let stage_dir = install_dir.join(format!("{STAGE_PREFIX}{stamp}"));
     let backup_dir = install_dir.join(format!("{BACKUP_PREFIX}{stamp}"));
-    fs::create_dir_all(&stage_dir).map_err(|e| format!("无法在安装目录创建同卷暂存区：{e}"))?;
+    crate::win_security::ensure_admin_locked_dir(&stage_dir, false)
+        .map_err(|e| format!("无法在安装目录创建受保护同卷暂存区：{e}"))?;
 
-    // 第一阶段：跨卷安全复制到安装目录同卷 `.update-stage-*`，未成功前绝不触碰线上文件。
-    let mut ops_rel: Vec<(PathBuf, DeltaOpKind)> = Vec::with_capacity(delta.files.len());
+    // 第一阶段：跨卷复制到受管理员独占 DACL 保护的 `.update-stage-*`，未核验前绝不触碰线上文件。
+    let mut ops_rel: Vec<(PathBuf, DeltaOpKind, Option<String>)> =
+        Vec::with_capacity(delta.files.len());
     for op in &delta.files {
         let rel = validate_install_rel_path(&op.path)?;
         ensure_no_reparse_in_tree(install_dir, &install_dir.join(&rel))?;
         if op.op != DeltaOpKind::Delete {
+            let expected_sha = op
+                .target_sha256
+                .as_ref()
+                .ok_or_else(|| format!("增量项缺少目标哈希：{}", op.path))?
+                .clone();
             let src = output_dir.join(&rel);
             let dst = stage_dir.join(&rel);
             if let Some(parent) = dst.parent()
@@ -90,20 +100,57 @@ pub(crate) fn commit_install_dir_swap(
                     op.path
                 ));
             }
+            ops_rel.push((rel, op.op, Some(expected_sha)));
+        } else {
+            ops_rel.push((rel, op.op, None));
         }
-        ops_rel.push((rel, op.op));
     }
 
-    if let Err(e) = fs::create_dir_all(&backup_dir) {
+    // 落位前二次校验：在受管理员 DACL 保护的同卷暂存目录内逐文件复核非重解析点与目标 SHA-256。
+    for (rel, kind, expected_sha) in &ops_rel {
+        if *kind == DeltaOpKind::Delete {
+            continue;
+        }
+        let staged = stage_dir.join(rel);
+        let valid_file =
+            fs::symlink_metadata(&staged).is_ok_and(|m| m.is_file() && !is_symlink_or_reparse(&m));
+        if !valid_file {
+            let _ = safe_remove_tree(&stage_dir, install_dir);
+            return Err(format!(
+                "同卷暂存文件状态异常（{}），已中止更新。",
+                rel.display()
+            ));
+        }
+        let actual_sha = match sha256_file(&staged) {
+            Ok(sha) => sha,
+            Err(e) => {
+                let _ = safe_remove_tree(&stage_dir, install_dir);
+                return Err(format!("复核暂存文件哈希失败（{}）：{e}", rel.display()));
+            }
+        };
+        if expected_sha
+            .as_deref()
+            .is_none_or(|exp| !actual_sha.eq_ignore_ascii_case(exp))
+        {
+            let _ = safe_remove_tree(&stage_dir, install_dir);
+            return Err(format!(
+                "同卷暂存文件落位前二次 SHA-256 校验失配（{}），已中止替换。",
+                rel.display()
+            ));
+        }
+    }
+
+    if let Err(e) = crate::win_security::ensure_admin_locked_dir(&backup_dir, false) {
         let _ = safe_remove_tree(&stage_dir, install_dir);
-        return Err(format!("无法创建旧版本备份目录：{e}"));
+        return Err(format!("无法创建受保护旧版本备份目录：{e}"));
     }
 
     // 第二阶段：同卷原子重命名（Windows 允许同卷重命名运行中的 Zaiji.exe）；出错立即全量回滚。
     let mut backed_up: Vec<PathBuf> = Vec::new();
     let mut placed_new: Vec<PathBuf> = Vec::new();
     let swap_result: Result<(), String> = (|| {
-        for (rel, _) in &ops_rel {
+        for (rel, _, _) in &ops_rel {
+            ensure_no_reparse_in_tree(install_dir, &install_dir.join(rel))?;
             let live = install_dir.join(rel);
             if live.exists() {
                 let bak = backup_dir.join(rel);
@@ -115,7 +162,7 @@ pub(crate) fn commit_install_dir_swap(
                 backed_up.push(rel.clone());
             }
         }
-        for (rel, kind) in &ops_rel {
+        for (rel, kind, _) in &ops_rel {
             if *kind == DeltaOpKind::Delete {
                 continue;
             }
@@ -132,45 +179,28 @@ pub(crate) fn commit_install_dir_swap(
     })();
 
     if let Err(error) = swap_result {
-        for rel in placed_new.iter().rev() {
-            let _ = fs::remove_file(install_dir.join(rel));
+        if !rollback_failed_swap(
+            install_dir,
+            &stage_dir,
+            &backup_dir,
+            &placed_new,
+            &backed_up,
+        ) {
+            crate::diagnostics::backend_log::error(
+                "storage",
+                &format!(
+                    "增量更新回滚时部分旧文件被占用未能自动恢复，已保留备份目录：{}",
+                    backup_dir.display()
+                ),
+            );
+            return Err(format!(
+                "{error}（部分旧文件被占用未能自动回迁，已保留备份目录 {}）",
+                backup_dir.display()
+            ));
         }
-        for rel in backed_up.iter().rev() {
-            let _ = fs::rename(backup_dir.join(rel), install_dir.join(rel));
-        }
-        let _ = safe_remove_tree(&stage_dir, install_dir);
-        let _ = safe_remove_tree(&backup_dir, install_dir);
         return Err(error);
     }
 
     let _ = safe_remove_tree(&stage_dir, install_dir);
     Ok(())
-}
-
-/// 启动期安全清理上次增量更新遗留的 `.update-backup-*` 与 `.update-stage-*` 目录（绝不穿透联接）。
-pub(crate) fn cleanup_stale_backups(install_dir: &Path) {
-    let Ok(entries) = fs::read_dir(install_dir) else {
-        return;
-    };
-    for entry in entries.flatten() {
-        let name = entry.file_name();
-        let Some(text) = name.to_str() else { continue };
-        if text.starts_with(BACKUP_PREFIX) || text.starts_with(STAGE_PREFIX) {
-            let _ = safe_remove_tree(&entry.path(), install_dir);
-        }
-    }
-}
-
-/// 启动期安全清理上次整包/增量更新遗留的 `updater-staging/job-*` 临时目录，避免磁盘残留大文件。
-pub(crate) fn cleanup_stale_staging(local_data_dir: &Path) {
-    let staging = local_data_dir.join("updater-staging");
-    let Ok(entries) = fs::read_dir(&staging) else {
-        return;
-    };
-    for entry in entries.flatten() {
-        let name = entry.file_name();
-        if name.to_str().is_some_and(|text| text.starts_with("job-")) {
-            let _ = safe_remove_tree(&entry.path(), &staging);
-        }
-    }
 }

@@ -33,7 +33,6 @@ zaiji-multi-launch = { path = "../../../crates/multi-launch" }
 tauri = { version = "2", features = ["tray-icon"] }
 # 单实例按应用标识识别，测试版与正式版共用同一个崽记窗口。
 tauri-plugin-single-instance = { version = "2.5.5", default-features = false }
-tauri-plugin-opener = "2"
 tauri-plugin-window-state = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -51,10 +50,14 @@ zip = { version = "2", default-features = false, features = ["deflate"] }
 # 仅保留桌面壳（进程检测、权限探针、桌宠指针/拖拽与读取器运行时）直接调用的 Win32 特性。
 windows-sys = { version = "0.61", features = [
     "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
     "Win32_Storage_FileSystem",
+    "Win32_System_Com",
     "Win32_System_Diagnostics_Debug",
     "Win32_System_Diagnostics_ToolHelp",
     "Win32_System_Registry",
+    "Win32_System_SystemInformation",
     "Win32_System_Threading",
     "Win32_UI_Input_KeyboardAndMouse",
     "Win32_UI_Shell",

@@ -7,7 +7,6 @@ use crate::{
         reconcile_preference_on_startup, save_preference_at,
     },
 };
-use std::sync::Mutex;
 use tauri::{
     AppHandle, Emitter, Manager, PhysicalPosition, Position, WebviewUrl, WebviewWindowBuilder,
 };
@@ -19,9 +18,9 @@ pub(crate) const PET_WIDTH: f64 = 544.0;
 // 保留原有桌宠高度；宽度调整不改变人物在屏幕上的比例。
 pub(crate) const PET_HEIGHT: f64 = 340.0;
 
-// 串行处理开关命令，避免启动恢复和连点同时创建窗口。
+/// 串行处理异步桌宠开关/角色切换/模型删除迁移的 Tokio 互斥锁（主 UI 线程严禁阻塞等待此锁，根除 AB-BA 死锁）。
 #[derive(Default)]
-pub(crate) struct PetControl(pub Mutex<()>);
+pub(crate) struct PetControl(pub tauri::async_runtime::Mutex<()>);
 
 // 获取独立配置路径；app 为当前助手应用，不写入游戏目录。
 fn preference_path(app: &AppHandle) -> Result<std::path::PathBuf, String> {
@@ -44,7 +43,7 @@ fn save_preference(app: &AppHandle, enabled: bool) -> Result<(), String> {
 // 应用启动阶段核查上次保存的桌宠开关与本地模型可用性；缺失时自动关闭并记录一次性提示。
 pub(crate) fn reconcile_startup_state(app: &AppHandle) {
     let control = app.state::<PetControl>();
-    let Ok(_guard) = control.0.lock() else {
+    let Ok(_guard) = control.0.try_lock() else {
         return;
     };
     let notice = app.state::<PetStartupNotice>();
@@ -117,7 +116,7 @@ pub(crate) async fn get_desktop_pet_enabled(
     control: tauri::State<'_, PetControl>,
     notice: tauri::State<'_, PetStartupNotice>,
 ) -> Result<bool, String> {
-    let _guard = control.0.lock().map_err(|error| error.to_string())?;
+    let _guard = control.0.lock().await;
     let pref_path = preference_path(&app)?;
     let root = models_root(&app)?;
     let active_character = read_character(&app).unwrap_or_default();
@@ -135,7 +134,7 @@ pub(crate) async fn set_desktop_pet_enabled(
     enabled: bool,
 ) -> Result<bool, String> {
     // guard、previous 用于串行变更及失败回滚；损坏配置可用本次选择修复。
-    let _guard = control.0.lock().map_err(|error| error.to_string())?;
+    let _guard = control.0.lock().await;
     if enabled {
         let active_character = read_character(&app)?;
         let root = models_root(&app)?;

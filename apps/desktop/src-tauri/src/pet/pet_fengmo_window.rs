@@ -1,12 +1,12 @@
-// 管理桌崽旁的独立透明置顶逢魔查题浮窗：开关复用、动态收起展开与跟随命令入口。
+// 管理桌崽旁的独立透明置顶逢魔查题浮窗：异步操作锁与纯内存状态锁物理分离，根除 UI/Tokio 线程死锁。
 use crate::{
     pet_fengmo_follow::{
         FengmoFollowState, POPUP_HEIGHT_COLLAPSED, POPUP_WIDTH, popup_physical_size,
         resize_anchored_position,
     },
     pet_fengmo_sync::{
-        apply_follow_locked, compute_target_position, monitor_work_and_scale,
-        move_popup_programmatically,
+        apply_follow_unlocked, compute_target_for_snapshot, monitor_work_and_scale,
+        move_popup_unlocked,
     },
 };
 use std::sync::Mutex;
@@ -14,15 +14,17 @@ use tauri::{
     AppHandle, Emitter, LogicalSize, Manager, PhysicalSize, Size, WebviewUrl, WebviewWindowBuilder,
 };
 
-// 重新导出窗口事件联动钩子，供 app_windows 与 desktop_pet_drag 统一调用。
 pub(crate) use crate::pet_fengmo_sync::{hide_on_pet_destroyed, on_fengmo_moved, sync_follow_pet};
 
-// 逢魔悬浮查题窗固定标识；窗口状态插件不接管其尺寸与停靠位置。
 pub const PET_FENGMO_LABEL: &str = "pet-fengmo";
 
-// 串行保护逢魔查题浮窗的创建、隐藏、展开及桌崽跟随状态。
+/// 逢魔查题浮窗双锁控制器：`op_lock` 仅在 Tokio 异步命令间串行化窗口操作；
+/// `state` 为纯内存叶子锁（铁律：持有 `state` 期间严禁调用任何 `WebviewWindow` / `Monitor` / I/O API！）。
 #[derive(Default)]
-pub(crate) struct FengmoPopupControl(pub Mutex<FengmoFollowState>);
+pub(crate) struct FengmoPopupControl {
+    pub(crate) op_lock: tauri::async_runtime::Mutex<()>,
+    pub(crate) state: Mutex<FengmoFollowState>,
+}
 
 /// 打开或复用逢魔置顶查题浮窗；跟随开启时清零手调偏移并按当前展开高度停靠桌崽旁。
 #[tauri::command]
@@ -30,15 +32,19 @@ pub(crate) async fn open_pet_fengmo(
     app: AppHandle,
     control: tauri::State<'_, FengmoPopupControl>,
 ) -> Result<(), String> {
-    let mut state = control.0.lock().map_err(|error| error.to_string())?;
-    if state.follow_pet {
-        state.custom_offset = None;
-    }
+    let _op = control.op_lock.lock().await;
     if let Some(existing) = app.get_webview_window(PET_FENGMO_LABEL) {
-        if state.follow_pet
-            && let Some(pos) = compute_target_position(&app, &state)?
+        let snapshot = {
+            let mut state = control.state.lock().map_err(|error| error.to_string())?;
+            if state.follow_pet {
+                state.custom_offset = None;
+            }
+            (state.follow_pet, state.popup_height(), state.custom_offset)
+        };
+        if snapshot.0
+            && let Some(pos) = compute_target_for_snapshot(&app, snapshot.1, snapshot.2)?
         {
-            move_popup_programmatically(&existing, &mut state, pos)?;
+            move_popup_unlocked(&control, &existing, pos)?;
         }
         if existing.is_minimized().unwrap_or(false) {
             existing
@@ -54,10 +60,16 @@ pub(crate) async fn open_pet_fengmo(
         let _ = app.emit_to(PET_FENGMO_LABEL, "pet-fengmo-focus", ());
         return Ok(());
     }
-    // 首次创建采用收起态紧凑透明圆角尺寸，定位后再显示聚焦以防首帧闪动。
-    state.expanded = false;
-    state.popup_height = POPUP_HEIGHT_COLLAPSED;
-    let target = compute_target_position(&app, &state)?;
+    let snapshot = {
+        let mut state = control.state.lock().map_err(|error| error.to_string())?;
+        if state.follow_pet {
+            state.custom_offset = None;
+        }
+        state.expanded = false;
+        state.popup_height = POPUP_HEIGHT_COLLAPSED;
+        (state.popup_height(), state.custom_offset)
+    };
+    let target = compute_target_for_snapshot(&app, snapshot.0, snapshot.1)?;
     let window = WebviewWindowBuilder::new(
         &app,
         PET_FENGMO_LABEL,
@@ -79,7 +91,7 @@ pub(crate) async fn open_pet_fengmo(
     .build()
     .map_err(|error| format!("无法创建逢魔查题窗：{error}"))?;
     if let Some(pos) = target {
-        move_popup_programmatically(&window, &mut state, pos)?;
+        move_popup_unlocked(&control, &window, pos)?;
     }
     window
         .show()
@@ -96,7 +108,7 @@ pub(crate) async fn close_pet_fengmo(
     app: AppHandle,
     control: tauri::State<'_, FengmoPopupControl>,
 ) -> Result<(), String> {
-    let _state = control.0.lock().map_err(|error| error.to_string())?;
+    let _op = control.op_lock.lock().await;
     if let Some(existing) = app.get_webview_window(PET_FENGMO_LABEL) {
         existing
             .hide()
@@ -105,7 +117,7 @@ pub(crate) async fn close_pet_fengmo(
     Ok(())
 }
 
-/// 切换浮窗展开/收起及动态拟合高度；保持当前横坐标与顶部不动，仅贴底越界时向上钳制进工作区。
+/// 切换浮窗展开/收起及动态拟合高度；全程不在持有内存锁时调用窗口接口。
 #[tauri::command]
 pub(crate) async fn set_pet_fengmo_expanded(
     app: AppHandle,
@@ -113,8 +125,12 @@ pub(crate) async fn set_pet_fengmo_expanded(
     expanded: bool,
     height: Option<f64>,
 ) -> Result<(), String> {
-    let mut state = control.0.lock().map_err(|error| error.to_string())?;
-    let Some(target_height) = state.update_layout(expanded, height) else {
+    let _op = control.op_lock.lock().await;
+    let target_height = {
+        let mut state = control.state.lock().map_err(|error| error.to_string())?;
+        state.update_layout(expanded, height)
+    };
+    let Some(target_height) = target_height else {
         return Ok(());
     };
     let Some(window) = app.get_webview_window(PET_FENGMO_LABEL) else {
@@ -137,20 +153,20 @@ pub(crate) async fn set_pet_fengmo_expanded(
         let popup_phys = popup_physical_size(target_height, scale);
         let anchored = resize_anchored_position(work, (pos.x, pos.y), popup_phys);
         if anchored != (pos.x, pos.y) {
-            move_popup_programmatically(&window, &mut state, anchored)?;
-        } else {
+            move_popup_unlocked(&control, &window, anchored)?;
+        } else if let Ok(mut state) = control.state.lock() {
             state.last_programmatic_pos = Some(anchored);
         }
     }
     Ok(())
 }
 
-/// 读取当前是否开启跟随桌崽移动（默认 true）。
+/// 异步读取当前是否开启跟随桌崽移动（默认 true）。
 #[tauri::command]
-pub(crate) fn get_pet_fengmo_follow(
+pub(crate) async fn get_pet_fengmo_follow(
     control: tauri::State<'_, FengmoPopupControl>,
 ) -> Result<bool, String> {
-    let state = control.0.lock().map_err(|error| error.to_string())?;
+    let state = control.state.lock().map_err(|error| error.to_string())?;
     Ok(state.follow_pet)
 }
 
@@ -161,10 +177,13 @@ pub(crate) async fn set_pet_fengmo_follow(
     control: tauri::State<'_, FengmoPopupControl>,
     follow: bool,
 ) -> Result<bool, String> {
-    let mut state = control.0.lock().map_err(|error| error.to_string())?;
-    let next = state.set_follow(follow);
+    let _op = control.op_lock.lock().await;
+    let next = {
+        let mut state = control.state.lock().map_err(|error| error.to_string())?;
+        state.set_follow(follow)
+    };
     if next {
-        apply_follow_locked(&app, &mut state)?;
+        apply_follow_unlocked(&app, &control)?;
     }
     Ok(next)
 }

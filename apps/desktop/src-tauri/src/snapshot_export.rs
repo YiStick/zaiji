@@ -200,7 +200,9 @@ pub(crate) async fn reveal_exported_snapshot(app: AppHandle, path: String) -> Re
         let recorded = io::recorded_exported_dir_keys();
         let verified =
             io::validate_reveal_json_path(&PathBuf::from(path.trim()), &allowed, &recorded)?;
-        Command::new("explorer.exe")
+        let (win_dir, explorer) = crate::win_security::resolve_verified_explorer_exe()?;
+        Command::new(explorer)
+            .current_dir(win_dir)
             .raw_arg(format!("/select,\"{verified}\""))
             .spawn()
             .map_err(|error| format!("无法打开快照文件所在位置：{error}"))?;

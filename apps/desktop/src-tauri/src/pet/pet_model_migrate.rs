@@ -2,7 +2,7 @@
 use crate::{
     pet_model_dir::{PetModelMigrationResult, resolve_pet_models_root_with, save_custom_dir_at},
     pet_model_path_check::{PathRelation, path_key, validate_and_prepare_target},
-    pet_model_store::{META_FILE_NAME, read_installed_in},
+    pet_model_store::{InstalledPetModel, META_FILE_NAME, read_installed_in},
     protocol_utils::is_symlink_or_reparse,
 };
 use std::{
@@ -85,6 +85,26 @@ pub(crate) fn migrate_pet_models(
     }
 
     let models = read_installed_in(&current_root)?;
+    // 阶段零：冲突预检——若目标目录已存在同名项，必须确认为合法已安装桌崽模型子目录（非用户无关文件夹/文件/联接），绝不覆盖删除用户数据。
+    for model in &models {
+        let existing = target_root.join(&model.id);
+        if let Ok(meta) = fs::symlink_metadata(&existing) {
+            let is_owned_model = !is_symlink_or_reparse(&meta)
+                && meta.is_dir()
+                && fs::symlink_metadata(existing.join(META_FILE_NAME))
+                    .is_ok_and(|m| m.is_file() && !is_symlink_or_reparse(&m))
+                && fs::read(existing.join(META_FILE_NAME))
+                    .ok()
+                    .and_then(|b| serde_json::from_slice::<InstalledPetModel>(&b).ok())
+                    .is_some_and(|parsed| parsed.id == model.id);
+            if !is_owned_model {
+                return Err(format!(
+                    "目标目录中已存在非桌崽模型的同名文件夹或文件「{}」，为保护您的数据已取消迁移，请选择空目录。",
+                    model.id
+                ));
+            }
+        }
+    }
     let stamp = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default()

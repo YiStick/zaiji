@@ -1,7 +1,7 @@
 // 攻略一图流 PNG 导出的目录校验、配置原子读写、防覆盖落盘与定位安全检查。
 use crate::{
     pet_model_path_check::path_key,
-    protocol_utils::{is_forbidden_ancestor_reparse, is_symlink_or_reparse},
+    protocol_utils::{is_forbidden_ancestor_reparse, is_forbidden_file_reparse},
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -164,7 +164,7 @@ pub(crate) fn validate_reveal_png_path(
         return Err("仅支持定位已导出的 PNG 图片文件。".into());
     }
     let meta = fs::symlink_metadata(target).map_err(|_| "导出的图片文件不存在或已被移动。")?;
-    if is_symlink_or_reparse(&meta) || !meta.is_file() {
+    if is_forbidden_file_reparse(target, &meta) || !meta.is_file() {
         return Err("目标路径不是有效的本地图片文件。".into());
     }
     let parent = target.parent().ok_or("无法确认图片所在目录。")?;

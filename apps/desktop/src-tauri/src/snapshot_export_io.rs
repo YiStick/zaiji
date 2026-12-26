@@ -3,7 +3,7 @@ use super::codec::{sanitize_json_file_name, validate_json_content};
 use crate::{
     lineup_export_fs::{display_path, validate_export_dir},
     pet_model_path_check::path_key,
-    protocol_utils::is_symlink_or_reparse,
+    protocol_utils::{is_forbidden_ancestor_reparse, is_forbidden_file_reparse},
 };
 use std::{
     collections::HashSet,
@@ -59,7 +59,7 @@ pub(super) fn write_unique_json_atomic(
     fs::create_dir_all(dir).map_err(|error| format!("无法创建快照导出目录：{error}"))?;
     let dir_meta =
         fs::symlink_metadata(dir).map_err(|error| format!("无法核验快照导出目录状态：{error}"))?;
-    if is_symlink_or_reparse(&dir_meta) || !dir_meta.is_dir() {
+    if is_forbidden_ancestor_reparse(dir, &dir_meta) || !dir_meta.is_dir() {
         return Err("安全限制：导出目录不能是符号链接、目录联接或普通文件。".into());
     }
     let stem = sanitized_name
@@ -143,7 +143,7 @@ pub(super) fn validate_reveal_json_path(
         return Err("仅支持定位已导出的 JSON 快照文件。".into());
     }
     let meta = fs::symlink_metadata(target).map_err(|_| "导出的快照文件不存在或已被移动。")?;
-    if is_symlink_or_reparse(&meta) || !meta.is_file() {
+    if is_forbidden_file_reparse(target, &meta) || !meta.is_file() {
         return Err("目标路径不是有效的本地快照文件。".into());
     }
     let parent = target.parent().ok_or("无法确认快照文件所在目录。")?;

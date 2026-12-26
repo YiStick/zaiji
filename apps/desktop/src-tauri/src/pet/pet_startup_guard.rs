@@ -2,6 +2,7 @@
 use crate::{
     pet_character::validate_model_id,
     pet_model_store::{InstalledPetModel, META_FILE_NAME},
+    protocol_utils::is_symlink_or_reparse,
 };
 use std::{fs, path::Path, sync::Mutex};
 
@@ -73,7 +74,7 @@ fn contains_model_asset(dir: &Path, depth: usize) -> bool {
         let Ok(meta) = fs::symlink_metadata(&path) else {
             continue;
         };
-        if meta.file_type().is_symlink() {
+        if is_symlink_or_reparse(&meta) {
             continue;
         }
         if meta.is_dir() {
@@ -104,7 +105,7 @@ pub(crate) fn has_usable_model_in(models_root: &Path, model_id: &str) -> bool {
     let Ok(dir_meta) = fs::symlink_metadata(&dir) else {
         return false;
     };
-    if dir_meta.file_type().is_symlink() || !dir_meta.is_dir() {
+    if is_symlink_or_reparse(&dir_meta) || !dir_meta.is_dir() {
         return false;
     }
     let Ok(meta_bytes) = fs::read(dir.join(META_FILE_NAME)) else {

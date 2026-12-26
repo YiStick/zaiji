@@ -125,6 +125,28 @@ export function auditConfigInvariants(
       });
     }
   }
+
+  const capabilityFiles = normalized.filter((f) =>
+    /^apps\/desktop\/src-tauri\/capabilities\/.+\.json$/.test(f),
+  );
+  for (const capFile of capabilityFiles) {
+    const abs = resolve(root, capFile);
+    if (!existsSync(abs)) continue;
+    const raw = readJsonUnknown(abs);
+    if (!isRecord(raw) || !Array.isArray(raw.permissions)) continue;
+    for (const perm of raw.permissions) {
+      if (
+        perm === 'opener:default' ||
+        perm === 'opener:allow-reveal-item-in-dir' ||
+        perm === 'opener:allow-open-path'
+      ) {
+        violations.push({
+          file: capFile,
+          reason: `严禁启用无作用域高权限插件能力 ${perm}，本地路径打开须走受控 Rust 白名单命令。`,
+        });
+      }
+    }
+  }
   return violations;
 }
 

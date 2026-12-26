@@ -89,6 +89,18 @@ fn exports_sanitized_diagnostic_zip_archive() {
     assert!(!slash_sanitized.contains("bob"));
     assert!(!slash_sanitized.contains("carol"));
 
+    let spaced_and_cjk =
+        format!("路径 C:{sep}Users{sep}John Doe{sep}AppData 与 C:{sep}Users{sep}alice，打开失败");
+    let spaced_clean = sanitize_windows_user_paths(&spaced_and_cjk);
+    assert!(!spaced_clean.contains("John Doe"));
+    assert!(!spaced_clean.contains("alice"));
+    assert!(spaced_clean.contains("，打开失败"));
+    let large_blob = format!("C:{sep}Users{sep}perf_user{sep}AppData\n").repeat(60_000);
+    let started = std::time::Instant::now();
+    let large_clean = sanitize_windows_user_paths(&large_blob);
+    assert!(started.elapsed().as_millis() < 500);
+    assert!(!large_clean.contains("perf_user"));
+
     append_logs_to_dir(
         &logs_dir,
         &[ClientLogRecord {
@@ -130,8 +142,10 @@ fn exports_sanitized_diagnostic_zip_archive() {
     drop(jsonl_entry);
     drop(archive);
 
-    // 验证斜杠和 UNC 路径均被诊断包目标校验拦截。
+    // 验证斜杠、ProgramData、跨用户目录和 UNC 路径均被诊断包目标校验拦截。
     assert!(super::validate_diagnostic_destination("C:/Windows/pwn.zip").is_err());
+    assert!(super::validate_diagnostic_destination("C:/ProgramData/pwn.zip").is_err());
+    assert!(super::validate_diagnostic_destination(r"C:\Users\__Other_Account__\pwn.zip").is_err());
     assert!(super::validate_diagnostic_destination(r"\\?\C:\Windows\pwn.zip").is_err());
     assert!(super::validate_diagnostic_destination(r"\\attacker\share\pwn.zip").is_err());
 

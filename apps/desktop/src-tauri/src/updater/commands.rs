@@ -10,10 +10,7 @@ use super::{
     wait_pid::spawn_relaunch_waiting_self,
     win_registry::sync_uninstall_display_version,
 };
-use std::{
-    fs,
-    time::{SystemTime, UNIX_EPOCH},
-};
+use std::time::{SystemTime, UNIX_EPOCH};
 use tauri::{AppHandle, State, ipc::Channel};
 use zaiji_multi_launch::storage::safe_remove::safe_remove_tree;
 
@@ -105,7 +102,8 @@ pub(crate) async fn download_and_apply_update(
         .unwrap_or_default()
         .as_millis();
     let work_dir = staging.join(format!("job-{stamp}"));
-    fs::create_dir_all(&work_dir).map_err(|e| format!("无法创建更新工作目录：{e}"))?;
+    crate::win_security::ensure_admin_locked_dir(&work_dir, false)
+        .map_err(|e| format!("无法创建受保护更新工作目录：{e}"))?;
 
     if !prefer_full.unwrap_or(false) {
         let (matched, _) = select_matching_delta(&manifest, &exe_path, &install_dir, is_dev).await;
@@ -145,6 +143,11 @@ pub(crate) async fn download_and_apply_update(
                     return Err(err);
                 }
                 Err(err) => {
+                    guard.reset_commit_phase();
+                    if guard.is_cancelled() {
+                        let _ = safe_remove_tree(&work_dir, &staging);
+                        return Err("已取消更新下载。".into());
+                    }
                     crate::diagnostics::backend_log::warn(
                         "ui",
                         &format!("增量更新应用失败，自动回退完整覆盖安装包：{err}"),

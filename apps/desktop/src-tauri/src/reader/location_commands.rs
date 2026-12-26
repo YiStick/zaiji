@@ -1,4 +1,4 @@
-// 虚拟定位命令：参数校验、全局单飞与按进程保存的还原记录；游戏内读写由 location-agent 完成。
+// 虚拟定位命令：参数校验、全局单飞、按进程三元组绑定的还原会话及死会话自动清理。
 use crate::location_bridge;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -6,41 +6,34 @@ use std::sync::{
     Mutex,
     atomic::{AtomicBool, Ordering},
 };
+use zaiji_multi_launch::AccountProcess;
 
 #[cfg(test)]
 #[path = "location_commands_tests.rs"]
 mod tests;
 
-// 前端请求：action 为 probe、apply、restore、status；坐标仅 apply 使用。
+/// 前端请求：`action` 为 `probe`、`apply`、`restore`、`status`；坐标仅 `apply` 使用。
 #[derive(Deserialize)]
 pub(crate) struct LocationRequest {
-    // 目标游戏进程编号；启动器会再核对进程名称。
     pub(crate) pid: u32,
-    // 操作名称，未知值被拒绝。
     pub(crate) action: String,
-    // 纬度，单位为度，范围 -90 到 90；缺失只在 apply 时报错。
     pub(crate) lat: Option<f64>,
-    // 经度，单位为度，范围 -180 到 180。
     pub(crate) lng: Option<f64>,
 }
 
-// 某进程首次写入前的原值与角色标识，供还原和切换角色检测使用。
+/// 绑定完整游戏进程三元组 `(pid, created, image)` 的虚拟定位还原会话，防止 PID 复用串坐标与无限滞留。
 pub(crate) struct Session {
-    // 记录所属的游戏进程编号。
     pub(crate) pid: u32,
-    // 首次写入时的 [角色编号, 区服编号]，之后用于识别窗口内切换角色。
+    pub(crate) created: u64,
+    pub(crate) image: String,
     pub(crate) identity: Value,
-    // 首次写入前由脚本返回的原定位记录，还原时原样交回。
     pub(crate) original: Value,
-    // 最近一次写入的 (纬度, 经度)，供“是否仍生效”比对。
     pub(crate) target: (f64, f64),
 }
 
-// 同一时刻只允许一个定位操作；SESSIONS 在客户端运行期间保存各进程还原记录。
 static ACTIVE: AtomicBool = AtomicBool::new(false);
 static SESSIONS: Mutex<Vec<Session>> = Mutex::new(Vec::new());
 
-// 单飞守卫：创建失败说明已有操作，释放由 Drop 保证，即使发生 panic 也不遗留。
 struct Flight;
 impl Flight {
     fn enter() -> Result<Self, String> {
@@ -56,7 +49,24 @@ impl Drop for Flight {
     }
 }
 
-// 坐标必须是有限数字且在地球范围内。
+/// 核对会话是否严格归属同一个存活游戏进程实例（`PID + 创建时间 + 进程映像路径`）。
+pub(crate) fn same_session_process(session: &Session, process: &AccountProcess) -> bool {
+    session.pid == process.pid
+        && session.created == process.created
+        && session.image.eq_ignore_ascii_case(&process.image)
+}
+
+/// 剔除所有已退出或 PID 已被新进程复用的陈旧会话条目。
+pub(crate) fn prune_dead_sessions_with<F>(sessions: &mut Vec<Session>, mut resolve_live: F)
+where
+    F: FnMut(u32) -> Option<AccountProcess>,
+{
+    sessions.retain(|item| {
+        resolve_live(item.pid).is_some_and(|live| same_session_process(item, &live))
+    });
+}
+
+/// 校验坐标为有限数字且位于合法地球经纬度区间。
 pub(crate) fn validate(lat: Option<f64>, lng: Option<f64>) -> Result<(f64, f64), String> {
     match (lat, lng) {
         (Some(lat), Some(lng))
@@ -68,7 +78,7 @@ pub(crate) fn validate(lat: Option<f64>, lng: Option<f64>) -> Result<(f64, f64),
     }
 }
 
-// 按动作和该进程已有记录生成脚本请求；还原和状态依赖已有记录。
+/// 按动作和当前进程会话生成桥接脚本请求载荷。
 pub(crate) fn build_payload(
     request: &LocationRequest,
     session: Option<&Session>,
@@ -81,7 +91,6 @@ pub(crate) fn build_payload(
             Ok(json!({"action": "apply", "lat": lat, "lng": lng, "identity": identity}))
         }
         "restore" => {
-            // 原值保存在游戏进程内；客户端重启后没有记录，仍可由脚本还原。这里的原值只是后备。
             let original = session.map(|item| item.original.clone());
             Ok(json!({"action": "restore", "original": original, "identity": identity}))
         }
@@ -96,15 +105,19 @@ pub(crate) fn build_payload(
     }
 }
 
-// 根据脚本结果维护记录：首次写入保存原值，还原成功或角色已切换则丢弃记录。
-pub(crate) fn update_sessions(
+/// 按完整进程三元组维护定位会话：若同一 PID 已被不同创建时间的新进程占用，先丢弃旧记录再登记新会话。
+pub(crate) fn update_sessions_for_process(
     sessions: &mut Vec<Session>,
     request: &LocationRequest,
+    process: &AccountProcess,
     result: &mut Value,
 ) {
+    sessions.retain(|item| item.pid != process.pid || same_session_process(item, process));
     let status = result["status"].as_str().unwrap_or_default().to_string();
     let result_restorable = result["restorable"].as_bool();
-    let position = sessions.iter().position(|item| item.pid == request.pid);
+    let position = sessions
+        .iter()
+        .position(|item| same_session_process(item, process));
     if status == "character-changed"
         || status == "no-record"
         || (status == "ok" && request.action == "restore")
@@ -120,7 +133,9 @@ pub(crate) fn update_sessions(
         match position {
             Some(index) => sessions[index].target = target,
             None => sessions.push(Session {
-                pid: request.pid,
+                pid: process.pid,
+                created: process.created,
+                image: process.image.clone(),
                 identity: result["identity"].clone(),
                 original: result["original"].clone(),
                 target,
@@ -129,14 +144,30 @@ pub(crate) fn update_sessions(
     }
     if let Some(object) = result.as_object_mut() {
         object.remove("original");
-        // 游戏进程内是否保存着原值（restorable）是唯一依据；脚本没有给出时才看客户端记录。
-        let applied = result_restorable
-            .unwrap_or_else(|| sessions.iter().any(|item| item.pid == request.pid));
+        let applied = result_restorable.unwrap_or_else(|| {
+            sessions
+                .iter()
+                .any(|item| same_session_process(item, process))
+        });
         object.insert("applied".into(), Value::Bool(applied));
     }
 }
 
-// 在后台线程执行一次定位操作并更新还原记录。
+#[cfg(test)]
+pub(crate) fn update_sessions(
+    sessions: &mut Vec<Session>,
+    request: &LocationRequest,
+    result: &mut Value,
+) {
+    let stub = AccountProcess {
+        window_id: String::new(),
+        pid: request.pid,
+        created: 1,
+        image: r"C:\Games\Onmyoji\bin\onmyoji.exe".into(),
+    };
+    update_sessions_for_process(sessions, request, &stub, result);
+}
+
 fn run(request: LocationRequest) -> Result<Value, String> {
     if request.pid == 0 {
         return Err("无效的目标游戏进程编号。".into());
@@ -144,17 +175,24 @@ fn run(request: LocationRequest) -> Result<Value, String> {
     let process = crate::reader_paths::verify_onmyoji_process(request.pid)?;
     let _flight = Flight::enter()?;
     let payload = {
-        let sessions = SESSIONS.lock().map_err(|error| error.to_string())?;
-        let session = sessions.iter().find(|item| item.pid == request.pid);
+        let mut sessions = SESSIONS.lock().map_err(|error| error.to_string())?;
+        prune_dead_sessions_with(&mut sessions, |pid| {
+            crate::reader_paths::verify_onmyoji_process(pid).ok()
+        });
+        let session = sessions
+            .iter()
+            .find(|item| same_session_process(item, &process));
         build_payload(&request, session)?
     };
     let mut result = location_bridge::execute(request.pid, payload, &process)?;
     let mut sessions = SESSIONS.lock().map_err(|error| error.to_string())?;
-    update_sessions(&mut sessions, &request, &mut result);
+    prune_dead_sessions_with(&mut sessions, |pid| {
+        crate::reader_paths::verify_onmyoji_process(pid).ok()
+    });
+    update_sessions_for_process(&mut sessions, &request, &process, &mut result);
     Ok(result)
 }
 
-// 供前端调用的虚拟定位入口；返回脚本状态（ok、busy、unsupported 等）及是否已有写入记录。
 #[tauri::command]
 pub(crate) async fn desktop_location(request: LocationRequest) -> Result<Value, String> {
     tauri::async_runtime::spawn_blocking(move || run(request))

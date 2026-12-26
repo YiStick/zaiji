@@ -1,7 +1,8 @@
 //! 受限只读协议 `zaiji-banner://`：仅流式返回本地绘卷缓存目录中的已校验图像。
 
 use crate::protocol_utils::{
-    allowed_origin, build_response, check_read_method, is_symlink_or_reparse,
+    allowed_origin, build_response, canonicalize_safe_protocol_root, check_read_method,
+    is_symlink_or_reparse, read_bounded_protocol_file,
 };
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -12,6 +13,8 @@ use tauri::{
 
 const BACKSLASH: char = 92 as char;
 const NUL_CHAR: char = 0 as char;
+/// 单张官网绘卷最大允许协议读取体积（16 MiB）。
+pub(crate) const MAX_BANNER_PROTOCOL_BYTES: u64 = 16 * 1024 * 1024;
 
 /// 按文件扩展名返回白名单位图 MIME；拒绝 SVG 与任何非图像扩展名。
 pub(crate) fn banner_content_type(path: &Path) -> Option<&'static str> {
@@ -48,8 +51,7 @@ pub(crate) fn resolve_banner_file(
         return Err("不允许读取该扩展名的绘卷文件。".into());
     };
 
-    let canonical_root =
-        fs::canonicalize(banners_dir).map_err(|_| "绘卷缓存目录不存在。".to_string())?;
+    let canonical_root = canonicalize_safe_protocol_root(banners_dir, "绘卷缓存目录不存在。")?;
     let meta = fs::symlink_metadata(&candidate).map_err(|_| "绘卷图像不存在。".to_string())?;
     if is_symlink_or_reparse(&meta) {
         return Err("拒绝通过符号链接或重解析点读取绘卷图像。".into());
@@ -107,25 +109,34 @@ pub(crate) fn handle<R: tauri::Runtime>(
         };
         let cache = "public, max-age=31536000, immutable";
         if head_only {
-            responder.respond(build_response(
-                StatusCode::OK,
-                &origin,
-                mime,
-                cache,
-                Vec::new(),
-            ));
+            match fs::symlink_metadata(&resolved) {
+                Ok(m) if m.len() > MAX_BANNER_PROTOCOL_BYTES => responder.respond(build_response(
+                    StatusCode::PAYLOAD_TOO_LARGE,
+                    &origin,
+                    "text/plain; charset=utf-8",
+                    "no-cache",
+                    b"payload too large".to_vec(),
+                )),
+                _ => responder.respond(build_response(
+                    StatusCode::OK,
+                    &origin,
+                    mime,
+                    cache,
+                    Vec::new(),
+                )),
+            }
             return;
         }
-        match fs::read(&resolved) {
+        match read_bounded_protocol_file(&resolved, MAX_BANNER_PROTOCOL_BYTES) {
             Ok(bytes) => {
                 responder.respond(build_response(StatusCode::OK, &origin, mime, cache, bytes))
             }
-            Err(_) => responder.respond(build_response(
-                StatusCode::NOT_FOUND,
+            Err(status) => responder.respond(build_response(
+                status,
                 &origin,
                 "text/plain; charset=utf-8",
                 "no-cache",
-                b"read failed".to_vec(),
+                b"read rejected".to_vec(),
             )),
         }
     });

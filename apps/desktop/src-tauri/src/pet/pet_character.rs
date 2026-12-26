@@ -126,7 +126,7 @@ pub(crate) async fn get_desktop_pet_character(
     app: AppHandle,
     control: tauri::State<'_, PetControl>,
 ) -> Result<String, String> {
-    let _guard = control.0.lock().map_err(|error| error.to_string())?;
+    let _guard = control.0.lock().await;
     read_character(&app)
 }
 
@@ -137,7 +137,7 @@ pub(crate) async fn set_desktop_pet_character(
     control: tauri::State<'_, PetControl>,
     character: String,
 ) -> Result<String, String> {
-    let _guard = control.0.lock().map_err(|error| error.to_string())?;
+    let _guard = control.0.lock().await;
     apply_character_locked(&app, &character)?;
     Ok(character)
 }

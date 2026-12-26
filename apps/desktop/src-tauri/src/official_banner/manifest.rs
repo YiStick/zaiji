@@ -1,8 +1,9 @@
 //! 本地多版本官网绘卷清单 `manifest.json` 读写、周三 `07:00` 周期槽位计算与缓存清理。
 
+use crate::protocol_utils::is_symlink_or_reparse;
 use serde::{Deserialize, Serialize};
 use std::fs;
-use std::path::Path;
+use std::path::{Component, Path};
 use std::sync::{
     Mutex, OnceLock,
     atomic::{AtomicU64, Ordering},
@@ -102,6 +103,23 @@ pub(crate) fn load_banner_manifest(banners_dir: &Path) -> BannerManifest {
     manifest
 }
 
+/// 校验缓存绘卷文件名必须为单段无盘符前缀、无路径分隔符与控制字符的安全普通文件名。
+pub(crate) fn is_safe_banner_file_name(name: &str) -> bool {
+    if name.is_empty()
+        || name.len() > 96
+        || name.contains([':', '/', '\\'])
+        || name.contains("..")
+        || name.chars().any(char::is_control)
+    {
+        return false;
+    }
+    let mut comps = Path::new(name).components();
+    matches!(
+        (comps.next(), comps.next()),
+        (Some(Component::Normal(_)), None)
+    )
+}
+
 /// 内部无锁持久化（由已持有 `MANIFEST_LOCK` 的路径调用）。
 pub(crate) fn save_banner_manifest_locked(
     banners_dir: &Path,
@@ -114,7 +132,11 @@ pub(crate) fn save_banner_manifest_locked(
     let seq = MANIFEST_TMP_SEQ.fetch_add(1, Ordering::Relaxed);
     let temp = banners_dir.join(format!("manifest.{}.{seq}.tmp", std::process::id()));
     fs::write(&temp, json.as_bytes()).map_err(|err| format!("写入临时绘卷清单失败：{err}"))?;
-    fs::rename(&temp, &target).map_err(|err| format!("替换绘卷清单失败：{err}"))
+    if let Err(err) = fs::rename(&temp, &target) {
+        let _ = fs::remove_file(&temp);
+        return Err(format!("替换绘卷清单失败：{err}"));
+    }
+    Ok(())
 }
 
 /// 切换当前激活的背景绘卷编号。
@@ -155,11 +177,13 @@ pub(crate) fn remove_cached_banner_in_dir(
         return Err("未找到指定的缓存绘卷。".into());
     };
     let removed = manifest.items.remove(pos);
-    if !removed.file_name.is_empty()
-        && !removed.file_name.contains(['/', '\\'])
-        && !removed.file_name.contains("..")
-    {
-        let _ = fs::remove_file(banners_dir.join(&removed.file_name));
+    if is_safe_banner_file_name(&removed.file_name) {
+        let file_path = banners_dir.join(&removed.file_name);
+        if fs::symlink_metadata(&file_path)
+            .is_ok_and(|meta| meta.is_file() && !is_symlink_or_reparse(&meta))
+        {
+            let _ = fs::remove_file(file_path);
+        }
     }
     save_banner_manifest_locked(banners_dir, &manifest)?;
     Ok(manifest)

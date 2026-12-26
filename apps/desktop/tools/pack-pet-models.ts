@@ -1,5 +1,5 @@
-/** @file 将 `public/assets/pets/*-3d` 打包为独立模型 ZIP、计算 SHA-256 并生成 `pet-catalog.json`。 */
-import { createHash } from 'node:crypto';
+/** @file 将 `public/assets/pets/*-3d` 打包为独立模型 ZIP、计算 SHA-256 并生成 `pet-catalog.json` 及可选 Ed25519 签名信封 `pet-catalog.signed.json`。 */
+import { createHash, createPrivateKey, sign } from 'node:crypto';
 import {
   lstatSync,
   mkdirSync,
@@ -21,6 +21,8 @@ export interface PackPetModelsOptions {
   outDir?: string;
   /** 统一写入清单的模型包版本号。 */
   version?: string;
+  /** 可选 Ed25519 PKCS#8 私钥 PEM 文本；提供后同步产出签名版 `pet-catalog.signed.json`。 */
+  privateKeyPem?: string;
 }
 
 /** 写入 `pet-catalog.json` 的单个模型元数据。 */
@@ -147,6 +149,21 @@ export function packPetModels(options: PackPetModelsOptions = {}): PackedModelRe
 
   const catalog = { version: 1, generatedAt: new Date().toISOString(), models: records };
   writeFileSync(join(outDir, 'pet-catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
+  if (options.privateKeyPem && options.privateKeyPem.trim().length > 0) {
+    const payload = JSON.stringify(catalog);
+    const privateKey = createPrivateKey(options.privateKeyPem);
+    const signature = sign(null, Buffer.from(payload, 'utf8'), privateKey).toString('base64');
+    const envelope = {
+      format: 'zaiji-pet-catalog-envelope-v1',
+      payload,
+      signature,
+    };
+    writeFileSync(
+      join(outDir, 'pet-catalog.signed.json'),
+      `${JSON.stringify(envelope, null, 2)}\n`,
+      'utf8',
+    );
+  }
   return records;
 }
 
@@ -156,10 +173,15 @@ function runCli(): void {
     const idx = args.indexOf(flag);
     return idx >= 0 ? args[idx + 1] : undefined;
   };
+  const keyFile = readFlag('--key');
+  const privateKeyPem = keyFile
+    ? readFileSync(resolve(keyFile), 'utf8')
+    : process.env.ZAIJI_UPDATER_PRIVATE_KEY;
   const records = packPetModels({
     sourceDir: readFlag('--source'),
     outDir: readFlag('--out'),
     version: readFlag('--version'),
+    privateKeyPem,
   });
   for (const item of records) {
     const mb = (item.sizeBytes / (1024 * 1024)).toFixed(2);

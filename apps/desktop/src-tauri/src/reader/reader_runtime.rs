@@ -1,6 +1,7 @@
-// 以 DLL 内容为标识准备独立运行副本，使安装目录中的源文件可以正常更新。
+// 以 DLL 内容哈希准备受管理员独占写 DACL 保护的独立运行副本，并安全淘汰未被运行中游戏占用的历史旧副本。
 use sha2::{Digest, Sha256};
 use std::{
+    ffi::OsStr,
     fs::{self, OpenOptions},
     io::{self, ErrorKind, Write},
     os::windows::{ffi::OsStrExt, fs::MetadataExt},
@@ -10,22 +11,23 @@ use std::{
 };
 use windows_sys::Win32::Storage::FileSystem::{FILE_ATTRIBUTE_REPARSE_POINT, MoveFileExW};
 
-// 同一进程内的并行任务共享序列，各自独占临时文件。
 static TEMPORARY_SEQUENCE: AtomicU64 = AtomicU64::new(0);
+const ALLOWED_AGENT_STEMS: [&str; 3] = [
+    "zaiji_live_agent_v1",
+    "zaiji_identity_agent_v1",
+    "zaiji_location_agent_v1",
+];
 
-// directory 为客户端专用运行目录，source 是当前安装包或开发配置中的 DLL。
-// 返回与来源内容一致的完整路径，已有副本通过校验后直接复用。
+/// 在受管理员独占写（普通进程仅只读/执行 `GRGX`）保护的运行目录准备并逐字节复核当前 DLL 副本。
 pub(super) fn stage(directory: &Path, source: &Path) -> io::Result<PathBuf> {
-    fs::create_dir_all(directory)?;
-    // metadata 用于拒绝目录联接及其他重解析点，副本只能发布到应用运行目录。
+    crate::win_security::ensure_admin_locked_dir(directory, true)
+        .map_err(|err| io::Error::new(ErrorKind::PermissionDenied, err))?;
     let metadata = fs::symlink_metadata(directory)?;
     if !metadata.is_dir() || metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
         return Err(io::Error::new(ErrorKind::InvalidData, "读取运行目录无效"));
     }
-    // directory 转为 Windows 可传给 MoveFileExW 的绝对扩展路径，哈希文件名支持长用户目录。
     let directory = directory.canonicalize()?;
 
-    // stem 保留组件种类和版本。digest 也进入文件名，确保不同内容拥有不同的模块名。
     let stem = source
         .file_stem()
         .and_then(|name| name.to_str())
@@ -37,7 +39,6 @@ pub(super) fn stage(directory: &Path, source: &Path) -> io::Result<PathBuf> {
         return Ok(target);
     }
 
-    // timestamp 和 sequence 保证进程重启及并发时也各用一个临时文件，发布前先写入完整内容。
     let timestamp = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(io::Error::other)?
@@ -51,7 +52,6 @@ pub(super) fn stage(directory: &Path, source: &Path) -> io::Result<PathBuf> {
         .write(true)
         .create_new(true)
         .open(&temporary)?;
-    // result 确保先关闭写入句柄再发布。失败时只清理本任务创建的临时文件。
     let result = (|| {
         file.write_all(&bytes)?;
         file.sync_all()?;
@@ -60,7 +60,6 @@ pub(super) fn stage(directory: &Path, source: &Path) -> io::Result<PathBuf> {
     })();
     if let Err(error) = result {
         let _ = fs::remove_file(&temporary);
-        // 另一任务可能已发布完整相同文件，核实后复用。
         if !matches_source(&target, &bytes)? {
             return Err(error);
         }
@@ -68,9 +67,44 @@ pub(super) fn stage(directory: &Path, source: &Path) -> io::Result<PathBuf> {
     Ok(target)
 }
 
-// target 为运行副本，bytes 为当前包内组件。不存在时返回 false，损坏或重定向时拒绝加载。
+/// 淘汰 `reader-runtime/` 下非当前版本的历史 `<stem>-*.dll` 与孤儿 `.tmp`；若旧游戏仍映射该 DLL（`os error 5/32`），静默跳过。
+pub(crate) fn prune_stale_copies(directory: &Path, active_targets: &[&Path]) {
+    let active_names: Vec<&OsStr> = active_targets
+        .iter()
+        .filter_map(|p| p.file_name())
+        .collect();
+    let Ok(entries) = fs::read_dir(directory) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let file_name = entry.file_name();
+        if active_names.contains(&file_name.as_os_str()) {
+            continue;
+        }
+        let Some(text) = file_name.to_str() else {
+            continue;
+        };
+        let lower = text.to_ascii_lowercase();
+        let is_stale_dll = lower.ends_with(".dll")
+            && ALLOWED_AGENT_STEMS
+                .iter()
+                .any(|stem| lower.starts_with(&format!("{stem}-")));
+        let is_stale_tmp = text.starts_with(".reader-") && lower.ends_with(".tmp");
+        if !(is_stale_dll || is_stale_tmp) {
+            continue;
+        }
+        let path = entry.path();
+        if let Ok(meta) = fs::symlink_metadata(&path)
+            && meta.is_file()
+            && (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) == 0
+        {
+            // 若未重启的旧游戏进程仍持有上一版本 DLL 映射句柄，Windows 返回 os error 5/32，此处静默保留待下次启动清理。
+            let _ = fs::remove_file(&path);
+        }
+    }
+}
+
 fn matches_source(target: &Path, bytes: &[u8]) -> io::Result<bool> {
-    // metadata 校验副本确为普通文件，内容校验在返回路径前完成。
     let metadata = match fs::symlink_metadata(target) {
         Ok(metadata) => metadata,
         Err(error) if error.kind() == ErrorKind::NotFound => return Ok(false),
@@ -78,6 +112,7 @@ fn matches_source(target: &Path, bytes: &[u8]) -> io::Result<bool> {
     };
     if !metadata.is_file()
         || metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
+        || metadata.len() != bytes.len() as u64
         || fs::read(target)? != bytes
     {
         return Err(io::Error::new(
@@ -88,9 +123,7 @@ fn matches_source(target: &Path, bytes: &[u8]) -> io::Result<bool> {
     Ok(true)
 }
 
-// temporary 与 target 位于同一目录。只发布到尚不存在的文件名，保留任何已经发布的副本。
 fn publish(temporary: &Path, target: &Path) -> io::Result<()> {
-    // existing、new_name 为发布调用期间存活的零结尾 Windows 路径。
     let [existing, new_name] = [temporary, target].map(|path| {
         path.as_os_str()
             .encode_wide()

@@ -1,8 +1,9 @@
-// 受限只读自定义协议公共辅助：统一 CORS 白名单、响应构造、只读方法门控与重解析点检测。
+// 受限只读自定义协议公共辅助：CORS 白名单、响应构造、只读方法门控、重解析点与基目录联接校验及有界文件读取。
 use std::{
-    fs,
+    fs::{self, File},
+    io::Read,
     os::windows::{ffi::OsStrExt, fs::MetadataExt},
-    path::Path,
+    path::{Path, PathBuf},
 };
 use tauri::{
     UriSchemeResponder,
@@ -83,19 +84,16 @@ pub(crate) fn check_read_method(
     Some((request.method() == Method::HEAD, responder))
 }
 
-/// 判断文件元数据是否为符号链接或 Windows NTFS 重解析点（防链接逃逸）。
+/// 判断文件元数据是否为符号链接或任意 Windows NTFS 重解析点。
 pub(crate) fn is_symlink_or_reparse(meta: &fs::Metadata) -> bool {
     meta.file_type().is_symlink() || (meta.file_attributes() & 0x400 != 0)
 }
 
-/// 判断 NTFS 重解析点标签是否属于 Windows Cloud Files / OneDrive 按需同步目录。
+/// 判断 NTFS 重解析点标签是否属于 Windows Cloud Files / OneDrive 按需同步节点。
 pub(crate) fn is_cloud_reparse_tag(tag: u32) -> bool {
-    // Microsoft 公开标签：IO_REPARSE_TAG_CLOUD_ROOT (0x8000001A)、IO_REPARSE_TAG_ONEDRIVE (0x80000021)、
-    // IO_REPARSE_TAG_CLOUD / CLOUD_1..F (0x9000001A..0x9000F01A)。
     tag == 0x8000_001A || tag == 0x8000_0021 || (tag & 0xFFFF_0FFF) == 0x9000_001A
 }
 
-/// 通过 Win32 `FindFirstFileW` 读取重解析点的 `dwReserved0` 标签；读取失败时返回 `None`（默认按拒绝处理）。
 fn read_reparse_tag(path: &Path) -> Option<u32> {
     let raw = path.to_string_lossy();
     let trimmed = raw.trim_end_matches(['\\', '/']);
@@ -117,8 +115,7 @@ fn read_reparse_tag(path: &Path) -> Option<u32> {
     Some(data.dwReserved0)
 }
 
-/// 校验用户所选目录的祖先节点是否为禁止穿越的符号链接、NTFS 目录联接或未知重解析点；
-/// 仅放行 Windows OneDrive / Cloud Files 按需同步云目录标签，其余全部默认拒绝（fail-closed）。
+/// 校验目录祖先节点是否为禁止穿越的符号链接、NTFS 目录联接或未知重解析点（仅放行 OneDrive/Cloud Files 标签）。
 pub(crate) fn is_forbidden_ancestor_reparse(path: &Path, meta: &fs::Metadata) -> bool {
     if meta.file_type().is_symlink() {
         return true;
@@ -127,6 +124,64 @@ pub(crate) fn is_forbidden_ancestor_reparse(path: &Path, meta: &fs::Metadata) ->
         return false;
     }
     !read_reparse_tag(path).is_some_and(is_cloud_reparse_tag)
+}
+
+/// 校验目标普通文件是否携带受禁符号链接或非云同步重解析标签（放行 OneDrive 云文件，拦截符号链接/联接）。
+pub(crate) fn is_forbidden_file_reparse(path: &Path, meta: &fs::Metadata) -> bool {
+    is_forbidden_ancestor_reparse(path, meta)
+}
+
+/// 逐级核验自定义协议基目录全祖先链无符号链接或目录联接后再规范化，封堵替换基目录联接越界读取。
+pub(crate) fn canonicalize_safe_protocol_root(
+    base_dir: &Path,
+    missing_msg: &str,
+) -> Result<PathBuf, String> {
+    let raw = base_dir.to_string_lossy();
+    if raw.starts_with(r"\\") || raw.starts_with("//") || !base_dir.is_absolute() {
+        return Err("资源根目录路径不受支持。".into());
+    }
+    let root_meta = fs::symlink_metadata(base_dir).map_err(|_| missing_msg.to_owned())?;
+    if is_forbidden_ancestor_reparse(base_dir, &root_meta) || !root_meta.is_dir() {
+        return Err("拒绝通过符号链接或目录联接访问资源根目录。".into());
+    }
+    for ancestor in base_dir.ancestors().skip(1) {
+        if ancestor
+            .to_string_lossy()
+            .trim_end_matches(['\\', '/'])
+            .len()
+            <= 3
+        {
+            break;
+        }
+        let meta = fs::symlink_metadata(ancestor).map_err(|_| missing_msg.to_owned())?;
+        if is_forbidden_ancestor_reparse(ancestor, &meta) || !meta.is_dir() {
+            return Err("拒绝通过符号链接或目录联接访问资源根目录。".into());
+        }
+    }
+    fs::canonicalize(base_dir).map_err(|_| missing_msg.to_owned())
+}
+
+/// 以严格字节上限读取协议目标文件；超出 `max_bytes` 返回 `413 Payload Too Large`，防止超大畸形文件耗尽内存。
+pub(crate) fn read_bounded_protocol_file(
+    path: &Path,
+    max_bytes: u64,
+) -> Result<Vec<u8>, StatusCode> {
+    let meta = fs::symlink_metadata(path).map_err(|_| StatusCode::NOT_FOUND)?;
+    if is_symlink_or_reparse(&meta) || !meta.is_file() {
+        return Err(StatusCode::FORBIDDEN);
+    }
+    if meta.len() > max_bytes {
+        return Err(StatusCode::PAYLOAD_TOO_LARGE);
+    }
+    let file = File::open(path).map_err(|_| StatusCode::NOT_FOUND)?;
+    let mut buf = Vec::with_capacity((meta.len() as usize).min(4 * 1024 * 1024));
+    file.take(max_bytes.saturating_add(1))
+        .read_to_end(&mut buf)
+        .map_err(|_| StatusCode::NOT_FOUND)?;
+    if buf.len() as u64 > max_bytes {
+        return Err(StatusCode::PAYLOAD_TOO_LARGE);
+    }
+    Ok(buf)
 }
 
 #[cfg(test)]

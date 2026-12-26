@@ -2,8 +2,8 @@
 
 use crate::{
     app_windows, avatar_protocol, client_settings, desktop_pet, multi, official_banner,
-    pet_builtin_model, pet_fengmo_window, pet_model_download_guard, pet_model_protocol,
-    pet_startup_guard, reader_paths, system_tray, updater,
+    pet_builtin_model, pet_catalog_fetch, pet_fengmo_window, pet_model_download_guard,
+    pet_model_protocol, pet_startup_guard, reader_paths, system_tray, updater,
 };
 use tauri::Manager;
 
@@ -11,13 +11,13 @@ use tauri::Manager;
 pub(crate) fn configure_builder(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
     builder
         .plugin(app_windows::single_instance_plugin())
-        .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(app_windows::window_state_plugin())
         .manage(desktop_pet::PetControl::default())
         .manage(pet_startup_guard::PetStartupNotice::default())
         .manage(pet_fengmo_window::FengmoPopupControl::default())
         .manage(pet_model_download_guard::PetDownloadState::default())
+        .manage(pet_catalog_fetch::VerifiedPetCatalogState::default())
         .manage(updater::UpdaterState::default())
         .manage(client_settings::SettingsControl::default())
         .manage(multi::host::MultiHost::default())

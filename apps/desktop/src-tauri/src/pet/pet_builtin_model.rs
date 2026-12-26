@@ -186,17 +186,18 @@ pub(crate) fn seed_builtin_model_in(
 /// 启动阶段按需释放内置默认模型，失败仅记日志不阻断启动。
 pub(crate) fn seed_builtin_if_needed(app: &AppHandle) {
     let control = app.state::<PetControl>();
-    let (Ok(_g), Ok(marker), Ok(root)) =
-        (control.0.lock(), seed_marker_path(app), models_root(app))
-    else {
+    let Ok(_g) = control.0.try_lock() else { return };
+    let (Ok(marker), Ok(root)) = (seed_marker_path(app), models_root(app)) else {
         return;
     };
     let source = locate_builtin_source(app, DEFAULT_PET_CHARACTER_ID);
     if let Err(err) =
         seed_builtin_model_in(&marker, &root, source.as_deref(), DEFAULT_PET_CHARACTER_ID)
     {
-        let msg = format!("内置桌崽默认模型初始化失败：{err}");
-        crate::diagnostics::backend_log::warn("storage", &msg);
+        crate::diagnostics::backend_log::warn(
+            "storage",
+            &format!("内置桌崽默认模型初始化失败：{err}"),
+        );
     }
 }
 

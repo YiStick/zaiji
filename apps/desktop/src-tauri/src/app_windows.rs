@@ -169,10 +169,11 @@ pub(crate) fn minimize_to_tray(app: AppHandle) -> Result<(), String> {
         .map_err(|error| format!("无法最小化到系统托盘：{error}"))
 }
 
-// app 为当前实例；退出整个应用，记录桌崽位置、销毁独立浮窗并保留启动偏好。
+// app 为当前实例；退出整个应用，记录桌崽位置、冲刷尾随 L2 备份、销毁独立浮窗并保留启动偏好。
 #[tauri::command]
 pub(crate) fn quit_pingan_pet(app: AppHandle) {
     crate::pet_position::record_current_pet_position(&app);
+    crate::client_settings_backup::flush_pending_sync();
     crate::pet_fengmo_window::destroy_pet_fengmo(&app);
     crate::multi::host::shutdown_windows(&app);
     crate::multi::host::shutdown_audio(&app);

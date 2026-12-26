@@ -25,8 +25,14 @@ mod protocol_utils;
 mod snapshot_export;
 mod system_tray;
 mod updater;
+mod win_security;
 mod window_appearance;
 mod workbench_notices;
+
+#[cfg(test)]
+mod batch6_lifecycle_tests;
+#[cfg(test)]
+mod batch6_security_tests;
 use batch_reader::read_batch_players;
 use desktop_pet::{get_desktop_pet_enabled, set_desktop_pet_enabled};
 pub(crate) use game_clients::list_game_clients;
@@ -52,6 +58,7 @@ pub fn run() {
             client_settings::save_client_settings,
             diagnostics::append_client_logs,
             diagnostics::open_logs_directory,
+            diagnostics::pick_diagnostic_export_path,
             diagnostics::export_diagnostic_bundle,
             official_banner::sync_official_banner,
             official_banner::list_official_banners,
@@ -166,8 +173,9 @@ pub fn run() {
         .build(tauri::generate_context!())
         .expect("启动客户端失败")
         .run(|app, event| {
-            // 应用退出时恢复纯享窗口原生标题栏、销毁自绘浮层，并停止音频后台线程以恢复托管游戏音量。
+            // 应用退出时冲刷挂起的尾随 L2 设置影子快照，恢复纯享窗口原生标题栏并停止音频后台线程。
             if let tauri::RunEvent::Exit = event {
+                crate::client_settings_backup::flush_pending_sync();
                 crate::multi::host::shutdown_windows(app);
                 crate::multi::host::shutdown_audio(app);
             }
