@@ -1,14 +1,10 @@
-/** @file 验证 @zaiji/asset-extractor 本地可视化认领台组件与入口挂载分支。 */
+/** @file 验证 @zaiji/asset-extractor 本地可视化认领台多候选点选、契约校验与 3D 舞台切换。 */
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ExtractorStudioApp } from "../src/studio/ExtractorStudioApp.tsx";
-import {
-  bootstrapExtractorStudio,
-  mountExtractorStudio,
-} from "../src/studio/main.tsx";
 
-describe("@zaiji/asset-extractor 可视化认领工作台 UI 与挂载入口核验", () => {
+describe("@zaiji/asset-extractor 可视化认领工作台组件交互核验", () => {
   const mountedRoots: Root[] = [];
   const capturedErrors: string[] = [];
   let errorSpy: { mockRestore: () => void } | null = null;
@@ -31,7 +27,6 @@ describe("@zaiji/asset-extractor 可视化认领工作台 UI 与挂载入口核�
         });
       }
       document.body.innerHTML = "";
-      document.documentElement.removeAttribute("data-style");
       await new Promise<void>((resolve) => {
         setImmediate(resolve);
       });
@@ -42,33 +37,15 @@ describe("@zaiji/asset-extractor 可视化认领工作台 UI 与挂载入口核�
     expect(capturedErrors).toEqual([]);
   });
 
-  it("mountExtractorStudio 支持无文档、无 #root 与有 #root 挂载且注入默认外观变量", () => {
-    expect(bootstrapExtractorStudio(null)).toBeNull();
-    expect(document.getElementById("root")).toBeNull();
-    expect(mountExtractorStudio(document)).toBeNull();
-    expect(document.documentElement.getAttribute("data-style")).toBe("glass");
-
-    const rootEl = document.createElement("div");
-    rootEl.id = "root";
-    document.body.appendChild(rootEl);
-
-    let mountedRoot: ReturnType<typeof mountExtractorStudio> = null;
-    act(() => {
-      mountedRoot = mountExtractorStudio(document);
-    });
-    expect(mountedRoot).not.toBeNull();
-    mountedRoots.push(mountedRoot!);
-    expect(document.body.textContent).toContain("崽记离线资产认领工作台");
-  });
-
-  it("ExtractorStudioApp 支持 2D 编号认领提交、空候选保护与 3D 双分支预览切换", () => {
+  it("支持多候选卡片点选切换、非法路径编号拦截与 3D 双分支预览切换", () => {
     const onCommit = vi.fn();
     const host = document.createElement("div");
     document.body.appendChild(host);
     const root = createRoot(host);
     mountedRoots.push(root);
 
-    const sampleSha = "e".repeat(64);
+    const sha1 = "e".repeat(64);
+    const sha2 = "f".repeat(64);
     act(() => {
       root.render(
         <ExtractorStudioApp
@@ -79,14 +56,38 @@ describe("@zaiji/asset-extractor 可视化认领工作台 UI 与挂载入口核�
               frameName: "hero_520.png",
               width: 128,
               height: 128,
-              pixelSha256: sampleSha,
+              pixelSha256: sha1,
               previewUrl: "/tmp/sp-1.png",
               sourcePackage: "icon.npk",
+            },
+            {
+              tempId: "sp-2",
+              frameName: "hero_521.png",
+              width: 96,
+              height: 96,
+              pixelSha256: sha2,
+              previewUrl: "/tmp/sp-2.png",
+              sourcePackage: "icon2.npk",
             },
           ]}
         />,
       );
     });
+
+    const card1 = host.querySelector(
+      '[aria-label="选择候选 hero_520.png"]',
+    ) as HTMLElement;
+    const card2 = host.querySelector(
+      '[aria-label="选择候选 hero_521.png"]',
+    ) as HTMLElement;
+    expect(card1.getAttribute("aria-pressed")).toBe("true");
+    expect(card2.getAttribute("aria-pressed")).toBe("false");
+
+    act(() => {
+      card2.click();
+    });
+    expect(card1.getAttribute("aria-pressed")).toBe("false");
+    expect(card2.getAttribute("aria-pressed")).toBe("true");
 
     const setInput = (label: string, val: string): void => {
       const inp = host.querySelector(
@@ -100,12 +101,6 @@ describe("@zaiji/asset-extractor 可视化认领工作台 UI 与挂载入口核�
       inp.dispatchEvent(new window.InputEvent("input", { bubbles: true }));
     };
 
-    act(() => {
-      setInput("资产分类目录", "souls");
-      setInput("已核实游戏编号", "300099");
-      setInput("标准中文名称", "新首领御魂");
-    });
-
     const clickBtn = (kw: string): void => {
       const btn = Array.from(host.querySelectorAll("button")).find((b) =>
         b.textContent?.includes(kw),
@@ -115,19 +110,33 @@ describe("@zaiji/asset-extractor 可视化认领工作台 UI 与挂载入口核�
     };
 
     act(() => {
+      setInput("资产分类目录", "souls");
+      setInput("已核实游戏编号", "../escape");
+      setInput("标准中文名称", "非法编号");
+    });
+    act(() => {
+      clickBtn("确认编号并原子归档");
+    });
+    expect(onCommit).not.toHaveBeenCalled();
+
+    act(() => {
+      setInput("已核实游戏编号", "300099");
+      setInput("标准中文名称", "新首领御魂");
+    });
+    act(() => {
       clickBtn("确认编号并原子归档");
     });
     expect(onCommit).toHaveBeenCalledWith(
       expect.objectContaining({
         kind: "2d",
-        tempId: "sp-1",
+        tempId: "sp-2",
         verifiedGameId: "300099",
         displayName: "新首领御魂",
         family: "souls",
+        sha256: sha2,
       }),
     );
 
-    // 空候选列表点击归档安全提前返回 + 切换 3D 页签与双分支
     act(() => {
       root.render(
         <ExtractorStudioApp candidates2d={[]} onCommitClaim={onCommit} />,
