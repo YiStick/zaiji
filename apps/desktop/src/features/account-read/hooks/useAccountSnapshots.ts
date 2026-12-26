@@ -14,14 +14,16 @@ import {
   resolveBatchFocusPid,
   restoreAccountSnapshots,
 } from '../model/account-snapshots';
+import type { ArchiveRecord } from '../model/archive-model';
 import { accountKey } from '../model/archive-model';
-import type { useArchives } from './useArchives';
 
 /** 快照管理仅依赖历史加载、保存和删除，不负责历史上限设置。 */
-type SnapshotArchive = Pick<
-  ReturnType<typeof useArchives>,
-  'loaded' | 'records' | 'save' | 'remove'
->;
+interface SnapshotArchive {
+  readonly loaded: boolean;
+  readonly records: ArchiveRecord[];
+  readonly save: (snapshot: AccountSnapshot) => Promise<boolean | void>;
+  readonly remove: (ids: string[]) => Promise<boolean>;
+}
 
 /** 指定角色正在查看的一次历史快照，不替换其最新读取结果。 */
 interface HistoryView {

@@ -72,11 +72,14 @@ export function PetModel({
     };
   }, [effectivePaused, launching, renderPrecision, reportError, onReady]);
   useEffect(() => {
-    /** active 防止卸载后创建场景或更新界面。 */
+    /** active 防止卸载后创建场景或更新界面；切换形象时立即复位加载/失败/遮挡态并将穿透轮询与当前 PetScene 同生命周期绑定。 */
     let active = true;
-    /** stopPerformance 取消跨窗口展示监听；pending 保存场景创建前的最后一次请求。 */
     let stopPerformance: (() => void) | undefined;
+    let stopPassthrough: (() => void) | undefined;
     let pending: string | undefined;
+    setLoaded(false);
+    setFailed(false);
+    setFullscreenOccluded(false);
     /** 场景初始化失败才结束微光并显示回退，卸载后忽略旧场景反馈。@param reason 真实失败原因。@returns 无返回值。 */
     function fail(reason: string): void {
       if (!active) return;
@@ -97,11 +100,27 @@ export function PetModel({
       });
     void import('../renderer/pet-scene')
       .then(({ createPetScene }) => {
-        if (!active || !canvas.current) return;
-        scene.current = createPetScene(
-          canvas.current,
+        const element = canvas.current;
+        if (!active || !element) return;
+        let created: PetScene | undefined;
+        let readyBeforeCreated = false;
+        const ensurePassthrough = (target: PetScene): void => {
+          if (!active || stopPassthrough) return;
+          stopPassthrough = startPetPassthrough(
+            element,
+            target,
+            (reason) => latest.current.reportError(reason),
+            (occluded) => {
+              if (active) setFullscreenOccluded(occluded);
+            },
+          );
+        };
+        created = createPetScene(
+          element,
           () => {
             if (!active) return;
+            if (created) ensurePassthrough(created);
+            else readyBeforeCreated = true;
             setLoaded(true);
             latest.current.onReady?.();
           },
@@ -109,36 +128,25 @@ export function PetModel({
           character,
           latest.current.renderPrecision,
         );
-        scene.current.pause(latest.current.paused);
-        scene.current.setTargetFps?.(latest.current.launching ? LAUNCH_IDLE_FPS : null);
-        if (pending) scene.current.play(pending);
+        scene.current = created;
+        if (readyBeforeCreated) ensurePassthrough(created);
+        created.pause(latest.current.paused);
+        created.setTargetFps?.(latest.current.launching ? LAUNCH_IDLE_FPS : null);
+        if (pending) created.play(pending);
       })
       .catch((reason) => {
         fail(`3D 渲染不可用：${String(reason)}`);
       });
     return () => {
       active = false;
+      stopPassthrough?.();
+      stopPassthrough = undefined;
+      setFullscreenOccluded(false);
       stopPerformance?.();
       scene.current?.dispose();
       scene.current = undefined;
     };
   }, [character]);
-  useEffect(() => {
-    /** element、controller 只在真实首帧完成后参与原生鼠标采样，加载期间不启动轮询。 */
-    const element = canvas.current;
-    const controller = scene.current;
-    if (!loaded || !element || !controller) return;
-    const stop = startPetPassthrough(
-      element,
-      controller,
-      (reason) => latest.current.reportError(reason),
-      setFullscreenOccluded,
-    );
-    return () => {
-      stop();
-      setFullscreenOccluded(false);
-    };
-  }, [loaded]);
   useEffect(() => {
     scene.current?.pause(effectivePaused);
   }, [effectivePaused]);

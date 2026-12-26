@@ -18,7 +18,7 @@ import {
 import { createPetAlphaHit } from './pet-alpha-hit';
 import type { PetAnimation } from './pet-animation';
 import { createPetFrameThrottle } from './pet-frame-throttle';
-import { createPetSpeechAnchor, fitPetCamera } from './pet-layout';
+import { createPetSpeechAnchor, fitPetCamera, type PetSpeechAnchorHandle } from './pet-layout';
 import { createPetPresentation } from './pet-presentation';
 import { mountPetModel } from './pet-scene-model';
 
@@ -59,7 +59,7 @@ export function createPetScene(
   const flags = { disposed: false, paused: false, prepared: false, presented: false };
   let model: Object3D | undefined;
   let animation: PetAnimation | undefined;
-  let updateSpeech: (() => void) | undefined;
+  let speechAnchor: PetSpeechAnchorHandle | undefined;
   let pendingAction: string | undefined;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const presentation = createPetPresentation(character, canvas, surface, () => loop.invalidate());
@@ -90,14 +90,14 @@ export function createPetScene(
         const needsHit = typeof alphaHit.pending === 'function' ? alphaHit.pending() : true;
         if (needsHit || !hasEffects) {
           surface.model(scene, camera, true);
-          updateSpeech?.();
+          speechAnchor?.update();
           if (alphaHit.sample()) power.markActive(surface.quality, throttle.syncBaseFps);
           if (hasEffects && playback) {
             presentation.draw(scene, camera, renderer, flags.paused ? 0 : step, playback, true);
           } else presentation.hide();
         } else if (playback) {
           presentation.draw(scene, camera, renderer, flags.paused ? 0 : step, playback, false);
-          updateSpeech?.();
+          speechAnchor?.update();
         }
         power.sync(surface.quality, time, playback?.name, throttle.syncBaseFps);
         if (!flags.presented) {
@@ -147,10 +147,10 @@ export function createPetScene(
       });
       presentation.attach(model);
       if (!motion.matches) presentation.prepare(animation.state().name);
-      updateSpeech = createPetSpeechAnchor(canvas, model, camera);
       if (!(await warmStageTextures(model, renderer, () => flags.disposed))) return;
       await surface.prepare(scene, camera);
       if (flags.disposed) return;
+      speechAnchor = createPetSpeechAnchor(canvas, model, camera);
       const opening = pendingAction ?? (motion.matches ? undefined : character.entrance);
       if (opening && !animation.play(opening)) failed(`当前模型缺少动作：${opening}`);
       flags.prepared = true;
@@ -192,6 +192,8 @@ export function createPetScene(
       loop.dispose();
       motion.removeEventListener('change', updateMotion);
       observer.disconnect();
+      speechAnchor?.dispose();
+      speechAnchor = undefined;
       stopRatio();
       animation?.dispose();
       presentation.dispose();

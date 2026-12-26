@@ -49,23 +49,37 @@ export function useFixedRatio() {
     Object.prototype.hasOwnProperty.call(window, '__TAURI_INTERNALS__');
   /** fixedRatio 默认开启；若存在旧版关闭记录则先以关闭态初始化避免闪烁。 */
   const [fixedRatio, setFixedRatioState] = useState<boolean>(() => readLegacyRaw() !== 'off');
-  /** latestRef 保存当前已确认值用于异常回滚；userUpdatedRef 避免初始读取覆盖用户点击。 */
+  /** latestRef 保存当前已确认值用于异常回滚；mutationSeqRef 为单调写操作序号，阻断旧异步 IPC 覆写新点击。 */
   const latestRef = useRef<boolean>(fixedRatio);
-  const userUpdatedRef = useRef<boolean>(false);
+  const mutationSeqRef = useRef<number>(0);
+  const mountedRef = useRef<boolean>(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!available) {
       persistLocalMirror(fixedRatio, false);
       return;
     }
-    /** mounted 防止卸载后更新状态。 */
-    let mounted = true;
+    let active = true;
     /** needsLegacyOffMigration 仅在首次检测到旧版 'off' 且未迁移时向后端写入 false。 */
     const needsLegacyOffMigration = readLegacyRaw() === 'off' && !isLegacyMigrated();
     const initialArg = needsLegacyOffMigration ? false : null;
     void invoke<unknown>('configure_window_aspect_16_9', { enabled: initialArg })
       .then((raw) => {
-        if (!mounted || userUpdatedRef.current || typeof raw !== 'boolean') return;
+        if (
+          !active ||
+          !mountedRef.current ||
+          mutationSeqRef.current > 0 ||
+          typeof raw !== 'boolean'
+        ) {
+          return;
+        }
         latestRef.current = raw;
         setFixedRatioState(raw);
         persistLocalMirror(raw, true);
@@ -74,7 +88,7 @@ export function useFixedRatio() {
         /* 原生命令暂不可用时沿用当前本地状态。 */
       });
     return () => {
-      mounted = false;
+      active = false;
     };
     // 仅在挂载或运行环境切换时与后端对齐初始持久化状态。
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -86,21 +100,24 @@ export function useFixedRatio() {
    */
   const setFixedRatio = useCallback(
     (next: boolean): void => {
-      /** previous 用于原生保存失败时回滚乐观状态。 */
+      /** previous 用于最新一次原生保存失败时回滚乐观状态。 */
       const previous = latestRef.current;
-      userUpdatedRef.current = true;
+      const seq = ++mutationSeqRef.current;
       latestRef.current = next;
       setFixedRatioState(next);
       persistLocalMirror(next, false);
       if (!available) return;
       void invoke<unknown>('configure_window_aspect_16_9', { enabled: next })
         .then((raw) => {
-          if (typeof raw !== 'boolean') return;
+          if (!mountedRef.current || seq !== mutationSeqRef.current || typeof raw !== 'boolean') {
+            return;
+          }
           latestRef.current = raw;
           setFixedRatioState(raw);
           persistLocalMirror(raw, true);
         })
         .catch(() => {
+          if (!mountedRef.current || seq !== mutationSeqRef.current) return;
           latestRef.current = previous;
           setFixedRatioState(previous);
           persistLocalMirror(previous, false);

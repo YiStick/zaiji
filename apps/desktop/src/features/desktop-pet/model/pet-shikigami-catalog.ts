@@ -9,9 +9,13 @@ import {
   type PetModelManifestItem,
 } from './pet-catalog';
 import { petPerformances } from './pet-performances';
-import { parseRemotePetCatalog, type RemotePetCatalog } from './pet-remote-catalog-parser';
+import {
+  parseRemotePetCatalog,
+  sanitizeLocalPetBitmapPath,
+  type RemotePetCatalog,
+} from './pet-remote-catalog-parser';
 
-export { parseRemotePetCatalog, type RemotePetCatalog };
+export { parseRemotePetCatalog, sanitizeLocalPetBitmapPath, type RemotePetCatalog };
 
 /** 式神图鉴下的单个可下载/已安装 3D 皮肤条目。 */
 export interface PetShikigamiSkin {
@@ -173,17 +177,16 @@ export function resolvePetCharacterAvatar(character: PetCharacterId): string {
   /** info 为角色元数据，包含关联图鉴编号、式神名称与本地立绘路径。 */
   const info = getPetCharacter(character);
   if (info.shikigamiId) {
-    const byId = shikigamiCatalog[info.shikigamiId]?.avatar?.trim();
+    const byId = sanitizeLocalPetBitmapPath(shikigamiCatalog[info.shikigamiId]?.avatar);
     if (byId) return byId;
   }
   const heroName = info.hero.trim();
   if (heroName) {
     for (const entry of Object.values(shikigamiCatalog)) {
-      if (entry.name?.trim() === heroName && entry.avatar?.trim()) {
-        return entry.avatar.trim();
-      }
+      const candidate =
+        entry.name?.trim() === heroName ? sanitizeLocalPetBitmapPath(entry.avatar) : undefined;
+      if (candidate) return candidate;
     }
   }
-  const portrait = info.portrait.trim();
-  return portrait.startsWith('/') ? portrait : '';
+  return sanitizeLocalPetBitmapPath(info.portrait) ?? '';
 }

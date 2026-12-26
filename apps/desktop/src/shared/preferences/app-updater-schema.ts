@@ -1,12 +1,5 @@
 /** @file 应用增量更新本机设置载荷校验（供 `client-settings-schema.ts` 白名单同步验证）。 */
-
-function hasControlChar(value: string): boolean {
-  for (let i = 0; i < value.length; i++) {
-    const code = value.charCodeAt(i);
-    if (code <= 0x1f || code === 0x7f) return true;
-  }
-  return false;
-}
+import { validateHttpsMirrorPrefix } from './https-mirror-url';
 
 /**
  * 校验 `zaiji-app-updater-v1` 独立设置对象结构与镜像加速前缀合法性。
@@ -27,8 +20,8 @@ export function validateAppUpdaterConfigPayload(parsed: unknown): void {
   if (typeof record.mirrorPrefix !== 'string' || record.mirrorPrefix.length > 200) {
     throw new Error('更新镜像加速前缀格式无效。');
   }
-  const trimmed = record.mirrorPrefix.trim();
-  if (trimmed.length > 0 && (!/^https:\/\/[^\s]+$/i.test(trimmed) || hasControlChar(trimmed))) {
-    throw new Error('更新镜像加速前缀必须以 https:// 开头且不能包含空白或控制字符。');
+  const mirrorErr = validateHttpsMirrorPrefix(record.mirrorPrefix);
+  if (mirrorErr) {
+    throw new Error(mirrorErr);
   }
 }

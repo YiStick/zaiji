@@ -1,5 +1,5 @@
-/** @file 管理桌崽位置设置的加载、实时变更订阅、锚点切换与恢复默认状态。 */
-import { useCallback, useEffect, useState } from 'react';
+/** @file 管理桌崽位置设置的加载、实时变更订阅、锚点切换与恢复默认状态（带修订号与重入锁防护）。 */
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   defaultPetPositionConfig,
   type PetPositionAnchor,
@@ -13,7 +13,8 @@ import {
   watchPetPositionConfig,
 } from '../services/pet-position-bridge';
 
-/** 提供桌崽位置配置状态及受控读写操作，保证弹框与实时拖动位置保持同步。
+/**
+ * 提供桌崽位置配置状态及受控读写操作，先订阅跨窗事件再拉取初始快照并通过单调修订号拦截过期回包。
  * @returns 位置配置、加载/保存态、错误提示及操作方法。
  */
 export function usePetPositionConfig() {
@@ -21,67 +22,87 @@ export function usePetPositionConfig() {
   const [ready, setReady] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const mountedRef = useRef(true);
+  const updatingRef = useRef(false);
+  const revisionRef = useRef(0);
 
   useEffect(() => {
-    let active = true;
+    mountedRef.current = true;
     let stop: (() => void) | undefined;
-    void readPetPositionConfig()
-      .then((loaded) => {
-        if (!active) return;
-        setConfig(loaded);
-        setReady(true);
-      })
-      .catch((reason) => {
-        if (!active) return;
-        setError(`读取位置设置失败：${String(reason)}`);
-        setReady(true);
-      });
     void watchPetPositionConfig((next) => {
-      if (active) setConfig(next);
+      if (!mountedRef.current) return;
+      revisionRef.current += 1;
+      setConfig(next);
+      setReady(true);
     })
       .then((unlisten) => {
-        if (active) stop = unlisten;
+        if (mountedRef.current) stop = unlisten;
         else unlisten();
       })
       .catch(() => undefined);
+
+    const readRev = revisionRef.current;
+    void readPetPositionConfig()
+      .then((loaded) => {
+        if (!mountedRef.current) return;
+        if (revisionRef.current === readRev) {
+          setConfig(loaded);
+        }
+        setReady(true);
+      })
+      .catch((reason) => {
+        if (!mountedRef.current) return;
+        if (revisionRef.current === readRev) {
+          setError(`读取位置设置失败：${String(reason)}`);
+        }
+        setReady(true);
+      });
+
     return () => {
-      active = false;
+      mountedRef.current = false;
       stop?.();
     };
   }, []);
 
-  /** 执行单次受控写入并统一处理加载锁与错误提示。@param task 异步写入任务。@returns 是否成功。 */
+  /** 执行单次受控写入并统一处理同步重入锁、修订号递增与卸载守卫。 */
   const runUpdate = useCallback(
     async (task: () => Promise<PetPositionConfig>): Promise<boolean> => {
-      setSaving(true);
-      setError('');
+      if (updatingRef.current) return false;
+      updatingRef.current = true;
+      const rev = ++revisionRef.current;
+      if (mountedRef.current) {
+        setSaving(true);
+        setError('');
+      }
       try {
         const next = await task();
-        setConfig(next);
+        if (mountedRef.current && revisionRef.current === rev) {
+          setConfig(next);
+        }
         return true;
       } catch (reason) {
-        setError(`保存位置设置失败：${String(reason)}`);
+        if (mountedRef.current) {
+          setError(`保存位置设置失败：${String(reason)}`);
+        }
         return false;
       } finally {
-        setSaving(false);
+        updatingRef.current = false;
+        if (mountedRef.current) setSaving(false);
       }
     },
     [],
   );
 
-  /** 切换 5 点快捷位置锚点，桌宠已开启时立即定位。@param anchor 目标锚点。@returns 是否成功。 */
   const selectAnchor = useCallback(
     (anchor: PetPositionAnchor): Promise<boolean> => runUpdate(() => savePetPositionAnchor(anchor)),
     [runUpdate],
   );
 
-  /** 切换是否记忆上次关闭的位置。@param remember 是否开启记忆。@returns 是否成功。 */
   const setRememberLastPosition = useCallback(
     (remember: boolean): Promise<boolean> => runUpdate(() => savePetRememberPosition(remember)),
     [runUpdate],
   );
 
-  /** 恢复默认（右下角 + 开启记忆上次关闭位置）。@returns 是否成功。 */
   const reset = useCallback(
     (): Promise<boolean> => runUpdate(() => resetPetPositionConfig()),
     [runUpdate],

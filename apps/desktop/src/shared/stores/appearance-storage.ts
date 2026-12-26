@@ -101,6 +101,54 @@ export function getAllAvailableRecipes(
   return [...byId.values()];
 }
 
+function isBannerMode(val: unknown): val is BannerDisplayMode {
+  return val === 'auto' || val === 'manual' || val === 'off';
+}
+
+/** 校验并清洗来自跨窗口事件或外部输入的外观增量补丁，丢弃非法字段以阻断脏状态污染。 */
+export function sanitizeAppearancePatch(raw: unknown): Partial<AppearanceState> | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const r = raw as Record<string, unknown>;
+  const patch: Record<string, unknown> = {};
+  if (r.style === 'glass' || r.style === 'obsidian' || r.style === 'journal') {
+    patch.style = normalizeDesignStyleId(r.style);
+  }
+  if (typeof r.recipeId === 'string' && r.recipeId.trim() && r.recipeId.length <= 64) {
+    patch.recipeId = r.recipeId.trim();
+  }
+  if (r.neutralSurface === 'auto' || isNeutralSurfaceId(r.neutralSurface)) {
+    patch.neutralSurface = r.neutralSurface;
+  }
+  if (isDensity(r.density)) patch.density = r.density;
+  if (isRadius(r.radius)) patch.radius = r.radius;
+  if (isFontStyleMode(r.fontStyle)) patch.fontStyle = r.fontStyle;
+  if (r.fontSizePx !== undefined || r.fontScale !== undefined) {
+    const hasSize =
+      (typeof r.fontSizePx === 'number' && Number.isFinite(r.fontSizePx)) ||
+      (typeof r.fontSizePx === 'string' &&
+        r.fontSizePx.trim() !== '' &&
+        Number.isFinite(Number(r.fontSizePx)));
+    if (hasSize || isFontScaleMode(r.fontScale)) {
+      const px = resolveStoredFontSizePx(r.fontSizePx, r.fontScale);
+      patch.fontSizePx = px;
+      patch.fontScale = sizePxToFontScale(px);
+    }
+  }
+  if (Array.isArray(r.favoriteIds)) {
+    patch.favoriteIds = r.favoriteIds
+      .filter((id): id is string => typeof id === 'string' && id.length <= 64)
+      .slice(0, 200);
+  }
+  if (Array.isArray(r.customRecipes)) {
+    patch.customRecipes = r.customRecipes
+      .slice(0, 50)
+      .map((item) => parseAppearanceRecipe(item))
+      .filter((item): item is AppearanceRecipe => item !== null);
+  }
+  if (isBannerMode(r.bannerMode)) patch.bannerMode = r.bannerMode;
+  return Object.keys(patch).length > 0 ? (patch as Partial<AppearanceState>) : null;
+}
+
 /** 从本机存储安全解析外观快照（自动迁移旧版 yys-helper.theme）。 */
 export function readAppearanceFromStorage(): AppearanceState {
   if (typeof window === 'undefined') return DEFAULT_APPEARANCE_STATE;

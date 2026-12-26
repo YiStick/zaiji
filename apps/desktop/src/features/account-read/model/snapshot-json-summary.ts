@@ -1,34 +1,10 @@
 /** @file 角色快照分域序列化与 O(1) 轻量摘要模型（避免大快照全量文本渲染卡顿）。 */
 import type { SyncScopeId } from '@zaiji/game-assets';
 import type { MigratedSnapshotEnvelope } from '../../../shared/adapters/snapshot-v1-migrator';
+import { SNAPSHOT_KEYS_BY_SCOPE } from '../../../shared/model/snapshot-scopes';
 import type { AccountSnapshot } from '../../../shared/types/account-types';
 
-/** 8 个数据域与 AccountSnapshot 顶层字段映射表。 */
-export const SNAPSHOT_KEYS_BY_SCOPE: Readonly<
-  Record<SyncScopeId, readonly (keyof AccountSnapshot)[]>
-> = {
-  profile: [
-    'name',
-    'avatar_url',
-    'avatar_frame_id',
-    'avatar_frame_item_id',
-    'level',
-    'server_id',
-    'old_server_id',
-    'short_id',
-    'signTotal',
-    'gracefulScore',
-    'pvpScore',
-    'collected_hero_ids',
-  ],
-  resources: ['items'],
-  shikigami: ['heroes', 'hunlings'],
-  souls: ['souls'],
-  presets: ['team_presets', 'soul_plans', 'soul_plan_groups'],
-  realm: ['realm_cards', 'unclaimed_foster_reward', 'foster_records'],
-  cosmetics: ['achievements', 'badges'],
-  activity: ['activity_calendar'],
-};
+export { SNAPSHOT_KEYS_BY_SCOPE };
 
 /** 导出/导入弹窗中展示的 O(1) 轻量快照摘要，未包含或未读取的条目以 null 诚实表达。 */
 export interface SnapshotSummaryInfo {

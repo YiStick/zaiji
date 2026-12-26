@@ -54,39 +54,50 @@ export function usePresetStatusPoller({
     async function poll(): Promise<void> {
       if (pending || document.hidden) return;
       pending = true;
-      /** next 汇总本轮成功读取的窗口状态；accountList 供标题计算复用。 */
-      const next: Record<string, InstanceStatus> = {};
-      const accountList = [...accounts];
-      await Promise.all(
-        profiles.map(async ({ profile, index }) => {
-          try {
-            /** status 为当前窗口标识的实时进程运行态。 */
-            const status = await invoke<InstanceStatus>('instance_status', { id: profile.id });
-            if (!active) return;
-            next[profile.id] = status;
-            if (status.running) {
-              /** title 与 token 用于判断原生窗口标题是否需要重新写入。 */
-              const title = resolveRunningWindowTitle(profile, index, accountList, status.pid);
-              const token = `${status.pid ?? ''}\0${title}`;
-              if (syncedTitles.current.get(profile.id) !== token) {
-                /** applied 为 false 表示窗口句柄暂不可写，下轮继续重试。 */
-                const applied = await invoke<unknown>('set_instance_title', {
-                  id: profile.id,
-                  title,
-                });
-                if (applied !== false) syncedTitles.current.set(profile.id, token);
+      try {
+        /** next 汇总本轮成功读取的窗口状态；failedIds 记录瞬时异常窗口以保留其上次已知状态。 */
+        const next: Record<string, InstanceStatus> = {};
+        const failedIds = new Set<string>();
+        const accountList = [...accounts];
+        await Promise.all(
+          profiles.map(async ({ profile, index }) => {
+            try {
+              const status = await invoke<InstanceStatus>('instance_status', { id: profile.id });
+              if (!active) return;
+              next[profile.id] = status;
+              if (status.running) {
+                const title = resolveRunningWindowTitle(profile, index, accountList, status.pid);
+                const token = `${status.pid ?? ''}\0${title}`;
+                if (syncedTitles.current.get(profile.id) !== token) {
+                  const applied = await invoke<unknown>('set_instance_title', {
+                    id: profile.id,
+                    title,
+                  });
+                  if (applied !== false) syncedTitles.current.set(profile.id, token);
+                }
+              } else {
+                syncedTitles.current.delete(profile.id);
+                clearLaunchedWindowOwner(profile.id);
               }
-            } else {
-              syncedTitles.current.delete(profile.id);
-              clearLaunchedWindowOwner(profile.id);
+            } catch {
+              failedIds.add(profile.id);
             }
-          } catch {
-            /* 单窗查询异常保留上次状态，避免误判为停止。 */
-          }
-        }),
-      );
-      if (active) setStates((previous) => reuseSnapshot(previous, next));
-      pending = false;
+          }),
+        );
+        if (active) {
+          setStates((previous) => {
+            const merged: Record<string, InstanceStatus> = { ...next };
+            for (const id of failedIds) {
+              if (Object.hasOwn(previous, id)) {
+                merged[id] = previous[id];
+              }
+            }
+            return reuseSnapshot(previous, merged);
+          });
+        }
+      } finally {
+        pending = false;
+      }
     }
 
     /** stopPoller 在依赖变更或卸载时停止定时与可见性监听。 */

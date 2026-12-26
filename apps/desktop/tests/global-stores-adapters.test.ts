@@ -142,7 +142,7 @@ describe('W2.2 全局状态真源与外部数据适配器', () => {
     const unsubscribe = subscribeClientIntent((intent) => {
       if (intent.type === 'navigate-page') received.push(intent.pageId);
     });
-    dispatchClientIntent({ type: 'navigate-page', pageId: 'settings' }, true);
+    dispatchClientIntent({ type: 'navigate-page', pageId: 'settings' });
     unsubscribe();
     expect(received).toEqual(['settings']);
 

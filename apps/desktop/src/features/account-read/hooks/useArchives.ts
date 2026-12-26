@@ -52,16 +52,16 @@ export function useArchives() {
   }, []);
 
   /**
-   * 保存一次账号读取；无法确认角色身份时保留会话数据并报告原因。
+   * 保存一次账号读取；无法确认角色身份或底层写库失败时诚实返回 `false` 并记录原因。
    * @param snapshot 读取结果。
-   * @returns 保存完成后的任务。
+   * @returns 保存成功时为 `true`，失败时为 `false`。
    */
-  const save = useCallback(async (snapshot: AccountSnapshot): Promise<void> => {
+  const save = useCallback(async (snapshot: AccountSnapshot): Promise<boolean> => {
     /** key 为经过确认的角色身份。 */
     const key = accountKey(snapshot);
     if (!key) {
       setError('角色编号或区服未读取，本次快照未保存到历史。');
-      return;
+      return false;
     }
     /** record 使用独立编号，避免相同读取时间覆盖历史。 */
     const record: ArchiveRecord = {
@@ -76,8 +76,10 @@ export function useArchives() {
       const removed = await saveArchive(record);
       setRecords((previous) => [...previous.filter((item) => !removed.includes(item.id)), record]);
       setError('');
+      return true;
     } catch (failure) {
       setError(`保存本地档案失败：${String(failure)}`);
+      return false;
     } finally {
       setPending((previous) => previous - 1);
     }
