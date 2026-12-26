@@ -1,85 +1,11 @@
-/** @file Three.js 视口灯光取景、轨道相机拖拽缩放与线框材质同步辅助模块。 */
-import {
-  AmbientLight,
-  Box3,
-  DirectionalLight,
-  Mesh,
-  PerspectiveCamera,
-  Scene,
-  Vector3,
-  type Material,
-  type Object3D,
-} from "three";
-import type { Stage3DQualityProfile } from "../core/quality-profiles.ts";
+/** @file Three.js 视口轨道相机 360° 拖拽旋转与滚轮缩放控制器（重导出场景取景辅助保持模块兼容）。 */
+import type { PerspectiveCamera, Vector3 } from "three";
 
-/** 构建带三点轮廓光与自动包围盒居中对齐的舞台三维场景，返回可控灯光支持零重建热切画质。 */
-export function buildFramedStageScene(
-  root: Object3D,
-  width: number,
-  height: number,
-  profile: Stage3DQualityProfile,
-): {
-  readonly scene: Scene;
-  readonly camera: PerspectiveCamera;
-  readonly keyLight: DirectionalLight;
-  readonly rimLight: DirectionalLight;
-  readonly target: Vector3;
-  readonly baseDist: number;
-  readonly maxSpan: number;
-} {
-  const scene = new Scene();
-  scene.add(new AmbientLight(0xffffff, 1.32));
-  const keyLight = new DirectionalLight(0xfff6e8, 1.48);
-  keyLight.position.set(4, 10, 7);
-  keyLight.shadow.mapSize.set(1024, 1024);
-  keyLight.castShadow = profile.contactShadow;
-  scene.add(keyLight);
-
-  const rimLight = new DirectionalLight(0x8be2ff, profile.rimLightIntensity);
-  rimLight.position.set(-5, 7, -6);
-  rimLight.visible = profile.rimLightIntensity > 0;
-  scene.add(rimLight);
-
-  root.position.set(0, 0, 0);
-  root.updateMatrixWorld(true);
-  const bounds = new Box3().setFromObject(root);
-  const size = bounds.isEmpty()
-    ? new Vector3(4, 8, 4)
-    : bounds.getSize(new Vector3());
-  const center = bounds.isEmpty()
-    ? new Vector3(0, 4, 0)
-    : bounds.getCenter(new Vector3());
-  if (!bounds.isEmpty()) root.position.set(-center.x, -bounds.min.y, -center.z);
-  scene.add(root);
-
-  const maxSpan = Math.max(size.y, size.x * 0.85, 6);
-  const camera = new PerspectiveCamera(
-    35,
-    width / Math.max(1, height),
-    0.1,
-    400,
-  );
-  const target = new Vector3(0, Math.max(size.y * 0.48, 2), 0);
-  const baseDist =
-    (maxSpan / (2 * Math.tan((camera.fov * Math.PI) / 360))) * 1.38;
-  return { scene, camera, keyLight, rimLight, target, baseDist, maxSpan };
-}
-
-/** 递归同步子树全部网格材质的 wireframe 线框开关。 */
-export function applySubtreeWireframe(root: Object3D, on: boolean): void {
-  root.traverse((node) => {
-    if (node instanceof Mesh && node.material) {
-      const mats: Material[] = Array.isArray(node.material)
-        ? node.material
-        : [node.material];
-      for (const m of mats) {
-        if ("wireframe" in m) {
-          (m as Material & { wireframe: boolean }).wireframe = on;
-        }
-      }
-    }
-  });
-}
+export {
+  applySubtreeWireframe,
+  buildFramedStageScene,
+  frameModelInStageScene,
+} from "./viewport-scene-framing.ts";
 
 /** 轨道相机交互控制器接口。 */
 export interface OrbitCameraBinding {

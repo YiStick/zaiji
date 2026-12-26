@@ -2,12 +2,11 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { IconButton } from "../base/IconButton.tsx";
-import { Kbd } from "../base/Kbd.tsx";
-import { UiIcon } from "../icons/UiIcon.tsx";
 import {
   CommandSearchPanel,
   type CommandSearchItem,
 } from "./command-search-panel.tsx";
+import { CommandSearchTriggerButton } from "./command-search-row.tsx";
 import { useDialogExitGhost } from "./dialog-exit-ghost.ts";
 import { useDialogOrigin, type DialogOriginPoint } from "./dialog-origin.ts";
 import { usePresence } from "./use-presence.ts";
@@ -65,23 +64,31 @@ export function CommandSearch({
   useDialogExitGhost(wrapperRef, paletteOpen, 200);
 
   const setOpen = (next: boolean): void => {
-    if (controlledOpen === undefined) {
-      setUncontrolledOpen(next);
-    }
+    if (controlledOpen === undefined) setUncontrolledOpen(next);
     onOpenChange?.(next);
   };
+  const openStateRef = useRef(isOpen);
+  openStateRef.current = isOpen;
+  const setOpenRef = useRef(setOpen);
+  setOpenRef.current = setOpen;
 
   useEffect(() => {
-    if (mode !== "palette" || !enableGlobalShortcut) return undefined;
+    if (
+      mode !== "palette" ||
+      !enableGlobalShortcut ||
+      typeof window === "undefined"
+    ) {
+      return undefined;
+    }
     const handleKey = (e: KeyboardEvent): void => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen(!isOpen);
+        setOpenRef.current(!openStateRef.current);
       }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  });
+  }, [mode, enableGlobalShortcut]);
 
   if (mode === "inline") {
     return (
@@ -96,38 +103,11 @@ export function CommandSearch({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={triggerLabel}
-        className="z-focusable"
-        style={{
-          height: 32,
-          padding: "0 10px",
-          borderRadius: "var(--z-radius-ctrl)",
-          border: "1px solid var(--z-border-default)",
-          background: "var(--z-bg-surface)",
-          color: "var(--z-text-2)",
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 8,
-          fontSize: "var(--z-type-control)",
-          cursor: "pointer",
-          maxWidth: "100%",
-        }}
-      >
-        <UiIcon name="search" size="sm" />
-        <span
-          style={{
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {triggerLabel}
-        </span>
-        {shortcutKeys.length > 0 && <Kbd keys={shortcutKeys} />}
-      </button>
+      <CommandSearchTriggerButton
+        triggerLabel={triggerLabel}
+        shortcutKeys={shortcutKeys}
+        onOpen={() => setOpen(true)}
+      />
 
       {mounted &&
         typeof document !== "undefined" &&

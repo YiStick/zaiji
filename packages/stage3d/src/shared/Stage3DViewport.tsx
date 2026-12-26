@@ -1,6 +1,5 @@
-/** @file 透明清屏、5 态生命周期覆盖层与 4 档帧率节流视口 Stage3DViewport。 */
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { Button } from "@zaiji/ui";
+/** @file 透明清屏、5 态生命周期覆盖层与单画布持久 WebGLRenderer 视口 Stage3DViewport。 */
+import { useEffect, useRef, type ReactNode } from "react";
 import {
   STAGE3D_QUALITY_PROFILES,
   type Stage3DLoadedPayload,
@@ -11,6 +10,10 @@ import {
 } from "../types.ts";
 import { Stage3DSpeechBubble } from "./Stage3DSpeechBubble.tsx";
 import { Stage3DStateOverlay } from "./Stage3DStateOverlay.tsx";
+import {
+  Stage3DViewportHud,
+  VIEWPORT_SURFACE_STYLES,
+} from "./stage3d-viewport-hud.tsx";
 import {
   mountStageViewport,
   type MountedViewportHandle,
@@ -41,30 +44,6 @@ export interface Stage3DViewportProps {
   readonly backdropOverlay?: ReactNode;
 }
 
-const HUD_PILL_STYLE: CSSProperties = {
-  position: "absolute",
-  zIndex: 2,
-  padding: "4px 9px",
-  borderRadius: "var(--z-radius-ctrl)",
-  background: "var(--z-bg-overlay)",
-  border: "1px solid var(--z-border-default)",
-  color: "var(--z-text-2)",
-  pointerEvents: "none",
-};
-
-const SURFACE_STYLES: Readonly<Record<StageBackdropSurface, CSSProperties>> = {
-  night: {
-    background:
-      "radial-gradient(ellipse 68% 54% at 50% 38%, rgba(146,66,96,0.38) 0%, rgba(46,24,58,0.86) 55%, rgba(14,10,24,0.98) 100%)",
-  },
-  theme: { background: "var(--z-bg-canvas)" },
-  transparent: {
-    backgroundImage:
-      "radial-gradient(var(--z-border-subtle) 1px, transparent 1px)",
-    backgroundSize: "14px 14px",
-  },
-};
-
 /** 渲染集成 5 态容错浮层、HUD、实底台词气泡与轨道相机的 3D 视口。 */
 export function Stage3DViewport(p: Stage3DViewportProps) {
   const quality = p.quality ?? "balanced";
@@ -73,10 +52,13 @@ export function Stage3DViewport(p: Stage3DViewportProps) {
   const surface = p.surface ?? "transparent";
   const speakerName = p.speakerName ?? "桌崽";
   const labelText = p.skinSummaryText ?? speakerName;
+  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const handleRef = useRef<MountedViewportHandle | null>(null);
   const qualityRef = useRef<Stage3DQualityTier>(quality);
   qualityRef.current = quality;
+  const sizeRef = useRef({ width, height });
+  sizeRef.current = { width, height };
   const profile = STAGE3D_QUALITY_PROFILES[quality];
   const dynState = {
     activeAction: p.activeAction ?? "idle",
@@ -91,26 +73,49 @@ export function Stage3DViewport(p: Stage3DViewportProps) {
   const dynStateRef = useRef(dynState);
   dynStateRef.current = dynState;
 
+  // 懒初始化单画布持久 WebGLRenderer：干运行无模型时不抢建上下文，首个模型就绪后跨换模/缩放全程复用同一渲染器直至卸载。
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || !p.payload) {
+    return () => {
+      handleRef.current?.dispose();
       handleRef.current = null;
-      return undefined;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (handleRef.current) {
+      handleRef.current.setPayload(p.payload);
+      return;
     }
-    const mounted = mountStageViewport(
+    const canvas = canvasRef.current;
+    if (!canvas || !p.payload) return;
+    const box = containerRef.current;
+    const initW =
+      box && box.clientWidth > 0 ? box.clientWidth : sizeRef.current.width;
+    const initH =
+      box && box.clientHeight > 0 ? box.clientHeight : sizeRef.current.height;
+    handleRef.current = mountStageViewport(
       canvas,
       p.payload,
       qualityRef.current,
-      width,
-      height,
+      initW,
+      initH,
       dynStateRef.current,
     );
-    handleRef.current = mounted;
-    return () => {
-      mounted?.dispose();
-      handleRef.current = null;
+  }, [p.payload]);
+
+  useEffect(() => {
+    const box = containerRef.current;
+    const syncSize = (): void => {
+      const nextW = box && box.clientWidth > 0 ? box.clientWidth : width;
+      const nextH = box && box.clientHeight > 0 ? box.clientHeight : height;
+      handleRef.current?.resize(nextW, nextH);
     };
-  }, [p.payload, width, height]);
+    syncSize();
+    if (!box || typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(syncSize);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [width, height]);
 
   useEffect(() => {
     handleRef.current?.setQuality(quality);
@@ -123,6 +128,7 @@ export function Stage3DViewport(p: Stage3DViewportProps) {
 
   return (
     <div
+      ref={containerRef}
       role="region"
       aria-label="3D 角色渲染舞台"
       data-surface={surface}
@@ -135,7 +141,7 @@ export function Stage3DViewport(p: Stage3DViewportProps) {
         border: "1px solid var(--z-border-default)",
         overflow: "hidden",
         userSelect: "none",
-        ...SURFACE_STYLES[surface],
+        ...VIEWPORT_SURFACE_STYLES[surface],
       }}
     >
       {p.backdropOverlay}
@@ -153,46 +159,18 @@ export function Stage3DViewport(p: Stage3DViewportProps) {
         labelText={labelText}
         onStateAction={p.onStateAction}
       />
-      <div
-        className="z-num"
-        style={{ ...HUD_PILL_STYLE, top: 10, left: 10, fontSize: 10 }}
-      >
-        <div>
-          <strong style={{ color: "var(--z-brand-primary)" }}>
-            {profile.shortLabel}
-          </strong>{" "}
-          · {profile.pixelBudgetText}
-        </div>
-        <div>
-          {labelText} · {dynState.activeAction}
-        </div>
-      </div>
       <Stage3DSpeechBubble
         speakerName={speakerName}
         text={p.voiceText ?? null}
         triggerTag={p.voiceTag}
         onClose={p.onCloseVoice}
       />
-      <span
-        style={{
-          ...HUD_PILL_STYLE,
-          bottom: 10,
-          left: 10,
-          borderRadius: 9999,
-          fontSize: 11,
-        }}
-      >
-        左键 360° 旋转 · 滚轮缩放 · 右键扇形菜单
-      </span>
-      <div style={{ position: "absolute", bottom: 10, right: 10, zIndex: 2 }}>
-        <Button
-          size="sm"
-          variant="secondary"
-          onClick={() => handleRef.current?.resetCamera()}
-        >
-          重置视角
-        </Button>
-      </div>
+      <Stage3DViewportHud
+        profile={profile}
+        labelText={labelText}
+        activeAction={dynState.activeAction}
+        onResetCamera={() => handleRef.current?.resetCamera()}
+      />
     </div>
   );
 }

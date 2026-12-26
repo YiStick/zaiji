@@ -61,7 +61,7 @@ function formatNumberDraft(
   precision: number,
   allowArbitraryStep: boolean,
 ): string {
-  if (v === null) return "";
+  if (v === null || !Number.isFinite(v)) return "";
   return allowArbitraryStep
     ? String(Number(v.toFixed(6)))
     : v.toFixed(precision);
@@ -104,7 +104,7 @@ export function NumberInput({
       return;
     }
     const parsed = Number(trimmed);
-    if (Number.isNaN(parsed)) {
+    if (!Number.isFinite(parsed)) {
       setDraft(formatNumberDraft(value, precision, allowArbitraryStep));
       return;
     }

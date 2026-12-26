@@ -68,6 +68,15 @@ export function createStageFrameLoop(
     invalidate();
   }
 
+  function dispose(): void {
+    if (disposed) return;
+    disposed = true;
+    clearSleep();
+    cancelAnimationFrame(frame);
+    frame = 0;
+    document.removeEventListener("visibilitychange", visibility);
+  }
+
   function render(time: number): void {
     frame = 0;
     if (disposed || document.hidden) return;
@@ -80,8 +89,13 @@ export function createStageFrameLoop(
     const delta = previous ? Math.min((time - previous) / 1000, 0.1) : 0;
     previous = continuous ? time : 0;
     lastDraw = time;
-    draw(delta, time);
-    if (continuous) invalidate();
+    try {
+      draw(delta, time);
+    } catch {
+      dispose();
+      return;
+    }
+    if (continuous && !disposed) invalidate();
   }
 
   function visibility(): void {
@@ -99,12 +113,6 @@ export function createStageFrameLoop(
     setFps(nextFps: number): void {
       frameInterval = 1000 / normalizeFps(nextFps) - 0.5;
     },
-    dispose(): void {
-      disposed = true;
-      clearSleep();
-      cancelAnimationFrame(frame);
-      frame = 0;
-      document.removeEventListener("visibilitychange", visibility);
-    },
+    dispose,
   };
 }

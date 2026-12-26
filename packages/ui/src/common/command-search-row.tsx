@@ -1,6 +1,8 @@
 /** @file CommandSearch 单行高亮候选条目组件。 */
 import type { CSSProperties } from "react";
 import { Badge } from "../base/Badge.tsx";
+import { Kbd } from "../base/Kbd.tsx";
+import { UiIcon } from "../icons/UiIcon.tsx";
 import {
   splitHighlightSegments,
   type CommandSearchItem,
@@ -82,6 +84,48 @@ export function CommandSearchRow({
         {item.group && <Badge tone="neutral">{item.group}</Badge>}
         {item.badge && <Badge tone="brand">{item.badge}</Badge>}
       </div>
+    </button>
+  );
+}
+
+/** 渲染 CommandSearch 模态面板唤起按钮。 */
+export function CommandSearchTriggerButton(props: {
+  readonly triggerLabel: string;
+  readonly shortcutKeys: readonly string[];
+  readonly onOpen: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={props.onOpen}
+      aria-label={props.triggerLabel}
+      className="z-focusable"
+      style={{
+        height: 32,
+        padding: "0 10px",
+        borderRadius: "var(--z-radius-ctrl)",
+        border: "1px solid var(--z-border-default)",
+        background: "var(--z-bg-surface)",
+        color: "var(--z-text-2)",
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 8,
+        fontSize: "var(--z-type-control)",
+        cursor: "pointer",
+        maxWidth: "100%",
+      }}
+    >
+      <UiIcon name="search" size="sm" />
+      <span
+        style={{
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          whiteSpace: "nowrap",
+        }}
+      >
+        {props.triggerLabel}
+      </span>
+      {props.shortcutKeys.length > 0 && <Kbd keys={props.shortcutKeys} />}
     </button>
   );
 }

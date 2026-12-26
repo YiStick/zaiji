@@ -1,7 +1,7 @@
 /** @file 构建期静态资产根目录解析与 SHA-256 摘要校验（兼容过渡期 public/assets）。 */
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
 
 /** 资产根目录解析结果。 */
 export interface ResolvedAssetsRoot {
@@ -15,14 +15,12 @@ export function sha256Buffer(buffer: Uint8Array): string {
   return createHash("sha256").update(buffer).digest("hex");
 }
 
-/** 列出指定资产根目录下的全部一级子目录类别（按字母稳定排序）。 */
+/** 列出指定资产根目录下的全部一级实体子目录类别（基于 Dirent 跳过符号链接与悬空链接，按字母稳定排序）。 */
 export function listAssetFamilies(assetsDir: string): string[] {
   if (!existsSync(assetsDir)) return [];
-  return readdirSync(assetsDir)
-    .filter((entry) => {
-      const full = join(assetsDir, entry);
-      return statSync(full).isDirectory() && !entry.startsWith(".");
-    })
+  return readdirSync(assetsDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
+    .map((entry) => entry.name)
     .sort();
 }
 

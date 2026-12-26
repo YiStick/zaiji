@@ -1,4 +1,4 @@
-/** @file 桌面端批量异步落盘与 ERROR 立即同步刷盘传输通道（通过控制反转注入 IPC）。 */
+/** @file 桌面端批量异步落盘、ERROR 立即刷盘与指数退避三态熔断传输通道（控制反转注入 IPC）。 */
 import type { LogRecord, LogTransport } from "../types.ts";
 
 /** 由客户端壳层注入的批量落盘函数（如调用 Tauri append_client_logs 命令）。 */
@@ -12,17 +12,19 @@ export interface TauriBatchTransportOptions {
   readonly batchSize?: number;
   /** 常规日志定时刷盘间隔毫秒数，默认 1500ms。 */
   readonly flushIntervalMs?: number;
-  /** 发送受阻时内存队列最大积压上限，默认 500（超限丢弃最旧常规记录防泄漏）。 */
+  /** 发送受阻时内存队列最大积压上限，默认 500（超限丢弃最旧记录防泄漏）。 */
   readonly maxQueueSize?: number;
-  /** 连续失败自动退避重试的最大次数上限，默认 5（达上限后停止后台空转，直到下次新写入或显式 flush）。 */
+  /** 连续失败自动退避重试的最大次数上限，默认 5（达上限后进入熔断冷却期）。 */
   readonly maxConsecutiveFailures?: number;
+  /** 触发熔断后的冷却窗口毫秒数，默认按最大退避窗口收敛（上限 60 秒）。 */
+  readonly circuitCooldownMs?: number;
 }
 
-/** 失败退避定时器的最大单次间隔上限（60 秒）。 */
+/** 失败退避与默认熔断冷却的最大单次间隔上限（60 秒）。 */
 const MAX_BACKOFF_MS = 60_000;
 
 /**
- * 创建支持常规缓冲合并、ERROR 立即刷盘与失败指数退避的桌面传输通道。
+ * 创建支持常规缓冲合并、ERROR 立即刷盘、严格退避保护与半开探测熔断的桌面传输通道。
  * @param options 批量落盘参数与回调。
  * @returns TauriBatch 传输通道实例。
  */
@@ -36,12 +38,19 @@ export function createTauriBatchTransport(
     1,
     options.maxConsecutiveFailures ?? 5,
   );
+  const circuitCooldownMs = Math.max(
+    flushIntervalMs,
+    options.circuitCooldownMs ??
+      Math.min(MAX_BACKOFF_MS, flushIntervalMs * 2 ** maxConsecutiveFailures),
+  );
 
   const queue: LogRecord[] = [];
   let timer: ReturnType<typeof setTimeout> | null = null;
   let activeFlush: Promise<void> | null = null;
   let flushPending = false;
   let consecutiveFailures = 0;
+  let nextRetryAt = 0;
+  let circuitOpenUntil = 0;
   let disposed = false;
 
   /** 清理挂起的定时刷盘句柄。 */
@@ -57,39 +66,47 @@ export function createTauriBatchTransport(
     if (!disposed && timer === null && queue.length > 0) {
       timer = setTimeout(() => {
         timer = null;
+        nextRetryAt = 0;
         void triggerFlush();
       }, delayMs);
     }
   }
 
-  /** 将当前队列切片送往宿主落盘，失败时放回未超限部分并按指数退避有界重试。 */
+  /** 将当前队列切片送往宿主落盘，失败时放回未超限部分并进入严格退避或熔断冷却。 */
   async function drainQueue(): Promise<boolean> {
     clearTimer();
-    if (queue.length === 0) return true;
+    nextRetryAt = 0;
+    if (disposed || queue.length === 0) return true;
     const batch = queue.splice(0, queue.length);
     try {
       await options.sendBatch(batch);
       consecutiveFailures = 0;
+      circuitOpenUntil = 0;
       return true;
     } catch {
       consecutiveFailures += 1;
       const space = Math.max(0, maxQueueSize - queue.length);
-      if (space > 0) {
+      if (space > 0 && !disposed) {
         queue.unshift(...batch.slice(-space));
       }
+      const now = Date.now();
       if (consecutiveFailures < maxConsecutiveFailures) {
         const backoff = Math.min(
           flushIntervalMs * 2 ** (consecutiveFailures - 1),
           MAX_BACKOFF_MS,
         );
+        nextRetryAt = now + backoff;
         scheduleTimer(backoff);
+      } else {
+        circuitOpenUntil = now + circuitCooldownMs;
       }
       return false;
     }
   }
 
-  /** 串行化并合并并发刷盘任务；在退出循环前同步清空 activeFlush，彻底消除微任务窗口滞留。 */
+  /** 串行化并合并并发刷盘任务；在退出循环前同步清空 activeFlush 消除微任务滞留。 */
   function triggerFlush(): Promise<void> {
+    if (disposed) return Promise.resolve();
     if (activeFlush) {
       flushPending = true;
       return activeFlush;
@@ -100,7 +117,7 @@ export function createTauriBatchTransport(
           flushPending = false;
           const ok = await drainQueue();
           if (!ok) break;
-        } while (flushPending && queue.length > 0);
+        } while (flushPending && queue.length > 0 && !disposed);
       } finally {
         activeFlush = null;
       }
@@ -117,13 +134,19 @@ export function createTauriBatchTransport(
         queue.shift();
       }
       queue.push(record);
-      // 仅在熔断已触发且无活跃/挂起重试时由新写入重新激活，避免退避窗口内常规日志重置退避计数。
-      if (
-        consecutiveFailures >= maxConsecutiveFailures &&
-        timer === null &&
-        activeFlush === null
-      ) {
-        consecutiveFailures = 0;
+
+      const now = Date.now();
+      // 熔断开启期：冷却未满前仅环形入队不打 IPC；冷却期满后放行单次 Half-Open 探测（成功才归零计数）。
+      if (consecutiveFailures >= maxConsecutiveFailures) {
+        if (now >= circuitOpenUntil && timer === null && activeFlush === null) {
+          void triggerFlush();
+        }
+        return;
+      }
+      // 指数退避等待期：严禁因满批或新 ERROR 提前取消退避定时器造成重试风暴。
+      if (consecutiveFailures > 0 && (timer !== null || now < nextRetryAt)) {
+        scheduleTimer(Math.max(1, nextRetryAt - now));
+        return;
       }
       if (record.level === "ERROR" || queue.length >= batchSize) {
         void triggerFlush();
@@ -132,12 +155,18 @@ export function createTauriBatchTransport(
       }
     },
     flush(): Promise<void> {
+      if (disposed) return Promise.resolve();
       consecutiveFailures = 0;
+      nextRetryAt = 0;
+      circuitOpenUntil = 0;
       return triggerFlush();
     },
     dispose(): void {
       disposed = true;
       clearTimer();
+      nextRetryAt = 0;
+      circuitOpenUntil = 0;
+      queue.length = 0;
     },
   };
 }

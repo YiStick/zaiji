@@ -120,4 +120,6 @@ export interface ZaijiLogger {
   breadcrumbs(): readonly BreadcrumbEntry[];
   /** 刷出所有已挂载传输通道的缓冲队列。 */
   flush(): Promise<void>;
+  /** 释放所有已挂载传输通道的后台定时器与积压缓冲。 */
+  dispose(): void;
 }

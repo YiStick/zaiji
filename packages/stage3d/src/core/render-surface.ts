@@ -63,13 +63,15 @@ export function createStageRenderSurface(
   }
 
   function resize(width: number, height: number, deviceRatio: number): number {
-    lastW = width;
-    lastH = height;
+    const safeW = Math.max(1, Math.floor(Number.isFinite(width) ? width : 1));
+    const safeH = Math.max(1, Math.floor(Number.isFinite(height) ? height : 1));
+    lastW = safeW;
+    lastH = safeH;
     lastDpr = deviceRatio;
     const res = resolveStageRenderResolution(
       deviceRatio,
-      width,
-      height,
+      safeW,
+      safeH,
       renderer.capabilities.maxTextureSize,
       quality,
       mode,
@@ -80,20 +82,20 @@ export function createStageRenderSurface(
     const oversampled = res.pixelRatio > outRatio * 1.01;
     directMode = samples === 0 && !oversampled;
     renderer.setPixelRatio(outRatio);
-    renderer.setSize(width, height, false);
+    renderer.setSize(safeW, safeH, false);
     if (directMode) {
       target.setSize(1, 1);
       blit.setOffset(0, 0);
       return res.particleScale;
     }
     target.setSize(
-      Math.max(1, Math.floor(width * res.pixelRatio)),
-      Math.max(1, Math.floor(height * res.pixelRatio)),
+      Math.max(1, Math.floor(safeW * res.pixelRatio)),
+      Math.max(1, Math.floor(safeH * res.pixelRatio)),
     );
     const spread = oversampled ? 0.25 : 0;
     blit.setOffset(
-      spread / Math.max(1, Math.floor(width * outRatio)),
-      spread / Math.max(1, Math.floor(height * outRatio)),
+      spread / Math.max(1, Math.floor(safeW * outRatio)),
+      spread / Math.max(1, Math.floor(safeH * outRatio)),
     );
     return res.particleScale;
   }

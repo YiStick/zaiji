@@ -56,6 +56,11 @@ export function CommandSearchPanel({
   const [group, setGroup] = useState("全部");
   const [activeIndex, setActiveIndex] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const queryRef = useRef(query);
+  queryRef.current = query;
+  const closeRef = useRef(onRequestClose);
+  closeRef.current = onRequestClose;
+  const hasCloseHandler = Boolean(onRequestClose);
 
   const groups = useMemo(() => {
     const set = new Set<string>();
@@ -73,6 +78,23 @@ export function CommandSearchPanel({
   useEffect(() => {
     if (autoFocus) wrapRef.current?.querySelector("input")?.focus();
   }, [autoFocus]);
+
+  useEffect(() => {
+    if (!hasCloseHandler || typeof document === "undefined") return undefined;
+    const onGlobalKey = (e: KeyboardEvent): void => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (queryRef.current) {
+        setQuery("");
+        setActiveIndex(0);
+      } else {
+        closeRef.current?.();
+      }
+    };
+    document.addEventListener("keydown", onGlobalKey);
+    return () => document.removeEventListener("keydown", onGlobalKey);
+  }, [hasCloseHandler]);
 
   return (
     <div
@@ -92,6 +114,7 @@ export function CommandSearchPanel({
             onSelect(picked);
           }
         } else if (e.key === "Escape" && !query && onRequestClose) {
+          e.preventDefault();
           e.stopPropagation();
           onRequestClose();
         }

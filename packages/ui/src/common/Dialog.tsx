@@ -69,19 +69,23 @@ export function Dialog({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const closableRef = useRef(closable);
+  closableRef.current = closable;
   const { mounted, state } = usePresence(open, 240);
   useDialogOrigin(panelRef, open, originPoint);
   useDialogExitGhost(wrapperRef, open, 200);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open || typeof document === "undefined") return undefined;
     triggerRef.current = document.activeElement as HTMLElement | null;
     panelRef.current?.focus();
 
     const handleKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === "Escape" && closable) {
+      if (e.key === "Escape" && closableRef.current) {
         e.stopPropagation();
-        onClose();
+        onCloseRef.current();
       }
     };
     document.addEventListener("keydown", handleKeyDown);
@@ -89,7 +93,7 @@ export function Dialog({
       document.removeEventListener("keydown", handleKeyDown);
       triggerRef.current?.focus?.();
     };
-  }, [open, closable, onClose]);
+  }, [open]);
 
   if (!mounted || typeof document === "undefined") return null;
 
