@@ -1,5 +1,6 @@
-// 只读枚举目标模块（按完整规范化路径核验桥接 DLL 防旧基址错配）并定位系统加载函数。
+// 只读枚举目标模块（按完整规范化路径与内核 FileId 核验桥接 DLL 防旧基址错配）并定位系统加载函数。
 use crate::bridge::err;
+use crate::file_identity::{normalize_win_path, paths_refer_to_same_target};
 use std::{path::Path, ptr};
 use windows_sys::Win32::Foundation::{CloseHandle, HANDLE, INVALID_HANDLE_VALUE};
 use windows_sys::Win32::System::Diagnostics::ToolHelp::{
@@ -11,13 +12,31 @@ use windows_sys::Win32::System::LibraryLoader::{
     GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
 };
 
-fn normalize_win_path(raw: &str) -> String {
-    raw.trim_start_matches(r"\\?\").replace('/', "\\")
-}
-
 fn read_wide_cstr(buf: &[u16]) -> String {
     let n = buf.iter().position(|c| *c == 0).unwrap_or(buf.len());
     String::from_utf16_lossy(&buf[..n])
+}
+
+/// 判定枚举到的模块项是否为目标桥接 DLL（兼容 `\??\`/`\\?\`/8.3 短路径与内核 FileId），同名异文件立即报错。
+pub(crate) fn classify_module_match(
+    mod_name: &str,
+    mod_exe_path: &str,
+    expected_dll: &Path,
+) -> Result<bool, String> {
+    let expected_name = expected_dll
+        .file_name()
+        .and_then(|n| n.to_str())
+        .ok_or("桥接路径无效")?;
+    if paths_refer_to_same_target(mod_exe_path, expected_dll) {
+        return Ok(true);
+    }
+    if mod_name.eq_ignore_ascii_case(expected_name) {
+        let loaded = normalize_win_path(mod_exe_path);
+        return Err(format!(
+            "目标进程已从不同路径加载同名桥接模块（已加载={loaded}），拒绝跨版本基址偏移复用"
+        ));
+    }
+    Ok(false)
 }
 
 // 获取目标进程模块快照句柄；对模块列表并发变更（ERROR_BAD_LENGTH=24）执行有界退避重试。
@@ -60,32 +79,30 @@ pub(crate) unsafe fn find_system_module_by_name(
     Ok(found)
 }
 
-/// 按完整规范化路径查找已加载的桥接 DLL 基址；若发现同名但路径不同的模块立即报错拒绝偏移复用。
+/// 按完整规范化路径与物理 FileId 查找已加载的桥接 DLL 基址；同名异文件立即报错拒绝偏移复用。
 // SAFETY: 快照句柄在退出前必然关闭，所有缓冲区均来自系统填充的固定大小数组。
 pub(crate) unsafe fn find_agent_module_by_path(
     pid: u32,
     canonical_dll: &Path,
 ) -> Result<Option<usize>, String> {
-    let expected_full = normalize_win_path(&canonical_dll.to_string_lossy());
-    let expected_name = canonical_dll
-        .file_name()
-        .and_then(|n| n.to_str())
-        .ok_or("桥接路径无效")?;
     let snap = open_module_snapshot(pid)?;
     let mut e: MODULEENTRY32W = std::mem::zeroed();
     e.dwSize = std::mem::size_of::<MODULEENTRY32W>() as u32;
     let mut ok = Module32FirstW(snap, &mut e);
     let mut outcome: Result<Option<usize>, String> = Ok(None);
     while ok != 0 {
-        let mod_path = normalize_win_path(&read_wide_cstr(&e.szExePath));
+        let mod_path = read_wide_cstr(&e.szExePath);
         let mod_name = read_wide_cstr(&e.szModule);
-        if mod_path.eq_ignore_ascii_case(&expected_full) {
-            outcome = Ok(Some(e.modBaseAddr as usize));
-            break;
-        }
-        if mod_name.eq_ignore_ascii_case(expected_name) {
-            outcome = Err("目标进程已从不同路径加载同名桥接模块，拒绝跨版本基址偏移复用".into());
-            break;
+        match classify_module_match(&mod_name, &mod_path, canonical_dll) {
+            Ok(true) => {
+                outcome = Ok(Some(e.modBaseAddr as usize));
+                break;
+            }
+            Ok(false) => {}
+            Err(conflict) => {
+                outcome = Err(conflict);
+                break;
+            }
         }
         ok = Module32NextW(snap, &mut e);
     }

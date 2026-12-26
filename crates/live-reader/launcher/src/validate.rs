@@ -1,9 +1,14 @@
 // 校验进程编号、已打开句柄三元组身份与受信任哈希命名读取 DLL 完整性，防 PID 复用、OOM 与任意 DLL 注入。
 use crate::bridge::err;
+use crate::file_identity::paths_refer_to_same_target;
+use crate::pinned_dir::strip_extended_prefix;
 use std::{
     fs::{self, File, OpenOptions},
     io::Read,
-    os::windows::fs::{MetadataExt, OpenOptionsExt},
+    os::windows::{
+        ffi::OsStrExt,
+        fs::{MetadataExt, OpenOptionsExt},
+    },
     path::{Path, PathBuf},
 };
 use windows_sys::Win32::Foundation::{
@@ -99,23 +104,8 @@ pub(crate) unsafe fn validate_open_handle(
     }
     let full = String::from_utf16_lossy(&image[..len as usize]);
     if let Some(expected_image) = target.image {
-        let actual_norm = full.trim_start_matches(r"\\?\").replace('/', "\\");
-        let expect_norm = expected_image
-            .trim_start_matches(r"\\?\")
-            .replace('/', "\\");
-        if !actual_norm.eq_ignore_ascii_case(&expect_norm) {
-            let is_plain_file = |p: &Path| {
-                fs::symlink_metadata(p).is_ok_and(|m| {
-                    m.is_file() && (m.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) == 0
-                })
-            };
-            let (pa, pb) = (Path::new(&full), Path::new(expected_image));
-            let same_canonical = is_plain_file(pa)
-                && is_plain_file(pb)
-                && matches!((fs::canonicalize(pa), fs::canonicalize(pb)), (Ok(a), Ok(b)) if a == b);
-            if !same_canonical {
-                return Err("目标进程完整路径与期望不一致，已停止注入".into());
-            }
+        if !paths_refer_to_same_target(&full, Path::new(expected_image)) {
+            return Err("目标进程完整路径与期望不一致，已停止注入".into());
         }
     }
     let matched = Path::new(&full)
@@ -200,7 +190,13 @@ pub(crate) fn verify_trusted_dll(dll: &Path) -> Result<(PathBuf, File), String> 
     if target_bytes != official_bytes {
         return Err("桥接 DLL 与同级官方组件校验不一致，已拒绝加载".into());
     }
-    Ok((canonical, locked))
+    let clean = strip_extended_prefix(&canonical);
+    let loader_path = if clean.as_os_str().encode_wide().count() < 248 {
+        clean
+    } else {
+        canonical
+    };
+    Ok((loader_path, locked))
 }
 
 #[cfg(test)]

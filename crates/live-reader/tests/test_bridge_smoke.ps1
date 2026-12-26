@@ -79,7 +79,9 @@ try {
     }
 
     $taskResult = Join-Path $taskData 'mock-result.txt'
-    foreach ($taskDll in @($taskLive, $taskIdentity, $taskLocation)) {
+    # 同时覆盖标准盘符路径与 \\?\ 扩展前缀输入，确保跨 Windows 10/11/Server 加载器路径归一化一致。
+    $taskIdentityExtended = '\\?\' + $taskIdentity
+    foreach ($taskDll in @($taskLive, $taskIdentityExtended, $taskLocation)) {
         [IO.File]::WriteAllText($taskResult, 'awaiting mock bridge')
         & $taskMockLauncher $taskMock.Id $taskDll --test --data-dir $taskData --expected-created $taskMockCreated --expected-image $taskMockExe
         if ($LASTEXITCODE -ne 0) { throw "单次桥接失败：$taskDll" }

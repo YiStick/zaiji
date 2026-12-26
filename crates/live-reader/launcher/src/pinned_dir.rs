@@ -1,4 +1,5 @@
 // 目录句柄钉死（Handle Pinning）、Win32 已知系统目录查询与句柄最终路径核验。
+use crate::file_identity::strip_win_prefix_str;
 use std::{
     env,
     os::windows::ffi::OsStrExt,
@@ -22,14 +23,10 @@ use windows_sys::Win32::UI::Shell::{
     SHGetKnownFolderPath,
 };
 
-/// 剥离 Windows `\\?\` 扩展前缀，保留常规盘符路径供比对与 Python 2.7 使用。
+/// 剥离 Windows `\\?\` 或 `\??\` 前缀，保留常规盘符路径供 Win32 加载器与 Python 2.7 使用。
 pub(crate) fn strip_extended_prefix(path: &Path) -> PathBuf {
     let raw = path.to_string_lossy();
-    if let Some(stripped) = raw.strip_prefix(r"\\?\") {
-        PathBuf::from(stripped)
-    } else {
-        path.to_path_buf()
-    }
+    PathBuf::from(strip_win_prefix_str(&raw))
 }
 
 /// 持有禁止 `FILE_SHARE_DELETE` 的目录内核句柄，运行期间阻止目录及祖先链被重命名或替换为联接。

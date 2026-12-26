@@ -2,6 +2,7 @@
 mod batch;
 mod bridge;
 mod data_directory;
+mod file_identity;
 mod modules;
 mod pinned_dir;
 mod remote_memory;
