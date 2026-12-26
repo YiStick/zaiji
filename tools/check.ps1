@@ -27,6 +27,8 @@ Push-Location -LiteralPath $taskRoot
 try {
     & pnpm verify:repo
     if ($LASTEXITCODE -ne 0) { throw '仓库源码与 Git 边界检查失败' }
+    & (Join-Path $taskRoot 'tools/check-cargo-audit.ps1')
+    if ($LASTEXITCODE -ne 0) { throw 'Rust 依赖安全审计失败' }
     & pnpm check:multi-launch
     if ($LASTEXITCODE -ne 0) { throw '多开核心库验收失败，未继续检查客户端' }
     # 直接先构建读取器再原生调用脚本，避免 pnpm v12 透传字面 `--` 导致 PowerShell 参数解析歧义。

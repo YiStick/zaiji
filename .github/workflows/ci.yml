@@ -178,6 +178,14 @@ jobs:
           toolchain: stable
           components: rustfmt, clippy
 
+      - name: 安装预编译 cargo-audit 安全审计工具
+        uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
+        with:
+          tool: cargo-audit@0.23.0
+
+      - name: 全仓 Rust Cargo.lock 漏洞与撤回包审计
+        run: pwsh -NoProfile -File tools/check-cargo-audit.ps1 -RequireOnline
+
       - name: 缓存 Rust 构建依赖
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:

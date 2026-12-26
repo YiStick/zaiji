@@ -47,6 +47,8 @@
     "verify:treeshake": "pnpm --dir apps/desktop verify:treeshake",
     "verify:repo": "node apps/desktop/tools/verify-monorepo.ts",
     "verify:commit": "node tools/verify-commit-msg.ts",
+    "audit:npm": "pnpm audit",
+    "audit:cargo": "pwsh -NoProfile -File tools/check-cargo-audit.ps1",
     "package:test": "pwsh -NoProfile -File apps/desktop/tools/build-test-installer.ps1",
     "package:test:fast": "pwsh -NoProfile -File apps/desktop/tools/build-test-installer.ps1 -FastCompile",
     "package:release": "pwsh -NoProfile -File apps/desktop/tools/build-release-installer.ps1",
