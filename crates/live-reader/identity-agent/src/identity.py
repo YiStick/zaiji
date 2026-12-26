@@ -1,38 +1,79 @@
 # -*- coding: utf-8 -*-
-# 绑定专用只读探测：只输出角色身份与请求编号，不输出登录凭据和资产。
-import sys
+# 绑定专用只读探测：只输出角色身份与请求编号（逐串 UTF-8/GBK 解码 + 内存序列化原子写盘）。
 import json
 import os
+import sys
+import threading
+
+
+def _decode_identity_text(val):
+    if isinstance(val, bytes):
+        for enc in ('utf-8', 'gbk'):
+            try:
+                return val.decode(enc)
+            except Exception:
+                pass
+        return val.decode('utf-8', 'replace')
+    return val
+
+
+def _atomic_write_identity_json(path, payload):
+    raw = json.dumps(payload, ensure_ascii=True, allow_nan=False).encode('utf-8')
+    tid = threading.current_thread().ident or 0
+    tmp_path = '%s.%d.%d.tmp' % (path, os.getpid(), tid)
+    try:
+        with open(tmp_path, 'wb') as f:
+            f.write(raw)
+            f.flush()
+        if hasattr(os, 'replace'):
+            os.replace(tmp_path, path)
+        else:
+            if os.path.exists(path):
+                os.remove(path)
+            os.rename(tmp_path, path)
+    except Exception:
+        try:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+        except Exception:
+            pass
+        raise
 
 
 def _zaiji_run_identity():
-    """在局部作用域执行只读角色身份探测并安全写出 JSON，结束后清理句柄引用。"""
+    """在局部作用域执行只读角色身份探测并原子写出标准 JSON。"""
     try:
-        # 兼容游戏 Python 2 与测试 Python 3 的基础类型。
         text_types = (basestring,)
         integer_types = (int, long)
     except NameError:
         text_types = (str,)
         integer_types = (int,)
 
-    # 请求文件由本客户端在每次探测前写入，避免复用上次读取结果。
     identity_root = __reader_root__
     identity_pid = os.getpid()
     identity_result = {'pid': identity_pid, 'ready': False, 'request': None}
     try:
-        with open(identity_root + '/identity-request-%d.json' % identity_pid, 'r') as request_file:
-            identity_result['request'] = json.load(request_file)['request']
-        # 与完整读取器使用同一个已经实测的角色入口。
+        req_path = os.path.join(identity_root, 'identity-request-%d.json' % identity_pid)
+        with open(req_path, 'r') as request_file:
+            raw_req = json.load(request_file).get('request')
+            identity_result['request'] = (
+                _decode_identity_text(raw_req)
+                if isinstance(raw_req, text_types + (bytes,))
+                else None
+            )
         globals_module = sys.modules.get('Globals')
         identity_player = (
             getattr(globals_module, 'player1', None) if globals_module is not None else None
         )
         if type(identity_player).__name__ == 'ClientAvatar':
-            # 只有完整有效的角色身份才表示已登录到可读取的角色。
-            identity_name = getattr(identity_player, 'name', None)
+            raw_name = getattr(identity_player, 'name', None)
+            identity_name = (
+                _decode_identity_text(raw_name)
+                if isinstance(raw_name, text_types + (bytes,))
+                else None
+            )
             identity_server = getattr(identity_player, 'server_id', None)
             identity_short = getattr(identity_player, 'short_id', None)
-            # 合区前区服只用于展示，不替代合区后的稳定身份编号。
             identity_old_server = getattr(identity_player, 'old_server_id', None)
             if (
                 not isinstance(identity_old_server, integer_types)
@@ -53,31 +94,28 @@ def _zaiji_run_identity():
                 identity_result['ready'] = True
                 identity_result['role'] = {
                     'name': identity_name,
-                    'server_id': identity_server,
-                    'short_id': identity_short,
-                    'old_server_id': identity_old_server,
+                    'server_id': int(identity_server),
+                    'short_id': int(identity_short),
+                    'old_server_id': (
+                        int(identity_old_server) if identity_old_server is not None else None
+                    ),
                 }
     except Exception as identity_error:
         identity_result['error'] = repr(identity_error)
 
+    out_path = os.path.join(identity_root, 'identity-result-%d.json' % identity_pid)
     try:
-        try:
-            serialized = json.dumps(identity_result, ensure_ascii=True)
-        except UnicodeDecodeError:
-            serialized = json.dumps(identity_result, ensure_ascii=True, encoding='gbk')
+        _atomic_write_identity_json(out_path, identity_result)
     except Exception as enc_error:
-        serialized = json.dumps(
+        _atomic_write_identity_json(
+            out_path,
             {
                 'pid': identity_pid,
                 'ready': False,
                 'request': identity_result.get('request'),
                 'error': repr(enc_error),
             },
-            ensure_ascii=True,
         )
-    # 启动器等待脚本结束后再读取文件；独立锁文件防止同一进程并发探测。
-    with open(identity_root + '/identity-result-%d.json' % identity_pid, 'w') as result_file:
-        result_file.write(serialized)
 
 
 try:

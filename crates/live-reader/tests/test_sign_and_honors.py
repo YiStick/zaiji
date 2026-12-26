@@ -33,7 +33,7 @@ class SignProgressTests(unittest.TestCase):
         self.modules.start()
         self.addCleanup(self.modules.stop)
 
-    # self 为测试实例；校验累计签到正常值（含 0）与无效/布尔/负数/异常输入回退 None。
+    # self 为测试实例；校验纯只读读取 recordparam（绝不调 entity_get_param）及边缘回退 None。
     def test_total_sign_days_valid_and_invalid_inputs(self):
         for raw, expected in [
             ({'signtotal': 0}, 0),
@@ -46,10 +46,17 @@ class SignProgressTests(unittest.TestCase):
             ('not-a-dict', None),
             (None, None),
         ]:
-            player = types.SimpleNamespace(entity_get_param=Mock(return_value=raw))
+            forbidden = Mock(side_effect=AssertionError('sign_progress 严禁调用 entity_get_param'))
+            player = types.SimpleNamespace(
+                recordparam={'ONCE_DAY_SIGN': raw}, entity_get_param=forbidden
+            )
             self.assertEqual(self.total_sign_days(player), expected)
+            forbidden.assert_not_called()
 
-        broken = types.SimpleNamespace(entity_get_param=Mock(side_effect=RuntimeError('boom')))
+        broken = types.SimpleNamespace(
+            recordparam=None,
+            entity_get_param=Mock(side_effect=AssertionError('不应调用游戏方法')),
+        )
         self.assertIsNone(self.total_sign_days(broken))
 
     # self 为测试实例；校验鬼武达摩周期取模及起点非法、缺记录、倒挂、异常等回退边界。
@@ -66,15 +73,19 @@ class SignProgressTests(unittest.TestCase):
             ({'signtotal': None}, {'guiwu_damo_info_dict': {'begin_sign': 1500}}, None),
             ({'signtotal': 1600}, {}, None),
         ]
-        for sign_info, recordparam, expected in cases:
+        for sign_info, extra_record, expected in cases:
+            merged = dict(extra_record)
+            merged['ONCE_DAY_SIGN'] = sign_info
+            forbidden = Mock(side_effect=AssertionError('sign_progress 严禁调用 entity_get_param'))
             player = types.SimpleNamespace(
-                entity_get_param=Mock(return_value=sign_info),
-                recordparam=recordparam,
+                entity_get_param=forbidden,
+                recordparam=merged,
             )
             self.assertEqual(self.guiwu_sign_days(player), expected)
+            forbidden.assert_not_called()
 
         bad_record = types.SimpleNamespace(
-            entity_get_param=Mock(return_value={'signtotal': 1600}),
+            entity_get_param=Mock(side_effect=AssertionError('不应调用游戏方法')),
             recordparam=None,
         )
         self.assertIsNone(self.guiwu_sign_days(bad_record))

@@ -1,20 +1,27 @@
-// 校验进程编号、已打开句柄身份与受信任官方读取 DLL 完整性，防 PID 复用与任意 DLL 注入。
+// 校验进程编号、已打开句柄三元组身份与受信任哈希命名读取 DLL 完整性，防 PID 复用、OOM 与任意 DLL 注入。
 use crate::bridge::err;
+use crate::file_identity::paths_refer_to_same_target;
+use crate::pinned_dir::strip_extended_prefix;
 use std::{
     fs::{self, File, OpenOptions},
     io::Read,
-    os::windows::fs::{MetadataExt, OpenOptionsExt},
+    os::windows::{
+        ffi::OsStrExt,
+        fs::{MetadataExt, OpenOptionsExt},
+    },
     path::{Path, PathBuf},
 };
-use windows_sys::Win32::Foundation::{CloseHandle, FILETIME, HANDLE, INVALID_HANDLE_VALUE};
+use windows_sys::Win32::Foundation::{
+    CloseHandle, FILETIME, HANDLE, INVALID_HANDLE_VALUE, WAIT_TIMEOUT,
+};
 use windows_sys::Win32::System::Diagnostics::ToolHelp::{
     CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS,
 };
 use windows_sys::Win32::System::Threading::{
-    GetProcessTimes, IsWow64Process, QueryFullProcessImageNameW,
+    GetProcessTimes, IsWow64Process, QueryFullProcessImageNameW, WaitForSingleObject,
 };
 
-/// 目标进程三重核验期望身份（程序名必选，创建时间与完整路径由调用方传入时强制比对）。
+/// 目标进程三重核验期望身份（程序名、创建时间与完整可执行路径）。
 #[derive(Clone, Debug)]
 pub(crate) struct TargetExpectation<'a> {
     pub(crate) name: &'a str,
@@ -26,6 +33,8 @@ pub(crate) struct TargetExpectation<'a> {
 const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
 /// 仅允许其他进程只读共享（`FILE_SHARE_READ`），锁定校验通过的 DLL 防止 TOCTOU 替换。
 const FILE_SHARE_READ_ONLY: u32 = 1;
+/// 官方桥接代理 DLL 允许的最大字节长度（16 MiB），拦截超大文件 OOM。
+const MAX_AGENT_DLL_BYTES: u64 = 16 * 1024 * 1024;
 /// 唯一允许提权启动器加载的官方读取代理库基名白名单。
 const ALLOWED_AGENT_STEMS: &[&str] = &[
     "zaiji_live_agent_v1",
@@ -64,29 +73,22 @@ pub(crate) unsafe fn validate_pid(pid: u32, expected: &str) -> Result<(), String
     }
 }
 
-/// 在已打开的目标进程句柄上执行三重身份核验（存活/创建时间/完整路径）及架构位宽核验，消除 PID 复用与架构错配。
-// SAFETY: 调用方传入有效的已打开进程句柄 handle，所有输出缓冲区均在栈或 Vec 上按实际容量初始化且不夺取句柄所有权。
+/// 在已打开的带 `SYNCHRONIZE` 权限句柄上核验存活状态、创建时间、架构位宽与完整路径。
+// SAFETY: 调用方传入有效的已打开进程句柄 handle，所有输出缓冲区按实际容量初始化且不夺取句柄所有权。
 pub(crate) unsafe fn validate_open_handle(
     handle: HANDLE,
     target: &TargetExpectation<'_>,
 ) -> Result<(), String> {
-    let (mut created, mut exited, mut kernel, mut user) = (
-        FILETIME::default(),
-        FILETIME::default(),
-        FILETIME::default(),
-        FILETIME::default(),
-    );
+    if WaitForSingleObject(handle, 0) != WAIT_TIMEOUT {
+        return Err("目标进程已退出，已停止注入".into());
+    }
+    let [mut created, mut exited, mut kernel, mut user] = [FILETIME::default(); 4];
     if GetProcessTimes(handle, &mut created, &mut exited, &mut kernel, &mut user) == 0 {
         return Err(err("核验目标进程创建时间"));
     }
-    if exited.dwHighDateTime != 0 || exited.dwLowDateTime != 0 {
-        return Err("目标进程已退出，已停止注入".into());
-    }
     let created_u64 = ((created.dwHighDateTime as u64) << 32) | (created.dwLowDateTime as u64);
-    if let Some(expected_created) = target.created {
-        if created_u64 != expected_created {
-            return Err("目标进程创建时间与期望不一致（疑似 PID 复用），已停止注入".into());
-        }
+    if target.created.is_some_and(|exp| exp != created_u64) {
+        return Err("目标进程创建时间与期望不一致（疑似 PID 复用），已停止注入".into());
     }
     let mut is_wow64: i32 = 0;
     if IsWow64Process(handle, &mut is_wow64) == 0 {
@@ -102,23 +104,8 @@ pub(crate) unsafe fn validate_open_handle(
     }
     let full = String::from_utf16_lossy(&image[..len as usize]);
     if let Some(expected_image) = target.image {
-        let actual_norm = full.trim_start_matches(r"\\?\").replace('/', "\\");
-        let expect_norm = expected_image
-            .trim_start_matches(r"\\?\")
-            .replace('/', "\\");
-        if !actual_norm.eq_ignore_ascii_case(&expect_norm) {
-            let is_plain_file = |p: &Path| {
-                fs::symlink_metadata(p).is_ok_and(|m| {
-                    m.is_file() && (m.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) == 0
-                })
-            };
-            let (pa, pb) = (Path::new(&full), Path::new(expected_image));
-            let same_canonical = is_plain_file(pa)
-                && is_plain_file(pb)
-                && matches!((fs::canonicalize(pa), fs::canonicalize(pb)), (Ok(a), Ok(b)) if a == b);
-            if !same_canonical {
-                return Err("目标进程完整路径与期望不一致，已停止注入".into());
-            }
+        if !paths_refer_to_same_target(&full, Path::new(expected_image)) {
+            return Err("目标进程完整路径与期望不一致，已停止注入".into());
         }
     }
     let matched = Path::new(&full)
@@ -132,27 +119,31 @@ pub(crate) unsafe fn validate_open_handle(
     }
 }
 
-/// 解析合法官方读取库基名，支持原名 `<stem>.dll` 或哈希运行副本 `<stem>-<64位小写十六进制>.dll`。
-fn match_allowed_stem(file_name: &str) -> Option<&'static str> {
-    let stem = file_name.strip_suffix(".dll")?;
+/// 解析官方读取库基名（大小写不敏感匹配 `.dll` 后缀；生产构建强制要求 `-<64位hex>` 哈希后缀防旧版同名冲突）。
+pub(crate) fn match_allowed_stem(file_name: &str) -> Option<&'static str> {
+    if file_name.len() <= 4 || !file_name[file_name.len() - 4..].eq_ignore_ascii_case(".dll") {
+        return None;
+    }
+    let stem = &file_name[..file_name.len() - 4];
     for &allowed in ALLOWED_AGENT_STEMS {
+        #[cfg(any(test, feature = "mock-test"))]
         if stem.eq_ignore_ascii_case(allowed) {
             return Some(allowed);
         }
-        if let Some(rest) = stem.strip_prefix(allowed).and_then(|s| s.strip_prefix('-')) {
-            if rest.len() == 64
-                && rest
-                    .bytes()
-                    .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
-            {
-                return Some(allowed);
-            }
+        if stem.len() == allowed.len() + 1 + 64
+            && stem[..allowed.len()].eq_ignore_ascii_case(allowed)
+            && stem.as_bytes()[allowed.len()] == b'-'
+            && stem[allowed.len() + 1..]
+                .bytes()
+                .all(|b| b.is_ascii_hexdigit())
+        {
+            return Some(allowed);
         }
     }
     None
 }
 
-/// 校验待注入 DLL 非重解析点、命中官方白名单，且与启动器同目录官方 DLL 逐字节一致；返回只读锁句柄防 TOCTOU。
+/// 校验待注入 DLL 非重解析点、命中白名单、体积 <= 16 MiB 且与同级官方 DLL 逐字节一致，返回只读锁句柄。
 pub(crate) fn verify_trusted_dll(dll: &Path) -> Result<(PathBuf, File), String> {
     let meta = fs::symlink_metadata(dll).map_err(|e| format!("桥接 DLL 路径无效: {e}"))?;
     if !meta.is_file() || (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
@@ -163,7 +154,7 @@ pub(crate) fn verify_trusted_dll(dll: &Path) -> Result<(PathBuf, File), String> 
         .file_name()
         .and_then(|n| n.to_str())
         .ok_or("桥接 DLL 文件名无效")?;
-    let stem = match_allowed_stem(name).ok_or("桥接 DLL 不在官方白名单内，已拒绝加载")?;
+    let stem = match_allowed_stem(name).ok_or("桥接 DLL 不在官方哈希运行白名单内，已拒绝加载")?;
     let launcher_exe = std::env::current_exe().map_err(|e| format!("无法定位启动器路径: {e}"))?;
     let official_path = launcher_exe
         .parent()
@@ -176,19 +167,38 @@ pub(crate) fn verify_trusted_dll(dll: &Path) -> Result<(PathBuf, File), String> 
     {
         return Err("同级官方读取组件不是实体文件".into());
     }
-    let mut locked = OpenOptions::new()
+    let locked = OpenOptions::new()
         .read(true)
         .share_mode(FILE_SHARE_READ_ONLY)
         .open(&canonical)
         .map_err(|e| format!("无法锁定待加载桥接 DLL: {e}"))?;
-    let mut target_bytes = Vec::new();
-    locked
+    let locked_meta = locked
+        .metadata()
+        .map_err(|e| format!("读取待加载桥接 DLL 元信息失败: {e}"))?;
+    let official_len = official_meta.len();
+    if official_len == 0 || official_len > MAX_AGENT_DLL_BYTES || locked_meta.len() != official_len
+    {
+        return Err("桥接 DLL 长度异常或与同级官方组件不一致，已拒绝加载".into());
+    }
+    let mut target_bytes = Vec::with_capacity(official_len as usize);
+    (&locked)
+        .take(MAX_AGENT_DLL_BYTES + 1)
         .read_to_end(&mut target_bytes)
         .map_err(|e| format!("读取待加载桥接 DLL 失败: {e}"))?;
     let official_bytes =
         fs::read(&official_path).map_err(|e| format!("读取同级官方读取组件失败: {e}"))?;
-    if official_bytes.is_empty() || target_bytes != official_bytes {
+    if target_bytes != official_bytes {
         return Err("桥接 DLL 与同级官方组件校验不一致，已拒绝加载".into());
     }
-    Ok((canonical, locked))
+    let clean = strip_extended_prefix(&canonical);
+    let loader_path = if clean.as_os_str().encode_wide().count() < 248 {
+        clean
+    } else {
+        canonical
+    };
+    Ok((loader_path, locked))
 }
+
+#[cfg(test)]
+#[path = "validate_tests.rs"]
+mod tests;

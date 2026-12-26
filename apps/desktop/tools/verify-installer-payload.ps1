@@ -1,9 +1,10 @@
 ﻿#requires -Version 7.0
-# 解压实际 NSIS 安装包并核对组件字节，随后验证安装布局中的读取桥接；不执行系统安装。
+# 解压实际 NSIS 安装包并核对组件字节，随后验证正式启动器已剥离 --test 后门并核验提取 DLL 模拟桥接。
 param(
     [Parameter(Mandatory=$true)][string]$SevenZip,
     [string]$InstallerPath = ''
 )
+Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $taskUtf8 = [System.Text.UTF8Encoding]::new($false)
 $taskPrevPipelineEncoding = $OutputEncoding
@@ -49,20 +50,21 @@ try {
     )
     $taskExpected = @($taskManifest.components | ForEach-Object name | Sort-Object)
     if (Compare-Object $taskActual $taskExpected) { throw '实际安装包存在额外或缺失组件' }
-    # 核对内置默认桌崽核心模型文件随包解压到位。
     if (-not (Test-Path -LiteralPath (Join-Path $taskDirectory 'pet-models/shiranui/shiranui.glb') -PathType Leaf)) { throw '安装包缺少内置默认桌崽模型 shiranui.glb' }
-    & (Join-Path $taskReader 'tests/test_bridge_smoke.ps1') -ComponentDirectory (Join-Path $taskDirectory 'readers')
+    & cargo build --locked --config (Join-Path $taskReader '.cargo/config.toml') --manifest-path (Join-Path $taskReader 'Cargo.toml') -p zaiji-live-mock -p zaiji-live-launcher --features zaiji-live-launcher/mock-test
+    if ($LASTEXITCODE -ne 0) { throw '测试模拟宿主与测试启动器构建失败' }
+    & (Join-Path $taskReader 'tests/test_bridge_smoke.ps1') -ComponentDirectory (Join-Path $taskDirectory 'readers') -TestLauncherPath (Join-Path $taskReader 'target/debug/zaiji-live-launcher.exe')
     if ($LASTEXITCODE -ne 0) { throw "安装包提取读取组件模拟桥接验证失败（exit=$LASTEXITCODE）" }
-    # 记录实际压缩流、解压字节与模拟桥接，不把该步骤写成完整安装验收。
-    $taskManifest.verified = @($taskManifest.verified + @('nsis-compression-stream','extracted-component-sha256','extracted-reader-mock-bridge') | Select-Object -Unique)
+    $taskManifest.verified = @($taskManifest.verified + @('nsis-compression-stream','extracted-component-sha256','extracted-reader-mock-bridge','production-launcher-rejects-test-flag') | Select-Object -Unique)
     $taskManifest | Add-Member -NotePropertyName payloadVerified -NotePropertyValue $true -Force
     $taskManifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $taskManifestPath -Encoding utf8
-    Write-Output "实际安装包验证通过：压缩流、全部 $($taskManifest.components.Count) 个应用组件与内置桌崽资源的 SHA-256、读取组件中文目录模拟桥接均正常。"
+    Write-Output "实际安装包验证通过：压缩流、全部 $($taskManifest.components.Count) 个应用组件与内置桌崽资源的 SHA-256、正式启动器拒绝 --test 参数及中文目录模拟桥接均正常。"
 } finally {
-    # 清理前确认直接父目录及本次唯一前缀，禁止递归删除其他位置。
+    # 清理前确认直接父目录、唯一前缀且非重解析点，禁止递归删除其他位置。
     $taskResolved = (Resolve-Path -LiteralPath $taskDirectory).Path
+    $taskItem = Get-Item -LiteralPath $taskResolved -Force
     $taskParent = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
-    if ([IO.Path]::GetDirectoryName($taskResolved) -ne $taskParent -or [IO.Path]::GetFileName($taskResolved) -notlike 'zaiji-payload-*') { throw '临时目录范围不符' }
+    if (($taskItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or [IO.Path]::GetDirectoryName($taskResolved) -ne $taskParent -or [IO.Path]::GetFileName($taskResolved) -notlike 'zaiji-payload-*') { throw '临时目录范围不符' }
     Remove-Item -LiteralPath $taskResolved -Recurse -Force
     $OutputEncoding = $taskPrevPipelineEncoding
     if ($null -ne $taskPrevConsoleEncoding) {

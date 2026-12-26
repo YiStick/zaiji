@@ -1,5 +1,4 @@
 // 单次管理员授权的批量账号读取、已绑定档案刷新与进度转发。
-use crate::list_game_clients;
 use crate::live_reader::{acquire_read_pids, read_result_with_avatar_dir};
 use crate::multi::read_sync_bridge::ReadBindings;
 use crate::reader_paths::ReaderPaths;
@@ -46,22 +45,21 @@ fn run_batch(
         return Err("读取任务标识无效".into());
     }
     let _pid_guard = acquire_read_pids(&pids)?;
-    // available 是当前真实游戏进程集合，防止使用过期或非游戏进程编号。
-    let available = list_game_clients()?;
-    if pids
+    let targets_manifest = pids
         .iter()
-        .any(|pid| !available.iter().any(|item| item.pid == *pid))
-    {
-        return Err("部分游戏进程已退出，请重新检测".into());
-    }
+        .map(|&pid| {
+            let v = crate::reader_paths::verify_onmyoji_process(pid)?;
+            Ok(serde_json::json!({"pid": v.pid, "created": v.created, "image": v.image}))
+        })
+        .collect::<Result<Vec<_>, String>>()?;
     // root、avatars_dir、launcher、agent 与单次读取共用结果目录、头像缓存目录和读取组件。
-    let ReaderPaths {
-        root,
-        avatars_dir,
-        launcher,
-        live_agent: agent,
-        ..
-    } = ReaderPaths::current()?;
+    let paths = ReaderPaths::current()?;
+    let (root, avatars_dir, launcher, agent) = (
+        paths.root,
+        paths.avatars_dir,
+        paths.launcher,
+        paths.live_agent,
+    );
     if !launcher.is_file() || !agent.is_file() {
         return Err("批量读取组件不存在，请先编译".into());
     }
@@ -93,20 +91,22 @@ fn run_batch(
             )
         })
         .collect();
-    // wide 将系统字符串编码为 Windows 宽字符；参数只包含固定路径与数字编号。
+    let targets_file = directory.join("targets.json");
+    let targets_bytes = serde_json::to_vec(&targets_manifest)
+        .map_err(|error| format!("序列化批量读取目标失败：{error}"))?;
+    if let Err(error) = std::fs::write(&targets_file, targets_bytes) {
+        let _ = safe_remove_tree(&directory, &temp_root);
+        return Err(format!("无法写入批量读取目标清单：{error}"));
+    }
     let wide =
         |value: &std::ffi::OsStr| -> Vec<u16> { value.encode_wide().chain(Some(0)).collect() };
     let exe = wide(launcher.as_os_str());
     let verb = wide(std::ffi::OsStr::new("runas"));
-    let ids = pids
-        .iter()
-        .map(u32::to_string)
-        .collect::<Vec<_>>()
-        .join(" ");
     let params = wide(std::ffi::OsStr::new(&format!(
-        "--batch \"{}\" \"{}\" {ids} --data-dir \"{}\"",
+        "--batch \"{}\" \"{}\" --targets-file \"{}\" --data-dir \"{}\"",
         agent.display(),
         directory.display(),
+        targets_file.display(),
         root.display()
     )));
     // info 承载 Windows 授权启动参数及进程句柄。

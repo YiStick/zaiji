@@ -1,10 +1,13 @@
 # 验证完整读取脚本原样带出御魂真实状态，旧对象缺失字段保持未知。
+import json
+import os
 import pathlib
 import re
 import sys
+import tempfile
 import types
 import unittest
-from unittest.mock import mock_open, patch
+from unittest.mock import patch
 
 # SOURCE 指向正式 Rust 嵌入脚本，避免测试另写简化读取流程。
 SOURCE = pathlib.Path(__file__).resolve().parents[1] / 'agent' / 'src'
@@ -43,19 +46,21 @@ class SoulStatesTests(unittest.TestCase):
             (SOURCE / 'lib.rs').read_text(encoding='utf-8'),
         )
         script = '\n'.join((SOURCE / name).read_text(encoding='utf-8') for name in filenames)
-        namespace = {'__reader_root__': 'C:/匿名 测试'}
-        with patch.dict(
-            sys.modules,
-            {
-                'Globals': types.SimpleNamespace(player1=ClientAvatar()),
-                'com.param_def': types.SimpleNamespace(
-                    ParamNameDef=types.SimpleNamespace(CLIENT_CONFIG_SET='ccs')
-                ),
-            },
-        ):
-            with patch('builtins.open', mock_open()):
+        with tempfile.TemporaryDirectory(prefix='匿名 测试-') as tmp_dir:
+            namespace = {'__reader_root__': tmp_dir}
+            with patch.dict(
+                sys.modules,
+                {
+                    'Globals': types.SimpleNamespace(player1=ClientAvatar()),
+                    'com.param_def': types.SimpleNamespace(
+                        ParamNameDef=types.SimpleNamespace(CLIENT_CONFIG_SET='ccs')
+                    ),
+                },
+            ):
                 exec(compile(script, '<actual-agent>', 'exec'), namespace)
-        rows = namespace['result']['souls']
+            out_path = pathlib.Path(tmp_dir) / ('result-%d.json' % os.getpid())
+            saved = json.loads(out_path.read_text(encoding='utf-8'))
+        rows = saved['souls']
         self.assertEqual(len(rows), 2)
         for key, value in {'lock': True, 'inHero': False, 'love': True, 'garbage': False}.items():
             self.assertIs(rows[0][key], value)
@@ -65,7 +70,7 @@ class SoulStatesTests(unittest.TestCase):
         self.assertIs(rows[0]['inPlan'], True)
         self.assertIs(rows[1]['inPlan'], False)
         self.assertEqual(
-            namespace['result']['soul_plans'],
+            saved['soul_plans'],
             [{'index': 1, 'name': None, 'uids': ['one'], 'bindings': None}],
         )
 

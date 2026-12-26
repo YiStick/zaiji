@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
-# 读取已核实的队伍预设字段及其模型结构，不调用方法，不修改游戏对象。
-# __reader_root__ 由现有 Rust 入口传入；输出只包含预设，不导出完整玩家对象。
+# 读取已核实的队伍预设字段及其模型结构，过滤非有限浮点并避免 Py2 unicode 键转换崩溃。
 
 
 def _zaiji_read_team_presets():
@@ -10,66 +9,82 @@ def _zaiji_read_team_presets():
     import sys
     import traceback
 
-    # string_types、number_types 兼容实际宿主的 Python 基础标量。
     try:
         string_types = (basestring,)
+        int_types = (int, long)
         number_types = (int, long, float)
     except NameError:
         string_types = (str,)
+        int_types = (int,)
         number_types = (int, float)
-    # budget 限制总节点数，避免意外递归至大型对象图。
     budget = [10000]
 
+    def _safe_text(val):
+        if isinstance(val, bytes):
+            for enc in ('utf-8', 'gbk'):
+                try:
+                    return val.decode(enc)
+                except Exception:
+                    pass
+            return val.decode('utf-8', 'replace')
+        if isinstance(val, string_types):
+            return val
+        return str(val)
+
     def snapshot(value, depth=0):
-        """value 为预设字段，depth 为递归层级；返回有界基础值，未知对象仅记录类型。"""
         budget[0] -= 1
         if budget[0] < 0 or depth > 10:
             return {'__truncated__': True}
-        if value is None or isinstance(value, (bool,) + number_types):
+        if value is None or isinstance(value, bool):
             return value
-        if isinstance(value, string_types):
-            return value[:500]
+        if isinstance(value, int_types):
+            return value
+        if isinstance(value, float):
+            return (
+                value
+                if (value == value and value != float('inf') and value != float('-inf'))
+                else None
+            )
+        if isinstance(value, string_types + (bytes,)):
+            return _safe_text(value)[:500]
         if isinstance(value, (list, tuple)):
-            # rows 保留预设成员和装备的原始顺序，不重排或去重。
-            rows = [snapshot(item, depth + 1) for item in value[:100]]
-            if len(value) > 100:
-                rows.append({'__remaining__': len(value) - 100})
+            seq = list(value)
+            rows = [snapshot(item, depth + 1) for item in seq[:100]]
+            if len(seq) > 100:
+                rows.append({'__remaining__': len(seq) - 100})
             return rows
         if isinstance(value, dict):
-            # pairs 为读取时的浅快照；键不调用任意对象的自定义字符串方法。
             pairs = list(value.items())
             rows = {}
             for key, item in pairs[:100]:
-                if isinstance(key, string_types + number_types):
-                    rows[str(key)] = snapshot(item, depth + 1)
+                if isinstance(key, string_types + (bytes,) + number_types) and not isinstance(
+                    key, bool
+                ):
+                    rows[_safe_text(key)] = snapshot(item, depth + 1)
             if len(pairs) > 100:
                 rows['__remaining__'] = len(pairs) - 100
             return rows
-        # model_type 仅允许继续展开队伍预设模型，其他对象不会导出内容。
         model_type = type(value)
-        if model_type.__module__ == 'com.TeamPrefabData':
+        if getattr(model_type, '__module__', '') == 'com.TeamPrefabData':
             return {
                 '__type__': model_type.__name__,
                 'fields': snapshot(getattr(value, '__dict__', {}), depth + 1),
             }
         return {'__type__': model_type.__name__}
 
-    # result 绑定实际进程；errors 保留单个字段异常，缺失不当作空预设。
     result = {'pid': os.getpid(), 'ok': False, 'errors': {}}
     try:
-        # player 仅定位当前角色，正式读取器也使用相同入口和类型核对。
-        player = getattr(sys.modules.get('Globals'), 'player1', None)
+        g_mod = sys.modules.get('Globals')
+        player = getattr(g_mod, 'player1', None) if g_mod is not None else None
         if type(player).__name__ != 'ClientAvatar':
             raise ValueError('Globals.player1 is not a ClientAvatar')
         for field_name in ('heroTeamPrefabGroup', 'heroTeamPrefabs'):
             try:
-                # raw 只来自历史诊断已确认的两个队伍预设字段。
                 raw = getattr(player, field_name)
                 result[field_name] = snapshot(raw)
             except Exception as error:
                 result[field_name] = None
-                result['errors'][field_name] = str(error)
-        # candidates 只记录与队伍预设有关的非方法字段，定位新版容器而非导出玩家对象。
+                result['errors'][field_name] = repr(error)
         candidates = {}
         for field_name in dir(player):
             if not any(word in field_name.lower() for word in ('prefab', 'solution', 'lineup')):
@@ -79,9 +94,8 @@ def _zaiji_read_team_presets():
                 if not callable(raw):
                     candidates[field_name] = snapshot(raw)
             except Exception as error:
-                candidates[field_name] = {'error': str(error)}
+                candidates[field_name] = {'error': repr(error)}
         result['candidate_fields'] = candidates
-        # getters 只解析函数代码引用，绝不调用名称中带 get 的游戏方法。
         getters = {}
         for method_name in (
             'getHeroNewPrefabTeamInfo',
@@ -89,53 +103,55 @@ def _zaiji_read_team_presets():
             'getHeroPrefabTeamInfo',
         ):
             method = getattr(player, method_name, None)
-            code = getattr(method, '__code__', None)
+            fn_obj = getattr(method, '__func__', getattr(method, 'im_func', method))
+            code = getattr(fn_obj, '__code__', getattr(fn_obj, 'func_code', None))
             getters[method_name] = {
-                'names': list(getattr(code, 'co_names', ())),
+                'names': [_safe_text(n) for n in list(getattr(code, 'co_names', ()))],
                 'constants': snapshot(getattr(code, 'co_consts', ())),
             }
         result['getters'] = getters
         result['loaded_prefab_modules'] = [
-            name for name in list(sys.modules.keys()) if 'prefab' in name.lower()
+            _safe_text(name)
+            for name in list(sys.modules.keys())
+            if isinstance(name, string_types + (bytes,)) and 'prefab' in _safe_text(name).lower()
         ]
-        # recordparam 只读取键名含 prefab 的局部记录，不输出其他玩家记录。
         records = getattr(player, 'recordparam', {})
         if isinstance(records, dict):
             result['prefab_records'] = {
-                key: snapshot(value)
+                _safe_text(key): snapshot(value)
                 for key, value in list(records.items())
-                if isinstance(key, string_types) and 'prefab' in key.lower()
+                if isinstance(key, string_types + (bytes,)) and 'prefab' in _safe_text(key).lower()
             }
-        # model_module 仅查看已加载模型的函数引用，不导入新模块或执行游戏方法。
         model_module = sys.modules.get('com.TeamPrefabData')
         result['models'] = {}
-        for name, model in list(getattr(model_module, '__dict__', {}).items()):
-            if not isinstance(model, type) or model.__module__ != 'com.TeamPrefabData':
-                continue
-            # methods 记录模型方法引用的真实字段，辅助解释队伍与装备的对应关系。
-            methods = {}
-            for method_name, method in list(model.__dict__.items()):
-                code = getattr(method, '__code__', None)
-                if code is None:
+        if model_module is not None and hasattr(model_module, '__dict__'):
+            for name, model in list(model_module.__dict__.items()):
+                if (
+                    type(model).__name__ not in ('type', 'classobj')
+                    or getattr(model, '__module__', '') != 'com.TeamPrefabData'
+                ):
                     continue
-                methods[method_name] = {
-                    'names': list(code.co_names),
-                    'constants': [
-                        item[:200] if isinstance(item, string_types) else item
-                        for item in code.co_consts
-                        if item is None or isinstance(item, string_types + number_types)
-                    ][:60],
-                }
-            result['models'][name] = methods
+                methods = {}
+                for method_name, method in list(getattr(model, '__dict__', {}).items()):
+                    fn_obj = getattr(method, '__func__', getattr(method, 'im_func', method))
+                    code = getattr(fn_obj, '__code__', getattr(fn_obj, 'func_code', None))
+                    if code is None:
+                        continue
+                    methods[_safe_text(method_name)] = {
+                        'names': [_safe_text(n) for n in list(code.co_names)],
+                        'constants': snapshot(list(code.co_consts)[:60]),
+                    }
+                result['models'][_safe_text(name)] = methods
         result['ok'] = not result['errors']
     except Exception:
         result['error'] = traceback.format_exc()
 
-    # path、temporary 为独立研究输出和中间文件，不覆盖正式读取结果。
     path = os.path.join(__reader_root__, 'team-presets-%d.json' % os.getpid())
     temporary = path + '.tmp'
-    with open(temporary, 'w') as output:
-        json.dump(result, output, ensure_ascii=True)
+    raw_bytes = json.dumps(result, ensure_ascii=True, allow_nan=False).encode('utf-8')
+    with open(temporary, 'wb') as output:
+        output.write(raw_bytes)
+        output.flush()
     if hasattr(os, 'replace'):
         os.replace(temporary, path)
     else:

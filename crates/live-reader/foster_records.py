@@ -1,22 +1,40 @@
-# 只读读取纸人手札中的「我的寄养记录」与「好友寄养记录」，绝不调用游戏方法或发包。
-# 数据来源：player.papaerman_shrine_data['4'/'5']['work']['recent_info']、com.FriendData、com.data.cdata.JJCard。
+# 只读读取纸人手札中的「我的寄养记录」与「好友寄养记录」，支持 UTF-8/GBK 混合编码昵称解码。
 
 
 def _zaiji_foster_text(value):
-    """value 为游戏内字符串或字节串；返回去空白后的文本，无效时返回 None。"""
+    """value 为游戏内字符串或字节串；逐串按 UTF-8 -> GBK -> replace 解码并去空白。"""
     try:
         text_types = (basestring,)
     except NameError:
         text_types = (str,)
     if isinstance(value, bytes):
-        try:
-            value = value.decode('utf-8', 'replace')
-        except Exception:
-            return None
+        decoded = None
+        for enc in ('utf-8', 'gbk'):
+            try:
+                decoded = value.decode(enc)
+                break
+            except Exception:
+                pass
+        if decoded is None:
+            decoded = value.decode('utf-8', 'replace')
+        value = decoded
     if not isinstance(value, text_types):
         return None
     text = value.strip()
     return text if text else None
+
+
+def _zaiji_foster_uid_text(uid_val):
+    """安全将好友 UID 转换为文本键，避免 Py2 对 unicode 调用 str() 报错。"""
+    if isinstance(uid_val, bytes):
+        return _zaiji_foster_text(uid_val)
+    try:
+        text_types = (basestring,)
+    except NameError:
+        text_types = (str,)
+    if isinstance(uid_val, text_types):
+        return uid_val
+    return str(uid_val)
 
 
 def _zaiji_foster_int(value, minimum=0):
@@ -49,12 +67,12 @@ def _zaiji_foster_friend_index():
         items = getattr(module, attr, None)
         if not isinstance(items, (list, tuple)):
             continue
-        for friend in items:
+        for friend in list(items):
             uid = getattr(friend, 'uid', getattr(friend, 'id', None))
             if uid is None:
                 continue
-            key = str(uid)
-            if key in index:
+            key = _zaiji_foster_uid_text(uid)
+            if not key or key in index:
                 continue
             index[key] = {
                 'name': _zaiji_foster_text(getattr(friend, 'name', None)),
@@ -64,9 +82,9 @@ def _zaiji_foster_friend_index():
             }
     near = getattr(module, 'nearPlayerDataDict', None)
     if isinstance(near, dict):
-        for uid, friend in near.items():
-            key = str(uid)
-            if key in index:
+        for uid, friend in list(near.items()):
+            key = _zaiji_foster_uid_text(uid)
+            if not key or key in index:
                 continue
             index[key] = {
                 'name': _zaiji_foster_text(getattr(friend, 'name', None)),
@@ -82,7 +100,7 @@ def _zaiji_foster_reward_amounts(raw_rewards):
     if not isinstance(raw_rewards, (list, tuple)):
         return None, None, None
     totals = {}
-    for pair in raw_rewards:
+    for pair in list(raw_rewards):
         if not isinstance(pair, (list, tuple)) or len(pair) != 2:
             continue
         rid = _zaiji_foster_int(pair[0], 1)
@@ -112,14 +130,16 @@ def _zaiji_parse_foster_list(shrine, key, uid_field, friend_index, card_table, i
     if not isinstance(raw_list, (list, tuple)):
         raise TypeError('recent_info is not a sequence')
     rows = []
-    for row in raw_list:
+    for row in list(raw_list):
         if not isinstance(row, dict):
             continue
         uid_val = row.get(uid_field)
         ts = _zaiji_foster_int(row.get('t'), 1)
         if uid_val is None or ts is None:
             continue
-        uid = str(uid_val)
+        uid = _zaiji_foster_uid_text(uid_val)
+        if not uid:
+            continue
         friend = friend_index.get(uid)
         card_id = _zaiji_foster_int(row.get('card_item'), 1)
         card_cfg = (

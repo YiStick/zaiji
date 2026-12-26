@@ -1,35 +1,94 @@
-// 只枚举本测试进程中的系统模块，验证重定位，不连接真实游戏。
-use super::{find_module, loader_address};
-use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress};
+// 只枚举本测试进程中的系统模块并验证跨 Windows 版本/ACP 代码页路径前缀（\??\、\\?\、8.3）与物理同文件核验。
+use super::{
+    classify_module_match, find_agent_module_by_path, find_system_module_by_name, loader_address,
+};
+use std::{fs, os::windows::ffi::OsStrExt, path::PathBuf};
+use windows_sys::Win32::Storage::FileSystem::GetShortPathNameW;
+use windows_sys::Win32::System::LibraryLoader::{
+    GetModuleFileNameW, GetModuleHandleW, GetProcAddress,
+};
+use windows_sys::Win32::System::Threading::GetCurrentProcess;
 
-// 系统模块按大小写无关名称匹配，不存在的模块必须返回空值。
 #[test]
-fn finds_system_module_and_preserves_missing_state() {
-    // pid 为测试进程本身，kernel 为 Windows 已加载的系统模块。
-    let pid = std::process::id();
+fn finds_system_module_and_verifies_full_path_matching() {
+    let current = unsafe { GetCurrentProcess() };
     let kernel =
         unsafe { GetModuleHandleW("kernel32.dll\0".encode_utf16().collect::<Vec<_>>().as_ptr()) };
     assert!(!kernel.is_null());
     assert_eq!(
-        unsafe { find_module(pid, "KERNEL32.DLL") }.unwrap(),
+        unsafe { find_system_module_by_name(current, "KERNEL32.DLL") }.unwrap(),
         Some(kernel as usize)
     );
     assert_eq!(
-        unsafe { find_module(pid, "zaiji-not-loaded-module.dll") }.unwrap(),
+        unsafe { find_system_module_by_name(current, "zaiji-not-loaded-module.dll") }.unwrap(),
         None
     );
+
+    let mut buf = [0u16; 1024];
+    let len = unsafe { GetModuleFileNameW(kernel, buf.as_mut_ptr(), buf.len() as u32) } as usize;
+    let real_kernel_path = PathBuf::from(String::from_utf16_lossy(&buf[..len]));
+    assert_eq!(
+        unsafe { find_agent_module_by_path(current, &real_kernel_path) }.unwrap(),
+        Some(kernel as usize)
+    );
+    // 同名不同路径的模块必须立即报错拦截，防止旧基址配新偏移炸毁目标进程。
+    let fake_same_name = PathBuf::from(r"C:\NonExistentDir\kernel32.dll");
+    let conflict = unsafe { find_agent_module_by_path(current, &fake_same_name) }.unwrap_err();
+    assert!(conflict.contains("不同路径"));
 }
 
-// 当前进程上的重定位结果应与系统直接查询一致，包括可能的导出转发。
+#[test]
+fn matches_nt_object_prefix_extended_prefix_short_path_and_rejects_distinct_copy() {
+    let base = std::env::temp_dir().join(format!("zaiji-mod-id-{}", std::process::id()));
+    let dir_a = base.join("运行 组件 Ա 甲");
+    let dir_b = base.join("旧版 组件 Ա 乙");
+    fs::create_dir_all(&dir_a).unwrap();
+    fs::create_dir_all(&dir_b).unwrap();
+    let dll_name = "zaiji_live_agent_v1.dll";
+    let file_a = dir_a.join(dll_name);
+    let file_b = dir_b.join(dll_name);
+    fs::write(&file_a, b"same-content").unwrap();
+    fs::write(&file_b, b"different-copy").unwrap();
+
+    let canonical_a = fs::canonicalize(&file_a).unwrap();
+    let plain_a = canonical_a
+        .to_string_lossy()
+        .trim_start_matches(r"\\?\")
+        .to_string();
+    let nt_prefixed = format!(r"\??\{plain_a}");
+    assert!(classify_module_match(dll_name, &nt_prefixed, &canonical_a).unwrap());
+    assert!(classify_module_match(dll_name, &plain_a, &canonical_a).unwrap());
+
+    let wide_a: Vec<u16> = PathBuf::from(&plain_a)
+        .as_os_str()
+        .encode_wide()
+        .chain(Some(0))
+        .collect();
+    let mut short_buf = [0u16; 1024];
+    let short_len = unsafe {
+        GetShortPathNameW(
+            wide_a.as_ptr(),
+            short_buf.as_mut_ptr(),
+            short_buf.len() as u32,
+        )
+    } as usize;
+    if short_len > 0 && short_len < short_buf.len() {
+        let short_path = String::from_utf16_lossy(&short_buf[..short_len]);
+        assert!(classify_module_match(dll_name, &short_path, &canonical_a).unwrap());
+    }
+
+    let err = classify_module_match(dll_name, &file_b.to_string_lossy(), &canonical_a).unwrap_err();
+    assert!(err.contains("不同路径"));
+
+    let _ = fs::remove_dir_all(&base);
+}
+
 #[test]
 fn resolves_loader_in_its_actual_owner_module() {
-    // kernel 是系统模块，loader 是 GetProcAddress 处理导出转发后的真实函数地址。
+    let current = unsafe { GetCurrentProcess() };
     let kernel =
         unsafe { GetModuleHandleW("kernel32.dll\0".encode_utf16().collect::<Vec<_>>().as_ptr()) };
     let loader =
         unsafe { GetProcAddress(kernel, c"LoadLibraryW".as_ptr().cast()) }.unwrap() as usize;
-    assert_eq!(
-        unsafe { loader_address(std::process::id()) }.unwrap(),
-        loader
-    );
+    assert_eq!(unsafe { loader_address(current) }.unwrap(), loader);
 }

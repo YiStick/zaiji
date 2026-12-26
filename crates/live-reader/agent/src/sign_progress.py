@@ -1,17 +1,21 @@
-# 读取累计签到和鬼武达摩签到进度。
+# 纯字典只读读取累计签到和鬼武达摩签到进度（严禁调用 entity_get_param 等游戏方法）。
+import sys
+
 try:
     _sign_int_types = (int, long)
 except NameError:
     _sign_int_types = (int,)
 
 
-# total_sign_days：从游戏签到记录读取累计天数，缺失或无效时保留未知。
 def total_sign_days(player):
+    """直接从 player.recordparam[ParamNameDef.ONCE_DAY_SIGN] 只读提取累计天数，缺失或非法返回 None。"""
     try:
-        from com.param_def import ParamNameDef
-
-        # sign_info 是签到记录；total 是实际累计签到天数。
-        sign_info = player.entity_get_param(ParamNameDef.ONCE_DAY_SIGN)
+        definitions = getattr(sys.modules.get('com.param_def'), 'ParamNameDef', None)
+        key = getattr(definitions, 'ONCE_DAY_SIGN', None)
+        records = getattr(player, 'recordparam', None)
+        if key is None or not isinstance(records, dict):
+            return None
+        sign_info = records.get(key)
         total = sign_info.get('signtotal') if isinstance(sign_info, dict) else None
         return (
             total
@@ -22,15 +26,14 @@ def total_sign_days(player):
         return None
 
 
-# guiwu_sign_days：读取鬼武达摩当前一轮的签到天数；数据不完整时保留未知。
 def guiwu_sign_days(player):
+    """读取鬼武达摩当前一轮的签到天数；数据不完整时保留未知。"""
     try:
-        # total 是累计签到天数；damo_info 是鬼武达摩起始签到记录。
         total = total_sign_days(player)
-        damo_info = getattr(player, 'recordparam', {}).get('guiwu_damo_info_dict')
+        records = getattr(player, 'recordparam', None)
+        damo_info = records.get('guiwu_damo_info_dict') if isinstance(records, dict) else None
         if total is None or not isinstance(damo_info, dict):
             return None
-        # begin 是进度起点，不使用自然日估算。
         begin = damo_info.get('begin_sign')
         if (
             not isinstance(begin, _sign_int_types)

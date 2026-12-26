@@ -1,4 +1,4 @@
-// 完整账号读取桥接入口：按已验证顺序嵌入 8 域只读分片脚本，共用解释器执行及错误码。
+// 完整账号读取桥接入口：按已验证顺序嵌入 8 域只读分片脚本，共用隔离解释器执行及错误码。
 #[path = "../../bridge-runtime.rs"]
 mod bridge_runtime;
 #[path = "../../reader-context.rs"]
@@ -9,6 +9,7 @@ mod reader_context;
 /// context 必须为空，或指向在线程执行期间有效、以 NUL 结束的 UTF-8 目录。
 #[no_mangle]
 pub unsafe extern "system" fn agent_run(context: *mut std::ffi::c_void) -> u32 {
+    // SAFETY: context 由启动器在远程线程存活期内保持有效，内部由 reader_context 包裹 catch_unwind 与空指针核验。
     unsafe {
         reader_context::run(
             concat!(
@@ -21,7 +22,6 @@ pub unsafe extern "system" fn agent_run(context: *mut std::ffi::c_void) -> u32 {
                 include_str!("../../foster_rewards.py"),
                 include_str!("../../foster_records.py"),
                 include_str!("activity_calendar.py"),
-                include_str!("workbench.py"),
                 include_str!("team_presets.py"),
                 include_str!("scope_request.py"),
                 include_str!("domain_readers.py"),

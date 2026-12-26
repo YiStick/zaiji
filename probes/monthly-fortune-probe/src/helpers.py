@@ -1,10 +1,8 @@
-# 月度运势只读探针公共辅助：受限序列化、12 月形态识别、静态代码摘要与模块扫描。
-# 由 lib.rs 拼接于 probe.py 之前执行，严禁调用任何游戏修改或联网方法。
+# 月度运势只读探针公共辅助：受限序列化（含非有限浮点拦截）、静态代码摘要与模块扫描。
 import sys
 import types
 
 try:
-    # _STR、_NUM、_INT 兼容游戏宿主 Python 2 与离线校验 Python 3。
     _STR = (basestring,)
     _NUM = (int, long, float)
     _INT = (int, long)
@@ -13,25 +11,22 @@ except NameError:
     _NUM = (int, float)
     _INT = (int,)
 
-# _KEYS 为模块与配置表筛选关键词；_CODE_KEYS 筛选需提取静态代码摘要的模块。
 _KEYS = ('yunshi', 'yslb', 'lbw', 'month', 'fortune', 'shop', 'mall', 'gift', 'libao', 'pay')
 _PLAYER_KEYS = _KEYS + ('buy', 'free', 'card', 'vip', 'yueka')
 _CODE_KEYS = ('yunshi', 'yslb', 'lbw', 'month_card', 'monthcard', 'month_gift', 'fortune', 'libao')
 _REDACT = ('password', 'token', 'cookie', 'session', 'ticket', 'login', 'credential', 'account')
-# _FRAME_TOKENS 用于在配置表样本中快速定位含月度运势头像框编号的行。
 _FRAME_TOKENS = tuple(str(fid) for fid in (901114, 901246, 901504, 901133, 901139))
 
 
 def _safe_text(value, limit=300):
-    """安全转为可 JSON 序列化的短文本；value 为原始对象，limit 为最大字符数。"""
-    if isinstance(value, bytes) and not isinstance(value, str):
-        value = repr(value)
-    if isinstance(value, str):
-        try:
-            value.encode('utf-8') if sys.version_info[0] >= 3 else value.decode('utf-8')
-        except Exception:
-            value = repr(value)
-        return value[:limit]
+    """安全转为可 JSON 序列化的短文本（兼容 UTF-8 与 GBK 字节串）。"""
+    if isinstance(value, bytes):
+        for enc in ('utf-8', 'gbk'):
+            try:
+                return value.decode(enc)[:limit]
+            except Exception:
+                pass
+        return value.decode('utf-8', 'replace')[:limit]
     if isinstance(value, _STR):
         return value[:limit]
     try:
@@ -42,12 +37,16 @@ def _safe_text(value, limit=300):
 
 
 def _snap(value, depth=0, max_items=80):
-    """受限递归序列化未知对象；value 为目标值，depth 为层级，max_items 为单层上限。"""
+    """受限递归序列化未知对象并过滤 NaN/Infinity 浮点数。"""
     if depth > 4:
         return {'__truncated__': type(value).__name__}
-    if value is None or isinstance(value, bool) or isinstance(value, _NUM):
+    if value is None or isinstance(value, bool) or isinstance(value, _INT):
         return value
-    if isinstance(value, _STR):
+    if isinstance(value, float):
+        return (
+            value if (value == value and value != float('inf') and value != float('-inf')) else None
+        )
+    if isinstance(value, _STR + (bytes,)):
         return _safe_text(value, 300)
     if isinstance(value, (list, tuple, set)):
         seq = list(value)
@@ -75,7 +74,6 @@ def _snap(value, depth=0, max_items=80):
 
 
 def _code_summary(obj):
-    """提取函数或方法的静态 co_names 与常量，不执行目标函数；obj 为候选函数对象。"""
     fn = getattr(obj, '__func__', getattr(obj, 'im_func', obj))
     code = getattr(fn, '__code__', getattr(fn, 'func_code', None))
     if code is None:
@@ -84,15 +82,17 @@ def _code_summary(obj):
     for item in code.co_consts[:80]:
         if isinstance(item, types.CodeType):
             continue
-        if item is None or isinstance(item, (bool,) + _NUM):
+        if item is None or isinstance(item, (bool,) + _INT):
             consts.append(item)
-        elif isinstance(item, _STR):
+        elif isinstance(item, float):
+            if item == item and item != float('inf') and item != float('-inf'):
+                consts.append(item)
+        elif isinstance(item, _STR + (bytes,)):
             consts.append(_safe_text(item, 120))
     return {'names': [_safe_text(n, 80) for n in code.co_names[:80]], 'consts': consts}
 
 
 def _scan_cdata_hits(table, buy_keys):
-    """扫描配置表前 500 行中命中 buy_info 键或运势框编号的行；table 为表，buy_keys 为键集。"""
     hits = {}
     try:
         pairs = list(table.items())[:500]
@@ -109,9 +109,11 @@ def _scan_cdata_hits(table, buy_keys):
 
 
 def _inspect_modules(buy_keys):
-    """扫描已加载 sys.modules 中的配置表与逻辑模块，并提取运势相关函数静态代码摘要。"""
     cdata_names, logic_names, cdata_samples, code_summaries = [], [], {}, {}
-    for mod_name in sorted(sys.modules.keys()):
+    raw_names = [
+        _safe_text(n, 200) for n in list(sys.modules.keys()) if isinstance(n, _STR + (bytes,))
+    ]
+    for mod_name in sorted(raw_names):
         lower = mod_name.lower()
         if not any(token in lower for token in _KEYS):
             continue
@@ -158,7 +160,6 @@ def _inspect_modules(buy_keys):
     }
 
 
-# _MF_HELPERS 供拼接后的 probe.py 统一读取，避免跨文件未声明符号告警。
 _MF_HELPERS = {
     'STR': _STR,
     'NUM': _NUM,

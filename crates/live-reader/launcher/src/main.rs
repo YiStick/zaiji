@@ -1,17 +1,20 @@
-// 解析命令行参数并调用游戏读取桥接程序。
+// 解析命令行参数并调用游戏读取桥接程序（正式版强制三重进程核验并物理隔离测试目标参数）。
 mod batch;
 mod bridge;
 mod data_directory;
+mod file_identity;
 mod modules;
+mod pinned_dir;
 mod remote_memory;
 mod scopes_arg;
 mod validate;
+
 use bridge::run;
-use data_directory::safe_write_file;
+use data_directory::safe_write_in_pinned;
 use std::{env, path::Path};
 use validate::TargetExpectation;
 
-/// 从命令行提取可选键值参数（如 `--expected-created` / `--expected-image`）。
+/// 从命令行提取可选键值参数（如 `--expected-created` / `--expected-image` / `--targets-file`）。
 fn take_opt(args: &mut Vec<String>, flag: &str) -> Result<Option<String>, String> {
     let Some(idx) = args.iter().position(|item| item == flag) else {
         return Ok(None);
@@ -24,58 +27,79 @@ fn take_opt(args: &mut Vec<String>, flag: &str) -> Result<Option<String>, String
     Ok(Some(val))
 }
 
-// 读取进程编号和桥接库路径，失败时返回非零退出状态。
+fn exit_arg_error(msg: &str) -> ! {
+    eprintln!("{msg}");
+    std::process::exit(2)
+}
+
+/// 判定首个模式标志是否为批量模式，并在非 `mock-test` 构建中严格拒绝 `--batch-test` 与 `--test`。
+fn resolve_batch_mode(args: &[String]) -> Result<Option<&'static str>, String> {
+    match args.get(1).map(String::as_str) {
+        Some("--batch") => Ok(Some("onmyoji.exe")),
+        Some("--batch-test") => {
+            #[cfg(feature = "mock-test")]
+            {
+                Ok(Some("zaiji-live-mock.exe"))
+            }
+            #[cfg(not(feature = "mock-test"))]
+            {
+                Err("正式版读取启动器已禁用 --batch-test 测试目标参数".into())
+            }
+        }
+        _ => Ok(None),
+    }
+}
+
+/// 解析单窗目标进程可执行名，在正式构建中严格拒绝 `--test` 参数。
+fn resolve_single_mode(args: &[String]) -> Result<(&'static str, bool), String> {
+    if args.iter().skip(1).any(|item| item == "--test") {
+        #[cfg(not(feature = "mock-test"))]
+        {
+            return Err("正式版读取启动器已禁用 --test 测试目标参数".into());
+        }
+        #[cfg(feature = "mock-test")]
+        if args.len() == 4 && args[3] == "--test" {
+            return Ok(("zaiji-live-mock.exe", true));
+        }
+    }
+    if args.len() != 3 {
+        return Err(
+            "用法: zaiji-live-launcher PID 桥接DLL路径 --data-dir <目录> --expected-created <时间戳> --expected-image <完整路径>".into(),
+        );
+    }
+    Ok(("onmyoji.exe", false))
+}
+
 fn main() {
-    // args：命令行参数。
     let mut args: Vec<_> = env::args().collect();
-    // root 为客户端显式传入的用户结果目录，不依赖开发工作区。
-    let root = data_directory::parse(&mut args).unwrap_or_else(|error| {
-        eprintln!("{error}");
-        std::process::exit(2)
-    });
-    let cli_scopes = scopes_arg::parse(&mut args).unwrap_or_else(|error| {
-        eprintln!("{error}");
-        std::process::exit(2)
-    });
+    let root = data_directory::parse(&mut args).unwrap_or_else(|e| exit_arg_error(&e));
+    let cli_scopes = scopes_arg::parse(&mut args).unwrap_or_else(|e| exit_arg_error(&e));
     let expected_created = take_opt(&mut args, "--expected-created")
         .and_then(|v| {
             v.map(|s| s.parse::<u64>().map_err(|e| e.to_string()))
                 .transpose()
         })
-        .unwrap_or_else(|error| {
-            eprintln!("{error}");
-            std::process::exit(2)
-        });
-    let expected_image = take_opt(&mut args, "--expected-image").unwrap_or_else(|error| {
-        eprintln!("{error}");
-        std::process::exit(2)
-    });
-    // --batch 后依次传入桥接库路径、进度目录和一个或多个进程编号。
-    if matches!(
-        args.get(1).map(String::as_str),
-        Some("--batch" | "--batch-test")
-    ) {
+        .unwrap_or_else(|e| exit_arg_error(&e));
+    let expected_image =
+        take_opt(&mut args, "--expected-image").unwrap_or_else(|e| exit_arg_error(&e));
+    let targets_file = take_opt(&mut args, "--targets-file").unwrap_or_else(|e| exit_arg_error(&e));
+
+    let batch_expected = resolve_batch_mode(&args).unwrap_or_else(|e| exit_arg_error(&e));
+    if let Some(expected) = batch_expected {
         if cli_scopes.is_some() {
-            eprintln!("批量读取模式不支持 --scopes 参数");
-            std::process::exit(2);
+            exit_arg_error("批量读取模式不支持 --scopes 参数");
         }
-        if args.len() < 5 {
-            eprintln!("批量读取参数不足");
-            std::process::exit(2);
+        if args.len() != 4 {
+            exit_arg_error("批量读取必须通过 --targets-file <清单路径> 提供完整三元组目标清单");
         }
-        // pids 为已验证的数字进程编号列表。
-        let pids: Result<Vec<u32>, _> = args[4..].iter().map(|value| value.parse()).collect();
-        // expected 是批量模式允许访问的进程名；测试模式只允许模拟进程。
-        let expected = if args[1] == "--batch-test" {
-            "zaiji-live-mock.exe"
-        } else {
-            "onmyoji.exe"
+        let Some(manifest_path) = targets_file.as_deref() else {
+            exit_arg_error("批量读取缺少必选 --targets-file <清单路径> 参数");
         };
-        let result = pids.map_err(|error| error.to_string()).and_then(|ids| {
+        let result = batch::load_batch_targets_file(Path::new(manifest_path)).and_then(|targets| {
             batch::run_batch(
                 Path::new(&args[2]),
                 Path::new(&args[3]),
-                &ids,
+                &targets,
                 expected,
                 &root,
             )
@@ -86,47 +110,71 @@ fn main() {
         }
         return;
     }
-    if args.len() != 3 && !(args.len() == 4 && args[3] == "--test") {
-        eprintln!("用法: zaiji-live-launcher PID 桥接DLL路径 [--test]");
-        std::process::exit(2);
+
+    let (expected, is_mock_test) =
+        resolve_single_mode(&args).unwrap_or_else(|e| exit_arg_error(&e));
+    if expected_created.filter(|&c| c > 0).is_none()
+        || expected_image
+            .as_deref()
+            .filter(|s| !s.trim().is_empty())
+            .is_none()
+    {
+        exit_arg_error(
+            "单窗读取必须同时传入非空 --expected-created 与 --expected-image 完成三重核验",
+        );
     }
-    // expected：本次允许连接的目标进程名称。
-    let expected = if args.len() == 4 {
-        "zaiji-live-mock.exe"
-    } else {
-        "onmyoji.exe"
-    };
-    // pid：目标进程编号。
-    let pid = match args[1].parse::<u32>() {
-        Ok(p) => p,
-        Err(e) => {
-            eprintln!("{e}");
-            std::process::exit(2)
-        }
-    };
+    let pid = args[1]
+        .parse::<u32>()
+        .unwrap_or_else(|e| exit_arg_error(&e.to_string()));
     let agent_path = Path::new(&args[2]);
     if let Err(e) = scopes_arg::write_if_present(&root, pid, agent_path, cli_scopes.as_deref()) {
-        eprintln!("{e}");
-        std::process::exit(2);
+        exit_arg_error(&e);
     }
-    // result：桥接调用结果（携带可选创建时间与完整路径实现三重核验）。
     let target = TargetExpectation {
         name: expected,
         created: expected_created,
         image: expected_image.as_deref(),
     };
-    // SAFETY: agent_path、target 与经 validate_output_dir 校验的 root 在本次同步等待期内全程有效。
-    let result = unsafe { run(pid, agent_path, &target, &root) };
-    if args.len() == 3 {
-        // message：写入日志的执行状态。
+    // SAFETY: agent_path、完整三元组 target 与已钉死句柄的实体目录 root 在同步等待期内全程有效。
+    let result = unsafe { run(pid, agent_path, &target, root.path()) };
+    if !is_mock_test {
         let message = match &result {
             Ok(()) => "桥接线程已完成".to_string(),
             Err(e) => format!("桥接失败：{e}"),
         };
-        let _ = safe_write_file(&root.join(format!("launch-{pid}.txt")), message.as_bytes());
+        let _ = safe_write_in_pinned(&root, &format!("launch-{pid}.txt"), message.as_bytes());
     }
     if let Err(e) = result {
         eprintln!("{e}");
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{resolve_batch_mode, resolve_single_mode};
+
+    #[test]
+    fn enforces_production_flag_boundaries_for_test_switches() {
+        let single_test = vec![
+            "launcher".into(),
+            "100".into(),
+            "a.dll".into(),
+            "--test".into(),
+        ];
+        let batch_test = vec!["launcher".into(), "--batch-test".into()];
+        if cfg!(feature = "mock-test") {
+            assert_eq!(
+                resolve_single_mode(&single_test).unwrap(),
+                ("zaiji-live-mock.exe", true)
+            );
+            assert_eq!(
+                resolve_batch_mode(&batch_test).unwrap(),
+                Some("zaiji-live-mock.exe")
+            );
+        } else {
+            assert!(resolve_single_mode(&single_test).is_err());
+            assert!(resolve_batch_mode(&batch_test).is_err());
+        }
     }
 }

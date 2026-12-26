@@ -142,7 +142,7 @@ fn run(
         if !process::is_running(target)? {
             return Err("绑定窗口已关闭，尚未完成绑定，可点击继续绑定。".into());
         }
-        let role = multi_binding_reader::read(target.pid, services.binding_reader.as_ref())?;
+        let role = multi_binding_reader::read(target, services.binding_reader.as_ref())?;
         if let Some(role) = role.as_ref() {
             authenticated.store(true, Ordering::Release);
             state::logged_in(services, id, target)?;
