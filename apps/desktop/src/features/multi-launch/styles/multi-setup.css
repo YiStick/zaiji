@@ -50,13 +50,16 @@
     min-width: 0;
     color: var(--z-text-2);
     font-size: var(--z-type-meta);
+    line-height: var(--leading-meta);
   }
 
   .multi-setup-entry-summary {
     grid-row: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
   }
 
   .multi-setup-entry-arrow {
