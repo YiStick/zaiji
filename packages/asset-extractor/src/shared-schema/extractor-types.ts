@@ -75,11 +75,14 @@ const SAFE_SEGMENT_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/i;
 /** Windows 保留设备名，禁止作为资产目录或文件名。 */
 const WINDOWS_RESERVED_NAME = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
 
-function isSafePathSegment(val: string): boolean {
-  const trimmed = val.trim();
-  return (
-    SAFE_SEGMENT_PATTERN.test(trimmed) && !WINDOWS_RESERVED_NAME.test(trimmed)
-  );
+/**
+ * 校验标识符是否为严格单段安全路径段（拒绝 ..、斜杠、冒号、Windows 保留设备名及首尾空白）。
+ * @param val 待核验路径段字符串。
+ * @returns 安全可用时返回 true。
+ */
+export function isSafePathSegment(val: string): boolean {
+  if (val !== val.trim()) return false;
+  return SAFE_SEGMENT_PATTERN.test(val) && !WINDOWS_RESERVED_NAME.test(val);
 }
 
 /** 检查字符串是否含 ASCII 控制字符（含 CR/LF/NUL/DEL）。 */
@@ -91,7 +94,7 @@ function hasControlChar(text: string): boolean {
   return false;
 }
 
-/** 严格按 unknown 校验外部提交的认领请求体。 */
+/** 严格按 unknown 校验外部提交的认领请求体（含 tempId / family / verifiedGameId 路径段白名单）。 */
 export function parseClaimCommitPayload(
   raw: unknown,
 ): ClaimCommitPayload | null {
@@ -113,19 +116,23 @@ export function parseClaimCommitPayload(
       return null;
     }
   }
-  if (!/^[a-f0-9]{64}$/i.test(r.sha256 as string)) return null;
+  const tempId = (r.tempId as string).trim();
+  const verifiedGameId = (r.verifiedGameId as string).trim();
+  const family = (r.family as string).trim();
   if (
+    !isSafePathSegment(r.tempId as string) ||
     !isSafePathSegment(r.verifiedGameId as string) ||
     !isSafePathSegment(r.family as string)
   ) {
     return null;
   }
+  if (!/^[a-f0-9]{64}$/i.test(r.sha256 as string)) return null;
   return {
     kind: r.kind,
-    tempId: (r.tempId as string).trim(),
-    verifiedGameId: (r.verifiedGameId as string).trim(),
+    tempId,
+    verifiedGameId,
     displayName: (r.displayName as string).trim(),
-    family: (r.family as string).trim(),
+    family,
     sourcePackage: (r.sourcePackage as string).trim(),
     sha256: (r.sha256 as string).toLowerCase(),
     extractedDate: (r.extractedDate as string).trim(),

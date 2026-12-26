@@ -1,4 +1,4 @@
-/** @file 本地 Web 可视化资产认领工作台：2D 瀑布流绑编号与 @zaiji/stage3d 3D 动作核验。 */
+/** @file 本地 Web 可视化资产认领工作台：2D 多候选点选绑编号与 @zaiji/stage3d 3D 动作核验。 */
 import { useState } from "react";
 import {
   Badge,
@@ -15,9 +15,10 @@ import {
   SHIKIGAMI_STAGE_MODELS,
   Stage3DStudio,
 } from "@zaiji/stage3d";
-import type {
-  Candidate2DSprite,
-  ClaimCommitPayload,
+import {
+  parseClaimCommitPayload,
+  type Candidate2DSprite,
+  type ClaimCommitPayload,
 } from "../shared-schema/extractor-types.ts";
 
 /** ExtractorStudioApp 组件属性。 */
@@ -26,16 +27,22 @@ export interface ExtractorStudioAppProps {
   readonly onCommitClaim?: (payload: ClaimCommitPayload) => void;
 }
 
-/** 渲染 2D 待认领切片对比与 3D 实模动作实时核验双页签工作台。 */
+/** 渲染 2D 待认领切片多候选点选对比与 3D 实模动作实时核验双页签工作台。 */
 export function ExtractorStudioApp({
   candidates2d = [],
   onCommitClaim,
 }: ExtractorStudioAppProps) {
   const [tab, setTab] = useState("2d");
   const [branch, setBranch] = useState<"shikigami" | "onmyoji">("shikigami");
+  const [selectedTempId, setSelectedTempId] = useState<string | null>(null);
   const [verifiedId, setVerifiedId] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [family, setFamily] = useState("shikigami");
+
+  const activeCandidate =
+    candidates2d.find((item) => item.tempId === selectedTempId) ??
+    candidates2d[0] ??
+    null;
 
   const previewModel =
     branch === "shikigami"
@@ -77,23 +84,45 @@ export function ExtractorStudioApp({
               gap: 10,
             }}
           >
-            {candidates2d.map((sp) => (
-              <Card key={sp.tempId}>
-                <div style={{ fontWeight: 600, fontSize: 12 }}>
-                  {sp.frameName}
-                </div>
-                <div
-                  className="z-num"
-                  style={{
-                    fontSize: 11,
-                    color: "var(--z-text-2)",
-                    marginTop: 4,
-                  }}
+            {candidates2d.map((sp) => {
+              const isSelected = activeCandidate?.tempId === sp.tempId;
+              return (
+                <Card
+                  key={sp.tempId}
+                  interactive
+                  aria-pressed={isSelected}
+                  aria-label={`选择候选 ${sp.frameName}`}
+                  onClick={() => setSelectedTempId(sp.tempId)}
+                  style={
+                    isSelected ? { borderColor: "var(--z-accent)" } : undefined
+                  }
                 >
-                  {sp.width}×{sp.height} · {sp.pixelSha256.slice(0, 8)}
-                </div>
-              </Card>
-            ))}
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: 6,
+                    }}
+                  >
+                    <span style={{ fontWeight: 600, fontSize: 12 }}>
+                      {sp.frameName}
+                    </span>
+                    {isSelected ? <Badge tone="brand">已选</Badge> : null}
+                  </div>
+                  <div
+                    className="z-num"
+                    style={{
+                      fontSize: 11,
+                      color: "var(--z-text-2)",
+                      marginTop: 4,
+                    }}
+                  >
+                    {sp.width}×{sp.height} · {sp.pixelSha256.slice(0, 8)}
+                  </div>
+                </Card>
+              );
+            })}
           </div>
 
           <Card style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -124,18 +153,19 @@ export function ExtractorStudioApp({
               variant="primary"
               disabled={!verifiedId.trim() || !displayName.trim()}
               onClick={() => {
-                const target = candidates2d[0];
-                if (!target) return;
-                onCommitClaim?.({
+                if (!activeCandidate) return;
+                const verified = parseClaimCommitPayload({
                   kind: "2d",
-                  tempId: target.tempId,
+                  tempId: activeCandidate.tempId,
                   verifiedGameId: verifiedId.trim(),
                   displayName: displayName.trim(),
                   family: family.trim(),
-                  sourcePackage: target.sourcePackage,
-                  sha256: target.pixelSha256,
+                  sourcePackage: activeCandidate.sourcePackage,
+                  sha256: activeCandidate.pixelSha256,
                   extractedDate: new Date().toISOString().slice(0, 10),
                 });
+                if (!verified) return;
+                onCommitClaim?.(verified);
               }}
             >
               确认编号并原子归档

@@ -4,7 +4,7 @@ use std::env;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use zaiji_unpacker::scan_package_file_readonly;
+use zaiji_unpacker::{escape_json_str, scan_package_file_readonly};
 
 fn main() -> ExitCode {
     let mut args = env::args().skip(1);
@@ -20,7 +20,8 @@ fn main() -> ExitCode {
     }
 
     let Some(path) = input_path else {
-        eprintln!("缺少 --input <静态包路径> 参数");
+        let msg = escape_json_str("缺少 --input <静态包路径> 参数");
+        eprintln!(r#"{{"ok":false,"error":"{msg}"}}"#);
         return ExitCode::from(2);
     };
 
@@ -30,7 +31,8 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Err(err) => {
-            eprintln!(r#"{{"ok":false,"error":{err:?}}}"#);
+            let escaped = escape_json_str(&err);
+            eprintln!(r#"{{"ok":false,"error":"{escaped}"}}"#);
             ExitCode::from(1)
         }
     }

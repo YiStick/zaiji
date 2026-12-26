@@ -1,4 +1,4 @@
-/** @file 2D 图集拆帧（Plist/Atlas 旋转还原）与 RGBA 像素哈希无损去重管线。 */
+/** @file 2D 图集单次 RGBA 解码拆帧（Plist/Atlas 旋转还原）与像素哈希无损去重管线。 */
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 
@@ -22,6 +22,9 @@ export interface SlicedSpriteResult {
   readonly pixelSha256: string;
 }
 
+/** 子图 PNG 编码最大并发度，兼顾多核吞吐与内存峰值上界。 */
+const PNG_ENCODE_CONCURRENCY = 4;
+
 /** 计算图像解码后原始 RGBA 像素缓冲区的 SHA-256（不受 PNG 元数据干扰）。 */
 export async function computeImagePixelSha256(
   imageBuffer: Buffer,
@@ -34,39 +37,112 @@ export async function computeImagePixelSha256(
 }
 
 /**
- * 从整张大图集按坐标拆出透明 PNG 子图，自动还原 90 度旋转帧。
+ * 从已解码的整图 RGBA 像素缓冲直接裁出指定子帧，并对 `rotated: true` 执行逆时针 90 度像素重排还原。
+ * @param fullRgba 整张图集 4 通道 RGBA 缓冲区。
+ * @param atlasWidth 图集像素总宽度。
+ * @param atlasHeight 图集像素总高度。
+ * @param frame 目标子帧坐标与旋转描述。
+ * @returns 还原为正向 `frame.width × frame.height` 的独立 RGBA Buffer。
+ */
+export function extractAtlasFrameRgba(
+  fullRgba: Buffer,
+  atlasWidth: number,
+  atlasHeight: number,
+  frame: AtlasFrameSpec,
+): Buffer {
+  const { x, y, width, height, rotated = false } = frame;
+  if (
+    !Number.isInteger(x) ||
+    !Number.isInteger(y) ||
+    !Number.isInteger(width) ||
+    !Number.isInteger(height) ||
+    x < 0 ||
+    y < 0 ||
+    width <= 0 ||
+    height <= 0
+  ) {
+    throw new RangeError(`非法的子帧尺寸或坐标：${frame.name}`);
+  }
+  const packedW = rotated ? height : width;
+  const packedH = rotated ? width : height;
+  if (x + packedW > atlasWidth || y + packedH > atlasHeight) {
+    throw new RangeError(`子帧裁剪区域超出图集边界：${frame.name}`);
+  }
+
+  const out = Buffer.alloc(width * height * 4);
+  if (!rotated) {
+    const rowBytes = width * 4;
+    for (let dy = 0; dy < height; dy += 1) {
+      const srcStart = ((y + dy) * atlasWidth + x) * 4;
+      fullRgba.copy(out, dy * rowBytes, srcStart, srcStart + rowBytes);
+    }
+    return out;
+  }
+
+  // 图集打包为顺时针 90 度（packedW = height, packedH = width），逆时针旋转 90 度还原正向坐标。
+  for (let dy = 0; dy < height; dy += 1) {
+    const sx = x + (height - 1 - dy);
+    for (let dx = 0; dx < width; dx += 1) {
+      const sy = y + dx;
+      const srcIdx = (sy * atlasWidth + sx) * 4;
+      const dstIdx = (dy * width + dx) * 4;
+      out[dstIdx] = fullRgba[srcIdx]!;
+      out[dstIdx + 1] = fullRgba[srcIdx + 1]!;
+      out[dstIdx + 2] = fullRgba[srcIdx + 2]!;
+      out[dstIdx + 3] = fullRgba[srcIdx + 3]!;
+    }
+  }
+  return out;
+}
+
+/**
+ * 单次解码整张大图集 RGBA，内存中完成全部子帧切片、旋转还原与像素哈希，再按有界并发编码 PNG。
  * @param atlasPng 图集原始图像字节。
  * @param frames 子帧坐标清单。
- * @returns 拆解后的子图与像素哈希数组。
+ * @returns 拆解后的子图与像素哈希数组（保持输入顺序）。
  */
 export async function sliceAtlasFramesWithSharp(
   atlasPng: Buffer,
   frames: readonly AtlasFrameSpec[],
 ): Promise<SlicedSpriteResult[]> {
-  const results: SlicedSpriteResult[] = [];
+  if (frames.length === 0) return [];
+  const { data: fullRgba, info } = await sharp(atlasPng)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
 
-  for (const frame of frames) {
-    const extractWidth = frame.rotated ? frame.height : frame.width;
-    const extractHeight = frame.rotated ? frame.width : frame.height;
-    let pipeline = sharp(atlasPng).extract({
-      left: frame.x,
-      top: frame.y,
-      width: extractWidth,
-      height: extractHeight,
-    });
-    if (frame.rotated) {
-      pipeline = pipeline.rotate(-90);
+  const results = new Array<SlicedSpriteResult>(frames.length);
+  let cursor = 0;
+  const workerCount = Math.min(PNG_ENCODE_CONCURRENCY, frames.length);
+
+  const runWorker = async (): Promise<void> => {
+    while (cursor < frames.length) {
+      const idx = cursor;
+      cursor += 1;
+      const frame = frames[idx]!;
+      const frameRgba = extractAtlasFrameRgba(
+        fullRgba,
+        info.width,
+        info.height,
+        frame,
+      );
+      const pixelSha256 = createHash("sha256").update(frameRgba).digest("hex");
+      const pngBuffer = await sharp(frameRgba, {
+        raw: { width: frame.width, height: frame.height, channels: 4 },
+      })
+        .png()
+        .toBuffer();
+      results[idx] = {
+        name: frame.name,
+        pngBuffer,
+        width: frame.width,
+        height: frame.height,
+        pixelSha256,
+      };
     }
-    const pngBuffer = await pipeline.png().toBuffer();
-    const pixelSha256 = await computeImagePixelSha256(pngBuffer);
-    results.push({
-      name: frame.name,
-      pngBuffer,
-      width: frame.width,
-      height: frame.height,
-      pixelSha256,
-    });
-  }
+  };
+
+  await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
   return results;
 }
 
