@@ -1,16 +1,12 @@
 /* 库存推荐直出合成顺序的列表、步骤卡片外壳与顶部次数区样式。 */
 @layer features {
+  /* 外层为常规块容器，让内部 SectionHeader 自然撑满 100% 宽度并使右侧统计贴齐右缘。 */
   .synthesis-plan-overview {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--z-space-2) var(--z-space-4);
     margin-bottom: var(--z-space-3);
   }
 
-  .synthesis-plan-overview .section-heading {
-    margin-bottom: 0;
+  .synthesis-plan-overview .z-section-header {
+    align-items: center;
   }
 
   .synthesis-step-list {

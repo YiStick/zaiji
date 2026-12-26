@@ -96,7 +96,7 @@ export function Checkbox({
           )}
         </svg>
       </span>
-      {label && <span>{label}</span>}
+      {label && <span className="z-check-text">{label}</span>}
     </label>
   );
 }
