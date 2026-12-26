@@ -53,6 +53,8 @@ $taskRuff = Get-ToolVersion $Ruff @('--version')
 Add-Result 'Ruff 0.17.3（读取器检查）' $false ($taskRuff -match '0\.17\.3') ($taskRuff ?? "未找到 $Ruff，可用 -Ruff 指定")
 $taskZip = Get-Command $SevenZip -ErrorAction SilentlyContinue
 Add-Result '7-Zip（测试包验收）' $false ($null -ne $taskZip) $(if ($null -ne $taskZip) { $taskZip.Source } else { "未找到 $SevenZip，可用 -SevenZip 指定" })
+$taskCargoAudit = Get-ToolVersion 'cargo-audit' @('--version')
+Add-Result 'cargo-audit（Rust 依赖安全审计）' $false ($taskCargoAudit -match '^cargo-audit') ($taskCargoAudit ?? '未找到 cargo-audit，可执行 cargo install cargo-audit --locked 安装')
 
 $taskFailed = 0
 foreach ($taskResult in $taskResults) {

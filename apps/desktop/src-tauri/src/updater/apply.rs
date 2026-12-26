@@ -74,7 +74,10 @@ pub(crate) fn extract_delta_zip_safe(zip_path: &Path, dest_dir: &Path) -> Result
         {
             return Err("增量更新包包含受禁符号链接。".into());
         }
-        let raw_name = entry.name().to_owned();
+        let raw_name = entry
+            .name()
+            .map_err(|e| format!("增量包包含非法文件名编码：{e}"))?
+            .into_owned();
         let is_dir = entry.is_dir();
         let rel = validate_delta_entry_path(&raw_name, is_dir)?;
         let out_path = dest_dir.join(&rel);

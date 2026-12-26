@@ -123,7 +123,10 @@ pub(crate) fn extract_zip_safe(
         {
             return Err("压缩包包含不允许的符号链接。".into());
         }
-        let raw_name = entry.name().to_owned();
+        let raw_name = entry
+            .name()
+            .map_err(|error| format!("压缩包包含非法文件名编码：{error}"))?
+            .into_owned();
         let is_dir = entry.is_dir();
         let rel = validate_entry_path(&raw_name, is_dir)?;
         let out_path = dest_dir.join(&rel);
