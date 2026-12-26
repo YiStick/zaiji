@@ -3,6 +3,9 @@ import type { SoulRecord } from '../../../shared/types/account-types';
 import { getSoulEnhancementCounts } from '../../souls/scoring';
 import { structureScoreIssue } from './structure-score';
 
+/** 任意御魂都视为有效副属性的通用词条键名（速度强化永不算歪）。 */
+export const UNIVERSAL_EFFECTIVE_SUBSTAT_KEY = 'speedAdditionVal';
+
 /** 单条副属性的完整强化与有效属性判定明细，供卡片逐条高亮展示。 */
 export interface SoulSubstatDetail {
   /** 副属性字段键名。 */
@@ -156,6 +159,7 @@ function pickWinningExtremeAttr(
 
 /**
  * 针对给定核心/一般/雷区属性集合计算有效强化提升次数、歪次数与社区收益分。
+ * 常规规则下只要速度未列入雷区，一律自动视为有效属性（任何御魂强化到速度均不算歪）。
  * 严格保证数学不变量：`effectiveScore === Σ(isEffective ? totalCount : 0)`、
  * `effectiveUpgrades === Σ(isEffective ? upgradeCount : 0)`、`effectiveUpgrades + wastedUpgrades === maxPossibleUpgrades`。
  * @param profile 已核验的御魂强化剖面。
@@ -178,6 +182,8 @@ export function evaluateSubstatsForKeys(
   const winningSingleKey = extremeSingleAttr
     ? pickWinningExtremeAttr(profile, effectiveSet, coreSet)
     : null;
+  const allowUniversalSpeed =
+    !extremeSingleAttr && !forbiddenSet.has(UNIVERSAL_EFFECTIVE_SUBSTAT_KEY);
 
   let effectiveUpgrades = 0;
   let coreUpgrades = 0;
@@ -186,9 +192,11 @@ export function evaluateSubstatsForKeys(
   let hasForbiddenUpgrade = false;
 
   const details: SoulSubstatDetail[] = profile.substats.map((item) => {
+    const isUniversalSpeed =
+      allowUniversalSpeed && item.attrKey === UNIVERSAL_EFFECTIVE_SUBSTAT_KEY;
     const isEffective = extremeSingleAttr
       ? item.attrKey === winningSingleKey
-      : effectiveSet.has(item.attrKey);
+      : effectiveSet.has(item.attrKey) || isUniversalSpeed;
     const isCore = isEffective && (extremeSingleAttr ? true : coreSet.has(item.attrKey));
     const isForbidden = forbiddenSet.has(item.attrKey);
     if (isForbidden && item.upgradeCount > 0) hasForbiddenUpgrade = true;

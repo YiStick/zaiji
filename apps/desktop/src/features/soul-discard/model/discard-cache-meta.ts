@@ -53,13 +53,16 @@ export function buildDiscardSnapshotMeta(snapshot: AccountSnapshot): DiscardSnap
   return { capturedAt, snapshotSignature: sig };
 }
 
+/** 规则评估引擎口径修订标识：引擎默认口径变化时自动令旧版缓存失效。 */
+const DISCARD_ENGINE_REVISION = 'v2-speed-effective-1';
+
 /**
- * 计算规则预设的稳定内容签名（基于紧凑差量结构），用于检测档位切换或细则调整。
+ * 计算规则预设的稳定内容签名（基于紧凑差量结构与引擎口径版本），用于检测档位切换、细则调整或引擎口径更新。
  * @param preset 当前规则预设。
  * @returns 预设签名字符串。
  */
 export function buildDiscardPresetSignature(preset: SoulRulePreset): string {
-  return JSON.stringify(compactPresetForStorage(preset));
+  return `${DISCARD_ENGINE_REVISION}|${JSON.stringify(compactPresetForStorage(preset))}`;
 }
 
 /** 格式化缓存分析时间为本地简洁时钟字符串（HH:mm:ss）。@param timestamp 毫秒时间戳。@returns 时间文本。 */
