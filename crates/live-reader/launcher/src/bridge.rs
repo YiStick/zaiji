@@ -43,6 +43,7 @@ impl Drop for LocalModule {
 }
 
 // 在目标进程加载桥接库并运行读取入口；参数为进程、库路径与三重核验期望身份。
+// SAFETY: 内部对所有 Win32 句柄、本地模块与远端虚拟内存做空值校验与生命周期闭环，超时路径保留远端页防目标线程 UAF。
 pub(crate) unsafe fn run(
     pid: u32,
     dll: &Path,

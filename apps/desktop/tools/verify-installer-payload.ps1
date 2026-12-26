@@ -40,13 +40,19 @@ try {
         if ((Get-Item -LiteralPath $taskFile).Length -ne $taskComponent.bytes) { throw "组件长度不符：$($taskComponent.name)" }
         if ((Get-FileHash -LiteralPath $taskFile -Algorithm SHA256).Hash.ToLowerInvariant() -ne $taskComponent.sha256) { throw "组件哈希不符：$($taskComponent.name)" }
     }
-    # 除 NSIS 自带的插件与卸载程序，只允许清单中的应用组件。
-    $taskActual = @(Get-ChildItem -LiteralPath $taskDirectory -File -Recurse | Where-Object { $_.FullName -notlike '*\$PLUGINSDIR\*' -and $_.Name -ne 'uninstall.exe' } | ForEach-Object { [IO.Path]::GetRelativePath($taskDirectory,$_.FullName).Replace('\','/') } | Sort-Object)
+    # 除 NSIS 根目录自带的 $PLUGINSDIR 与顶层 uninstall.exe 外，只允许清单中的应用组件（严禁子目录混入额外可执行文件）。
+    $taskActual = @(
+        Get-ChildItem -LiteralPath $taskDirectory -File -Recurse |
+            ForEach-Object { [IO.Path]::GetRelativePath($taskDirectory, $_.FullName).Replace('\', '/') } |
+            Where-Object { $_ -ne 'uninstall.exe' -and -not $_.StartsWith('$PLUGINSDIR/') } |
+            Sort-Object
+    )
     $taskExpected = @($taskManifest.components | ForEach-Object name | Sort-Object)
     if (Compare-Object $taskActual $taskExpected) { throw '实际安装包存在额外或缺失组件' }
     # 核对内置默认桌崽核心模型文件随包解压到位。
     if (-not (Test-Path -LiteralPath (Join-Path $taskDirectory 'pet-models/shiranui/shiranui.glb') -PathType Leaf)) { throw '安装包缺少内置默认桌崽模型 shiranui.glb' }
     & (Join-Path $taskReader 'tests/test_bridge_smoke.ps1') -ComponentDirectory (Join-Path $taskDirectory 'readers')
+    if ($LASTEXITCODE -ne 0) { throw "安装包提取读取组件模拟桥接验证失败（exit=$LASTEXITCODE）" }
     # 记录实际压缩流、解压字节与模拟桥接，不把该步骤写成完整安装验收。
     $taskManifest.verified = @($taskManifest.verified + @('nsis-compression-stream','extracted-component-sha256','extracted-reader-mock-bridge') | Select-Object -Unique)
     $taskManifest | Add-Member -NotePropertyName payloadVerified -NotePropertyValue $true -Force

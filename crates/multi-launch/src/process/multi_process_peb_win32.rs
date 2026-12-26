@@ -44,6 +44,7 @@ struct UnicodeString64 {
     buffer: usize,
 }
 
+// SAFETY: 绑定 Windows ntdll.dll 公开导出的 NtQueryInformationProcess C/system ABI 签名。
 #[link(name = "ntdll")]
 unsafe extern "system" {
     /// 只读查询目标进程基本信息，仅传入 `ProcessBasicInformation (0)`。

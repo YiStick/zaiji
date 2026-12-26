@@ -52,6 +52,7 @@ try {
     & cargo build --locked -p zaiji-live-mock
     if ($LASTEXITCODE -ne 0) { throw '模拟宿主构建失败' }
     & ./tests/test_bridge_smoke.ps1 -ComponentDirectory (Join-Path $taskReader 'target/release')
+    if ($LASTEXITCODE -ne 0) { throw "读取组件迁移模拟桥接测试失败（exit=$LASTEXITCODE）" }
 } finally {
     Pop-Location
     $OutputEncoding = $taskPrevPipelineEncoding

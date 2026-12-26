@@ -2,13 +2,14 @@
 import { createHash, createPrivateKey, sign } from 'node:crypto';
 import {
   copyFileSync,
+  lstatSync,
   mkdirSync,
   readdirSync,
   readFileSync,
-  statSync,
+  realpathSync,
   writeFileSync,
 } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { buildZipBuffer, type ZipEntryInput } from '../zip-writer.ts';
 import { decodeZaijiDelta, encodeZaijiDelta } from './delta-codec.ts';
 
@@ -58,14 +59,23 @@ function sha256Buffer(data: Buffer): string {
   return createHash('sha256').update(data).digest('hex');
 }
 
-/** 仅收集允许纳入增量同步的应用文件白名单（`Zaiji.exe`、`readers/*`、`pet-models/*`）。 */
+/** 仅收集允许纳入增量同步的普通实体应用文件（拒绝任何符号链接与目录联接逃逸）。 */
 function collectInstallFiles(rootDir: string): Map<string, Buffer> {
+  const realRoot = realpathSync(rootDir);
   const result = new Map<string, Buffer>();
   const walk = (dir: string): void => {
     for (const name of readdirSync(dir).sort()) {
       if (name.startsWith('.') || name === 'uninstall.exe' || name === '$PLUGINSDIR') continue;
       const full = join(dir, name);
-      const info = statSync(full);
+      const info = lstatSync(full);
+      if (info.isSymbolicLink()) {
+        throw new Error(`发版打包目录拒绝符号链接：${full}`);
+      }
+      const realFull = realpathSync(full);
+      const relReal = relative(realRoot, realFull);
+      if (relReal === '..' || relReal.startsWith(`..${sep}`) || isAbsolute(relReal)) {
+        throw new Error(`发版打包目录检测到重解析点越界：${full}`);
+      }
       if (info.isDirectory()) {
         walk(full);
       } else if (info.isFile()) {

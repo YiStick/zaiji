@@ -159,12 +159,13 @@ pub(crate) fn apply_policy(hwnd: HWND, locked: Option<bool>) -> Result<(), Strin
     let _dpi = DpiScope::new()?;
     // current、prop 和 wanted 在同一窗口操作锁下读写，避免覆盖并发尺寸或布局。
     let current = style(hwnd)?;
+    // SAFETY: ORIGINAL_STYLE 为静态空结尾宽字符串，返回值仅按位掩码整数读取而不作指针解引用。
     let prop = unsafe { GetPropW(hwnd, ORIGINAL_STYLE.as_ptr()) };
     let stored = prop.addr() as u32 & EDGE_RESIZE;
     let wanted = target_style(current, stored, locked);
     // 仅 WS_THICKFRAME 变化会改变非客户区边框厚度；单独启用最大化按钮无需重算客户区外框。
     let edge_changed = (current ^ wanted) & EDGE_RESIZE != 0;
-    // before 只在普通窗口且边框厚度将变化时测量；最小化或最大化态保留系统记录的还原方式。
+    // SAFETY: hwnd 已核实且持有 WindowOperation，IsIconic 与 IsZoomed 均为只读查询。
     let before = (edge_changed && unsafe { IsIconic(hwnd) == 0 && IsZoomed(hwnd) == 0 })
         .then(|| bounds(hwnd))
         .transpose()?;
@@ -193,6 +194,7 @@ pub(crate) fn apply_policy(hwnd: HWND, locked: Option<bool>) -> Result<(), Strin
         }
         if before.is_some() {
             crate::multi_window_maximize::record_normal(hwnd);
+        // SAFETY: 仅只读复查样式刷新后窗口是否仍处于非最小化的最大化态。
         } else if unsafe { IsIconic(hwnd) == 0 && IsZoomed(hwnd) != 0 } {
             re_expand_maximized = true;
         }

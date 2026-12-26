@@ -170,6 +170,7 @@ fn read_live_player_blocking(pid: u32, scopes: Option<&[String]>) -> Result<Live
         verified.created,
         verified.image
     )));
+    // SAFETY: SHELLEXECUTEINFOW 与所有 UTF-16 结尾指针在本调用栈内全程有效；返回的 hProcess 非空后必经 CloseHandle 关闭。
     unsafe {
         // info：Windows 启动参数与返回句柄。
         let mut info: SHELLEXECUTEINFOW = std::mem::zeroed();

@@ -34,6 +34,7 @@ const ALLOWED_AGENT_STEMS: &[&str] = &[
 ];
 
 // 检查 pid 对应的进程名是否为 expected；不匹配时快速返回错误。
+// SAFETY: 进程快照句柄校验非 INVALID_HANDLE_VALUE 后在返回前由 CloseHandle 释放，PROCESSENTRY32W.dwSize 已初始化。
 pub(crate) unsafe fn validate_pid(pid: u32, expected: &str) -> Result<(), String> {
     let snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
     if snap == INVALID_HANDLE_VALUE {
@@ -64,6 +65,7 @@ pub(crate) unsafe fn validate_pid(pid: u32, expected: &str) -> Result<(), String
 }
 
 /// 在已打开的目标进程句柄上执行三重身份核验（存活/创建时间/完整路径）及架构位宽核验，消除 PID 复用与架构错配。
+// SAFETY: 调用方传入有效的已打开进程句柄 handle，所有输出缓冲区均在栈或 Vec 上按实际容量初始化且不夺取句柄所有权。
 pub(crate) unsafe fn validate_open_handle(
     handle: HANDLE,
     target: &TargetExpectation<'_>,

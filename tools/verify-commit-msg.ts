@@ -1,6 +1,6 @@
 /** @file 校验 Conventional Commits 提交信息格式：<type>(<scope>): <中文祈使句 ≤ 50 字，无尾句号>。 */
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 /** 允许的提交类型白名单。 */
@@ -106,24 +106,69 @@ export function validateCommitMessage(
   return { ok: true };
 }
 
-if (import.meta.main) {
-  const root = fileURLToPath(new URL("..", import.meta.url));
-  const arg = process.argv[2];
-  let message: string;
-  if (!arg) {
-    message = execFileSync("git", ["log", "-1", "--pretty=%B"], {
-      cwd: root,
+/**
+ * 解析命令行入参并返回待校验的提交信息原文，严格区分显式文本（`--message`）与文件（`--file`）。
+ * @param args 除 node 与脚本路径外的命令行参数数组。
+ * @param cwd 无参回退读取最新 Git 提交时的仓库根目录。
+ * @returns 待校验的提交文本；非法标志或目录路径时直接抛出明确异常。
+ */
+export function resolveCliCommitMessage(
+  args: readonly string[],
+  cwd: string,
+): string {
+  if (args.length === 0) {
+    return execFileSync("git", ["log", "-1", "--pretty=%B"], {
+      cwd,
       encoding: "utf8",
     });
-  } else if (existsSync(arg)) {
-    message = readFileSync(arg, "utf8");
-  } else {
-    message = arg;
   }
-  const result = validateCommitMessage(message);
-  if (!result.ok) {
-    console.error(`[verify-commit-msg] 校验失败：${result.reason}`);
+  const first = args[0]!;
+  if (first === "--message" || first === "-m") {
+    if (args.length < 2) {
+      throw new Error("--message 缺少提交标题文本参数。");
+    }
+    return args[1]!;
+  }
+  if (first === "--file" || first === "-f") {
+    const filePath = args[1];
+    if (!filePath) {
+      throw new Error("--file 缺少提交信息文件路径参数。");
+    }
+    if (!existsSync(filePath) || !statSync(filePath).isFile()) {
+      throw new Error(`提交信息文件不存在或不是普通文件：${filePath}`);
+    }
+    return readFileSync(filePath, "utf8");
+  }
+  if (first.startsWith("-")) {
+    throw new Error(
+      `不支持的命令行参数：${first}（请使用 --message 或 --file）`,
+    );
+  }
+  // 兼容本地 Git commit-msg 钩子传入 `.git/COMMIT_EDITMSG` 单文件路径；目录同名时明确拒绝防 EISDIR。
+  if (existsSync(first)) {
+    if (!statSync(first).isFile()) {
+      throw new Error(
+        `路径「${first}」是目录而非提交信息文件；校验纯文本请显式传入 --message。`,
+      );
+    }
+    return readFileSync(first, "utf8");
+  }
+  return first;
+}
+
+if (import.meta.main) {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  try {
+    const message = resolveCliCommitMessage(process.argv.slice(2), root);
+    const result = validateCommitMessage(message);
+    if (!result.ok) {
+      console.error(`[verify-commit-msg] 校验失败：${result.reason}`);
+      process.exit(1);
+    }
+    console.info("[verify-commit-msg] 提交信息格式校验通过。");
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    console.error(`[verify-commit-msg] 参数错误：${reason}`);
     process.exit(1);
   }
-  console.info("[verify-commit-msg] 提交信息格式校验通过。");
 }

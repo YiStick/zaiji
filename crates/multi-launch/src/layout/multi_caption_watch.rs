@@ -57,7 +57,7 @@ struct Watch {
 impl Watch {
     // owner、pid 是已核实的受管主窗口；返回仍属于原进程的事件订阅。
     fn new(owner: HWND, pid: u32) -> Option<Self> {
-        // process 请求只读查询和同步权限，不申请修改或终止权限。
+        // SAFETY: 仅申请只读查询与 SYNCHRONIZE 等待权限，空句柄立即返回 None，有效句柄交由 Watch::drop 关闭。
         let process =
             unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | 0x00100000, 0, pid) };
         if process.is_null() {
@@ -87,7 +87,7 @@ impl Watch {
             EVENT_OBJECT_CLOAKED,
             EVENT_OBJECT_UNCLOAKED,
         ] {
-            // hook 为单一游戏进程的进程外事件订阅；回调位于本客户端，不加载到游戏中。
+            // SAFETY: 订阅本线程进程外 WINEVENT_OUTOFCONTEXT 回调 events::changed，由 Watch::drop 在同一线程卸载。
             let hook = unsafe {
                 SetWinEventHook(
                     event,
@@ -128,6 +128,7 @@ impl Watch {
     fn live(&self) -> bool {
         // pid 是当前主窗口实际所属进程。
         let mut pid = 0;
+        // SAFETY: self.process 为 Watch 持有的有效进程句柄，IsWindow 与 GetWindowThreadProcessId 安全容忍已销毁的 HWND。
         unsafe {
             WaitForSingleObject(self.process, 0) == WAIT_TIMEOUT
                 && IsWindow(self.owner) != 0
@@ -142,10 +143,12 @@ impl Drop for Watch {
         crate::multi_caption_pin_window::remove_owner(self.owner);
         crate::multi_window_maximize::forget(self.owner as usize);
         for hook in &self.hooks {
+            // SAFETY: Watch 仅在消息泵线程内创建与析构，*hook 为有效非空的 WinEvent 钩子句柄。
             unsafe {
                 UnhookWinEvent(*hook);
             }
         }
+        // SAFETY: self.process 由 Watch::new 非空校验后独占持有，析构时仅关闭一次。
         unsafe {
             CloseHandle(self.process);
         }

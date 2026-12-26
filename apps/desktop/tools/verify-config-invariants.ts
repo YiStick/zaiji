@@ -1,8 +1,13 @@
-/** @file 校验单仓库关键配置与架构不变量：Tauri 标识、Vite 热更新排除、子包依赖规范与多开薄壳边界。 */
+/** @file 校验单仓库关键配置与架构不变量：Tauri 标识、Vite 词法/结构热更新排除、子包依赖规范与多开纯 Rust 边界。 */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  cargoTomlDependsOnTauri,
+  extractViteOptimizeExclude,
+  isRecord,
+} from './verify-config-parsers.ts';
 
 /** 单条配置或架构不变量违规记录。 */
 export interface ConfigInvariantViolation {
@@ -12,7 +17,6 @@ export interface ConfigInvariantViolation {
   readonly reason: string;
 }
 
-/** 必须排除预构建以维持 50ms 级源码直出热更新的四大运行态子包。 */
 const REQUIRED_OPTIMIZE_EXCLUDE = [
   '@zaiji/logger',
   '@zaiji/ui',
@@ -20,13 +24,7 @@ const REQUIRED_OPTIMIZE_EXCLUDE = [
   '@zaiji/stage3d',
 ] as const;
 
-/** 不允许出现在运行态子包 dependencies 中的共享宿主依赖（仅允许 peerDependencies / devDependencies）。 */
 const FORBIDDEN_PACKAGE_RUNTIME_DEPS = new Set(['react', 'react-dom', 'three']);
-
-/** 判断未知值是否为普通字典对象。 */
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
-}
 
 /** 读取并解析仓库内 JSON 文件，返回 unknown 边界。 */
 function readJsonUnknown(absPath: string): unknown {
@@ -46,7 +44,6 @@ export function auditConfigInvariants(
   const violations: ConfigInvariantViolation[] = [];
   const normalized = files.map((file) => file.replaceAll('\\', '/'));
 
-  // 1. Tauri 核心应用标识与产品名不可漂移（避免用户数据目录与安装路径断裂）。
   const tauriConfPath = 'apps/desktop/src-tauri/tauri.conf.json';
   const tauriRaw = readJsonUnknown(resolve(root, tauriConfPath));
   if (!isRecord(tauriRaw)) {
@@ -72,24 +69,19 @@ export function auditConfigInvariants(
     }
   }
 
-  // 2. Vite optimizeDeps.exclude 必须包含四大运行态子包。
   const vitePath = 'apps/desktop/vite.config.ts';
-  const viteContent = readFileSync(resolve(root, vitePath), 'utf8');
-  const excludeMatch = /optimizeDeps\s*:\s*\{[\s\S]*?exclude\s*:\s*\[([^\]]*)\]/m.exec(viteContent);
-  if (!excludeMatch) {
-    violations.push({ file: vitePath, reason: '缺少 optimizeDeps.exclude 配置段。' });
+  const viteAbs = resolve(root, vitePath);
+  const excludedSet = extractViteOptimizeExclude(readFileSync(viteAbs, 'utf8'));
+  if (!excludedSet) {
+    violations.push({ file: vitePath, reason: '缺少有效的 optimizeDeps.exclude 数组配置段。' });
   } else {
     for (const pkg of REQUIRED_OPTIMIZE_EXCLUDE) {
-      if (!excludeMatch[1]!.includes(`'${pkg}'`) && !excludeMatch[1]!.includes(`"${pkg}"`)) {
-        violations.push({
-          file: vitePath,
-          reason: `optimizeDeps.exclude 缺少运行态子包 ${pkg}。`,
-        });
+      if (!excludedSet.has(pkg)) {
+        violations.push({ file: vitePath, reason: `optimizeDeps.exclude 缺少运行态子包 ${pkg}。` });
       }
     }
   }
 
-  // 3. 子包 package.json：内部依赖必须使用 workspace:*；react/react-dom/three 严禁进入 dependencies。
   const pkgManifests = normalized.filter((f) => /^packages\/[^/]+\/package\.json$/.test(f));
   for (const manifest of pkgManifests) {
     const abs = resolve(root, manifest);
@@ -112,33 +104,27 @@ export function auditConfigInvariants(
     }
   }
 
-  // 4. crates/multi-launch 严禁依赖任何 tauri crate。
   const multiCargoPath = 'crates/multi-launch/Cargo.toml';
-  const multiCargo = readFileSync(resolve(root, multiCargoPath), 'utf8');
-  const depSection = /\[dependencies\]([\s\S]*?)(?:\n\[|$)/.exec(multiCargo)?.[1] ?? '';
-  if (/^\s*tauri(?:[-_][a-z0-9_-]+)?\s*=/im.test(depSection)) {
+  if (cargoTomlDependsOnTauri(readFileSync(resolve(root, multiCargoPath), 'utf8'))) {
     violations.push({
       file: multiCargoPath,
-      reason: '纯 Rust 核心库 crates/multi-launch 严禁引入任何 tauri 依赖。',
+      reason: '纯 Rust 核心库 crates/multi-launch 严禁在任何依赖表引入 tauri 依赖。',
     });
   }
 
-  // 5. apps/desktop/src-tauri/src/multi/** 必须保持薄 IPC 壳层，严禁直接导入 windows_sys。
   const multiShellFiles = normalized.filter((f) =>
     /^apps\/desktop\/src-tauri\/src\/multi\/.+\.rs$/.test(f),
   );
   for (const rsFile of multiShellFiles) {
     const abs = resolve(root, rsFile);
     if (!existsSync(abs)) continue;
-    const src = readFileSync(abs, 'utf8');
-    if (/\bwindows_sys\b/.test(src)) {
+    if (/\bwindows_sys\b/.test(readFileSync(abs, 'utf8'))) {
       violations.push({
         file: rsFile,
         reason: 'Tauri 多开薄适配层严禁直接调用 windows_sys，请下沉至 crates/multi-launch。',
       });
     }
   }
-
   return violations;
 }
 

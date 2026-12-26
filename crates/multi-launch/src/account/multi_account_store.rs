@@ -198,7 +198,11 @@ pub fn view(record: &AccountRecord) -> Result<AccountView, String> {
             .unwrap_or_else(|| record.label.clone()),
         role: record.role.clone(),
         running,
-        window_id: running.then(|| record.active.as_ref().unwrap().window_id.clone()),
+        window_id: record
+            .active
+            .as_ref()
+            .filter(|_| running)
+            .map(|proc_info| proc_info.window_id.clone()),
         expected_role: record.expected_role.clone(),
         binding_window_id: record.binding_window_id.clone(),
         binding_verified: record.binding_verified,

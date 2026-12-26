@@ -33,6 +33,7 @@ fn with_schedule(update: impl FnOnce(&mut schedule::CaptionSchedule)) {
 }
 
 /// 全局前景窗口切换回调：立即刷新全部可见自绘浮层的激活/失焦墨色与 Z 序。
+// SAFETY: 签名符合 Win32 WINEVENTPROC 调用约定，仅在注册钩子的专用消息泵线程由系统派发且不跨边界展开。
 pub(super) unsafe extern "system" fn foreground_changed(
     _: HWINEVENTHOOK,
     _: u32,
@@ -75,6 +76,7 @@ fn dispatch_zoom(target: usize, action: Option<crate::multi_window_maximize::Zoo
 }
 
 /// 按游戏进程订阅的系统事件回调；处理最小化隐藏、拖动隐藏/恢复与位置变更合并。
+// SAFETY: 签名符合 Win32 WINEVENTPROC 调用约定，所有线程局部借用均采用 try_borrow 避免重入冲突。
 pub(super) unsafe extern "system" fn changed(
     _: HWINEVENTHOOK,
     event: u32,

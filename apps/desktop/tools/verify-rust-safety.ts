@@ -1,8 +1,9 @@
-/** @file 静态门禁：校验 Rust 生产代码的 `// SAFETY:` 契约与禁止新增裸 `.unwrap()`，严格零新增回归。 */
+/** @file 静态门禁：校验全仓 Rust 生产代码的 `// SAFETY:` / `# Safety` 契约与禁止新增裸 `.unwrap()`。 */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { scanProductionRustLines } from './rust-production-scanner.ts';
 import { RUST_SAFETY_BASELINE, type RustSafetyQuota } from './rust-safety-baseline.ts';
 
 /** 单条 Rust 安全违规记录。 */
@@ -13,43 +14,58 @@ export interface RustSafetyViolation {
   readonly reason: string;
 }
 
-/** 判定路径是否为受检的 Rust 生产源码（跳过独立测试文件与 test_window 辅助）。 */
-function isProductionRustSource(normalizedPath: string): boolean {
+/** 匹配 unsafe 函数定义（`fn <ident>`）、extern 块（`extern {`）、impl 或 trait 声明（天然排除 `fn(...)` 函数指针类型）。 */
+const UNSAFE_ITEM_DECL_RE =
+  /\bunsafe\s+(?:(?:extern\s+)?fn\s+[A-Za-z_]|extern\s*\{|impl\b|trait\b)/;
+
+/** 判定路径是否为受检的 Rust 生产源码（覆盖多开核心库、Tauri 原生壳与随包交付的 live-reader）。 */
+export function isProductionRustSource(normalizedPath: string): boolean {
+  if (!normalizedPath.endsWith('.rs')) return false;
   const inScope =
     normalizedPath.startsWith('crates/multi-launch/src/') ||
-    normalizedPath.startsWith('apps/desktop/src-tauri/src/');
-  if (!inScope || !normalizedPath.endsWith('.rs')) return false;
-  return !/(?:^|\/|_)tests?\.rs$|_tests?_|test_window|fixture/i.test(normalizedPath);
+    normalizedPath.startsWith('apps/desktop/src-tauri/src/') ||
+    (normalizedPath.startsWith('crates/live-reader/') &&
+      !normalizedPath.startsWith('crates/live-reader/tests/') &&
+      !normalizedPath.startsWith('crates/live-reader/mock/'));
+  if (!inScope) return false;
+  return !/(?:^|\/|[_-])tests?\.rs$|_tests?_|test_window|fixture/i.test(normalizedPath);
 }
 
-/** 截断文件末尾的 `#[cfg(test)]` 模块与测试辅助段落，只保留生产编译行。 */
+/** 提取非 `#[cfg(test)]` 的生产编译源码行（保留完整词法跳过能力，绝不因顶部测试导入截断后续代码）。 */
 export function extractProductionRustLines(source: string): readonly string[] {
-  const lines = source.split(/\r?\n/);
-  const kept: string[] = [];
-  for (const line of lines) {
-    if (/^\s*#\[cfg\(test\)\]/.test(line)) break;
-    kept.push(line);
-  }
-  return kept;
+  return scanProductionRustLines(source).map((item) => item.raw);
 }
 
-/** 统计单份生产 Rust 源码中未标注 SAFETY 的 unsafe 块数与裸 `.unwrap()` 数。 */
+/** 判断指定 1-based 行号上方邻近注释窗口内是否声明了 `// SAFETY:` 或 `/// # Safety` 契约。 */
+function hasNearbySafetyDoc(rawLines: readonly string[], lineNo: number): boolean {
+  const endIdx = lineNo - 1;
+  const startIdx = Math.max(0, endIdx - 6);
+  return rawLines
+    .slice(startIdx, endIdx + 1)
+    .some((prev) => /\/\/\s*SAFETY\s*:|\/\/\/\s*#\s*Safety\b/i.test(prev));
+}
+
+/** 统计单份生产 Rust 源码中未标注 SAFETY 的 unsafe 块/声明数与裸 `.unwrap()` 数。 */
 export function countProductionRustSafetyIssues(source: string): RustSafetyQuota {
-  const lines = extractProductionRustLines(source);
+  const rawLines = source.split(/\r?\n/);
+  const prodLines = scanProductionRustLines(source);
   let undocumentedUnsafe = 0;
   let unwrapCalls = 0;
-  for (let i = 0; i < lines.length; i += 1) {
-    const trimmed = lines[i]!.trim();
-    if (trimmed.startsWith('//')) continue;
-    const codeOnly = trimmed.replace(/\/\/.*$/, '');
-    if (/\bunsafe\s*\{/.test(codeOnly) || /\bunsafe\s+fn\b/.test(codeOnly)) {
-      const windowStart = Math.max(0, i - 4);
-      const hasSafety = lines
-        .slice(windowStart, i + 1)
-        .some((prev) => /\/\/\s*SAFETY\s*:/i.test(prev));
-      if (!hasSafety) undocumentedUnsafe += 1;
+
+  for (let idx = 0; idx < prodLines.length; idx += 1) {
+    const { lineNo, code } = prodLines[idx]!;
+    if (!code) continue;
+    const nextCode = prodLines[idx + 1]?.code ?? '';
+    const hasInlineUnsafeBlock = /\bunsafe\s*\{/.test(code);
+    const hasSplitLineUnsafeBlock = /\bunsafe$/.test(code) && nextCode.startsWith('{');
+    const hasUnsafeItemDecl = UNSAFE_ITEM_DECL_RE.test(code);
+
+    if (hasInlineUnsafeBlock || hasSplitLineUnsafeBlock || hasUnsafeItemDecl) {
+      if (!hasNearbySafetyDoc(rawLines, lineNo)) {
+        undocumentedUnsafe += 1;
+      }
     }
-    const unwraps = codeOnly.match(/\.unwrap\(\s*\)/g);
+    const unwraps = code.match(/\.unwrap\(\s*\)/g);
     if (unwraps) unwrapCalls += unwraps.length;
   }
   return { undocumentedUnsafe, unwrapCalls };
@@ -89,7 +105,7 @@ export function auditRustSafety(
     if (actual.undocumentedUnsafe > quota.undocumentedUnsafe) {
       violations.push({
         file,
-        reason: `新增未标注 \`// SAFETY:\` 的 unsafe 块（当前 ${actual.undocumentedUnsafe}，基线上限 ${quota.undocumentedUnsafe}）。`,
+        reason: `新增未标注 \`// SAFETY:\` 的 unsafe 块或声明（当前 ${actual.undocumentedUnsafe}，基线上限 ${quota.undocumentedUnsafe}）。`,
       });
     }
     if (actual.unwrapCalls > quota.unwrapCalls) {

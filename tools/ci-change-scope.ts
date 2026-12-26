@@ -2,6 +2,11 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import {
+  DOMAIN_RULES,
+  FORCE_ALL_PATTERNS,
+  PURE_DOC_PATTERNS,
+} from "./ci-change-rules.ts";
 
 /** CI 各检查域与 Rust 子模块执行开关。 */
 export interface CiChangeScope {
@@ -25,58 +30,6 @@ export interface CiChangeScope {
   readonly reasons: readonly string[];
 }
 
-/** 单条路径归类规则（顺序敏感：特例在前，通配在后）。 */
-interface ScopeRule {
-  readonly match: RegExp;
-  readonly reason: string;
-  readonly flags: Partial<
-    Pick<
-      CiChangeScope,
-      | "runFrontend"
-      | "runDesktop"
-      | "runRustMultiLaunch"
-      | "runRustReader"
-      | "runRustDesktopNative"
-      | "runRustProbes"
-    >
-  >;
-}
-
-/** 纯文档与协作模板白名单（仅运行前置 repo-guard，跳过 Windows 构建）。 */
-const PURE_DOC_PATTERNS: readonly RegExp[] = [
-  /^(?:README|CONTRIBUTING|SECURITY|AGENTS|CHANGELOG)\.md$/i,
-  /^LICENSE$/i,
-  /^(?:docs|apps\/desktop\/docs|apps\/desktop\/references)\//,
-  /^(?:crates|probes|packages)\/[^/]+\/README\.md$/i,
-  /^apps\/desktop\/src-tauri\/config-guide\.md$/i,
-  /^\.github\/(?:ISSUE_TEMPLATE\/.+|PULL_REQUEST_TEMPLATE\.md|CODEOWNERS)$/,
-  /^\.(?:gitignore|gitattributes)$/,
-];
-
-/** 公共基础设施路径（任一命中即 Fail-closed 强制全量）。 */
-const FORCE_ALL_PATTERNS: readonly RegExp[] = [
-  /^\.github\/workflows\//,
-  /^(?:package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|tsconfig\.base\.json)$/,
-  /^(?:tools|apps\/desktop\/tools)\//,
-];
-
-/** 业务与内核路径规则表。 */
-const DOMAIN_RULES: readonly ScopeRule[] = [
-  { match: /^packages\/asset-extractor\/unpacker-rs\//, reason: "解包器 Rust", flags: { runRustProbes: true } },
-  { match: /^packages\/asset-extractor\//, reason: "离线提取台前端", flags: { runFrontend: true } },
-  { match: /^packages\/(?:logger|ui|game-assets|stage3d)\//, reason: "运行态子包", flags: { runFrontend: true, runDesktop: true } },
-  { match: /^apps\/desktop\/public\/assets\/pets\/shiranui-3d\//, reason: "内置默认桌崽打包资源", flags: { runFrontend: true, runDesktop: true, runRustDesktopNative: true } },
-  {
-    match: /^(?:apps\/desktop\/(?:src|tests|public)\/|apps\/desktop\/(?:index\.html|package\.json|vite\.config\.[^/]+|vitest\.[^/]+|tsconfig[^/]*\.json|eslint\.config\.[^/]+|prettier\.config\.[^/]+)$)/,
-    reason: "桌面端前端与测试",
-    flags: { runFrontend: true, runDesktop: true },
-  },
-  { match: /^crates\/multi-launch\//, reason: "多开核心库", flags: { runRustMultiLaunch: true, runRustDesktopNative: true } },
-  { match: /^crates\/live-reader\//, reason: "只读读取器", flags: { runRustReader: true, runRustDesktopNative: true } },
-  { match: /^apps\/desktop\/src-tauri\//, reason: "Tauri 原生桌面壳", flags: { runRustDesktopNative: true } },
-  { match: /^probes\//, reason: "独立探针", flags: { runRustProbes: true } },
-];
-
 /** 返回全量执行的门禁作用域。@param reason 触发全量原因。@returns 全量开关集合。 */
 function buildFullScope(reason: string): CiChangeScope {
   return {
@@ -98,7 +51,10 @@ function buildFullScope(reason: string): CiChangeScope {
  * @param forceAll 是否外部显式要求全量运行（如定时巡检、手动触发或无 diff 基线）。
  * @returns 精确的计算结果。
  */
-export function classifyChangedFiles(files: readonly string[], forceAll = false): CiChangeScope {
+export function classifyChangedFiles(
+  files: readonly string[],
+  forceAll = false,
+): CiChangeScope {
   if (forceAll) return buildFullScope("显式触发全量门禁");
 
   const state = {
@@ -114,29 +70,42 @@ export function classifyChangedFiles(files: readonly string[], forceAll = false)
   for (const raw of files) {
     const file = raw.trim().replaceAll("\\", "/").replace(/^\.\//, "");
     if (!file) continue;
+    if (FORCE_ALL_PATTERNS.some((pattern) => pattern.test(file))) {
+      return buildFullScope(`公共基础设施变更：${file}`);
+    }
     if (PURE_DOC_PATTERNS.some((pattern) => pattern.test(file))) {
       reasons.add("文档/协作配置");
       continue;
-    }
-    if (FORCE_ALL_PATTERNS.some((pattern) => pattern.test(file))) {
-      return buildFullScope(`公共基础设施变更：${file}`);
     }
     const matched = DOMAIN_RULES.find((rule) => rule.match.test(file));
     if (!matched) return buildFullScope(`未归类路径兜底全量：${file}`);
     Object.assign(state, {
       runFrontend: state.runFrontend || Boolean(matched.flags.runFrontend),
       runDesktop: state.runDesktop || Boolean(matched.flags.runDesktop),
-      runRustMultiLaunch: state.runRustMultiLaunch || Boolean(matched.flags.runRustMultiLaunch),
-      runRustReader: state.runRustReader || Boolean(matched.flags.runRustReader),
-      runRustDesktopNative: state.runRustDesktopNative || Boolean(matched.flags.runRustDesktopNative),
-      runRustProbes: state.runRustProbes || Boolean(matched.flags.runRustProbes),
+      runRustMultiLaunch:
+        state.runRustMultiLaunch || Boolean(matched.flags.runRustMultiLaunch),
+      runRustReader:
+        state.runRustReader || Boolean(matched.flags.runRustReader),
+      runRustDesktopNative:
+        state.runRustDesktopNative ||
+        Boolean(matched.flags.runRustDesktopNative),
+      runRustProbes:
+        state.runRustProbes || Boolean(matched.flags.runRustProbes),
     });
     reasons.add(matched.reason);
   }
 
   const runRust =
-    state.runRustMultiLaunch || state.runRustReader || state.runRustDesktopNative || state.runRustProbes;
-  return { ...state, runRust, forceAll: false, reasons: reasons.size > 0 ? [...reasons] : ["无文件变更"] };
+    state.runRustMultiLaunch ||
+    state.runRustReader ||
+    state.runRustDesktopNative ||
+    state.runRustProbes;
+  return {
+    ...state,
+    runRust,
+    forceAll: false,
+    reasons: reasons.size > 0 ? [...reasons] : ["无文件变更"],
+  };
 }
 
 /** 读取 CLI 具名参数值。@param args 命令行参数。@param flag 参数名。@returns 参数值或 undefined。 */
@@ -146,15 +115,24 @@ function readFlag(args: readonly string[], flag: string): string | undefined {
 }
 
 /** 采集 git diff 变更文件；无基线或命令失败时返回 null 以触发 Fail-closed 全量兜底。 */
-function readGitChangedFiles(cwd: string, base: string | undefined, head: string, threeDot: boolean): readonly string[] | null {
+function readGitChangedFiles(
+  cwd: string,
+  base: string | undefined,
+  head: string,
+  threeDot: boolean,
+): readonly string[] | null {
   if (!base || /^0+$/.test(base)) return null;
   const range = threeDot ? `${base}...${head}` : `${base}..${head}`;
   try {
-    const out = execFileSync("git", ["diff", "--name-only", "--no-renames", range], {
-      cwd,
-      encoding: "utf8",
-      maxBuffer: 8 * 1024 ** 2,
-    });
+    const out = execFileSync(
+      "git",
+      ["diff", "--name-only", "--no-renames", range],
+      {
+        cwd,
+        encoding: "utf8",
+        maxBuffer: 8 * 1024 ** 2,
+      },
+    );
     return out.split(/\r?\n/).filter(Boolean);
   } catch {
     return null;
@@ -167,10 +145,19 @@ if (import.meta.main) {
   const explicitForce = args.includes("--force-all");
   const files = explicitForce
     ? []
-    : readGitChangedFiles(root, readFlag(args, "--base"), readFlag(args, "--head") ?? "HEAD", !args.includes("--two-dot"));
-  const scope = files === null ? buildFullScope("缺少有效 Git Diff 基线，触发安全全量兜底") : classifyChangedFiles(files, explicitForce);
+    : readGitChangedFiles(
+        root,
+        readFlag(args, "--base"),
+        readFlag(args, "--head") ?? "HEAD",
+        !args.includes("--two-dot"),
+      );
+  const scope =
+    files === null
+      ? buildFullScope("缺少有效 Git Diff 基线，触发安全全量兜底")
+      : classifyChangedFiles(files, explicitForce);
 
-  const outputPath = readFlag(args, "--github-output") ?? process.env.GITHUB_OUTPUT;
+  const outputPath =
+    readFlag(args, "--github-output") ?? process.env.GITHUB_OUTPUT;
   if (outputPath) {
     const output = [
       `run_frontend=${scope.runFrontend}`,
