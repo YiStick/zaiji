@@ -12,7 +12,6 @@
   }
   .discard-card-head {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: var(--z-space-2);
     min-width: 0;
@@ -24,7 +23,18 @@
     flex-shrink: 0;
   }
   .discard-card-title {
-    flex: 1 1 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .discard-card-title-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 6px;
     min-width: 0;
   }
   .discard-card-name {
@@ -36,12 +46,44 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  /* 副信息行固定最小高度并在极端窄宽或放大字号时允许换行，保证等高对齐且不溢出边界。 */
+  .discard-card-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px 6px;
+    min-width: 0;
+    min-height: 20px;
+  }
   .discard-card-meta {
-    margin: 2px 0 0;
+    margin: 0;
     font-size: var(--z-type-meta);
     line-height: 1.2;
     color: var(--z-text-2);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  /* 首领固有属性紧凑胶囊：置于头部号位行右侧，清透香槟金高亮且与分级徽章右边缘齐平。 */
+  .discard-innate-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    padding: 1px 6px 1px 3px;
+    border: 1px solid var(--discard-innate-border, var(--z-warning-bd));
+    border-radius: 6px;
+    background: var(--discard-innate-bg, var(--z-warning-bg));
+    color: var(--discard-innate-ink, var(--z-warning-fg));
+    font-size: var(--z-type-badge);
+    font-weight: 600;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .discard-innate-name,
+  .discard-innate-val {
     white-space: nowrap;
   }
   /* 右上分级徽章采用柔和浅底 Soft Pill，兼顾高对比与温和观感。 */
@@ -49,7 +91,7 @@
     display: inline-flex;
     align-items: center;
     margin-left: auto;
-    padding: 2px 9px;
+    padding: 2px 8px;
     border-radius: var(--z-radius-pill);
     border: 1px solid transparent;
     font-size: var(--z-type-meta);
