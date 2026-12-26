@@ -1,6 +1,7 @@
-/** @file 提供全量 78 套御魂图标目录、属性中文映射及号位合法主属性白名单。 */
+/** @file 提供全量 78 套御魂图标目录、属性原版中文映射及号位合法主属性白名单。 */
 import soulCatalog from '../../../shared/catalog/data/soul-catalog.json';
 import { suitDirections } from '../../../shared/catalog/soul-directions';
+import { SOUL_ATTR_NAMES } from '../../souls/souls';
 
 /** 单个御魂套装的目录元数据。 */
 export interface SoulSetOption {
@@ -34,20 +35,8 @@ export const SOUL_EFFECTIVE_ATTR_SET: ReadonlySet<string> = new Set(
   SOUL_EFFECTIVE_ATTR_OPTIONS.map((item) => item.key),
 );
 
-/** 全部 11 项主/副属性中文映射。 */
-export const SOUL_ATTR_LABELS: Readonly<Record<string, string>> = {
-  attackAdditionVal: '固定攻击',
-  attackAdditionRate: '攻击加成',
-  defenseAdditionVal: '固定防御',
-  defenseAdditionRate: '防御加成',
-  maxHpAdditionVal: '固定生命',
-  maxHpAdditionRate: '生命加成',
-  speedAdditionVal: '速度',
-  critRateAdditionVal: '暴击',
-  critPowerAdditionVal: '暴击伤害',
-  debuffEnhance: '效果命中',
-  debuffResist: '效果抵抗',
-};
+/** 全部 11 项主/副属性原版中文映射（复用御魂公共展示字典，与游戏内词条文字保持一致）。 */
+export const SOUL_ATTR_LABELS: Readonly<Record<string, string>> = SOUL_ATTR_NAMES;
 
 /** 6 种首领固有属性选项。 */
 export const SOUL_INNATE_STAT_OPTIONS: readonly SoulAttrOption[] = [
