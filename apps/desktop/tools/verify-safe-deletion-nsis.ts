@@ -31,6 +31,8 @@ export function verifyNsisSafeContractWith(
     '!macro ZaijiClassifyReparseTag',
     'StrLen $1 $0',
     '!macro ZaijiPrepareSafeOldUninstall',
+    '!macro ZaijiNormalizeSafeInstDirSilent',
+    '!insertmacro ZaijiNormalizeSafeInstDirSilent',
   ]) {
     if (!hooksText.includes(snippet)) {
       violations.push({ file: hooksRel, reason: `缺少必需的重解析点安全防护片段：${snippet}` });

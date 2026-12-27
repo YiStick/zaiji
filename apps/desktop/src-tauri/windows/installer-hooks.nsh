@@ -353,18 +353,15 @@ FunctionEnd
   StrCpy ${OUT_SAFE_VAR} $ZaijiMacroReturnTmp
 !macroend
 
-; 目录选择页离开回调：拦截裸盘符根（如 D:\）或不含崽记标识的非空共享目录（如 D:\Games），自动引导安装至独立 \Zaiji 子目录。
-!macro DEFINE_ZAIJI_DIRECTORY_PAGE_LEAVE
-Function ZaijiDirectoryPageLeave
+; 检测已剥离尾斜杠的目标目录是否属于受禁顶层根目录或已包含非崽记文件的混放目录（1 = 需收敛至 \${INSTALLDIRNAME} 子目录，0 = 安全可用）。
+!macro ZaijiDetectUnsafeCoHabitationDir CLEAN_DIR_VAR OUT_NEEDS_SUBDIR_VAR
   Push $6
   Push $7
   Push $8
   Push $9
   Push $R8
   Push $R9
-
-  StrCpy $8 $INSTDIR
-  !insertmacro ZaijiStripTrailingSeparators $8
+  StrCpy $8 ${CLEAN_DIR_VAR}
   StrCpy $9 0
   !insertmacro ZaijiIsForbiddenRootDir $8 $R9
   ${If} $R9 <> 0
@@ -399,6 +396,43 @@ Function ZaijiDirectoryPageLeave
       ${EndIf}
     ${EndIf}
   ${EndIf}
+  StrCpy $ZaijiMacroReturnTmp $9
+  Pop $R9
+  Pop $R8
+  Pop $9
+  Pop $8
+  Pop $7
+  Pop $6
+  StrCpy ${OUT_NEEDS_SUBDIR_VAR} $ZaijiMacroReturnTmp
+!macroend
+
+; 静默（/S）、被动（/P）或命令行 /D= 直装兜底防混放守卫：
+; 当界面目录页被跳过时，在释放任何文件与写入卸载注册表前自动将盘符根或非空非崽记目录收敛至 "$8\${INSTALLDIRNAME}" 并同步 $OUTDIR。
+!macro ZaijiNormalizeSafeInstDirSilent
+  Push $8
+  Push $9
+  StrCpy $8 "$INSTDIR"
+  !insertmacro ZaijiStripTrailingSeparators $8
+  !insertmacro ZaijiDetectUnsafeCoHabitationDir $8 $9
+  ${If} $9 = 1
+    StrCpy $INSTDIR "$8\${INSTALLDIRNAME}"
+  ${Else}
+    StrCpy $INSTDIR $8
+  ${EndIf}
+  SetOutPath "$INSTDIR"
+  Pop $9
+  Pop $8
+!macroend
+
+; 目录选择页离开回调：拦截裸盘符根（如 D:\）或不含崽记标识的非空共享目录（如 D:\Games），自动引导安装至独立 \Zaiji 子目录。
+!macro DEFINE_ZAIJI_DIRECTORY_PAGE_LEAVE
+Function ZaijiDirectoryPageLeave
+  Push $8
+  Push $9
+
+  StrCpy $8 $INSTDIR
+  !insertmacro ZaijiStripTrailingSeparators $8
+  !insertmacro ZaijiDetectUnsafeCoHabitationDir $8 $9
 
   ${If} $9 = 1
     ${If} ${Silent}
@@ -408,12 +442,8 @@ Function ZaijiDirectoryPageLeave
     ${Else}
       MessageBox MB_ICONQUESTION|MB_OKCANCEL "所选目录为磁盘根路径或已包含其他文件。为保护您的现有文件不被混放影响，${PRODUCTNAME} 将安装至独立子目录：$\r$\n$8\${INSTALLDIRNAME}$\r$\n$\r$\n点击“确定”使用该子目录继续安装，或点击“取消”重新选择。" IDOK zaiji_dir_accept IDCANCEL zaiji_dir_cancel
       zaiji_dir_cancel:
-      Pop $R9
-      Pop $R8
       Pop $9
       Pop $8
-      Pop $7
-      Pop $6
       Abort
       zaiji_dir_accept:
       StrCpy $INSTDIR "$8\${INSTALLDIRNAME}"
@@ -422,12 +452,8 @@ Function ZaijiDirectoryPageLeave
     StrCpy $INSTDIR $8
   ${EndIf}
 
-  Pop $R9
-  Pop $R8
   Pop $9
   Pop $8
-  Pop $7
-  Pop $6
 FunctionEnd
 !macroend
 
@@ -674,8 +700,9 @@ FunctionEnd
 !macroend
 
 !macro NSIS_HOOK_PREINSTALL
-  ; 包内主程序和读取组件均为必需文件；覆盖升级前使用 LogicLib 检测当前及历史安装目录中运行中的旧版主程序。
+  ; 包内主程序和读取组件均为必需文件；先对静默/被动及 /D= 路径执行防混放收敛，再检测当前及历史安装目录运行态。
   AllowSkipFiles off
+  !insertmacro ZaijiNormalizeSafeInstDirSilent
   ${If} ${FileExists} "$INSTDIR\崽记.exe"
     !insertmacro CheckIfAppIsRunning "$INSTDIR\崽记.exe" "${PRODUCTNAME}"
   ${EndIf}
@@ -690,11 +717,16 @@ FunctionEnd
     !insertmacro CheckIfAppIsRunning "$ZaijiLegacyInstDir\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
   ${EndIf}
   ReadRegStr $9 SHCTX "Software\stick\${PRODUCTNAME}" ""
+  !insertmacro ZaijiStripTrailingSeparators $9
   ${If} $9 != ""
   ${AndIf} $9 != "$INSTDIR"
   ${AndIf} $9 != "$ZaijiLegacyInstDir"
-  ${AndIf} ${FileExists} "$9\崽记.exe"
-    !insertmacro CheckIfAppIsRunning "$9\崽记.exe" "${PRODUCTNAME}"
+    ${If} ${FileExists} "$9\崽记.exe"
+      !insertmacro CheckIfAppIsRunning "$9\崽记.exe" "${PRODUCTNAME}"
+    ${EndIf}
+    ${If} ${FileExists} "$9\${MAINBINARYNAME}.exe"
+      !insertmacro CheckIfAppIsRunning "$9\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
+    ${EndIf}
   ${EndIf}
 !macroend
 
