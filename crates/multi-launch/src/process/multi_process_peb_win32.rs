@@ -9,6 +9,13 @@ use windows_sys::Win32::{
     },
 };
 
+#[path = "multi_process_peb_arch.rs"]
+mod arch;
+pub(super) use arch::is_supported_x64_target;
+
+/// 编译期静态断言：当前 PEB 与 `UNICODE_STRING` 硬编码偏移专用于 64 位指针宽度架构。
+const _: () = assert!(usize::BITS == 64);
+
 /// `CurrentDirectory.DosPath` 字节读取硬上限（32 KiB）。
 const MAX_DIR_BYTES: usize = 32 * 1024;
 /// 进程环境块字节读取硬上限（512 KiB），防止畸形指针引发大内存分配。

@@ -157,16 +157,21 @@ pub fn view(record: &AccountRecord) -> Result<AccountView, String> {
         .map(is_running)
         .transpose()?
         .unwrap_or(false);
-    Ok(AccountView {
-        id: record.id.clone(),
-        label: record
+    let label = if !record.auto_label && !record.label.trim().is_empty() {
+        record.label.clone()
+    } else {
+        record
             .role
             .as_ref()
             .or(record.expected_role.as_ref())
             .map(|role| {
                 crate::multi_account_names::label(&role.name, role.server_id, role.old_server_id)
             })
-            .unwrap_or_else(|| record.label.clone()),
+            .unwrap_or_else(|| record.label.clone())
+    };
+    Ok(AccountView {
+        id: record.id.clone(),
+        label,
         role: record.role.clone(),
         running,
         window_id: record

@@ -71,14 +71,27 @@ impl StartupLayoutInput {
         {
             return Err("启动布局版本无效。".into());
         }
-        let ids: HashSet<_> = self.windows.iter().map(|window| &window.id).collect();
+        for window in &self.windows {
+            crate::multi_launch::validate_id(&window.id)?;
+            if !crate::multi_layout_math::valid_size(window.width, window.height) {
+                return Err("窗口宽高无效。".into());
+            }
+            if self.mode == "custom" && !crate::multi_layout_math::valid_coord(window.x, window.y) {
+                return Err("窗口自定义坐标超出允许范围。".into());
+            }
+        }
+        let norm = |s: &str| s.trim().to_ascii_lowercase();
+        let ids: HashSet<String> = self.windows.iter().map(|w| norm(&w.id)).collect();
+        let selected_norm: Vec<String> = self.selected_ids.iter().map(|s| norm(s)).collect();
+        let hint_keys: Vec<String> = self.frame_hints.keys().map(|s| norm(s)).collect();
         if self.windows.is_empty()
             || self.windows.len() > 50
             || ids.len() != self.windows.len()
-            || self.selected_ids.iter().collect::<HashSet<_>>().len() != self.selected_ids.len()
-            || self.selected_ids.iter().any(|id| !ids.contains(id))
+            || selected_norm.iter().collect::<HashSet<_>>().len() != self.selected_ids.len()
+            || selected_norm.iter().any(|id| !ids.contains(id))
             || self.frame_hints.len() > 50
-            || self.frame_hints.keys().any(|id| !ids.contains(id))
+            || hint_keys.len() != self.frame_hints.len()
+            || hint_keys.iter().any(|id| !ids.contains(id))
         {
             return Err("启动排列配置无效。".into());
         }
@@ -95,12 +108,6 @@ impl StartupLayoutInput {
             self.align_y.as_deref(),
             self.keep_aspect,
         )?;
-        for window in &self.windows {
-            crate::multi_launch::validate_id(&window.id)?;
-            if !crate::multi_layout_math::valid_size(window.width, window.height) {
-                return Err("窗口宽高无效。".into());
-            }
-        }
         for hint in self.frame_hints.values().chain(self.fallback_hint.iter()) {
             hint.frame()?;
         }
@@ -110,12 +117,25 @@ impl StartupLayoutInput {
 
 /// 执行内部收尾，state只提供托管身份；不信任前端缓存的运行状态或裸窗口句柄。
 pub(crate) fn execute(
-    input: StartupLayoutInput,
+    mut input: StartupLayoutInput,
     state: &crate::multi_launch::LaunchState,
     received: Instant,
     worker_queue_ms: f64,
 ) -> Result<StartupLayoutReport, String> {
     input.validate()?;
+    for window in &mut input.windows {
+        window.id = crate::multi_launch::normalize_id(&window.id)?;
+    }
+    input.selected_ids = input
+        .selected_ids
+        .iter()
+        .map(|id| crate::multi_launch::normalize_id(id))
+        .collect::<Result<Vec<_>, _>>()?;
+    input.frame_hints = input
+        .frame_hints
+        .into_iter()
+        .map(|(k, v)| Ok::<_, String>((crate::multi_launch::normalize_id(&k)?, v)))
+        .collect::<Result<HashMap<_, _>, _>>()?;
     let _dpi = crate::multi_layout::DpiScope::new()?;
     let began = Instant::now();
     // 严格仅解析本次目标/勾选窗口，避免将其他显示器或未勾选的运行窗口卷入重排。
@@ -168,10 +188,13 @@ pub(crate) fn execute(
 
 /// 保持原配置相对顺序，仅保留本次选中的目标窗口集合（未启动勾选项保留占位）。
 fn planned(windows: Vec<WindowSize>, selected: &[String]) -> Vec<WindowSize> {
-    let selected: HashSet<&str> = selected.iter().map(String::as_str).collect();
+    let selected: HashSet<String> = selected
+        .iter()
+        .map(|id| id.trim().to_ascii_lowercase())
+        .collect();
     windows
         .into_iter()
-        .filter(|window| selected.contains(window.id.as_str()))
+        .filter(|w| selected.contains(&w.id.trim().to_ascii_lowercase()))
         .collect()
 }
 

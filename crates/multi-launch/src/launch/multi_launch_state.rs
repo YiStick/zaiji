@@ -15,24 +15,58 @@ pub struct LaunchState(
 );
 
 impl LaunchState {
-    /// 获取身份仍有效的完整托管进程三元组映射（`pid -> AccountProcess`），供音频会话做三重核验。
+    /// 获取身份仍有效的完整托管进程三元组映射（`pid -> AccountProcess`），同时自动修剪确认已退出的旧句柄。
     pub fn running_processes(
         &self,
     ) -> Result<HashMap<u32, crate::multi_account_process::AccountProcess>, String> {
-        let identities: Vec<_> = self
+        let entries: Vec<(String, crate::multi_account_process::AccountProcess)> = self
             .0
             .lock()
             .map_err(|_| "启动状态不可用。")?
-            .values()
-            .map(|process| process.identity.clone())
+            .iter()
+            .map(|(wid, process)| (wid.clone(), process.identity.clone()))
             .collect();
-        let mut active = HashMap::with_capacity(identities.len());
-        for identity in identities {
+        let mut active = HashMap::with_capacity(entries.len());
+        let mut exited = Vec::new();
+        for (wid, identity) in entries {
             if crate::multi_account_process::is_running(&identity)? {
                 active.insert(identity.pid, identity);
+            } else {
+                exited.push((wid, identity));
+            }
+        }
+        if !exited.is_empty()
+            && let Ok(mut guard) = self.0.lock()
+        {
+            for (wid, dead) in exited {
+                if guard.get(&wid).is_some_and(|p| {
+                    p.identity.pid == dead.pid && p.identity.created == dead.created
+                }) && let Some(mut removed) = guard.remove(&wid)
+                    && let Some(mut child) = removed.child.take()
+                {
+                    let _ = child.try_wait();
+                }
             }
         }
         Ok(active)
+    }
+
+    /// 当指定窗口记录仍指向同一进程身份（`pid + created`）时将其从进程表移除并返回可选 `Child` 句柄。
+    pub(crate) fn take_matching(
+        &self,
+        id: &str,
+        expected: &crate::multi_account_process::AccountProcess,
+    ) -> Option<std::process::Child> {
+        let norm = id.to_ascii_lowercase();
+        let mut guard = self.0.lock().ok()?;
+        let matches = guard.get(&norm).is_some_and(|p| {
+            p.identity.pid == expected.pid && p.identity.created == expected.created
+        });
+        if matches {
+            guard.remove(&norm).and_then(|mut p| p.child.take())
+        } else {
+            None
+        }
     }
 
     // 获取身份仍有效的托管进程，不按进程名或窗口标题推断归属。

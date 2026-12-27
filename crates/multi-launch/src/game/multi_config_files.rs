@@ -54,8 +54,8 @@ pub(crate) fn replace(instance: &Path, relative: &str, bytes: &[u8]) -> Result<(
     if parent != instance && parent != instance.join("Documents") {
         return Err("游戏配置不在允许的实例目录内。".into());
     }
-    crate::multi_account_environment::private_directory(instance)?;
-    crate::multi_account_environment::private_directory(parent)?;
+    crate::multi_account_environment::private_directory_labeled(instance, "游戏实例配置目录")?;
+    crate::multi_account_environment::private_directory_labeled(parent, "游戏实例配置目录")?;
     // existed 与 stamp 分别表示旧文件存在状态和本次替换的唯一时间标识。
     let existed = ordinary(&target)?;
     if existed && fs::read(&target).map_err(|error| error.to_string())? == bytes {
@@ -68,9 +68,12 @@ pub(crate) fn replace(instance: &Path, relative: &str, bytes: &[u8]) -> Result<(
     let seq = BACKUP_SEQ.fetch_add(1, Ordering::Relaxed);
     if existed {
         let backups_root = instance.join(".update-backups");
-        crate::multi_account_environment::private_directory(&backups_root)?;
+        crate::multi_account_environment::private_directory_labeled(
+            &backups_root,
+            "游戏配置备份目录",
+        )?;
         let backup = backups_root.join(format!("{stamp:020}-{seq:06}"));
-        crate::multi_account_environment::private_directory(&backup)?;
+        crate::multi_account_environment::private_directory_labeled(&backup, "游戏配置备份目录")?;
         fs::copy(
             &target,
             backup.join(target.file_name().ok_or("游戏配置文件名无效。")?),

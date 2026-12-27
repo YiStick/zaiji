@@ -1,4 +1,5 @@
 // 会话原值先持久保存，退出或异常重启后按完整进程身份恢复音量与独立静音状态。
+pub use crate::multi_audio_sessions::foreground_pid;
 use crate::{
     multi_account_process::{self, AccountProcess},
     multi_audio_sessions::visit,
@@ -21,7 +22,6 @@ use windows::{
     },
     core::Interface,
 };
-use windows_sys::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId};
 
 pub struct SessionVolumes {
     devices: Option<IMMDeviceEnumerator>,
@@ -29,20 +29,6 @@ pub struct SessionVolumes {
     root: PathBuf,
     originals: HashMap<String, Original>,
     pub route_mismatches: usize,
-}
-
-// 仅比较窗口归属，不切换用户焦点。
-pub fn foreground_pid() -> Option<u32> {
-    // SAFETY: GetForegroundWindow 与 GetWindowThreadProcessId 为只读前台窗口归属查询。
-    unsafe {
-        let hwnd = GetForegroundWindow();
-        if hwnd.is_null() {
-            return None;
-        }
-        let mut pid = 0;
-        GetWindowThreadProcessId(hwnd, &mut pid);
-        (pid != 0).then_some(pid)
-    }
 }
 
 impl SessionVolumes {
@@ -73,6 +59,10 @@ impl SessionVolumes {
         })
     }
 
+    pub(crate) fn has_pending_originals(&self) -> bool {
+        !self.originals.is_empty()
+    }
+
     fn prune_dead(&mut self, processes: &HashMap<u32, AccountProcess>) {
         if self.originals.is_empty() {
             return;
@@ -82,7 +72,7 @@ impl SessionVolumes {
             processes.get(&orig.process.pid).is_some_and(|p| {
                 p.created == orig.process.created
                     && p.image.eq_ignore_ascii_case(&orig.process.image)
-            }) || multi_account_process::is_running(&orig.process).unwrap_or(false)
+            }) || multi_account_process::is_running(&orig.process).unwrap_or(true)
         });
         if self.originals.len() != before {
             let _ = store::save(&self.root, &self.originals);
@@ -157,13 +147,16 @@ impl SessionVolumes {
     pub fn restore(&mut self) -> Result<(), String> {
         let mut owned = HashSet::new();
         let before = self.originals.len();
-        self.originals.retain(|_, orig| {
-            let live = multi_account_process::is_running(&orig.process).unwrap_or(false);
-            if live {
-                owned.insert(orig.process.pid);
-            }
-            live
-        });
+        self.originals.retain(
+            |_, orig| match multi_account_process::is_running(&orig.process) {
+                Ok(true) => {
+                    owned.insert(orig.process.pid);
+                    true
+                }
+                Ok(false) => false,
+                Err(_) => true,
+            },
+        );
         let mut changed = self.originals.len() != before;
         let result = visit(
             self.devices.as_ref().ok_or("音频枚举器已释放。")?,

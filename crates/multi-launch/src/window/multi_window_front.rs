@@ -6,8 +6,9 @@ use windows_sys::Win32::{
     Foundation::HWND,
     UI::WindowsAndMessaging::{
         AllowSetForegroundWindow, GetWindowThreadProcessId, HWND_NOTOPMOST, HWND_TOPMOST, IsIconic,
-        IsWindow, IsWindowVisible, IsZoomed, SET_WINDOW_POS_FLAGS, SW_RESTORE, SWP_NOACTIVATE,
-        SWP_NOMOVE, SWP_NOSENDCHANGING, SWP_NOSIZE, SetForegroundWindow, SetWindowPos, ShowWindow,
+        IsWindow, IsWindowVisible, IsZoomed, SET_WINDOW_POS_FLAGS, SW_RESTORE, SWP_ASYNCWINDOWPOS,
+        SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSENDCHANGING, SWP_NOSIZE, SetForegroundWindow,
+        SetWindowPos, ShowWindow, ShowWindowAsync,
     },
 };
 
@@ -33,16 +34,16 @@ pub struct BringToFrontResult {
 /// 去除空白并按首次出现顺序去重实例标识，保留前端传入的前景优先顺序。
 /// ids 为原始实例标识列表；返回非空且不重复的标识序列。
 pub(crate) fn dedupe_ids(ids: Vec<String>) -> Vec<String> {
-    // seen 记录已保留标识，unique 按首次出现顺序保存去重结果。
+    // seen 记录小写归一化后的已保留标识，unique 按首次出现顺序保存归一化结果。
     let mut seen = HashSet::with_capacity(ids.len());
     let mut unique = Vec::with_capacity(ids.len());
     for raw in ids {
-        let trimmed = raw.trim();
-        if trimmed.is_empty() {
+        let normalized = raw.trim().to_ascii_lowercase();
+        if normalized.is_empty() {
             continue;
         }
-        if seen.insert(trimmed.to_owned()) {
-            unique.push(trimmed.to_owned());
+        if seen.insert(normalized.clone()) {
+            unique.push(normalized);
         }
     }
     unique
@@ -59,23 +60,28 @@ fn is_bringable_window(hwnd: HWND) -> bool {
 
 /// 在不改变窗口原有 WS_EX_TOPMOST 置顶属性的前提下，将窗口抬升至所属 Z 序带顶部。
 /// hwnd 为已核实的存活目标窗口；成功返回真，句柄失效或系统拒绝时返回假。
-fn raise_window_preserving_band(hwnd: HWND) -> bool {
+fn raise_window_preserving_band(hwnd: HWND, responsive: bool) -> bool {
+    let flags = if responsive {
+        RAISE_WINDOW_FLAGS
+    } else {
+        RAISE_WINDOW_FLAGS | SWP_ASYNCWINDOWPOS
+    };
     if is_topmost(hwnd) {
         // SAFETY: hwnd 已核实为存活且已置顶窗口；仅在置顶带内抬升，保留用户既有的置顶样式。
-        return unsafe { SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, RAISE_WINDOW_FLAGS) != 0 };
+        return unsafe { SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, flags) != 0 };
     }
     // 普通窗口跨进程直接传 HWND_TOP 会受 Windows 前台锁限制而静默忽略；
     // 先借 HWND_TOPMOST 跨过遮挡窗再立即 HWND_NOTOPMOST 落回常规带顶，既确保置前又不残留置顶。
     // SAFETY: hwnd 已核实为存活普通窗口；仅调整所属带内 Z 序，不改动尺寸、位置与焦点。
     unsafe {
-        if SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, RAISE_WINDOW_FLAGS) == 0 {
+        if SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, flags) == 0 {
             return false;
         }
-        if SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, RAISE_WINDOW_FLAGS) != 0 {
+        if SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, flags) != 0 {
             return true;
         }
         // 若首次回落常规带因瞬态竞争失败，立即补调一次，确保绝不把普通窗锁成置顶。
-        SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, RAISE_WINDOW_FLAGS) != 0
+        SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, flags) != 0
     }
 }
 
@@ -104,32 +110,38 @@ pub(crate) fn bring_windows_to_front(targets: &[HWND]) -> BringToFrontResult {
             missing += 1;
             continue;
         }
-        // was_iconic 区分真正最小化窗口与常规/最大化窗口，避免误还原已最大化窗口。
+        let responsive = crate::multi_window_responsive::is_responsive_window(hwnd);
         // SAFETY: hwnd 已通过 is_bringable_window 校验，IsIconic 仅读取最小化标志。
         let was_iconic = unsafe { IsIconic(hwnd) != 0 };
         if was_iconic {
-            // SAFETY: 仅恢复最小化窗口；若其最小化前为最大化态，SW_RESTORE 会保留原最大化态。
+            // SAFETY: 响应中窗口同步恢复，挂起窗口改用 ShowWindowAsync 防阻塞调用线程。
             unsafe {
-                ShowWindow(hwnd, SW_RESTORE);
+                if responsive {
+                    ShowWindow(hwnd, SW_RESTORE);
+                } else {
+                    ShowWindowAsync(hwnd, SW_RESTORE);
+                }
             }
         }
-        prepared.push((hwnd, was_iconic));
+        prepared.push((hwnd, was_iconic, responsive));
     }
 
     // brought 与 restored 仅统计 Z 序抬升成功的窗口；raised 记录需同步刷新图钉与最大化核验的句柄。
     let mut brought = 0_usize;
     let mut restored = 0_usize;
     let mut raised = Vec::with_capacity(prepared.len());
-    // primary 记录成功抬升且优先级最高的窗口，逆序遍历结束后即对应最靠前的目标。
+    // primary 记录成功抬升且优先级最高的可响应窗口，逆序遍历结束后即对应最靠前的目标。
     let mut primary = None;
-    for &(hwnd, was_iconic) in prepared.iter().rev() {
-        if raise_window_preserving_band(hwnd) {
+    for &(hwnd, was_iconic, responsive) in prepared.iter().rev() {
+        if raise_window_preserving_band(hwnd, responsive) {
             brought += 1;
             if was_iconic {
                 restored += 1;
             }
-            raised.push((hwnd, was_iconic));
-            primary = Some(hwnd);
+            raised.push((hwnd, was_iconic, responsive));
+            if responsive {
+                primary = Some(hwnd);
+            }
         } else {
             missing += 1;
         }
@@ -138,8 +150,8 @@ pub(crate) fn bring_windows_to_front(targets: &[HWND]) -> BringToFrontResult {
     if let Some(first) = primary {
         focus_primary_window(first);
     }
-    for &(hwnd, was_iconic) in raised.iter().rev() {
-        if was_iconic && unsafe { IsIconic(hwnd) == 0 && IsZoomed(hwnd) != 0 } {
+    for &(hwnd, was_iconic, responsive) in raised.iter().rev() {
+        if responsive && was_iconic && unsafe { IsIconic(hwnd) == 0 && IsZoomed(hwnd) != 0 } {
             crate::multi_window_maximize::on_maximized(hwnd);
         }
         crate::multi_window_caption::refresh(hwnd);

@@ -3,18 +3,21 @@ use crate::multi_layout_math::{FrameInsets, WindowSize};
 use std::collections::HashSet;
 use windows_sys::Win32::Foundation::RECT;
 
-// 贴边采用内容边界；负横坐标最多等于左细边框，标题栏纵坐标保持原样。
+// 贴边采用内容边界；负横坐标最多等于左细边框，全程在 i64 域计算差值杜绝极端坐标算术溢出。
 pub fn snap_x(work: RECT, width: i32, frame: FrameInsets, x: i32) -> i32 {
-    if (x - work.left).abs() <= frame.left {
-        work.left - frame.left
-    } else if (x + width - frame.right - work.right).abs() <= frame.right {
-        work.right - width + frame.right
+    if (i64::from(x) - i64::from(work.left)).abs() <= i64::from(frame.left) {
+        work.left.saturating_sub(frame.left)
+    } else if (i64::from(x) + i64::from(width) - i64::from(frame.right) - i64::from(work.right))
+        .abs()
+        <= i64::from(frame.right)
+    {
+        work.right.saturating_sub(width).saturating_add(frame.right)
     } else {
         x
     }
 }
 
-// 仅将纵向实际相邻、横向接缝位于细边框范围内的窗口视为同一排。
+// 仅将纵向实际相邻、横向接缝位于细边框范围内的窗口视为同一排（i64 防溢出）。
 fn neighbors(
     a: usize,
     b: usize,
@@ -22,22 +25,28 @@ fn neighbors(
     frames: &[FrameInsets],
     points: &[(i32, i32)],
 ) -> bool {
-    let ((ax, ay), (bx, by)) = (points[a], points[b]);
-    let overlap_y = (ay + windows[a].height).min(by + windows[b].height) - ay.max(by);
+    let ((ax, ay), (bx, by)) = (
+        (i64::from(points[a].0), i64::from(points[a].1)),
+        (i64::from(points[b].0), i64::from(points[b].1)),
+    );
+    let (aw, ah) = (i64::from(windows[a].width), i64::from(windows[a].height));
+    let (bw, bh) = (i64::from(windows[b].width), i64::from(windows[b].height));
+    let overlap_y = (ay + ah).min(by + bh) - ay.max(by);
     let (af, bf) = (frames[a], frames[b]);
-    if overlap_y <= af.top.max(af.bottom).max(bf.top).max(bf.bottom) {
+    let max_v_border = i64::from(af.top.max(af.bottom).max(bf.top).max(bf.bottom));
+    if overlap_y <= max_v_border {
         return false;
     }
     // 错落或正在拖动的窗口不串联合并到上下两排，只合并顶部或底部对齐的邻窗。
-    if (ay - by).abs() > af.top.max(bf.top)
-        && (ay + windows[a].height - by - windows[b].height).abs() > af.bottom.max(bf.bottom)
+    if (ay - by).abs() > i64::from(af.top.max(bf.top))
+        && (ay + ah - by - bh).abs() > i64::from(af.bottom.max(bf.bottom))
     {
         return false;
     }
     let (gap, borders) = if ax <= bx {
-        (bx - ax - windows[a].width, af.right + bf.left)
+        (bx - ax - aw, i64::from(af.right) + i64::from(bf.left))
     } else {
-        (ax - bx - windows[b].width, bf.right + af.left)
+        (ax - bx - bw, i64::from(bf.right) + i64::from(af.left))
     };
     gap.abs() <= borders * 2
 }
@@ -74,34 +83,43 @@ fn fit_row(
 ) -> Result<(), String> {
     // 重叠窗口可能经同一个邻窗连成分支；不能把叠放项当成额外一列挤开或判为超宽。
     if group.windows(2).any(|pair| {
-        // a/b 为横向排序后的相邻下标；borders 只计算双方细边框。
         let (a, b) = (pair[0], pair[1]);
-        let borders = frames[a].right + frames[b].left;
-        points[a].0 + windows[a].width - points[b].0 > borders * 2
+        let borders = i64::from(frames[a].right) + i64::from(frames[b].left);
+        i64::from(points[a].0) + i64::from(windows[a].width) - i64::from(points[b].0) > borders * 2
     }) {
         return Ok(());
     }
-    let (first, last) = (*group.first().unwrap(), *group.last().unwrap());
-    let left = work.left - frames[first].left;
-    let right = work.right - windows[last].width + frames[last].right;
-    let touches_left = (points[first].0 - work.left).abs() <= frames[first].left;
-    let touches_right = (points[last].0 + windows[last].width - frames[last].right - work.right)
-        .abs()
-        <= frames[last].right;
-    let widths: i32 = group.iter().map(|&index| windows[index].width).sum();
-    let overlaps: Vec<_> = group
+    let (Some(&first), Some(&last)) = (group.first(), group.last()) else {
+        return Ok(());
+    };
+    let left = i64::from(work.left) - i64::from(frames[first].left);
+    let right =
+        i64::from(work.right) - i64::from(windows[last].width) + i64::from(frames[last].right);
+    let touches_left =
+        (i64::from(points[first].0) - i64::from(work.left)).abs() <= i64::from(frames[first].left);
+    let touches_right = (i64::from(points[last].0) + i64::from(windows[last].width)
+        - i64::from(frames[last].right)
+        - i64::from(work.right))
+    .abs()
+        <= i64::from(frames[last].right);
+    let widths: i64 = group
+        .iter()
+        .map(|&index| i64::from(windows[index].width))
+        .sum();
+    let overlaps: Vec<i64> = group
         .windows(2)
-        .map(|pair| frames[pair[0]].right + frames[pair[1]].left)
+        .map(|pair| i64::from(frames[pair[0]].right) + i64::from(frames[pair[1]].left))
         .collect();
-    let span = widths - overlaps.iter().sum::<i32>();
-    if touches_left
-        && touches_right
-        && span > work.right - work.left + frames[first].left + frames[last].right
-    {
+    let span = widths - overlaps.iter().sum::<i64>();
+    let work_limit = i64::from(work.right) - i64::from(work.left)
+        + i64::from(frames[first].left)
+        + i64::from(frames[last].right);
+    if touches_left && touches_right && span > work_limit {
         // 自定义模式若已存在超过双边细边框的人为轻微重叠，保留原坐标不误报超宽。
         let slight_overlap = group.windows(2).any(|pair| {
             let (a, b) = (pair[0], pair[1]);
-            points[a].0 + windows[a].width - points[b].0 > frames[a].right + frames[b].left
+            i64::from(points[a].0) + i64::from(windows[a].width) - i64::from(points[b].0)
+                > i64::from(frames[a].right) + i64::from(frames[b].left)
         });
         if slight_overlap {
             return Ok(());
@@ -112,14 +130,14 @@ fn fit_row(
     let mut x = if touches_left {
         left
     } else if touches_right {
-        right + windows[last].width - span
+        right + i64::from(windows[last].width) - span
     } else {
-        points[first].0
+        i64::from(points[first].0)
     };
     for (offset, &index) in group.iter().enumerate() {
-        points[index].0 = x;
+        points[index].0 = x.clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32;
         if let Some(&overlap) = overlaps.get(offset) {
-            x += windows[index].width - overlap;
+            x += i64::from(windows[index].width) - overlap;
         }
     }
     Ok(())

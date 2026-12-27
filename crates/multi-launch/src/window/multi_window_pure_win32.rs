@@ -109,8 +109,11 @@ pub(super) fn set_corner_preference(hwnd: HWND, preference: u32) -> Result<(), S
     }
 }
 
-/// 刷新窗口非客户区；outer 非空时同步更新目标物理外框矩形。
+/// 刷新窗口非客户区；outer 非空时同步更新目标物理外框矩形（挂起窗口直接跳过防同步阻塞）。
 pub(super) fn refresh_frame(hwnd: HWND, outer: Option<RECT>) -> Result<(), String> {
+    if !crate::multi_window_responsive::is_responsive_window(hwnd) {
+        return Err("目标游戏窗口暂未响应，已跳过边框刷新。".into());
+    }
     // flags 保留原 Z 序与前台焦点，仅在提供 outer 时改写位置与宽高。
     let flags = SWP_FRAMECHANGED | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOZORDER;
     let (x, y, width, height, flags) = if let Some(rect) = outer {

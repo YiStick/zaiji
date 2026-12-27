@@ -1,8 +1,8 @@
 // 为绑定账号的游戏子进程准备独立用户目录；支持在启动前按需无感接管旧版标识遗留账号目录。
+use crate::storage::reparse_guard::{ensure_plain_dir_all_detailed, is_forbidden_reparse};
 use std::{
     fs,
     io::ErrorKind,
-    os::windows::fs::MetadataExt,
     path::{Path, PathBuf},
     process::Command,
 };
@@ -10,7 +10,6 @@ use std::{
 /// 历史与当前应用标识目录名，用于按需懒迁移及识别升级前遗留运行中的旧版账号进程。
 pub(crate) const LEGACY_APP_DIR: &str = "com.stick.yys-tauri-smoke";
 pub(crate) const CURRENT_APP_DIR: &str = "com.zaiji.desktop";
-const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
 
 /// 若当前数据目录为正式标识 `com.zaiji.desktop`，返回同级旧版标识目录 `com.stick.yys-tauri-smoke`。
 pub(crate) fn legacy_app_data_dir(app_data_dir: &Path) -> Option<PathBuf> {
@@ -43,11 +42,9 @@ pub(crate) fn legacy_account_dir(accounts_root: &Path, account_id: &str) -> Opti
     )
 }
 
-/// 判断路径是否为普通实体目录（拒绝符号链接与 NTFS 联接）。
+/// 判断路径是否为普通实体目录（兼容 OneDrive 云同步标签，拒绝符号链接与 NTFS 联接）。
 fn is_plain_dir(path: &Path) -> bool {
-    fs::symlink_metadata(path).is_ok_and(|meta| {
-        meta.is_dir() && (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) == 0
-    })
+    fs::symlink_metadata(path).is_ok_and(|meta| meta.is_dir() && !is_forbidden_reparse(path, &meta))
 }
 
 /// 判断系统错误是否属于 Windows 运行中进程句柄占用（`os error 5 / 32 / 33`）。
@@ -97,11 +94,7 @@ pub(crate) fn adopt_legacy_dir_between(
                 Err(err) => Err(format!("迁移该账号的旧版登录目录失败：{err}")),
             }
         }
-        Ok(meta)
-            if !meta.is_dir() || (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 =>
-        {
-            Ok(false)
-        }
+        Ok(meta) if !meta.is_dir() || is_forbidden_reparse(target_dir, &meta) => Ok(false),
         Ok(_) => {
             let legacy_profile = legacy_dir.join("profile");
             let target_profile = target_dir.join("profile");
@@ -146,10 +139,14 @@ pub(crate) fn adopt_legacy_account_dir(
     adopt_legacy_dir_between(&legacy_dir, &accounts_root.join(account_id))
 }
 
+/// 按业务目录名称校验并准备独立实体目录：既拦截目录联接/符号链接，也保留真实磁盘或权限 I/O 错误原因。
+pub(crate) fn private_directory_labeled(path: &Path, label: &str) -> Result<(), String> {
+    ensure_plain_dir_all_detailed(path).map_err(|err| err.format_labeled(label))
+}
+
 // 逐级拒绝将登录缓存放进目录联接或符号链接（兼容 OneDrive 云同步根目录），避免多账号共享可写缓存。
 pub(crate) fn private_directory(path: &Path) -> Result<(), String> {
-    crate::storage::reparse_guard::ensure_plain_dir_all(path)
-        .map_err(|_| "账号登录目录不是独立目录，已停止启动。".to_owned())
+    private_directory_labeled(path, "账号登录目录")
 }
 
 // command 为游戏命令，profile 为私有目录，desktop 为系统实际桌面；返回准备结果，父环境不变。

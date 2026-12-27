@@ -70,16 +70,16 @@ pub fn process_snapshot() -> io::Result<Vec<ProcessEntry>> {
     }
 }
 
-/// 返回当前快照中全部桌面版阴阳师（`onmyoji.exe`）进程编号。
+/// 返回当前快照中全部桌面版阴阳师（`onmyoji.exe` / `onmyoji_future.exe`）进程编号。
 pub fn game_process_ids() -> io::Result<Vec<u32>> {
     let entries = process_snapshot()?;
     Ok(entries
         .into_iter()
         .filter(|entry| {
-            entry
-                .image_name
-                .as_deref()
-                .is_some_and(|name| name.eq_ignore_ascii_case("onmyoji.exe"))
+            entry.image_name.as_deref().is_some_and(|name| {
+                name.eq_ignore_ascii_case("onmyoji.exe")
+                    || name.eq_ignore_ascii_case("onmyoji_future.exe")
+            })
         })
         .map(|entry| entry.pid)
         .collect())

@@ -23,9 +23,11 @@ impl ProcessIdentity {
         if norm_a == norm_b {
             return true;
         }
-        use std::{fs, os::windows::fs::MetadataExt, path::Path};
+        use std::{fs, path::Path};
         let is_plain_file = |p: &Path| {
-            fs::symlink_metadata(p).is_ok_and(|m| m.is_file() && (m.file_attributes() & 0x400) == 0)
+            fs::symlink_metadata(p).is_ok_and(|m| {
+                m.is_file() && !crate::storage::reparse_guard::is_forbidden_reparse(p, &m)
+            })
         };
         let (pa, pb) = (Path::new(&self.image), Path::new(image));
         is_plain_file(pa)

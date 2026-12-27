@@ -36,13 +36,24 @@ pub fn normalize_id(id: &str) -> Result<String, String> {
     crate::multi_uuid::normalize_uuid_id(id)
 }
 
+/// 在安装根目录或实例目录的 `bin` 下解析受支持的客户端主程序（兼容 `onmyoji.exe` 与 `onmyoji_future.exe`）。
+pub(crate) fn resolve_game_binary(dir: &Path) -> Option<PathBuf> {
+    ["bin/onmyoji.exe", "bin/onmyoji_future.exe"]
+        .into_iter()
+        .map(|rel| dir.join(rel))
+        .find(|candidate| candidate.is_file())
+}
+
 // 检查用户所选游戏根目录，返回规范化路径，不修改文件。
 pub fn check_root(root: &Path) -> Result<PathBuf, String> {
     let root = root
         .canonicalize()
         .map_err(|e| format!("游戏目录不可用：{e}"))?;
-    if !root.join("Launch.exe").is_file() || !root.join("bin/onmyoji.exe").is_file() {
-        return Err("请选择包含 Launch.exe 和 bin/onmyoji.exe 的游戏根目录。".into());
+    if !root.join("Launch.exe").is_file() || resolve_game_binary(&root).is_none() {
+        return Err(
+            "请选择包含 Launch.exe 和 bin/onmyoji.exe（或 bin/onmyoji_future.exe）的游戏根目录。"
+                .into(),
+        );
     }
     Ok(root)
 }
@@ -81,18 +92,21 @@ pub fn launch_instance(
     }
 }
 
-// 查询本工具已核实的进程，包括上次运行期间启动且尚未退出的窗口。
+// 查询本工具已核实的进程，包括上次运行期间启动且尚未退出的窗口；确认已退出时自动回收句柄与条目。
 pub fn instance_status(id: String, state: &LaunchState) -> Result<InstanceStatus, String> {
     let id = normalize_id(&id)?;
     state.ensure_recovered()?;
-    if let Some((identity, recovered)) = state.identity(&id)?
-        && multi_account_process::is_running(&identity)?
-    {
-        return Ok(InstanceStatus {
-            pid: Some(identity.pid),
-            running: true,
-            recovered,
-        });
+    if let Some((identity, recovered)) = state.identity(&id)? {
+        if multi_account_process::is_running(&identity)? {
+            return Ok(InstanceStatus {
+                pid: Some(identity.pid),
+                running: true,
+                recovered,
+            });
+        }
+        if let Some(mut child) = state.take_matching(&id, &identity) {
+            let _ = child.try_wait();
+        }
     }
     Ok(InstanceStatus {
         pid: None,
@@ -101,14 +115,22 @@ pub fn instance_status(id: String, state: &LaunchState) -> Result<InstanceStatus
     })
 }
 
-// 只结束已核实的托管进程，包括恢复的旧窗口，不按进程名批量结束游戏。
+// 只结束已核实的托管进程（短锁复制身份、锁外等待退出），绝不长时间锁死全局 LaunchState。
 pub fn force_close_instance(id: String, state: &LaunchState) -> Result<(), String> {
     let id = normalize_id(&id)?;
     state.ensure_recovered()?;
-    let mut processes = state.0.lock().map_err(|_| "启动状态不可用。")?;
-    let process = processes.get_mut(&id).ok_or("未找到已关联的窗口进程。")?;
-    if process.running()? {
-        process.terminate()?;
+    let identity = {
+        let mut processes = state.0.lock().map_err(|_| "启动状态不可用。")?;
+        let process = processes.get_mut(&id).ok_or("未找到已关联的窗口进程。")?;
+        if !process.running()? {
+            processes.remove(&id);
+            return Ok(());
+        }
+        process.identity.clone()
+    };
+    multi_account_process::terminate(&identity)?;
+    if let Some(mut child) = state.take_matching(&id, &identity) {
+        let _ = child.wait();
     }
     Ok(())
 }
@@ -124,3 +146,7 @@ pub(crate) fn apply_dpi(command: &mut Command, enabled: bool) {
         command.env("__COMPAT_LAYER", layers);
     }
 }
+
+#[cfg(test)]
+#[path = "multi_launch_lifecycle_tests.rs"]
+mod lifecycle_tests;

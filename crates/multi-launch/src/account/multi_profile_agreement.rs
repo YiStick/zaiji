@@ -1,9 +1,10 @@
 // 为新建账号隔离目录预置宿主本机已同意的 UniCompactView 协议缓存（纯普通文件副本、零联接、零凭据）。
-use crate::multi_account_environment::private_directory;
+use crate::{
+    multi_account_environment::private_directory, storage::reparse_guard::is_forbidden_reparse,
+};
 use std::{
     env, fs,
     io::ErrorKind,
-    os::windows::fs::MetadataExt,
     path::{Path, PathBuf},
 };
 
@@ -18,9 +19,6 @@ const HOST_AGREEMENT_FILES: &[&str] = &[
 /// 单份协议缓存文件体积上限（实际文件约 48 B ~ 2 KiB），防止异常大文件被误复制。
 const MAX_AGREEMENT_FILE_BYTES: u64 = 64 * 1024;
 
-/// Windows 重解析点属性位（FILE_ATTRIBUTE_REPARSE_POINT），源与目标均禁止联接或符号链接。
-const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
-
 /// 解析宿主进程当前的 UniCompactView 目录路径，不读取隔离环境变量。
 fn host_compact_view_dir() -> Option<PathBuf> {
     let local_app_data = env::var_os("LOCALAPPDATA")?;
@@ -30,22 +28,21 @@ fn host_compact_view_dir() -> Option<PathBuf> {
     Some(PathBuf::from(local_app_data).join("UniCompactView"))
 }
 
-/// 校验路径是否为非重解析点的实体目录。
+/// 校验路径是否为非受禁重解析点的实体目录（兼容 OneDrive 云同步标签）。
 fn is_plain_directory(path: &Path) -> bool {
     matches!(
         fs::symlink_metadata(path),
-        Ok(metadata)
-            if metadata.is_dir() && (metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) == 0
+        Ok(metadata) if metadata.is_dir() && !is_forbidden_reparse(path, &metadata)
     )
 }
 
-/// 校验路径是否为非重解析点且体积在安全上限内的普通文件。
+/// 校验路径是否为非受禁重解析点且体积在安全上限内的普通文件。
 fn is_safe_regular_file(path: &Path) -> bool {
     matches!(
         fs::symlink_metadata(path),
         Ok(metadata)
             if metadata.is_file()
-                && (metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) == 0
+                && !is_forbidden_reparse(path, &metadata)
                 && metadata.len() <= MAX_AGREEMENT_FILE_BYTES
     )
 }

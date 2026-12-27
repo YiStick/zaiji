@@ -9,9 +9,9 @@ use windows_sys::Win32::{
     UI::WindowsAndMessaging::{
         AllowSetForegroundWindow, GWL_EXSTYLE, GetForegroundWindow, GetWindowLongW,
         GetWindowThreadProcessId, HWND_NOTOPMOST, HWND_TOPMOST, IsWindow, IsWindowVisible,
-        MA_ACTIVATE, MA_NOACTIVATE, SET_WINDOW_POS_FLAGS, SWP_NOACTIVATE, SWP_NOMOVE,
-        SWP_NOSENDCHANGING, SWP_NOSIZE, SetForegroundWindow, SetWindowPos, WM_LBUTTONDOWN,
-        WS_EX_TOPMOST,
+        MA_ACTIVATE, MA_NOACTIVATE, SET_WINDOW_POS_FLAGS, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE,
+        SWP_NOMOVE, SWP_NOSENDCHANGING, SWP_NOSIZE, SetForegroundWindow, SetWindowPos,
+        WM_LBUTTONDOWN, WS_EX_TOPMOST,
     },
 };
 
@@ -94,6 +94,21 @@ pub(crate) fn toggle_owner_topmost(owner_key: usize) {
     } else {
         HWND_NOTOPMOST
     };
+    if !crate::multi_window_responsive::is_responsive_within(owner, 60) {
+        // SAFETY: 目标窗口消息泵暂未响应，改用 SWP_ASYNCWINDOWPOS 异步投递置顶请求，绝不挂起图钉消息线程。
+        unsafe {
+            SetWindowPos(
+                owner,
+                target_insert,
+                0,
+                0,
+                0,
+                0,
+                TOPMOST_FLAGS | SWP_ASYNCWINDOWPOS,
+            );
+        }
+        return;
+    }
     // SAFETY: 激活窗与取消置顶均不改焦点；失焦窗点置顶时已由 MA_ACTIVATE 获取前景权，交还主窗后置顶。
     unsafe {
         if want_topmost {

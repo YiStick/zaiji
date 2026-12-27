@@ -13,7 +13,7 @@ pub(crate) struct Owner {
 }
 
 impl Owner {
-    /// hwnd由上游核实；取得只读等待句柄后再次检查窗口归属。
+    /// hwnd由上游核实；取得只读等待句柄后在同一句柄上核实受管游戏身份并复查窗口归属。
     pub fn capture(hwnd: HWND) -> Result<Self, String> {
         let mut pid = 0;
         // SAFETY：只读取当前窗口归属，失败时不提交任何位置请求。
@@ -26,11 +26,12 @@ impl Owner {
         if raw.is_null() {
             return Err("无法核实原窗口进程。".into());
         }
-        let owner = Self {
-            // SAFETY：本次成功打开的句柄由OwnedHandle唯一释放。
-            handle: unsafe { OwnedHandle::from_raw_handle(raw) },
-            pid,
-        };
+        // SAFETY：本次成功打开的句柄由 OwnedHandle 唯一释放。
+        let handle = unsafe { OwnedHandle::from_raw_handle(raw) };
+        if !crate::multi_caption_watch::verify_open_window_process(handle.as_raw_handle(), pid) {
+            return Err("目标窗口不属于受管游戏进程。".into());
+        }
+        let owner = Self { handle, pid };
         owner.check(hwnd)?;
         Ok(owner)
     }

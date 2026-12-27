@@ -41,7 +41,7 @@ pub(crate) fn sync_existing_resources(root: &Path, instance: &Path) -> Result<()
     Ok(())
 }
 
-// root 是官方目录，instance 是独立目录，settings 是公共初值；实例已有偏好优先。
+// root 是官方目录，instance 是独立目录，settings 是公共初值；缺标记残壳自动非破坏性自愈，首次新建失败原子回滚。
 pub(crate) fn prepare_at(
     root: &Path,
     instance: &Path,
@@ -54,7 +54,7 @@ pub(crate) fn prepare_at(
                 return Err("实例目录不是独立实体目录，已停止启动。".into());
             }
             if !marker.is_file() {
-                return Err("实例目录未初始化完成，请检查后手动处理。".into());
+                crate::multi_instance_repair::repair_verified_instance_shell(root, instance)?;
             }
             sync_existing_resources(root, instance)?;
             crate::multi_update_cache::sync(root, instance)?;
@@ -65,34 +65,44 @@ pub(crate) fn prepare_at(
         Err(err) => return Err(format!("无法核验实例目录：{err}")),
     }
     fs::create_dir(instance).map_err(|e| format!("无法创建实例：{e}"))?;
-    for name in ["bin", "bin_patch", "res", "thd", "thdext1", "zipres"] {
-        let source = root.join(name);
-        if source.is_dir() {
-            junction::create(&source, instance.join(name))
-                .map_err(|e| format!("无法共享 {name}：{e}"))?;
+    let init = (|| -> Result<(), String> {
+        for name in ["bin", "bin_patch", "res", "thd", "thdext1", "zipres"] {
+            let source = root.join(name);
+            if source.is_dir() {
+                junction::create(&source, instance.join(name))
+                    .map_err(|e| format!("无法共享 {name}：{e}"))?;
+            }
         }
-    }
-    fs::create_dir(instance.join("Documents")).map_err(|e| format!("无法创建独立数据目录：{e}"))?;
-    sync_resources(root, instance)?;
-    for entry in fs::read_dir(root).map_err(|e| e.to_string())? {
-        let entry = entry.map_err(|e| e.to_string())?;
-        let ty = entry.file_type().map_err(|e| e.to_string())?;
-        if !ty.is_file()
-            || entry
-                .file_name()
-                .to_string_lossy()
-                .eq_ignore_ascii_case("cefclient_log.txt")
-        {
-            continue;
+        fs::create_dir(instance.join("Documents"))
+            .map_err(|e| format!("无法创建独立数据目录：{e}"))?;
+        sync_resources(root, instance)?;
+        for entry in fs::read_dir(root).map_err(|e| e.to_string())? {
+            let entry = entry.map_err(|e| e.to_string())?;
+            let ty = entry.file_type().map_err(|e| e.to_string())?;
+            if !ty.is_file()
+                || entry
+                    .file_name()
+                    .to_string_lossy()
+                    .eq_ignore_ascii_case("cefclient_log.txt")
+            {
+                continue;
+            }
+            fs::copy(entry.path(), instance.join(entry.file_name()))
+                .map_err(|e| format!("无法准备游戏配置：{e}"))?;
         }
-        fs::copy(entry.path(), instance.join(entry.file_name()))
-            .map_err(|e| format!("无法准备游戏配置：{e}"))?;
+        fs::write(instance.join(".resource-links-v2"), b"1")
+            .map_err(|e| format!("无法保存资源状态：{e}"))?;
+        fs::write(&marker, b"1").map_err(|e| format!("无法完成实例初始化：{e}"))?;
+        crate::multi_update_cache::sync(root, instance)?;
+        crate::multi_game_defaults::apply(instance, settings)?;
+        Ok(())
+    })();
+    if let Err(error) = init {
+        if let Some(parent) = instance.parent() {
+            let _ = crate::storage::safe_remove::safe_remove_tree(instance, parent);
+        }
+        return Err(error);
     }
-    fs::write(instance.join(".resource-links-v2"), b"1")
-        .map_err(|e| format!("无法保存资源状态：{e}"))?;
-    fs::write(marker, b"1").map_err(|e| format!("无法完成实例初始化：{e}"))?;
-    crate::multi_update_cache::sync(root, instance)?;
-    crate::multi_game_defaults::apply(instance, settings)?;
     Ok(instance.to_path_buf())
 }
 

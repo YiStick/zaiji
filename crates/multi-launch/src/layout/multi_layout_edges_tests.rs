@@ -151,4 +151,23 @@ fn fit_planned_handles_overflow_slight_overlap_and_unstarted_anchors() {
     let mut pts_single = [(10, 0)];
     fit(work, &single, &[], &only_a, &mut pts_single).unwrap();
     assert_eq!(pts_single, [(10, 0)]);
+
+    // 5) 极端 i32::MIN / i32::MAX 坐标下 snap_x、fit、custom::resolve 与 custom_point 均在 i64 域无溢出计算。
+    assert_eq!(snap_x(work, 800, f, i32::MIN), i32::MIN);
+    assert_eq!(snap_x(work, 800, f, i32::MAX), i32::MAX);
+    let mut extreme_pts = [(i32::MIN, i32::MIN), (i32::MAX, i32::MAX)];
+    fit(work, &windows, &[f, f], &planned, &mut extreme_pts).unwrap();
+    crate::multi_layout_custom::resolve(work, &windows, &[f, f], &planned, &mut extreme_pts);
+
+    let huge = WindowSize {
+        id: "h1".into(),
+        width: 400,
+        height: 300,
+        x: i32::MAX,
+        y: i32::MAX,
+    };
+    let p1 = crate::multi_layout_math::modes::custom_point(work, &huge, f, &[]);
+    let p2 = crate::multi_layout_math::modes::custom_point(work, &huge, f, &[p1]);
+    assert_eq!(p1, (607, 507));
+    assert_eq!(p2, (575, 475));
 }

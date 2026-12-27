@@ -1,14 +1,17 @@
-// 专用绑定监听每次只读取角色身份，独立请求编号防止误用旧结果。
+// 专用绑定监听每次只读取角色身份，独立请求编号防止误用旧结果（支持取消信号即时中断子进程）。
 use crate::{
+    multi_account_environment::private_directory_labeled,
     multi_account_process::AccountProcess,
     multi_account_store::AccountRole,
+    multi_binding_watch::CancelSignal,
     runtime::{BindingReaderLocator, BindingReaderPaths},
+    storage::reparse_guard::is_forbidden_reparse,
 };
 use std::{
     fs,
-    io::Read,
+    io::{ErrorKind, Read},
     os::windows::process::CommandExt,
-    path::PathBuf,
+    path::{Path, PathBuf},
     process::{Command, Stdio},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
@@ -26,11 +29,25 @@ impl Drop for RequestFileCleanup {
     }
 }
 
-// 等待游戏初始化时返回空角色；读取器本身异常时返回明确错误（强制传递目标进程三元组防 PID 复用）。
-pub fn read(
+/// 校验交换文件（若已存在）为非受禁重解析点的普通文件，阻断符号链接覆写或结果投毒。
+fn ensure_safe_exchange_slot(path: &Path) -> Result<(), String> {
+    match fs::symlink_metadata(path) {
+        Ok(meta) if meta.is_file() && !is_forbidden_reparse(path, &meta) => Ok(()),
+        Ok(_) => Err("后台身份读取交换文件属性异常，已拒绝读写。".into()),
+        Err(err) if err.kind() == ErrorKind::NotFound => Ok(()),
+        Err(err) => Err(format!("无法核验身份读取交换文件：{err}")),
+    }
+}
+
+// 等待游戏初始化时返回空角色；取消信号触发时立即回收子进程并提前退出（强制传递目标进程三元组防 PID 复用）。
+pub(crate) fn read(
     target: &AccountProcess,
     locator: &dyn BindingReaderLocator,
+    cancel: &CancelSignal,
 ) -> Result<Option<AccountRole>, String> {
+    if cancel.is_cancelled() {
+        return Ok(None);
+    }
     let pid = target.pid;
     let BindingReaderPaths {
         root,
@@ -40,13 +57,14 @@ pub fn read(
     if !launcher.is_file() || !agent.is_file() {
         return Err("后台账号识别组件缺失，请更新客户端组件。".into());
     }
-    // 同一 PID 的跨客户端探测串行执行，避免请求文件被并行覆盖。
+    private_directory_labeled(&root, "身份读取交换目录")?;
+    // 复用固定单槽锁文件串行化身份读取，杜绝按 PID 无限残留历史 .lock 文件。
     let lock = fs::OpenOptions::new()
         .create(true)
         .truncate(false)
         .read(true)
         .write(true)
-        .open(root.join(format!("identity-{pid}.lock")))
+        .open(root.join("identity-reader.lock"))
         .map_err(|error| error.to_string())?;
     if lock.try_lock().is_err() {
         return Ok(None);
@@ -58,6 +76,9 @@ pub fn read(
         .to_string();
     let request_path = root.join(format!("identity-request-{pid}.json"));
     let result_path = root.join(format!("identity-result-{pid}.json"));
+    ensure_safe_exchange_slot(&request_path)?;
+    ensure_safe_exchange_slot(&result_path)?;
+    let _ = fs::remove_file(&result_path);
     let _cleanup = RequestFileCleanup {
         request_path: request_path.clone(),
         result_path: result_path.clone(),
@@ -88,18 +109,27 @@ pub fn read(
     });
     let deadline = Instant::now() + Duration::from_secs(35);
     let status = loop {
+        if cancel.is_cancelled() {
+            let _ = child.kill();
+            let _ = child.wait();
+            drop(stderr_handle);
+            return Ok(None);
+        }
         if let Some(status) = child.try_wait().map_err(|error| error.to_string())? {
             break status;
         }
         if Instant::now() >= deadline {
             let _ = child.kill();
             let _ = child.wait();
-            if let Some(handle) = stderr_handle {
-                let _ = handle.join();
-            }
+            drop(stderr_handle);
             return Err("后台身份读取超时，请关闭绑定窗口后重试。".into());
         }
-        std::thread::sleep(Duration::from_millis(100));
+        if cancel.wait_for(Duration::from_millis(100)) {
+            let _ = child.kill();
+            let _ = child.wait();
+            drop(stderr_handle);
+            return Ok(None);
+        }
     };
     let stderr_bytes = stderr_handle
         .and_then(|handle| handle.join().ok())
@@ -111,10 +141,10 @@ pub fn read(
         }
         return Err(format!("后台账号识别未完成：{}", error.trim()));
     }
-    if fs::metadata(&result_path)
-        .map_err(|error| error.to_string())?
-        .len()
-        > 16384
+    let result_meta = fs::symlink_metadata(&result_path).map_err(|error| error.to_string())?;
+    if !result_meta.is_file()
+        || is_forbidden_reparse(&result_path, &result_meta)
+        || result_meta.len() > 16384
     {
         return Err("账号身份读取结果异常。".into());
     }

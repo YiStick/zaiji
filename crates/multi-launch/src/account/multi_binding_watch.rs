@@ -1,4 +1,4 @@
-// 专用绑定监听：持只读内核句柄锁定 PID、加锁读取档案、稳定读到身份后先保存再结束绑定进程。
+// 专用绑定监听：持只读内核句柄锁定 PID、加锁读取档案、稳定核实身份后无缝保留游戏窗口转为已绑定运行态（零强杀）。
 use crate::{
     multi_account_identity::ensure_role,
     multi_account_process::{self as process, AccountProcess},
@@ -14,12 +14,16 @@ use std::{
 #[path = "multi_binding_task.rs"]
 mod task;
 pub use task::BindingWatchState;
-pub(crate) use task::StableRole;
-use task::{CancelSignal, PinnedProcessHandle, WatchKeyGuard, load_accounts_locked};
+pub(crate) use task::{CancelSignal, StableRole};
+use task::{PinnedProcessHandle, WatchKeyGuard, load_accounts_locked};
 
 #[cfg(test)]
 #[path = "multi_binding_watch_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "multi_binding_watch_plan_a_tests.rs"]
+mod plan_a_tests;
 
 // 在后台启动监听，账号和专用窗口归一化后组成唯一任务标识。
 pub fn start(services: MultiServices, account_id: String, window_id: String) {
@@ -124,7 +128,7 @@ fn run(
         })?;
         if verified {
             reminder_cancel.cancel();
-            process::terminate(target)?;
+            // 方案 A：稳定核实角色后绝不调用 TerminateProcess 强杀游戏，保留当前窗口无缝继续游玩并标记本次绑定会话已收口。
             state::update(services, id, target, |record| {
                 record.binding_closed = true;
                 record.binding_error = None;
@@ -134,14 +138,21 @@ fn run(
             return Ok(());
         }
         if !process::is_running(target)? {
+            if let Some(mut child) = services.launch.take_matching(&target.window_id, target) {
+                let _ = child.try_wait();
+            }
             return Err("绑定窗口已关闭，尚未完成绑定，可点击继续绑定。".into());
         }
-        let role = multi_binding_reader::read(target, services.binding_reader.as_ref())?;
+        let role =
+            multi_binding_reader::read(target, services.binding_reader.as_ref(), task_signal)?;
         if task_signal.is_cancelled() {
             return Ok(());
         }
         if let Some(role) = role.as_ref() {
             if !process::is_running(target)? {
+                if let Some(mut child) = services.launch.take_matching(&target.window_id, target) {
+                    let _ = child.try_wait();
+                }
                 return Err("绑定窗口在身份核对期间已关闭，可点击继续绑定。".into());
             }
             reminder_cancel.cancel();

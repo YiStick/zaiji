@@ -69,44 +69,48 @@ pub fn work_for_window(hwnd: windows_sys::Win32::Foundation::HWND) -> Result<REC
     Ok(info.rcWork)
 }
 
-// 回调只收集操作系统返回的显示器；工作区可位于主屏幕左侧或上方。
+// 回调只收集操作系统返回的显示器；catch_unwind 阻断任何跨 extern "system" 边界展开。
 // SAFETY: 签名匹配 MONITORENUMPROC；data 由同栈帧同步执行的 EnumDisplayMonitors 传入有效 Vec<LayoutMonitor> 指针。
 unsafe extern "system" fn collect(monitor: HMONITOR, _: HDC, _: *mut RECT, data: LPARAM) -> i32 {
-    let monitors = unsafe { &mut *(data as *mut Vec<LayoutMonitor>) };
-    let mut info = MONITORINFOEXW::default();
-    info.monitorInfo.cbSize = std::mem::size_of::<MONITORINFOEXW>() as u32;
-    if unsafe {
-        GetMonitorInfoW(
-            monitor,
-            (&mut info as *mut MONITORINFOEXW).cast::<MONITORINFO>(),
-        )
-    } == 0
-    {
-        return 1;
-    }
-    let end = info
-        .szDevice
-        .iter()
-        .position(|&v| v == 0)
-        .unwrap_or(info.szDevice.len());
-    let work = info.monitorInfo.rcWork;
-    let screen = info.monitorInfo.rcMonitor;
-    let (dpi, estimated_frame) = crate::multi_monitor_frame::estimate_for_monitor(monitor);
-    monitors.push(LayoutMonitor {
-        id: String::from_utf16_lossy(&info.szDevice[..end]),
-        primary: info.monitorInfo.dwFlags & 1 != 0,
-        screen_left: screen.left,
-        screen_top: screen.top,
-        screen_width: screen.right - screen.left,
-        screen_height: screen.bottom - screen.top,
-        left: work.left,
-        top: work.top,
-        width: work.right - work.left,
-        height: work.bottom - work.top,
-        dpi,
-        estimated_frame,
-    });
-    1
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        // SAFETY: data 在本次同步枚举栈帧内独占指向可变 Vec<LayoutMonitor>。
+        let monitors = unsafe { &mut *(data as *mut Vec<LayoutMonitor>) };
+        let mut info = MONITORINFOEXW::default();
+        info.monitorInfo.cbSize = std::mem::size_of::<MONITORINFOEXW>() as u32;
+        if unsafe {
+            GetMonitorInfoW(
+                monitor,
+                (&mut info as *mut MONITORINFOEXW).cast::<MONITORINFO>(),
+            )
+        } == 0
+        {
+            return 1;
+        }
+        let end = info
+            .szDevice
+            .iter()
+            .position(|&v| v == 0)
+            .unwrap_or(info.szDevice.len());
+        let work = info.monitorInfo.rcWork;
+        let screen = info.monitorInfo.rcMonitor;
+        let (dpi, estimated_frame) = crate::multi_monitor_frame::estimate_for_monitor(monitor);
+        monitors.push(LayoutMonitor {
+            id: String::from_utf16_lossy(&info.szDevice[..end]),
+            primary: info.monitorInfo.dwFlags & 1 != 0,
+            screen_left: screen.left,
+            screen_top: screen.top,
+            screen_width: screen.right - screen.left,
+            screen_height: screen.bottom - screen.top,
+            left: work.left,
+            top: work.top,
+            width: work.right - work.left,
+            height: work.bottom - work.top,
+            dpi,
+            estimated_frame,
+        });
+        1
+    }))
+    .unwrap_or(1)
 }
 
 pub fn list_layout_monitors() -> Result<Vec<LayoutMonitor>, String> {

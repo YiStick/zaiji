@@ -27,6 +27,12 @@ pub(crate) fn ensure_safe_to_purge(account_id: &str, scan: &ClaimScanReport) -> 
                 .into(),
         );
     }
+    if !scan.unverified_pids.is_empty() {
+        return Err(
+            "检测到正在启动或暂无法核实归属的游戏进程，为保护运行中账号数据，请待游戏完全进入或关闭相关游戏后重试。"
+                .into(),
+        );
+    }
     Ok(())
 }
 

@@ -41,7 +41,7 @@ pub fn load(paths: &StoragePaths) -> Result<GameSettings, String> {
 
 // directory 是受控应用目录；仅首次创建 game-settings.json，已有文件读取时不重写。
 pub(crate) fn load_at(directory: &Path) -> Result<GameSettings, String> {
-    crate::multi_account_environment::private_directory(directory)?;
+    crate::multi_account_environment::private_directory_labeled(directory, "游戏默认设置目录")?;
     // path 与 file 分别是公共文件路径和已经校验结构的内容。
     let path = directory.join("game-settings.json");
     let file: SettingsFile = if crate::multi_config_files::ordinary(&path)? {
@@ -72,7 +72,7 @@ pub fn save(paths: &StoragePaths, settings: &GameSettings) -> Result<(), String>
 
 // directory 是受控应用目录，settings 是待保存的公共偏好；以版本 1 结构原子替换保存。
 pub(crate) fn save_at(directory: &Path, settings: &GameSettings) -> Result<(), String> {
-    crate::multi_account_environment::private_directory(directory)?;
+    crate::multi_account_environment::private_directory_labeled(directory, "游戏默认设置目录")?;
     // payload 封装当前结构版本与公共偏好，bytes 为格式化后的 JSON 字节流。
     let payload = SettingsFile {
         version: 1,

@@ -130,8 +130,28 @@ pub(super) fn finalize_update_watch(
         notify(UpdateStage::Closing);
         close_updated(&completed.process)
             .map_err(|error| format!("游戏已更新，请关闭首窗后重新启动多开。{error}"))?;
-        if let Ok(mut processes) = services.launch.0.lock() {
-            processes.remove(id);
+        if let Ok(mut processes) = services.launch.0.lock()
+            && let Some(mut removed) = processes.remove(id)
+            && let Some(mut child) = removed.child.take()
+        {
+            let _ = child.try_wait();
+        }
+        let _ = store::clear_closed_update_window(registry_root, id, &completed.process);
+        if let Some(acct_id) = account_id
+            && let Ok(_guard) = services.account.0.lock()
+        {
+            let acct_root = accounts::root(&services.paths);
+            if let Ok(_lock) = accounts::lock(&acct_root)
+                && let Ok(mut acct_file) = accounts::load(&acct_root)
+                && let Some(rec) = acct_file.accounts.iter_mut().find(|r| r.id == acct_id)
+                && matches!(
+                    rec.active.as_ref(),
+                    Some(cur) if cur == &completed.process || cur == identity
+                )
+            {
+                rec.active = None;
+                let _ = accounts::save(&acct_root, &acct_file);
+            }
         }
         if let Some(token) = batch_token {
             batch::release(&services.launch, token)?;

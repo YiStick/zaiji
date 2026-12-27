@@ -42,7 +42,7 @@ fn verified_binding() -> (ReadBinding, AccountRecord) {
     )
 }
 
-/// 改名后的读取保留已知原区服，并使档案展示名称使用最新昵称。
+/// 改名后的读取保留已知原区服：自定义备注模式保留用户备注，自动命名模式展示最新昵称。
 #[test]
 fn refreshes_verified_name_and_keeps_original_server() {
     // binding 为读取前快照，record 为待写档案，role 为改名后的同一角色。
@@ -56,9 +56,11 @@ fn refreshes_verified_name_and_keeps_original_server() {
     assert!(binding.apply(&mut record, role));
     assert_eq!(record.role.as_ref().unwrap().old_server_id, Some(10022));
     assert_eq!(record.label, "自定义备注");
-    // 解除测试进程占用后仍可从档案获得新标题，且不查询系统中的虚构 PID。
+    // 解除测试进程占用后：关闭 auto_label 时保留用户自定义备注；开启 auto_label 时使用最新角色昵称。
     let _ = crate::runtime::init_server_catalog(r#"{"10022":"追月逐兔"}"#);
     record.active = None;
+    assert_eq!(store::view(&record).unwrap().label, "自定义备注");
+    record.auto_label = true;
     assert_eq!(store::view(&record).unwrap().label, "新昵称-追月逐兔");
 }
 

@@ -10,15 +10,14 @@ use crate::{
 use std::{
     ffi::OsStr,
     fs,
-    os::windows::fs::MetadataExt,
     path::{Path, PathBuf},
 };
 
-/// 校验路径为已存在且非重解析点（非符号链接 / NTFS Junction）的实体目录。
+/// 校验路径为已存在且非受禁重解析点（兼容 OneDrive 云同步标签，阻断符号链接与 NTFS Junction）的实体目录。
 fn is_plain_dir(path: &Path) -> bool {
     matches!(
         fs::symlink_metadata(path),
-        Ok(meta) if meta.is_dir() && (meta.file_attributes() & 0x400) == 0
+        Ok(meta) if meta.is_dir() && !crate::storage::reparse_guard::is_forbidden_reparse(path, &meta)
     )
 }
 
@@ -97,7 +96,8 @@ fn match_standard_instance(cwd: &str, known_game_roots: &[PathBuf]) -> Option<(S
     let root_valid = known_game_roots
         .iter()
         .any(|known| canonical_windows_key(known) == game_root_key)
-        || (game_root.join("Launch.exe").is_file() && game_root.join("bin/onmyoji.exe").is_file());
+        || (game_root.join("Launch.exe").is_file()
+            && crate::multi_launch::resolve_game_binary(game_root).is_some());
     if !root_valid || !raw_instance.join(".pinganchong-ready").is_file() {
         return None;
     }

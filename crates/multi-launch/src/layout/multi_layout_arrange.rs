@@ -53,10 +53,27 @@ pub fn arrange_instances_with_grid(
     >,
     state: &LaunchState,
 ) -> Result<usize, String> {
-    // _dpi 在整个操作期间保证物理像素口径；work 为目标工作区，active 为允许实际移动的实例。
+    // _dpi 在整个操作期间保证物理像素口径；work 为目标工作区，active 为统一小写归一化的目标实例。
     let _dpi = DpiScope::new()?;
     let work = crate::multi_monitors::work_area(&monitor_id)?;
-    let active: std::collections::HashSet<_> = active_ids.into_iter().collect();
+    let mut seen_windows = std::collections::HashSet::with_capacity(windows.len());
+    for window in &mut windows {
+        window.id = crate::multi_launch::normalize_id(&window.id)?;
+        if !seen_windows.insert(window.id.clone()) {
+            return Err("窗口排列列表存在重复标识。".into());
+        }
+    }
+    let active: std::collections::HashSet<String> = active_ids
+        .into_iter()
+        .map(|id| crate::multi_launch::normalize_id(&id))
+        .collect::<Result<_, _>>()?;
+    let normalized_hints = match frame_hints {
+        Some(map) => map
+            .into_iter()
+            .map(|(k, v)| Ok::<_, String>((crate::multi_launch::normalize_id(&k)?, v)))
+            .collect::<Result<std::collections::HashMap<_, _>, _>>()?,
+        None => std::collections::HashMap::new(),
+    };
     if active.is_empty()
         || active
             .iter()
@@ -97,7 +114,7 @@ pub fn arrange_instances_with_grid(
         gap,
         margin,
         grid_options,
-        &frame_hints.unwrap_or_default(),
+        &normalized_hints,
         None,
         false,
         &monitor_id,

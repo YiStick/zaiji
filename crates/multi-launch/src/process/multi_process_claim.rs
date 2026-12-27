@@ -52,6 +52,9 @@ pub struct ClaimScanReport {
     pub conflicts: Vec<String>,
     /// 因权限不足（例如管理员启动的游戏）无法只读查证的候选 PID。
     pub access_denied_pids: Vec<u32>,
+    /// 存活但因异架构或系统调用异常暂未完成 PEB 归属核查的候选游戏 PID（孤儿清理按未知阻断）。
+    #[serde(default)]
+    pub unverified_pids: Vec<u32>,
     /// 确认不属于本客户端的外部游戏进程 PID（零触碰）。
     pub ignored_external_pids: Vec<u32>,
     /// 本次扫描因账号或窗口冲突而被剔出 `claimed` 的所有账号 UUID（仅供核心层安全拦截，不改变外部 JSON）。
@@ -157,7 +160,7 @@ pub fn scan_claimable(
             PebReadOutcome::AccessDenied => report.access_denied_pids.push(entry.pid),
             PebReadOutcome::Exited => {}
             PebReadOutcome::UnsupportedArch | PebReadOutcome::Failed(_) => {
-                report.ignored_external_pids.push(entry.pid);
+                report.unverified_pids.push(entry.pid);
             }
         }
     }

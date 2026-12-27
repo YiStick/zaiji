@@ -50,7 +50,7 @@ fn version(value: &Value) -> Option<Vec<u64>> {
 pub fn sync(root: &Path, instance: &Path) -> Result<(), String> {
     let source = root.join("Documents");
     let documents = instance.join("Documents");
-    crate::multi_account_environment::private_directory(&documents)?;
+    crate::multi_account_environment::private_directory_labeled(&documents, "游戏实例数据目录")?;
     for name in INSTALL_INDEXES {
         let from = root.join(name);
         let to = instance.join(name);

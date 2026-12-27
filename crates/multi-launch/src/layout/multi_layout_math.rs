@@ -13,8 +13,8 @@ pub mod modes;
 mod rules;
 pub use grid::{GridAlign, GridOptions, GridStyle, autofit_client_size};
 pub use rules::{
-    autofit_horizontal_insets, autofit_vertical_inset, inside, shared_border,
-    shared_vertical_border, valid_size, validate_layout,
+    COORD_LIMIT, autofit_horizontal_insets, autofit_vertical_inset, inside, shared_border,
+    shared_vertical_border, valid_coord, valid_size, validate_layout,
 };
 
 // 配置宽高为游戏画面；实际排列前由测量结果替换为完整窗口宽高。
@@ -80,6 +80,9 @@ pub fn positions_for_active_with_grid(
     for window in windows {
         if !(1..=8192).contains(&window.width) || !(1..=4832).contains(&window.height) {
             return Err("窗口宽高超出允许范围。".into());
+        }
+        if mode == "custom" && !valid_coord(window.x, window.y) {
+            return Err("窗口自定义坐标超出允许范围。".into());
         }
     }
     let mut points = if mode == "grid" {

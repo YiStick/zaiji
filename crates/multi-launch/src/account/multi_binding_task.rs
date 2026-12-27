@@ -15,7 +15,7 @@ use windows_sys::Win32::{
     System::Threading::{OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION},
 };
 
-/// 两次连续读取同一稳定身份后才自动结束游戏，避免读取初始化中的暂态对象。
+/// 两次连续读取同一稳定身份后才落盘完成绑定，避免读取初始化中的暂态对象。
 #[derive(Default)]
 pub(crate) struct StableRole {
     previous: Option<(u64, u64)>,
@@ -174,7 +174,7 @@ impl BindingWatchState {
         };
         let current_id = std::thread::current().id();
         for handle in handles {
-            if handle.thread().id() != current_id && handle.is_finished() {
+            if handle.thread().id() != current_id {
                 let _ = handle.join();
             }
         }

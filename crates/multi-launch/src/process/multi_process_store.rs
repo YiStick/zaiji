@@ -48,7 +48,7 @@ pub(crate) fn lock(root: &Path) -> Result<fs::File, String> {
 }
 
 fn lock_file(root: &Path) -> Result<fs::File, String> {
-    crate::multi_account_environment::private_directory(root)?;
+    crate::multi_account_environment::private_directory_labeled(root, "窗口进程目录")?;
     fs::OpenOptions::new()
         .create(true)
         .truncate(false)
@@ -145,6 +145,34 @@ pub(crate) fn record_update_check(
             window_id: orig_wid,
             ..active.clone()
         };
+    }
+    save(registry, &file)
+}
+
+/// 首窗热更新自动关闭后，加锁清理 `processes.json` 中已关闭的首窗条目与 `update_window` 阻塞标记。
+pub(crate) fn clear_closed_update_window(
+    registry: &Path,
+    window_id: &str,
+    closed: &AccountProcess,
+) -> Result<(), String> {
+    let norm_wid = normalize_id(window_id)?;
+    let lock = lock_file(registry)?;
+    let deadline = Instant::now() + Duration::from_secs(2);
+    loop {
+        match lock.try_lock() {
+            Ok(()) => break,
+            Err(TryLockError::WouldBlock) if Instant::now() < deadline => {
+                std::thread::sleep(Duration::from_millis(50));
+            }
+            Err(error) => return Err(format!("无法清理已关闭的首窗进程记录：{error}")),
+        }
+    }
+    let mut file = load(registry)?;
+    file.processes.retain(|rec| {
+        !(rec.window_id == norm_wid && rec.pid == closed.pid && rec.created == closed.created)
+    });
+    if file.update_window.as_deref() == Some(norm_wid.as_str()) {
+        file.update_window = None;
     }
     save(registry, &file)
 }

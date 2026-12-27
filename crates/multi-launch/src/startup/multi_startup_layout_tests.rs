@@ -97,3 +97,24 @@ fn no_registered_visible_window_does_not_report_success() {
     .unwrap();
     assert!(error.contains("未找到"));
 }
+
+#[test]
+fn normalizes_mixed_case_ids_and_rejects_extreme_custom_coordinates() {
+    let mut mixed = request();
+    mixed.selected_ids[0] = mixed.selected_ids[0].to_ascii_uppercase();
+    assert!(mixed.validate().is_ok());
+    assert_eq!(planned(mixed.windows.clone(), &mixed.selected_ids).len(), 2);
+
+    // 大小写不同的重复窗口 ID 必须在校验期拒绝。
+    let mut dup = request();
+    let mut upper_copy = dup.windows[0].clone();
+    upper_copy.id = upper_copy.id.to_ascii_uppercase();
+    dup.windows.push(upper_copy);
+    assert!(dup.validate().is_err());
+
+    // 自定义布局坐标越出 ±65536 边界必须在校验期拒绝。
+    let mut out_of_bounds = request();
+    out_of_bounds.mode = "custom".into();
+    out_of_bounds.windows[0].x = 70_000;
+    assert!(out_of_bounds.validate().is_err());
+}

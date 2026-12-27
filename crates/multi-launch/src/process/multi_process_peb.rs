@@ -12,8 +12,7 @@ use std::{
 use windows_sys::Win32::{
     Foundation::{ERROR_ACCESS_DENIED, ERROR_INVALID_PARAMETER, WAIT_TIMEOUT},
     System::Threading::{
-        IsWow64Process, OpenProcess, PROCESS_QUERY_INFORMATION, PROCESS_VM_READ,
-        WaitForSingleObject,
+        OpenProcess, PROCESS_QUERY_INFORMATION, PROCESS_VM_READ, WaitForSingleObject,
     },
 };
 
@@ -108,13 +107,10 @@ pub fn inspect_peb(pid: u32, expected_created: u64, expected_image: &str) -> Peb
         Ok(_) => return PebReadOutcome::Exited,
         Err(error) => return PebReadOutcome::Failed(format!("无法复核进程身份：{error:?}")),
     }
-    let mut is_wow64 = 0_i32;
-    // SAFETY: handle 具备查询权限，is_wow64 为有效输出指针。
-    if unsafe { IsWow64Process(handle.as_raw_handle(), &mut is_wow64) } == 0 {
-        return PebReadOutcome::Failed(format!("无法核实进程位数：{}", io::Error::last_os_error()));
-    }
-    if is_wow64 != 0 {
-        return PebReadOutcome::UnsupportedArch;
+    match win32::is_supported_x64_target(handle.as_raw_handle()) {
+        Ok(true) => {}
+        Ok(false) => return PebReadOutcome::UnsupportedArch,
+        Err(error) => return PebReadOutcome::Failed(error),
     }
     let mut pbi = win32::ProcessBasicInformation {
         exit_status: 0,

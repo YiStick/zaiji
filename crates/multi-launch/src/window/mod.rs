@@ -16,6 +16,7 @@ pub mod multi_window_position;
 pub mod multi_window_pure_mode;
 pub mod multi_window_pure_preference;
 pub mod multi_window_resize;
+pub(crate) mod multi_window_responsive;
 pub mod multi_window_search;
 pub mod multi_window_size_lock;
 pub mod multi_window_sizing;

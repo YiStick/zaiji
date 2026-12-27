@@ -9,16 +9,20 @@ pub(crate) fn resolve(
     ids: &[String],
     state: &LaunchState,
 ) -> Result<HashMap<String, HWND>, String> {
-    if ids.len() > 50 || ids.iter().collect::<HashSet<_>>().len() != ids.len() {
+    if ids.len() > 50 {
         return Err("窗口数量或重复标识无效。".into());
     }
+    let mut seen = HashSet::with_capacity(ids.len());
     let mut identities = Vec::with_capacity(ids.len());
     for id in ids {
-        crate::multi_launch::validate_id(id)?;
-        if let Some((identity, _)) = state.identity(id)?
+        let norm = crate::multi_launch::normalize_id(id)?;
+        if !seen.insert(norm.clone()) {
+            return Err("窗口数量或重复标识无效。".into());
+        }
+        if let Some((identity, _)) = state.identity(&norm)?
             && multi_account_process::is_running(&identity)?
         {
-            identities.push((id, identity));
+            identities.push((norm, identity));
         }
     }
     let pids: Vec<_> = identities
@@ -35,7 +39,7 @@ pub(crate) fn resolve(
                 GetWindowThreadProcessId(hwnd, &mut owner);
             }
             if owner == identity.pid && multi_account_process::is_running(&identity)? {
-                windows.insert(id.clone(), hwnd);
+                windows.insert(id, hwnd);
             }
         }
     }

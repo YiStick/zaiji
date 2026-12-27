@@ -66,7 +66,7 @@ pub fn logged_in(
     })
 }
 
-// 核对并持久化成功后才允许结束游戏进程。
+// 核对并持久化成功后标记绑定已验证，供监听任务无缝收口本次绑定会话并保留游戏窗口运行。
 pub fn verified(
     services: &MultiServices,
     id: &str,
