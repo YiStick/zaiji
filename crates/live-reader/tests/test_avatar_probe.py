@@ -38,16 +38,15 @@ class ClientAvatar:
 
 # 角色头像与头像框读取规则测试。
 class AvatarProbeTests(unittest.TestCase):
-    # self 为测试实例；加载独立 avatar_probe 脚本命名空间。
+    # self 为测试实例；加载 probe_helpers 与 avatar_probe 脚本命名空间。
     def setUp(self):
         # namespace 保存脚本导出的函数。
         self.namespace = {}
-        exec(
-            compile(
-                (SOURCE / 'avatar_probe.py').read_text(encoding='utf-8'), 'avatar_probe.py', 'exec'
-            ),
-            self.namespace,
-        )
+        for filename in ('probe_helpers.py', 'avatar_probe.py'):
+            exec(
+                compile((SOURCE / filename).read_text(encoding='utf-8'), filename, 'exec'),
+                self.namespace,
+            )
         # read 指向被测函数。
         self.read = self.namespace['read_player_avatar']
 

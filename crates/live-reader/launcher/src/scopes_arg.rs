@@ -1,8 +1,8 @@
-// 解析可选的 --scopes 命令行参数并在已钉死句柄的目录内安全写入或清理局部采集请求文件。
+// 解析可选的 --scopes 命令行参数并在已钉死句柄的目录内通过 RAII 守卫安全写入与自闭环清理局部采集请求文件。
 use crate::data_directory::safe_write_in_pinned;
 use crate::pinned_dir::PinnedDir;
 use std::os::windows::{ffi::OsStrExt, fs::MetadataExt};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::ptr;
 use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
 use windows_sys::Win32::Storage::FileSystem::{
@@ -23,7 +23,18 @@ pub(crate) const ALLOWED_SCOPES: [&str; 8] = [
     "activity",
 ];
 
-// 从命令行参数提取并移除 `--scopes <逗号分隔列表>`，未指定时返回 Ok(None)。
+/// 单窗 `--scopes` 临时请求文件的 RAII 生命周期守卫：无论桥接成功、失败或超时，退出时自动清理本次创建的请求文件。
+pub(crate) struct ScopesFileGuard(Option<PathBuf>);
+
+impl Drop for ScopesFileGuard {
+    fn drop(&mut self) {
+        if let Some(path) = self.0.take() {
+            remove_plain_file_if_present(&path);
+        }
+    }
+}
+
+// 从命令行参数提取并移除 `--scopes <逗号分隔列表>`，未指定或全选 8 域时返回 Ok(None)。
 pub(crate) fn parse(args: &mut Vec<String>) -> Result<Option<Vec<String>>, String> {
     let Some(index) = args.iter().position(|item| item == "--scopes") else {
         return Ok(None);
@@ -93,29 +104,38 @@ fn remove_plain_file_if_present(target: &Path) {
     }
 }
 
-// 当命令行显式传入 `--scopes` 时写入 `scopes-{pid}.json`；仅在运行完整资产读取组件且未传 `--scopes` 时清理残留局部文件。
+fn is_live_agent_dll(agent_path: &Path) -> bool {
+    agent_path
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .is_some_and(|s| s.to_ascii_lowercase().starts_with("zaiji_live_agent"))
+}
+
+/// 当运行完整资产读取代理（单窗全量或批量模式）时，前置清理目标 `pid` 残留的 `scopes-{pid}.json`，防全量退化为残缺局部快照。
+pub(crate) fn clean_stale_if_live_agent(root: &PinnedDir, pid: u32, agent_path: &Path) {
+    if is_live_agent_dll(agent_path) {
+        remove_plain_file_if_present(&root.path().join(format!("scopes-{pid}.json")));
+    }
+}
+
+// 当命令行显式传入 `--scopes` 时写入 `scopes-{pid}.json` 并返回退出自动清理守卫；未传时对 `live_agent` 清理历史残留。
 pub(crate) fn write_if_present(
     root: &PinnedDir,
     pid: u32,
     agent_path: &Path,
     scopes: Option<&[String]>,
-) -> Result<(), String> {
+) -> Result<ScopesFileGuard, String> {
     let file_name = format!("scopes-{pid}.json");
     let Some(list) = scopes else {
-        let is_live_agent = agent_path
-            .file_stem()
-            .and_then(|s| s.to_str())
-            .is_some_and(|s| s.to_ascii_lowercase().starts_with("zaiji_live_agent"));
-        if is_live_agent {
-            remove_plain_file_if_present(&root.path().join(&file_name));
-        }
-        return Ok(());
+        clean_stale_if_live_agent(root, pid, agent_path);
+        return Ok(ScopesFileGuard(None));
     };
     let q = '"';
     let quoted: Vec<String> = list.iter().map(|s| format!("{q}{s}{q}")).collect();
     let json = format!("{{{q}pid{q}:{pid},{q}scopes{q}:[{}]}}", quoted.join(","));
     safe_write_in_pinned(root, &file_name, json.as_bytes())
-        .map_err(|err| format!("写入局部读取请求失败：{err}"))
+        .map_err(|err| format!("写入局部读取请求失败：{err}"))?;
+    Ok(ScopesFileGuard(Some(root.path().join(file_name))))
 }
 
 #[cfg(test)]
@@ -144,24 +164,33 @@ mod tests {
     }
 
     #[test]
-    fn cleans_stale_scopes_only_for_live_agent_and_preserves_for_location_agent() {
+    fn raii_guard_cleans_cli_scopes_on_drop_and_cleans_external_stale_for_live_agent() {
         let dir = std::env::temp_dir().join(format!("zaiji-scopes-test-{}", std::process::id()));
         let _ = std::fs::create_dir_all(&dir);
         let pinned = validate_and_pin_output_dir(&dir).unwrap();
         let pid = 42424u32;
-        let scopes = vec!["souls".to_string()];
-        write_if_present(
-            &pinned,
-            pid,
-            Path::new("zaiji_live_agent_v1.dll"),
-            Some(&scopes),
-        )
-        .unwrap();
         let file = dir.join(format!("scopes-{pid}.json"));
+        let scopes = vec!["souls".to_string()];
+        {
+            let _guard = write_if_present(
+                &pinned,
+                pid,
+                Path::new("zaiji_live_agent_v1.dll"),
+                Some(&scopes),
+            )
+            .unwrap();
+            assert!(file.is_file());
+        }
+        // 即使 Python 未消费（如桥接提前失败），守卫离开作用域也必须自动清理请求文件。
+        assert!(!file.exists());
+
+        // 模拟外部调用方遗留的残留文件：location_agent 不误删，live_agent 单窗/批量均自动清理。
+        safe_write_in_pinned(&pinned, &format!("scopes-{pid}.json"), b"{}").unwrap();
         assert!(file.is_file());
-        write_if_present(&pinned, pid, Path::new("zaiji_location_agent_v1.dll"), None).unwrap();
+        let _ =
+            write_if_present(&pinned, pid, Path::new("zaiji_location_agent_v1.dll"), None).unwrap();
         assert!(file.is_file());
-        write_if_present(&pinned, pid, Path::new("zaiji_live_agent_v1.dll"), None).unwrap();
+        clean_stale_if_live_agent(&pinned, pid, Path::new("zaiji_live_agent_v1-abc.dll"));
         assert!(!file.exists());
         drop(pinned);
         let _ = std::fs::remove_dir(&dir);

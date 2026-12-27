@@ -147,9 +147,60 @@ class LocationOriginalTests(unittest.TestCase):
         t2.start()
         t2.join()
         self.assertEqual(res_holder[0], (False, None))
-        # 主线程在超时后迟到唤醒，回调必须被取消为无操作。
+        # 模拟远程线程桥接器已执行 PyDict_Clear(globals) 清空全部全局与 __builtins__ 后迟到唤醒，绝不抛 NameError。
+        ns.clear()
         late_fns[0]()
         self.assertEqual(mutated, [])
+
+    def test_inflight_callback_defers_globals_clear_until_main_thread_finishes(self):
+        """主线程已启动但执行超时：标记 __zaiji_async_inflight__，待脚本退出且主线程完成后自清空 globals。"""
+        ns = {}
+        exec(compile(SCRIPT.split('def location_main():')[0], '<loc-inflight>', 'exec'), ns)
+        scheduled = []
+        entered = threading.Event()
+        unblock = threading.Event()
+        ns['sys'].modules['cc'] = types.SimpleNamespace(
+            Director=types.SimpleNamespace(
+                getInstance=lambda: types.SimpleNamespace(
+                    getScheduler=lambda: types.SimpleNamespace(
+                        performFunctionInCocosThread=lambda fn: scheduled.append(fn)
+                    )
+                )
+            )
+        )
+        ns['HELPER_CANARY'] = 42
+        observed = []
+        out = []
+
+        def slow_task():
+            entered.set()
+            unblock.wait(2.0)
+            observed.append(ns['HELPER_CANARY'])
+            return 'ok'
+
+        def remote_worker():
+            out.append(
+                ns['run_on_main_thread_if_available'](
+                    slow_task, timeout_sec=0.01, inflight_timeout_sec=0.02
+                )
+            )
+
+        rt = threading.Thread(target=remote_worker)
+        rt.start()
+        while not scheduled:
+            threading.Event().wait(0.002)
+        mt = threading.Thread(target=scheduled[0])
+        mt.start()
+        self.assertTrue(entered.wait(1.0))
+        rt.join()
+        self.assertEqual(out[0], (False, None))
+        self.assertTrue(ns.get('__zaiji_async_inflight__'))
+        # 模拟 bridge-runtime.rs 检测到在途标志后写入 __zaiji_script_done__ 并跳过远程 dict_clear。
+        ns['__zaiji_script_done__'] = True
+        unblock.set()
+        mt.join()
+        self.assertEqual(observed, [42])
+        self.assertEqual(len(ns), 0)
 
 
 if __name__ == '__main__':

@@ -55,7 +55,7 @@ pub(crate) unsafe fn run(
     target: &TargetExpectation<'_>,
     root: &Path,
 ) -> Result<(), String> {
-    validate_pid(pid, target.name)?;
+    validate_pid(pid, target.kind)?;
     let (dll, _dll_lock) = verify_trusted_dll(dll)?;
     let local_raw = LoadLibraryExW(
         wide(&dll).as_ptr(),

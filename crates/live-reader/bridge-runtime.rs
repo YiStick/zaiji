@@ -1,5 +1,5 @@
-// 共用 Python 2.7 C ABI 隔离执行器：独立 globals 字典防污染/泄漏、多线程 GIL 初始化门控与 FFI panic 兜底。
-use std::ffi::{c_void, CString};
+// 共用 Python 2.7 C ABI 隔离执行器：单模块原子解析、独立 globals 生命周期移交、GIL 门控与 FFI panic 兜底。
+use std::ffi::{c_void, CStr, CString};
 use std::panic::{catch_unwind, UnwindSafe};
 use std::ptr;
 use windows_sys::Win32::Foundation::HMODULE;
@@ -8,7 +8,7 @@ use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress
 /// CPython `compile.h` 标准多语句脚本输入模式常量（`Py_file_input`）。
 const PY_FILE_INPUT: i32 = 257;
 
-/// 解释器导出必须来自当前宿主进程，按每次独立 `globals` 字典隔离执行并确定性回收引用。
+/// 解释器导出必须全部来自宿主同一模块实例，按独立 `globals` 字典隔离执行并确定性回收引用。
 pub(crate) struct PythonApi {
     pub(crate) initialized: unsafe extern "C" fn() -> i32,
     pub(crate) threads_initialized: unsafe extern "C" fn() -> i32,
@@ -16,6 +16,7 @@ pub(crate) struct PythonApi {
     pub(crate) release: unsafe extern "C" fn(i32),
     pub(crate) dict_new: unsafe extern "C" fn() -> *mut c_void,
     pub(crate) get_builtins: unsafe extern "C" fn() -> *mut c_void,
+    pub(crate) dict_get_item_string: unsafe extern "C" fn(*mut c_void, *const i8) -> *mut c_void,
     pub(crate) dict_set_item_string:
         unsafe extern "C" fn(*mut c_void, *const i8, *mut c_void) -> i32,
     pub(crate) dict_clear: unsafe extern "C" fn(*mut c_void),
@@ -33,28 +34,60 @@ where
     catch_unwind(f).unwrap_or(4)
 }
 
-// 只读解析当前进程已加载主模块或已加载 `python27.dll` 中的导出符号（绝不触发磁盘 LoadLibrary）。
-// SAFETY: `primary` 非空且 `fallback` 为空或已加载模块句柄，`symbol` 为以 NUL 结尾的静态 ASCII 符号名；`T` 为函数指针。
-unsafe fn resolve_fn<T>(
-    primary: HMODULE,
-    fallback: HMODULE,
-    symbol: &'static std::ffi::CStr,
-) -> Option<T> {
+// 将非零符号地址转换为目标 C ABI 函数指针。
+// SAFETY: 调用方保证 `addr` 为来自已加载模块的合法 CPython C ABI 导出函数地址，且 `T` 为等宽函数指针。
+unsafe fn ptr_to_fn<T>(addr: usize) -> Option<T> {
     debug_assert_eq!(std::mem::size_of::<T>(), std::mem::size_of::<usize>());
-    let ptr_name = symbol.as_ptr().cast();
-    let raw = GetProcAddress(primary, ptr_name).or_else(|| {
-        if fallback.is_null() {
-            None
-        } else {
-            GetProcAddress(fallback, ptr_name)
-        }
-    })?;
-    Some(std::mem::transmute_copy(&raw))
+    if addr == 0 {
+        return None;
+    }
+    Some(std::mem::transmute_copy(&addr))
 }
 
-// script 是当前入口已嵌入的只读脚本；返回 0 成功、1 宿主缺失、2 导出缺失、3 尚未初始化、4 执行失败。
+// 从单个模块查找闭包原子解析全量 12 个 CPython 符号，缺任一符号立即整体返回 None。
+// SAFETY: 调用方保证 `lookup` 返回的地址对应签名匹配的同一 CPython 实例导出函数。
+pub(crate) unsafe fn resolve_api_from_lookup<F>(mut lookup: F) -> Option<PythonApi>
+where
+    F: FnMut(&'static CStr) -> Option<usize>,
+{
+    Some(PythonApi {
+        initialized: ptr_to_fn(lookup(c"Py_IsInitialized")?)?,
+        threads_initialized: ptr_to_fn(lookup(c"PyEval_ThreadsInitialized")?)?,
+        ensure: ptr_to_fn(lookup(c"PyGILState_Ensure")?)?,
+        release: ptr_to_fn(lookup(c"PyGILState_Release")?)?,
+        dict_new: ptr_to_fn(lookup(c"PyDict_New")?)?,
+        get_builtins: ptr_to_fn(lookup(c"PyEval_GetBuiltins")?)?,
+        dict_get_item_string: ptr_to_fn(lookup(c"PyDict_GetItemString")?)?,
+        dict_set_item_string: ptr_to_fn(lookup(c"PyDict_SetItemString")?)?,
+        dict_clear: ptr_to_fn(lookup(c"PyDict_Clear")?)?,
+        run_string_flags: ptr_to_fn(lookup(c"PyRun_StringFlags")?)?,
+        dec_ref: ptr_to_fn(lookup(c"Py_DecRef")?)?,
+        err_clear: ptr_to_fn(lookup(c"PyErr_Clear")?)?,
+    })
+}
+
+// 先尝试从主模块完整解析 12 个符号；若主模块未完整导出，再整体回退到备选模块，严禁跨模块混拼指针。
+// SAFETY: 调用方保证 `primary` 与 `fallback` 各自查询单一已加载模块的真实导出表。
+pub(crate) unsafe fn resolve_api_atomic<P, B>(primary: P, fallback: B) -> Option<PythonApi>
+where
+    P: FnMut(&'static CStr) -> Option<usize>,
+    B: FnMut(&'static CStr) -> Option<usize>,
+{
+    resolve_api_from_lookup(primary).or_else(|| resolve_api_from_lookup(fallback))
+}
+
+// 只读查询指定已加载模块中的单个符号地址（绝不触发磁盘 LoadLibrary）。
+// SAFETY: `module` 为空或当前进程已加载模块句柄，`symbol` 为以 NUL 结尾的静态 ASCII 符号名。
+unsafe fn module_proc_addr(module: HMODULE, symbol: &'static CStr) -> Option<usize> {
+    if module.is_null() {
+        return None;
+    }
+    GetProcAddress(module, symbol.as_ptr().cast()).map(|proc_fn| proc_fn as usize)
+}
+
+// script 是当前入口已嵌入的脚本；返回 0 成功、1 宿主缺失、2 导出缺失、3 尚未初始化、4 执行失败。
 pub fn run_script(script: &str) -> u32 {
-    // SAFETY: 仅只读查询当前宿主进程已加载模块及其公开 CPython 2.7 C ABI 导出符号，11 个符号齐全后按 C ABI 调用。
+    // SAFETY: 仅只读查询当前宿主进程已加载模块及其公开 CPython 2.7 C ABI 导出符号，单模块 12 符号齐全后调用。
     unsafe {
         let module = GetModuleHandleW(ptr::null());
         if module.is_null() {
@@ -62,52 +95,17 @@ pub fn run_script(script: &str) -> u32 {
         }
         let py27_dll = b"python27.dll\0".map(u16::from);
         let fb = GetModuleHandleW(py27_dll.as_ptr());
-        let (
-            Some(initialized),
-            Some(threads_initialized),
-            Some(ensure),
-            Some(release),
-            Some(dict_new),
-            Some(get_builtins),
-            Some(dict_set_item_string),
-            Some(dict_clear),
-            Some(run_string_flags),
-            Some(dec_ref),
-            Some(err_clear),
-        ) = (
-            resolve_fn(module, fb, c"Py_IsInitialized"),
-            resolve_fn(module, fb, c"PyEval_ThreadsInitialized"),
-            resolve_fn(module, fb, c"PyGILState_Ensure"),
-            resolve_fn(module, fb, c"PyGILState_Release"),
-            resolve_fn(module, fb, c"PyDict_New"),
-            resolve_fn(module, fb, c"PyEval_GetBuiltins"),
-            resolve_fn(module, fb, c"PyDict_SetItemString"),
-            resolve_fn(module, fb, c"PyDict_Clear"),
-            resolve_fn(module, fb, c"PyRun_StringFlags"),
-            resolve_fn(module, fb, c"Py_DecRef"),
-            resolve_fn(module, fb, c"PyErr_Clear"),
-        )
-        else {
+        let Some(api) = resolve_api_atomic(
+            |sym| module_proc_addr(module, sym),
+            |sym| module_proc_addr(fb, sym),
+        ) else {
             return 2;
-        };
-        let api = PythonApi {
-            initialized,
-            threads_initialized,
-            ensure,
-            release,
-            dict_new,
-            get_builtins,
-            dict_set_item_string,
-            dict_clear,
-            run_string_flags,
-            dec_ref,
-            err_clear,
         };
         execute(&api, script)
     }
 }
 
-// SAFETY: 调用方保证 api 函数表来自已核实的宿主 CPython 导出或单测替身，GIL 获取与释放及新引用释放严格配对。
+// SAFETY: 调用方保证 api 函数表来自同一已核实的宿主 CPython 实例或单测替身，GIL 与新引用释放严格配对。
 unsafe fn execute(api: &PythonApi, script: &str) -> u32 {
     if (api.initialized)() == 0 || (api.threads_initialized)() == 0 {
         return 3;
@@ -146,8 +144,17 @@ unsafe fn execute(api: &PythonApi, script: &str) -> u32 {
         (api.dec_ref)(outcome);
         0
     };
-    // 主动清空 globals 打破函数 __globals__ 自引用环，即使宿主禁用 cyclic GC 也能当场零残留释放。
-    (api.dict_clear)(globals);
+    // 若主线程异步回调仍在途（存在 __zaiji_async_inflight__），标记脚本已退出并将 dict_clear 移交主线程 finally。
+    let async_inflight =
+        !(api.dict_get_item_string)(globals, c"__zaiji_async_inflight__".as_ptr()).is_null();
+    if async_inflight {
+        if (api.dict_set_item_string)(globals, c"__zaiji_script_done__".as_ptr(), builtins) != 0 {
+            (api.err_clear)();
+        }
+    } else {
+        // 主动清空 globals 打破函数 __globals__ 自引用环，即使宿主禁用 cyclic GC 也能当场零残留释放。
+        (api.dict_clear)(globals);
+    }
     (api.dec_ref)(globals);
     (api.release)(gil);
     status

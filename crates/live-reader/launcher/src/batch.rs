@@ -2,7 +2,8 @@
 use crate::bridge::run;
 use crate::data_directory::{safe_write_in_pinned, validate_and_pin_output_dir};
 use crate::pinned_dir::PinnedDir;
-use crate::validate::TargetExpectation;
+use crate::scopes_arg::clean_stale_if_live_agent;
+use crate::validate::{AllowedTargetKind, TargetExpectation};
 use std::{
     collections::HashSet,
     fs::{self, OpenOptions},
@@ -97,7 +98,7 @@ pub(crate) fn run_batch(
     dll: &Path,
     directory: &Path,
     targets: &[BatchTargetSpec],
-    expected: &str,
+    expected_kind: AllowedTargetKind,
     root: &PinnedDir,
 ) -> Result<(), String> {
     if targets.is_empty() {
@@ -106,10 +107,11 @@ pub(crate) fn run_batch(
     let pinned_progress = validate_and_pin_output_dir(directory)?;
     for spec in targets {
         let pid = spec.pid;
+        clean_stale_if_live_agent(root, pid, dll);
         safe_write_in_pinned(&pinned_progress, &format!("{pid}.start"), b"")
             .map_err(|error| format!("无法写入读取进度：{error}"))?;
         let target = TargetExpectation {
-            name: expected,
+            kind: expected_kind,
             created: Some(spec.created),
             image: Some(spec.image.as_str()),
         };

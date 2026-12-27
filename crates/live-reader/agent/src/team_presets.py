@@ -1,4 +1,6 @@
 # 游戏队伍预设、契灵实例及式神御魂绑定读取，直接读取 prefab_info 与 recordparam.ccs。
+import sys
+
 try:
     _preset_int_types = (int, long)
 except NameError:
@@ -17,6 +19,13 @@ def _preset_decode(val):
     return val
 
 
+# 安全转换预设字典键，保留 Python 2.7 非 ASCII unicode 键名不触发 str() ASCII 编码崩溃。
+def _preset_key_text(val):
+    if isinstance(val, bytes):
+        return _preset_decode(val)
+    return val if isinstance(val, string_types) else str(val)
+
+
 # 递归消毒 AI 技能扩展结构，过滤 NaN/Infinity 与未知 C++ 代理对象。
 def _preset_clean_ai(val, depth=0):
     if depth > 8 or val is None or isinstance(val, bool):
@@ -24,35 +33,29 @@ def _preset_clean_ai(val, depth=0):
     if isinstance(val, _preset_int_types):
         return val
     if isinstance(val, float):
-        return val if (val == val and val != float('inf') and val != float('-inf')) else None
-    if isinstance(val, bytes):
+        return val if (val == val and abs(val) != float('inf')) else None
+    if isinstance(val, string_types + (bytes,)):
         return _preset_decode(val)
-    if isinstance(val, string_types):
-        return val
     if isinstance(val, (list, tuple)):
         return [_preset_clean_ai(item, depth + 1) for item in list(val)]
     if isinstance(val, dict):
+        key_types = string_types + (bytes,) + _preset_int_types
         return dict(
-            (_preset_decode(k) if isinstance(k, bytes) else str(k), _preset_clean_ai(v, depth + 1))
+            (_preset_key_text(k), _preset_clean_ai(v, depth + 1))
             for k, v in list(val.items())
-            if isinstance(k, string_types + (bytes,) + _preset_int_types)
-            and not isinstance(k, bool)
+            if isinstance(k, key_types) and not isinstance(k, bool)
         )
     return None
 
 
-# value 为实例编号；返回安全文本，缺失保留 None，避免 Py2 对 unicode 调用 str() 报错。
+# value 为实例编号；返回安全文本，缺失保留 None，避免 Py2 unicode == bytes 比较告警或 str() 报错。
 def preset_uid(value):
-    if value is None or value == '' or value == b'':
+    if value is None:
         return None
-    if isinstance(value, bytes):
-        text = _preset_decode(value)
-        return text if text else None
-    if isinstance(value, string_types):
-        return value
+    if isinstance(value, string_types + (bytes,)):
+        return _preset_decode(value) or None
     if type(value).__name__ == 'ObjectId':
-        raw = str(value)
-        return _preset_decode(raw) if isinstance(raw, bytes) else raw
+        return _preset_decode(str(value)) or None
     raise ValueError('invalid preset instance identifier')
 
 
@@ -72,8 +75,6 @@ def selected_skill_ids(hero):
 
 # 只读返回游戏完整御魂方案库所在配置，不触发保存或迁移。
 def equipment_preset_config(player):
-    import sys
-
     parameter = sys.modules.get('com.param_def')
     config_key = getattr(getattr(parameter, 'ParamNameDef', None), 'CLIENT_CONFIG_SET', None)
     if config_key is None:

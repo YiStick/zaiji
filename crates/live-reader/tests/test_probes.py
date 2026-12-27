@@ -77,6 +77,34 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(saved['2732'], {'error': '缺失技能'})
         self.assertEqual(saved['6111'], {'icon': '真实路径', 'desc': '字' * 300})
 
+    # 验证应援探针异常分支兼容 GBK 字节串异常栈（不因 .encode('utf-8') 二次崩溃）且写盘失败自动清理 .tmp。
+    def test_honor_probe_gbk_traceback_and_tmp_cleanup_on_replace_failure(self):
+        script = (ROOT / 'honor-probe/src/probe.py').read_text(encoding='utf-8')
+        with tempfile.TemporaryDirectory(prefix='zaiji-honor-err-') as tmp_dir:
+            probe_dir = pathlib.Path(tmp_dir) / 'honor-probe'
+            probe_dir.mkdir()
+            with patch.dict(sys.modules, {'com.data.cdata': None, 'com.data.cdata.clubid': None}):
+                with patch(
+                    'traceback.format_exc',
+                    return_value='模拟中文GBK异常栈'.encode('gbk'),
+                ):
+                    exec(compile(script, '<honor-err>', 'exec'), {'__probe_root__': str(probe_dir)})
+            err_file = pathlib.Path(tmp_dir) / 'support-error-v30.txt'
+            self.assertIn('模拟中文GBK异常栈', err_file.read_text('utf-8'))
+            self.assertEqual(list(pathlib.Path(tmp_dir).glob('*.tmp')), [])
+
+            with patch.dict(
+                sys.modules,
+                {'com.data.cdata.clubid': types.SimpleNamespace(data={1: {'icon': 'a'}})},
+            ):
+                with patch('os.replace', side_effect=OSError('file locked')):
+                    with self.assertRaises(OSError):
+                        exec(
+                            compile(script, '<honor-lock>', 'exec'),
+                            {'__probe_root__': str(probe_dir)},
+                        )
+            self.assertEqual(list(pathlib.Path(tmp_dir).glob('*.tmp')), [])
+
 
 if __name__ == '__main__':
     unittest.main()

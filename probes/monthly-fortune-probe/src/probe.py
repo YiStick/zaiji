@@ -170,12 +170,20 @@ probe_root = globals().get('__probe_root__', '.')
 output_path = os.path.join(probe_root, 'monthly-fortune-probe-%d.json' % os.getpid())
 tmp_path = '%s.%d.tmp' % (output_path, os.getpid())
 raw_bytes = json.dumps(out, ensure_ascii=True, allow_nan=False, indent=2).encode('utf-8')
-with open(tmp_path, 'wb') as output:
-    output.write(raw_bytes)
-    output.flush()
-if hasattr(os, 'replace'):
-    os.replace(tmp_path, output_path)
-else:
-    if os.path.exists(output_path):
-        os.remove(output_path)
-    os.rename(tmp_path, output_path)
+try:
+    with open(tmp_path, 'wb') as output:
+        output.write(raw_bytes)
+        output.flush()
+    if hasattr(os, 'replace'):
+        os.replace(tmp_path, output_path)
+    else:
+        if os.path.exists(output_path):
+            os.remove(output_path)
+        os.rename(tmp_path, output_path)
+except Exception:
+    try:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
+    except Exception:
+        pass
+    raise

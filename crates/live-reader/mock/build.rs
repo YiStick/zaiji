@@ -1,4 +1,4 @@
-// 模拟宿主的链接配置：导出桥接离线验证所需的 11 个标准 CPython 2.7 C API 替身符号。
+// 模拟宿主的链接配置：导出桥接离线验证所需的 12 个标准 CPython 2.7 C API 替身符号。
 
 fn main() {
     for name in [
@@ -8,6 +8,7 @@ fn main() {
         "PyGILState_Release",
         "PyDict_New",
         "PyEval_GetBuiltins",
+        "PyDict_GetItemString",
         "PyDict_SetItemString",
         "PyDict_Clear",
         "PyRun_StringFlags",

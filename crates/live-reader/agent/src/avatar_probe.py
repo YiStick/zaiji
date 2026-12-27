@@ -1,6 +1,5 @@
 # 只读读取角色已核实的自定义头像地址与当前佩戴头像框；严禁在游戏进程内联网。
 # 来源为实机核实的 player.headIcon、recordparam['diy_head_icon']、player.headSkin 与 head_skin 配置。
-import sys
 
 
 def _avatar_types():
@@ -49,13 +48,10 @@ def _lookup_frame_item_id(frame_id, integer_types):
     """按游戏 head_skin 配置表查询头像框对应的道具资源编号；缺失或异常时返回空值。"""
     if frame_id is None:
         return None
-    # module 优先复用已加载配置，避免不必要的导入开销。
-    module = sys.modules.get('com.data.cdata.head_skin')
+    # module 仅只读复用已加载配置，绝不在远程线程触发动态模块导入。
+    module = _get_cdata_module('head_skin')
     if module is None:
-        try:
-            from com.data.cdata import head_skin as module
-        except Exception:
-            return None
+        return None
     try:
         # table 为配置映射，row 为当前头像框记录；默认框 itemid 为 0 时返回空值。
         table = getattr(module, 'data', None)

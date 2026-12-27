@@ -156,6 +156,18 @@ class TeamPresetTests(unittest.TestCase):
         self.player.prefab_info['prefab_teams']['team-a']['hunling_id'] = ObjectId()
         self.assertEqual(self.read()['teams'][0]['hunlingUid'], 'hunling-object')
 
+    def test_ai_skill_dict_preserves_non_ascii_unicode_and_gbk_keys(self):
+        """AI 扩展字典同时包含非 ASCII unicode、GBK bytes 与整数键时正常转换，不触发 Py2 str() 崩溃。"""
+        team = self.player.prefab_info['prefab_teams']['team-a']
+        team['yys_ai_skill'] = {
+            '技能目标': '锁定主怪',
+            '招财'.encode('gbk'): '优先'.encode('gbk'),
+            3: 99,
+            True: 'ignored-bool-key',
+        }
+        cleaned = self.read()['teams'][0]['onmyojiAiSkill']
+        self.assertEqual(cleaned, {'技能目标': '锁定主怪', '招财': '优先', '3': 99})
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,4 +1,5 @@
-// 解析命令行参数并调用游戏读取桥接程序（正式版强制三重进程核验并物理隔离测试目标参数）。
+// 解析命令行参数并调用游戏读取桥接程序（正式版强制三重进程核验、支持双客户端名并物理隔离测试目标参数）。
+mod arch_check;
 mod batch;
 mod bridge;
 mod data_directory;
@@ -12,7 +13,7 @@ mod validate;
 use bridge::run;
 use data_directory::safe_write_in_pinned;
 use std::{env, path::Path};
-use validate::TargetExpectation;
+use validate::{AllowedTargetKind, TargetExpectation};
 
 /// 从命令行提取可选键值参数（如 `--expected-created` / `--expected-image` / `--targets-file`）。
 fn take_opt(args: &mut Vec<String>, flag: &str) -> Result<Option<String>, String> {
@@ -33,13 +34,13 @@ fn exit_arg_error(msg: &str) -> ! {
 }
 
 /// 判定首个模式标志是否为批量模式，并在非 `mock-test` 构建中严格拒绝 `--batch-test` 与 `--test`。
-fn resolve_batch_mode(args: &[String]) -> Result<Option<&'static str>, String> {
+fn resolve_batch_mode(args: &[String]) -> Result<Option<AllowedTargetKind>, String> {
     match args.get(1).map(String::as_str) {
-        Some("--batch") => Ok(Some("onmyoji.exe")),
+        Some("--batch") => Ok(Some(AllowedTargetKind::ProductionGame)),
         Some("--batch-test") => {
             #[cfg(feature = "mock-test")]
             {
-                Ok(Some("zaiji-live-mock.exe"))
+                Ok(Some(AllowedTargetKind::MockTest))
             }
             #[cfg(not(feature = "mock-test"))]
             {
@@ -50,8 +51,8 @@ fn resolve_batch_mode(args: &[String]) -> Result<Option<&'static str>, String> {
     }
 }
 
-/// 解析单窗目标进程可执行名，在正式构建中严格拒绝 `--test` 参数。
-fn resolve_single_mode(args: &[String]) -> Result<(&'static str, bool), String> {
+/// 解析单窗目标进程允许类别，在正式构建中严格拒绝 `--test` 参数。
+fn resolve_single_mode(args: &[String]) -> Result<(AllowedTargetKind, bool), String> {
     if args.iter().skip(1).any(|item| item == "--test") {
         #[cfg(not(feature = "mock-test"))]
         {
@@ -59,7 +60,7 @@ fn resolve_single_mode(args: &[String]) -> Result<(&'static str, bool), String> 
         }
         #[cfg(feature = "mock-test")]
         if args.len() == 4 && args[3] == "--test" {
-            return Ok(("zaiji-live-mock.exe", true));
+            return Ok((AllowedTargetKind::MockTest, true));
         }
     }
     if args.len() != 3 {
@@ -67,7 +68,7 @@ fn resolve_single_mode(args: &[String]) -> Result<(&'static str, bool), String> 
             "用法: zaiji-live-launcher PID 桥接DLL路径 --data-dir <目录> --expected-created <时间戳> --expected-image <完整路径>".into(),
         );
     }
-    Ok(("onmyoji.exe", false))
+    Ok((AllowedTargetKind::ProductionGame, false))
 }
 
 fn main() {
@@ -85,7 +86,7 @@ fn main() {
     let targets_file = take_opt(&mut args, "--targets-file").unwrap_or_else(|e| exit_arg_error(&e));
 
     let batch_expected = resolve_batch_mode(&args).unwrap_or_else(|e| exit_arg_error(&e));
-    if let Some(expected) = batch_expected {
+    if let Some(expected_kind) = batch_expected {
         if cli_scopes.is_some() {
             exit_arg_error("批量读取模式不支持 --scopes 参数");
         }
@@ -100,7 +101,7 @@ fn main() {
                 Path::new(&args[2]),
                 Path::new(&args[3]),
                 &targets,
-                expected,
+                expected_kind,
                 &root,
             )
         });
@@ -111,7 +112,7 @@ fn main() {
         return;
     }
 
-    let (expected, is_mock_test) =
+    let (expected_kind, is_mock_test) =
         resolve_single_mode(&args).unwrap_or_else(|e| exit_arg_error(&e));
     if expected_created.filter(|&c| c > 0).is_none()
         || expected_image
@@ -127,16 +128,16 @@ fn main() {
         .parse::<u32>()
         .unwrap_or_else(|e| exit_arg_error(&e.to_string()));
     let agent_path = Path::new(&args[2]);
-    if let Err(e) = scopes_arg::write_if_present(&root, pid, agent_path, cli_scopes.as_deref()) {
-        exit_arg_error(&e);
-    }
+    let _scopes_guard = scopes_arg::write_if_present(&root, pid, agent_path, cli_scopes.as_deref())
+        .unwrap_or_else(|e| exit_arg_error(&e));
     let target = TargetExpectation {
-        name: expected,
+        kind: expected_kind,
         created: expected_created,
         image: expected_image.as_deref(),
     };
     // SAFETY: agent_path、完整三元组 target 与已钉死句柄的实体目录 root 在同步等待期内全程有效。
     let result = unsafe { run(pid, agent_path, &target, root.path()) };
+    drop(_scopes_guard);
     if !is_mock_test {
         let message = match &result {
             Ok(()) => "桥接线程已完成".to_string(),
@@ -152,7 +153,7 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use super::{resolve_batch_mode, resolve_single_mode};
+    use super::{resolve_batch_mode, resolve_single_mode, AllowedTargetKind};
 
     #[test]
     fn enforces_production_flag_boundaries_for_test_switches() {
@@ -163,18 +164,25 @@ mod tests {
             "--test".into(),
         ];
         let batch_test = vec!["launcher".into(), "--batch-test".into()];
-        if cfg!(feature = "mock-test") {
+        #[cfg(feature = "mock-test")]
+        {
             assert_eq!(
                 resolve_single_mode(&single_test).unwrap(),
-                ("zaiji-live-mock.exe", true)
+                (AllowedTargetKind::MockTest, true)
             );
             assert_eq!(
                 resolve_batch_mode(&batch_test).unwrap(),
-                Some("zaiji-live-mock.exe")
+                Some(AllowedTargetKind::MockTest)
             );
-        } else {
+        }
+        #[cfg(not(feature = "mock-test"))]
+        {
             assert!(resolve_single_mode(&single_test).is_err());
             assert!(resolve_batch_mode(&batch_test).is_err());
         }
+        assert_eq!(
+            resolve_batch_mode(&["launcher".into(), "--batch".into()]).unwrap(),
+            Some(AllowedTargetKind::ProductionGame)
+        );
     }
 }

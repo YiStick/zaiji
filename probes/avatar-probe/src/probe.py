@@ -41,14 +41,12 @@ def _dump_mapping(mapping, max_items=12):
 
 def _inspect_config(module_name, extra_keys):
     module = sys.modules.get(module_name)
+    if module is None and module_name.startswith('com.data.cdata.'):
+        cdata_pkg = sys.modules.get('com.data.cdata')
+        short_name = module_name.rsplit('.', 1)[-1]
+        module = getattr(cdata_pkg, short_name, None) if cdata_pkg is not None else None
     if module is None:
-        try:
-            __import__(module_name)
-            module = sys.modules.get(module_name)
-        except Exception as error:
-            return {'loaded': False, 'error': repr(error)}
-    if module is None:
-        return {'loaded': False, 'error': 'module cached as None'}
+        return {'loaded': False, 'error': 'module not loaded in sys.modules'}
     table = getattr(module, 'data', None)
     info = {
         'loaded': True,
@@ -71,7 +69,7 @@ def _inspect_config(module_name, extra_keys):
                 _dump_mapping(row, 24) if hasattr(row, 'items') else _safe_repr(row)
             )
     except Exception as error:
-        info['sample_error'] = repr(error)
+        info['sample_error'] = _safe_repr(error)
     for key in extra_keys:
         if key is None:
             continue
@@ -81,7 +79,7 @@ def _inspect_config(module_name, extra_keys):
                 _dump_mapping(row, 24) if hasattr(row, 'items') else _safe_repr(row)
             )
         except Exception as error:
-            info['extra_rows'][_safe_key(key)] = {'error': repr(error)}
+            info['extra_rows'][_safe_key(key)] = {'error': _safe_repr(error)}
     return info
 
 
@@ -111,7 +109,7 @@ try:
                     else _safe_repr(value),
                 }
             except Exception as error:
-                attrs[name] = {'error': repr(error)}
+                attrs[name] = {'error': _safe_repr(error)}
         extra_attrs = {}
         for name in dir(player):
             lower = name.lower()
@@ -125,7 +123,7 @@ try:
                     continue
                 extra_attrs[name] = {'type': type(value).__name__, 'value': _safe_repr(value, 200)}
             except Exception as error:
-                extra_attrs[name] = {'error': repr(error)}
+                extra_attrs[name] = {'error': _safe_repr(error)}
         record_hits = {}
         records = getattr(player, 'recordparam', None)
         if isinstance(records, dict):
@@ -154,17 +152,25 @@ try:
         }
         out['ok'] = True
 except Exception as error:
-    out['error'] = repr(error)
+    out['error'] = _safe_repr(error)
 
 output_path = os.path.join(__probe_root__, 'avatar-probe-%d.json' % os.getpid())
 tmp_path = '%s.%d.tmp' % (output_path, os.getpid())
 raw_bytes = json.dumps(out, ensure_ascii=True, allow_nan=False, indent=2).encode('utf-8')
-with open(tmp_path, 'wb') as output:
-    output.write(raw_bytes)
-    output.flush()
-if hasattr(os, 'replace'):
-    os.replace(tmp_path, output_path)
-else:
-    if os.path.exists(output_path):
-        os.remove(output_path)
-    os.rename(tmp_path, output_path)
+try:
+    with open(tmp_path, 'wb') as output:
+        output.write(raw_bytes)
+        output.flush()
+    if hasattr(os, 'replace'):
+        os.replace(tmp_path, output_path)
+    else:
+        if os.path.exists(output_path):
+            os.remove(output_path)
+        os.rename(tmp_path, output_path)
+except Exception:
+    try:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
+    except Exception:
+        pass
+    raise

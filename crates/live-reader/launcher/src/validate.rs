@@ -1,4 +1,6 @@
-// 校验进程编号、已打开句柄三元组身份与受信任哈希命名读取 DLL 完整性，防 PID 复用、OOM 与任意 DLL 注入。
+// 校验进程编号、已打开句柄三元组身份、跨架构匹配与受信任哈希读取 DLL，防 PID 复用、异构注入与 TOCTOU。
+use crate::arch_check::verify_same_process_arch;
+pub(crate) use crate::arch_check::AllowedTargetKind;
 use crate::bridge::err;
 use crate::file_identity::paths_refer_to_same_target;
 use crate::pinned_dir::strip_extended_prefix;
@@ -18,13 +20,13 @@ use windows_sys::Win32::System::Diagnostics::ToolHelp::{
     CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS,
 };
 use windows_sys::Win32::System::Threading::{
-    GetProcessTimes, IsWow64Process, QueryFullProcessImageNameW, WaitForSingleObject,
+    GetProcessTimes, QueryFullProcessImageNameW, WaitForSingleObject,
 };
 
-/// 目标进程三重核验期望身份（程序名、创建时间与完整可执行路径）。
+/// 目标进程三重核验期望身份（允许客户端类别、创建时间与完整可执行路径）。
 #[derive(Clone, Debug)]
 pub(crate) struct TargetExpectation<'a> {
-    pub(crate) name: &'a str,
+    pub(crate) kind: AllowedTargetKind,
     pub(crate) created: Option<u64>,
     pub(crate) image: Option<&'a str>,
 }
@@ -42,9 +44,9 @@ const ALLOWED_AGENT_STEMS: &[&str] = &[
     "zaiji_location_agent_v1",
 ];
 
-// 检查 pid 对应的进程名是否为 expected；不匹配时快速返回错误。
+// 检查 pid 对应的进程名是否属于 expected 白名单类别；不匹配时快速返回错误。
 // SAFETY: 进程快照句柄校验非 INVALID_HANDLE_VALUE 后在返回前由 CloseHandle 释放，PROCESSENTRY32W.dwSize 已初始化。
-pub(crate) unsafe fn validate_pid(pid: u32, expected: &str) -> Result<(), String> {
+pub(crate) unsafe fn validate_pid(pid: u32, expected: AllowedTargetKind) -> Result<(), String> {
     let snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
     if snap == INVALID_HANDLE_VALUE {
         return Err(err("枚举进程"));
@@ -60,7 +62,7 @@ pub(crate) unsafe fn validate_pid(pid: u32, expected: &str) -> Result<(), String
                 .iter()
                 .position(|c| *c == 0)
                 .unwrap_or(e.szExeFile.len());
-            valid = String::from_utf16_lossy(&e.szExeFile[..n]).eq_ignore_ascii_case(expected);
+            valid = expected.matches_exe_name(&String::from_utf16_lossy(&e.szExeFile[..n]));
             break;
         }
         ok = Process32NextW(snap, &mut e);
@@ -69,11 +71,11 @@ pub(crate) unsafe fn validate_pid(pid: u32, expected: &str) -> Result<(), String
     if valid {
         Ok(())
     } else {
-        Err("指定进程不是 onmyoji.exe 或已退出".into())
+        Err("指定进程不是受支持的阴阳师客户端（onmyoji.exe / onmyoji_future.exe）或已退出".into())
     }
 }
 
-/// 在已打开的带 `SYNCHRONIZE` 权限句柄上核验存活状态、创建时间、架构位宽与完整路径。
+/// 在已打开的带 `SYNCHRONIZE` 权限句柄上核验存活状态、创建时间、机器架构与完整路径。
 // SAFETY: 调用方传入有效的已打开进程句柄 handle，所有输出缓冲区按实际容量初始化且不夺取句柄所有权。
 pub(crate) unsafe fn validate_open_handle(
     handle: HANDLE,
@@ -90,13 +92,7 @@ pub(crate) unsafe fn validate_open_handle(
     if target.created.is_some_and(|exp| exp != created_u64) {
         return Err("目标进程创建时间与期望不一致（疑似 PID 复用），已停止注入".into());
     }
-    let mut is_wow64: i32 = 0;
-    if IsWow64Process(handle, &mut is_wow64) == 0 {
-        return Err(err("核验目标进程位宽"));
-    }
-    if cfg!(target_pointer_width = "64") && is_wow64 != 0 {
-        return Err("目标进程为 32 位架构，与 64 位读取器位宽不匹配，已停止注入".into());
-    }
+    verify_same_process_arch(handle)?;
     let mut image = vec![0_u16; 32768];
     let mut len = image.len() as u32;
     if QueryFullProcessImageNameW(handle, 0, image.as_mut_ptr(), &mut len) == 0 {
@@ -111,11 +107,11 @@ pub(crate) unsafe fn validate_open_handle(
     let matched = Path::new(&full)
         .file_name()
         .and_then(|name| name.to_str())
-        .is_some_and(|name| name.eq_ignore_ascii_case(target.name));
+        .is_some_and(|name| target.kind.matches_exe_name(name));
     if matched {
         Ok(())
     } else {
-        Err("指定进程不是 onmyoji.exe 或已退出".into())
+        Err("指定进程不是受支持的阴阳师客户端（onmyoji.exe / onmyoji_future.exe）或已退出".into())
     }
 }
 

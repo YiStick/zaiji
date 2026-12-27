@@ -1,4 +1,6 @@
-// 模拟游戏 CPython 2.7 C API 接口，核验独立 globals 字典、引用计数平衡与跨进程目录传递。
+// 模拟游戏 CPython 2.7 C API 接口，核验单模块 12 符号解析、独立 globals 字典、引用计数平衡与跨进程目录传递。
+mod root_decode;
+
 use std::{
     ffi::{c_void, CStr},
     path::PathBuf,
@@ -43,12 +45,10 @@ pub extern "C" fn PyEval_ThreadsInitialized() -> i32 {
 #[no_mangle]
 pub extern "C" fn PyGILState_Ensure() -> i32 {
     if let Ok(mut st) = STATE.lock() {
-        st.gil_held = true;
-        st.dict_refcount = 0;
-        st.dict_has_builtins = false;
-        st.dict_cleared = false;
-        st.result_refcount = 0;
-        st.last_root = None;
+        *st = MockRuntimeState {
+            gil_held: true,
+            ..MockRuntimeState::default()
+        };
     }
     42
 }
@@ -92,6 +92,18 @@ pub extern "C" fn PyEval_GetBuiltins() -> *mut c_void {
 /// # Safety
 /// `key` 必须指向以 NUL 结尾的有效 C 字符串。
 #[no_mangle]
+pub unsafe extern "C" fn PyDict_GetItemString(dict: *mut c_void, key: *const i8) -> *mut c_void {
+    if dict as usize != MOCK_DICT_PTR || key.is_null() {
+        return ptr::null_mut();
+    }
+    // SAFETY: 调用方保证 `key` 为以 NUL 结尾的有效静态 C 字符串；正常同步执行无在途异步标志。
+    let _key_bytes = unsafe { CStr::from_ptr(key) }.to_bytes();
+    ptr::null_mut()
+}
+
+/// # Safety
+/// `key` 必须指向以 NUL 结尾的有效 C 字符串。
+#[no_mangle]
 pub unsafe extern "C" fn PyDict_SetItemString(
     dict: *mut c_void,
     key: *const i8,
@@ -100,7 +112,11 @@ pub unsafe extern "C" fn PyDict_SetItemString(
     if dict as usize != MOCK_DICT_PTR || key.is_null() || val as usize != MOCK_BUILTINS_PTR {
         return -1;
     }
+    // SAFETY: 调用方保证 `key` 为以 NUL 结尾的有效 C 字符串。
     let key_bytes = unsafe { CStr::from_ptr(key) }.to_bytes();
+    if key_bytes == b"__zaiji_script_done__" {
+        return 0;
+    }
     if key_bytes != b"__builtins__" {
         return -1;
     }
@@ -153,33 +169,11 @@ pub unsafe extern "C" fn PyRun_StringFlags(
     {
         return ptr::null_mut();
     }
+    // SAFETY: `code` 已判非空且由桥接器保证为 NUL 结尾的有效 C 字符串。
     let script = unsafe { CStr::from_ptr(code) }.to_bytes();
-    let recognized = script.windows(12).any(|w| w == b"ClientAvatar")
-        || script.windows(13).any(|w| w == b"location_main");
-    if !recognized {
-        return ptr::null_mut();
-    }
-    let text = String::from_utf8_lossy(script);
-    let Some(literal) = text
-        .lines()
-        .nth(1)
-        .and_then(|line| line.strip_prefix("__reader_root__ = b'"))
-        .and_then(|line| line.strip_suffix("'.decode('utf-8')"))
-    else {
+    let Some(root_path) = root_decode::extract_reader_root(script) else {
         return ptr::null_mut();
     };
-    let bytes: Result<Vec<u8>, _> = literal
-        .split("\\x")
-        .skip(1)
-        .map(|byte| u8::from_str_radix(byte, 16))
-        .collect();
-    let Ok(bytes) = bytes else {
-        return ptr::null_mut();
-    };
-    let Ok(root) = String::from_utf8(bytes) else {
-        return ptr::null_mut();
-    };
-    let root_path = PathBuf::from(&root);
     let Ok(mut st) = STATE.lock() else {
         return ptr::null_mut();
     };

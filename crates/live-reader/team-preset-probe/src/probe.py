@@ -84,7 +84,7 @@ def _zaiji_read_team_presets():
                 result[field_name] = snapshot(raw)
             except Exception as error:
                 result[field_name] = None
-                result['errors'][field_name] = repr(error)
+                result['errors'][field_name] = _safe_text(repr(error))
         candidates = {}
         for field_name in dir(player):
             if not any(word in field_name.lower() for word in ('prefab', 'solution', 'lineup')):
@@ -94,7 +94,7 @@ def _zaiji_read_team_presets():
                 if not callable(raw):
                     candidates[field_name] = snapshot(raw)
             except Exception as error:
-                candidates[field_name] = {'error': repr(error)}
+                candidates[field_name] = {'error': _safe_text(repr(error))}
         result['candidate_fields'] = candidates
         getters = {}
         for method_name in (
@@ -144,20 +144,28 @@ def _zaiji_read_team_presets():
                 result['models'][_safe_text(name)] = methods
         result['ok'] = not result['errors']
     except Exception:
-        result['error'] = traceback.format_exc()
+        result['error'] = _safe_text(traceback.format_exc())
 
     path = os.path.join(__reader_root__, 'team-presets-%d.json' % os.getpid())
     temporary = path + '.tmp'
     raw_bytes = json.dumps(result, ensure_ascii=True, allow_nan=False).encode('utf-8')
-    with open(temporary, 'wb') as output:
-        output.write(raw_bytes)
-        output.flush()
-    if hasattr(os, 'replace'):
-        os.replace(temporary, path)
-    else:
-        if os.path.exists(path):
-            os.remove(path)
-        os.rename(temporary, path)
+    try:
+        with open(temporary, 'wb') as output:
+            output.write(raw_bytes)
+            output.flush()
+        if hasattr(os, 'replace'):
+            os.replace(temporary, path)
+        else:
+            if os.path.exists(path):
+                os.remove(path)
+            os.rename(temporary, path)
+    except Exception:
+        try:
+            if os.path.exists(temporary):
+                os.remove(temporary)
+        except Exception:
+            pass
+        raise
 
 
 try:
