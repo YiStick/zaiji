@@ -139,6 +139,11 @@ pub(crate) fn ingest_verified_banner(
     };
     manifest.items.insert(0, item);
     manifest.active_id = id;
+    super::manifest::prune_excess_official_banners(
+        banners_dir,
+        &mut manifest,
+        super::manifest::MAX_CACHED_OFFICIAL_BANNERS,
+    );
     super::manifest::save_banner_manifest_locked(banners_dir, &manifest)?;
     Ok(manifest)
 }

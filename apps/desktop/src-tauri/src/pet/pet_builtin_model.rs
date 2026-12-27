@@ -6,7 +6,7 @@ use crate::{
     pet_model_protocol::ALLOWED_EXTENSIONS,
     pet_model_staging::now_utc_iso,
     pet_model_store::{InstalledPetModel, commit_staged_model, models_root, write_meta_atomic},
-    protocol_utils::is_symlink_or_reparse,
+    protocol_utils::is_forbidden_ancestor_reparse,
 };
 use sha2::{Digest, Sha256};
 use std::{
@@ -64,7 +64,7 @@ fn collect_builtin_files(base: &Path, cursor: &Path, out: &mut Vec<PathBuf>) -> 
         let path = entry.path();
         let meta = fs::symlink_metadata(&path)
             .map_err(|error| format!("读取内置模型文件属性失败：{error}"))?;
-        if is_symlink_or_reparse(&meta) {
+        if is_forbidden_ancestor_reparse(&path, &meta) {
             continue;
         }
         if meta.is_dir() {

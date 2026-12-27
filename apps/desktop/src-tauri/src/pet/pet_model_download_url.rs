@@ -85,6 +85,7 @@ pub(crate) fn validate_download_url(raw: &str) -> Result<Url, String> {
         || host.ends_with(".localhost")
         || host.ends_with(".local")
         || host.ends_with(".internal")
+        || crate::pet_proxy_hosts::is_configured_forward_proxy_host(&host)
     {
         return Err("安全限制：禁止向本机或内网域名发起模型下载。".into());
     }

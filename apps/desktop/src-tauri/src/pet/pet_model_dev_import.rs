@@ -4,7 +4,7 @@ use crate::{
     pet_model_protocol::ALLOWED_EXTENSIONS,
     pet_model_staging::now_utc_iso,
     pet_model_store::{InstalledPetModel, commit_staged_model, models_root, write_meta_atomic},
-    protocol_utils::is_symlink_or_reparse,
+    protocol_utils::is_forbidden_ancestor_reparse,
 };
 use sha2::{Digest, Sha256};
 use std::{
@@ -12,7 +12,7 @@ use std::{
     path::{Path, PathBuf},
     time::{SystemTime, UNIX_EPOCH},
 };
-use tauri::AppHandle;
+use tauri::{AppHandle, WebviewWindow};
 
 // 本地开发源目录名与线上动态模型 ID 的映射关系。
 const DEV_MODEL_MAPPING: [(&str, &str); 3] = [
@@ -58,7 +58,7 @@ fn collect_allowed_files(base: &Path, cursor: &Path, out: &mut Vec<PathBuf>) -> 
         let path = entry.path();
         let meta = fs::symlink_metadata(&path)
             .map_err(|error| format!("读取本地素材属性失败：{error}"))?;
-        if is_symlink_or_reparse(&meta) {
+        if is_forbidden_ancestor_reparse(&path, &meta) {
             continue;
         }
         if meta.is_dir() {
@@ -142,7 +142,11 @@ pub(crate) fn import_dev_models_from(
 
 /// Tauri 命令：开发态一键将本地 `public/assets/pets` 式神模型导入到 `pet-models`。
 #[tauri::command]
-pub(crate) fn import_dev_pet_models(app: AppHandle) -> Result<Vec<InstalledPetModel>, String> {
+pub(crate) fn import_dev_pet_models(
+    window: WebviewWindow,
+    app: AppHandle,
+) -> Result<Vec<InstalledPetModel>, String> {
+    crate::window_acl::require_main_window(&window)?;
     let source = locate_dev_pets_source()
         .ok_or("未找到本地开发素材目录 public/assets/pets，请直接通过在线下载获取模型。")?;
     let dest = models_root(&app)?;

@@ -17,7 +17,7 @@ use std::{
     fs,
     time::{SystemTime, UNIX_EPOCH},
 };
-use tauri::{AppHandle, State, ipc::Channel};
+use tauri::{AppHandle, State, WebviewWindow, ipc::Channel};
 use zaiji_multi_launch::storage::safe_remove::safe_remove_tree;
 
 /// 前端发起模型下载命令的参数结构（camelCase 契约）。
@@ -34,12 +34,14 @@ pub(crate) struct DownloadPetModelInput {
 /// 异步下载、强制比对后端已验签清单 SHA-256、安全解包并原子安装指定桌崽 3D 模型。
 #[tauri::command]
 pub(crate) async fn download_pet_model(
+    window: WebviewWindow,
     app: AppHandle,
     state: State<'_, PetDownloadState>,
     verified_catalog: State<'_, VerifiedPetCatalogState>,
     input: DownloadPetModelInput,
     on_event: Channel<PetDownloadProgress>,
 ) -> Result<InstalledPetModel, String> {
+    crate::window_acl::require_main_window(&window)?;
     let model_id = input.model_id.trim().to_owned();
     let (parsed_url, expected_sha256, version, max_bytes) = verified_catalog.authorize_download(
         &model_id,
@@ -166,9 +168,11 @@ pub(crate) async fn download_pet_model(
 /// 取消指定模型的活跃下载；未处于下载中或已进入最终提交阶段时诚实返回 false。
 #[tauri::command]
 pub(crate) fn cancel_pet_model_download(
+    window: WebviewWindow,
     model_id: String,
     state: State<'_, PetDownloadState>,
 ) -> Result<bool, String> {
+    crate::window_acl::require_main_window(&window)?;
     let id = model_id.trim();
     validate_model_id(id)?;
     state.cancel(id)

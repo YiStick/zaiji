@@ -6,7 +6,7 @@ use crate::{
         validate_model_id,
     },
     pet_model_download_guard::PetDownloadState,
-    protocol_utils::is_symlink_or_reparse,
+    protocol_utils::{is_forbidden_ancestor_reparse, is_forbidden_file_reparse},
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -14,7 +14,7 @@ use std::{
     path::{Path, PathBuf},
     time::{SystemTime, UNIX_EPOCH},
 };
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, State, WebviewWindow};
 use zaiji_multi_launch::storage::safe_remove::safe_remove_tree;
 
 // 每个已安装模型目录下的元信息文件名。
@@ -74,12 +74,14 @@ pub(crate) fn read_installed_in(root: &Path) -> Result<Vec<InstalledPetModel>, S
             continue;
         }
         let dir = entry.path();
-        if !fs::symlink_metadata(&dir).is_ok_and(|m| m.is_dir() && !is_symlink_or_reparse(&m)) {
+        if !fs::symlink_metadata(&dir)
+            .is_ok_and(|m| m.is_dir() && !is_forbidden_ancestor_reparse(&dir, &m))
+        {
             continue;
         }
         let meta_path = dir.join(META_FILE_NAME);
         if !fs::symlink_metadata(&meta_path)
-            .is_ok_and(|m| m.is_file() && !is_symlink_or_reparse(&m))
+            .is_ok_and(|m| m.is_file() && !is_forbidden_file_reparse(&meta_path, &m))
         {
             continue;
         }
@@ -185,11 +187,13 @@ pub(crate) fn remove_model_with_pref_in(
 /// 异步删除指定已安装模型（在 Tokio 线程等待 `PetControl` 避免阻塞主 UI 线程）；若正处于活跃角色则自动回退或关闭桌宠。
 #[tauri::command]
 pub(crate) async fn remove_pet_model(
+    window: WebviewWindow,
     app: AppHandle,
     control: State<'_, PetControl>,
     downloads: State<'_, PetDownloadState>,
     model_id: String,
 ) -> Result<(), String> {
+    crate::window_acl::require_main_window(&window)?;
     let id = model_id.trim().to_owned();
     validate_model_id(&id)?;
     if downloads.is_active(&id)? {

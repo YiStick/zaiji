@@ -22,5 +22,6 @@ pub(crate) mod pet_pointer;
 pub(crate) mod pet_position;
 pub(crate) mod pet_position_math;
 pub(crate) mod pet_position_store;
+pub(crate) mod pet_proxy_hosts;
 pub(crate) mod pet_render_precision;
 pub(crate) mod pet_startup_guard;

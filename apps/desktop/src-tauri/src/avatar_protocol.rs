@@ -2,7 +2,7 @@
 // 仅映射 app_local_data_dir/avatars/<64位小写十六进制>.<png|jpg|webp>，零目录穿越。
 use crate::protocol_utils::{
     allowed_origin, build_response, canonicalize_safe_protocol_root, check_read_method,
-    is_symlink_or_reparse, read_bounded_protocol_file,
+    is_forbidden_file_reparse, read_bounded_protocol_file,
 };
 use std::{
     fs,
@@ -55,7 +55,7 @@ pub(crate) fn resolve_avatar_file(
     let canonical_root = canonicalize_safe_protocol_root(base_dir, "角色头像缓存目录不存在。")?;
     let candidate = base_dir.join(filename);
     let meta = fs::symlink_metadata(&candidate).map_err(|_| "角色头像文件不存在。".to_string())?;
-    if is_symlink_or_reparse(&meta) {
+    if is_forbidden_file_reparse(&candidate, &meta) {
         return Err("拒绝通过符号链接或重解析点读取角色头像。".into());
     }
     let canonical_target =

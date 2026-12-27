@@ -167,7 +167,7 @@ pub(crate) fn read_bounded_protocol_file(
     max_bytes: u64,
 ) -> Result<Vec<u8>, StatusCode> {
     let meta = fs::symlink_metadata(path).map_err(|_| StatusCode::NOT_FOUND)?;
-    if is_symlink_or_reparse(&meta) || !meta.is_file() {
+    if is_forbidden_file_reparse(path, &meta) || !meta.is_file() {
         return Err(StatusCode::FORBIDDEN);
     }
     if meta.len() > max_bytes {

@@ -13,7 +13,7 @@ use std::{
     path::{Path, PathBuf},
     sync::{OnceLock, RwLock},
 };
-use tauri::{AppHandle, Manager, State};
+use tauri::{AppHandle, Manager, State, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 
 const DIR_CONFIG_SUBDIR: &str = "settings";
@@ -127,7 +127,11 @@ pub(crate) fn get_pet_model_storage_dir(app: AppHandle) -> Result<PetModelStorag
 
 /// Tauri 命令：打开系统原生目录选择弹框选择模型存储目录，取消返回 null。
 #[tauri::command]
-pub(crate) async fn choose_pet_model_storage_dir(app: AppHandle) -> Result<Option<String>, String> {
+pub(crate) async fn choose_pet_model_storage_dir(
+    window: WebviewWindow,
+    app: AppHandle,
+) -> Result<Option<String>, String> {
+    crate::window_acl::require_main_window(&window)?;
     let initial = resolve_pet_models_root(&app).ok().filter(|p| p.is_dir());
     tauri::async_runtime::spawn_blocking(move || {
         let mut builder = app.dialog().file().set_title("选择桌崽模型存储目录");
@@ -150,11 +154,13 @@ pub(crate) async fn choose_pet_model_storage_dir(app: AppHandle) -> Result<Optio
 /// Tauri 命令：切换模型存储目录并自动跨盘安全迁移已有模型（None/空串恢复默认目录）。
 #[tauri::command]
 pub(crate) async fn set_pet_model_storage_dir(
+    window: WebviewWindow,
     app: AppHandle,
     control: State<'_, PetControl>,
     downloads: State<'_, PetDownloadState>,
     target_dir: Option<String>,
 ) -> Result<PetModelMigrationResult, String> {
+    crate::window_acl::require_main_window(&window)?;
     let _migration_guard = downloads.try_begin_migration()?;
     let (default_root, config_path) = (default_pet_models_root(&app)?, dir_config_path(&app)?);
     let target_path = target_dir
