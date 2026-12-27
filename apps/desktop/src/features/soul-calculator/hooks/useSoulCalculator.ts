@@ -21,6 +21,7 @@ import {
 } from './single-form-defaults';
 import { useHeroPanel } from './useHeroPanel';
 import { useSoulSearch } from './useSoulSearch';
+import { findTeamHeroReference } from './useTeamMemberPanels';
 
 /** 管理单式神计算状态。@param account 账号快照状态。@returns 表单、结果、对比与任务操作。 */
 export function useSoulCalculator(account: AccountReadState) {
@@ -82,8 +83,10 @@ export function useSoulCalculator(account: AccountReadState) {
   }, [selectHero]);
   const applyHandoffMember = useCallback(
     (member: LineupHandoffMember): void => {
-      const { heroName: name, star, level, awake, base } = member;
-      applyHeroExternal({ name, star, level, awake }, base);
+      const resolvedName =
+        findTeamHeroReference(member.heroId, member.heroName)?.name ?? member.heroName;
+      const { star, level, awake, base } = member;
+      applyHeroExternal({ name: resolvedName, star, level, awake }, base);
       setForm(handoffMemberToSingleForm(member));
     },
     [applyHeroExternal],
@@ -93,8 +96,15 @@ export function useSoulCalculator(account: AccountReadState) {
     if (hero.loading || search.busy) return;
     setNeedsRead(false);
     setSearchError('');
+    const soulsError = account.data?.errors?.souls?.trim();
+    if (soulsError) {
+      setNeedsRead(true);
+      setError(`当前快照御魂读取失败（${soulsError}），请先重新读取账号。`);
+      return;
+    }
     const souls = account.data?.souls;
     if (!souls) {
+      setNeedsRead(true);
       setError('当前快照未读取御魂，请先重新读取账号。');
       return;
     }
@@ -132,7 +142,16 @@ export function useSoulCalculator(account: AccountReadState) {
       },
     );
     if (started && !failed) setResultOpen(true);
-  }, [hero.loading, search, account.data?.souls, options, form.sets, input, setSearchError]);
+  }, [
+    hero.loading,
+    search,
+    account.data?.errors?.souls,
+    account.data?.souls,
+    options,
+    form.sets,
+    input,
+    setSearchError,
+  ]);
 
   /** 停止当前计算；若尚无上次结果则同步关闭空结果弹框。 */
   const cancelSearch = useCallback((): void => {

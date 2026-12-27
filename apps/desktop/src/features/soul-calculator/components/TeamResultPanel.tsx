@@ -53,10 +53,11 @@ export const TeamResultPanel = memo(function TeamResultPanel({
   selectedResultId,
   onSelectResultId,
 }: TeamResultPanelProps) {
+  /** 优先采用整队求解完成当时锁定的 `cachedMembers`，防止后续编辑草稿将旧结果御魂张冠李戴到新式神名下。 */
   const memberMap = useMemo(() => {
     const map = new Map<string, Pick<TeamDraftMember, 'id' | 'heroId' | 'heroName' | 'metric'>>();
-    for (const m of cachedMembers) map.set(m.id, m);
     for (const m of members) map.set(m.id, m);
+    for (const m of cachedMembers) map.set(m.id, m);
     return map;
   }, [cachedMembers, members]);
 

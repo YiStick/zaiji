@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AccountSnapshot } from '../../../shared/types/account-types';
 import { blankPanel } from '../model/config';
+import { normalizeHeroSelection } from '../model/hero-defaults';
 import { heroReferences, loadHeroPanel, referencePanel } from '../model/hero-reference';
 import type { PanelStats } from '../model/panel';
 import type { HeroSelection } from '../model/hero-selection';
@@ -9,12 +10,11 @@ import { useHeroSelection } from './useHeroSelection';
 
 /** 默认形态可直接读取轻量索引。@param selection 当前形态。@returns 精确默认面板或空。 */
 function immediatePanel(selection: HeroSelection): PanelStats | null {
-  /** reference 为当前式神；索引只代表六星 40 级的默认觉醒状态。 */
+  /** reference 为当前式神；索引只代表六星 40 级的默认觉醒状态（SP/UR/N 统一按不可觉醒处理）。 */
   const reference = heroReferences.find((item) => item.name === selection.name);
-  return reference &&
-    selection.star === 6 &&
-    selection.level === 40 &&
-    (selection.awake === 'awake') === reference.canAwaken
+  if (!reference) return null;
+  const effectiveAwake = reference.canAwaken && selection.awake === 'awake';
+  return selection.star === 6 && selection.level === 40 && effectiveAwake === reference.canAwaken
     ? referencePanel(reference)
     : null;
 }
@@ -71,7 +71,12 @@ export function useHeroPanel(account?: AccountSnapshot | null) {
     }
     setLoading(true);
     setBase({ ...blankPanel });
-    void loadHeroPanel(hero.id, selection.star, selection.level, selection.awake === 'awake')
+    void loadHeroPanel(
+      hero.id,
+      selection.star,
+      selection.level,
+      hero.canAwaken && selection.awake === 'awake',
+    )
       .then((panel) => {
         if (active) setBase(panel);
       })
@@ -86,10 +91,11 @@ export function useHeroPanel(account?: AccountSnapshot | null) {
     };
   }, [hero, selection]);
 
-  /** 手动覆盖当前裸面板。@param panel 完整数值。 */
+  /** 手动覆盖当前裸面板，并立即清除此前的离线形态加载报错提示。 */
   const edit = useCallback((panel: PanelStats): void => {
     setBase(panel);
     setEdited(true);
+    setError('');
   }, []);
 
   const select = useCallback(
@@ -110,13 +116,14 @@ export function useHeroPanel(account?: AccountSnapshot | null) {
     rawRefresh();
   }, [rawRefresh]);
 
-  /** 外部交接导入形态与可选面板。@param next 形态。@param customBase 可选裸面板。 */
+  /** 外部交接导入形态与可选面板（无条件经 normalizeHeroSelection 归一化，与 applySelection 落库形态 100% 同构）。 */
   const applyExternal = useCallback(
     (next: HeroSelection, customBase?: PanelStats): void => {
+      const normalized = normalizeHeroSelection(next);
       pendingBase.current = customBase
-        ? { key: selectionKey(next), base: { ...customBase } }
+        ? { key: selectionKey(normalized), base: { ...customBase } }
         : null;
-      applySelection(next);
+      applySelection(normalized);
     },
     [applySelection],
   );

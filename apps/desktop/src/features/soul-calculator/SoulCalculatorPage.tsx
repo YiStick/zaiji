@@ -18,9 +18,8 @@ import './soul-calculator.css';
 
 /** 页面读取状态与入口。 */
 interface SoulCalculatorPageProps {
-  /** 共享账号状态。 */
+  /** 共享账号状态与跳转数据档案回调。 */
   readonly account: AccountReadState;
-  /** 打开读取页。 */
   readonly goToReading: () => void;
 }
 
@@ -54,8 +53,7 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
 
   /** 接收交接中的首名式神到单式神精算模式。 */
   const acceptHandoffSingle = useCallback((): void => {
-    const payload = handoff.consume();
-    const first = payload?.members[0];
+    const first = handoff.consume()?.members[0];
     if (!first) return;
     calculator.applyHandoffMember(first);
     setMode('single');
@@ -66,15 +64,10 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
   const activeError = mode === 'single' ? calculator.error : team.error;
   const activePanelLoading = mode === 'single' ? calculator.hero.loading : team.panelLoading;
   const activeNeedsRead = mode === 'single' ? calculator.needsRead : team.needsRead;
+  const soulsReadError = account.data?.errors?.souls?.trim() || '';
 
-  useEffect(() => {
-    setSoulCalcTaskBusy('calc-single', calculator.busy);
-  }, [calculator.busy]);
-
-  useEffect(() => {
-    setSoulCalcTaskBusy('calc-team', team.busy);
-  }, [team.busy]);
-
+  useEffect(() => setSoulCalcTaskBusy('calc-single', calculator.busy), [calculator.busy]);
+  useEffect(() => setSoulCalcTaskBusy('calc-team', team.busy), [team.busy]);
   useEffect(
     () => () => {
       setSoulCalcTaskBusy('calc-single', false);
@@ -83,38 +76,46 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
     [],
   );
 
+  const baseDisabled = anyCalcBusy || !account.data || Boolean(soulsReadError);
   const calculateDisabled =
     mode === 'single'
-      ? anyCalcBusy ||
-        calculator.hero.loading ||
-        !account.data ||
-        Boolean(calculator.constraintsError)
-      : anyCalcBusy || team.panelLoading || !account.data || team.members.length === 0;
+      ? baseDisabled || calculator.hero.loading || Boolean(calculator.constraintsError)
+      : baseDisabled || team.panelLoading || team.members.length === 0;
 
-  const topbarResultSummary = useMemo(
-    () =>
-      buildTopbarResultSummary({
-        mode,
-        singleLast: calculator.last,
-        singleBusy: calculator.busy,
-        singleChanged: calculator.changed,
-        singleHeroName: calculator.hero.selection.name,
-        teamOutcome: team.outcome,
-        teamBusy: team.busy,
-        teamTitle: team.cachedLineupTitle,
-        formatNumber,
-      }),
-    [
+  const topbarResultSummary = useMemo(() => {
+    if (!account.data) return null;
+    const summary = buildTopbarResultSummary({
       mode,
-      calculator.last,
-      calculator.busy,
-      calculator.changed,
-      calculator.hero.selection.name,
-      team.outcome,
-      team.busy,
-      team.cachedLineupTitle,
+      singleLast: calculator.last,
+      singleBusy: calculator.busy,
+      singleChanged: calculator.changed,
+      singleHeroName: calculator.hero.selection.name,
+      teamOutcome: team.outcome,
+      teamBusy: team.busy,
+      teamTitle: team.cachedLineupTitle,
       formatNumber,
-    ],
+    });
+    return mode === 'team' && summary && team.outcome
+      ? { ...summary, stale: team.changed }
+      : summary;
+  }, [
+    account.data,
+    mode,
+    calculator.last,
+    calculator.busy,
+    calculator.changed,
+    calculator.hero.selection.name,
+    team.outcome,
+    team.busy,
+    team.changed,
+    team.cachedLineupTitle,
+    formatNumber,
+  ]);
+
+  const goReadingBtn = (
+    <Button size="sm" variant="secondary" onClick={goToReading}>
+      前往数据档案
+    </Button>
   );
 
   return (
@@ -126,7 +127,6 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
       {account.historyView && (
         <NoticeBanner tone="warning">正在使用历史快照计算，请留意读取时间。</NoticeBanner>
       )}
-
       <CalculatorTopbar
         mode={mode}
         onModeChange={setMode}
@@ -136,8 +136,8 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
         calculateLabel={resolvePrimaryLabel(
           mode,
           activePanelLoading,
-          Boolean(calculator.last),
-          Boolean(team.outcome),
+          Boolean(account.data && calculator.last),
+          Boolean(account.data && team.outcome),
         )}
         onCalculate={mode === 'single' ? calculator.calculate : team.calculateTeam}
         onCancel={mode === 'single' ? calculator.cancel : team.cancelTeam}
@@ -152,22 +152,17 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
         onAcceptHandoffSingle={acceptHandoffSingle}
         onDismissHandoff={handoff.dismiss}
       />
-
+      {account.data && soulsReadError && (
+        <NoticeBanner tone="danger" action={goReadingBtn}>
+          当前快照御魂读取失败（{soulsReadError}
+          ），为防止使用残缺或陈旧库存误导配装，已暂停计算；请重新读取账号。
+        </NoticeBanner>
+      )}
       {activeError && (
-        <NoticeBanner
-          tone="danger"
-          action={
-            activeNeedsRead ? (
-              <Button size="sm" variant="secondary" onClick={goToReading}>
-                前往数据档案
-              </Button>
-            ) : undefined
-          }
-        >
+        <NoticeBanner tone="danger" action={activeNeedsRead ? goReadingBtn : undefined}>
           {activeError}
         </NoticeBanner>
       )}
-
       {!account.data && (
         <EmptyState
           icon="folder"
@@ -177,9 +172,7 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
           onAction={goToReading}
         />
       )}
-
       {account.data && mode === 'single' && <SingleWorkbench calculator={calculator} />}
-
       {account.data && mode === 'team' && <TeamWorkbench team={team} />}
     </PageFrame>
   );
