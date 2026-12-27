@@ -50,13 +50,19 @@ describe('独立本机设置文件', () => {
     expect(settings.readClientSetting(key)).toBe(original);
   });
 
-  it('旧缓存损坏时不迁移空配置，保留原始内容并明确失败', async () => {
+  it('旧缓存损坏时单键隔离清理，不迁移脏数据且不阻塞冷启动', async () => {
     localStorage.setItem(key, '{broken');
-    native.invoke.mockResolvedValueOnce({ version: 1, values: {} });
+    localStorage.setItem('zaiji-close-behavior-v1', 'minimize');
+    native.invoke
+      .mockResolvedValueOnce({ version: 1, values: {} })
+      .mockResolvedValueOnce(undefined)
+      .mockResolvedValueOnce({ config_loss_guard: true });
     const settings = await import('../src/shared/preferences/client-settings');
-    await expect(settings.initializeClientSettings()).rejects.toThrow();
-    expect(native.invoke).toHaveBeenCalledTimes(1);
-    expect(localStorage.getItem(key)).toBe('{broken');
+    await expect(settings.initializeClientSettings()).resolves.toBeUndefined();
+    expect(localStorage.getItem(key)).toBeNull();
+    expect(settings.readClientSetting(key)).toBeNull();
+    expect(settings.readClientSetting('zaiji-close-behavior-v1')).toBe('minimize');
+    expect(settings.isConfigLossGuardActive()).toBe(true);
   });
 
   it('原生文件未知版本或读取错误时不写回，浏览器有效配置仍保留', async () => {

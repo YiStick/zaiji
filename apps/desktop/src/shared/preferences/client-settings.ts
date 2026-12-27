@@ -4,6 +4,7 @@ import { getClientCategoryLogger } from '../logging/client-logger';
 import {
   clientSettingKeys,
   parseClientSettings,
+  sanitizeLegacySettingValue,
   validateClientSetting,
 } from './client-settings-schema';
 import type { ClientSettings } from './client-settings-schema';
@@ -64,9 +65,20 @@ export async function initializeClientSettings(): Promise<void> {
     if (restored.values[key] !== undefined) continue;
     const value = localStorage.getItem(key);
     if (value === null) continue;
-    validateClientSetting(key, value);
-    restored.values[key] = value;
-    migrated = true;
+    try {
+      const sanitized = sanitizeLegacySettingValue(key, value);
+      restored.values[key] = sanitized;
+      migrated = true;
+    } catch (error) {
+      getClientCategoryLogger('storage').warn('跳过损坏的浏览器历史设置缓存', {
+        context: { key, reason: error instanceof Error ? error.message : String(error) },
+      });
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        /* 缓存不可写时仅跳过迁移。 */
+      }
+    }
   }
   if (migrated) {
     await invoke('save_client_settings', { settings: restored });

@@ -2,7 +2,12 @@
  * @file 游戏官方阵容码解析与生成入口：仅支持 `#TA#` 官方离线长码（含二维码明文）与 `|TA|`/`|TACB|` 官方短码。
  */
 import type { LineupDocument } from './lineup-types';
-import { decodeTaLongCode, encodeTaLongCode, extractTaLongCode } from './ta-long-codec';
+import {
+  MAX_LINEUP_CODE_INPUT_CHARS,
+  decodeTaLongCode,
+  encodeTaLongCode,
+  extractTaLongCode,
+} from './ta-long-codec';
 import type { DecodedTaLongResult, EncodedTaLongResult } from './ta-long-codec';
 
 export { decodeTaLongCode, encodeTaLongCode };
@@ -120,6 +125,13 @@ function lookupOfficialShortCode(
 
 /** 统一解析入口：自动识别游戏官方 `#TA#` 长码与 `|TA|`/`|TACB|` 短码，非官方或畸形输入返回结构化错误而不崩溃。@param raw 原始输入。@param options 反查选项。@returns 结构化解析结果。 */
 export function parseLineupCode(raw: string, options?: ParseLineupCodeOptions): ParsedLineupCode {
+  if (raw.length > MAX_LINEUP_CODE_INPUT_CHARS) {
+    return {
+      ok: false,
+      kind: 'unknown',
+      error: '粘贴内容过长（上限 64 KB），请检查是否为有效的游戏阵容码',
+    };
+  }
   const kind = detectLineupCodeKind(raw);
   if (kind === 'empty') {
     return {

@@ -63,10 +63,12 @@ export function RuleJsonDialog({
     setFeedback('已开始下载规则方案 JSON 文件。');
   }
 
+  const MAX_RULE_JSON_BYTES = 4 * 1024 * 1024;
+
   async function handleFileUpload(files: readonly File[]): Promise<void> {
     const file = files[0];
     if (!file) return;
-    if (file.size > 4 * 1024 * 1024) {
+    if (file.size > MAX_RULE_JSON_BYTES) {
       setPreview(null);
       setError('规则 JSON 文件不能超过 4 MB。');
       return;
@@ -84,6 +86,11 @@ export function RuleJsonDialog({
   function runPreview(text: string): void {
     setError('');
     setFeedback('');
+    if (text.length > MAX_RULE_JSON_BYTES || new Blob([text]).size > MAX_RULE_JSON_BYTES) {
+      setPreview(null);
+      setError('规则 JSON 内容不能超过 4 MB。');
+      return;
+    }
     try {
       setPreview(onPreviewImport(text));
     } catch (reason) {

@@ -43,14 +43,21 @@ export interface EncodedTaLongResult {
   readonly unsupportedByTaFields: readonly string[];
 }
 
+/** 单次粘贴解析允许的阵容码原始文本最大字符长度（64 KiB）。 */
+export const MAX_LINEUP_CODE_INPUT_CHARS = 65_536;
+
 /** 从任意粘贴文本中提取规范 `#TA#` 长码片段。@param raw 原始输入。@returns 清洗后的 `#TA#` 码或 null。 */
 export function extractTaLongCode(raw: string): string | null {
+  if (raw.length > MAX_LINEUP_CODE_INPUT_CHARS) return null;
   const match = raw.match(/#TA#([A-Za-z0-9+/=_-]{20,})/);
   return match ? `#TA#${match[1]}` : null;
 }
 
 /** 解码官方离线 `#TA#` 长码为可编辑阵容文档，并完整保留未知顶层与槽位尾字段。@param raw 原始文本。@returns 解码结果。 */
 export function decodeTaLongCode(raw: string): DecodedTaLongResult {
+  if (raw.length > MAX_LINEUP_CODE_INPUT_CHARS) {
+    throw new Error('阵容码文本超出最大长度限制（64 KB）');
+  }
   const normalizedCode = extractTaLongCode(raw);
   if (!normalizedCode) throw new Error('未识别到有效的 #TA# 官方长码');
   const unpackedBytes = inflateZlib(base64ToBytes(normalizedCode.slice(4)));

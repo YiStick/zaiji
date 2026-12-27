@@ -106,6 +106,32 @@ export function validateClientSetting(key: string, value: string): void {
   }
 }
 
+/**
+ * 对仅旧版镜像前缀不满足新安全基线的历史设置项执行无损清洗自愈，其余校验错误原样抛出。
+ * @param key 设置键名。
+ * @param entry 原始设置字符串。
+ * @returns 通过校验的原字符串或自愈后的字符串。
+ */
+export function sanitizeLegacySettingValue(key: string, entry: string): string {
+  try {
+    validateClientSetting(key, entry);
+    return entry;
+  } catch (error) {
+    if (key === 'zaiji-app-updater-v1' || key === 'zaiji-pet-download-source-v1') {
+      const parsed: unknown = JSON.parse(entry);
+      if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
+        const healed = JSON.stringify({
+          ...(parsed as Record<string, unknown>),
+          mirrorPrefix: '',
+        });
+        validateClientSetting(key, healed);
+        return healed;
+      }
+    }
+    throw error;
+  }
+}
+
 /** 验证原生文件返回值，不以类型断言代替边界验证。
  * @param value 原生返回的未知值。@returns 已校验的独立设置快照。
  */
@@ -125,24 +151,7 @@ export function parseClientSettings(value: unknown): ClientSettings {
   const values: Record<string, string> = {};
   for (const [key, entry] of Object.entries(value.values)) {
     if (typeof entry !== 'string') throw new Error('本机设置内容无效。');
-    try {
-      validateClientSetting(key, entry);
-      values[key] = entry;
-    } catch (error) {
-      if (key === 'zaiji-app-updater-v1' || key === 'zaiji-pet-download-source-v1') {
-        const parsed: unknown = JSON.parse(entry);
-        if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
-          const healed = JSON.stringify({
-            ...(parsed as Record<string, unknown>),
-            mirrorPrefix: '',
-          });
-          validateClientSetting(key, healed);
-          values[key] = healed;
-          continue;
-        }
-      }
-      throw error;
-    }
+    values[key] = sanitizeLegacySettingValue(key, entry);
   }
   return { version: 1, values };
 }

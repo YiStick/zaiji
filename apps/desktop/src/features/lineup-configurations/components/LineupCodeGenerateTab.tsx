@@ -52,8 +52,14 @@ export const LineupCodeGenerateTab = memo(function LineupCodeGenerateTab({
     setBindInput(variant.officialShortCode);
   }, [variant.officialShortCode]);
 
-  /** 实时编码游戏官方 #TA# 离线长码。 */
-  const taEncoded = useMemo(() => encodeTaLongCode(doc, variant.id), [doc, variant.id]);
+  /** 实时编码游戏官方 #TA# 离线长码（异常元数据降级为空载荷防止崩溃）。 */
+  const taEncoded = useMemo(() => {
+    try {
+      return encodeTaLongCode(doc, variant.id);
+    } catch {
+      return { code: '', rawByteLength: 0, compressedByteLength: 0, unsupportedByTaFields: [] };
+    }
+  }, [doc, variant.id]);
 
   useEffect(() => {
     if (qrCanvasRef.current) {
