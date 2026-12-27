@@ -25,6 +25,8 @@ pub(crate) struct UpdateEnvelope {
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct UpdateManifest {
+    #[serde(default)]
+    pub kind: Option<String>,
     pub schema_version: u32,
     pub version: String,
     pub published_at: String,

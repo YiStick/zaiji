@@ -117,3 +117,53 @@ fn zjdelta1_applies_copy_and_insert_and_rejects_corrupt_bounds() {
     assert!(apply_zaiji_delta(&base_path, &bad_patch, &out_path).is_err());
     let _ = fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn manifest_and_pet_catalog_enforce_domain_kind_separation() {
+    use super::manifest_validate::parse_and_validate_manifest;
+    use crate::pet_catalog_fetch::verify::{
+        PET_CATALOG_ENVELOPE_FORMAT, VerifiedPetCatalogState, verify_and_cache_pet_catalog,
+    };
+
+    let sha = "b".repeat(64);
+    let valid_update = serde_json::json!({
+        "kind": "zaiji-app-update",
+        "schemaVersion": 1,
+        "version": "0.1.2",
+        "publishedAt": "2026-12-27T00:00:00Z",
+        "notes": "ok",
+        "releaseTag": "v0.1.2",
+        "fullInstaller": { "assetFile": "zaiji-0.1.2-x64-setup.exe", "sizeBytes": 1024, "sha256": sha },
+        "deltas": []
+    })
+    .to_string();
+    assert!(parse_and_validate_manifest(&valid_update).is_ok());
+
+    let wrong_update = valid_update.replace("zaiji-app-update", "zaiji-pet-catalog");
+    assert!(parse_and_validate_manifest(&wrong_update).is_err());
+
+    let signing_key = SigningKey::from_bytes(&[11_u8; 32]);
+    let pubkey_bytes = signing_key.verifying_key().to_bytes();
+    let sign_pet = |kind: &str| {
+        let payload = serde_json::json!({
+            "kind": kind,
+            "version": 1,
+            "models": [{ "id": "shiranui", "version": "1.0.0", "assetFile": "shiranui.zip", "sha256": sha, "sizeBytes": 2048 }]
+        })
+        .to_string();
+        let sig = signing_key.sign(payload.as_bytes());
+        serde_json::json!({
+            "format": PET_CATALOG_ENVELOPE_FORMAT,
+            "payload": payload,
+            "signature": BASE64_STANDARD.encode(sig.to_bytes())
+        })
+        .to_string()
+    };
+    let state = VerifiedPetCatalogState::default();
+    assert!(
+        verify_and_cache_pet_catalog(&sign_pet("zaiji-pet-catalog"), &pubkey_bytes, &state).is_ok()
+    );
+    assert!(
+        verify_and_cache_pet_catalog(&sign_pet("zaiji-app-update"), &pubkey_bytes, &state).is_err()
+    );
+}

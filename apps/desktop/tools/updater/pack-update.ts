@@ -1,17 +1,18 @@
 /** @file 发版增量更新打包库：按历史安装目录生成 `ZJDELTA1` 增量 ZIP、完整包副本与 Ed25519 签名清单。 */
 import { createHash, createPrivateKey, sign } from 'node:crypto';
-import {
-  copyFileSync,
-  lstatSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  realpathSync,
-  writeFileSync,
-} from 'node:fs';
-import { isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { buildZipBuffer, type ZipEntryInput } from '../zip-writer.ts';
 import { decodeZaijiDelta, encodeZaijiDelta } from './delta-codec.ts';
+import {
+  APP_UPDATE_MANIFEST_KIND,
+  DEFAULT_UPDATER_PUBKEY_PATH,
+  assertNsisBundledExecutable,
+  assertPrivateKeyMatchesPubkey,
+  collectInstallFiles,
+  validateReleaseSemver,
+  validateSafeReleaseToken,
+} from './pack-update-verify.ts';
 
 /** 发版打包输入参数。 */
 export interface PackUpdateOptions {
@@ -29,6 +30,8 @@ export interface PackUpdateOptions {
   readonly previousDirs: readonly { readonly version: string; readonly dir: string }[];
   /** Ed25519 PKCS#8 私钥 PEM 文本。 */
   readonly privateKeyPem: string;
+  /** 可选仓库验签公钥文件路径（默认核对 `apps/desktop/src-tauri/updater.pub`）。 */
+  readonly pubkeyPath?: string;
   /** 产物输出目录（默认 `dist-update/`）。 */
   readonly outDir: string;
 }
@@ -59,37 +62,6 @@ function sha256Buffer(data: Buffer): string {
   return createHash('sha256').update(data).digest('hex');
 }
 
-/** 仅收集允许纳入增量同步的普通实体应用文件（拒绝任何符号链接与目录联接逃逸）。 */
-function collectInstallFiles(rootDir: string): Map<string, Buffer> {
-  const realRoot = realpathSync(rootDir);
-  const result = new Map<string, Buffer>();
-  const walk = (dir: string): void => {
-    for (const name of readdirSync(dir).sort()) {
-      if (name.startsWith('.') || name === 'uninstall.exe' || name === '$PLUGINSDIR') continue;
-      const full = join(dir, name);
-      const info = lstatSync(full);
-      if (info.isSymbolicLink()) {
-        throw new Error(`发版打包目录拒绝符号链接：${full}`);
-      }
-      const realFull = realpathSync(full);
-      const relReal = relative(realRoot, realFull);
-      if (relReal === '..' || relReal.startsWith(`..${sep}`) || isAbsolute(relReal)) {
-        throw new Error(`发版打包目录检测到重解析点越界：${full}`);
-      }
-      if (info.isDirectory()) {
-        walk(full);
-      } else if (info.isFile()) {
-        const rel = relative(rootDir, full).replace(/\\/g, '/');
-        if (rel === 'Zaiji.exe' || rel.startsWith('readers/') || rel.startsWith('pet-models/')) {
-          result.set(rel, readFileSync(full));
-        }
-      }
-    }
-  };
-  walk(rootDir);
-  return result;
-}
-
 /** 为单个历史基准目录生成增量补丁 ZIP 并双端验证差分还原一致。 */
 function buildDeltaForBase(
   fromVersion: string,
@@ -101,6 +73,7 @@ function buildDeltaForBase(
   const prevFiles = collectInstallFiles(prevDir);
   const prevExe = prevFiles.get('Zaiji.exe');
   if (!prevExe) throw new Error(`历史基准目录 ${prevDir} 缺少 Zaiji.exe`);
+  assertNsisBundledExecutable(prevExe, prevDir);
 
   const ops: DeltaFileOpRecord[] = [];
   const entries: ZipEntryInput[] = [];
@@ -165,25 +138,42 @@ function buildDeltaForBase(
  * @returns 打包产物统计摘要。
  */
 export function packUpdateRelease(options: PackUpdateOptions): PackUpdateSummary {
+  const cleanVersion = validateReleaseSemver(options.version, '目标版本号');
+  const cleanReleaseTag = validateSafeReleaseToken(options.releaseTag, 'Release 标签');
+  const cleanPrevDirs = options.previousDirs.map((prev) => {
+    const fromVersion = validateReleaseSemver(prev.version, '历史基准版本号');
+    if (fromVersion === cleanVersion) {
+      throw new Error(`历史基准版本号不能与目标版本号相同：${fromVersion}`);
+    }
+    return { version: fromVersion, dir: resolve(prev.dir) };
+  });
+  assertPrivateKeyMatchesPubkey(
+    options.privateKeyPem,
+    options.pubkeyPath ?? DEFAULT_UPDATER_PUBKEY_PATH,
+  );
+
   mkdirSync(options.outDir, { recursive: true });
   const newFiles = collectInstallFiles(resolve(options.newDir));
-  if (!newFiles.has('Zaiji.exe')) {
+  const newExe = newFiles.get('Zaiji.exe');
+  if (!newExe) {
     throw new Error(`新版目录 ${options.newDir} 缺少 Zaiji.exe`);
   }
-  const fullAssetFile = `zaiji-${options.version}-x64-setup.exe`;
+  assertNsisBundledExecutable(newExe, options.newDir);
+  const fullAssetFile = `zaiji-${cleanVersion}-x64-setup.exe`;
   const fullDest = join(options.outDir, fullAssetFile);
   copyFileSync(resolve(options.fullInstallerPath), fullDest);
   const fullBytes = readFileSync(fullDest);
 
-  const deltas = options.previousDirs.map((prev) =>
-    buildDeltaForBase(prev.version, options.version, resolve(prev.dir), newFiles, options.outDir),
+  const deltas = cleanPrevDirs.map((prev) =>
+    buildDeltaForBase(prev.version, cleanVersion, prev.dir, newFiles, options.outDir),
   );
   const manifest = {
+    kind: APP_UPDATE_MANIFEST_KIND,
     schemaVersion: 1,
-    version: options.version,
+    version: cleanVersion,
     publishedAt: new Date().toISOString(),
     notes: options.notes,
-    releaseTag: options.releaseTag,
+    releaseTag: cleanReleaseTag,
     fullInstaller: {
       assetFile: fullAssetFile,
       sizeBytes: fullBytes.length,

@@ -91,6 +91,8 @@ struct SignedCatalogEnvelope {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct RawCatalogPayload {
+    #[serde(default)]
+    kind: Option<String>,
     version: u32,
     models: Vec<RawCatalogModel>,
 }
@@ -107,23 +109,14 @@ struct RawCatalogModel {
 
 fn validate_safe_zip_asset_file(raw: &str) -> Result<String, String> {
     let name = raw.trim();
-    if name.is_empty()
-        || name.len() > 120
-        || name == "."
-        || name == ".."
-        || name.contains("..")
-        || !name
+    let valid_token = !name.is_empty()
+        && name.len() <= 120
+        && !name.contains("..")
+        && name
             .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
-    {
-        return Err(format!("远程模型清单包含非法资产文件名：{raw}"));
-    }
-    let has_zip_ext = std::path::Path::new(name)
-        .extension()
-        .and_then(|e| e.to_str())
-        .is_some_and(|e| e.eq_ignore_ascii_case("zip"));
-    if !has_zip_ext {
-        return Err(format!("远程模型清单资产必须为 .zip 压缩包：{name}"));
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'));
+    if !valid_token || name.len() <= 4 || !name.to_ascii_lowercase().ends_with(".zip") {
+        return Err(format!("远程模型清单包含非法 .zip 资产文件名：{raw}"));
     }
     Ok(name.to_owned())
 }
@@ -155,20 +148,26 @@ pub(crate) fn verify_and_cache_pet_catalog(
     if envelope.format != PET_CATALOG_ENVELOPE_FORMAT {
         return Err(format!("不支持的模型清单签名信封格式：{}", envelope.format));
     }
-    let sig_bytes = BASE64_STANDARD
+    let sig_arr: [u8; 64] = BASE64_STANDARD
         .decode(envelope.signature.trim())
-        .map_err(|_| "模型清单签名不是合法的 Base64 编码。")?;
-    let sig_arr: [u8; 64] = sig_bytes
+        .map_err(|_| "模型清单签名不是合法的 Base64 编码。")?
         .try_into()
         .map_err(|_| "模型清单 Ed25519 签名长度无效。")?;
-    let signature = Signature::from_bytes(&sig_arr);
     let verifying_key = VerifyingKey::from_bytes(pubkey_bytes).map_err(|_| "发布验签公钥无效。")?;
     verifying_key
-        .verify_strict(envelope.payload.as_bytes(), &signature)
+        .verify_strict(
+            envelope.payload.as_bytes(),
+            &Signature::from_bytes(&sig_arr),
+        )
         .map_err(|_| "桌崽模型清单 Ed25519 数字签名校验失败，清单可能被镜像篡改。")?;
 
     let catalog: RawCatalogPayload = serde_json::from_str(&envelope.payload)
         .map_err(|e| format!("已验签的模型清单内部 JSON 格式无效：{e}"))?;
+    if let Some(kind) = catalog.kind.as_deref()
+        && kind != "zaiji-pet-catalog"
+    {
+        return Err(format!("桌崽模型清单类型标识不匹配：{kind}"));
+    }
     if catalog.version != 1 || catalog.models.len() > 512 {
         return Err("桌崽模型清单架构版本或条目数量不受支持。".into());
     }

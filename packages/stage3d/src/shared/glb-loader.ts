@@ -1,5 +1,4 @@
-/** @file Three.js GLTFLoader 二进制模型解析与支持竞态取消的异步加载器。 */
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+/** @file Three.js GLTFLoader 按需动态加载的二进制模型解析与支持竞态取消的异步加载器。 */
 import type {
   Stage3DLoadedPayload,
   Stage3DModelLoader,
@@ -8,15 +7,17 @@ import type {
 import { disposeThreeSubtree } from "./dispose-three.ts";
 
 /**
- * 将内存中的 GLB 二进制缓冲区解析为 Three.js 场景根与动作剪辑列表。
+ * 按需懒加载 GLTFLoader 并将内存中的 GLB 二进制缓冲区解析为 Three.js 场景根与动作剪辑列表。
  * @param buffer 标准 glTF 2.0 二进制字节流。
  * @param resourcePath 可选外部纹理相对基准路径。
  * @returns 解析完成的根节点与骨骼动画剪辑。
  */
-export function parseGlbArrayBuffer(
+export async function parseGlbArrayBuffer(
   buffer: ArrayBuffer,
   resourcePath = "",
 ): Promise<Stage3DLoadedPayload> {
+  const { GLTFLoader } =
+    await import("three/examples/jsm/loaders/GLTFLoader.js");
   return new Promise<Stage3DLoadedPayload>((resolve, reject) => {
     const loader = new GLTFLoader();
     loader.parse(

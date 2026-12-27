@@ -56,8 +56,8 @@ export const DOMAIN_RULES: readonly ScopeRule[] = [
     flags: { runFrontend: true, runDesktop: true },
   },
   {
-    match: /^apps\/desktop\/public\/assets\/pets\/shiranui-3d\//,
-    reason: "内置默认桌崽打包资源",
+    match: /^apps\/desktop\/public\/assets\/pets\/[^/]+-3d\//,
+    reason: "内置或扩展 3D 桌崽打包资源",
     flags: { runFrontend: true, runDesktop: true, runRustDesktopNative: true },
   },
   {

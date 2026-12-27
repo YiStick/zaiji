@@ -78,6 +78,9 @@ export function parseRemotePetCatalog(raw: unknown): RemotePetCatalog {
   ) {
     throw new Error('远程模型清单格式或版本无效。');
   }
+  if ('kind' in raw && raw.kind !== undefined && raw.kind !== 'zaiji-pet-catalog') {
+    throw new Error('远程模型清单类型标识不匹配。');
+  }
   const models: PetModelManifestItem[] = [];
   for (const entry of raw.models) {
     if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) continue;

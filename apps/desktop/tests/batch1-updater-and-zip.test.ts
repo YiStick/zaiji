@@ -7,7 +7,11 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { resolveCliCommitMessage } from '../../../tools/verify-commit-msg.ts';
 import { packPetModels } from '../tools/pack-pet-models.ts';
 import { decodeZaijiDelta, ZAIJI_DELTA_MAGIC } from '../tools/updater/delta-codec.ts';
-import { generateUpdaterKeypair, writePrivateKeySecurely } from '../tools/updater/keygen.ts';
+import {
+  formatPubkeyFileContent,
+  generateUpdaterKeypair,
+  writePrivateKeySecurely,
+} from '../tools/updater/keygen.ts';
 import { packUpdateRelease } from '../tools/updater/pack-update.ts';
 import { parsePrevDirArg } from '../tools/updater/pack-update-cli.ts';
 import { buildZipBuffer } from '../tools/zip-writer.ts';
@@ -103,6 +107,9 @@ describe('批次 1 发版工具与 CLI 边界测试', () => {
       const updDir = join(dir, 'upd');
       mkdirSync(updDir, { recursive: true });
       symlinkSync(targetFile, join(updDir, 'Zaiji.exe'), 'file');
+      const pair = generateUpdaterKeypair();
+      const pubPath = join(dir, 'updater.pub');
+      writeFileSync(pubPath, formatPubkeyFileContent(pair.publicKeyBase64), 'utf8');
       expect(() =>
         packUpdateRelease({
           version: '0.1.2',
@@ -111,7 +118,8 @@ describe('批次 1 发版工具与 CLI 边界测试', () => {
           newDir: updDir,
           fullInstallerPath: targetFile,
           previousDirs: [],
-          privateKeyPem: generateUpdaterKeypair().privateKeyPem,
+          privateKeyPem: pair.privateKeyPem,
+          pubkeyPath: pubPath,
           outDir: join(dir, 'uout'),
         }),
       ).toThrow('符号链接');

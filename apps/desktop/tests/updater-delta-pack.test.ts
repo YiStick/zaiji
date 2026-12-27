@@ -59,11 +59,17 @@ describe('ZJDELTA1 差分编解码与发版签名打包工具', () => {
     mkdirSync(join(newDir, 'readers'), { recursive: true });
 
     const sharedBody = deterministicBytes(240 * 1024, 0xabcdef01);
-    writeFileSync(join(prevDir, 'Zaiji.exe'), Buffer.concat([Buffer.from('OLD'), sharedBody]));
+    writeFileSync(
+      join(prevDir, 'Zaiji.exe'),
+      Buffer.concat([Buffer.from('OLD__TAURI_BUNDLE_TYPE_VAR_NSS'), sharedBody]),
+    );
     writeFileSync(join(prevDir, 'readers/keep.dll'), Buffer.from('unchanged-dll'));
     writeFileSync(join(prevDir, 'readers/old.dll'), Buffer.from('remove-me'));
 
-    writeFileSync(join(newDir, 'Zaiji.exe'), Buffer.concat([Buffer.from('NEW_V2'), sharedBody]));
+    writeFileSync(
+      join(newDir, 'Zaiji.exe'),
+      Buffer.concat([Buffer.from('NEW_V2__TAURI_BUNDLE_TYPE_VAR_NSS'), sharedBody]),
+    );
     writeFileSync(join(newDir, 'readers/keep.dll'), Buffer.from('unchanged-dll'));
     writeFileSync(join(newDir, 'readers/added.dll'), Buffer.from('brand-new-dll'));
 
@@ -72,7 +78,10 @@ describe('ZJDELTA1 差分编解码与发版签名打包工具', () => {
 
     const pair = generateUpdaterKeypair();
     expect(Buffer.from(pair.publicKeyBase64, 'base64')).toHaveLength(32);
-    expect(formatPubkeyFileContent(pair.publicKeyBase64)).toContain(pair.publicKeyBase64);
+    const pubkeyContent = formatPubkeyFileContent(pair.publicKeyBase64);
+    expect(pubkeyContent).toContain(pair.publicKeyBase64);
+    const pubPath = join(root, 'updater.pub');
+    writeFileSync(pubPath, pubkeyContent, 'utf8');
 
     const summary = packUpdateRelease({
       version: '0.1.1',
@@ -82,6 +91,7 @@ describe('ZJDELTA1 差分编解码与发版签名打包工具', () => {
       fullInstallerPath: setupPath,
       previousDirs: [{ version: '0.1.0', dir: prevDir }],
       privateKeyPem: pair.privateKeyPem,
+      pubkeyPath: pubPath,
       outDir,
     });
 
@@ -96,6 +106,7 @@ describe('ZJDELTA1 差分编解码与发版签名打包工具', () => {
       signature: string;
     };
     expect(envelope.format).toBe('zaiji-update-envelope-v1');
+    expect((JSON.parse(envelope.payload) as { kind?: string }).kind).toBe('zaiji-app-update');
 
     // 用 SPKI 包装原始 32 字节公钥后验证信封签名真实有效。
     const spkiHeader = Buffer.from('302a300506032b6570032100', 'hex');
