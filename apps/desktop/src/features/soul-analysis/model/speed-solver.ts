@@ -1,5 +1,5 @@
 /** @file 板块一（一速御魂）总编排求解器：产出顶部总览与五大分组共 42 项一速组合。 */
-import soulCatalog from '../../../shared/catalog/data/soul-catalog.json';
+import { suitNameOf } from '../../../shared/catalog/soul-suit-index';
 import type { SoulRecord } from '../../../shared/types/account-types';
 import type { AnalyzableSoul, SoulBuckets } from './soul-buckets';
 import { buildSoulBuckets } from './soul-buckets';
@@ -24,9 +24,6 @@ import type {
   SpeedSetResult,
   SpeedSolveModes,
 } from './speed-types';
-
-/** 套装编号到标准名称索引。 */
-const catalogNames: Readonly<Record<string, string>> = soulCatalog;
 
 /** 预计算的 4 号位过滤散件最快数组缓存（命中/抵抗各计算一次）。 */
 interface Slot4AnyCache {
@@ -128,7 +125,7 @@ function solveSingleItem(
     category: def.category,
     suitId,
     resolvedSuitId: suitId,
-    resolvedSuitName: catalogNames[suitId] ?? def.label,
+    resolvedSuitName: suitNameOf(suitId, def.label),
     pieces: pure.pieces,
     soulSpeed: pure.soulSpeed,
     extraStatLabel: null,

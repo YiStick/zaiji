@@ -9,15 +9,12 @@ import type {
   SuitRadarReport,
 } from './radar-types';
 import type { ParsedRadarSoul } from './radar-metrics';
-import soulCatalog from '../../../shared/catalog/data/soul-catalog.json';
+import { suitNameById } from '../../../shared/catalog/soul-suit-index';
 import { ALL_SINGLE_SUIT_AXES, RADAR_CORE_SUIT_IDS, RADAR_RULE_VERSION } from './radar-config';
 import { prepareRadarInventory, prepareRadarInventoryFromBuckets } from './radar-metrics';
 import { analyzeSingleSuit } from './radar-suit';
 import { buildGlobalRadarAxes } from './radar-global';
 import { buildHighlights, buildProfileTags } from './radar-highlights';
-
-/** 套装编号到名称索引。 */
-const CATALOG_NAMES: Readonly<Record<string, string>> = soulCatalog;
 
 /** 按套装编号 × 1~6 号位建立索引桶。@param mature 六星+15成品。@returns 全局桶与分套装桶。 */
 function buildSlotBuckets(mature: readonly ParsedRadarSoul[]) {
@@ -77,7 +74,7 @@ export function analyzeAccountRadar(
   const coreSuits = RADAR_CORE_SUIT_IDS.map(getSuit);
   const ownedIds = new Set<string>([...bySuit.keys(), ...embryosBySuit.keys()]);
   const allOwnedSuits = [...ownedIds]
-    .filter((id) => Boolean(CATALOG_NAMES[id]))
+    .filter((id) => Object.hasOwn(suitNameById, id))
     .map(getSuit)
     .sort((a, b) => b.totalSixStar15 - a.totalSixStar15 || a.suitId.localeCompare(b.suitId));
 

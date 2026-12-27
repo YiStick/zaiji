@@ -1,5 +1,5 @@
 /** @file 板块一各细分模式求解子函数：散件 1~4 速、命抗模式、满暴输出与剩余最快套装。 */
-import soulCatalog from '../../../shared/catalog/data/soul-catalog.json';
+import { suitNameOf } from '../../../shared/catalog/soul-suit-index';
 import type { AnalyzableSoul, SoulBuckets } from './soul-buckets';
 import { ALL_NORMAL_SET_IDS, BASIC_NAMED_SET_IDS } from './speed-groups';
 import { solveConstrainedSpeed } from './speed-solver-constrained';
@@ -10,9 +10,6 @@ import {
   solveScatterFilteredSpeed,
 } from './speed-solver-core';
 import type { SpeedGroupItemDef, SpeedSetResult } from './speed-types';
-
-/** 套装编号到标准名称索引。 */
-const catalogNames: Readonly<Record<string, string>> = soulCatalog;
 
 /** 4 号位主属性谓词工厂。@param mainAttr 目标 4 号主属性键。@returns 槽位过滤器。 */
 function slot4MainFilter(mainAttr: string): (item: AnalyzableSoul) => boolean {
@@ -58,7 +55,7 @@ export function solveStatModeItem(params: {
   const mainKey = attr === 'hit' ? 'debuffEnhance' : 'debuffResist';
   const statLabel = attr === 'hit' ? '总效果命中' : '总效果抵抗';
   const mainName = attr === 'hit' ? '主命中' : '主抵抗';
-  const suitName = suitId ? (catalogNames[suitId] ?? def.label) : null;
+  const suitName = suitId ? suitNameOf(suitId, def.label) : null;
   let solved: {
     pieces: readonly AnalyzableSoul[];
     soulSpeed: number;
@@ -121,7 +118,7 @@ export function solveOtherBestSet(buckets: SoulBuckets, def: SpeedGroupItemDef):
       note: '剩余普通套装暂无可成四件套的六星 +15 组合',
     });
   }
-  const resolvedSuitName = catalogNames[bestSuitId] ?? bestSuitId;
+  const resolvedSuitName = suitNameOf(bestSuitId, bestSuitId);
   return buildReadySpeedResult({
     id: def.id,
     label: def.label,
@@ -144,7 +141,7 @@ export function solveFullCritOffenseItem(
   baseCrit: number,
 ): SpeedSetResult {
   const suitId = def.suitId ?? '';
-  const suitName = catalogNames[suitId] ?? def.label;
+  const suitName = suitNameOf(suitId, def.label);
   const solved = solveConstrainedSpeed(buckets, suitId, 'crit', 1.0, baseCrit);
   if (!solved) {
     return buildIncompleteSpeedResult({

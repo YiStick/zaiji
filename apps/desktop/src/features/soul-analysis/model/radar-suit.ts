@@ -2,7 +2,7 @@
 import type { SoulRecord } from '../../../shared/types/account-types';
 import type { RadarAxisResult, SuitRadarReport } from './radar-types';
 import type { ParsedRadarSoul } from './radar-metrics';
-import soulCatalog from '../../../shared/catalog/data/soul-catalog.json';
+import { suitNameOf } from '../../../shared/catalog/soul-suit-index';
 import {
   ALL_SINGLE_SUIT_AXES,
   ECOSYSTEM_DEFAULT_AXES,
@@ -20,9 +20,6 @@ import {
   solveRegularAxis,
 } from './radar-suit-axis';
 
-/** 套装编号到名称索引。 */
-const CATALOG_NAMES: Readonly<Record<string, string>> = soulCatalog;
-
 /** 外部缓存单套装提示。 */
 export interface SuitPveHint {
   /** 已算满暴攻×爆伤面板。 */
@@ -33,6 +30,12 @@ export interface SuitPveHint {
   pieces?: SoulRecord[];
 }
 
+/**
+ * 将外部 PVE 缓存中的原始御魂引用回绑为雷达预处理条目。
+ * @param hintPieces 缓存中的六件御魂列表。
+ * @param globalSlots 全库 6 槽位预处理御魂桶。
+ * @returns 匹配到的雷达预处理条目数组。
+ */
 function resolveHintParsedPieces(
   hintPieces: readonly SoulRecord[] | undefined,
   globalSlots: readonly ParsedRadarSoul[][],
@@ -48,7 +51,16 @@ function resolveHintParsedPieces(
   return matched;
 }
 
-/** 计算单个套装的完整十一维雷达报告。 */
+/**
+ * 计算单个套装的完整十一维雷达报告。
+ * @param suitId 套装编号。
+ * @param suitSlots 当前套装的 6 槽位六星 +15 成品桶。
+ * @param globalSlots 全库 6 槽位六星 +15 成品桶。
+ * @param bySuit 全库按套装分组的 6 槽位成品桶。
+ * @param suitEmbryos 当前套装的 0~14 级胚子列表。
+ * @param pveHint 可选外部 PVE 已算满暴面板缓存。
+ * @returns 单套装十一维雷达报告。
+ */
 export function analyzeSingleSuit(
   suitId: string,
   suitSlots: readonly ParsedRadarSoul[][],
@@ -57,7 +69,7 @@ export function analyzeSingleSuit(
   suitEmbryos: readonly ParsedRadarSoul[],
   pveHint?: SuitPveHint,
 ): SuitRadarReport {
-  const suitName = CATALOG_NAMES[suitId] ?? `套装${suitId}`;
+  const suitName = suitNameOf(suitId, `套装${suitId}`);
   const ecosystem = resolveSuitEcosystem(suitName);
   const singleStatKind = resolveSingleStatKind(suitName);
   const defaultAxisIds = [...ECOSYSTEM_DEFAULT_AXES[ecosystem]];

@@ -1,15 +1,22 @@
-/** @file 统一解析御魂名称与离线图标，旧快照仅有名称时也使用同一目录核对。 */
+/** @file 统一解析御魂名称与离线图标，旧快照仅有名称时也使用同一无原型目录核对，阻断原型键穿透。 */
+import { suitNameById } from '../../shared/catalog/soul-suit-index';
 import type { SoulRecord } from '../../shared/types/account-types';
-import soulCatalog from '../../shared/catalog/data/soul-catalog.json';
 
-/** catalog 与 suitIds 分别支持编号和已核实名称，不对未知名称构造素材地址。 */
-const catalog: Readonly<Record<string, string>> = soulCatalog;
-const suitIds = new Map(Object.entries(catalog).map(([id, name]) => [name, id]));
+/** suitIds 支持按已核实标准中文名反查套装编号，不对未知名称或原型键构造素材地址。 */
+const suitIds = new Map(Object.entries(suitNameById).map(([id, name]) => [name, id]));
 
-/** 解析展示身份。@param soul 原始御魂或仅供展示的字段。@returns 名称与可核实的本地图标，未知保持占位。 */
-export function soulDisplayIdentity(soul: Pick<SoulRecord, 'name' | 'suitId'>) {
-  const catalogName = catalog[String(soul.suitId)];
+/**
+ * 解析御魂展示名称与本地图标地址。
+ * @param soul 原始御魂记录或仅含 `name` / `suitId` 的展示切片。
+ * @returns 规范展示名称与已核实的本地图标路径（未知套装保持 `null` 占位）。
+ */
+export function soulDisplayIdentity(soul: Pick<SoulRecord, 'name' | 'suitId'>): {
+  name: string;
+  soulIcon: string | null;
+} {
+  const key = soul.suitId != null ? String(soul.suitId) : '';
+  const catalogName = key && Object.hasOwn(suitNameById, key) ? suitNameById[key] : undefined;
   const name = soul.name || catalogName || '未识别御魂';
-  const id = catalogName ? String(soul.suitId) : suitIds.get(soul.name ?? '');
+  const id = catalogName ? key : suitIds.get(soul.name ?? '');
   return { name, soulIcon: id ? `/assets/souls/${id}.png` : null };
 }
