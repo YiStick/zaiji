@@ -24,6 +24,8 @@ const META: CSSProperties = { fontSize: 'var(--z-type-meta)', color: 'var(--z-te
 
 function renderStatusBadge(checking: boolean, check: AppUpdateCheckResult | null) {
   if (checking) return <Badge tone="info">检查中…</Badge>;
+  if (check?.status === 'ready-to-restart')
+    return <Badge tone="success">v{check.latestVersion} 待重启生效</Badge>;
   if (check?.status === 'available')
     return <Badge tone="info">发现新版本 v{check.latestVersion}</Badge>;
   if (check?.status === 'up-to-date') return <Badge tone="success">已是最新</Badge>;
@@ -47,6 +49,8 @@ export function AppUpdateCard() {
 
   const check = store.checkResult;
   const available = check?.status === 'available';
+  const pendingRestart =
+    check?.status === 'ready-to-restart' || Boolean(store.applyResult?.needsRestart);
   const savings = available ? calcDeltaSavingsPercent(check.deltaBytes, check.fullBytes) : null;
 
   async function handleToggleAutoCheck(checked: boolean): Promise<void> {
@@ -87,7 +91,7 @@ export function AppUpdateCard() {
             size="sm"
             variant={available ? 'secondary' : 'primary'}
             loading={store.checking}
-            disabled={store.checking || store.updating || Boolean(store.applyResult?.needsRestart)}
+            disabled={store.checking || store.updating || pendingRestart}
             onClick={() => void checkForAppUpdate('manual')}
           >
             {store.checking ? '检查中…' : '检查更新'}
@@ -170,6 +174,13 @@ export function AppUpdateCard() {
         />
       )}
 
+      {!available && check?.status === 'ready-to-restart' && (
+        <div style={ROW}>
+          <Button size="sm" variant="primary" onClick={() => void confirmRelaunchAfterUpdate()}>
+            立即重启完成更新
+          </Button>
+        </div>
+      )}
       {store.applyResult && <NoticeBanner tone="success">{store.applyResult.message}</NoticeBanner>}
       {!available && check?.message && <NoticeBanner tone="info">{check.message}</NoticeBanner>}
       {configNotice && <NoticeBanner tone="info">{configNotice}</NoticeBanner>}

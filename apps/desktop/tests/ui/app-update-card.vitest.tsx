@@ -92,4 +92,35 @@ describe('帮助页增量更新卡片与侧栏新版本提示', () => {
     render(<Sidebar section="workbench" setSection={vi.fn()} hasUpdate={false} />);
     expect(screen.queryByText('新版本')).toBeNull();
   });
+
+  it('当后端识别增量更新已落盘待重启（ready-to-restart）时直接展示待重启徽标与立即重启按钮', async () => {
+    tauriMocks.invoke.mockImplementation(async (cmd: string) => {
+      if (cmd === 'get_app_version') return '0.1.9';
+      if (cmd === 'check_app_update') {
+        return {
+          status: 'ready-to-restart',
+          currentVersion: '0.1.9',
+          latestVersion: '0.2.0',
+          publishedAt: '2026-12-27T12:00:00Z',
+          notes: '已落盘待重启',
+          releaseTag: 'v0.2.0',
+          mode: 'delta',
+          deltaBytes: null,
+          fullBytes: 120 * 1024 * 1024,
+          fallbackReason: null,
+          canAutoApply: false,
+          message: '新版本增量更新已写入完成，请立即重启客户端以启用新版本。',
+        };
+      }
+      return undefined;
+    });
+
+    render(<HelpPage onOpenSection={vi.fn()} />);
+    await waitFor(() => expect(screen.getByText('当前版本：v0.1.9')).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: '检查更新' }));
+    await waitFor(() => expect(screen.getByText('v0.2.0 待重启生效')).toBeTruthy());
+    const restartBtn = screen.getByRole('button', { name: '立即重启完成更新' });
+    fireEvent.click(restartBtn);
+    await waitFor(() => expect(tauriMocks.invoke).toHaveBeenCalledWith('relaunch_after_update'));
+  });
 });

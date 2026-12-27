@@ -29,10 +29,11 @@ struct CancelToken {
     waker: Mutex<Option<Waker>>,
 }
 
-/// 应用更新全局并发与取消状态，确保同一时刻仅允许一个更新任务执行。
+/// 应用更新全局并发、取消与增量落盘待重启状态，确保同一时刻仅允许一个更新任务执行。
 #[derive(Default)]
 pub(crate) struct UpdaterState {
     active: Arc<Mutex<Option<Arc<CancelToken>>>>,
+    applied_pending_version: Mutex<Option<String>>,
 }
 
 /// 更新任务 RAII 守卫，离开作用域自动释放独占锁。
@@ -120,6 +121,22 @@ impl UpdaterState {
             token,
             active: Arc::clone(&self.active),
         })
+    }
+
+    /// 记录已完成增量原子替换、仅待重启进程生效的目标版本号。
+    pub(crate) fn record_pending_restart(&self, version: &str) {
+        if let Ok(mut slot) = self.applied_pending_version.lock() {
+            *slot = Some(version.trim().to_owned());
+        }
+    }
+
+    /// 判断指定目标版本是否已在本进程生命周期内完成增量落盘并处于待重启态。
+    pub(crate) fn is_pending_restart_for(&self, version: &str) -> bool {
+        self.applied_pending_version
+            .lock()
+            .ok()
+            .and_then(|slot| slot.clone())
+            .is_some_and(|saved| saved == version.trim())
     }
 
     /// 触发活跃更新任务取消并立即唤醒挂起中的下载流；若已进入最终原子提交阶段则诚实返回 `Ok(false)`。

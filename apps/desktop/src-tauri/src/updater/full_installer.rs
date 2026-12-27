@@ -4,6 +4,7 @@ use super::{
     download::download_asset_to_file,
     download_guard::{UpdateGuard, UpdateProgress, emit_update_progress},
     manifest::{ApplyUpdateResult, UpdateManifest, build_release_asset_url},
+    manifest_validate::MAX_FULL_INSTALLER_BYTES,
 };
 use crate::protocol_utils::is_symlink_or_reparse;
 use sha2::{Digest, Sha256};
@@ -16,7 +17,6 @@ use std::{
 };
 use tauri::{AppHandle, ipc::Channel};
 
-const MAX_FULL_INSTALLER_BYTES: u64 = 350 * 1024 * 1024;
 const FILE_SHARE_READ_ONLY: u32 = 0x0000_0001;
 
 /// 以仅允许并发只读（禁止任何进程写入、重命名或删除）的内核锁句柄打开安装包，并在同一句柄上核验 PE 头与 SHA-256。
@@ -72,17 +72,24 @@ pub(crate) async fn run_full_installer_flow(
     on_event: &Channel<UpdateProgress>,
 ) -> Result<ApplyUpdateResult, String> {
     let full = &manifest.full_installer;
+    if !(1..=MAX_FULL_INSTALLER_BYTES).contains(&full.size_bytes) {
+        return Err("完整安装包声明体积无效或超出安全上限。".into());
+    }
     let url = build_release_asset_url(&manifest.release_tag, &full.asset_file, mirror_prefix)?;
     let installer_path = work_dir.join(&full.asset_file);
     let downloaded = download_asset_to_file(
         &url,
         &installer_path,
-        MAX_FULL_INSTALLER_BYTES,
+        full.size_bytes,
         "full",
         guard,
         on_event,
     )
     .await?;
+    if downloaded != full.size_bytes {
+        let _ = fs::remove_file(&installer_path);
+        return Err("完整安装包实际下载体积与签名清单不一致。".into());
+    }
     guard.ensure_not_cancelled()?;
     emit_update_progress(
         on_event,

@@ -6,12 +6,11 @@ use super::{
     download_guard::{UpdateGuard, UpdateProgress, emit_update_progress},
     install_swap::{commit_install_dir_swap, probe_install_dir_writable},
     manifest::{DeltaPackage, UpdateManifest, build_release_asset_url},
+    manifest_validate::MAX_DELTA_DOWNLOAD_BYTES,
 };
 use crate::pet_model_archive::sha256_file;
 use std::path::{Path, PathBuf};
 use tauri::{AppHandle, Manager, ipc::Channel};
-
-const MAX_DELTA_DOWNLOAD_BYTES: u64 = 250 * 1024 * 1024;
 
 /// 定位当前运行主程序及其安装目录，并判断是否处于开发态调试目录。
 pub(crate) fn current_install_context() -> Result<(PathBuf, PathBuf, bool), String> {
@@ -38,6 +37,19 @@ pub(crate) fn updater_staging_dir(app: &AppHandle) -> Result<PathBuf, String> {
     crate::win_security::ensure_admin_locked_dir(&staging, false)
         .map_err(|e| format!("无法创建受保护更新暂存目录：{e}"))?;
     Ok(staging)
+}
+
+/// 在 `updater-staging` 下创建受管理员独占写 DACL 保护的单次更新工作目录。
+pub(crate) fn prepare_locked_work_dir(app: &AppHandle) -> Result<(PathBuf, PathBuf), String> {
+    let staging = updater_staging_dir(app)?;
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_millis();
+    let work_dir = staging.join(format!("job-{stamp}"));
+    crate::win_security::ensure_admin_locked_dir(&work_dir, false)
+        .map_err(|e| format!("无法创建受保护更新工作目录：{e}"))?;
+    Ok((staging, work_dir))
 }
 
 /// 在已验签清单中为当前安装环境挑选可命中的增量补丁包，否则返回诚实回退原因。
@@ -105,17 +117,17 @@ pub(crate) async fn run_delta_flow(
     guard: &UpdateGuard,
     on_event: &Channel<UpdateProgress>,
 ) -> Result<(), String> {
+    if !(1..=MAX_DELTA_DOWNLOAD_BYTES).contains(&delta.size_bytes) {
+        return Err("增量补丁包声明体积无效或超出安全上限。".into());
+    }
     let url = build_release_asset_url(&manifest.release_tag, &delta.asset_file, mirror_prefix)?;
     let zip_path = work_dir.join(&delta.asset_file);
-    let downloaded = download_asset_to_file(
-        &url,
-        &zip_path,
-        MAX_DELTA_DOWNLOAD_BYTES,
-        "delta",
-        guard,
-        on_event,
-    )
-    .await?;
+    let downloaded =
+        download_asset_to_file(&url, &zip_path, delta.size_bytes, "delta", guard, on_event).await?;
+    if downloaded != delta.size_bytes {
+        let _ = std::fs::remove_file(&zip_path);
+        return Err("增量补丁包实际下载体积与签名清单不一致。".into());
+    }
     guard.ensure_not_cancelled()?;
     emit_update_progress(
         on_event,
