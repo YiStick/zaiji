@@ -1,4 +1,4 @@
-# 读取寄养已结算且未领取的累计奖励；内存严格 JSON 序列化（禁 NaN）后原子落盘。
+# 读取寄养已结算且未领取的累计奖励；递归消毒 UTF-8/GBK 字节串后原子落盘并在异常时清理临时文件。
 
 
 def _zaiji_probe_realm_income():
@@ -8,6 +8,48 @@ def _zaiji_probe_realm_income():
     import sys
     import time
     import traceback
+
+    try:
+        str_types = (basestring,)
+        int_types = (int, long)
+    except NameError:
+        str_types = (str,)
+        int_types = (int,)
+
+    def _dec(val):
+        if isinstance(val, bytes):
+            for enc in ('utf-8', 'gbk'):
+                try:
+                    return val.decode(enc)
+                except Exception:
+                    pass
+            return val.decode('utf-8', 'replace')
+        return val
+
+    def _clean(obj, depth=0):
+        if depth > 20 or obj is None or isinstance(obj, bool):
+            return obj if depth <= 20 else None
+        if isinstance(obj, int_types):
+            return obj
+        if isinstance(obj, float):
+            return obj if (obj == obj and obj != float('inf') and obj != float('-inf')) else None
+        if isinstance(obj, bytes):
+            return _dec(obj)
+        if isinstance(obj, str_types):
+            return obj
+        if isinstance(obj, (list, tuple)):
+            return [_clean(v, depth + 1) for v in list(obj)]
+        if isinstance(obj, dict):
+            return dict(
+                (
+                    _dec(k)
+                    if isinstance(k, bytes)
+                    else (k if isinstance(k, str_types) else str(k)),
+                    _clean(v, depth + 1),
+                )
+                for k, v in list(obj.items())
+            )
+        return _dec(repr(obj))
 
     result = {
         'pid': os.getpid(),
@@ -39,22 +81,30 @@ def _zaiji_probe_realm_income():
         result['source_code'] = sources
         result['ok'] = True
     except Exception:
-        result['error'] = traceback.format_exc()
+        result['error'] = _dec(traceback.format_exc())
 
     path = os.path.join(
         __reader_root__, 'realm-income-%d-%d.json' % (os.getpid(), int(time.time() * 1000))
     )
     temporary = path + '.tmp'
-    raw = json.dumps(result, ensure_ascii=True, allow_nan=False).encode('utf-8')
-    with open(temporary, 'wb') as output:
-        output.write(raw)
-        output.flush()
-    if hasattr(os, 'replace'):
-        os.replace(temporary, path)
-    else:
-        if os.path.exists(path):
-            os.remove(path)
-        os.rename(temporary, path)
+    raw = json.dumps(_clean(result), ensure_ascii=True, allow_nan=False).encode('utf-8')
+    try:
+        with open(temporary, 'wb') as output:
+            output.write(raw)
+            output.flush()
+        if hasattr(os, 'replace'):
+            os.replace(temporary, path)
+        else:
+            if os.path.exists(path):
+                os.remove(path)
+            os.rename(temporary, path)
+    except Exception:
+        try:
+            if os.path.exists(temporary):
+                os.remove(temporary)
+        except Exception:
+            pass
+        raise
 
 
 try:

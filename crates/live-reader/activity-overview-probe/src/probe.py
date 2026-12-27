@@ -102,22 +102,31 @@ def _zaiji_read_activity_overview():
         result['dynamic_modules'] = [name for name in mod_names if 'DynamicConfigData' in name]
         result['ok'] = True
     except Exception:
-        result['error'] = traceback.format_exc()
+        result['error'] = _safe_pub_text(traceback.format_exc())
 
     path = os.path.join(
         __reader_root__, 'activity-overview-%d-%d.json' % (os.getpid(), int(time.time() * 1000))
     )
     temporary = path + '.tmp'
-    raw = json.dumps(result, ensure_ascii=True, allow_nan=False).encode('utf-8')
-    with open(temporary, 'wb') as output:
-        output.write(raw)
-        output.flush()
-    if hasattr(os, 'replace'):
-        os.replace(temporary, path)
-    else:
-        if os.path.exists(path):
-            os.remove(path)
-        os.rename(temporary, path)
+    clean_res = _zaiji_activity_sanitize_json(result)
+    raw = json.dumps(clean_res, ensure_ascii=True, allow_nan=False).encode('utf-8')
+    try:
+        with open(temporary, 'wb') as output:
+            output.write(raw)
+            output.flush()
+        if hasattr(os, 'replace'):
+            os.replace(temporary, path)
+        else:
+            if os.path.exists(path):
+                os.remove(path)
+            os.rename(temporary, path)
+    except Exception:
+        try:
+            if os.path.exists(temporary):
+                os.remove(temporary)
+        except Exception:
+            pass
+        raise
 
 
 try:
@@ -126,3 +135,4 @@ finally:
     del _zaiji_read_activity_overview
     globals().pop('_zaiji_activity_public_value', None)
     globals().pop('_zaiji_activity_public_rows', None)
+    globals().pop('_zaiji_activity_sanitize_json', None)

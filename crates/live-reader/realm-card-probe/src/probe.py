@@ -51,7 +51,7 @@ def _sanitize_rc(val, depth=0):
 
 
 def _atomic_write_utf8(path, text):
-    data = text.encode('utf-8') if not isinstance(text, bytes) else text
+    data = _to_unicode(text).encode('utf-8')
     tmp_path = '%s.%d.tmp' % (path, os.getpid())
     try:
         with open(tmp_path, 'wb') as output:
@@ -98,7 +98,7 @@ try:
     )
     _atomic_write_utf8(
         os.path.join(root, 'catalog-v3.json'),
-        json.dumps(catalog_payload, ensure_ascii=False, allow_nan=False),
+        json.dumps(catalog_payload, ensure_ascii=True, allow_nan=False),
     )
     out = []
     for entry in list(request):
@@ -138,7 +138,7 @@ try:
     )
     _atomic_write_utf8(
         os.path.join(root, 'result-v4.json'),
-        json.dumps(result, ensure_ascii=False, allow_nan=False),
+        json.dumps(result, ensure_ascii=True, allow_nan=False),
     )
 except Exception:
     _atomic_write_utf8(os.path.join(root, 'error.txt'), traceback.format_exc())

@@ -143,24 +143,11 @@ def _zaiji_probe_static_questions():
         result['dusk_samples'] = samples
         ev2_data = getattr(getattr(dusk, 'DATA_EVENT2', None), 'data', None)
         game_rows = []
+        game_keys = ('id', 'question', 'answer1', 'answer2', 'answer3', 'answer4', 'correct')
         if hasattr(ev2_data, 'items'):
             for _question_id, raw in list(ev2_data.items()):
-                if not isinstance(raw, dict):
-                    continue
-                game_rows.append(
-                    dict(
-                        (k, _sanitize_q(raw.get(k)))
-                        for k in (
-                            'id',
-                            'question',
-                            'answer1',
-                            'answer2',
-                            'answer3',
-                            'answer4',
-                            'correct',
-                        )
-                    )
-                )
+                if isinstance(raw, dict):
+                    game_rows.append(dict((k, _sanitize_q(raw.get(k))) for k in game_keys))
         result['game_questions'] = sorted(game_rows, key=lambda row: row.get('id') or 0)
     except Exception:
         result = {'error': traceback.format_exc()}
@@ -170,21 +157,31 @@ def _zaiji_probe_static_questions():
     )
     tmp_path = '%s.%d.tmp' % (out_path, os.getpid())
     try:
-        clean = _sanitize_q(result)
-        raw_bytes = json.dumps(clean, ensure_ascii=False, allow_nan=False).encode('utf-8')
-    except Exception as enc_err:
-        raw_bytes = json.dumps({'error': repr(enc_err)}, ensure_ascii=True, allow_nan=False).encode(
+        raw_bytes = json.dumps(_sanitize_q(result), ensure_ascii=True, allow_nan=False).encode(
             'utf-8'
         )
-    with open(tmp_path, 'wb') as output:
-        output.write(raw_bytes)
-        output.flush()
-    if hasattr(os, 'replace'):
-        os.replace(tmp_path, out_path)
-    else:
-        if os.path.exists(out_path):
-            os.remove(out_path)
-        os.rename(tmp_path, out_path)
+    except Exception as enc_err:
+        err_str = _to_unicode(repr(enc_err))
+        raw_bytes = json.dumps({'error': err_str}, ensure_ascii=True, allow_nan=False).encode(
+            'utf-8'
+        )
+    try:
+        with open(tmp_path, 'wb') as output:
+            output.write(raw_bytes)
+            output.flush()
+        if hasattr(os, 'replace'):
+            os.replace(tmp_path, out_path)
+        else:
+            if os.path.exists(out_path):
+                os.remove(out_path)
+            os.rename(tmp_path, out_path)
+    except Exception:
+        try:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+        except Exception:
+            pass
+        raise
 
 
 try:

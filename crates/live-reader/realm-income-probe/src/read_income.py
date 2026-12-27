@@ -32,7 +32,17 @@ def _zaiji_read_foster_reward(player, snapshot):
     # currency_data 只用游戏公共配置解释本次实际读到的资源编号。
     currency_data = getattr(sys.modules.get('com.data.cdata.currency'), 'data', {})
     for row in result['totals']:
-        # info 是当前资源的公共说明，名称缺失时保留真实编号和数量。
+        # info 是当前资源的公共说明，名称缺失时保留真实编号和数量；字节串按 UTF-8/GBK 解码。
         info = currency_data.get(row['id'])
-        row['name'] = info.get('name') if info else None
+        raw_name = info.get('name') if info else None
+        if isinstance(raw_name, bytes):
+            for enc in ('utf-8', 'gbk'):
+                try:
+                    raw_name = raw_name.decode(enc)
+                    break
+                except Exception:
+                    pass
+            else:
+                raw_name = raw_name.decode('utf-8', 'replace')
+        row['name'] = raw_name
     return result

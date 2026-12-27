@@ -59,3 +59,25 @@ def _zaiji_activity_public_rows(data):
             _safe_pub_text(key): _zaiji_activity_public_value(value) for key, value in pairs[:5000]
         },
     }
+
+
+def _zaiji_activity_sanitize_json(obj, depth=0):
+    """递归消毒探针输出结构，确保 CP936 异常栈与混合编码字节串均可安全序列化。"""
+    if depth > 16 or obj is None or isinstance(obj, bool):
+        return obj if depth <= 16 else None
+    if isinstance(obj, _pub_int_types):
+        return obj
+    if isinstance(obj, float):
+        return obj if (obj == obj and obj != float('inf') and obj != float('-inf')) else None
+    if isinstance(obj, bytes):
+        return _safe_pub_text(obj)
+    if isinstance(obj, _pub_str_types):
+        return obj
+    if isinstance(obj, (list, tuple)):
+        return [_zaiji_activity_sanitize_json(v, depth + 1) for v in list(obj)]
+    if isinstance(obj, dict):
+        return dict(
+            (_safe_pub_text(k), _zaiji_activity_sanitize_json(v, depth + 1))
+            for k, v in list(obj.items())
+        )
+    return _safe_pub_text(repr(obj))
