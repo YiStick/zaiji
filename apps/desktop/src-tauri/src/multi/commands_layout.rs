@@ -1,8 +1,9 @@
 //! 显示器工作区枚举、手动排版、单窗缩放与拖拽吸附 Tauri IPC 薄包装命令。
 
 use super::host::services_from;
+use crate::window_acl::require_main_window;
 use std::collections::HashMap;
-use tauri::AppHandle;
+use tauri::{AppHandle, WebviewWindow};
 use zaiji_multi_launch::{
     layout::{
         multi_drag_layout::MoveOutcome,
@@ -30,6 +31,7 @@ pub(crate) fn list_layout_monitors() -> Result<Vec<LayoutMonitor>, String> {
 #[tauri::command]
 #[allow(clippy::too_many_arguments)]
 pub(crate) async fn arrange_instances(
+    window: WebviewWindow,
     windows: Vec<WindowSize>,
     active_ids: Vec<String>,
     mode: String,
@@ -44,6 +46,7 @@ pub(crate) async fn arrange_instances(
     frame_hints: Option<HashMap<String, WindowFrameHint>>,
     app: AppHandle,
 ) -> Result<usize, String> {
+    require_main_window(&window)?;
     let grid_options = GridOptions::parse(
         grid_style.as_deref(),
         align_x.as_deref(),
@@ -72,6 +75,7 @@ pub(crate) async fn arrange_instances(
 /// 按物理像素精确调整单个托管窗口的客户区尺寸。
 #[tauri::command]
 pub(crate) async fn resize_instance(
+    window: WebviewWindow,
     id: String,
     width: i32,
     height: i32,
@@ -79,6 +83,7 @@ pub(crate) async fn resize_instance(
     tuning: Option<ResizeTuning>,
     app: AppHandle,
 ) -> Result<Option<ResizeOutcome>, String> {
+    require_main_window(&window)?;
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         multi_layout::resize_instance(
@@ -97,6 +102,7 @@ pub(crate) async fn resize_instance(
 /// 手动拖拽移动单个托管窗口并执行同排吸附校正。
 #[tauri::command]
 pub(crate) async fn move_instance(
+    window: WebviewWindow,
     id: String,
     monitor_id: String,
     x: i32,
@@ -104,6 +110,7 @@ pub(crate) async fn move_instance(
     snap_ids: Option<Vec<String>>,
     app: AppHandle,
 ) -> Result<MoveOutcome, String> {
+    require_main_window(&window)?;
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         multi_layout::move_instance(id, monitor_id, x, y, snap_ids, &services.launch)

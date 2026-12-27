@@ -1,7 +1,7 @@
 // 账号快照 JSON 导出的防覆盖原子写盘、已导出目录登记与资源管理器定位安全校验。
 use super::codec::{sanitize_json_file_name, validate_json_content};
 use crate::{
-    lineup_export_fs::{display_path, validate_export_dir},
+    lineup_export_fs::{display_path, read_custom_export_dir, validate_export_dir},
     pet_model_path_check::path_key,
     protocol_utils::{is_forbidden_ancestor_reparse, is_forbidden_file_reparse},
 };
@@ -15,6 +15,49 @@ use std::{
     },
     time::{SystemTime, UNIX_EPOCH},
 };
+use tauri::{AppHandle, Manager};
+
+const EXPORT_DIR_CONFIG_REL: &str = "settings/snapshot-export-dir.json";
+const DEFAULT_EXPORT_SUBDIR: &str = "崽记快照导出";
+
+/// 解析默认快照导出目录：优先下载目录，其次文档/桌面目录，最后回退应用本地数据目录。
+pub(super) fn default_export_dir<R: tauri::Runtime>(app: &AppHandle<R>) -> Result<PathBuf, String> {
+    let p = app.path();
+    if let Ok(dir) = p
+        .download_dir()
+        .or_else(|_| p.document_dir())
+        .or_else(|_| p.desktop_dir())
+    {
+        return Ok(dir.join(DEFAULT_EXPORT_SUBDIR));
+    }
+    p.app_local_data_dir()
+        .map(|root| root.join("snapshot-exports"))
+        .map_err(|error| format!("无法定位默认快照导出目录：{error}"))
+}
+
+/// 获取快照导出目录配置文件路径 `app_data_dir()/settings/snapshot-export-dir.json`。
+pub(super) fn export_dir_config_path<R: tauri::Runtime>(
+    app: &AppHandle<R>,
+) -> Result<PathBuf, String> {
+    app.path()
+        .app_data_dir()
+        .map(|root| root.join(EXPORT_DIR_CONFIG_REL))
+        .map_err(|error| format!("无法定位快照导出目录配置文件：{error}"))
+}
+
+/// 解析当前生效的快照导出目录、默认目录与自定义标记（配置缺失或无效时回退默认目录）。
+pub(super) fn resolve_current_export_dir<R: tauri::Runtime>(
+    app: &AppHandle<R>,
+) -> Result<(PathBuf, PathBuf, bool), String> {
+    let default_dir = default_export_dir(app)?;
+    let config_path = export_dir_config_path(app)?;
+    match read_custom_export_dir(&config_path).unwrap_or(None) {
+        Some(custom) if path_key(&custom) != path_key(&default_dir) => {
+            Ok((custom, default_dir, true))
+        }
+        _ => Ok((default_dir.clone(), default_dir, false)),
+    }
+}
 
 // 同毫秒并发写入时的临时文件自增序号，避免临时文件名冲突。
 static TMP_SEQ: AtomicU64 = AtomicU64::new(0);

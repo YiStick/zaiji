@@ -1,7 +1,8 @@
 //! 进程、窗口几何、标题、账号档案列表与启动负载查询 Tauri IPC 薄包装命令。
 
 use super::host::services_from;
-use tauri::AppHandle;
+use crate::window_acl::require_main_window;
+use tauri::{AppHandle, WebviewWindow};
 use zaiji_multi_launch::{
     account::{multi_account_commands, multi_account_store::AccountView},
     launch::multi_launch::{self, InstanceStatus},
@@ -26,10 +27,12 @@ pub(crate) async fn instance_status(id: String, app: AppHandle) -> Result<Instan
 /// 为已核实托管的游戏主窗口设置标题。
 #[tauri::command]
 pub(crate) async fn set_instance_title(
+    window: WebviewWindow,
     id: String,
     title: String,
     app: AppHandle,
 ) -> Result<bool, String> {
+    require_main_window(&window)?;
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         multi_window::set_instance_title(id, title, &services.launch)

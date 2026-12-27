@@ -1,7 +1,8 @@
 //! 分进程音量管理与游戏内公共默认设置 Tauri IPC 薄包装命令。
 
 use super::host::{MultiHost, services_from};
-use tauri::{AppHandle, State};
+use crate::window_acl::require_main_window;
+use tauri::{AppHandle, State, WebviewWindow};
 use zaiji_multi_launch::{
     AudioStatus,
     audio::multi_audio,
@@ -13,7 +14,13 @@ use zaiji_multi_launch::{
 
 /// 保存前台音量策略与启用开关，禁用时由后台线程恢复已改会话音量。
 #[tauri::command]
-pub(crate) fn configure_audio(enabled: bool, volume: u8, app: AppHandle) -> Result<(), String> {
+pub(crate) fn configure_audio(
+    window: WebviewWindow,
+    enabled: bool,
+    volume: u8,
+    app: AppHandle,
+) -> Result<(), String> {
+    require_main_window(&window)?;
     let services = services_from(&app)?;
     multi_audio::configure_audio(enabled, volume, &services)
 }
@@ -38,10 +45,12 @@ pub(crate) async fn get_game_settings(app: AppHandle) -> Result<GameSettings, St
 /// 保存新的游戏公共默认设置并同步至未运行实例。
 #[tauri::command]
 pub(crate) async fn configure_game_settings(
+    window: WebviewWindow,
     app: AppHandle,
     settings: GameSettings,
     root: Option<String>,
 ) -> Result<GameSettingsSyncResult, String> {
+    require_main_window(&window)?;
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         multi_game_settings_command::configure_game_settings(&services, settings, root)
