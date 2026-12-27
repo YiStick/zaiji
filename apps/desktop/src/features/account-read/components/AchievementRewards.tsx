@@ -23,9 +23,10 @@ interface AchievementRewardsProps {
  * @returns 奖励列表；缺失图标不猜测替代素材。
  */
 export function AchievementRewards({ rewards }: AchievementRewardsProps) {
+  const safeRewards = Array.isArray(rewards) ? rewards : [];
   return (
     <div className="honor-reward-list" aria-label="成就奖励">
-      {rewards.map((reward, index) => (
+      {safeRewards.map((reward, index) => (
         <div
           className="honor-reward"
           key={`${reward.id}-${index}`}
@@ -38,11 +39,13 @@ export function AchievementRewards({ rewards }: AchievementRewardsProps) {
           ) : (
             <span className="honor-reward-missing">暂无图标</span>
           )}
-          <span className="honor-reward-count">× {reward.amount.toLocaleString()}</span>
+          <span className="honor-reward-count">
+            × {Number.isFinite(reward.amount) ? reward.amount.toLocaleString() : '未知'}
+          </span>
           <span className="honor-reward-name">{reward.name || `物品 ${reward.id}`}</span>
         </div>
       ))}
-      {!rewards.length && <span>无奖励记录</span>}
+      {!safeRewards.length && <span>无奖励记录</span>}
     </div>
   );
 }

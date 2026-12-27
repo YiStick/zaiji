@@ -9,14 +9,16 @@ import { TimedResourceInventory } from './TimedResourceInventory';
 interface ResourceInventoryProps {
   /** 游戏实际返回的资源列表；空数组表示已读取为空，空值表示未读取。 */
   items: AssetItem[] | null | undefined;
+  /** 资源域是否发生读取失败（区分读取失败与未读取）。 */
+  readFailed?: boolean;
 }
 
 /**
- * 展示已读取资源；找不到配置的资源保留未读取状态，不推断数量。
- * @param props 当前账号资源列表。
+ * 展示已读取资源；找不到配置的资源保留未读取或读取失败状态，不推断数量。
+ * @param props 当前账号资源列表与失败标记。
  * @returns 按用途分组的资源卡片。
  */
-export function ResourceInventory({ items }: ResourceInventoryProps) {
+export function ResourceInventory({ items, readFailed = false }: ResourceInventoryProps) {
   /** 按游戏名称精确匹配，避免相似名称对应错误编号。 */
   const byName = new Map<string, AssetItem[]>();
   for (const item of nameResources(items) ?? []) {
@@ -45,7 +47,7 @@ export function ResourceInventory({ items }: ResourceInventoryProps) {
                   <ResourceCard key={String(item.id)} name={name} item={item} />
                 ))
               ) : (
-                <ResourceCard key={name} name={name} unavailable={!items} />
+                <ResourceCard key={name} name={name} unavailable={!items} readFailed={readFailed} />
               );
             })}
           </div>

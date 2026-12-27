@@ -30,14 +30,17 @@ export interface DynamicLbsItem {
   readonly noticeUrl: string;
 }
 
-type CoordsCache = Record<string, { lat: number; lng: number }>;
+type CoordsCache = Map<string, { lat: number; lng: number }>;
+
+const FORBIDDEN_CACHE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 function readCoordsCache(): CoordsCache {
+  const valid: CoordsCache = new Map();
   try {
     const raw: unknown = JSON.parse(localStorage.getItem(LBS_COORDS_CACHE_KEY) ?? 'null');
-    if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return {};
-    const valid: CoordsCache = {};
+    if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return valid;
     for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+      if (FORBIDDEN_CACHE_KEYS.has(key)) continue;
       if (
         typeof value === 'object' &&
         value !== null &&
@@ -47,25 +50,31 @@ function readCoordsCache(): CoordsCache {
         typeof value.lng === 'number' &&
         validCoordinate(value.lat, value.lng)
       ) {
-        valid[key] = { lat: value.lat, lng: value.lng };
+        valid.set(key, { lat: value.lat, lng: value.lng });
       }
     }
     return valid;
   } catch {
-    return {};
+    return valid;
   }
 }
 
 function writeCoordCache(name: string, coords: { lat: number; lng: number }): void {
+  if (FORBIDDEN_CACHE_KEYS.has(name)) return;
   try {
     const next = readCoordsCache();
-    delete next[name];
-    next[name] = coords;
-    const keys = Object.keys(next);
-    if (keys.length > MAX_CACHED_COORDS) {
-      for (const stale of keys.slice(0, keys.length - MAX_CACHED_COORDS)) delete next[stale];
+    next.delete(name);
+    next.set(name, coords);
+    if (next.size > MAX_CACHED_COORDS) {
+      const staleCount = next.size - MAX_CACHED_COORDS;
+      let removed = 0;
+      for (const staleKey of next.keys()) {
+        next.delete(staleKey);
+        removed += 1;
+        if (removed >= staleCount) break;
+      }
     }
-    localStorage.setItem(LBS_COORDS_CACHE_KEY, JSON.stringify(next));
+    localStorage.setItem(LBS_COORDS_CACHE_KEY, JSON.stringify(Object.fromEntries(next)));
   } catch {
     // 浏览器存储不可用时跳过持久化，不影响当前定位。
   }
@@ -107,7 +116,7 @@ export function buildDynamicLbsItems(
       if (byKey.has(id)) continue;
       const spots: DynamicLbsSpot[] = event.locations.map((name) => ({
         name,
-        coords: lookupLbsLandmark(name) ?? cache[name] ?? null,
+        coords: lookupLbsLandmark(name) ?? cache.get(name) ?? null,
       }));
       byKey.set(id, {
         id,
@@ -145,7 +154,7 @@ export async function resolveLbsSpot(name: string): Promise<Place | null> {
   if (!trimmed) return null;
   const landmark = lookupLbsLandmark(trimmed);
   if (landmark) return { name: trimmed, lat: landmark.lat, lng: landmark.lng };
-  const cached = readCoordsCache()[trimmed];
+  const cached = readCoordsCache().get(trimmed);
   if (cached) return { name: trimmed, lat: cached.lat, lng: cached.lng };
   try {
     const found = await searchPlace(trimmed);

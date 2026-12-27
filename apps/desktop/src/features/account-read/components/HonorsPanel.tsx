@@ -140,7 +140,11 @@ export function HonorsPanel({ data, pageSize = 12, onPageSizeChange }: HonorsPan
         !achievements ? (
           <EmptyState
             icon="folder"
-            title="成就尚未读取，请重新读取账号。"
+            title={
+              data.errors?.honors
+                ? '成就数据读取失败，请重新读取账号。'
+                : '成就尚未读取，请重新读取账号。'
+            }
             description="重新读取当前角色快照后即可展示非酋召唤与秘闻制霸进度。"
           />
         ) : (
@@ -152,7 +156,7 @@ export function HonorsPanel({ data, pageSize = 12, onPageSizeChange }: HonorsPan
         )
       ) : (
         <>
-          {data.badges == null && (
+          {data.badges == null && !data.errors?.honors && (
             <NoticeBanner tone="info">徽章状态尚未读取，请重新读取账号。</NoticeBanner>
           )}
           <div className="honor-badge-grid">

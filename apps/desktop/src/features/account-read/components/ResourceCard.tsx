@@ -10,20 +10,34 @@ interface ResourceCardProps {
   readonly name: string;
   readonly item?: AssetItem;
   readonly unavailable?: boolean;
+  readonly readFailed?: boolean;
 }
 
 /**
- * 渲染资源卡片，未读取与未匹配分别诚实标出，绝不推断数量或编号。
- * @param props 资源名称、可选的已读取条目及列表是否尚未读取。
+ * 渲染资源卡片，未读取、读取失败与未匹配分别诚实标出，绝不推断数量或编号。
+ * @param props 资源名称、可选的已读取条目及列表未读取/读取失败标记。
  * @returns 资源卡片。
  */
-export function ResourceCard({ name, item, unavailable = false }: ResourceCardProps) {
+export function ResourceCard({
+  name,
+  item,
+  unavailable = false,
+  readFailed = false,
+}: ResourceCardProps) {
   const icon = resourceIcon(name);
   const limited = Boolean(item && isTimeLimited(item));
   const deadline = item && limited ? timedDeadline(item.description) : null;
+  const hasFiniteAmount = Boolean(item && Number.isFinite(item.amount));
 
   if (item && !limited) {
-    return <ResourceCounter label={name} iconSrc={icon} state="ready" value={item.amount} />;
+    return hasFiniteAmount ? (
+      <ResourceCounter label={name} iconSrc={icon} state="ready" value={item.amount} />
+    ) : (
+      <ResourceCounter label={name} iconSrc={icon} state="unknown" />
+    );
+  }
+  if (!item && readFailed) {
+    return <ResourceCounter label={name} iconSrc={icon} state="failed" />;
   }
   if (!item && unavailable) {
     return <ResourceCounter label={name} iconSrc={icon} state="unread" />;
@@ -39,7 +53,7 @@ export function ResourceCard({ name, item, unavailable = false }: ResourceCardPr
             className="z-num"
             style={{ fontSize: 'var(--z-type-section)', color: 'var(--z-text-1)' }}
           >
-            {item.amount.toLocaleString()}
+            {hasFiniteAmount ? item.amount.toLocaleString() : '未知'}
           </strong>
         ) : (
           <strong className="resource-missing" style={{ color: 'var(--z-text-3)', fontSize: 13 }}>

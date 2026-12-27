@@ -10,6 +10,9 @@ export interface WorkloadState {
   readonly pauseAmbientEffects: boolean;
 }
 
+/** 御魂重计算后台任务源标识，按任务维度独立登记以避免并发或切页卸载时互相覆盖。 */
+export type SoulCalcTaskId = 'calc-single' | 'calc-team' | 'soul-analysis';
+
 const DEFAULT_WORKLOAD: WorkloadState = {
   multiLaunching: false,
   calculatingSouls: false,
@@ -19,21 +22,52 @@ const DEFAULT_WORKLOAD: WorkloadState = {
 
 let workloadState: WorkloadState = DEFAULT_WORKLOAD;
 const workloadListeners = new Set<() => void>();
+const activeSoulTasks = new Set<SoulCalcTaskId>();
+
+function commitWorkloadState(nextMulti: boolean, nextCalc: boolean, nextHidden: boolean): void {
+  const nextPause = nextMulti || nextCalc || nextHidden;
+  if (
+    workloadState.multiLaunching === nextMulti &&
+    workloadState.calculatingSouls === nextCalc &&
+    workloadState.windowHidden === nextHidden &&
+    workloadState.pauseAmbientEffects === nextPause
+  ) {
+    return;
+  }
+  workloadState = {
+    multiLaunching: nextMulti,
+    calculatingSouls: nextCalc,
+    windowHidden: nextHidden,
+    pauseAmbientEffects: nextPause,
+  };
+  for (const fn of workloadListeners) fn();
+}
+
+/** 按独立任务源登记或释放御魂重计算占用，仅当全部任务均结束时才解除 `calculatingSouls`。 */
+export function setSoulCalcTaskBusy(taskId: SoulCalcTaskId, busy: boolean): void {
+  if (busy) activeSoulTasks.add(taskId);
+  else activeSoulTasks.delete(taskId);
+  commitWorkloadState(
+    workloadState.multiLaunching,
+    activeSoulTasks.size > 0,
+    workloadState.windowHidden,
+  );
+}
 
 /** 更新重负载标记并自动重算 `pauseAmbientEffects` 派生布尔值。 */
 export function updateWorkloadState(
   patch: Partial<Pick<WorkloadState, 'multiLaunching' | 'calculatingSouls' | 'windowHidden'>>,
 ): void {
+  if (patch.calculatingSouls === false) {
+    activeSoulTasks.clear();
+  }
   const nextMulti = patch.multiLaunching ?? workloadState.multiLaunching;
-  const nextCalc = patch.calculatingSouls ?? workloadState.calculatingSouls;
+  const nextCalc =
+    patch.calculatingSouls !== undefined
+      ? patch.calculatingSouls || activeSoulTasks.size > 0
+      : workloadState.calculatingSouls || activeSoulTasks.size > 0;
   const nextHidden = patch.windowHidden ?? workloadState.windowHidden;
-  workloadState = {
-    multiLaunching: nextMulti,
-    calculatingSouls: nextCalc,
-    windowHidden: nextHidden,
-    pauseAmbientEffects: nextMulti || nextCalc || nextHidden,
-  };
-  for (const fn of workloadListeners) fn();
+  commitWorkloadState(nextMulti, nextCalc, nextHidden);
 }
 
 /** 获取当前重负载状态只读快照。 */

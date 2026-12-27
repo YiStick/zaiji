@@ -1,13 +1,13 @@
 /** @file 「御魂分析」主页面（2.0 dashboard 骨架）：0ms 读缓存、手动触发 Worker 计算与进度弹框。 */
 import { useCallback, useEffect, useMemo } from 'react';
-import { EmptyState, NoticeBanner } from '@zaiji/ui';
+import { NoticeBanner } from '@zaiji/ui';
 import { PageFrame } from '../../shared/components/PageFrame';
 import { useNumberFormat } from '../../shared/hooks/useNumberFormat';
 import { pageDefinitions } from '../../shared/page-definitions';
-import { updateWorkloadState } from '../../shared/stores/workload-store';
+import { setSoulCalcTaskBusy } from '../../shared/stores/workload-store';
 import type { AccountReadState } from '../account-read/overview';
 import { AnalysisHeaderBar } from './components/AnalysisHeaderBar';
-import { AnalysisStartPrompt } from './components/AnalysisStartPrompt';
+import { AnalysisStartPrompt, AnalysisUnavailableState } from './components/AnalysisStartPrompt';
 import type { SoulLibraryJumpTarget } from './components/LoadoutDetailDrawer';
 import type { PveInspectPayload } from './components/pve-display-format';
 import type { RadarInspectPayload } from './components/RadarSection';
@@ -38,7 +38,10 @@ export interface SoulAnalysisPageProps {
 /** 渲染「御魂分析」主页面，按需从缓存恢复或手动触发后台全量分析。 */
 export function SoulAnalysisPage({ account, goToReading, onOpenSection }: SoulAnalysisPageProps) {
   const snapshot = account.data;
-  const hasSouls = Boolean(snapshot && Array.isArray(snapshot.souls) && snapshot.souls.length > 0);
+  const soulsReadError = snapshot?.errors?.souls;
+  const hasSouls = Boolean(
+    snapshot && !soulsReadError && Array.isArray(snapshot.souls) && snapshot.souls.length > 0,
+  );
   const { digits } = useNumberFormat();
   const state = useSoulAnalysis(snapshot);
   const { report, activeTab, busy, fromCache, error, progress } = state;
@@ -46,9 +49,10 @@ export function SoulAnalysisPage({ account, goToReading, onOpenSection }: SoulAn
   const offenseMode = state.speedModes.offenseMode;
 
   useEffect(() => {
-    updateWorkloadState({ calculatingSouls: busy });
-    return () => updateWorkloadState({ calculatingSouls: false });
+    setSoulCalcTaskBusy('soul-analysis', busy);
   }, [busy]);
+
+  useEffect(() => () => setSoulCalcTaskBusy('soul-analysis', false), []);
 
   /** 带套装与号位筛选跳至游戏资产御魂库并关闭当前弹框。 */
   const handleJumpToSouls = useCallback(
@@ -103,13 +107,7 @@ export function SoulAnalysisPage({ account, goToReading, onOpenSection }: SoulAn
       className="soul-analysis-page"
     >
       {!hasSouls || !snapshot ? (
-        <EmptyState
-          icon="folder"
-          title="还没有可分析的御魂数据"
-          description="请先前往数据档案读取角色快照，再查看一速御魂、PVE 达标矩阵与御魂雷达。"
-          actionLabel="前往数据档案读取"
-          onAction={goToReading}
-        />
+        <AnalysisUnavailableState snapshot={snapshot} goToReading={goToReading} />
       ) : (
         <div className="sa-root">
           {account.historyView && (

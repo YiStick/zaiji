@@ -39,6 +39,7 @@ export interface TeamDraftMember {
   note?: string;
   customBase?: boolean;
   resolvedFormKey?: string;
+  panelLoadError?: string;
 }
 
 /** 按式神名查找官网默认六星面板，找不到时使用兜底面板。@param heroName 式神名。 */
@@ -149,15 +150,7 @@ export function draftToTeamSearchMember(
 export function buildSpeedOrderRelations(members: readonly TeamDraftMember[]): TeamRelation[] {
   const relations: TeamRelation[] = [];
   for (let index = 0; index < members.length - 1; index++) {
-    relations.push({
-      left: members[index].id,
-      leftStat: 'speed',
-      right: members[index + 1].id,
-      rightStat: 'speed',
-      operator: 'gt',
-      scale: 1,
-      offset: 0,
-    });
+    relations.push(createDefaultTeamRelation(members[index].id, members[index + 1].id));
   }
   return relations;
 }
@@ -180,31 +173,31 @@ export function patchTeamDraftMember(
   item: TeamDraftMember,
   patch: Partial<TeamDraftMember>,
 ): TeamDraftMember {
-  if (patch.base) return stampResolvedMemberForm({ ...item, ...patch, customBase: true });
-  if (patch.heroName && patch.heroName !== item.heroName) {
-    const info = resolveDefaultHeroData(patch.heroName);
+  if (patch.base) {
     return stampResolvedMemberForm({
       ...item,
       ...patch,
-      heroId: patch.heroId ?? info.heroId,
-      awake: patch.awake ?? info.awake,
-      base: info.base,
-      customBase: false,
-      resolvedFormKey: undefined,
+      customBase: true,
+      panelLoadError: undefined,
     });
   }
+  const heroChanged = Boolean(patch.heroName && patch.heroName !== item.heroName);
   const formChanged =
     (patch.star !== undefined && patch.star !== item.star) ||
     (patch.level !== undefined && patch.level !== item.level) ||
     (patch.awake !== undefined && patch.awake !== item.awake);
-  if (formChanged) {
-    const info = resolveDefaultHeroData(item.heroName);
+  if (heroChanged || formChanged) {
+    const info = resolveDefaultHeroData(heroChanged ? patch.heroName! : item.heroName);
     return stampResolvedMemberForm({
       ...item,
       ...patch,
+      ...(heroChanged
+        ? { heroId: patch.heroId ?? info.heroId, awake: patch.awake ?? info.awake }
+        : {}),
       base: info.base,
       customBase: false,
       resolvedFormKey: undefined,
+      panelLoadError: undefined,
     });
   }
   return { ...item, ...patch };

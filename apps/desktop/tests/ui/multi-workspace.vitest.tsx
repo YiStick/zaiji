@@ -89,22 +89,24 @@ it('状态查询失败的窗口不会出现在未运行筛选中', async () => {
 });
 
 it('新增窗口会清除筛选并显示末页，关闭设置弹框时仍配置音量', async () => {
-  render(<MultiLaunchPage />);
-  fireEvent.change(screen.getByLabelText('查找窗口'), { target: { value: '不存在' } });
-  fireEvent.click(screen.getByRole('button', { name: '新增窗口' }));
-  expect((screen.getByLabelText('查找窗口') as HTMLInputElement).value).toBe('');
-  expect(screen.getByRole('heading', { name: '阴阳师 21' })).toBeTruthy();
-  expect(loadWindowConfig().profiles).toHaveLength(21);
-  /** setup 的四个入口都在列表前并排，弹框按需打开。 */
-  const setup = within(screen.getByRole('group', { name: '多开设置' }));
-  expect(setup.getAllByRole('button').map((button) => button.getAttribute('aria-label'))).toEqual([
-    '游戏目录',
-    '声音与画面设置',
-    '账号档案（可选）',
-    '多开方案',
-  ]);
-  expect(screen.queryByRole('dialog', { name: '声音与画面设置' })).toBeNull();
-  await waitFor(() =>
-    expect(bridge.invoke).toHaveBeenCalledWith('configure_audio', { enabled: true, volume: 5 }),
-  );
+  vi.stubGlobal('__TAURI_INTERNALS__', {});
+  try {
+    render(<MultiLaunchPage />);
+    fireEvent.change(screen.getByLabelText('查找窗口'), { target: { value: '不存在' } });
+    fireEvent.click(screen.getByRole('button', { name: '新增窗口' }));
+    expect((screen.getByLabelText('查找窗口') as HTMLInputElement).value).toBe('');
+    expect(screen.getByRole('heading', { name: '阴阳师 21' })).toBeTruthy();
+    expect(loadWindowConfig().profiles).toHaveLength(21);
+    /** setup 的四个入口都在列表前并排，弹框按需打开。 */
+    const setup = within(screen.getByRole('group', { name: '多开设置' }));
+    expect(setup.getAllByRole('button').map((button) => button.getAttribute('aria-label'))).toEqual(
+      ['游戏目录', '声音与画面设置', '账号档案（可选）', '多开方案'],
+    );
+    expect(screen.queryByRole('dialog', { name: '声音与画面设置' })).toBeNull();
+    await waitFor(() =>
+      expect(bridge.invoke).toHaveBeenCalledWith('configure_audio', { enabled: true, volume: 5 }),
+    );
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

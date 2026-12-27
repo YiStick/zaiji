@@ -52,7 +52,7 @@ it('确认一次后刷新不再重复提醒，成功后仍显示独立的成功�
     />,
   );
   expect(screen.getByRole('dialog', { name: '账号绑定成功' })).toBeTruthy();
-  expect(screen.getByText(/专用绑定游戏窗口已自动关闭/)).toBeTruthy();
+  expect(screen.getByText(/游戏窗口已无损保留并继续运行/)).toBeTruthy();
 });
 
 it('核对完成但尚未关闭进程时不声称全部成功', () => {

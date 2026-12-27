@@ -43,7 +43,8 @@ export function FullLevelReview({
 }: FullLevelReviewProps) {
   const { report, isFresh, restoredTime, analyze, handleReportStateChange } =
     useFullLevelReviewState(snapshot, preset);
-  const missingSouls = !Array.isArray(snapshot.souls);
+  const soulsReadError = snapshot.errors?.souls;
+  const missingSouls = Boolean(soulsReadError) || !Array.isArray(snapshot.souls);
 
   const reviewBar = (
     <div className="discard-review-head">
@@ -88,7 +89,7 @@ export function FullLevelReview({
         </div>
       </div>
 
-      {missingSouls && (
+      {soulsReadError ? (
         <NoticeBanner
           tone="danger"
           action={
@@ -97,8 +98,21 @@ export function FullLevelReview({
             </Button>
           }
         >
-          御魂资料未读取。
+          读取失败：{soulsReadError}
         </NoticeBanner>
+      ) : (
+        !Array.isArray(snapshot.souls) && (
+          <NoticeBanner
+            tone="danger"
+            action={
+              <Button size="sm" variant="secondary" className="outline" onClick={goToReading}>
+                前往数据档案
+              </Button>
+            }
+          >
+            御魂资料未读取。
+          </NoticeBanner>
+        )
       )}
 
       {report && report.stale && (

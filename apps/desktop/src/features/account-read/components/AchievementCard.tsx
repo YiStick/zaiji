@@ -9,20 +9,26 @@ interface AchievementCardProps {
 }
 /** 展示成就。@param props 成就记录。@returns 成就卡片。 */
 export function AchievementCard({ item }: AchievementCardProps) {
-  /** 待领奖用醒目提示色，已完成用成功色，未完成用中性色。 */
-  const statusTone = item.finished ? (item.claimed ? 'success' : 'warning') : 'neutral';
+  /** 待领奖用醒目提示色，已完成用成功色，未完成与未知用中性色。 */
+  const finishedKnown = typeof item.finished === 'boolean';
+  const isFinished = item.finished === true;
+  const statusTone = isFinished ? (item.claimed === true ? 'success' : 'warning') : 'neutral';
+  const claimLabel =
+    item.claimed == null ? '领奖状态未知' : item.claimed ? '奖励已领取' : '奖励未领取';
   return (
     <article className="honor-achievement">
       <div className="honor-achievement-title">
         <strong>{item.name || `成就 ${item.id}`}</strong>
-        <Badge tone={statusTone}>{item.finished ? '已完成' : '未完成'}</Badge>
+        <Badge tone={statusTone}>
+          {!finishedKnown ? '未知' : isFinished ? '已完成' : '未完成'}
+        </Badge>
       </div>
       <p className="honor-achievement-desc">{item.description}</p>
       <p className="honor-achievement-meta">
-        进度：{item.finished ? '已完成' : `${item.current ?? '—'} / ${item.total ?? '—'}`} ·
-        成就点：{item.points ?? '—'} · {item.claimed ? '奖励已领取' : '奖励未领取'}
+        进度：{isFinished ? '已完成' : `${item.current ?? '—'} / ${item.total ?? '—'}`} · 成就点：
+        {item.points ?? '—'} · {claimLabel}
       </p>
-      {!item.finished && item.current != null && item.total != null && item.total > 0 && (
+      {!isFinished && item.current != null && item.total != null && item.total > 0 && (
         <div className="honor-achievement-progress">
           <ProgressBar
             ariaLabel={`${item.name ?? '成就'}进度`}

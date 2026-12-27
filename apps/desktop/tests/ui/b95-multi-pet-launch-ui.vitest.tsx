@@ -110,6 +110,7 @@ describe('b95 MultiAccountsPanel 与 AudioSettings 分支', () => {
   });
 
   it('覆盖 AudioSettings 存储写入失败、configure_audio 与 audio_status 异常提示', async () => {
+    vi.stubGlobal('__TAURI_INTERNALS__', {});
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('quota');
     });
@@ -126,5 +127,6 @@ describe('b95 MultiAccountsPanel 与 AudioSettings 分支', () => {
       expect(alerts.some((t) => t?.includes('音量状态不可用'))).toBe(true);
     });
     unmount();
+    vi.unstubAllGlobals();
   });
 });

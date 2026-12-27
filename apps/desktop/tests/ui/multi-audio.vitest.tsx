@@ -1,6 +1,6 @@
 /** @file 验证多开音量偏好保存和后端配置。 */
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AudioSettings } from '../../src/features/multi-launch/components/AudioSettings';
 
 /** 模拟桌面端音量命令和后台状态。 */
@@ -9,9 +9,13 @@ vi.mock('@tauri-apps/api/core', () => ({ invoke: bridge.invoke }));
 
 describe('多开自动音量', () => {
   beforeEach(() => {
+    vi.stubGlobal('__TAURI_INTERNALS__', {});
     localStorage.clear();
     bridge.invoke.mockReset();
     bridge.invoke.mockResolvedValue({ error: null });
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('默认开启并设置5%，手动修改为10%后保存并同步', async () => {

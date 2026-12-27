@@ -1,4 +1,4 @@
-/** @file 单独启动扫码绑定窗口，并在用户进入庭院后核对身份与提示关闭。 */
+/** @file 单独启动扫码绑定窗口，并在用户进入庭院后核对身份、保存绑定且无损保留游戏窗口。 */
 import { invoke } from '@tauri-apps/api/core';
 import { useRef, useState } from 'react';
 import { roleIdentityLabel } from '../../../shared/identity/role-identity';
@@ -61,7 +61,7 @@ export function useAccountBinding(root: string, highDpi: boolean, refresh: () =>
       });
       await refresh();
       setMessage(
-        '独立绑定窗口正在打开。扫码并进入庭院后，程序会自动识别账号、保存绑定并关闭该窗口。',
+        '独立绑定窗口正在打开。扫码并进入庭院后，程序会自动识别账号并保存绑定，游戏窗口将无损保留继续运行。',
       );
       return true;
     } catch (reason) {
