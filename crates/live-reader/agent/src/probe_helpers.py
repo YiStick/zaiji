@@ -2,7 +2,11 @@
 import json
 import os
 import sys
-import threading
+
+try:
+    import thread as _helper_thread
+except ImportError:
+    import _thread as _helper_thread
 
 try:
     string_types = (basestring,)
@@ -45,12 +49,13 @@ def _safe_key_text(val):
 
 
 def _get_cdata_module(name):
-    """只读获取已加载的 com.data.cdata 子模块，绝不触发异线程 NPK 导入器。"""
+    """只读获取已加载的 com.data.cdata 子模块，查 __dict__ 防包级惰性 __getattr__ 触发异线程导入。"""
     mod = sys.modules.get('com.data.cdata.' + name)
     if mod is not None:
         return mod
     pkg = sys.modules.get('com.data.cdata')
-    return getattr(pkg, name, None) if pkg is not None else None
+    pkg_dict = getattr(pkg, '__dict__', None) if pkg is not None else None
+    return pkg_dict.get(name) if isinstance(pkg_dict, dict) else None
 
 
 def scalar(value):
@@ -160,7 +165,7 @@ def _zaiji_atomic_write_json(path, payload):
     """先在内存完成严格标准 JSON 序列化（禁 NaN），再经唯一临时文件原子替换目标文件。"""
     clean = _zaiji_sanitize_json_tree(payload)
     raw = json.dumps(clean, ensure_ascii=True, allow_nan=False).encode('utf-8')
-    tid = threading.current_thread().ident or 0
+    tid = _helper_thread.get_ident()
     tmp_path = '%s.%d.%d.tmp' % (path, os.getpid(), tid)
     try:
         with open(tmp_path, 'wb') as f:
