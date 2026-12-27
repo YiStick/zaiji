@@ -7,15 +7,19 @@ export const STUDIO_CSRF_HEADER = "x-zaiji-studio-token" as const;
 
 /** 认领 JSON 请求体最大允许字节数（64 KiB），防止内存耗尽。 */
 const MAX_JSON_BODY_BYTES = 64 * 1024;
-const LOOPBACK_HOST = /^(?:127\.0\.0\.1|localhost)(?::\d+)?$/i;
-const LOOPBACK_ORIGIN = /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?$/i;
+const LOOPBACK_HOST = /^(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?$/i;
+const LOOPBACK_ORIGIN =
+  /^https?:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?$/i;
+const LOOPBACK_REMOTE_ADDRS = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 const JSON_CONTENT_TYPE = /^application\/json(?:\s*;|$)/i;
 
 /** 请求体超出 64 KiB 上限时抛出的专用异常。 */
 export class PayloadTooLargeError extends Error {}
 
-/** 校验请求是否来自受信任的本机回环 Host / Origin / Fetch-Site。 */
+/** 校验请求是否来自受信任的本机回环 Socket 地址及 Host / Origin / Fetch-Site（兼容 IPv4 与 IPv6 `[::1]`）。 */
 export function isTrustedLoopbackRequest(req: IncomingMessage): boolean {
+  const remoteAddr = req.socket?.remoteAddress;
+  if (!remoteAddr || !LOOPBACK_REMOTE_ADDRS.has(remoteAddr)) return false;
   const host = req.headers.host;
   if (!host || !LOOPBACK_HOST.test(host)) return false;
   const origin = req.headers.origin;

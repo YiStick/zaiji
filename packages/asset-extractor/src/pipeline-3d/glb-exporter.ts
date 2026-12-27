@@ -4,6 +4,7 @@ const GLB_MAGIC = 0x46546c67; // "glTF"
 const GLB_VERSION = 2;
 const CHUNK_JSON = 0x4e4f534a; // "JSON"
 const CHUNK_BIN = 0x004e4942; // "BIN\0"
+const MAX_GLB_UINT32_BYTES = 0xffff_ffff;
 
 /** 原始骨骼动作片段元数据。 */
 export interface RawAnimationSequence {
@@ -31,7 +32,13 @@ export interface ExportedAnimationsManifest {
 export function filterValidAnimationClips(
   clips: readonly RawAnimationSequence[],
 ): RawAnimationSequence[] {
-  return clips.filter((clip) => clip.frameCount > 2 && clip.durationSec > 0);
+  return clips.filter(
+    (clip) =>
+      Number.isInteger(clip.frameCount) &&
+      clip.frameCount > 2 &&
+      Number.isFinite(clip.durationSec) &&
+      clip.durationSec > 0,
+  );
 }
 
 /** 生成与 @zaiji/stage3d 双分支契约一致的 animations.json 结构。 */
@@ -58,6 +65,23 @@ function padBuffer4(buf: Buffer, padByte: number): Buffer {
   return Buffer.concat([buf, Buffer.alloc(4 - rem, padByte)]);
 }
 
+/** 计算并校验 GLB 容器总字节数未超出 uint32 (4 GiB) 规范上限。 */
+export function computeGlbTotalLength(
+  jsonPaddedLength: number,
+  binPaddedLength: number,
+): number {
+  const totalLength =
+    12 + 8 + jsonPaddedLength + (binPaddedLength > 0 ? 8 + binPaddedLength : 0);
+  if (
+    !Number.isSafeInteger(totalLength) ||
+    totalLength <= 0 ||
+    totalLength > MAX_GLB_UINT32_BYTES
+  ) {
+    throw new RangeError("GLB 封包总字节数超出 4 GiB (uint32) 规范上限");
+  }
+  return totalLength;
+}
+
 /**
  * 将 glTF 2.0 JSON 文档与二进制顶点/骨骼缓冲区按规范 4 字节对齐封装为单文件 .glb。
  * @param gltfJson glTF 2.0 根对象。
@@ -73,8 +97,10 @@ export function packGlbBinary(
   const binPadded = padBuffer4(binPayload, 0x00);
 
   const hasBin = binPadded.length > 0;
-  const totalLength =
-    12 + 8 + jsonPadded.length + (hasBin ? 8 + binPadded.length : 0);
+  const totalLength = computeGlbTotalLength(
+    jsonPadded.length,
+    binPadded.length,
+  );
 
   const header = Buffer.alloc(12);
   header.writeUInt32LE(GLB_MAGIC, 0);

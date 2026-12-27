@@ -6,6 +6,7 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { packGlbBinary } from "../src/pipeline-3d/glb-exporter.ts";
 import {
   STUDIO_CSRF_HEADER,
   createStudioServer,
@@ -126,7 +127,9 @@ describe("@zaiji/asset-extractor 加固分支核验", () => {
     const tmp = mkdtempSync(join(tmpdir(), "zaiji-ext-fail-"));
     const blockingFile = join(tmp, "not-a-dir");
     writeFileSync(blockingFile, "x");
-    const realBytes = new Uint8Array([1, 2, 3]);
+    const realBytes = new Uint8Array(
+      packGlbBinary({ asset: { version: "2.0" } }, Buffer.from([1, 2, 3])),
+    );
     const realSha = createHash("sha256").update(realBytes).digest("hex");
     const server = createStudioServer({
       sprites2d: [],

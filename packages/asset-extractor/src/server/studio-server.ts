@@ -23,8 +23,12 @@ import {
 export { commitClaimedAssetAtomically } from "./studio-claim-commit.ts";
 export {
   STUDIO_CSRF_HEADER,
+  isTrustedLoopbackRequest,
   readBoundedJsonBody,
 } from "./studio-http-guards.ts";
+
+/** 严禁 Studio BFF 绑定的全网卡通配监听地址集合。 */
+const UNSAFE_WILDCARD_BIND_ADDRS = new Set(["0.0.0.0", "::", "::0"]);
 
 /** 绑定每个 Studio HTTP 服务实例的同源随机令牌，供同进程宿主与测试读取。 */
 const SERVER_TOKENS = new WeakMap<Server, string>();
@@ -146,6 +150,20 @@ export function createStudioServer(options: CreateStudioServerOptions): Server {
       return;
     }
     sendJson(res, 404, { ok: false, error: "未知接口" });
+  });
+  server.on("listening", () => {
+    const addr = server.address();
+    if (
+      addr &&
+      typeof addr === "object" &&
+      UNSAFE_WILDCARD_BIND_ADDRS.has(addr.address)
+    ) {
+      server.close();
+      const err = new Error(
+        `拒绝在非回环通配地址监听 Studio 服务：${addr.address}`,
+      );
+      server.emit("error", err);
+    }
   });
   SERVER_TOKENS.set(server, studioToken);
   return server;

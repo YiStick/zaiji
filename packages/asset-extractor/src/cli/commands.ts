@@ -20,10 +20,11 @@ export interface ParsedExtractorCliArgs {
   readonly cacheDir: string;
 }
 
-/** 快照指纹允许 64 位十六进制 SHA-256 或超限降级元信息指纹。 */
-const SNAPSHOT_FINGERPRINT_RE = /^(?:[a-f0-9]{64}|meta:[a-f0-9]{8}:\d+:\d+)$/i;
+/** 快照指纹允许 64 位十六进制 SHA-256 或超限降级元信息指纹（兼容可选压缩标志后缀）。 */
+const SNAPSHOT_FINGERPRINT_RE =
+  /^(?:[a-f0-9]{64}|meta:[a-f0-9]{8}:\d+:\d+(?::\d+)?)$/i;
 
-/** 解析命令行传入的动作模式与本机静态包路径（禁止硬编码游戏安装路径）。 */
+/** 解析命令行传入的动作模式与本机静态包路径（禁止硬编码游戏安装路径，拦截空值与吞噬相邻标志）。 */
 export function parseExtractorCliArgs(
   argv: readonly string[],
 ): ParsedExtractorCliArgs {
@@ -41,11 +42,13 @@ export function parseExtractorCliArgs(
       arg === "help"
     ) {
       mode = arg;
-    } else if (arg === "--game-dir" && argv[i + 1]) {
-      gameDir = argv[i + 1];
-      i += 1;
-    } else if (arg === "--cache-dir" && argv[i + 1]) {
-      cacheDir = argv[i + 1]!;
+    } else if (arg === "--game-dir" || arg === "--cache-dir") {
+      const nextVal = argv[i + 1];
+      if (!nextVal || !nextVal.trim() || nextVal.startsWith("-")) {
+        throw new Error(`命令行标志 ${arg} 缺少有效路径值`);
+      }
+      if (arg === "--game-dir") gameDir = nextVal;
+      else cacheDir = nextVal;
       i += 1;
     }
   }

@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { extractAtlasFrameRgba } from "../src/pipeline-2d/atlas-slicer.ts";
+import { packGlbBinary } from "../src/pipeline-3d/glb-exporter.ts";
 import {
   STUDIO_CSRF_HEADER,
   commitClaimedAssetAtomically,
@@ -97,7 +98,9 @@ describe("批次 3 离线提取器路径安全、并发落盘与断流保护回�
     await expect(pendingRead).rejects.toThrow("客户端请求流提前中断");
 
     const tmp = mkdtempSync(join(tmpdir(), "zaiji-b3-mutex-"));
-    const payloadBytes = new Uint8Array([9, 8, 7, 6]);
+    const payloadBytes = new Uint8Array(
+      packGlbBinary({ asset: { version: "2.0" } }, Buffer.from([9, 8, 7, 6])),
+    );
     const sha = createHash("sha256").update(payloadBytes).digest("hex");
     const server = createStudioServer({
       sprites2d: [],

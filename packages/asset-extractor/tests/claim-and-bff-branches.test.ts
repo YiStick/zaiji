@@ -20,7 +20,9 @@ describe("@zaiji/asset-extractor 认领契约、GLB 与 BFF 异常分支", () =>
     expect(parseClaimCommitPayload(null)).toBeNull();
     expect(parseClaimCommitPayload([])).toBeNull();
     expect(parseClaimCommitPayload({ kind: "bad" })).toBeNull();
-    const glbBytes = new Uint8Array([1, 2, 3, 4]);
+    const glbBytes = new Uint8Array(
+      packGlbBinary({ asset: { version: "2.0" } }, Buffer.from([1, 2, 3, 4])),
+    );
     const glbSha = createHash("sha256").update(glbBytes).digest("hex");
     const baseReq = {
       kind: "3d",
@@ -78,12 +80,16 @@ describe("@zaiji/asset-extractor 认领契约、GLB 与 BFF 异常分支", () =>
     commitClaimedAssetAtomically(
       tmp,
       { ...valid3d, verifiedGameId: "seimei-adult" },
-      new Uint8Array([5, 6]),
+      new Uint8Array(
+        packGlbBinary({ asset: { version: "2.0" } }, Buffer.from([5, 6])),
+      ),
     );
     commitClaimedAssetAtomically(
       tmp,
       { ...valid3d, verifiedGameId: "seimei-black" },
-      new Uint8Array([7, 8]),
+      new Uint8Array(
+        packGlbBinary({ asset: { version: "2.0" } }, Buffer.from([7, 8])),
+      ),
     );
     expect(readFileSync(firstSave.provenanceDoc, "utf8")).toContain(
       "seimei-black",

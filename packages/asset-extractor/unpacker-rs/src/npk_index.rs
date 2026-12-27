@@ -75,7 +75,7 @@ fn parse_nxpk_header(header: &[u8], total_len: u64) -> Result<(usize, u64, u64),
     Ok((entry_count, index_offset, table_bytes))
 }
 
-/// 按区间去重缓存与累计读取预算解析索引表，阻断重叠偏移 I/O 放大。
+/// 按区间去重缓存、累计读取预算与重复 `key_hash` 末条覆盖语义解析索引表。
 fn parse_index_table_with_budget<F>(
     table: &[u8],
     entry_count: usize,
@@ -90,6 +90,7 @@ where
         .min(MAX_TOTAL_HASH_HARD_CAP_BYTES);
     let mut total_hashed = 0u64;
     let mut range_cache: HashMap<(u32, u32), String> = HashMap::new();
+    let mut index_by_key: HashMap<u32, usize> = HashMap::with_capacity(entry_count);
     let mut entries = Vec::with_capacity(entry_count);
 
     for i in 0..entry_count {
@@ -106,14 +107,16 @@ where
             && u64::from(offset)
                 .checked_add(size_u64)
                 .is_some_and(|end| end <= total_len);
+        let meta_fp =
+            || format!("meta:{expected_crc:08x}:{compressed_size}:{raw_size}:{compress_flag}");
 
         let fingerprint = if !valid_range {
-            format!("meta:{expected_crc:08x}:{compressed_size}:{raw_size}")
+            meta_fp()
         } else if let Some(cached) = range_cache.get(&(offset, compressed_size)) {
             cached.clone()
         } else if let Some(next) = total_hashed
             .checked_add(size_u64)
-            .filter(|&sum| sum <= max_budget)
+            .filter(|&s| s <= max_budget)
         {
             let digest = hash_slice(u64::from(offset), compressed_size as usize)?;
             total_hashed = next;
@@ -122,16 +125,22 @@ where
             }
             digest
         } else {
-            format!("meta:{expected_crc:08x}:{compressed_size}:{raw_size}")
+            meta_fp()
         };
-        entries.push(NpkIndexEntry {
+        let entry = NpkIndexEntry {
             key_hash,
             offset,
             compressed_size,
             raw_size,
             compress_flag,
             fingerprint,
-        });
+        };
+        if let Some(&pos) = index_by_key.get(&key_hash) {
+            entries[pos] = entry;
+        } else {
+            index_by_key.insert(key_hash, entries.len());
+            entries.push(entry);
+        }
     }
     Ok(entries)
 }
