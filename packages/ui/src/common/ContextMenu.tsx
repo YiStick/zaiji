@@ -8,6 +8,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { computeFloatingPosition } from "./floating-position.ts";
+import { useOverlayEscapeLayer } from "./overlay-stack.ts";
 import { usePresence } from "./use-presence.ts";
 
 /** 右键菜单单项或分割线定义。 */
@@ -59,6 +60,8 @@ export function ContextMenu({
       entry.type !== "divider" && !entry.disabled,
   );
 
+  useOverlayEscapeLayer(open, onClose);
+
   useEffect(() => {
     if (!open || typeof document === "undefined") return undefined;
     setActiveIndex(0);
@@ -66,14 +69,9 @@ export function ContextMenu({
     const handleOutside = (e: MouseEvent): void => {
       if (!menuRef.current?.contains(e.target as Node)) onCloseRef.current();
     };
-    const handleEsc = (e: KeyboardEvent | globalThis.KeyboardEvent): void => {
-      if (e.key === "Escape") onCloseRef.current();
-    };
     document.addEventListener("mousedown", handleOutside);
-    document.addEventListener("keydown", handleEsc);
     return () => {
       document.removeEventListener("mousedown", handleOutside);
-      document.removeEventListener("keydown", handleEsc);
     };
   }, [open]);
 

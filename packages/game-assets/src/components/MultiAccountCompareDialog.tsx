@@ -51,7 +51,9 @@ export function MultiAccountCompareDialog({
               const cell = r.valuesByAccount[acc.id];
               if (!cell) return "未知";
               return cell.state === "ready"
-                ? String(cell.value ?? 0)
+                ? cell.value === undefined
+                  ? "未知"
+                  : String(cell.value)
                 : HONEST_LABELS[cell.state];
             },
           })),

@@ -86,6 +86,19 @@ export function usePointerSortable({
     [clearTimers],
   );
 
+  useEffect(() => {
+    if (enabled) return;
+    if (cleanupRef.current) {
+      cleanupRef.current();
+      cleanupRef.current = null;
+    }
+    clearTimers();
+    setDraggingId(null);
+    setOverId(null);
+    setActiveDrag(null);
+    setSettledId(null);
+  }, [clearTimers, enabled]);
+
   const startDrag = useCallback(
     (sourceId: string, event: ReactPointerEvent<HTMLElement>) => {
       if (!enabled || event.button !== 0) return;

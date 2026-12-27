@@ -34,12 +34,13 @@ describe("@zaiji/ui 边界定位、浮层与异步状态组件", () => {
   it("Drawer、Dialog、TaskProgressDialog 与 ConfirmPopover 响应开关与 Esc 关闭", () => {
     const onConfirm = vi.fn();
     const onCloseDrawer = vi.fn();
-    render(
+    const onCloseDialog = vi.fn();
+    const { rerender } = render(
       <div>
         <Drawer open onClose={onCloseDrawer} title="御魂副属性详情">
           抽屉内容
         </Drawer>
-        <Dialog open onClose={() => undefined} title="导出快照预览">
+        <Dialog open onClose={onCloseDialog} title="导出快照预览">
           弹窗正文
         </Dialog>
         <TaskProgressDialog
@@ -59,8 +60,26 @@ describe("@zaiji/ui 边界定位、浮层与异步状态组件", () => {
 
     expect(screen.getByText("御魂副属性详情")).toBeTruthy();
     expect(screen.getByText("64%")).toBeTruthy();
+    // 栈顶为不可关闭的运行中 TaskProgressDialog 时，Esc 不得穿透关闭下层 Dialog / Drawer
     fireEvent.keyDown(document, { key: "Escape" });
-    expect(onCloseDrawer).toHaveBeenCalled();
+    expect(onCloseDialog).not.toHaveBeenCalled();
+    expect(onCloseDrawer).not.toHaveBeenCalled();
+
+    rerender(
+      <div>
+        <Drawer open onClose={onCloseDrawer} title="御魂副属性详情">
+          抽屉内容
+        </Drawer>
+        <ConfirmPopover
+          title="确认移除该规则？"
+          confirmLabel="移除规则"
+          onConfirm={onConfirm}
+          trigger={<Button>删除规则</Button>}
+        />
+      </div>,
+    );
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onCloseDrawer).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole("button", { name: "删除规则" }));
     fireEvent.click(screen.getByRole("button", { name: "移除规则" }));

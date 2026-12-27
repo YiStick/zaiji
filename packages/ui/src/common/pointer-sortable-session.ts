@@ -1,5 +1,6 @@
 /** @file 指针拖拽会话控制器（管理 window 监听、阈值激活、同步重排与 180ms 归位定时器）。 */
 import type { PointerEvent as ReactPointerEvent } from "react";
+import { registerOverlayLayer } from "./overlay-stack.ts";
 import {
   captureGroupSlotRects,
   hasSortableRectSize,
@@ -102,13 +103,15 @@ export function startSortablePointerSession(
   };
 
   let cleaned = false;
+  let unregisterEscape: (() => void) | null = null;
   const cleanup = (): void => {
     if (cleaned) return;
     cleaned = true;
+    unregisterEscape?.();
+    unregisterEscape = null;
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerup", onUp);
     window.removeEventListener("pointercancel", onCancel);
-    window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("blur", onBlur);
     safePointerCapture(captureEl, pointerId, "release");
   };
@@ -179,17 +182,14 @@ export function startSortablePointerSession(
   const onCancel = (e: PointerEvent): void => {
     if (e.pointerId === pointerId) finish(false);
   };
-  const onKeyDown = (e: KeyboardEvent): void => {
-    if (e.key === "Escape") finish(false);
-  };
   const onBlur = (): void => finish(false);
 
   safePointerCapture(captureEl, pointerId, "set");
   if (thresholdPx <= 0) activate(startX, startY);
+  unregisterEscape = registerOverlayLayer({ onEscape: () => finish(false) });
   window.addEventListener("pointermove", onMove);
   window.addEventListener("pointerup", onUp);
   window.addEventListener("pointercancel", onCancel);
-  window.addEventListener("keydown", onKeyDown);
   window.addEventListener("blur", onBlur);
 
   return cleanup;

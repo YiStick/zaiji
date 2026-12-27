@@ -41,6 +41,10 @@ interface UseMonitorTileInteractionArgs {
 export function useMonitorTileInteraction(args: UseMonitorTileInteractionArgs) {
   const [gesture, setGesture] = useState<LiveTileGesture | null>(null);
   const gestureRef = useRef<LiveTileGesture | null>(null);
+  const capturedRef = useRef<{
+    readonly el: HTMLElement;
+    readonly pointerId: number;
+  } | null>(null);
   const latestRef = useRef(args);
   latestRef.current = args;
 
@@ -69,6 +73,14 @@ export function useMonitorTileInteraction(args: UseMonitorTileInteractionArgs) {
   }
 
   function finishGesture(commit: boolean): void {
+    const captured = capturedRef.current;
+    capturedRef.current = null;
+    if (
+      captured &&
+      (captured.el.hasPointerCapture?.(captured.pointerId) ?? true)
+    ) {
+      captured.el.releasePointerCapture?.(captured.pointerId);
+    }
     const current = gestureRef.current;
     if (!current) return;
     gestureRef.current = null;
@@ -86,28 +98,22 @@ export function useMonitorTileInteraction(args: UseMonitorTileInteractionArgs) {
   }
 
   useEffect(() => {
-    if (args.disabled && gestureRef.current) {
-      finishGesture(false);
-    }
+    if (args.disabled && gestureRef.current) finishGesture(false);
   }, [args.disabled]);
 
   const activeGestureId = gesture?.id ?? null;
   useEffect(() => {
     if (!activeGestureId) return;
-    const onWinMove = (event: PointerEvent) => {
-      if (event.pointerId === gestureRef.current?.pointerId) {
-        applyPointerMove(event.clientX, event.clientY);
+    const onWinMove = (e: PointerEvent) => {
+      if (e.pointerId === gestureRef.current?.pointerId) {
+        applyPointerMove(e.clientX, e.clientY);
       }
     };
-    const onWinUp = (event: PointerEvent) => {
-      if (event.pointerId === gestureRef.current?.pointerId) {
-        finishGesture(true);
-      }
+    const onWinUp = (e: PointerEvent) => {
+      if (e.pointerId === gestureRef.current?.pointerId) finishGesture(true);
     };
-    const onWinCancel = (event: PointerEvent) => {
-      if (event.pointerId === gestureRef.current?.pointerId) {
-        finishGesture(false);
-      }
+    const onWinCancel = (e: PointerEvent) => {
+      if (e.pointerId === gestureRef.current?.pointerId) finishGesture(false);
     };
     const onWinBlur = () => finishGesture(false);
     window.addEventListener("pointermove", onWinMove);
@@ -130,14 +136,10 @@ export function useMonitorTileInteraction(args: UseMonitorTileInteractionArgs) {
     if (event.button !== 0 && event.pointerType === "mouse") return;
     const cfg = latestRef.current;
     cfg.onSelectTile?.(tile.id);
-    if (cfg.disabled) return;
     if (
+      cfg.disabled ||
       (mode === "move" && !cfg.onMoveTile) ||
-      (mode === "resize" && !cfg.onResizeTile)
-    ) {
-      return;
-    }
-    if (
+      (mode === "resize" && !cfg.onResizeTile) ||
       tile.x === undefined ||
       tile.y === undefined ||
       tile.width === undefined ||
@@ -148,6 +150,10 @@ export function useMonitorTileInteraction(args: UseMonitorTileInteractionArgs) {
     event.preventDefault();
     event.stopPropagation();
     event.currentTarget.setPointerCapture?.(event.pointerId);
+    capturedRef.current = {
+      el: event.currentTarget,
+      pointerId: event.pointerId,
+    };
     const next: LiveTileGesture = {
       id: tile.id,
       mode,
@@ -169,23 +175,13 @@ export function useMonitorTileInteraction(args: UseMonitorTileInteractionArgs) {
   }
 
   function moveGesture(event: ReactPointerEvent<HTMLElement>): void {
-    if (
-      !gestureRef.current ||
-      event.pointerId !== gestureRef.current.pointerId
-    ) {
-      return;
-    }
+    if (event.pointerId !== gestureRef.current?.pointerId) return;
     event.stopPropagation();
     applyPointerMove(event.clientX, event.clientY);
   }
 
   function endGesture(event: ReactPointerEvent<HTMLElement>): void {
-    if (
-      !gestureRef.current ||
-      event.pointerId !== gestureRef.current.pointerId
-    ) {
-      return;
-    }
+    if (event.pointerId !== gestureRef.current?.pointerId) return;
     event.stopPropagation();
     finishGesture(true);
   }

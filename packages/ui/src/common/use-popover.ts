@@ -1,10 +1,11 @@
-/** @file Popover 的视口定位、外部点击、Escape 拦截与滚动响应 Hook。 */
+/** @file Popover 的视口定位、外部点击、Escape 浮层栈拦截与滚动响应 Hook。 */
 import { useEffect, useState, type RefObject } from "react";
 import {
   computeFloatingPosition,
   type FloatingPlacement,
   type RectBox,
 } from "./floating-position.ts";
+import { useOverlayEscapeLayer } from "./overlay-stack.ts";
 
 /** usePopoverPosition 输入契约。 */
 export interface UsePopoverPositionInput {
@@ -42,6 +43,21 @@ export function usePopoverPosition({
     left: 0,
   });
 
+  useOverlayEscapeLayer(isOpen, () => {
+    if (
+      document.activeElement instanceof Node &&
+      panelRef.current?.contains(document.activeElement)
+    ) {
+      const target =
+        anchorRef.current?.querySelector<HTMLElement>(
+          FOCUSABLE_TRIGGER_SELECTOR,
+        ) ?? anchorRef.current;
+      onBeforeFocusRestore?.();
+      target?.focus();
+    }
+    onRequestClose();
+  });
+
   useEffect(() => {
     if (!isOpen) return undefined;
     const syncPos = (): void => {
@@ -76,25 +92,6 @@ export function usePopoverPosition({
         onRequestClose();
       }
     };
-    const handleEsc = (e: KeyboardEvent): void => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        if (
-          document.activeElement instanceof Node &&
-          panelRef.current?.contains(document.activeElement)
-        ) {
-          const target =
-            anchorRef.current?.querySelector<HTMLElement>(
-              FOCUSABLE_TRIGGER_SELECTOR,
-            ) ?? anchorRef.current;
-          onBeforeFocusRestore?.();
-          target?.focus();
-        }
-        onRequestClose();
-      }
-    };
     const handleScroll = (e: Event): void => {
       if (e.target instanceof Node && panelRef.current?.contains(e.target)) {
         return;
@@ -106,12 +103,10 @@ export function usePopoverPosition({
     window.addEventListener("resize", syncPos);
     window.addEventListener("scroll", handleScroll, true);
     document.addEventListener("mousedown", handleOutside);
-    window.addEventListener("keydown", handleEsc, true);
     return () => {
       window.removeEventListener("resize", syncPos);
       window.removeEventListener("scroll", handleScroll, true);
       document.removeEventListener("mousedown", handleOutside);
-      window.removeEventListener("keydown", handleEsc, true);
     };
   }, [
     isOpen,
@@ -122,7 +117,6 @@ export function usePopoverPosition({
     safeLeftInset,
     maxWidth,
     dismissOnScroll,
-    onBeforeFocusRestore,
     onRequestClose,
   ]);
 

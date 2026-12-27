@@ -1,12 +1,14 @@
 /** @file 标准分步漫游式引导控制器（自适应移位跟随、缺失目标降级与全键盘操控）。 */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TourOverlay } from "./TourOverlay.tsx";
+import { useOverlayEscapeLayer } from "./overlay-stack.ts";
 import {
   computeTourStepGeometry,
   resolveStepElement,
   type TourOverlayGeometry,
   type TourProps,
 } from "./tour-model.ts";
+import { useModalFocusTrap } from "./use-modal-focus-trap.ts";
 
 export type { TourProps, TourStep } from "./tour-model.ts";
 
@@ -24,7 +26,6 @@ export function Tour({
 }: TourProps) {
   const [internalStep, setInternalStep] = useState(defaultStep);
   const popoverRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
   const callbacksRef = useRef({ onClose, onFinish, onStepChange });
   callbacksRef.current = { onClose, onFinish, onStepChange };
 
@@ -88,13 +89,9 @@ export function Tour({
     [activeIdx, activeStep, goStep, missingTargetStrategy, open, steps.length],
   );
 
-  useEffect(() => {
-    if (!open || typeof document === "undefined") return undefined;
-    triggerRef.current = document.activeElement as HTMLElement | null;
-    return () => {
-      triggerRef.current?.focus?.();
-    };
-  }, [open]);
+  const tourActive = Boolean(open && activeStep);
+  useModalFocusTrap(popoverRef, tourActive, { initialFocus: false });
+  useOverlayEscapeLayer(tourActive, () => callbacksRef.current.onClose());
 
   useEffect(() => {
     if (open) popoverRef.current?.focus();
@@ -106,10 +103,7 @@ export function Tour({
 
     const onViewportChange = (): void => measureAndPosition(false);
     const onKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        callbacksRef.current.onClose();
-      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+      if (e.key === "ArrowRight" || e.key === "Enter") {
         e.preventDefault();
         handleNext();
       } else if (e.key === "ArrowLeft" && activeIdx > 0) {

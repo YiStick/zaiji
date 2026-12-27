@@ -173,6 +173,15 @@ export {
 } from "./SortableOverlay.tsx";
 export { computeSortableDisplacements } from "./pointer-sortable-geometry.ts";
 export {
+  registerOverlayLayer,
+  useOverlayEscapeLayer,
+  type OverlayEscapeLayer,
+} from "./overlay-stack.ts";
+export {
+  useModalFocusTrap,
+  type UseModalFocusTrapOptions,
+} from "./use-modal-focus-trap.ts";
+export {
   usePointerSortable,
   type PointerSortableActiveDrag,
   type PointerSortableHandleProps,
