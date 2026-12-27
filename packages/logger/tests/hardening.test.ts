@@ -136,17 +136,18 @@ describe("@zaiji/logger 加固分支核验", () => {
     expect(sendBatch).toHaveBeenCalledTimes(2);
     await vi.advanceTimersByTimeAsync(210);
     expect(sendBatch).toHaveBeenCalledTimes(3);
+    // 跳入熔断后仅执行 1 次冷却到期自动探测（第 4 次），持续死盘时不再无限自旋轮询。
     await vi.advanceTimersByTimeAsync(5000);
-    expect(sendBatch).toHaveBeenCalledTimes(3);
+    expect(sendBatch).toHaveBeenCalledTimes(4);
 
-    // 熔断后新日志可重新激活一次尝试；dispose 后彻底停止。
+    // 熔断静默后新日志可重新激活一次尝试；dispose 后彻底停止。
     transport.write(errRec("wake-after-trip"));
     await vi.advanceTimersByTimeAsync(0);
-    expect(sendBatch).toHaveBeenCalledTimes(4);
+    expect(sendBatch).toHaveBeenCalledTimes(5);
 
     transport.dispose?.();
     transport.write(errRec("after-dispose"));
     await vi.advanceTimersByTimeAsync(5000);
-    expect(sendBatch).toHaveBeenCalledTimes(4);
+    expect(sendBatch).toHaveBeenCalledTimes(5);
   });
 });

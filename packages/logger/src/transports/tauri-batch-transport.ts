@@ -51,6 +51,7 @@ export function createTauriBatchTransport(
   let consecutiveFailures = 0;
   let nextRetryAt = 0;
   let circuitOpenUntil = 0;
+  let pendingCooldownProbe = false;
   let disposed = false;
 
   /** 清理挂起的定时刷盘句柄。 */
@@ -82,14 +83,17 @@ export function createTauriBatchTransport(
       await options.sendBatch(batch);
       consecutiveFailures = 0;
       circuitOpenUntil = 0;
+      pendingCooldownProbe = false;
       return true;
     } catch {
+      const wasOpen = consecutiveFailures >= maxConsecutiveFailures;
       consecutiveFailures += 1;
       const space = Math.max(0, maxQueueSize - queue.length);
       if (space > 0 && !disposed) {
         queue.unshift(...batch.slice(-space));
       }
       const now = Date.now();
+      clearTimer();
       if (consecutiveFailures < maxConsecutiveFailures) {
         const backoff = Math.min(
           flushIntervalMs * 2 ** (consecutiveFailures - 1),
@@ -99,6 +103,11 @@ export function createTauriBatchTransport(
         scheduleTimer(backoff);
       } else {
         circuitOpenUntil = now + circuitCooldownMs;
+        // 首次跳入熔断或冷却期内有新日志写入时，排定一次冷却到期自动探测以防静默滞留；若空闲探测仍失败则静默等待新写入，杜绝死盘无限轮询。
+        if (!wasOpen || pendingCooldownProbe) {
+          pendingCooldownProbe = false;
+          scheduleTimer(circuitCooldownMs);
+        }
       }
       return false;
     }
@@ -151,10 +160,16 @@ export function createTauriBatchTransport(
       queue.push(record);
 
       const now = Date.now();
-      // 熔断开启期：冷却未满前仅环形入队不打 IPC；冷却期满后放行单次 Half-Open 探测（成功才归零计数）。
+      // 熔断开启期：冷却未满前仅环形入队并确保到期单次自动探测定时器在位；冷却已满后立即放行单次 Half-Open 探测。
       if (consecutiveFailures >= maxConsecutiveFailures) {
-        if (now >= circuitOpenUntil && timer === null && activeFlush === null) {
+        if (activeFlush !== null) {
+          pendingCooldownProbe = true;
+        } else if (now >= circuitOpenUntil && timer === null) {
+          pendingCooldownProbe = false;
           void triggerFlush();
+        } else if (timer === null) {
+          pendingCooldownProbe = false;
+          scheduleTimer(Math.max(1, circuitOpenUntil - now));
         }
         return;
       }
@@ -165,15 +180,17 @@ export function createTauriBatchTransport(
       }
       if (record.level === "ERROR" || queue.length >= batchSize) {
         void triggerFlush();
-      } else {
+      } else if (activeFlush === null) {
         scheduleTimer();
       }
     },
     flush(): Promise<void> {
       if (disposed) return Promise.resolve();
+      clearTimer();
       consecutiveFailures = 0;
       nextRetryAt = 0;
       circuitOpenUntil = 0;
+      pendingCooldownProbe = false;
       return triggerFlush();
     },
     dispose(): void {
@@ -181,6 +198,7 @@ export function createTauriBatchTransport(
       clearTimer();
       nextRetryAt = 0;
       circuitOpenUntil = 0;
+      pendingCooldownProbe = false;
       queue.length = 0;
     },
   };
