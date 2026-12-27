@@ -1,4 +1,4 @@
-/** @file 供图鉴详情区与单模型预览复用的统一 3D 轨道预览控制器（零上下文重建热切 4 档 + 高刷/空闲节能）。 */
+/** @file 供图鉴详情区与单模型预览复用的统一 3D 轨道预览控制器（同画布原地换模 + 4 档热切 + 上下文安全释放）。 */
 import {
   PerspectiveCamera,
   Scene,
@@ -17,24 +17,26 @@ import {
   createStageWebGLRenderer,
   normalizeStage3DQuality,
   readStageMaterialQuality,
-  resolveStage3DPixelRatio,
+  releaseRendererContext,
   watchDevicePixelRatio,
 } from "../core/index.ts";
-import { disposeThreeSubtree } from "./dispose-three.ts";
 import {
   NOOP_PREVIEW_STAGE,
   loadAndMountPreviewModel,
+  syncPreviewRendererSize,
+  teardownPreviewModel,
   transitionPreviewClip,
 } from "./preview-loader.ts";
 import { attachOrbitCamera } from "./viewport-orbit.ts";
 import type {
+  StagePreviewModelInput,
   StagePreviewOptions,
   StagePreviewStage,
 } from "./viewport-types.ts";
 
-export type { StagePreviewOptions, StagePreviewStage };
+export type { StagePreviewModelInput, StagePreviewOptions, StagePreviewStage };
 
-/** 创建可交互的统一 3D 模型预览舞台，支持 4 档热切换、真实 MSAA 查询、跨屏 DPR 同步与幂等销毁。 */
+/** 创建可交互的统一 3D 模型预览舞台，支持同画布原地换模、4 档热切、AbortController 取消与上下文确定性释放。 */
 export function createStagePreviewStage(
   canvas: HTMLCanvasElement,
   options: StagePreviewOptions,
@@ -62,9 +64,8 @@ export function createStagePreviewStage(
   let currentAction: AnimationAction | null = null;
   let currentActionName: string | undefined;
   let pendingAction: string | undefined;
-  let halted = false;
-  let fullyDisposed = false;
-  let readyEmitted = false;
+  let loadAbort: AbortController | null = null;
+  let [halted, fullyDisposed, readyEmitted] = [false, false, false];
   const isStopped = (): boolean => halted || fullyDisposed;
   const applyModelQuality = (root: Object3D): void =>
     applyStageModelQuality(
@@ -103,20 +104,7 @@ export function createStagePreviewStage(
   });
   function resize(): void {
     if (isStopped()) return;
-    const w = Math.max(canvas.clientWidth, 1);
-    const h = Math.max(canvas.clientHeight, 1);
-    renderer.setPixelRatio(
-      resolveStage3DPixelRatio(
-        w,
-        h,
-        window.devicePixelRatio || 1,
-        quality,
-        "stage",
-      ),
-    );
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    syncPreviewRendererSize(canvas, renderer, camera, quality);
     loop.invalidate();
   }
   function startClip(name: string): boolean {
@@ -134,6 +122,39 @@ export function createStagePreviewStage(
     wake();
     return true;
   }
+  function mountModel(next: StagePreviewModelInput): void {
+    loadAbort?.abort();
+    teardownPreviewModel(model, mixer, clipByName);
+    [model, mixer, currentAction, currentActionName, readyEmitted] = [
+      undefined,
+      undefined,
+      null,
+      undefined,
+      false,
+    ];
+    loadAbort = new AbortController();
+    loadAndMountPreviewModel({
+      modelUrl: next.modelUrl,
+      scale: next.scale ?? 1,
+      floorOffset: next.floorOffset ?? 0,
+      signal: loadAbort.signal,
+      scene,
+      camera,
+      orbit,
+      isStopped,
+      applyModelQuality,
+      onClipsLoaded: options.onClipsLoaded,
+      onFinishedNonFallback: (fb) => currentActionName !== fb && startClip(fb),
+      onLoaded: (res) => {
+        ({ model, mixer, clipByName, fallbackClipName } = res);
+        const req = pendingAction;
+        pendingAction = undefined;
+        if (!req || !startClip(req)) startClip(fallbackClipName);
+        loop.invalidate();
+      },
+      onError: (e) => options.onError?.(`3D 预览加载失败：${String(e)}`),
+    });
+  }
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   const stopDpr =
@@ -141,32 +162,15 @@ export function createStagePreviewStage(
       ? watchDevicePixelRatio(resize)
       : () => undefined;
   resize();
-  loadAndMountPreviewModel({
-    modelUrl: options.modelUrl,
-    scale: options.scale ?? 1,
-    floorOffset: options.floorOffset ?? 0,
-    scene,
-    camera,
-    orbit,
-    isStopped,
-    applyModelQuality,
-    onClipsLoaded: options.onClipsLoaded,
-    onFinishedNonFallback: (fb) => {
-      if (currentActionName !== fb) startClip(fb);
-    },
-    onLoaded: (loaded) => {
-      ({ model, mixer, clipByName, fallbackClipName } = loaded);
-      const req = pendingAction;
-      pendingAction = undefined;
-      if (!req || !startClip(req)) startClip(fallbackClipName);
-      loop.invalidate();
-    },
-    onError: (reason) =>
-      options.onError?.(`3D 预览加载失败：${String(reason)}`),
-  });
+  mountModel(options);
   return {
     playAction: (clipName) =>
       mixer ? startClip(clipName) : ((pendingAction = clipName), true),
+    setModel(next) {
+      if (isStopped()) return;
+      orbit.reset(next.yaw ?? 0);
+      mountModel(next);
+    },
     setQuality(next) {
       if (isStopped()) return;
       quality = normalizeStage3DQuality(next);
@@ -177,23 +181,20 @@ export function createStagePreviewStage(
     resetView: () => orbit.reset(),
     dispose() {
       if (fullyDisposed) return;
-      fullyDisposed = true;
-      halted = true;
+      [fullyDisposed, halted] = [true, true];
+      loadAbort?.abort();
+      [loadAbort, model, mixer, currentAction] = [
+        null,
+        (teardownPreviewModel(model, mixer, clipByName), undefined),
+        undefined,
+        null,
+      ];
       stopDpr();
       loop.dispose();
       observer.disconnect();
       orbit.dispose();
-      mixer?.stopAllAction();
-      if (model) {
-        mixer?.uncacheRoot(model);
-        disposeThreeSubtree(model);
-      }
-      model = undefined;
-      mixer = undefined;
-      currentAction = null;
-      clipByName.clear();
       scene.clear();
-      renderer.dispose();
+      releaseRendererContext(canvas, renderer);
     },
   };
 }

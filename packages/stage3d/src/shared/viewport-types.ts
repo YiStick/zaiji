@@ -54,9 +54,18 @@ export interface StagePreviewOptions {
   readonly onClipsLoaded?: (clips: readonly AnimationClip[]) => void;
 }
 
-/** 统一单模型 3D 交互预览舞台控制器。 */
+/** 单画布原地热切换预览模型参数。 */
+export interface StagePreviewModelInput {
+  readonly modelUrl: string;
+  readonly scale?: number;
+  readonly yaw?: number;
+  readonly floorOffset?: number;
+}
+
+/** 统一单模型 3D 交互预览舞台控制器（支持同画布零上下文重建原地换模）。 */
 export interface StagePreviewStage {
   readonly playAction: (clipName: string) => boolean;
+  readonly setModel: (next: StagePreviewModelInput) => void;
   readonly setQuality: (next: Stage3DQualityTier) => void;
   readonly resetView: () => void;
   readonly dispose: () => void;

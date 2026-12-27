@@ -54,12 +54,14 @@ export {
   readStageMaterialQuality,
   resolveEffectiveStageFps,
   resolveStage3DPixelRatio,
+  releaseRendererContext,
   resolveStageActiveFps,
   resolveStageIdleFps,
   resolveStagePreferredPixelRatio,
   resolveStageRenderResolution,
   warmStageTextures,
   watchDevicePixelRatio,
+  type ReleasableWebGLRenderer,
   type StageFrameLoop,
   type StageMaterialQuality,
   type StagePowerTracker,
@@ -70,6 +72,7 @@ export {
 } from "./core/index.ts";
 export {
   createStagePreviewStage,
+  type StagePreviewModelInput,
   type StagePreviewOptions,
   type StagePreviewStage,
 } from "./shared/preview-controller.ts";
@@ -112,8 +115,10 @@ export {
 } from "./shared/Stage3DViewport.tsx";
 export { syncActionPropsOnBones } from "./shared/action-props.ts";
 export {
+  DISPOSED_ROOT_MARK,
   disposeMaterialDeep,
   disposeThreeSubtree,
+  isDisposedThreeRoot,
   type DisposeStats,
 } from "./shared/dispose-three.ts";
 export {

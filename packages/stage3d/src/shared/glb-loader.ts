@@ -5,6 +5,7 @@ import type {
   Stage3DModelLoader,
   Stage3DModelSpec,
 } from "../types.ts";
+import { disposeThreeSubtree } from "./dispose-three.ts";
 
 /**
  * 将内存中的 GLB 二进制缓冲区解析为 Three.js 场景根与动作剪辑列表。
@@ -35,7 +36,7 @@ export function parseGlbArrayBuffer(
 }
 
 /**
- * 创建基于标准 fetch 的 GLB 模型加载器（支持角色 ID 到真实静态地址的重映射与 AbortSignal）。
+ * 创建基于标准 fetch 的 GLB 模型加载器（支持角色 ID 到真实静态地址的重映射与解码后 AbortSignal 显存回收）。
  * @param urlOverrides 可选角色或皮肤 ID 对应的本地静态 URL 字典。
  * @returns Stage3DModelLoader 异步加载函数。
  */
@@ -53,10 +54,15 @@ export function createFetchGlbLoader(
     }
     const buffer = await response.arrayBuffer();
     if (signal.aborted) {
-      throw new Error("模型切模已取消");
+      throw new DOMException("模型切模已取消", "AbortError");
     }
     const slashIdx = resolvedUrl.lastIndexOf("/");
     const baseDir = slashIdx >= 0 ? resolvedUrl.slice(0, slashIdx + 1) : "";
-    return parseGlbArrayBuffer(buffer, baseDir);
+    const payload = await parseGlbArrayBuffer(buffer, baseDir);
+    if (signal.aborted) {
+      disposeThreeSubtree(payload.root);
+      throw new DOMException("模型切模已取消", "AbortError");
+    }
+    return payload;
   };
 }

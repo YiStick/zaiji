@@ -36,6 +36,14 @@ export interface DisposeStats {
   materials: number;
 }
 
+/** 已执行共享显存深度释放的根节点标记键，防止外部缓存误复用已销毁模型。 */
+export const DISPOSED_ROOT_MARK = "__zaijiDisposed" as const;
+
+/** 判断指定 Three.js 根节点是否已被深度释放。 */
+export function isDisposedThreeRoot(root: Object3D): boolean {
+  return root.userData?.[DISPOSED_ROOT_MARK] === true;
+}
+
 /**
  * 递归遍历并彻底释放 Three.js 子树中的骨骼纹理、几何体、材质与贴图显存。
  * @param root 待释放的根节点。
@@ -79,6 +87,7 @@ export function disposeThreeSubtree(
   });
 
   if (shared) {
+    root.userData[DISPOSED_ROOT_MARK] = true;
     root.removeFromParent();
     root.clear();
   }

@@ -136,13 +136,13 @@ export interface OnmyojiStageModel extends StageModelCommon {
 /** 双分支正交可区分联合模型类型。 */
 export type Stage3DModelSpec = ShikigamiStageModel | OnmyojiStageModel;
 
-/** 已加载到内存的 Three.js 场景实体载荷。 */
+/** 已加载到内存的 Three.js 场景实体载荷（每次挂载独占所有权，卸载时由舞台深度释放，严禁跨实例缓存复用同一 root）。 */
 export interface Stage3DLoadedPayload {
   readonly root: Object3D;
   readonly animations: readonly AnimationClip[];
 }
 
-/** 外部注入的异步模型解码器函数签名（支持 AbortSignal 竞态取消）。 */
+/** 外部注入的异步模型解码器函数签名（支持 AbortSignal 竞态取消，每次调用须产出独立未释放的 Stage3DLoadedPayload）。 */
 export type Stage3DModelLoader = (
   spec: Stage3DModelSpec,
   signal: AbortSignal,
