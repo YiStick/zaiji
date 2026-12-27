@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# 虚拟定位的服务端同步与 Cocos 主线程安全调度包装器，消除异线程直接调用引擎 RPC 风险。
+# 虚拟定位的服务端同步与 Cocos 主线程安全调度包装器，闭包全局部绑定并与桥接器协同延迟回收 globals。
 import sys
 import threading
 
@@ -15,8 +15,8 @@ def _is_on_main_thread():
     return getattr(cur, 'name', '') == 'MainThread'
 
 
-def run_on_main_thread_if_available(task_fn, timeout_sec=3.0):
-    """若宿主暴露 Cocos 主线程调度器且当前在异线程，则派发到主线程同步等待；超时返回 (False, None)。"""
+def run_on_main_thread_if_available(task_fn, timeout_sec=5.0, inflight_timeout_sec=None):
+    """异线程下经 Cocos 主线程调度同步等待；超时安全移交 globals 清理权，杜绝悬空清空崩溃。"""
     if _is_on_main_thread():
         return True, task_fn()
     cc_mod = sys.modules.get('cc')
@@ -29,33 +29,58 @@ def run_on_main_thread_if_available(task_fn, timeout_sec=3.0):
     if not callable(perform):
         return True, task_fn()
 
+    inflight_wait = (
+        inflight_timeout_sec
+        if inflight_timeout_sec is not None
+        else (18.0 if timeout_sec >= 1.0 else timeout_sec * 2.0)
+    )
     done = threading.Event()
     lock = threading.Lock()
-    state = {'started': False, 'cancelled': False}
+    state = {'started': False, 'cancelled': False, 'finished': False}
     box = [None, None]
+    runtime_globals = globals()
 
-    def _wrapped():
-        with lock:
-            if state['cancelled']:
+    def _wrapped(
+        _lock=lock,
+        _state=state,
+        _box=box,
+        _task=task_fn,
+        _done=done,
+        _g=runtime_globals,
+        _base_exc=BaseException,
+    ):
+        with _lock:
+            if _state['cancelled']:
                 return
-            state['started'] = True
+            _state['started'] = True
         try:
-            box[0] = task_fn()
-        except Exception as err:
-            box[1] = err
+            _box[0] = _task()
+        except _base_exc as err:
+            _box[1] = err
         finally:
-            done.set()
+            with _lock:
+                _state['finished'] = True
+                was_abandoned = _g.pop('__zaiji_async_inflight__', None) is not None
+                should_clear = was_abandoned and ('__zaiji_script_done__' in _g)
+            _done.set()
+            if should_clear:
+                _g.clear()
 
     perform(_wrapped)
     if not done.wait(timeout_sec):
         wait_inflight = False
         with lock:
-            if state['started']:
-                wait_inflight = True
-            else:
-                state['cancelled'] = True
-        if not wait_inflight or not done.wait(timeout_sec):
-            return False, None
+            if not state['finished']:
+                if state['started']:
+                    wait_inflight = True
+                else:
+                    state['cancelled'] = True
+                    return False, None
+        if wait_inflight and not done.wait(inflight_wait):
+            with lock:
+                if not state['finished']:
+                    runtime_globals['__zaiji_async_inflight__'] = True
+                    return False, None
     if box[1] is not None:
         raise box[1]
     return True, box[0]

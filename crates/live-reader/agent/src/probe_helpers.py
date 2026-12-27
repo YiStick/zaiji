@@ -1,6 +1,7 @@
 # 游戏快照基础字段的安全读取、逐串 UTF-8/GBK 解码、非有限浮点拦截与内存原子落盘辅助。
 import json
 import os
+import sys
 import threading
 
 try:
@@ -41,6 +42,15 @@ def _safe_key_text(val):
     if isinstance(val, string_types):
         return val
     return str(val)
+
+
+def _get_cdata_module(name):
+    """只读获取已加载的 com.data.cdata 子模块，绝不触发异线程 NPK 导入器。"""
+    mod = sys.modules.get('com.data.cdata.' + name)
+    if mod is not None:
+        return mod
+    pkg = sys.modules.get('com.data.cdata')
+    return getattr(pkg, name, None) if pkg is not None else None
 
 
 def scalar(value):

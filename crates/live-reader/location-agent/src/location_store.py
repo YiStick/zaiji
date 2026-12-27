@@ -1,40 +1,43 @@
 # -*- coding: utf-8 -*-
-# 虚拟定位的“原位置”记录：按角色身份 (role_id, server_id) 隔离保存在游戏进程内，防同窗口切号串用。
+# 虚拟定位的“原位置”记录：强制核验 ClientAvatar 正整数身份 (role_id, server_id)，防切号过渡态串用。
 import sys
 
 STORE_ATTRIBUTE = '_zaiji_location_original'
 MAX_STORED_IDENTITIES = 16
 
 
-# 读取当前 Globals.player1 的角色身份 [role_id, server_id]，未就绪时返回 None。
+def _positive_identity_int(value):
+    """仅接受非布尔的有限正整数（> 0），拦截切号/登录过渡态的 0、负数或非数值字段。"""
+    if not is_number(value) or not is_finite(value) or value != int(value):
+        return None
+    parsed = int(value)
+    return parsed if parsed > 0 else None
+
+
+# 读取当前已就绪 ClientAvatar 的角色身份 [role_id, server_id]，未登录或过渡态返回 None。
 def read_identity():
     player = getattr(sys.modules.get('Globals'), 'player1', None)
-    if player is None:
+    if type(player).__name__ != 'ClientAvatar':
         return None
     role_id = None
     for name in ('short_id', 'id'):
-        candidate = getattr(player, name, None)
-        if is_number(candidate) and is_finite(candidate) and candidate == int(candidate):
-            role_id = int(candidate)
+        role_id = _positive_identity_int(getattr(player, name, None))
+        if role_id is not None:
             break
-    server_id = getattr(player, 'server_id', None)
-    if (
-        role_id is None
-        or not is_number(server_id)
-        or not is_finite(server_id)
-        or server_id != int(server_id)
-    ):
+    server_id = _positive_identity_int(getattr(player, 'server_id', None))
+    if role_id is None or server_id is None:
         return None
-    return [role_id, int(server_id)]
+    return [role_id, server_id]
 
 
 def _normalize_identity_key(identity):
     if not isinstance(identity, (list, tuple)) or len(identity) != 2:
         return None
-    try:
-        return (int(identity[0]), int(identity[1]))
-    except Exception:
+    role_id = _positive_identity_int(identity[0])
+    server_id = _positive_identity_int(identity[1])
+    if role_id is None or server_id is None:
         return None
+    return (role_id, server_id)
 
 
 def _load_identity_entries():

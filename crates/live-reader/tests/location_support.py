@@ -18,6 +18,10 @@ SCRIPT = '\n'.join(
 )
 
 
+class ClientAvatar(types.SimpleNamespace):
+    """符合实机类型名核验的离线角色替身。"""
+
+
 # 构造游戏模块替身；frozen 属性名在写入时被忽略，用于模拟回读不一致。
 def game(
     win=(121.4, 31.2),
@@ -40,7 +44,7 @@ def game(
     jiejie_module = Holder(jj_self_pos=self_pos)
     synced = []
     if player:
-        avatar = types.SimpleNamespace(
+        avatar = ClientAvatar(
             id=player[0], server_id=player[1], sync_self_pos=lambda pos: synced.append(pos)
         )
     else:

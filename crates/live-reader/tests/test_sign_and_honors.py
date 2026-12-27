@@ -102,6 +102,8 @@ class HonorsTests(unittest.TestCase):
                 self.namespace,
             )
         self.read_honors = self.namespace['read_honors']
+        self.read_achievements = self.namespace['read_achievements']
+        self.read_badges = self.namespace['read_badges']
         self.currency = types.SimpleNamespace(data={})
         self.achieve_badge = types.SimpleNamespace(data={})
         cdata = types.ModuleType('com.data.cdata')
@@ -132,8 +134,6 @@ class HonorsTests(unittest.TestCase):
         empty = types.SimpleNamespace(
             persistentDict=None,
             rewardlist=None,
-            isfinish=False,
-            isgetreward=True,
             curCount=None,
             totalCount=None,
         )
@@ -158,8 +158,12 @@ class HonorsTests(unittest.TestCase):
                 ],
             },
         )
-        self.assertEqual(achievements[1]['name'], None)
+        # 缺失 isfinish / isgetreward 字段时必须诚实返回 None（未知），绝不伪造 False；未加载 False 键时必须抛错。
+        self.assertIsNone(achievements[1]['finished'])
+        self.assertIsNone(achievements[1]['claimed'])
         self.assertEqual(achievements[1]['rewards'], [])
+        with self.assertRaises(ValueError):
+            self.read_achievements(types.SimpleNamespace(AchieveDict={}))
 
     # self 为测试实例；校验徽章名称/描述回退到 currency 配置、缺失 honors_detail 与畸形明细。
     def test_badges_fallback_and_honors_detail_edges(self):
@@ -172,7 +176,7 @@ class HonorsTests(unittest.TestCase):
             2: {'name': '应援徽章', 'desc': '应援描述', 'normal_icon': 'icon_2'},
         }
         player = types.SimpleNamespace(
-            AchieveDict={},
+            AchieveDict={False: {}},
             honors=[1, 2, 999],
             honors_detail={'1': {'dojo_id': 330}, '2': 'not-a-dict'},
         )
@@ -197,8 +201,8 @@ class HonorsTests(unittest.TestCase):
         )
 
         # honors_detail 非字典或缺失时不应抛错，supportId 统一保留 None。
-        no_detail_player = types.SimpleNamespace(AchieveDict={}, honors=[1], honors_detail='bad')
-        _, badges_bad = self.read_honors(no_detail_player)
+        no_detail_player = types.SimpleNamespace(honors=[1], honors_detail='bad')
+        badges_bad = self.read_badges(no_detail_player)
         self.assertIsNone(badges_bad[0]['supportId'])
 
 

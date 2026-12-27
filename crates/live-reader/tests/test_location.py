@@ -4,7 +4,7 @@ import types
 import unittest
 
 sys.path.insert(0, __import__('pathlib').Path(__file__).parent.as_posix())
-from location_support import clear_store, game, run  # noqa: E402
+from location_support import ClientAvatar, clear_store, game, run  # noqa: E402
 
 
 class LocationTests(unittest.TestCase):
@@ -50,12 +50,21 @@ class LocationTests(unittest.TestCase):
         del modules['module.lbs_king.LbsKingLogic']
         self.assertEqual(run({'action': 'probe'}, modules)['status'], 'unsupported')
 
-    def test_identity_ignores_non_integer_ids_and_prefers_short_id(self):
+    def test_identity_requires_client_avatar_and_positive_non_bool_ids(self):
         win, _lbs, modules = game()
-        modules['Globals'].player1 = types.SimpleNamespace(id=lambda: 1, short_id=9, server_id=2)
+        modules['Globals'].player1 = ClientAvatar(id=lambda: 1, short_id=9, server_id=2)
         self.assertEqual(run({'action': 'probe'}, modules)['identity'], [9, 2])
-        modules['Globals'].player1 = types.SimpleNamespace(id=lambda: 1, server_id=2)
-        self.assertEqual(run({'action': 'probe'}, modules)['status'], 'not-ready')
+        # 非 ClientAvatar 过渡对象、零值、负数、布尔或方法对象均必须拒绝并返回 not-ready。
+        for invalid_player in (
+            types.SimpleNamespace(short_id=9, server_id=2),
+            ClientAvatar(id=lambda: 1, server_id=2),
+            ClientAvatar(short_id=0, id=0, server_id=1),
+            ClientAvatar(short_id=9, server_id=0),
+            ClientAvatar(short_id=-5, server_id=2),
+            ClientAvatar(short_id=True, server_id=2),
+        ):
+            modules['Globals'].player1 = invalid_player
+            self.assertEqual(run({'action': 'probe'}, modules)['status'], 'not-ready')
         self.assertEqual(win.win32_pos, (121.4, 31.2))
 
     def test_unexpected_values_still_produce_a_result_file(self):

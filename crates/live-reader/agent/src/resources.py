@@ -1,4 +1,4 @@
-# 读取账号资源、限时信息与名称诊断；使用实时字典浅快照防并发迭代异常。
+# 纯字典只读读取账号资源、限时信息与名称诊断；不触发异线程模块导入，不调用任何游戏方法。
 
 
 def resource_entry(resource_id, amount, config):
@@ -22,14 +22,11 @@ def resource_entry(resource_id, amount, config):
 
 
 def read_resources(player):
-    """读取 player 的资源，返回条目和诊断；主字典无效时抛错。"""
+    """只读 player.currency 字典浅快照与已加载配置，返回资源条目和诊断；主字典无效时抛错。"""
     currency = getattr(player, 'currency')
     if not isinstance(currency, dict):
         raise TypeError('expected dict, got ' + type(currency).__name__)
-    try:
-        from com.data.cdata import currency as config
-    except Exception:
-        config = None
+    config = _get_cdata_module('currency')
     rows = []
     diagnostic = {'config_loaded': config is not None, 'resolved': 0, 'errors': []}
     frame_time_map = getattr(player, 'common_currency_tlu', {})
@@ -50,15 +47,4 @@ def read_resources(player):
         if _is_finite_num(expiry) and expiry > 0:
             row['expiresAt'] = expiry
         rows.append(row)
-    present_ids = set(_safe_key_text(key) for key, _ in currency_items)
-    for target_id in (490017, 908702, 908703, 908740):
-        if str(target_id) in present_ids:
-            continue
-        try:
-            amount = player.getCurrency(target_id)
-            if not _is_finite_num(amount) or amount < 0:
-                continue
-            rows.append(resource_entry(target_id, amount, config))
-        except Exception:
-            pass
     return rows, diagnostic
