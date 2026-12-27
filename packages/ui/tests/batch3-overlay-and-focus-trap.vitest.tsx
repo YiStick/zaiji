@@ -80,9 +80,16 @@ describe("@zaiji/ui 批次 3 浮层栈、退场穿透与 StrictMode 焦点环回
       </Drawer>,
     );
 
-    fireEvent.keyDown(window, { key: "Escape" });
+    const siblingWindowEsc = vi.fn();
+    window.addEventListener("keydown", siblingWindowEsc);
+    try {
+      fireEvent.keyDown(window, { key: "Escape" });
+    } finally {
+      window.removeEventListener("keydown", siblingWindowEsc);
+    }
     expect(onConfirmClose).toHaveBeenCalledTimes(1);
     expect(onDrawerClose).not.toHaveBeenCalled();
+    expect(siblingWindowEsc).not.toHaveBeenCalled();
 
     rerender(
       <Drawer open onClose={onDrawerClose} title="父抽屉">

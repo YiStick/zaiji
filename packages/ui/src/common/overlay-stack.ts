@@ -28,6 +28,7 @@ function handleDocumentEscape(event: KeyboardEvent): void {
   if (!top) return;
   event.preventDefault();
   event.stopPropagation();
+  event.stopImmediatePropagation();
   if (top.isClosable()) {
     top.onEscape();
   }
