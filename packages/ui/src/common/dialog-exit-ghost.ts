@@ -4,14 +4,19 @@ import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 /** 退场残影兜底销毁额外缓冲时间（ms），防止 animationend 未触发时残留节点。 */
 const EXIT_GHOST_FALLBACK_BUFFER_MS = 80;
 
-/** 克隆树中需要剥离的无障碍与唯一标识属性，防止污染无障碍树或产生重复 id。 */
+/** 克隆树中需要剥离的无障碍、表单命名与自动聚焦属性，防止污染无障碍树或产生重复 id/name。 */
 const STRIP_ATTRS = [
   "id",
+  "name",
+  "autofocus",
   "role",
   "aria-modal",
   "aria-labelledby",
   "aria-describedby",
 ] as const;
+
+/** 克隆树中需剥离媒体源的标签集合，防止残影挂载到 body 时重复发起音视频网络请求或播放。 */
+const MEDIA_SRC_TAGS = new Set(["VIDEO", "AUDIO", "SOURCE"]);
 
 /** 单个滚动容器的偏移快照。 */
 interface ScrollSnapshot {
@@ -60,17 +65,23 @@ function restoreScrollSnapshots(
   }
 }
 
-/** 清洗克隆树的语义属性与交互能力，保证残影完全惰性且不阻挡底层页面操作。 */
+/** 清洗克隆树的语义属性、媒体源与交互能力，保证残影完全惰性且不阻挡底层页面操作。 */
 function sanitizeGhostTree(clone: HTMLElement): void {
   const allNodes = [clone, ...clone.querySelectorAll("*")];
   for (const node of allNodes) {
     for (const attr of STRIP_ATTRS) {
       node.removeAttribute(attr);
     }
+    if (MEDIA_SRC_TAGS.has(node.tagName)) {
+      node.removeAttribute("src");
+      node.removeAttribute("autoplay");
+    }
     if (node !== clone) {
       node.removeAttribute("tabindex");
     }
   }
+  clone.inert = true;
+  clone.setAttribute("inert", "");
   clone.setAttribute("aria-hidden", "true");
   clone.setAttribute("data-dialog-exit-ghost", "true");
   clone.tabIndex = -1;

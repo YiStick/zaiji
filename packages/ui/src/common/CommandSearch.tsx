@@ -9,6 +9,7 @@ import {
 import { CommandSearchTriggerButton } from "./command-search-row.tsx";
 import { useDialogExitGhost } from "./dialog-exit-ghost.ts";
 import { useDialogOrigin, type DialogOriginPoint } from "./dialog-origin.ts";
+import { useModalFocusTrap } from "./use-modal-focus-trap.ts";
 import { usePresence } from "./use-presence.ts";
 
 export {
@@ -62,6 +63,7 @@ export function CommandSearch({
   const { mounted, state } = usePresence(paletteOpen, 240);
   useDialogOrigin(panelRef, paletteOpen, originPoint);
   useDialogExitGhost(wrapperRef, paletteOpen, 200);
+  useModalFocusTrap(panelRef, paletteOpen, { initialFocus: false });
 
   const setOpen = (next: boolean): void => {
     if (controlledOpen === undefined) setUncontrolledOpen(next);
@@ -121,6 +123,7 @@ export function CommandSearch({
               display: "grid",
               placeItems: "start center",
               padding: "8vh 16px 16px",
+              pointerEvents: state === "exiting" ? "none" : undefined,
             }}
           >
             <div

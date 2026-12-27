@@ -7,12 +7,17 @@ use crate::{
 use serde::Serialize;
 use std::{
     sync::{
-        Condvar, Mutex,
+        Condvar, Mutex, MutexGuard,
         atomic::{AtomicBool, Ordering},
     },
     thread::{self, JoinHandle},
     time::Duration,
 };
+
+// 获取跨线程共享互斥锁，忽略中毒状态以保证异常后仍能恢复音量。
+fn lock_unpoisoned<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
+    mutex.lock().unwrap_or_else(|e| e.into_inner())
+}
 
 // 界面设置和后台错误跨线程共享；音频 COM 对象只留在工作线程。
 pub struct AudioState {
@@ -95,11 +100,7 @@ pub fn start(services: MultiServices) {
         let root = handle.paths.audio_dir();
         let preparation = (|| {
             if let Some(settings) = store::settings(&root)? {
-                *handle
-                    .audio
-                    .settings
-                    .lock()
-                    .unwrap_or_else(|e| e.into_inner()) = settings;
+                *lock_unpoisoned(&handle.audio.settings) = settings;
             }
             let mut sessions = SessionVolumes::new(root.clone(), true)?;
             if sessions.has_pending_originals() {
@@ -110,18 +111,14 @@ pub fn start(services: MultiServices) {
         let mut sessions = match preparation {
             Ok(sessions) => sessions,
             Err(error) => {
-                *handle.audio.error.lock().unwrap_or_else(|e| e.into_inner()) = Some(error);
+                *lock_unpoisoned(&handle.audio.error) = Some(error);
                 return;
             }
         };
         let mut guard_started = false;
         loop {
             let stopping = handle.audio.stopping.load(Ordering::Acquire);
-            let settings = *handle
-                .audio
-                .settings
-                .lock()
-                .unwrap_or_else(|e| e.into_inner());
+            let settings = *lock_unpoisoned(&handle.audio.settings);
             let need_guard = !stopping && (settings.enabled || sessions.has_pending_originals());
             let result = if need_guard && !guard_started {
                 match crate::multi_audio_guard::start(&root, &handle.paths.audio_guard_dir) {
@@ -150,20 +147,12 @@ pub fn start(services: MultiServices) {
                     })
                 }),
             };
-            *handle.audio.error.lock().unwrap_or_else(|e| e.into_inner()) = result.err();
-            *handle
-                .audio
-                .route_mismatches
-                .lock()
-                .unwrap_or_else(|e| e.into_inner()) = sessions.route_mismatches;
+            *lock_unpoisoned(&handle.audio.error) = result.err();
+            *lock_unpoisoned(&handle.audio.route_mismatches) = sessions.route_mismatches;
             if stopping {
                 break;
             }
-            let guard = handle
-                .audio
-                .settings
-                .lock()
-                .unwrap_or_else(|e| e.into_inner());
+            let guard = lock_unpoisoned(&handle.audio.settings);
             if handle.audio.stopping.load(Ordering::Acquire) {
                 continue;
             }
@@ -179,23 +168,14 @@ pub fn start(services: MultiServices) {
             }
         }
     });
-    *services
-        .audio
-        .worker
-        .lock()
-        .unwrap_or_else(|e| e.into_inner()) = Some(worker);
+    *lock_unpoisoned(&services.audio.worker) = Some(worker);
 }
 
 // 正常退出时立即唤醒并等待后台恢复音量；不会关闭游戏。
 pub fn shutdown(state: &AudioState) {
     state.stopping.store(true, Ordering::Release);
     state.wake.notify_all();
-    if let Some(worker) = state
-        .worker
-        .lock()
-        .unwrap_or_else(|e| e.into_inner())
-        .take()
-    {
+    if let Some(worker) = lock_unpoisoned(&state.worker).take() {
         let _ = worker.join();
     }
 }

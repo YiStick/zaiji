@@ -41,9 +41,16 @@ vi.mock("three", async (importOriginal) => {
   return { ...actual, WebGLRenderer: MockWebGLRenderer };
 });
 
-vi.mock("three/addons/loaders/GLTFLoader.js", () => ({
+vi.mock("three/examples/jsm/loaders/GLTFLoader.js", () => ({
   GLTFLoader: class {
-    loadAsync = mocks.loadAsync;
+    parse(
+      _buf: ArrayBuffer,
+      _path: string,
+      onLoad: (gltf: unknown) => void,
+      onError: (err: unknown) => void,
+    ) {
+      mocks.loadAsync().then(onLoad, onError);
+    }
   },
 }));
 
@@ -90,6 +97,10 @@ describe("@zaiji/stage3d 统一预览舞台与零重建热切", () => {
       rafs.push(cb),
     );
     vi.stubGlobal("cancelAnimationFrame", vi.fn());
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(new ArrayBuffer(16), { status: 200 })),
+    );
   });
   afterEach(() => vi.unstubAllGlobals());
 

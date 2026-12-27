@@ -1,4 +1,4 @@
-/** @file 单模型 3D 预览舞台 GLTF 异步加载、包围盒落地居中对齐与相机取景辅助。 */
+/** @file 单模型 3D 预览舞台 GLB 可取消加载、显存拆卸、包围盒落地居中对齐与相机取景辅助。 */
 import {
   AnimationMixer,
   Box3,
@@ -11,13 +11,22 @@ import {
   type PerspectiveCamera,
   type Scene,
 } from "three";
+import {
+  resolveStage3DPixelRatio,
+  type Stage3DQualityTier,
+} from "../core/index.ts";
 import { disposeThreeSubtree } from "./dispose-three.ts";
+import { parseGlbArrayBuffer } from "./glb-loader.ts";
 import type { OrbitCameraBinding } from "./viewport-orbit.ts";
-import type { StagePreviewStage } from "./viewport-types.ts";
+import type {
+  StagePreviewStage,
+  StageWebGLRendererLike,
+} from "./viewport-types.ts";
 
 /** WebGL 初始化失败时返回的安全空操作预览控制柄。 */
 export const NOOP_PREVIEW_STAGE: StagePreviewStage = {
   playAction: () => false,
+  setModel: () => undefined,
   setQuality: () => undefined,
   resetView: () => undefined,
   dispose: () => undefined,
@@ -31,11 +40,49 @@ export interface PreviewLoadedGltfResult {
   readonly fallbackClipName: string;
 }
 
-/** 异步加载 GLTF 并完成缩放、接地对齐、轨道相机拟合与默认动画混合器绑定。 */
+/** 按画布物理尺寸与当前画质档位同步预览渲染器像素比及透视相机宽高比。 */
+export function syncPreviewRendererSize(
+  canvas: HTMLCanvasElement,
+  renderer: Pick<StageWebGLRendererLike, "setPixelRatio" | "setSize">,
+  camera: PerspectiveCamera,
+  quality: Stage3DQualityTier,
+): void {
+  const w = Math.max(canvas.clientWidth, 1);
+  const h = Math.max(canvas.clientHeight, 1);
+  renderer.setPixelRatio(
+    resolveStage3DPixelRatio(
+      w,
+      h,
+      window.devicePixelRatio || 1,
+      quality,
+      "stage",
+    ),
+  );
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+
+/** 停止混合器并深度释放当前已挂载预览模型的骨骼、材质与贴图显存。 */
+export function teardownPreviewModel(
+  model: Object3D | undefined,
+  mixer: AnimationMixer | undefined,
+  clipByName: Map<string, AnimationClip>,
+): void {
+  mixer?.stopAllAction();
+  if (model) {
+    mixer?.uncacheRoot(model);
+    disposeThreeSubtree(model);
+  }
+  clipByName.clear();
+}
+
+/** 基于支持 AbortSignal 的 fetch + parseGlbArrayBuffer 加载模型并完成接地对齐与混合器绑定。 */
 export function loadAndMountPreviewModel(params: {
   readonly modelUrl: string;
   readonly scale: number;
   readonly floorOffset: number;
+  readonly signal: AbortSignal;
   readonly scene: Scene;
   readonly camera: PerspectiveCamera;
   readonly orbit: OrbitCameraBinding;
@@ -46,20 +93,35 @@ export function loadAndMountPreviewModel(params: {
   readonly onLoaded: (result: PreviewLoadedGltfResult) => void;
   readonly onError: (reason: unknown) => void;
 }): void {
-  void import("three/addons/loaders/GLTFLoader.js")
-    .then(({ GLTFLoader }) => new GLTFLoader().loadAsync(params.modelUrl))
-    .then((gltf) => {
-      if (params.isStopped()) {
-        disposeThreeSubtree(gltf.scene);
+  const isCancelled = (): boolean =>
+    params.signal.aborted || params.isStopped();
+  const slashIdx = params.modelUrl.lastIndexOf("/");
+  const baseDir = slashIdx >= 0 ? params.modelUrl.slice(0, slashIdx + 1) : "";
+
+  void fetch(params.modelUrl, { signal: params.signal })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${params.modelUrl}`);
+      }
+      return response.arrayBuffer();
+    })
+    .then((buffer) => {
+      if (isCancelled()) return null;
+      return parseGlbArrayBuffer(buffer, baseDir);
+    })
+    .then((parsed) => {
+      if (!parsed) return;
+      if (isCancelled()) {
+        disposeThreeSubtree(parsed.root);
         return;
       }
-      const model = gltf.scene;
+      const model = parsed.root;
       params.applyModelQuality(model);
       model.scale.setScalar(params.scale);
-      params.onClipsLoaded?.(gltf.animations);
+      params.onClipsLoaded?.(parsed.animations);
 
       const clipByName = new Map(
-        gltf.animations.filter((c) => c.duration > 0).map((c) => [c.name, c]),
+        parsed.animations.filter((c) => c.duration > 0).map((c) => [c.name, c]),
       );
       const fallbackClipName = clipByName.has("idle")
         ? "idle"
@@ -69,7 +131,7 @@ export function loadAndMountPreviewModel(params: {
       if (clipByName.size > 0) {
         mixer = new AnimationMixer(model);
         mixer.addEventListener("finished", () => {
-          if (!params.isStopped()) {
+          if (!isCancelled()) {
             params.onFinishedNonFallback(fallbackClipName);
           }
         });
@@ -93,7 +155,7 @@ export function loadAndMountPreviewModel(params: {
       params.onLoaded({ model, mixer, clipByName, fallbackClipName });
     })
     .catch((reason) => {
-      if (!params.isStopped()) params.onError(reason);
+      if (!isCancelled()) params.onError(reason);
     });
 }
 

@@ -24,12 +24,18 @@ export interface SlicedSpriteResult {
 
 /** 子图 PNG 编码最大并发度，兼顾多核吞吐与内存峰值上界。 */
 const PNG_ENCODE_CONCURRENCY = 4;
+/** 单张输入图集允许解码的最大像素总数（8192 × 8192 = 67,108,864 像素）。 */
+export const MAX_ATLAS_INPUT_PIXELS = 8192 * 8192;
+/** 单批拆帧允许分配的最大累计子帧像素预算（134,217,728 像素）。 */
+export const MAX_BATCH_SLICED_PIXELS = MAX_ATLAS_INPUT_PIXELS * 2;
 
-/** 计算图像解码后原始 RGBA 像素缓冲区的 SHA-256（不受 PNG 元数据干扰）。 */
+/** 计算图像解码后原始 RGBA 像素缓冲区的 SHA-256（不受 PNG 元数据干扰，受像素上限保护防解压炸弹）。 */
 export async function computeImagePixelSha256(
   imageBuffer: Buffer,
 ): Promise<string> {
-  const { data } = await sharp(imageBuffer)
+  const { data } = await sharp(imageBuffer, {
+    limitInputPixels: MAX_ATLAS_INPUT_PIXELS,
+  })
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
@@ -50,6 +56,16 @@ export function extractAtlasFrameRgba(
   atlasHeight: number,
   frame: AtlasFrameSpec,
 ): Buffer {
+  if (
+    !Number.isInteger(atlasWidth) ||
+    !Number.isInteger(atlasHeight) ||
+    atlasWidth <= 0 ||
+    atlasHeight <= 0 ||
+    atlasWidth * atlasHeight > MAX_ATLAS_INPUT_PIXELS ||
+    fullRgba.length < atlasWidth * atlasHeight * 4
+  ) {
+    throw new RangeError("图集 RGBA 像素缓冲区尺寸非法或字节长度不足 4 通道");
+  }
   const { x, y, width, height, rotated = false } = frame;
   if (
     !Number.isInteger(x) ||
@@ -106,7 +122,18 @@ export async function sliceAtlasFramesWithSharp(
   frames: readonly AtlasFrameSpec[],
 ): Promise<SlicedSpriteResult[]> {
   if (frames.length === 0) return [];
-  const { data: fullRgba, info } = await sharp(atlasPng)
+  let totalPixels = 0;
+  for (const f of frames) {
+    if (f.width > 0 && f.height > 0) {
+      totalPixels += f.width * f.height;
+      if (totalPixels > MAX_BATCH_SLICED_PIXELS) {
+        throw new RangeError("单批图集拆帧累计像素超出安全内存预算");
+      }
+    }
+  }
+  const { data: fullRgba, info } = await sharp(atlasPng, {
+    limitInputPixels: MAX_ATLAS_INPUT_PIXELS,
+  })
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });

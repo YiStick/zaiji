@@ -13,6 +13,7 @@ import {
   filterCommandSearchItems,
   type CommandSearchItem,
 } from "./command-search-utils.ts";
+import { useOverlayEscapeLayer } from "./overlay-stack.ts";
 import { SearchBar } from "./SearchAndPagination.tsx";
 
 export {
@@ -79,22 +80,14 @@ export function CommandSearchPanel({
     if (autoFocus) wrapRef.current?.querySelector("input")?.focus();
   }, [autoFocus]);
 
-  useEffect(() => {
-    if (!hasCloseHandler || typeof document === "undefined") return undefined;
-    const onGlobalKey = (e: KeyboardEvent): void => {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
-      e.preventDefault();
-      e.stopPropagation();
-      if (queryRef.current) {
-        setQuery("");
-        setActiveIndex(0);
-      } else {
-        closeRef.current?.();
-      }
-    };
-    document.addEventListener("keydown", onGlobalKey);
-    return () => document.removeEventListener("keydown", onGlobalKey);
-  }, [hasCloseHandler]);
+  useOverlayEscapeLayer(hasCloseHandler, () => {
+    if (queryRef.current) {
+      setQuery("");
+      setActiveIndex(0);
+    } else {
+      closeRef.current?.();
+    }
+  });
 
   return (
     <div
@@ -113,10 +106,6 @@ export function CommandSearchPanel({
             e.preventDefault();
             onSelect(picked);
           }
-        } else if (e.key === "Escape" && !query && onRequestClose) {
-          e.preventDefault();
-          e.stopPropagation();
-          onRequestClose();
         }
       }}
     >

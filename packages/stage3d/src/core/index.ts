@@ -51,7 +51,13 @@ export {
   type StageWebGLRendererOptions,
 } from "./material-quality.ts";
 export {
+  releaseRendererContext,
+  type ReleasableWebGLRenderer,
+} from "./release-context.ts";
+export {
+  DISPOSED_ROOT_MARK,
   disposeMaterialDeep,
   disposeThreeSubtree,
+  isDisposedThreeRoot,
   type DisposeStats,
 } from "../shared/dispose-three.ts";

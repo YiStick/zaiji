@@ -1,6 +1,9 @@
 /** @file 3D 模型切模竞态中止与旧模型深度显存释放状态机 Hook。 */
 import { useEffect, useState } from "react";
-import { disposeThreeSubtree } from "./shared/dispose-three.ts";
+import {
+  disposeThreeSubtree,
+  isDisposedThreeRoot,
+} from "./shared/dispose-three.ts";
 import type {
   Stage3DLoadedPayload,
   Stage3DModelLoader,
@@ -50,7 +53,18 @@ export function useStage3DModel(
     loader(spec, controller.signal)
       .then((nextPayload) => {
         if (cancelled || controller.signal.aborted) {
-          disposeThreeSubtree(nextPayload.root);
+          if (!isDisposedThreeRoot(nextPayload.root)) {
+            disposeThreeSubtree(nextPayload.root);
+          }
+          return;
+        }
+        if (isDisposedThreeRoot(nextPayload.root)) {
+          setState({
+            status: "error",
+            payload: null,
+            errorMessage:
+              "3D 模型载荷已被释放，禁止跨实例复用已销毁的 Object3D 根节点",
+          });
           return;
         }
         setState({

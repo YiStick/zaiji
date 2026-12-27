@@ -10,6 +10,7 @@ import { createPortal } from "react-dom";
 import { FanMenuStage } from "./FanMenuStage.tsx";
 import { computeFanLayout, type FanMenuItem } from "./fan-menu-geometry.ts";
 import type { FanMenuProps } from "./fan-menu-types.ts";
+import { useOverlayEscapeLayer } from "./overlay-stack.ts";
 
 export type { FanMenuProps };
 
@@ -62,6 +63,8 @@ export function FanMenu({
       ? activeIdx
       : findFirstEnabledIndex(currentItems);
 
+  useOverlayEscapeLayer(open && !inline, onClose);
+
   useEffect(() => {
     if (!open) {
       setStackIds([]);
@@ -74,17 +77,9 @@ export function FanMenu({
     const onPointerDown = (e: MouseEvent): void => {
       if (!rootRef.current?.contains(e.target as Node)) onCloseRef.current();
     };
-    const onGlobalKey = (e: globalThis.KeyboardEvent): void => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onCloseRef.current();
-      }
-    };
     document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onGlobalKey);
     return () => {
       document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onGlobalKey);
     };
   }, [open, inline]);
 

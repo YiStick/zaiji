@@ -1,15 +1,11 @@
 /** @file 全窗居中实底模态弹框 Dialog（--z-idx-dialog: 500）。 */
-import {
-  useEffect,
-  useId,
-  useRef,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useId, useRef, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { IconButton } from "../base/IconButton.tsx";
 import { useDialogExitGhost } from "./dialog-exit-ghost.ts";
 import { useDialogOrigin, type DialogOriginPoint } from "./dialog-origin.ts";
+import { useOverlayEscapeLayer } from "./overlay-stack.ts";
+import { useModalFocusTrap } from "./use-modal-focus-trap.ts";
 import { usePresence } from "./use-presence.ts";
 
 /** 对话框宽度档位。 */
@@ -68,32 +64,11 @@ export function Dialog({
   const titleId = useId();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
-  const closableRef = useRef(closable);
-  closableRef.current = closable;
   const { mounted, state } = usePresence(open, 240);
   useDialogOrigin(panelRef, open, originPoint);
   useDialogExitGhost(wrapperRef, open, 200);
-
-  useEffect(() => {
-    if (!open || typeof document === "undefined") return undefined;
-    triggerRef.current = document.activeElement as HTMLElement | null;
-    panelRef.current?.focus();
-
-    const handleKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === "Escape" && closableRef.current) {
-        e.stopPropagation();
-        onCloseRef.current();
-      }
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      triggerRef.current?.focus?.();
-    };
-  }, [open]);
+  useModalFocusTrap(panelRef, open);
+  useOverlayEscapeLayer(open, onClose, closable);
 
   if (!mounted || typeof document === "undefined") return null;
 
@@ -108,6 +83,7 @@ export function Dialog({
           display: "grid",
           placeItems: "center",
           padding: 16,
+          pointerEvents: state === "exiting" ? "none" : undefined,
           "--z-dialog-width": `${DIALOG_WIDTH_PX[size]}px`,
         } as CSSProperties
       }

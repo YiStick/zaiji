@@ -1,7 +1,9 @@
 /** @file 右侧三档宽度滑出抽屉组件（Portal 全窗挂载、Esc 关闭与焦点归还）。 */
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { IconButton } from "../base/IconButton.tsx";
+import { useOverlayEscapeLayer } from "./overlay-stack.ts";
+import { useModalFocusTrap } from "./use-modal-focus-trap.ts";
 import { usePresence } from "./use-presence.ts";
 
 /** 抽屉标准三档宽度预设（sm 380 / md 440 / lg 520px）。 */
@@ -47,33 +49,21 @@ export function Drawer({
 }: DrawerProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
   const { mounted, state } = usePresence(open, 160);
-
-  useEffect(() => {
-    if (!open || typeof document === "undefined") return undefined;
-    triggerRef.current = document.activeElement as HTMLElement | null;
-    panelRef.current?.focus();
-
-    const handleKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        onCloseRef.current();
-      }
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      triggerRef.current?.focus?.();
-    };
-  }, [open]);
+  useModalFocusTrap(panelRef, open);
+  useOverlayEscapeLayer(open, onClose);
 
   if (!mounted || typeof document === "undefined") return null;
 
   return createPortal(
-    <div style={{ position: "fixed", inset: 0, zIndex: "var(--z-idx-drawer)" }}>
+    <div
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: "var(--z-idx-drawer)",
+        pointerEvents: state === "exiting" ? "none" : undefined,
+      }}
+    >
       <div
         className="z-backdrop"
         data-state={state}

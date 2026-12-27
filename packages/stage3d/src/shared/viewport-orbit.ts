@@ -12,7 +12,7 @@ export interface OrbitCameraBinding {
   readonly isDragging: () => boolean;
   readonly rotateAuto: (deltaYaw: number) => void;
   readonly fit: (nextTargetY: number, nextBaseDist: number) => void;
-  readonly reset: () => void;
+  readonly reset: (nextInitialYaw?: number) => void;
   readonly dispose: () => void;
 }
 
@@ -24,7 +24,7 @@ export function attachOrbitCamera(
   baseDist: number,
   options?: { readonly initialYaw?: number; readonly onInteract?: () => void },
 ): OrbitCameraBinding {
-  const initialYaw = options?.initialYaw ?? 0;
+  let initialYaw = options?.initialYaw ?? 0;
   let yaw = initialYaw;
   let pitch = 0.08;
   let zoom = 1;
@@ -91,7 +91,8 @@ export function attachOrbitCamera(
       distBase = nextBaseDist;
       sync();
     },
-    reset: () => {
+    reset: (nextInitialYaw) => {
+      if (nextInitialYaw !== undefined) initialYaw = nextInitialYaw;
       yaw = initialYaw;
       pitch = 0.08;
       zoom = 1;

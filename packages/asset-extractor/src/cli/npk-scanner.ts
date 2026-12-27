@@ -80,6 +80,7 @@ export function scanNpkFileReadonly(
     const maxBudget = Math.min(fileLen * 2, MAX_TOTAL_HASH_HARD_CAP_BYTES);
     let totalHashed = 0;
     const rangeCache = new Map<string, string>();
+    const indexByKey = new Map<string, number>();
     const entries: SnapshotEntryRecord[] = [];
 
     for (let i = 0; i < entryCount; i += 1) {
@@ -89,6 +90,8 @@ export function scanNpkFileReadonly(
       const compressedSize = table.readUInt32LE(base + 8);
       const rawSize = table.readUInt32LE(base + 12);
       const expectedCrc = table.readUInt32LE(base + 16);
+      const compressFlag = table.readUInt16LE(base + 24);
+      const metaFallback = `meta:${expectedCrc.toString(16).padStart(8, "0")}:${compressedSize}:${rawSize}:${compressFlag}`;
       const cacheKey = `${offset}:${compressedSize}`;
       const validRange =
         compressedSize > 0 &&
@@ -98,7 +101,7 @@ export function scanNpkFileReadonly(
       let sha256: string;
       const cached = validRange ? rangeCache.get(cacheKey) : undefined;
       if (!validRange) {
-        sha256 = `meta:${expectedCrc.toString(16).padStart(8, "0")}:${compressedSize}:${rawSize}`;
+        sha256 = metaFallback;
       } else if (cached !== undefined) {
         sha256 = cached;
       } else if (totalHashed + compressedSize <= maxBudget) {
@@ -109,15 +112,19 @@ export function scanNpkFileReadonly(
           rangeCache.set(cacheKey, sha256);
         }
       } else {
-        sha256 = `meta:${expectedCrc.toString(16).padStart(8, "0")}:${compressedSize}:${rawSize}`;
+        sha256 = metaFallback;
       }
 
       const keyHex = keyHashNum.toString(16).padStart(8, "0");
-      entries.push({
-        keyHash: packagePrefix ? `${packagePrefix}:${keyHex}` : keyHex,
-        rawSize,
-        sha256,
-      });
+      const keyHash = packagePrefix ? `${packagePrefix}:${keyHex}` : keyHex;
+      const record: SnapshotEntryRecord = { keyHash, rawSize, sha256 };
+      const prevIdx = indexByKey.get(keyHash);
+      if (prevIdx !== undefined) {
+        entries[prevIdx] = record;
+      } else {
+        indexByKey.set(keyHash, entries.length);
+        entries.push(record);
+      }
     }
     return entries;
   } finally {

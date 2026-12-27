@@ -6,6 +6,7 @@ import {
   createStageFrameLoop,
   createStagePowerTracker,
   normalizeStage3DQuality,
+  releaseRendererContext,
   resolveStage3DPixelRatio,
   watchDevicePixelRatio,
   type Stage3DQualityTier,
@@ -192,7 +193,7 @@ export function mountStageViewport(
       keyLight.shadow.map?.dispose();
       keyLight.shadow.map = null;
       decor.dispose();
-      renderer.dispose();
+      releaseRendererContext(canvas, renderer);
     },
   };
 }

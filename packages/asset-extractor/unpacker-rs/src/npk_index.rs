@@ -36,18 +36,19 @@ pub struct IndexDiffReport {
     pub unchanged_count: usize,
 }
 
+/// 按偏移安全读取固定长度小端字节切片。
+fn read_le<const N: usize>(buf: &[u8], pos: usize) -> Result<[u8; N], String> {
+    buf.get(pos..pos + N)
+        .and_then(|b| b.try_into().ok())
+        .ok_or_else(|| format!("索引越界：pos={pos}"))
+}
+
 fn read_u32_le(buf: &[u8], pos: usize) -> Result<u32, String> {
-    let s = buf
-        .get(pos..pos + 4)
-        .ok_or_else(|| format!("索引越界：pos={pos}"))?;
-    Ok(u32::from_le_bytes([s[0], s[1], s[2], s[3]]))
+    read_le::<4>(buf, pos).map(u32::from_le_bytes)
 }
 
 fn read_u16_le(buf: &[u8], pos: usize) -> Result<u16, String> {
-    let s = buf
-        .get(pos..pos + 2)
-        .ok_or_else(|| format!("索引越界：pos={pos}"))?;
-    Ok(u16::from_le_bytes([s[0], s[1]]))
+    read_le::<2>(buf, pos).map(u16::from_le_bytes)
 }
 
 /// 校验 24 字节 NXPK 头部并计算安全的 `(entry_count, index_offset, table_bytes)`。
@@ -75,7 +76,7 @@ fn parse_nxpk_header(header: &[u8], total_len: u64) -> Result<(usize, u64, u64),
     Ok((entry_count, index_offset, table_bytes))
 }
 
-/// 按区间去重缓存与累计读取预算解析索引表，阻断重叠偏移 I/O 放大。
+/// 按区间去重缓存、累计读取预算与重复 `key_hash` 末条覆盖语义解析索引表。
 fn parse_index_table_with_budget<F>(
     table: &[u8],
     entry_count: usize,
@@ -90,6 +91,7 @@ where
         .min(MAX_TOTAL_HASH_HARD_CAP_BYTES);
     let mut total_hashed = 0u64;
     let mut range_cache: HashMap<(u32, u32), String> = HashMap::new();
+    let mut index_by_key: HashMap<u32, usize> = HashMap::with_capacity(entry_count);
     let mut entries = Vec::with_capacity(entry_count);
 
     for i in 0..entry_count {
@@ -101,37 +103,40 @@ where
         let expected_crc = read_u32_le(table, base + 16)?;
         let compress_flag = read_u16_le(table, base + 24)?;
         let size_u64 = u64::from(compressed_size);
-        let valid_range = compressed_size > 0
+        let in_bounds = compressed_size > 0
             && size_u64 <= MAX_ENTRY_HASH_BYTES
-            && u64::from(offset)
-                .checked_add(size_u64)
-                .is_some_and(|end| end <= total_len);
-
-        let fingerprint = if !valid_range {
-            format!("meta:{expected_crc:08x}:{compressed_size}:{raw_size}")
+            && u64::from(offset) + size_u64 <= total_len;
+        let meta_fp =
+            || format!("meta:{expected_crc:08x}:{compressed_size}:{raw_size}:{compress_flag}");
+        let next_hashed = total_hashed + size_u64;
+        let fingerprint = if !in_bounds {
+            meta_fp()
         } else if let Some(cached) = range_cache.get(&(offset, compressed_size)) {
             cached.clone()
-        } else if let Some(next) = total_hashed
-            .checked_add(size_u64)
-            .filter(|&sum| sum <= max_budget)
-        {
+        } else if next_hashed <= max_budget {
             let digest = hash_slice(u64::from(offset), compressed_size as usize)?;
-            total_hashed = next;
+            total_hashed = next_hashed;
             if range_cache.len() < MAX_RANGE_CACHE_ENTRIES {
                 range_cache.insert((offset, compressed_size), digest.clone());
             }
             digest
         } else {
-            format!("meta:{expected_crc:08x}:{compressed_size}:{raw_size}")
+            meta_fp()
         };
-        entries.push(NpkIndexEntry {
+        let entry = NpkIndexEntry {
             key_hash,
             offset,
             compressed_size,
             raw_size,
             compress_flag,
             fingerprint,
-        });
+        };
+        if let Some(&pos) = index_by_key.get(&key_hash) {
+            entries[pos] = entry;
+        } else {
+            index_by_key.insert(key_hash, entries.len());
+            entries.push(entry);
+        }
     }
     Ok(entries)
 }
@@ -143,10 +148,10 @@ pub fn parse_npk_index_bytes(bytes: &[u8]) -> Result<Vec<NpkIndexEntry>, String>
         parse_nxpk_header(bytes.get(0..24).unwrap_or(bytes), total_len)?;
     let start = idx_off as usize;
     parse_index_table_with_budget(
-        &bytes[start..start + (tbl_len as usize)],
+        &bytes[start..start + tbl_len as usize],
         count,
         total_len,
-        |off, len| Ok(sha256_hex(&bytes[off as usize..off as usize + len])),
+        |o, n| Ok(sha256_hex(&bytes[o as usize..o as usize + n])),
     )
 }
 
@@ -176,31 +181,28 @@ pub fn diff_index_entries(
 
 /// 以严格只读文件句柄按需 `Seek` 扫描本机静态包头部、索引表与条目指纹，防 OOM 与重叠偏移放大。
 pub fn scan_package_file_readonly(path: &Path) -> Result<Vec<NpkIndexEntry>, String> {
-    let mut file = File::open(path).map_err(|err| format!("只读打开静态包失败：{err}"))?;
-    let file_len = file
-        .metadata()
-        .map_err(|err| format!("读取静态包元信息失败：{err}"))?
-        .len();
+    let err = |label: &'static str| move |e: std::io::Error| format!("{label}：{e}");
+    let mut file = File::open(path).map_err(err("只读打开静态包失败"))?;
+    let file_len = file.metadata().map_err(err("读取静态包元信息失败"))?.len();
     if file_len < 24 {
         return Err("文件长度不足 NXPK 最小头部 24 字节".to_string());
     }
     let mut header = [0u8; 24];
     file.read_exact(&mut header)
-        .map_err(|err| format!("读取静态包头部失败：{err}"))?;
+        .map_err(err("读取静态包头部失败"))?;
     let (count, idx_off, tbl_len) = parse_nxpk_header(&header, file_len)?;
     file.seek(SeekFrom::Start(idx_off))
-        .map_err(|err| format!("定位静态包索引表失败：{err}"))?;
+        .map_err(err("定位静态包索引表失败"))?;
     let mut table = vec![0u8; tbl_len as usize];
     file.read_exact(&mut table)
-        .map_err(|err| format!("读取静态包索引表失败：{err}"))?;
-
+        .map_err(err("读取静态包索引表失败"))?;
     let mut scratch = Vec::new();
     parse_index_table_with_budget(&table, count, file_len, |offset, len| {
         file.seek(SeekFrom::Start(offset))
-            .map_err(|err| format!("定位静态包条目失败：{err}"))?;
+            .map_err(err("定位静态包条目失败"))?;
         scratch.resize(len, 0);
         file.read_exact(&mut scratch)
-            .map_err(|err| format!("读取静态包条目失败：{err}"))?;
+            .map_err(err("读取静态包条目失败"))?;
         Ok(sha256_hex(&scratch))
     })
 }

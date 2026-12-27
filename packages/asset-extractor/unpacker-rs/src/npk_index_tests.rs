@@ -180,3 +180,25 @@ fn escapes_rfc8259_json_control_chars_and_windows_paths() {
         r#"路径\"C:\\Games\\阴阳师\\bad'file\"\n\r\t\b\f\u0000\u001b"#
     );
 }
+
+#[test]
+fn deduplicates_duplicate_key_hashes_last_wins_and_includes_compress_flag_in_meta() {
+    let data = b"patched-payload";
+    let idx_off = (24 + data.len()) as u32;
+    let mut pkg = Vec::from(&b"NXPK"[..]);
+    pkg.extend_from_slice(&2u32.to_le_bytes());
+    pkg.extend_from_slice(&[0u8; 12]);
+    pkg.extend_from_slice(&idx_off.to_le_bytes());
+    pkg.extend_from_slice(data);
+    for flag in [1u16, 2u16] {
+        for word in [0x777u32, 24, 0, 128, 0xaabbccdd, 0] {
+            pkg.extend_from_slice(&word.to_le_bytes());
+        }
+        pkg.extend_from_slice(&flag.to_le_bytes());
+        pkg.extend_from_slice(&0u16.to_le_bytes());
+    }
+    let parsed = parse_npk_index_bytes(&pkg).expect("重复 key_hash 解析应成功去重");
+    assert_eq!(parsed.len(), 1);
+    assert_eq!(parsed[0].compress_flag, 2);
+    assert_eq!(parsed[0].fingerprint, "meta:aabbccdd:0:128:2");
+}
