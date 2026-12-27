@@ -110,16 +110,33 @@ pub(crate) fn cancel_deferral() {
     DEFER_DEADLINE_MS.store(0, Ordering::Release);
 }
 
-/// 批量启动全部完成并排列后调用：在后台统一启用最大化按钮并应用已保存的固定尺寸偏好，不阻塞界面。
+/// 批量启动全部完成并排列后调用：在后台统一启用最大化按钮并应用固定尺寸偏好，遇窗口瞬时忙碌做短退避重试。
 pub fn resume_after_batch(launch: Arc<LaunchState>) {
     cancel_deferral();
     std::thread::spawn(move || {
-        let Ok(_update) = UPDATE.lock() else {
-            return;
-        };
-        let locked = decision(POLICY.load(Ordering::Acquire), false).flatten();
-        if let Err(error) = apply_running(&launch, locked) {
-            crate::logging::warn("multi", &format!("启动完成后应用窗口缩放样式失败：{error}"));
+        for attempt in 0..3 {
+            let outcome = {
+                let Ok(_update) = UPDATE.lock() else {
+                    return;
+                };
+                if deferred() {
+                    return;
+                }
+                let locked = decision(POLICY.load(Ordering::Acquire), false).flatten();
+                apply_running(&launch, locked)
+            };
+            match outcome {
+                Ok(()) => return,
+                Err(_) if attempt < 2 => {
+                    std::thread::sleep(std::time::Duration::from_millis(60));
+                }
+                Err(error) => {
+                    crate::logging::warn(
+                        "multi",
+                        &format!("启动完成后应用窗口缩放样式失败：{error}"),
+                    );
+                }
+            }
         }
     });
 }
@@ -140,6 +157,11 @@ fn apply_running(state: &LaunchState, locked: Option<bool>) -> Result<(), String
         match multi_layout_targets::resolve(group, state) {
             Ok(windows) => {
                 for hwnd in windows.into_values() {
+                    if !crate::multi_window_responsive::is_responsive_window(hwnd) {
+                        first_error
+                            .get_or_insert_with(|| "部分游戏窗口暂未响应，请稍后重试。".to_owned());
+                        continue;
+                    }
                     if let Err(error) = super::apply_policy(hwnd, locked) {
                         first_error.get_or_insert(error);
                     }
@@ -182,24 +204,5 @@ pub fn configure_window_size_lock(
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn deferral_skips_every_policy_and_unknown_policy_still_enables_maximize() {
-        assert_eq!(decision(LOCKED, true), None);
-        assert_eq!(decision(UNLOCKED, true), None);
-        assert_eq!(decision(0, true), None);
-        assert_eq!(decision(LOCKED, false), Some(Some(true)));
-        assert_eq!(decision(UNLOCKED, false), Some(Some(false)));
-        assert_eq!(decision(0, false), Some(None));
-    }
-
-    #[test]
-    fn deferral_expires_by_deadline_and_can_be_cancelled() {
-        defer_until_batch_ends();
-        assert!(deferred());
-        cancel_deferral();
-        assert!(!deferred());
-    }
-}
+#[path = "multi_window_size_preference_tests.rs"]
+mod tests;

@@ -78,8 +78,11 @@ fn write_style(hwnd: HWND, value: u32) -> Result<(), String> {
     }
 }
 
-/// hwnd 是受管窗口，outer 为目标物理外框；为空时只刷新非客户区。
+/// hwnd 是受管窗口，outer 为目标物理外框；为空时只刷新非客户区（挂起窗口快速报错防阻塞）。
 fn refresh_frame(hwnd: HWND, outer: Option<RECT>) -> Result<(), String> {
+    if !crate::multi_window_responsive::is_responsive_window(hwnd) {
+        return Err("目标游戏窗口暂未响应，已跳过边框刷新。".into());
+    }
     // flags 保留原 Z 序和前台状态，尺寸和位置只在给定外框时修改。
     let flags = SWP_FRAMECHANGED | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOZORDER;
     let (x, y, width, height, flags) = if let Some(rect) = outer {

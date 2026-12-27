@@ -34,20 +34,24 @@ pub fn resolve(
                     frames.get(previous).copied().unwrap_or_default(),
                     frames.get(index).copied().unwrap_or_default(),
                 );
-                let ((ax, ay), (bx, by)) = (points[previous], points[index]);
-                // overlap_x/y 是实际交叠像素，horizontal/vertical 是允许共享的细边框。
-                let overlap_x = (ax + a.width).min(bx + b.width) - ax.max(bx);
-                let overlap_y = (ay + a.height).min(by + b.height) - ay.max(by);
-                let horizontal = if bx >= ax {
+                let ((ax, ay), (bx, by)) = (
+                    (i64::from(points[previous].0), i64::from(points[previous].1)),
+                    (i64::from(points[index].0), i64::from(points[index].1)),
+                );
+                // overlap_x/y 是实际交叠像素（i64 防溢出），horizontal/vertical 是允许共享的细边框。
+                let overlap_x = (ax + i64::from(a.width)).min(bx + i64::from(b.width)) - ax.max(bx);
+                let overlap_y =
+                    (ay + i64::from(a.height)).min(by + i64::from(b.height)) - ay.max(by);
+                let horizontal = i64::from(if bx >= ax {
                     shared_border(af.right, bf.left, 0)
                 } else {
                     shared_border(bf.right, af.left, 0)
-                };
-                let vertical = if by >= ay {
+                });
+                let vertical = i64::from(if by >= ay {
                     shared_vertical_border(af.bottom, bf.top, 0)
                 } else {
                     shared_vertical_border(bf.bottom, af.top, 0)
-                };
+                });
                 // 只处理上下边框间的小间隙；超出细边框的画面重叠是用户布局。
                 if overlap_x > horizontal
                     && vertical > 0
@@ -55,14 +59,15 @@ pub fn resolve(
                     && overlap_y < vertical
                 {
                     // point 只改变上下接缝，不改变横坐标或完整外框尺寸。
-                    let point = (
-                        bx,
-                        if by >= ay {
-                            ay + a.height - vertical
-                        } else {
-                            ay - b.height + vertical
-                        },
-                    );
+                    let next_y = if by >= ay {
+                        ay + i64::from(a.height) - vertical
+                    } else {
+                        ay - i64::from(b.height) + vertical
+                    };
+                    let Ok(next_y) = i32::try_from(next_y) else {
+                        continue;
+                    };
+                    let point = (points[index].0, next_y);
                     if !inside(work, b, bf, point, 0) {
                         continue;
                     }

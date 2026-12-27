@@ -2,9 +2,17 @@
 use super::{FrameInsets, WindowSize};
 use windows_sys::Win32::Foundation::RECT;
 
+/// 虚拟桌面窗口相对或绝对物理像素坐标安全边界（±65536），防止极端坐标触发 i32 算术溢出。
+pub const COORD_LIMIT: i32 = 65_536;
+
 /// 验证用户请求的游戏画面尺寸，实际带标题栏外框另行验证。
 pub fn valid_size(width: i32, height: i32) -> bool {
     (320..=7680).contains(&width) && (200..=4320).contains(&height)
+}
+
+/// 验证窗口目标或自定义坐标位于合理的虚拟桌面物理像素范围内。
+pub fn valid_coord(x: i32, y: i32) -> bool {
+    (-COORD_LIMIT..=COORD_LIMIT).contains(&x) && (-COORD_LIMIT..=COORD_LIMIT).contains(&y)
 }
 
 /// 左右零间距重叠双方完整透明细边框（确保 4K 3×1280 严丝合缝铺满）；非零间距不重叠。

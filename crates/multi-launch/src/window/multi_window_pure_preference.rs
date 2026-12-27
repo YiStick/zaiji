@@ -84,6 +84,13 @@ fn apply_running(state: &LaunchState, target: bool) {
             continue;
         };
         for hwnd in windows.into_values() {
+            if !crate::multi_window_responsive::is_responsive_window(hwnd) {
+                crate::logging::warn(
+                    "multi",
+                    "跳过暂未响应的游戏窗口纯享样式切换，避免挂起客户端。",
+                );
+                continue;
+            }
             if let Err(error) = crate::multi_window_pure_mode::apply(hwnd, target) {
                 crate::logging::warn("multi", &format!("应用游戏纯享模式失败：{error}"));
             }

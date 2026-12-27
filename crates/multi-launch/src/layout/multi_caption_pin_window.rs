@@ -18,7 +18,7 @@ use windows_sys::Win32::{
     UI::{
         HiDpi::GetDpiForWindow,
         WindowsAndMessaging::{
-            GetForegroundWindow, IsIconic, IsWindowVisible, SW_HIDE, ShowWindowAsync,
+            DestroyWindow, GetForegroundWindow, IsIconic, IsWindowVisible, SW_HIDE, ShowWindowAsync,
         },
     },
 };
@@ -76,11 +76,23 @@ pub(crate) fn sync_owner(owner: HWND, pid: u32) -> Result<AlignOutcome, String> 
     let need_create = OVERLAYS.with(|map| map.try_borrow().is_ok_and(|m| !m.contains_key(&key)));
     if need_create {
         let hwnd = create_overlay_window(owner)?;
-        OVERLAYS.with(|map| {
-            if let Ok(mut m) = map.try_borrow_mut() {
-                m.insert(key, PinOverlay::new(owner, hwnd));
+        let (inserted, replaced) = OVERLAYS.with(|map| match map.try_borrow_mut() {
+            Ok(mut m) => {
+                let old = m
+                    .insert(key, PinOverlay::new(owner, hwnd))
+                    .map(|mut prev| prev.take_cleanup());
+                (true, old)
             }
+            Err(_) => (false, None),
         });
+        if !inserted {
+            // SAFETY: OVERLAYS 处于重入借用，立即销毁刚创建的本线程浮层窗口以杜绝顶层 HWND 泄漏。
+            unsafe { DestroyWindow(hwnd) };
+            return Ok(AlignOutcome::Pending);
+        }
+        if let Some((old_owner, old_overlay, old_pins)) = replaced {
+            destroy_and_restore(old_owner, old_overlay, old_pins);
+        }
         #[cfg(test)]
         #[cfg(feature = "win32-desktop-tests")]
         crate::multi_caption_pin_store::record_test_overlay(key, Some(hwnd as usize));

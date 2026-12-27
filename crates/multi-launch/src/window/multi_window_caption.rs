@@ -79,14 +79,17 @@ fn is_visible_owned_pin(hwnd: HWND, owner: HWND, expected_pid: u32) -> bool {
     length > 0 && String::from_utf16_lossy(&name[..length as usize]) == "Win32Window0title"
 }
 
-/// EnumWindows 回调：收集所有属于目标主窗且当前可见的原游戏图钉句柄。
+/// EnumWindows 回调：收集所有属于目标主窗且当前可见的原游戏图钉句柄（catch_unwind 防跨 FFI 展开）。
 unsafe extern "system" fn visit_game_pin(hwnd: HWND, data: LPARAM) -> i32 {
-    // SAFETY: search 借用本次同步 EnumWindows 传入且存活的 PinSearch。
-    let search = unsafe { &mut *(data as *mut PinSearch) };
-    if is_visible_owned_pin(hwnd, search.owner, search.pid) {
-        search.pins.push(hwnd);
-    }
-    1
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        // SAFETY: search 借用本次同步 EnumWindows 传入且存活的 PinSearch。
+        let search = unsafe { &mut *(data as *mut PinSearch) };
+        if is_visible_owned_pin(hwnd, search.owner, search.pid) {
+            search.pins.push(hwnd);
+        }
+        1
+    }))
+    .unwrap_or(1)
 }
 
 /// 查找受管主窗下当前可见的同进程 Win32Window0title 列表，供隐藏并登记退出恢复。

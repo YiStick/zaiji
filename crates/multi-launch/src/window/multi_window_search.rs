@@ -45,30 +45,33 @@ fn main_window_area(hwnd: HWND) -> Option<i64> {
     candidate_area(rect)
 }
 
-// hwnd 是枚举项，data 只借用当前Search；回调不改变窗口或进程。
+// hwnd 是枚举项，data 只借用当前Search；回调不改变窗口或进程，catch_unwind 防跨 FFI 展开。
 // SAFETY: 签名符合 WNDENUMPROC，由同线程 EnumWindows 同步调用且 data 指向栈上存活的 Search。
 unsafe extern "system" fn visit(hwnd: HWND, data: LPARAM) -> i32 {
-    // SAFETY: data 指向find调用期间存活的Search，EnumWindows同步执行回调。
-    let search = unsafe { &mut *(data as *mut Search) };
-    let mut pid = 0;
-    // SAFETY: hwnd 来自当前枚举，pid是有效输出缓冲。
-    unsafe { GetWindowThreadProcessId(hwnd, &mut pid) };
-    if !search.pids.contains(&pid) {
-        return 1;
-    }
-    // SAFETY: 仅读取系统窗口可见性与宿主关系，不修改外部窗口。
-    let is_top_visible =
-        unsafe { IsWindowVisible(hwnd) != 0 && GetWindow(hwnd, GW_OWNER).is_null() };
-    if is_top_visible
-        && let Some(area) = main_window_area(hwnd)
-        && search
-            .found
-            .get(&pid)
-            .is_none_or(|(_, previous)| area > *previous)
-    {
-        search.found.insert(pid, (hwnd.addr(), area));
-    }
-    1
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        // SAFETY: data 指向find调用期间存活的Search，EnumWindows同步执行回调。
+        let search = unsafe { &mut *(data as *mut Search) };
+        let mut pid = 0;
+        // SAFETY: hwnd 来自当前枚举，pid是有效输出缓冲。
+        unsafe { GetWindowThreadProcessId(hwnd, &mut pid) };
+        if !search.pids.contains(&pid) {
+            return 1;
+        }
+        // SAFETY: 仅读取系统窗口可见性与宿主关系，不修改外部窗口。
+        let is_top_visible =
+            unsafe { IsWindowVisible(hwnd) != 0 && GetWindow(hwnd, GW_OWNER).is_null() };
+        if is_top_visible
+            && let Some(area) = main_window_area(hwnd)
+            && search
+                .found
+                .get(&pid)
+                .is_none_or(|(_, previous)| area > *previous)
+        {
+            search.found.insert(pid, (hwnd.addr(), area));
+        }
+        1
+    }))
+    .unwrap_or(1)
 }
 
 /// pids 为刚核实的目标进程；返回同轮枚举结果，缺失表示当前没有符合条件的主窗口。

@@ -125,36 +125,49 @@ impl CascadeCursor {
     }
 }
 
-/// 计算自定义模式坐标：对超小屏钳制右下限且不推成非法负坐标，多窗同点碰撞时向内阶梯错开。
+/// 计算自定义模式坐标：在 i64 域内对超小屏钳制右下限（保留负越界由边界校验拦截），多窗同点钳制碰撞时向内阶梯错开。
 pub fn custom_point(
     work: RECT,
     window: &WindowSize,
     frame: FrameInsets,
     placed: &[(i32, i32)],
 ) -> (i32, i32) {
-    let min_x = work.left - frame.left;
+    let min_x = work.left.saturating_sub(frame.left);
     let min_y = work.top;
-    let max_x = min_x.max(work.right - window.width + frame.right);
-    let max_y = min_y.max(work.bottom - window.height + frame.bottom);
-    let raw_x = work.left.saturating_add(window.x);
-    let raw_y = work.top.saturating_add(window.y);
-    let (clamped_x, clamped_y) = (raw_x > max_x, raw_y > max_y);
-    let (mut px, mut py) = (raw_x.min(max_x), raw_y.min(max_y));
+    let max_x = min_x.max(
+        work.right
+            .saturating_sub(window.width)
+            .saturating_add(frame.right),
+    );
+    let max_y = min_y.max(
+        work.bottom
+            .saturating_sub(window.height)
+            .saturating_add(frame.bottom),
+    );
+    let raw_x = i64::from(work.left) + i64::from(window.x);
+    let raw_y = i64::from(work.top) + i64::from(window.y);
+    let (max_x64, max_y64) = (i64::from(max_x), i64::from(max_y));
+    let (clamped_x, clamped_y) = (raw_x > max_x64, raw_y > max_y64);
+    let clamp_i32 = |v: i64| v.clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32;
+    let (mut px, mut py) = (clamp_i32(raw_x.min(max_x64)), clamp_i32(raw_y.min(max_y64)));
     if clamped_x || clamped_y {
         // 仅在被小屏钳制且与前窗完全同点时按 32px 向工作区原点微移，避免全部堆叠在右下角。
         while placed.contains(&(px, py)) {
             let next_x = if clamped_x && px > min_x {
-                (px - 32).max(min_x)
+                px.saturating_sub(32).max(min_x)
             } else {
                 px
             };
             let next_y = if clamped_y && py > min_y {
-                (py - 32).max(min_y)
+                py.saturating_sub(32).max(min_y)
             } else {
                 py
             };
             let (nx, ny) = if (next_x, next_y) == (px, py) {
-                ((px - 32).max(min_x), (py - 32).max(min_y))
+                (
+                    px.saturating_sub(32).max(min_x),
+                    py.saturating_sub(32).max(min_y),
+                )
             } else {
                 (next_x, next_y)
             };

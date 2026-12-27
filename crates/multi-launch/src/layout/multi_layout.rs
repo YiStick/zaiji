@@ -100,6 +100,9 @@ pub fn move_instance(
     state: &LaunchState,
 ) -> Result<crate::multi_drag_layout::MoveOutcome, String> {
     let _dpi = DpiScope::new()?;
+    if !crate::multi_layout_math::valid_coord(x, y) {
+        return Err("窗口目标坐标超出允许范围。".into());
+    }
     let primary_id = normalize_id(&id)?;
     let work = crate::multi_monitors::work_area(&monitor_id)?;
     let candidates = snap_ids.unwrap_or_default();

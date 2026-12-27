@@ -2,6 +2,7 @@
 use std::{
     cell::RefCell,
     collections::{HashMap, VecDeque},
+    panic::{AssertUnwindSafe, catch_unwind},
     rc::{Rc, Weak},
 };
 use windows_sys::Win32::{
@@ -42,24 +43,28 @@ impl Listener {
     /// hook由当前WindowSignal拥有，注册后同线程回调通过弱引用定位当前任务。
     pub fn attach(&self, hook: HWINEVENTHOOK) {
         LISTENERS.with(|items| {
-            items
-                .borrow_mut()
-                .insert(hook as usize, Rc::downgrade(&self.state));
+            if let Ok(mut items) = items.try_borrow_mut() {
+                items.insert(hook as usize, Rc::downgrade(&self.state));
+            }
         });
     }
     /// 卸载前移除路由，晚到回调不能进入下一轮任务。
     pub fn detach(&self, hook: HWINEVENTHOOK) {
         LISTENERS.with(|items| {
-            items.borrow_mut().remove(&(hook as usize));
+            if let Ok(mut items) = items.try_borrow_mut() {
+                items.remove(&(hook as usize));
+            }
         });
     }
     /// 有效窗口事件累计数，不包括普通消息、控件子项或其他订阅的事件。
     pub fn count(&self) -> u64 {
-        self.state.borrow().count
+        self.state.try_borrow().map_or(0, |state| state.count)
     }
     /// hwnd是已经实测符合主窗口条件的候选；只输出年龄和投递延迟，不输出事件句柄。
     pub fn evidence(&self, hwnd: HWND) -> Evidence {
-        let state = self.state.borrow();
+        let Ok(state) = self.state.try_borrow() else {
+            return Evidence::default();
+        };
         let matches: Vec<_> = state
             .history
             .iter()
@@ -78,8 +83,8 @@ impl Listener {
     }
 }
 
-/// 系统回调只记录目标进程窗口自身的事件；不进行枚举、几何读取或窗口写入。
-// SAFETY: 签名符合 Win32 WINEVENTPROC 调用约定，仅在注册钩子的消息线程内访问线程局部 LISTENERS。
+/// 系统回调只记录目标进程窗口自身的事件；全程 `try_borrow` + `catch_unwind` 防止跨 FFI 展开。
+// SAFETY: 签名符合 Win32 WINEVENTPROC 调用约定，仅在注册钩子的消息线程内非阻塞访问 LISTENERS。
 pub(super) unsafe extern "system" fn changed(
     hook: HWINEVENTHOOK,
     _: u32,
@@ -89,28 +94,35 @@ pub(super) unsafe extern "system" fn changed(
     _: u32,
     time: u32,
 ) {
-    if hwnd.is_null() || object != OBJID_WINDOW || child != 0 {
-        return;
-    }
-    let state =
-        LISTENERS.with(|items| items.borrow().get(&(hook as usize)).and_then(Weak::upgrade));
-    if let Some(state) = state {
-        let mut state = state.borrow_mut();
-        state.count = state.count.saturating_add(1);
-        // SAFETY：只读系统单调时钟，过期或伪造时刻不保存成有效延迟。
-        let delivery = unsafe { GetTickCount() }.wrapping_sub(time);
-        if delivery > 60000 {
+    let _ = catch_unwind(AssertUnwindSafe(|| {
+        if hwnd.is_null() || object != OBJID_WINDOW || child != 0 {
             return;
         }
-        if state.history.len() == 64 {
-            state.history.pop_front();
-        }
-        state.history.push_back(Event {
-            hwnd: hwnd as usize,
-            generated: time,
-            delivery_ms: delivery,
+        let state = LISTENERS.with(|items| {
+            items
+                .try_borrow()
+                .ok()
+                .and_then(|map| map.get(&(hook as usize)).and_then(Weak::upgrade))
         });
-    }
+        if let Some(state) = state
+            && let Ok(mut state) = state.try_borrow_mut()
+        {
+            state.count = state.count.saturating_add(1);
+            // SAFETY：只读系统单调时钟，过期或伪造时刻不保存成有效延迟。
+            let delivery = unsafe { GetTickCount() }.wrapping_sub(time);
+            if delivery > 60000 {
+                return;
+            }
+            if state.history.len() == 64 {
+                state.history.pop_front();
+            }
+            state.history.push_back(Event {
+                hwnd: hwnd as usize,
+                generated: time,
+                delivery_ms: delivery,
+            });
+        }
+    }));
 }
 
 #[cfg(test)]
