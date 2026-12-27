@@ -5,12 +5,10 @@ import { isPetDesktop } from './pet-bridge';
 
 /** 后端返回的窗口局部坐标与全屏休眠态；按键按住期间保持命中，避免拖拽中途丢失输入。 */
 export interface PetPointer {
-  /** 相对桌宠内容区的横纵坐标。 */
+  /** 相对桌宠内容区的横纵坐标、按键态与全屏休眠态。 */
   x: number;
   y: number;
-  /** 鼠标左键或右键是否按住。 */
   pressed: boolean;
-  /** 系统是否处于全屏独占游戏、全屏视频或锁屏态。 */
   fullscreen?: boolean;
 }
 
@@ -50,8 +48,14 @@ function isMenuNode(node: Node): boolean {
 
 /** 根据连续窗外采样次数返回退避间隔。@param streak 连续窗外次数。@returns 毫秒间隔。 */
 function outsideDelay(streak: number): number {
-  if (streak >= 4) return IDLE_OUTSIDE_POLL_MS;
-  return streak >= 2 ? OUTSIDE_POLL_MS : ACTIVE_POLL_MS;
+  return streak >= 4 ? IDLE_OUTSIDE_POLL_MS : streak >= 2 ? OUTSIDE_POLL_MS : ACTIVE_POLL_MS;
+}
+
+/** 主动恢复桌宠窗口为可点击态，防止卸载、切皮或回退 2D 立绘后遗留鼠标穿透锁死。 */
+export function resetPetPassthrough(): void {
+  if (isPetDesktop()) {
+    void Promise.resolve(invoke('set_pet_passthrough', { ignore: false })).catch(() => undefined);
+  }
 }
 
 /**
@@ -87,11 +91,7 @@ export function startPetPassthrough(
   }
 
   const observer =
-    typeof ResizeObserver !== 'undefined'
-      ? new ResizeObserver(() => {
-          cachedBounds = null;
-        })
-      : null;
+    typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => (cachedBounds = null)) : null;
   observer?.observe(canvas);
 
   /** 原生切换完成后再进行下一轮。@param ignore 是否穿透鼠标。@returns 完成任务。 */
@@ -206,10 +206,7 @@ export function startPetPassthrough(
 
   const onVisibility = (): void => {
     clearTimeout(timer);
-    if (document.hidden) return;
-    outsideStreak = 0;
-    insideStreak = 0;
-    void poll();
+    if (!document.hidden) ((outsideStreak = 0), (insideStreak = 0), void poll());
   };
   document.addEventListener('visibilitychange', onVisibility);
   void poll();
@@ -220,5 +217,6 @@ export function startPetPassthrough(
     observer?.disconnect();
     menuObserver?.disconnect();
     document.removeEventListener('visibilitychange', onVisibility);
+    if (ignored !== false) resetPetPassthrough();
   };
 }

@@ -92,10 +92,8 @@ export function PetCompanion({
   useEffect(() => {
     if (!preview) document.title = `崽记 · ${appearance.hero} · ${appearance.skin}`;
   }, [appearance.hero, appearance.skin, preview]);
-
   useEffect(() => {
-    if (!modelReady) return;
-    timeout.current = setTimeout(() => setMessage(''), 6000);
+    if (modelReady) timeout.current = setTimeout(() => setMessage(''), 6000);
     return () => clearTimeout(timeout.current);
   }, [modelReady]);
 
@@ -116,19 +114,13 @@ export function PetCompanion({
   /** 执行菜单动作并显示真实失败原因。@param action 用户选择。@returns 操作任务。 */
   async function selectMenu(action: PetMenuAction): Promise<void> {
     closeMenu();
-    try {
-      await runPetMenuAction(action);
-    } catch (reason) {
-      setError(`操作失败：${String(reason)}`);
-    }
+    await runPetMenuAction(action).catch((reason) => setError(`操作失败：${String(reason)}`));
   }
-
   /** 静默委托主窗口执行多开方案启停。@param action 动作。@param presetId 方案标识。@returns 任务。 */
   function selectPresetAction(action: PetPresetAction, presetId: string): void {
     closeMenu();
     void presetGuard.trigger(action, presetId);
   }
-
   /** 关闭菜单后保存形象。@param next 目录中的选择。@returns 无返回值。 */
   function selectCharacter(next: PetCharacterId): void {
     closeMenu();

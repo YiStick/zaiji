@@ -28,37 +28,45 @@ export function usePetRenderPrecision() {
 
   useEffect(() => {
     activeRef.current = true;
+    return () => {
+      activeRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    /** disposed 使用每轮 effect 闭包独立布尔值，确保 StrictMode 双挂载首次订阅迟到就绪时必调 stop()。 */
+    let disposed = false;
     /** restoringAt 记录挂载时序号，避免覆盖挂载后发生的新切换。 */
     const restoringAt = revision.current;
     let unsubscribe: (() => void) | undefined;
 
     void subscribeDesktopPetRenderPrecision((next) => {
-      if (!activeRef.current) return;
+      if (disposed) return;
       revision.current += 1;
       setPrecisionState(next);
       setError('');
     })
       .then(async (stop) => {
-        if (!activeRef.current) {
+        if (disposed) {
           stop();
           return;
         }
         unsubscribe = stop;
         const saved = await readDesktopPetRenderPrecision();
-        if (activeRef.current && revision.current === restoringAt) setPrecisionState(saved);
+        if (!disposed && revision.current === restoringAt) setPrecisionState(saved);
       })
       .catch((reason) => {
-        if (activeRef.current && revision.current === restoringAt) {
+        if (!disposed && revision.current === restoringAt) {
           setPrecisionState(DEFAULT_PET_RENDER_PRECISION);
           setError(`渲染精度读取失败：${String(reason)}`);
         }
       })
       .finally(() => {
-        if (activeRef.current) setReady(true);
+        if (!disposed) setReady(true);
       });
 
     return () => {
-      activeRef.current = false;
+      disposed = true;
       unsubscribe?.();
     };
   }, []);
