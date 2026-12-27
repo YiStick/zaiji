@@ -1,19 +1,29 @@
-// 历史只读诊断探针：核对目标进程完整路径、多开无歧义 PID 并带退避读取主模块 2 字节 PE 标识。
+// 只读内存诊断探针：支持双客户端名、同句柄三元组身份复核、路径前缀归一化及防重解析点原子输出。
 mod args;
+mod target_io;
 
 use args::{parse_args, ProbeArgs};
-use std::path::Path;
-use windows_sys::Win32::Foundation::{CloseHandle, HANDLE, INVALID_HANDLE_VALUE};
+use std::{fs, path::Path};
+use target_io::{
+    is_supported_game_exe, normalize_win_path, resolve_output_path, safe_write_probe_output,
+};
+use windows_sys::Win32::Foundation::{
+    CloseHandle, FILETIME, HANDLE, INVALID_HANDLE_VALUE, WAIT_TIMEOUT,
+};
 use windows_sys::Win32::System::Diagnostics::Debug::ReadProcessMemory;
 use windows_sys::Win32::System::Diagnostics::ToolHelp::{
     CreateToolhelp32Snapshot, Module32FirstW, Process32FirstW, Process32NextW, MODULEENTRY32W,
     PROCESSENTRY32W, TH32CS_SNAPMODULE, TH32CS_SNAPMODULE32, TH32CS_SNAPPROCESS,
 };
 use windows_sys::Win32::System::Threading::{
-    OpenProcess, QueryFullProcessImageNameW, PROCESS_QUERY_INFORMATION, PROCESS_VM_READ,
+    GetProcessTimes, OpenProcess, QueryFullProcessImageNameW, WaitForSingleObject,
+    PROCESS_QUERY_INFORMATION, PROCESS_VM_READ,
 };
 
-/// 当未显式传入 `--pid` 时列举全部 `onmyoji.exe`；若多开并存则拒绝盲猜首个 PID。
+/// `SYNCHRONIZE` 进程同步访问权限位（用于零等待探测句柄存活态）。
+const PROCESS_SYNCHRONIZE: u32 = 0x0010_0000;
+
+/// 当未显式传入 `--pid` 时列举全部阴阳师进程；若多开并存则拒绝盲猜首个 PID。
 fn resolve_target_pid(explicit_pid: Option<u32>) -> Result<u32, String> {
     if let Some(pid) = explicit_pid {
         return Ok(pid);
@@ -34,8 +44,7 @@ fn resolve_target_pid(explicit_pid: Option<u32>) -> Result<u32, String> {
                 .iter()
                 .position(|c| *c == 0)
                 .unwrap_or(entry.szExeFile.len());
-            if String::from_utf16_lossy(&entry.szExeFile[..len]).eq_ignore_ascii_case("onmyoji.exe")
-            {
+            if is_supported_game_exe(&String::from_utf16_lossy(&entry.szExeFile[..len])) {
                 matched.push(entry.th32ProcessID);
             }
             ok = Process32NextW(snapshot, &mut entry);
@@ -45,18 +54,41 @@ fn resolve_target_pid(explicit_pid: Option<u32>) -> Result<u32, String> {
             [] => Err("未找到游戏进程".into()),
             [single] => Ok(*single),
             _ => Err(format!(
-                "检测到 {} 个 onmyoji.exe 并存，请显式传入 --pid <PID> 避免误触非目标实例",
+                "检测到 {} 个游戏进程并存，请显式传入 --pid <PID> 避免误触非目标实例",
                 matched.len()
             )),
         }
     }
 }
 
-/// 在已打开的只读句柄上核验可执行文件名与可选的完整路径期望。
-fn verify_process_image(handle: HANDLE, expected_image: Option<&str>) -> Result<(), String> {
+/// 在已打开的同一只读句柄上复核进程存活态、可选创建时间、受管客户端名与完整路径。
+fn verify_process_handle(
+    handle: HANDLE,
+    expected_created: Option<u64>,
+    expected_image: Option<&str>,
+) -> Result<(), String> {
+    // SAFETY: handle 为带 SYNCHRONIZE 与 PROCESS_QUERY_INFORMATION 权限的有效进程句柄。
+    unsafe {
+        if WaitForSingleObject(handle, 0) != WAIT_TIMEOUT {
+            return Err("目标进程已退出".into());
+        }
+        if let Some(exp_created) = expected_created {
+            let [mut created, mut exited, mut kernel, mut user] = [FILETIME::default(); 4];
+            if GetProcessTimes(handle, &mut created, &mut exited, &mut kernel, &mut user) == 0 {
+                return Err(format!(
+                    "查询目标进程创建时间失败: {}",
+                    std::io::Error::last_os_error()
+                ));
+            }
+            let actual = ((created.dwHighDateTime as u64) << 32) | (created.dwLowDateTime as u64);
+            if actual != exp_created {
+                return Err("目标进程创建时间与期望不一致（疑似 PID 复用）".into());
+            }
+        }
+    }
     let mut buf = vec![0u16; 32768];
     let mut len = buf.len() as u32;
-    // SAFETY: handle 为已打开的有效进程句柄，buf 容量按 WCHAR 传入且仅在成功时切片读取。
+    // SAFETY: handle 有效，buf 容量按 WCHAR 传入且仅在成功时切片读取。
     let ok = unsafe { QueryFullProcessImageNameW(handle, 0, buf.as_mut_ptr(), &mut len) };
     if ok == 0 {
         return Err(format!(
@@ -65,17 +97,21 @@ fn verify_process_image(handle: HANDLE, expected_image: Option<&str>) -> Result<
         ));
     }
     let full = String::from_utf16_lossy(&buf[..len as usize]);
-    let is_onmyoji = Path::new(&full)
+    let is_game = Path::new(&full)
         .file_name()
         .and_then(|n| n.to_str())
-        .is_some_and(|n| n.eq_ignore_ascii_case("onmyoji.exe"));
-    if !is_onmyoji {
-        return Err(format!("目标进程不是 onmyoji.exe：{full}"));
+        .is_some_and(is_supported_game_exe);
+    if !is_game {
+        return Err(format!("目标进程不是受支持的阴阳师客户端：{full}"));
     }
     if let Some(expected) = expected_image {
-        let actual_norm = full.trim_start_matches(r"\\?\").replace('/', "\\");
-        let expect_norm = expected.trim_start_matches(r"\\?\").replace('/', "\\");
-        if !actual_norm.eq_ignore_ascii_case(&expect_norm) {
+        let actual_norm = normalize_win_path(&full);
+        let expect_norm = normalize_win_path(expected);
+        let same_canonical = matches!(
+            (fs::canonicalize(&actual_norm), fs::canonicalize(&expect_norm)),
+            (Ok(a), Ok(b)) if a == b
+        );
+        if !actual_norm.eq_ignore_ascii_case(&expect_norm) && !same_canonical {
             return Err(format!("目标进程路径与期望不一致：{full}"));
         }
     }
@@ -101,16 +137,24 @@ fn open_module_snapshot_with_retry(pid: u32) -> Result<HANDLE, String> {
     }
 }
 
-/// 执行只读进程身份与主模块 2 字节 PE 头核对。
+/// 执行只读进程三元组身份与主模块 2 字节 PE 头核对。
 fn probe(opts: &ProbeArgs) -> Result<String, String> {
     let pid = resolve_target_pid(opts.pid)?;
-    // SAFETY: 仅申请只读查询与内存读取权限，所有句柄均在退出前经 CloseHandle 释放。
+    // SAFETY: 仅申请只读查询、内存读取与同步判活权限，所有句柄均在退出前经 CloseHandle 释放。
     unsafe {
-        let handle = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, 0, pid);
+        let handle = OpenProcess(
+            PROCESS_QUERY_INFORMATION | PROCESS_VM_READ | PROCESS_SYNCHRONIZE,
+            0,
+            pid,
+        );
         if handle.is_null() {
             return Err(format!("打开进程失败: {}", std::io::Error::last_os_error()));
         }
-        if let Err(error) = verify_process_image(handle, opts.expected_image.as_deref()) {
+        if let Err(error) = verify_process_handle(
+            handle,
+            opts.expected_created,
+            opts.expected_image.as_deref(),
+        ) {
             CloseHandle(handle);
             return Err(error);
         }
@@ -155,12 +199,11 @@ fn probe(opts: &ProbeArgs) -> Result<String, String> {
 
 fn main() -> Result<(), String> {
     let raw_args: Vec<String> = std::env::args().skip(1).collect();
-    let result = parse_args(&raw_args)
+    let parsed = parse_args(&raw_args);
+    let out_opt = parsed.as_ref().ok().and_then(|o| o.out.as_deref());
+    let output_path = resolve_output_path(out_opt)?;
+    let result = parsed
         .and_then(|opts| probe(&opts))
         .unwrap_or_else(|e| format!("失败：{e}"));
-    let executable =
-        std::env::current_exe().map_err(|error| format!("无法定位诊断程序：{error}"))?;
-    let directory = executable.parent().ok_or("诊断程序缺少有效目录")?;
-    let output = directory.join("memory-probe-result.txt");
-    std::fs::write(output, result).map_err(|error| format!("无法写入诊断结果：{error}"))
+    safe_write_probe_output(&output_path, &result)
 }
