@@ -154,12 +154,19 @@ export function decodeQrFromRgba(
   return null;
 }
 
+const MAX_QR_IMAGE_FILE_BYTES = 15 * 1024 * 1024;
+const MAX_QR_RAW_DIMENSION = 16_384;
+const MAX_QR_DECODE_DIMENSION = 2048;
+
 /**
- * 从用户上传的 PNG/JPG/WebP 二维码图片文件中解析明文载荷。
+ * 从用户上传的 PNG/JPG/WebP 二维码图片文件中解析明文载荷（限 15 MB 并等比缩放到 2048px 内防内存溢出）。
  * @param file 浏览器选择的文件对象。
  * @returns 解析出的二维码文本，未识别时返回 null。
  */
 export async function decodeQrFromImageFile(file: File): Promise<string | null> {
+  if (file.size > MAX_QR_IMAGE_FILE_BYTES) {
+    throw new Error('二维码图片文件不能超过 15 MB');
+  }
   const objectUrl = URL.createObjectURL(file);
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
@@ -168,12 +175,19 @@ export async function decodeQrFromImageFile(file: File): Promise<string | null> 
       element.onerror = () => reject(new Error('图片读取失败'));
       element.src = objectUrl;
     });
+    const rawW = img.naturalWidth || img.width;
+    const rawH = img.naturalHeight || img.height;
+    if (rawW <= 0 || rawH <= 0) return null;
+    if (rawW > MAX_QR_RAW_DIMENSION || rawH > MAX_QR_RAW_DIMENSION) {
+      throw new Error('二维码图片分辨率超出安全上限');
+    }
+    const scale = Math.min(1, MAX_QR_DECODE_DIMENSION / Math.max(rawW, rawH));
     const canvas = document.createElement('canvas');
-    canvas.width = img.naturalWidth || img.width;
-    canvas.height = img.naturalHeight || img.height;
+    canvas.width = Math.max(1, Math.round(rawW * scale));
+    canvas.height = Math.max(1, Math.round(rawH * scale));
     const ctx = canvas.getContext('2d');
-    if (!ctx || canvas.width === 0 || canvas.height === 0) return null;
-    ctx.drawImage(img, 0, 0);
+    if (!ctx) return null;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     return decodeQrFromRgba(imageData.data, imageData.width, imageData.height);
   } finally {

@@ -62,6 +62,7 @@ vi.mock('../../src/features/desktop-pet/services/pet-performance-bridge', () => 
   watchPetPerformance: (...args: unknown[]) => mocks.watchPerfImpl(...args),
 }));
 vi.mock('../../src/features/desktop-pet/services/pet-passthrough', () => ({
+  resetPetPassthrough: vi.fn(),
   startPetPassthrough: () => () => {},
 }));
 

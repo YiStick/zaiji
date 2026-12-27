@@ -76,9 +76,9 @@ interface AchievementRecord {
   id: number;
   name?: string | null;
   description?: string | null;
-  /** 完成及奖励领取状态。 */
-  finished: boolean;
-  claimed: boolean;
+  /** 完成及奖励领取状态；属性缺失时为 null（未知）。 */
+  finished?: boolean | null;
+  claimed?: boolean | null;
   /** 游戏记录的当前进度、目标与点数。 */
   current?: number | null;
   total?: number | null;

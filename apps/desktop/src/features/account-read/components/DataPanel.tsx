@@ -100,18 +100,26 @@ export function DataPanel(props: DataPanelProps) {
       ) : tab === 'honors' ? (
         <HonorsPanel data={data} pageSize={cardPageSize} onPageSizeChange={setCardPageSize} />
       ) : tab === 'appearance' ? (
-        <AppearancePanel
-          items={data.errors?.items ? null : data.items}
-          capturedAt={data.captured_at}
-          pageSize={cardPageSize}
-          onPageSizeChange={setCardPageSize}
-        />
+        <>
+          {data.errors?.items && (
+            <NoticeBanner tone="danger">读取失败：{data.errors.items}</NoticeBanner>
+          )}
+          <AppearancePanel
+            items={data.errors?.items ? null : data.items}
+            capturedAt={data.captured_at}
+            pageSize={cardPageSize}
+            onPageSizeChange={setCardPageSize}
+          />
+        </>
       ) : tab === 'inventory' ? (
         <>
           {data.errors?.items && (
             <NoticeBanner tone="danger">读取失败：{data.errors.items}</NoticeBanner>
           )}
-          <ResourceInventory items={data.items} />
+          <ResourceInventory
+            items={data.errors?.items ? null : data.items}
+            readFailed={Boolean(data.errors?.items)}
+          />
         </>
       ) : (
         <>

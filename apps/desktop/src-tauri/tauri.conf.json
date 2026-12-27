@@ -25,7 +25,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: http://avatar.localhost http://zaiji-banner.localhost http://petmodel.localhost https://tile.openstreetmap.org; connect-src 'self' blob: http://avatar.localhost http://zaiji-banner.localhost http://petmodel.localhost https://nominatim.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: http://avatar.localhost http://zaiji-banner.localhost http://petmodel.localhost https://tile.openstreetmap.org; connect-src 'self' blob: http://avatar.localhost http://zaiji-banner.localhost http://petmodel.localhost; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
     }
   },
   "bundle": {

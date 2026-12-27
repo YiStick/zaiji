@@ -32,20 +32,24 @@ export function usePetModels() {
   const [importing, setImporting] = useState(false);
   const [error, setError] = useState('');
   const [downloadingMap, setDownloadingMap] = useState<Record<string, PetDownloadProgress>>({});
-  /** activeDownloads 阻止同一模型被重复触发并发下载。 */
+  /** activeDownloads 阻止同一模型被重复触发并发下载；refreshSeq 拦截乱序的已安装列表回包。 */
   const activeDownloads = useRef(new Set<string>());
+  const refreshSeq = useRef(0);
   const mounted = useRef(true);
   const sourceState = usePetDownloadSource(setError);
 
   const refreshInstalled = useCallback(async (): Promise<void> => {
+    const seq = ++refreshSeq.current;
     setLoading(true);
     try {
       const list = await listInstalledPetModels();
-      if (mounted.current) setInstalled(list);
+      if (mounted.current && seq === refreshSeq.current) setInstalled(list);
     } catch (reason) {
-      if (mounted.current) setError(`读取已安装模型失败：${String(reason)}`);
+      if (mounted.current && seq === refreshSeq.current) {
+        setError(`读取已安装模型失败：${String(reason)}`);
+      }
     } finally {
-      if (mounted.current) setLoading(false);
+      if (mounted.current && seq === refreshSeq.current) setLoading(false);
     }
   }, []);
 
@@ -111,11 +115,9 @@ export function usePetModels() {
   );
 
   const cancelDownload = useCallback(async (modelId: string): Promise<void> => {
-    try {
-      await cancelPetModelDownload(modelId);
-    } catch (reason) {
+    await cancelPetModelDownload(modelId).catch((reason) => {
       if (mounted.current) setError(`取消下载失败：${String(reason)}`);
-    }
+    });
   }, []);
 
   const removeModel = useCallback(async (modelId: string): Promise<boolean> => {
@@ -132,12 +134,10 @@ export function usePetModels() {
 
   const clearStaging = useCallback(async (): Promise<number> => {
     setError('');
-    try {
-      return await clearPetModelStaging();
-    } catch (reason) {
+    return clearPetModelStaging().catch((reason) => {
       if (mounted.current) setError(`清理临时缓存失败：${String(reason)}`);
       return 0;
-    }
+    });
   }, []);
 
   const importDevModels = useCallback(async (): Promise<InstalledPetModel[]> => {
@@ -160,17 +160,15 @@ export function usePetModels() {
     [sourceState.remoteCatalog],
   );
 
-  const installedMap = useMemo<Record<string, InstalledPetModel>>(() => {
-    const map: Record<string, InstalledPetModel> = {};
-    for (const item of installed) map[item.id] = item;
-    return map;
-  }, [installed]);
-
-  const manifestMap = useMemo<Record<string, PetModelManifestItem>>(() => {
-    const map: Record<string, PetModelManifestItem> = {};
-    for (const item of sourceState.remoteCatalog?.models ?? []) map[item.id] = item;
-    return map;
-  }, [sourceState.remoteCatalog]);
+  const installedMap = useMemo<Record<string, InstalledPetModel>>(
+    () => Object.fromEntries(installed.map((item) => [item.id, item])),
+    [installed],
+  );
+  const manifestMap = useMemo<Record<string, PetModelManifestItem>>(
+    () =>
+      Object.fromEntries((sourceState.remoteCatalog?.models ?? []).map((item) => [item.id, item])),
+    [sourceState.remoteCatalog],
+  );
 
   const totalInstalledBytes = useMemo(
     () => installed.reduce((sum, item) => sum + item.sizeBytes, 0),

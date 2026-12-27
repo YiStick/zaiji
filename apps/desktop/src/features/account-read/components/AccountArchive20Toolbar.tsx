@@ -41,6 +41,8 @@ export function AccountArchive20Toolbar({
   const [jsonOpen, setJsonOpen] = useState(false);
   const [syncNotice, setSyncNotice] = useState('');
   const syncingRef = useRef(false);
+  const latestRef = useRef({ account, snapshots });
+  latestRef.current = { account, snapshots };
 
   const activeSnapshot =
     account.activePid != null
@@ -73,25 +75,28 @@ export function AccountArchive20Toolbar({
         pid: targetPid,
         scopes,
       });
+      const curAccount = latestRef.current.account;
+      const latestBase = latestRef.current.snapshots[String(targetPid)] ?? baseSnapshot;
+      const latestKey = latestBase ? accountKey(latestBase) : prevKey;
       const incomingKey = accountKey(partial);
       if (
-        prevKey &&
+        latestKey &&
         incomingKey &&
-        incomingKey !== prevKey &&
+        incomingKey !== latestKey &&
         new Set(scopes).size < EIGHT_SYNC_SCOPES.length
       ) {
         throw new Error('检测到目标游戏窗口已切换登录角色，请先执行一次完整读取以防跨号混入数据。');
       }
-      const merged = baseSnapshot
+      const merged = latestBase
         ? (mergeScopedPlayerSnapshot(
-            baseSnapshot as Record<string, unknown>,
+            latestBase as Record<string, unknown>,
             partial as Record<string, unknown>,
             scopes,
           ) as AccountSnapshot)
         : partial;
-      account.storeSnapshot(targetPid, merged, true);
-      if (account.historyView?.pid === targetPid) {
-        account.selectLatest(targetPid);
+      curAccount.storeSnapshot(targetPid, merged, true);
+      if (curAccount.activePid === targetPid && curAccount.historyView?.pid === targetPid) {
+        curAccount.selectLatest(targetPid);
       }
       updateSyncQueueState({ status: 'idle', lastSyncedAt: new Date().toISOString() });
       setSyncNotice(`已完成 ${scopes.length} 个数据域局部增量同步。`);
@@ -105,22 +110,27 @@ export function AccountArchive20Toolbar({
   }
 
   async function handleImportSnapshot(imported: AccountSnapshot): Promise<void> {
+    const importedKey = accountKey(imported);
+    if (!importedKey) {
+      throw new Error('导入快照缺少有效的区服或角色编号，无法归档。');
+    }
     const saved = await account.archive.save(imported);
     if (!saved) {
       throw new Error(
-        account.archive.error || '导入快照未能写入本地档案库（请确认包含有效区服与角色编号）。',
+        account.archive.error || '写入本地档案数据库（IndexedDB）失败，请检查磁盘空间或存储权限。',
       );
     }
-    const importedKey = accountKey(imported);
-    const currentKey = activeSnapshot ? accountKey(activeSnapshot) : null;
+    const curAccount = latestRef.current.account;
+    const curSnap =
+      curAccount.activePid != null
+        ? (latestRef.current.snapshots[String(curAccount.activePid)] ?? curAccount.data)
+        : curAccount.data;
+    const currentKey = curSnap ? accountKey(curSnap) : null;
     const targetPid =
-      account.activePid != null &&
-      account.activePid > 0 &&
-      importedKey !== null &&
-      importedKey === currentKey
-        ? account.activePid
+      curAccount.activePid != null && curAccount.activePid > 0 && importedKey === currentKey
+        ? curAccount.activePid
         : IMPORTED_ARCHIVE_PREVIEW_PID;
-    account.selectHistory(targetPid, imported);
+    curAccount.selectHistory(targetPid, imported);
   }
 
   return (

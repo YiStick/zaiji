@@ -1,5 +1,6 @@
 /** @file 角色快照深层结构校验器：拦截畸形集合/标量类型导致页面白屏，严守诚实四态（缺失保持 undefined/null）。 */
 import type { AccountSnapshot } from '../types/account-types';
+import { validateSnapshotCollectionElements } from './snapshot-item-validators';
 
 const OBJECT_ARRAY_FIELDS = [
   'heroes',
@@ -84,6 +85,7 @@ export function validateSnapshotFields(raw: Record<string, unknown>): Record<str
       assertObjectArray(val, field);
     }
   }
+  validateSnapshotCollectionElements(out);
 
   if (out.collected_hero_ids !== undefined && out.collected_hero_ids !== null) {
     if (!Array.isArray(out.collected_hero_ids)) {

@@ -106,7 +106,7 @@ it('原生自动关闭完成后显示成功弹框，不要求用户点击完成�
   /** 后台轮询刷新真实关闭状态，用户无需点击确认读取。 */
   const dialog = await screen.findByRole('dialog', { name: '账号绑定成功' });
   expect(dialog.closest('details, [hidden]')).toBeNull();
-  expect(screen.getByText(/专用绑定游戏窗口已自动关闭/)).toBeTruthy();
+  expect(screen.getByText(/游戏窗口已无损保留并继续运行/)).toBeTruthy();
   expect(screen.queryByRole('button', { name: '我已进入庭院，完成绑定' })).toBeNull();
   expect(
     bridge.invoke.mock.calls.some(

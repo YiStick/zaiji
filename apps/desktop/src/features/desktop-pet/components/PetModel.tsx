@@ -8,7 +8,7 @@ import {
   type PetRenderPrecision,
 } from '../model/pet-render-precision';
 import type { PetScene } from '../renderer/pet-scene';
-import { startPetPassthrough } from '../services/pet-passthrough';
+import { resetPetPassthrough, startPetPassthrough } from '../services/pet-passthrough';
 import { watchPetPerformance } from '../services/pet-performance-bridge';
 import { PetLoading } from './PetLoading';
 
@@ -83,6 +83,9 @@ export function PetModel({
     /** 场景初始化失败才结束微光并显示回退，卸载后忽略旧场景反馈。@param reason 真实失败原因。@returns 无返回值。 */
     function fail(reason: string): void {
       if (!active) return;
+      stopPassthrough?.();
+      stopPassthrough = undefined;
+      resetPetPassthrough();
       setFailed(true);
       latest.current.reportError(reason);
     }

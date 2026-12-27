@@ -31,7 +31,7 @@ export function isMemberPanelPending(member: TeamDraftMember): boolean {
 export function stampResolvedMemberForm(member: TeamDraftMember): TeamDraftMember {
   return isMemberPanelPending(member)
     ? member
-    : { ...member, resolvedFormKey: memberPanelFormKey(member) };
+    : { ...member, resolvedFormKey: memberPanelFormKey(member), panelLoadError: undefined };
 }
 
 /** 启动整队求解前逐成员校验表单参数与首领御魂固有属性完整性。 */
@@ -42,6 +42,12 @@ export function precheckTeamMembers(
 ): { readonly error: string; readonly needsRead: boolean } | null {
   for (let idx = 0; idx < draft.members.length; idx++) {
     const draftMember = draft.members[idx];
+    if (!draftMember.customBase && draftMember.panelLoadError) {
+      return {
+        error: `成员「${draftMember.heroName}」当前星级/等级裸面板加载失败（${draftMember.panelLoadError}），请切换形态重试或改用自定义面板。`,
+        needsRead: false,
+      };
+    }
     const reqMember = request.members[idx];
     const problem = validateOptions(reqMember.options, draftMember.sets);
     if (problem) {
@@ -82,18 +88,22 @@ export function useTeamMemberPanels(
             ...cur,
             members: cur.members.map((item) =>
               item.id === member.id && !item.customBase && memberPanelFormKey(item) === targetKey
-                ? { ...item, base: panel, resolvedFormKey: targetKey }
+                ? { ...item, base: panel, resolvedFormKey: targetKey, panelLoadError: undefined }
                 : item,
             ),
           }));
         })
-        .catch(() => {
+        .catch((reason: unknown) => {
           if (!active) return;
+          const errText =
+            reason instanceof Error && reason.message
+              ? reason.message
+              : String(reason || '离线裸面板读取失败');
           setDraft((cur) => ({
             ...cur,
             members: cur.members.map((item) =>
-              item.id === member.id && memberPanelFormKey(item) === targetKey
-                ? { ...item, resolvedFormKey: targetKey }
+              item.id === member.id && !item.customBase && memberPanelFormKey(item) === targetKey
+                ? { ...item, resolvedFormKey: targetKey, panelLoadError: errText }
                 : item,
             ),
           }));

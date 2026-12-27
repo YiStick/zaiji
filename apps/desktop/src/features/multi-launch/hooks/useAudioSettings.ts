@@ -6,6 +6,11 @@ import { startVisibilityPoller } from '../services/visibility-poller';
 const AUDIO_STORAGE_KEY = 'pinganchong-multi-audio-v1';
 const AUDIO_SAVE_COALESCE_MS = 120;
 
+/** 判断当前环境是否具备 Tauri 原生 IPC 运行时，非桌面网页预览不调用原生音量命令。 */
+function hasTauriRuntime(): boolean {
+  return typeof window !== 'undefined' && Object.hasOwn(window, '__TAURI_INTERNALS__');
+}
+
 /** 前台音量设置，仅影响由崽记启动及重启后核实恢复的游戏。 */
 export interface AudioSettingsValue {
   /** 是否只让前台游戏发声。 */
@@ -86,6 +91,11 @@ export function useAudioSettings(enabled = true): AudioSettingsController {
       setError('音量设置无法保存，重启后可能丢失。');
     }
 
+    if (!hasTauriRuntime()) {
+      if (!storageFailed) setError('');
+      return;
+    }
+
     const seq = ++saveSeqRef.current;
     pendingRef.current = { payload: settings, seq };
 
@@ -128,7 +138,7 @@ export function useAudioSettings(enabled = true): AudioSettingsController {
   }, [enabled, settings]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !hasTauriRuntime()) return;
     let active = true;
     let refreshInFlight = false;
     async function refresh(): Promise<void> {

@@ -6,7 +6,8 @@ import {
   LINEUP_STAT_META,
   MAIN_ATTR_META,
 } from '../model/lineup-constants';
-import type { LineupDocument, LineupVariant } from '../model/lineup-types';
+import type { LineupDocument } from '../model/lineup-types';
+import { cloneValidatedLineupDocument } from './lineup-document-clean';
 
 const VALID_PATTERNS = new Set(['4+2', '4+effect', 'boss2', '2+2+2', 'broken', 'none']);
 const VALID_TWO_PIECE_CODES = new Set([0, 1, 2, 4, 5, 6, 7]);
@@ -160,19 +161,13 @@ function checkVariant(value: unknown): string | null {
   return null;
 }
 
+const TOP_STR_KEYS = ['id', 'title', 'category', 'author', 'summary', 'createdAt', 'updatedAt'];
+
 /** 返回阵容文档的首个结构校验错误说明，完全合法时返回 `null`。 */
 export function validateLineupDocumentIssue(value: unknown): string | null {
   if (
     !isRecord(value) ||
-    !hasStrings(value, [
-      'id',
-      'title',
-      'category',
-      'author',
-      'summary',
-      'createdAt',
-      'updatedAt',
-    ]) ||
+    !hasStrings(value, TOP_STR_KEYS) ||
     !(value.id as string).trim() ||
     !Object.hasOwn(LINEUP_CATEGORY_LABELS, value.category as string) ||
     !isFiniteNum(value.difficulty) ||
@@ -189,14 +184,9 @@ export function validateLineupDocumentIssue(value: unknown): string | null {
   }
   return null;
 }
-/** 递归校验单套阵容文档并将失配的 `activeVariantId` 安全归一化至首个有效档位。 */
+
+/** 递归校验单套阵容文档、按白名单拷贝字段、清洗 `taPreservedMeta` 并归一化 `activeVariantId`。 */
 export function sanitizeLineupDocument(value: unknown): LineupDocument | null {
   if (validateLineupDocumentIssue(value) !== null) return null;
-  const rec = value as Record<string, unknown>;
-  const variants = rec.variants as LineupVariant[];
-  const activeVariantId =
-    typeof rec.activeVariantId === 'string' && variants.some((v) => v.id === rec.activeVariantId)
-      ? rec.activeVariantId
-      : variants[0].id;
-  return { ...(rec as unknown as LineupDocument), activeVariantId, variants };
+  return cloneValidatedLineupDocument(value as LineupDocument);
 }

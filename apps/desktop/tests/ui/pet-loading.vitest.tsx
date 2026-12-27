@@ -16,6 +16,7 @@ vi.mock('../../src/features/desktop-pet/renderer/pet-scene', () => ({
   createPetScene: gpu.create,
 }));
 vi.mock('../../src/features/desktop-pet/services/pet-passthrough', () => ({
+  resetPetPassthrough: vi.fn(),
   startPetPassthrough: gpu.startPointer,
 }));
 

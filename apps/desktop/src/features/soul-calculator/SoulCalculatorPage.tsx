@@ -4,7 +4,7 @@ import { Button, EmptyState, NoticeBanner } from '@zaiji/ui';
 import { PageFrame } from '../../shared/components/PageFrame';
 import { useNumberFormat } from '../../shared/hooks/useNumberFormat';
 import { pageDefinitions } from '../../shared/page-definitions';
-import { updateWorkloadState } from '../../shared/stores/workload-store';
+import { setSoulCalcTaskBusy } from '../../shared/stores/workload-store';
 import type { AccountReadState } from '../account-read/overview';
 import type { CalculatorMode } from './components/CalculatorTopbar';
 import { CalculatorTopbar } from './components/CalculatorTopbar';
@@ -62,22 +62,34 @@ export function SoulCalculatorPage({ account, goToReading }: SoulCalculatorPageP
   }, [handoff, calculator]);
 
   const activeBusy = mode === 'single' ? calculator.busy : team.busy;
+  const anyCalcBusy = calculator.busy || team.busy;
   const activeError = mode === 'single' ? calculator.error : team.error;
   const activePanelLoading = mode === 'single' ? calculator.hero.loading : team.panelLoading;
   const activeNeedsRead = mode === 'single' ? calculator.needsRead : team.needsRead;
 
   useEffect(() => {
-    updateWorkloadState({ calculatingSouls: activeBusy });
-    return () => updateWorkloadState({ calculatingSouls: false });
-  }, [activeBusy]);
+    setSoulCalcTaskBusy('calc-single', calculator.busy);
+  }, [calculator.busy]);
+
+  useEffect(() => {
+    setSoulCalcTaskBusy('calc-team', team.busy);
+  }, [team.busy]);
+
+  useEffect(
+    () => () => {
+      setSoulCalcTaskBusy('calc-single', false);
+      setSoulCalcTaskBusy('calc-team', false);
+    },
+    [],
+  );
 
   const calculateDisabled =
     mode === 'single'
-      ? calculator.busy ||
+      ? anyCalcBusy ||
         calculator.hero.loading ||
         !account.data ||
         Boolean(calculator.constraintsError)
-      : team.busy || team.panelLoading || !account.data || team.members.length === 0;
+      : anyCalcBusy || team.panelLoading || !account.data || team.members.length === 0;
 
   const topbarResultSummary = useMemo(
     () =>

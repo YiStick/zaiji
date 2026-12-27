@@ -47,7 +47,13 @@ export const LineupExportCardDialog = memo(function LineupExportCardDialog({
   });
   const [rendering, setRendering] = useState(true);
   const save = useLineupExportSave(onExported);
-  const taCode = useMemo(() => encodeTaLongCode(doc, variant.id).code, [doc, variant.id]);
+  const taCode = useMemo(() => {
+    try {
+      return encodeTaLongCode(doc, variant.id).code;
+    } catch {
+      return '';
+    }
+  }, [doc, variant.id]);
 
   useEffect(() => {
     const canvas = canvasRef.current;

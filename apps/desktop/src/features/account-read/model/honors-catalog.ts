@@ -18,10 +18,10 @@ const ACHIEVEMENT_ORDER_INDEX = new Map<number, number>(
   HONOR_ACHIEVEMENT_ORDER.map((id, index) => [id, index]),
 );
 
-/** 计算单条成就的状态分组权重：待领奖(0) → 进行中(1) → 已完成已领奖(2)。 */
+/** 计算单条成就的状态分组权重：待领奖(0) → 进行中/未知(1) → 已完成已领奖(2)。 */
 function achievementStatusBucket(item: HonorAchievement): number {
-  if (item.finished && !item.claimed) return 0;
-  if (!item.finished) return 1;
+  if (item.finished === true && item.claimed === false) return 0;
+  if (item.finished !== true) return 1;
   return 2;
 }
 
@@ -91,15 +91,20 @@ export function filterHonorAchievements(
   status: string,
   normalizedQuery: string,
 ): HonorAchievement[] | undefined {
-  return list?.filter(
-    (item) =>
-      (status === 'all' || (status === 'finished' ? item.finished : !item.finished)) &&
+  return list?.filter((item) => {
+    const rewards = Array.isArray(item.rewards) ? item.rewards : [];
+    const statusOk =
+      status === 'all' ||
+      (status === 'finished' ? item.finished === true : item.finished === false);
+    return (
+      statusOk &&
       (!normalizedQuery ||
-        [item.name, item.description, ...item.rewards.map((reward) => reward.name)]
+        [item.name, item.description, ...rewards.map((reward) => reward.name)]
           .join(' ')
           .toLowerCase()
-          .includes(normalizedQuery)),
-  );
+          .includes(normalizedQuery))
+    );
+  });
 }
 
 /** 按持有状态与归一化关键词筛选徽章列表。 */

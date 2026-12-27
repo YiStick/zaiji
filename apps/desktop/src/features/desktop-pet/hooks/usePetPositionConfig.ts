@@ -28,30 +28,38 @@ export function usePetPositionConfig() {
 
   useEffect(() => {
     mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    /** disposed 使用每轮 effect 闭包独立布尔值，防止 StrictMode 双挂载覆写共享 ref 导致泄漏监听。 */
+    let disposed = false;
     let stop: (() => void) | undefined;
     void watchPetPositionConfig((next) => {
-      if (!mountedRef.current) return;
+      if (disposed) return;
       revisionRef.current += 1;
       setConfig(next);
       setReady(true);
     })
       .then((unlisten) => {
-        if (mountedRef.current) stop = unlisten;
-        else unlisten();
+        if (disposed) unlisten();
+        else stop = unlisten;
       })
       .catch(() => undefined);
 
     const readRev = revisionRef.current;
     void readPetPositionConfig()
       .then((loaded) => {
-        if (!mountedRef.current) return;
+        if (disposed) return;
         if (revisionRef.current === readRev) {
           setConfig(loaded);
         }
         setReady(true);
       })
       .catch((reason) => {
-        if (!mountedRef.current) return;
+        if (disposed) return;
         if (revisionRef.current === readRev) {
           setError(`读取位置设置失败：${String(reason)}`);
         }
@@ -59,7 +67,7 @@ export function usePetPositionConfig() {
       });
 
     return () => {
-      mountedRef.current = false;
+      disposed = true;
       stop?.();
     };
   }, []);

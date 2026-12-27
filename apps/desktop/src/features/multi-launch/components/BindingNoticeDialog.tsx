@@ -3,7 +3,7 @@ import { Button, Dialog, UiIcon } from '@zaiji/ui';
 
 /** BindingNoticeDialog 的输入与交互契约，各字段保留业务说明。 */
 interface BindingNoticeDialogProps {
-  /** 已保存并关闭窗口时为真，否则为一分钟扫码提醒。 */ success: boolean;
+  /** 已识别角色并保存绑定结果时为真，否则为一分钟扫码提醒。 */ success: boolean;
   /** 角色与中文区服组成的账号备注。 */ label: string;
   /** 用户确认后记录本轮已读。 */ dismiss: () => void;
 }
@@ -35,7 +35,7 @@ export function BindingNoticeDialog({ success, label, dismiss }: BindingNoticeDi
     >
       <p>
         {success
-          ? `${label} 的绑定已保存，专用绑定游戏窗口已自动关闭。现在可以在多开窗口中选择该账号。`
+          ? `${label} 的绑定已保存，游戏窗口已无损保留并继续运行。现在可以在多开窗口中选择该账号。`
           : '尚未检测到有效登录角色。请在专用游戏窗口扫码并进入庭院，程序会自动完成绑定。已经扫码时，请继续进入庭院。'}
       </p>
     </Dialog>
