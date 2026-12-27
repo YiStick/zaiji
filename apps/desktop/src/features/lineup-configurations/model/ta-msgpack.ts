@@ -12,14 +12,17 @@ const utf8Decoder = new TextDecoder('utf-8', { fatal: true });
 
 /** 允许的最大容器嵌套深度，防止恶意深度嵌套载荷触发调用栈溢出。 */
 const MAX_MSGPACK_DEPTH = 32;
+/** 单包允许解码的最大 AST 节点总数，拦截高压缩比空容器放大阻塞主线程。 */
+export const MAX_MSGPACK_NODES = 16_384;
 
 /** 解码器内部游标状态。 */
 interface DecodeState {
-  /** 输入字节视图、DataView、当前字节偏移与嵌套深度。 */
+  /** 输入字节视图、DataView、当前字节偏移、嵌套深度与已分配节点计数。 */
   readonly bytes: Uint8Array;
   readonly view: DataView;
   offset: number;
   depth: number;
+  nodes: number;
 }
 
 /** 确保剩余字节满足读取需求。@param state 解码状态。@param need 所需字节数。 */
@@ -55,6 +58,9 @@ function readExt(state: DecodeState, len: number): MsgPackExt {
 /** 递归读取数组。@param state 解码状态。@param count 元素数量。@returns 数组。 */
 function readArray(state: DecodeState, count: number): MsgPackValue[] {
   if (++state.depth > MAX_MSGPACK_DEPTH) throw new Error('MessagePack 嵌套深度超出安全上限');
+  if (count > MAX_MSGPACK_NODES || state.nodes + count > MAX_MSGPACK_NODES) {
+    throw new Error('MessagePack 节点总数超出安全上限');
+  }
   const result: MsgPackValue[] = [];
   for (let i = 0; i < count; i++) result.push(readValue(state));
   state.depth--;
@@ -64,6 +70,9 @@ function readArray(state: DecodeState, count: number): MsgPackValue[] {
 /** 递归读取 Map（保留整数键与插入顺序）。@param state 解码状态。@param count 键值对数量。@returns Map 实例。 */
 function readMap(state: DecodeState, count: number): Map<MsgPackKey, MsgPackValue> {
   if (++state.depth > MAX_MSGPACK_DEPTH) throw new Error('MessagePack 嵌套深度超出安全上限');
+  if (count > MAX_MSGPACK_NODES || state.nodes + count * 2 > MAX_MSGPACK_NODES) {
+    throw new Error('MessagePack 节点总数超出安全上限');
+  }
   const map = new Map<MsgPackKey, MsgPackValue>();
   for (let i = 0; i < count; i++) {
     const rawKey = readValue(state);
@@ -89,6 +98,7 @@ function readUint(state: DecodeState, width: 1 | 2 | 4): number {
 
 /** 读取单个 MessagePack 值。@param state 解码状态。@returns 解码结果。 */
 function readValue(state: DecodeState): MsgPackValue {
+  if (++state.nodes > MAX_MSGPACK_NODES) throw new Error('MessagePack 节点总数超出安全上限');
   ensureBytes(state, 1);
   const prefix = state.bytes[state.offset++];
   if (prefix <= 0x7f) return prefix;
@@ -184,6 +194,7 @@ export function decodeMsgPack(bytes: Uint8Array): MsgPackValue {
     view: new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength),
     offset: 0,
     depth: 0,
+    nodes: 0,
   };
   const value = readValue(state);
   if (state.offset !== bytes.length) {

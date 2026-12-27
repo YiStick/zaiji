@@ -4,6 +4,12 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EIGHT_SYNC_SCOPES } from '@zaiji/game-assets';
 import { describe, expect, it } from 'vitest';
+import {
+  DEFAULT_KYOKOTSU_ORBS,
+  MAX_LINEUP_DIFFICULTY,
+} from '../../src/features/lineup-configurations/model/lineup-constants';
+import { lineupRecommendations } from '../../src/features/lineup-recommendations/catalog';
+import { resolveKyokotsuOrbs } from '../../src/features/soul-calculator/model/set-damage-bonus';
 import { SCOPE_ERROR_KEYS, SNAPSHOT_KEYS_BY_SCOPE } from '../../src/shared/model/snapshot-scopes';
 import {
   APP_UPDATE_MANIFEST_KIND,
@@ -152,5 +158,22 @@ describe('PR-02 — 跨层契约单一真源与 Tauri 宿主物理静态门禁',
         EMPTY_TAURI_BASELINE,
       ),
     ).toEqual([]);
+  });
+
+  it('[SSOT 对拍] 阵容最大星级难度 MAX_LINEUP_DIFFICULTY 与 UI 选项、推荐目录及狂骨默认火数严格一致', () => {
+    const boardTsx = readFileSync(
+      join(
+        repoRoot,
+        'apps/desktop/src/features/lineup-configurations/components/LineupFormationBoard.tsx',
+      ),
+      'utf8',
+    );
+    const uiStars = (
+      /DIFFICULTY_OPTIONS\s*=\s*\[([^\]]+)\]/.exec(boardTsx)?.[1].match(/\d+/g) ?? []
+    ).map(Number);
+    expect(Math.max(...uiStars)).toBe(MAX_LINEUP_DIFFICULTY);
+    const maxRecDifficulty = Math.max(...lineupRecommendations.map((item) => item.difficulty));
+    expect(maxRecDifficulty).toBeLessThanOrEqual(MAX_LINEUP_DIFFICULTY);
+    expect(DEFAULT_KYOKOTSU_ORBS).toBe(resolveKyokotsuOrbs());
   });
 });

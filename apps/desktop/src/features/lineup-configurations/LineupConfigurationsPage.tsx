@@ -1,8 +1,8 @@
 /**
  * @file 阵容配置主页面：顶部提供「专业工作台 | 沉浸一图流」一键切换，共享唯一数据模型、规则体检与四大弹窗。
  */
-import { useState } from 'react';
-import { Button } from '@zaiji/ui';
+import { useState, useSyncExternalStore } from 'react';
+import { Button, NoticeBanner } from '@zaiji/ui';
 import { PageFrame } from '../../shared/components/PageFrame';
 import { pageDefinitions } from '../../shared/page-definitions';
 import type { AccountSnapshot } from '../../shared/types/account-types';
@@ -16,6 +16,11 @@ import { LineupStudioLayout } from './components/LineupStudioLayout';
 import { useLineupDialogs } from './hooks/useLineupDialogs';
 import { useLineupWorkbench } from './hooks/useLineupWorkbench';
 import type { BattleFlowStep, LineupCategory } from './model/lineup-types';
+import {
+  downloadCorruptedLineupsBackup,
+  getCorruptedLineups,
+  subscribeCorruptedLineups,
+} from './services/lineup-storage';
 import './styles/index.css';
 import './styles/lineup-20.css';
 
@@ -41,6 +46,7 @@ export function LineupConfigurationsPage({
 }: LineupConfigurationsPageProps) {
   const [boardDrawerOpen, setBoardDrawerOpen] = useState(false);
   const wb = useLineupWorkbench({ snapshot, onOpenSection });
+  const corruptedLineups = useSyncExternalStore(subscribeCorruptedLineups, getCorruptedLineups);
   const dialogs = useLineupDialogs({
     activeDocId: wb.activeDoc.id,
     activeVariant: wb.activeVariant,
@@ -113,6 +119,19 @@ export function LineupConfigurationsPage({
       }
     >
       <div className="lc-root">
+        {corruptedLineups.length > 0 && (
+          <NoticeBanner
+            tone="warning"
+            action={
+              <Button size="xs" variant="secondary" onClick={downloadCorruptedLineupsBackup}>
+                导出原始损坏 JSON
+              </Button>
+            }
+          >
+            检测到 {corruptedLineups.length}{' '}
+            条本地阵容记录结构损坏已原位隔离（未静默删除），可导出原始备份排查。
+          </NoticeBanner>
+        )}
         {wb.viewMode === 'studio' ? (
           <LineupStudioLayout
             {...sharedProps}

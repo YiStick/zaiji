@@ -17,6 +17,13 @@ export {
   createEmptyVariant,
 } from './lineup-factories';
 
+/** 阵容文档允许的最高星级难度（对齐 UI 1★~6★ 下拉与内置推荐目录）。 */
+export const MAX_LINEUP_DIFFICULTY = 6;
+/** 单个式神槽位允许保存的最大技能槽位数（兼容多姿态式神按携带技能裁剪后的上限）。 */
+export const MAX_LINEUP_SLOT_SKILLS = 8;
+/** 狂骨增伤口径的默认鬼火数（与御魂计算器 resolveKyokotsuOrbs 单一真源对齐）。 */
+export const DEFAULT_KYOKOTSU_ORBS = 8;
+
 /** 副本与场景分类的中文显示名。 */
 export const LINEUP_CATEGORY_LABELS: Readonly<Record<LineupCategory, string>> = {
   souls: '御魂',

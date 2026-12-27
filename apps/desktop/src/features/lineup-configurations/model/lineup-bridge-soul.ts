@@ -74,10 +74,11 @@ export function deriveSoulRequirementFromEquipped(
   const subEntry = sorted.find(([id, info]) => id !== mainEntry?.[0] && info.count >= 2);
   let pattern: SlotSoulRequirement['pattern'] = 'broken';
   let mainSetId: string | null = mainEntry?.[0] ?? null;
-  let subSetId: string | null = subEntry?.[0] ?? null;
+  let subSetId: string | null = null;
   let thirdSetId: string | null = null;
   if (mainEntry) {
-    pattern = subEntry ? '4+2' : 'broken';
+    pattern = '4+2';
+    subSetId = subEntry?.[0] ?? null;
   } else {
     const pairs = sorted.filter(([, info]) => info.count >= 2);
     if (pairs.length === 3) {
@@ -100,7 +101,12 @@ export function deriveSoulRequirementFromEquipped(
   const refEntry = hero
     ? heroReferences.find((item) => item.id === String(hero.heroId))
     : undefined;
-  if (refEntry) {
+  /** 不可觉醒稀有度（SP/UR/N）实机 awake 常为 1 或 0，只要满六星 40 级即对应唯一默认裸面板；可觉醒式神须已觉醒。 */
+  const matchesDefaultPanel =
+    (hero?.star ?? 6) === 6 &&
+    (hero?.level ?? 40) === 40 &&
+    (!refEntry?.canAwaken || (hero?.awake ?? 1) !== 0);
+  if (refEntry && matchesDefaultPanel) {
     const panel = calculatePanel(referencePanel(refEntry), sumEquippedBonus(souls, counts));
     bounds.push({ stat: 'speed', min: Math.floor(panel.speed), max: Math.ceil(panel.speed) });
     if (panel.crit >= 0.995) bounds.push({ stat: 'crit', min: 100, max: null });
