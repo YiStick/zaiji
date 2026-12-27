@@ -88,10 +88,35 @@ class FosterRecordsTests(unittest.TestCase):
         self.assertEqual(
             read_foster_records(empty_player), {'my_records': [], 'friend_records': []}
         )
+        # 实机允许 hreward 为空列表或缺省、card_item 为 0，不误判损坏。
+        no_reward_player = types.SimpleNamespace(
+            papaerman_shrine_data={
+                '4': {'work': {'recent_info': [{'frienduid': 'u1', 't': 100, 'card_item': 0}]}},
+                '5': {'work': {'recent_info': [{'_id': 'u2', 't': 101, 'hreward': []}]}},
+            }
+        )
+        clean = read_foster_records(no_reward_player)
+        self.assertEqual(len(clean['my_records']), 1)
+        self.assertIsNone(clean['my_records'][0]['card_item_id'])
+        self.assertEqual(len(clean['friend_records']), 1)
+
         with self.assertRaises(ValueError):
             read_foster_records(types.SimpleNamespace())
         with self.assertRaises(TypeError):
             read_foster_records(types.SimpleNamespace(papaerman_shrine_data={'4': 'bad'}))
+        # M-24：recent_info 内部出现非字典条目、缺失关键字段或损坏 hreward 时必须抛错，严禁静默折叠为空数组 []。
+        for bad_recent, exc_type in (
+            (['not-a-dict'], TypeError),
+            ([{'frienduid': 'u1'}], ValueError),
+            ([{'frienduid': '   ', 't': 100}], ValueError),
+            ([{'frienduid': 'u1', 't': 100, 'hreward': 'bad'}], TypeError),
+            ([{'frienduid': 'u1', 't': 100, 'hreward': [[900002]]}], ValueError),
+        ):
+            corrupt_player = types.SimpleNamespace(
+                papaerman_shrine_data={'4': {'work': {'recent_info': bad_recent}}}
+            )
+            with self.assertRaises(exc_type):
+                read_foster_records(corrupt_player)
 
 
 if __name__ == '__main__':

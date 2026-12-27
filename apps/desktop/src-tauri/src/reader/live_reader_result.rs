@@ -1,9 +1,10 @@
-// 解析并校验桥接读取生成的账号快照文件，转换头像缓存地址与头像框编号。
+// 解析并校验桥接读取生成的账号快照文件，核验局部作用域一致性、记录非空损坏错误并转换头像缓存地址。
 use crate::reader::avatar_cache::resolve_avatar_url;
 use serde::Serialize;
-use std::path::Path;
-use std::time::SystemTime;
+use std::{path::Path, time::SystemTime};
 
+#[path = "live_reader_validate.rs"]
+mod validate;
 #[path = "workbench_data.rs"]
 mod workbench_data;
 
@@ -74,33 +75,41 @@ pub(crate) struct LivePlayer {
     errors: serde_json::Value,
 }
 
-// 验证并解析某个进程的最新快照，不启用外部头像缓存（供离线测试使用）。
+// 验证并解析某个进程的全量快照，不启用外部头像缓存（供离线测试使用）。
 #[cfg(test)]
 pub(crate) fn read_result(
     pid: u32,
     output: &Path,
     before: Option<SystemTime>,
 ) -> Result<LivePlayer, String> {
-    read_result_with_avatar_dir(pid, output, before, None)
+    read_result_with_scopes(pid, output, before, None, None)
 }
 
-// 验证并解析某个进程的最新快照；avatar_dir 为本机自定义头像缓存目录，缺失时仅放行内置路径。
+// 验证并解析全量读取快照（如批量读取），要求结果不得仅携带局部数据域。
 pub(crate) fn read_result_with_avatar_dir(
     pid: u32,
     output: &Path,
     before: Option<SystemTime>,
     avatar_dir: Option<&Path>,
 ) -> Result<LivePlayer, String> {
-    // modified：读取后的结果文件修改时间。
+    read_result_with_scopes(pid, output, before, avatar_dir, None)
+}
+
+// 验证并解析某个进程的最新快照，同步核验 `expected_scopes` 并将所有非空损坏字段记入 `errors`。
+pub(crate) fn read_result_with_scopes(
+    pid: u32,
+    output: &Path,
+    before: Option<SystemTime>,
+    avatar_dir: Option<&Path>,
+    expected_scopes: Option<&[String]>,
+) -> Result<LivePlayer, String> {
     let modified = std::fs::metadata(output)
         .and_then(|m| m.modified())
         .map_err(|_| "读取组件未生成账号结果")?;
     if before == Some(modified) {
         return Err("读取组件未更新结果，请重试。".into());
     }
-    // content：结果文件原始文本。
     let content = std::fs::read_to_string(output).map_err(|e| format!("无法读取结果：{e}"))?;
-    // data：解析后的桥接结果。
     let data: serde_json::Value =
         serde_json::from_str(&content).map_err(|e| format!("结果格式错误：{e}"))?;
     if data["pid"].as_u64() != Some(pid as u64) || data["ok"].as_bool() != Some(true) {
@@ -109,29 +118,49 @@ pub(crate) fn read_result_with_avatar_dir(
             data["candidate_count"]
         ));
     }
-    // player：账号基础信息；array：按键提取读取结果数组。
+    validate::verify_result_scopes(data.get("scopes"), expected_scopes)?;
+    if data
+        .get("player")
+        .is_some_and(|v| !v.is_null() && !v.is_object())
+    {
+        return Err("读取结果角色基础信息格式无效。".into());
+    }
+    let mut errors = validate::extract_normalized_errors(&data)?;
     let player = &data["player"];
-    let array = |key: &str| data[key].as_array().cloned();
-    // 新分类损坏时保留分类错误，不能在转换为空值后伪装成尚未读取。
+    let heroes = validate::parse_object_array(&data, "heroes");
+    let collected_hero_ids = validate::parse_collected_hero_ids(&data["collected_hero_ids"]);
+    let souls = validate::parse_object_array(&data, "souls");
+    let hunlings = validate::parse_object_array(&data, "hunlings");
+    let team_presets = validate::parse_team_presets(data.get("team_presets"));
+    let soul_plans = validate::parse_object_array(&data, "soul_plans");
+    let soul_plan_groups = validate::parse_object_array(&data, "soul_plan_groups");
+    let items = validate::parse_object_array(&data, "items");
+    let realm_cards = validate::parse_object_array(&data, "realm_cards");
     let unclaimed_foster_reward = workbench_data::foster_income(&data["unclaimed_foster_reward"]);
     let foster_records = workbench_data::foster_records(&data["foster_records"]);
     let activity_calendar = workbench_data::activity_calendar(&data["activity_calendar"]);
-    let mut errors = data["errors"].as_object().cloned().unwrap_or_default();
-    // 损坏的方案库字段保留读取错误，区别于旧快照缺少该字段。
-    let soul_plans = array("soul_plans");
-    if soul_plans.is_none() && data.get("soul_plans").is_some_and(|value| !value.is_null()) {
-        errors.insert(
-            "soul_plans".into(),
-            serde_json::json!("Invalid soul plan library"),
-        );
-    }
+    let achievements = validate::parse_object_array(&data, "achievements");
+    let badges = validate::parse_object_array(&data, "badges");
     for (key, invalid) in [
+        ("heroes", heroes.is_none()),
+        ("collected_hero_ids", collected_hero_ids.is_none()),
+        ("souls", souls.is_none()),
+        ("hunlings", hunlings.is_none()),
+        ("team_presets", team_presets.is_none()),
+        ("soul_plans", soul_plans.is_none()),
+        ("soul_plan_groups", soul_plan_groups.is_none()),
+        ("items", items.is_none()),
+        ("realm_cards", realm_cards.is_none()),
         ("unclaimed_foster_reward", unclaimed_foster_reward.is_none()),
         ("foster_records", foster_records.is_none()),
         ("activity_calendar", activity_calendar.is_none()),
+        ("achievements", achievements.is_none()),
+        ("badges", badges.is_none()),
     ] {
         if invalid && data.get(key).is_some_and(|value| !value.is_null()) {
-            errors.insert(key.into(), serde_json::json!("Invalid workbench field"));
+            errors
+                .entry(key)
+                .or_insert_with(|| serde_json::json!(format!("Invalid {key} field")));
         }
     }
     Ok(LivePlayer {
@@ -148,34 +177,20 @@ pub(crate) fn read_result_with_avatar_dir(
         graceful_score: player["gracefulScore"].as_u64(),
         pvp_score: player["pvpScore"].as_u64(),
         captured_at: data["captured_at"].as_str().map(str::to_owned),
-        heroes: array("heroes"),
-        collected_hero_ids: parse_collected_hero_ids(&data["collected_hero_ids"]),
-        souls: array("souls"),
-        hunlings: array("hunlings"),
-        team_presets: data
-            .get("team_presets")
-            .filter(|value| value.is_object())
-            .cloned(),
+        heroes,
+        collected_hero_ids,
+        souls,
+        hunlings,
+        team_presets,
         soul_plans,
-        soul_plan_groups: array("soul_plan_groups"),
-        items: array("items"),
-        realm_cards: array("realm_cards"),
+        soul_plan_groups,
+        items,
+        realm_cards,
         unclaimed_foster_reward,
         foster_records,
         activity_calendar,
-        achievements: array("achievements"),
-        badges: array("badges"),
+        achievements,
+        badges,
         errors: serde_json::Value::Object(errors),
     })
-}
-
-// value 为历史图鉴编号数组；任一编号损坏则返回未知，不输出部分收录数量。
-fn parse_collected_hero_ids(value: &serde_json::Value) -> Option<Vec<u64>> {
-    // MAX_SAFE_HERO_ID 为 JavaScript 可精确表示的最大整数，单位为式神类型编号。
-    const MAX_SAFE_HERO_ID: u64 = 9_007_199_254_740_991;
-    value
-        .as_array()?
-        .iter()
-        .map(|id| id.as_u64().filter(|id| *id > 0 && *id <= MAX_SAFE_HERO_ID))
-        .collect()
 }

@@ -73,32 +73,17 @@ class Py27CompatAndSanitizeTests(unittest.TestCase):
                 # 角色名使用 GBK 字节串，式神名使用 UTF-8 字节串，模拟国服混合编码场景。
                 self.name = '晴明国服'.encode('gbk')
                 self.currency = {900002: 88, 490017: 1}
-                self.heroes = {
-                    'h1': types.SimpleNamespace(
-                        uid=b'h1',
-                        heroUid='h1',
-                        heroId=200,
-                        name='不知火'.encode('utf-8'),
-                        level=40,
-                        star=6,
-                        rarity=5,
-                        awake=1,
-                        lock=True,
-                        skillList=[(101, 5)],
-                        selectSkills=[101],
-                    )
-                }
-                self.inventory = {
-                    's1': types.SimpleNamespace(
-                        uid='s1',
-                        equipId=110006,
-                        suitId=300030,
-                        name='破势'.encode('gbk'),
-                        strongLevel=15,
-                        baseAttrDict={'attackAdditionVal': float('nan')},
-                        randomAttrDict={'speedAdditionVal': 16.5, 'badInf': float('inf')},
-                    )
-                }
+                h1 = types.SimpleNamespace(uid=b'h1', heroUid='h1', heroId=200, level=40, star=6)
+                h1.name, h1.rarity, h1.awake, h1.lock = '不知火'.encode('utf-8'), 5, 1, True
+                h1.skillList, h1.selectSkills = [(101, 5)], [101]
+                self.heroes = {'h1': h1}
+                s1 = types.SimpleNamespace(uid='s1', equipId=110006, suitId=300030, strongLevel=15)
+                s1.name, s1.baseAttrDict = '破势'.encode('gbk'), {'attackAdditionVal': float('nan')}
+                s1.randomAttrDict = {'speedAdditionVal': 16.5, 'badInf': float('inf')}
+                s2 = types.SimpleNamespace(uid='s2', equipId=120006, suitId=300010, strongLevel=15)
+                s2.name, s2.baseAttrDict = '招财猫'.encode('gbk'), {b'speedAdditionVal': 57}
+                s2.randomAttrDict = {'attackAdditionRate': 0.03}
+                self.inventory = {'s1': s1, 's2': s2}
                 self.recordparam = {'ccs': {'equipDrawer': []}}
                 self.prefab_info = {
                     'version': 2,
@@ -157,9 +142,13 @@ class Py27CompatAndSanitizeTests(unittest.TestCase):
         self.assertTrue(parsed['ok'])
         self.assertEqual(parsed['player']['name'], '晴明国服')
         self.assertEqual(parsed['heroes'][0]['name'], '不知火')
-        self.assertEqual(parsed['souls'][0]['name'], '破势')
-        self.assertEqual(parsed['souls'][0]['baseAttrs'], {})
-        self.assertEqual(parsed['souls'][0]['randomAttrs'], {'speedAdditionVal': 16.5})
+        souls_by_uid = dict((s['uid'], s) for s in parsed['souls'])
+        self.assertEqual(souls_by_uid['s1']['name'], '破势')
+        self.assertIsNone(souls_by_uid['s1']['baseAttrs'])
+        self.assertIsNone(souls_by_uid['s1']['randomAttrs'])
+        self.assertEqual(souls_by_uid['s2']['name'], '招财猫')
+        self.assertEqual(souls_by_uid['s2']['baseAttrs'], {'speedAdditionVal': 57})
+        self.assertEqual(souls_by_uid['s2']['randomAttrs'], {'attackAdditionRate': 0.03})
         # 限时道具 GBK 名称仍命中限时回退补读，且组队预设未知代理对象安全降级为 None。
         timed_row = [r for r in parsed['items'] if r['id'] == 490017][0]
         self.assertEqual(timed_row['name'], '限时御魂礼盒')

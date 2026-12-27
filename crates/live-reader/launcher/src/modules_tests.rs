@@ -1,6 +1,7 @@
 // 只枚举本测试进程中的系统模块并验证跨 Windows 版本/ACP 代码页路径前缀（\??\、\\?\、8.3）与物理同文件核验。
 use super::{
-    classify_module_match, find_agent_module_by_path, find_system_module_by_name, loader_address,
+    classify_module_match, find_agent_module_by_path, find_system_module_by_name,
+    find_system_module_by_path, loader_address,
 };
 use std::{fs, os::windows::ffi::OsStrExt, path::PathBuf};
 use windows_sys::Win32::Storage::FileSystem::GetShortPathNameW;
@@ -91,4 +92,15 @@ fn resolves_loader_in_its_actual_owner_module() {
     let loader =
         unsafe { GetProcAddress(kernel, c"LoadLibraryW".as_ptr().cast()) }.unwrap() as usize;
     assert_eq!(unsafe { loader_address(current) }.unwrap(), loader);
+
+    let mut buf = [0u16; 1024];
+    let len = unsafe { GetModuleFileNameW(kernel, buf.as_mut_ptr(), buf.len() as u32) } as usize;
+    let real_kernel_path = PathBuf::from(String::from_utf16_lossy(&buf[..len]));
+    assert_eq!(
+        unsafe { find_system_module_by_path(current, &real_kernel_path) }.unwrap(),
+        Some(kernel as usize)
+    );
+    let spoofed_kernel = PathBuf::from(r"C:\Temp\Spoofed\kernel32.dll");
+    let spoof_err = unsafe { find_system_module_by_path(current, &spoofed_kernel) }.unwrap_err();
+    assert!(spoof_err.contains("同名系统模块"));
 }

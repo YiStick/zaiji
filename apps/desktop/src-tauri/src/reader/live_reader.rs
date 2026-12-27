@@ -17,10 +17,13 @@ use std::{
 #[path = "live_reader_result.rs"]
 mod result;
 
-#[cfg(test)]
-pub(crate) use result::read_result;
 pub(crate) use result::{LivePlayer, read_result_with_avatar_dir};
+#[cfg(test)]
+pub(crate) use result::{read_result, read_result_with_scopes};
 
+#[cfg(test)]
+#[path = "live_reader_scopes_tests.rs"]
+mod scopes_tests;
 #[cfg(test)]
 #[path = "live_reader_tests.rs"]
 mod tests;
@@ -28,15 +31,9 @@ mod tests;
 const SINGLE_READ_TIMEOUT: Duration = Duration::from_secs(45);
 
 /// 允许的 8 大只读数据采集域白名单（与 `@zaiji/game-assets` EIGHT_SYNC_SCOPES 严格一致）。
+#[rustfmt::skip]
 pub(crate) const ALLOWED_READ_SCOPES: [&str; 8] = [
-    "profile",
-    "resources",
-    "shikigami",
-    "souls",
-    "presets",
-    "realm",
-    "cosmetics",
-    "activity",
+    "profile", "resources", "shikigami", "souls", "presets", "realm", "cosmetics", "activity",
 ];
 
 /// 校验并去重可选的局部采集域集合；缺省或覆盖全部 8 域时归一为 `None`（全量读取）。
@@ -201,7 +198,7 @@ fn read_live_player_blocking(pid: u32, scopes: Option<&[String]>) -> Result<Live
                 return Err(format!("读取组件失败：{details}。{}", result::VERSION_HINT));
             }
             drop(_scopes_guard);
-            read_result_with_avatar_dir(pid, &output, None, Some(&avatars_dir))
+            result::read_result_with_scopes(pid, &output, None, Some(&avatars_dir), scopes)
         }
     }
 }

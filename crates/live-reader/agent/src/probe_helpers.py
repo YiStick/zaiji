@@ -83,15 +83,17 @@ def entry(obj, keys):
 
 
 def attributes(obj, key):
+    """提取御魂主/副属性字典；任一键非字符串或任一数值非有限数时整组返回 None，拒绝静默丢项。"""
     try:
         value = getattr(obj, key)
         if not isinstance(value, dict):
             return None
-        return dict(
-            (_decode_text_safe(k), v)
-            for k, v in list(value.items())
-            if isinstance(k, string_types + (bytes,)) and _is_finite_num(v)
-        )
+        cleaned = {}
+        for k, v in list(value.items()):
+            if not isinstance(k, string_types + (bytes,)) or not _is_finite_num(v):
+                return None
+            cleaned[_decode_text_safe(k)] = v
+        return cleaned
     except Exception:
         return None
 

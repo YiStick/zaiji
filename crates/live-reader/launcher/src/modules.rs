@@ -11,26 +11,36 @@ use windows_sys::Win32::System::ProcessStatus::{
     K32EnumProcessModulesEx, K32GetModuleFileNameExW, LIST_MODULES_ALL,
 };
 
+/// 判定枚举到的模块项是否与期望模块指向同一物理实体文件（兼容 `\??\`/`\\?\`/8.3 短路径与 FileId），同名异文件立即报错。
+fn classify_named_module_match(
+    mod_name: &str,
+    mod_exe_path: &str,
+    expected_module: &Path,
+    kind_label: &str,
+) -> Result<bool, String> {
+    let expected_name = expected_module
+        .file_name()
+        .and_then(|n| n.to_str())
+        .ok_or("模块路径无效")?;
+    if paths_refer_to_same_target(mod_exe_path, expected_module) {
+        return Ok(true);
+    }
+    if mod_name.eq_ignore_ascii_case(expected_name) {
+        let loaded = normalize_win_path(mod_exe_path);
+        return Err(format!(
+            "目标进程已从不同路径加载同名{kind_label}（已加载={loaded}），拒绝跨版本基址偏移复用"
+        ));
+    }
+    Ok(false)
+}
+
 /// 判定枚举到的模块项是否为目标桥接 DLL（兼容 `\??\`/`\\?\`/8.3 短路径与内核 FileId），同名异文件立即报错。
 pub(crate) fn classify_module_match(
     mod_name: &str,
     mod_exe_path: &str,
     expected_dll: &Path,
 ) -> Result<bool, String> {
-    let expected_name = expected_dll
-        .file_name()
-        .and_then(|n| n.to_str())
-        .ok_or("桥接路径无效")?;
-    if paths_refer_to_same_target(mod_exe_path, expected_dll) {
-        return Ok(true);
-    }
-    if mod_name.eq_ignore_ascii_case(expected_name) {
-        let loaded = normalize_win_path(mod_exe_path);
-        return Err(format!(
-            "目标进程已从不同路径加载同名桥接模块（已加载={loaded}），拒绝跨版本基址偏移复用"
-        ));
-    }
-    Ok(false)
+    classify_named_module_match(mod_name, mod_exe_path, expected_dll, "桥接模块")
 }
 
 // 直接从已打开进程句柄读取 PEB->Ldr 原生 UTF-16 模块列表，杜绝 TlHelp32 ANSI 代码页损毁与 MAX_PATH 截断。
@@ -92,7 +102,8 @@ unsafe fn enum_process_modules_utf16(process: HANDLE) -> Result<Vec<(usize, Stri
     }
 }
 
-/// 按模块名在已验证进程句柄中查找系统模块（如 `kernel32.dll`）基址。
+/// 按模块名在已验证进程句柄中查找系统模块基址（供单元测试对比）。
+#[cfg(test)]
 // SAFETY: 调用方保证 `process` 为有效进程句柄且具备模块查询权限。
 pub(crate) unsafe fn find_system_module_by_name(
     process: HANDLE,
@@ -104,6 +115,24 @@ pub(crate) unsafe fn find_system_module_by_name(
             .and_then(|n| n.to_str())
             .unwrap_or("");
         if file_name.eq_ignore_ascii_case(name) {
+            return Ok(Some(base));
+        }
+    }
+    Ok(None)
+}
+
+/// 按原生 UTF-16 完整路径与物理 FileId 查找已加载系统模块基址；同名异路径立即拒绝偏移复用。
+// SAFETY: 调用方保证 `process` 为已通过同架构校验的目标进程句柄。
+pub(crate) unsafe fn find_system_module_by_path(
+    process: HANDLE,
+    expected_module: &Path,
+) -> Result<Option<usize>, String> {
+    for (base, full_path) in enum_process_modules_utf16(process)? {
+        let mod_name = Path::new(&full_path)
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("");
+        if classify_named_module_match(mod_name, &full_path, expected_module, "系统模块")? {
             return Ok(Some(base));
         }
     }
@@ -128,7 +157,7 @@ pub(crate) unsafe fn find_agent_module_by_path(
     Ok(None)
 }
 
-// process 为已校验的目标进程句柄；返回其系统加载入口，使用 checked 算术并拦截路径截断。
+// process 为已校验的目标进程句柄；按物理同文件完整路径定位系统加载模块并计算入口，拦截路径截断与异路径劫持。
 // SAFETY: 使用 UNCHANGED_REFCOUNT 查询本进程 kernel32 导出所属模块且不增减模块引用计数。
 pub(crate) unsafe fn loader_address(process: HANDLE) -> Result<usize, String> {
     let kernel = GetModuleHandleW("kernel32.dll\0".encode_utf16().collect::<Vec<_>>().as_ptr());
@@ -146,7 +175,7 @@ pub(crate) unsafe fn loader_address(process: HANDLE) -> Result<usize, String> {
     {
         return Err(err("查找系统函数所属模块"));
     }
-    let mut buf = [0u16; 1024];
+    let mut buf = vec![0u16; 32768];
     let len = GetModuleFileNameW(owner, buf.as_mut_ptr(), buf.len() as u32) as usize;
     if len == 0 {
         return Err(err("读取系统模块名"));
@@ -155,9 +184,8 @@ pub(crate) unsafe fn loader_address(process: HANDLE) -> Result<usize, String> {
         return Err("系统模块路径超出缓冲区，拒绝截断解析".into());
     }
     let path = String::from_utf16_lossy(&buf[..len]);
-    let owner_name = path.rsplit(['\\', '/']).next().ok_or("无效的模块名")?;
     let remote_owner =
-        find_system_module_by_name(process, owner_name)?.ok_or("目标进程缺少系统模块")?;
+        find_system_module_by_path(process, Path::new(&path))?.ok_or("目标进程缺少系统模块")?;
     let rva = loader
         .checked_sub(owner as usize)
         .ok_or("系统加载函数偏移计算下溢")?;
