@@ -12,9 +12,11 @@ pub mod modes;
 #[path = "multi_layout_rules.rs"]
 mod rules;
 pub use grid::{GridAlign, GridOptions, GridStyle, autofit_client_size};
+pub(crate) use rules::clamp_i32;
 pub use rules::{
-    COORD_LIMIT, autofit_horizontal_insets, autofit_vertical_inset, inside, shared_border,
-    shared_vertical_border, valid_coord, valid_size, validate_layout,
+    COORD_LIMIT, WORK_COORD_LIMIT, autofit_horizontal_insets, autofit_vertical_inset, inside,
+    shared_border, shared_vertical_border, valid_coord, valid_size, valid_work_rect,
+    validate_layout,
 };
 
 // 配置宽高为游戏画面；实际排列前由测量结果替换为完整窗口宽高。
@@ -76,6 +78,9 @@ pub fn positions_for_active_with_grid(
     frames: &[FrameInsets],
     grid_options: GridOptions,
 ) -> Result<Vec<(i32, i32)>, String> {
+    if !valid_work_rect(work) {
+        return Err("目标显示器工作区尺寸无效。".into());
+    }
     validate_layout(windows.len(), mode, columns, gap, margin)?;
     for window in windows {
         if !(1..=8192).contains(&window.width) || !(1..=4832).contains(&window.height) {

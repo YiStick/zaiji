@@ -169,26 +169,20 @@ fn custom_preserves_slight_overlap_and_staggers_clamped_windows_on_smaller_scree
 }
 
 #[test]
+#[rustfmt::skip]
 fn custom_partial_active_aligns_seams_using_inactive_planned_anchor() {
-    let work = RECT {
-        left: 0,
-        top: 0,
-        right: 1920,
-        bottom: 1080,
-    };
-    let frame = FrameInsets {
-        left: 2,
-        top: 2,
-        right: 2,
-        bottom: 2,
-    };
+    let work = RECT { left: 0, top: 0, right: 1920, bottom: 1080 };
+    let frame = FrameInsets { left: 2, top: 2, right: 2, bottom: 2 };
     // 第一窗未运行占位在最左，第二窗在 2px 缝隙内，局部启动仍与完整预览对齐到 638。
-    let windows = [
-        make_window("stopped", 644, 400, -2, 0),
-        make_window("running", 644, 400, 640, 0),
-    ];
+    let windows = [make_window("stopped", 644, 400, -2, 0), make_window("running", 644, 400, 640, 0)];
     let active = HashSet::from(["running".to_string()]);
-    let points =
-        positions_for_active(work, &windows, "custom", 0, 0, 0, &active, &[frame, frame]).unwrap();
+    let points = positions_for_active(work, &windows, "custom", 0, 0, 0, &active, &[frame, frame]).unwrap();
     assert_eq!(points[1], (638, 0));
+
+    let extreme = RECT { left: i32::MIN, top: i32::MIN, right: i32::MAX, bottom: i32::MAX };
+    assert!(positions_for_active(extreme, &windows, "cascade", 0, 0, 0, &active, &[frame, frame]).is_err());
+    let mut grid_cur = super::GridCursor::new(extreme, i32::MAX);
+    let _ = grid_cur.next(0, extreme, &windows[0], frame, &[frame], 1, i32::MAX, i32::MAX);
+    let mut casc_cur = super::CascadeCursor::new();
+    let _ = casc_cur.next(0, extreme, &windows[0], frame, i32::MAX, i32::MAX);
 }

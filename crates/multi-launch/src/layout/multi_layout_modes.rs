@@ -1,13 +1,13 @@
 // 网格、错落折列与自定义小屏钳制的纯坐标计算，供排列数学模块复用并保持单文件精简。
-use super::{FrameInsets, WindowSize, shared_border, shared_vertical_border};
+use super::{FrameInsets, WindowSize, clamp_i32, shared_border, shared_vertical_border};
 use windows_sys::Win32::Foundation::RECT;
 
 /// 网格排列游标：按列换行，同行等高取较小底边防止下排侵入前窗客户区。
 pub struct GridCursor {
-    // 当前游标坐标、本行最底边界、本行等高窗口的最小底边与前一窗右边框。
-    x: i32,
-    y: i32,
-    row_bottom: i32,
+    // 当前游标坐标、本行最底边界、本行等高窗口的最小底边与前一窗右边框（全程 i64 域计算）。
+    x: i64,
+    y: i64,
+    row_bottom: i64,
     row_border: i32,
     previous_right: i32,
 }
@@ -15,10 +15,11 @@ pub struct GridCursor {
 impl GridCursor {
     /// work 为目标工作区，margin 为网格外留白；返回位于工作区左上留白处的游标。
     pub fn new(work: RECT, margin: i32) -> Self {
+        let start_y = i64::from(work.top) + i64::from(margin);
         Self {
-            x: work.left + margin,
-            y: work.top + margin,
-            row_bottom: work.top + margin,
+            x: i64::from(work.left) + i64::from(margin),
+            y: start_y,
+            row_bottom: start_y,
             row_border: 0,
             previous_right: 0,
         }
@@ -37,28 +38,32 @@ impl GridCursor {
         gap: i32,
         margin: i32,
     ) -> (i32, i32) {
-        if index > 0 && index.is_multiple_of(columns) {
+        let cols = columns.max(1);
+        if index > 0 && index.is_multiple_of(cols) {
             let next_top = frames
                 .iter()
                 .skip(index)
-                .take(columns)
+                .take(cols)
                 .map(|item| item.top)
                 .min()
                 .unwrap_or(0);
-            self.y = self.row_bottom - shared_vertical_border(self.row_border, next_top, gap) + gap;
-            self.x = work.left + margin;
+            self.y = self.row_bottom
+                - i64::from(shared_vertical_border(self.row_border, next_top, gap))
+                + i64::from(gap);
+            self.x = i64::from(work.left) + i64::from(margin);
             self.row_bottom = self.y;
             self.row_border = 0;
-        } else if !index.is_multiple_of(columns) {
-            self.x -= shared_border(self.previous_right, frame.left, gap);
+        } else if !index.is_multiple_of(cols) {
+            self.x -= i64::from(shared_border(self.previous_right, frame.left, gap));
         }
-        if index.is_multiple_of(columns) && margin == 0 {
-            self.x -= frame.left;
+        if index.is_multiple_of(cols) && margin == 0 {
+            self.x -= i64::from(frame.left);
         }
-        let point = (self.x, self.y);
-        self.x = point.0 + window.width + gap;
+        let px = self.x;
+        let py = self.y;
+        self.x = px + i64::from(window.width) + i64::from(gap);
         self.previous_right = frame.right;
-        let bottom = point.1 + window.height;
+        let bottom = py + i64::from(window.height);
         if bottom > self.row_bottom {
             self.row_bottom = bottom;
             self.row_border = frame.bottom;
@@ -66,7 +71,7 @@ impl GridCursor {
             // 同行等高取较小底边，防止下一行上移侵入较窄边框窗口的客户区。
             self.row_border = self.row_border.min(frame.bottom);
         }
-        point
+        (clamp_i32(px), clamp_i32(py))
     }
 }
 
@@ -74,54 +79,40 @@ impl GridCursor {
 #[derive(Default)]
 pub struct CascadeCursor {
     // col_x 为当前错落列起点横坐标，step_in_col 为当前列已放置窗口数。
-    col_x: i32,
-    step_in_col: i32,
+    col_x: i64,
+    step_in_col: i64,
 }
 
 impl CascadeCursor {
     /// 创建初始游标；首窗放置时再结合目标工作区和左边框确定首列起点。
     pub fn new() -> Self {
-        Self {
-            col_x: 0,
-            step_in_col: 0,
-        }
+        Self::default()
     }
 
     /// 计算错落模式下一个窗口的物理坐标；零留白首窗左贴边，触底或触右自动折列或回绕首列。
+    #[rustfmt::skip]
     pub fn next(
-        &mut self,
-        index: usize,
-        work: RECT,
-        window: &WindowSize,
-        frame: FrameInsets,
-        gap: i32,
-        margin: i32,
+        &mut self, index: usize, work: RECT, window: &WindowSize, frame: FrameInsets, gap: i32, margin: i32,
     ) -> (i32, i32) {
-        let step = 32 + gap;
-        let origin_x = work.left + margin - if margin == 0 { frame.left } else { 0 };
-        let top_start = work.top + margin;
-        let max_right = work.right - margin + if margin == 0 { frame.right } else { 0 };
-        let max_bottom = work.bottom - margin + if margin == 0 { frame.bottom } else { 0 };
+        let (step, m64) = (32_i64 + i64::from(gap), i64::from(margin));
+        let edge = |v: i32| if margin == 0 { i64::from(v) } else { 0 };
+        let origin_x = i64::from(work.left) + m64 - edge(frame.left);
+        let top_start = i64::from(work.top) + m64;
+        let max_right = i64::from(work.right) - m64 + edge(frame.right);
+        let max_bottom = i64::from(work.bottom) - m64 + edge(frame.bottom);
         if index == 0 {
-            self.col_x = origin_x;
-            self.step_in_col = 0;
+            (self.col_x, self.step_in_col) = (origin_x, 0);
         }
-        let mut cx = self.col_x + self.step_in_col * step;
-        let mut cy = top_start + self.step_in_col * step;
-        if self.step_in_col > 0
-            && (cy + window.height > max_bottom || cx + window.width > max_right)
-        {
-            self.col_x = if cx + window.width <= max_right && cy + window.height > max_bottom {
-                cx
-            } else {
-                origin_x
-            };
+        let delta = self.step_in_col.saturating_mul(step);
+        let (mut cx, mut cy) = (self.col_x.saturating_add(delta), top_start.saturating_add(delta));
+        let (win_w, win_h) = (i64::from(window.width), i64::from(window.height));
+        if self.step_in_col > 0 && (cy.saturating_add(win_h) > max_bottom || cx.saturating_add(win_w) > max_right) {
+            self.col_x = if cx.saturating_add(win_w) <= max_right && cy.saturating_add(win_h) > max_bottom { cx } else { origin_x };
             self.step_in_col = 0;
-            cx = self.col_x;
-            cy = top_start;
+            (cx, cy) = (self.col_x, top_start);
         }
-        self.step_in_col += 1;
-        (cx, cy)
+        self.step_in_col = self.step_in_col.saturating_add(1);
+        (clamp_i32(cx), clamp_i32(cy))
     }
 }
 

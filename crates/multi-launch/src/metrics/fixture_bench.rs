@@ -112,9 +112,9 @@ pub fn run_win32_fixture_benchmark(iterations: usize) -> Result<BenchmarkReport,
     gpu_probe.sample_peak();
     let steady_samples = steady_sampler.finish();
 
-    // 显式销毁全部离屏测试窗口并同步回收图钉事件订阅后再采终止快照，精准检测泄漏。
+    // 显式销毁全部离屏测试窗口并同步回收图钉事件订阅（不锁死终态停机门闩）后再采终止快照，精准检测泄漏。
     drop(fixtures);
-    crate::window::multi_window_caption::shutdown();
+    crate::layout::multi_caption_watch::clear_all_sync();
     std::thread::sleep(Duration::from_millis(20));
     let final_sample = sample_current_process(origin);
 
@@ -178,7 +178,7 @@ fn warmup_win32_subsystems(client_size: (i32, i32)) -> Result<(), String> {
         )?;
         let _ = crate::metrics::dxgi_win32::enumerate_dxgi_adapters();
     }
-    crate::window::multi_window_caption::shutdown();
+    crate::layout::multi_caption_watch::clear_all_sync();
     std::thread::sleep(Duration::from_millis(15));
     Ok(())
 }

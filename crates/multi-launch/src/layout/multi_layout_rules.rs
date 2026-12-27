@@ -4,6 +4,23 @@ use windows_sys::Win32::Foundation::RECT;
 
 /// 虚拟桌面窗口相对或绝对物理像素坐标安全边界（±65536），防止极端坐标触发 i32 算术溢出。
 pub const COORD_LIMIT: i32 = 65_536;
+/// 多显示器工作区物理像素矩形安全上界（±262144，可覆盖 32 台 8K 显示器拼接且杜绝 i32 算术回绕）。
+pub const WORK_COORD_LIMIT: i32 = 262_144;
+
+/// 将 `i64` 中间坐标安全饱和收敛回 `i32` 域。
+pub(crate) fn clamp_i32(value: i64) -> i32 {
+    value.clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32
+}
+
+/// 校验显示器工作区矩形非空、未倒置且四边均处于合法虚拟桌面物理像素范围内。
+pub fn valid_work_rect(work: RECT) -> bool {
+    work.right > work.left
+        && work.bottom > work.top
+        && (-WORK_COORD_LIMIT..=WORK_COORD_LIMIT).contains(&work.left)
+        && (-WORK_COORD_LIMIT..=WORK_COORD_LIMIT).contains(&work.right)
+        && (-WORK_COORD_LIMIT..=WORK_COORD_LIMIT).contains(&work.top)
+        && (-WORK_COORD_LIMIT..=WORK_COORD_LIMIT).contains(&work.bottom)
+}
 
 /// 验证用户请求的游戏画面尺寸，实际带标题栏外框另行验证。
 pub fn valid_size(width: i32, height: i32) -> bool {
@@ -17,7 +34,11 @@ pub fn valid_coord(x: i32, y: i32) -> bool {
 
 /// 左右零间距重叠双方完整透明细边框（确保 4K 3×1280 严丝合缝铺满）；非零间距不重叠。
 pub fn shared_border(first: i32, second: i32, gap: i32) -> i32 {
-    if gap == 0 { (first + second).max(0) } else { 0 }
+    if gap == 0 {
+        (i64::from(first) + i64::from(second)).clamp(0, i64::from(i32::MAX)) as i32
+    } else {
+        0
+    }
 }
 
 /// 上下零间距仅共享 1 层透明细边框（取双方较小值），确保 0px 侵占邻窗画面与标题栏；非零间距不重叠。
@@ -44,7 +65,7 @@ pub fn autofit_horizontal_insets(
     } else {
         0
     };
-    let right = if col + 1 < cols {
+    let right = if col.saturating_add(1) < cols {
         if gap == 0 { frame.right.max(0) } else { 0 }
     } else if margin == 0 {
         frame.right.max(0)
@@ -63,7 +84,7 @@ pub fn autofit_vertical_inset(
     gap: i32,
     margin: i32,
 ) -> i32 {
-    if row + 1 < rows {
+    if row.saturating_add(1) < rows {
         shared_vertical_border(frame.bottom, frame.top, gap)
     } else if margin == 0 {
         frame.bottom.max(0)

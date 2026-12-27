@@ -23,6 +23,15 @@ use windows::{
     core::Interface,
 };
 
+/// 仅在目标音量大于零、会话当前处于静音态且用户接管前并未主动系统静音时，才允许解除静音。
+pub(crate) fn should_unmute_session(
+    wanted: f32,
+    currently_muted: bool,
+    originally_muted: bool,
+) -> bool {
+    wanted > 0.0 && currently_muted && !originally_muted
+}
+
 pub struct SessionVolumes {
     devices: Option<IMMDeviceEnumerator>,
     _lock: File,
@@ -80,65 +89,46 @@ impl SessionVolumes {
     }
 
     // 调用者传入经核实的托管进程三元组表；清理已退历史记录且原值落盘前禁止修改任何会话。
-    pub fn apply(
-        &mut self,
-        processes: &HashMap<u32, AccountProcess>,
-        target: impl Fn(u32) -> f32,
-    ) -> Result<(), String> {
+    #[rustfmt::skip]
+    pub fn apply(&mut self, processes: &HashMap<u32, AccountProcess>, target: impl Fn(u32) -> f32) -> Result<(), String> {
         self.prune_dead(processes);
         let owned: HashSet<_> = processes.keys().copied().collect();
         let mut mismatched = HashSet::new();
-        let result = visit(
-            self.devices.as_ref().ok_or("音频枚举器已释放。")?,
-            &owned,
-            |session, pid, key, is_default| {
-                let volume: ISimpleAudioVolume = session.cast().map_err(|e| e.to_string())?;
-                // SAFETY: COM 在本线程已初始化，session 与 volume 为本次枚举有效接口。
-                unsafe {
-                    if !is_default && session.GetState().ok() == Some(AudioSessionStateActive) {
-                        mismatched.insert(pid);
-                    }
-                    let current = volume.GetMasterVolume().map_err(|e| e.to_string())?;
-                    let muted = volume.GetMute().map_err(|e| e.to_string())?.as_bool();
-                    if let Some(existing) = self.originals.get(&key) {
-                        if existing.process.pid != pid
-                            || !multi_account_process::is_running(&existing.process)?
-                        {
-                            return Ok(());
-                        }
-                    } else {
-                        let Some(expected) = processes.get(&pid) else {
-                            return Ok(());
-                        };
-                        if !multi_account_process::is_running(expected)? {
-                            return Ok(());
-                        }
-                        let orig = Original {
-                            process: expected.clone(),
-                            volume: current,
-                            muted,
-                        };
-                        self.originals.insert(key.clone(), orig);
-                        if let Err(error) = store::save(&self.root, &self.originals) {
-                            self.originals.remove(&key);
-                            return Err(error);
-                        }
-                    }
-                    let wanted = target(pid);
-                    if (current - wanted).abs() > 0.001 {
-                        volume
-                            .SetMasterVolume(wanted, ptr::null())
-                            .map_err(|e| e.to_string())?;
-                    }
-                    if wanted > 0.0 && muted {
-                        volume
-                            .SetMute(false, ptr::null())
-                            .map_err(|e| e.to_string())?;
-                    }
+        let dev = self.devices.as_ref().ok_or("音频枚举器已释放。")?;
+        let result = visit(dev, &owned, |session, pid, key, is_default| {
+            let volume: ISimpleAudioVolume = session.cast().map_err(|e| e.to_string())?;
+            // SAFETY: COM 在本线程已初始化，session 与 volume 为本次枚举有效接口。
+            unsafe {
+                if !is_default && session.GetState().ok() == Some(AudioSessionStateActive) {
+                    mismatched.insert(pid);
                 }
-                Ok(())
-            },
-        );
+                let current = volume.GetMasterVolume().map_err(|e| e.to_string())?;
+                let muted = volume.GetMute().map_err(|e| e.to_string())?.as_bool();
+                let orig_muted = if let Some(existing) = self.originals.get(&key) {
+                    if existing.process.pid != pid || !multi_account_process::is_running(&existing.process)? {
+                        return Ok(());
+                    }
+                    existing.muted
+                } else {
+                    let Some(expected) = processes.get(&pid) else { return Ok(()); };
+                    if !multi_account_process::is_running(expected)? { return Ok(()); }
+                    self.originals.insert(key.clone(), Original { process: expected.clone(), volume: current, muted });
+                    if let Err(error) = store::save(&self.root, &self.originals) {
+                        self.originals.remove(&key);
+                        return Err(error);
+                    }
+                    muted
+                };
+                let wanted = target(pid);
+                if (current - wanted).abs() > 0.001 {
+                    volume.SetMasterVolume(wanted, ptr::null()).map_err(|e| e.to_string())?;
+                }
+                if should_unmute_session(wanted, muted, orig_muted) {
+                    volume.SetMute(false, ptr::null()).map_err(|e| e.to_string())?;
+                }
+            }
+            Ok(())
+        });
         self.route_mismatches = mismatched.len();
         result
     }

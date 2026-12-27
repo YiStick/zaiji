@@ -16,6 +16,19 @@ fn only_foreground_game_has_configured_volume() {
     assert_eq!(target_volume(11, Some(10), 20), 0.0);
     assert_eq!(target_volume(10, None, 5), 0.0);
     assert_eq!(target_volume(10, Some(10), 5), 0.05);
+    // 用户接管前主动系统静音（orig_muted=true）时严禁越权解除静音；仅接管前未静音时允许恢复非零前台发声。
+    assert!(!crate::multi_audio_windows::should_unmute_session(
+        0.2, true, true
+    ));
+    assert!(crate::multi_audio_windows::should_unmute_session(
+        0.2, true, false
+    ));
+    assert!(!crate::multi_audio_windows::should_unmute_session(
+        0.0, true, false
+    ));
+    assert!(!crate::multi_audio_windows::should_unmute_session(
+        0.2, false, false
+    ));
 }
 
 #[test]

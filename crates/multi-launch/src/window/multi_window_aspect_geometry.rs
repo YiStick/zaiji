@@ -58,9 +58,11 @@ pub fn fit_client_16_9(
     } else {
         (width_b, height_b)
     };
-    // 选取相对拖拽结果总像素跳变最小的方案，距离相同时优先保留拖动宽度。
-    let dist_a = (by_width.0 - current_w).abs() + (by_width.1 - current_h).abs();
-    let dist_b = (by_height.0 - current_w).abs() + (by_height.1 - current_h).abs();
+    // 在 i64 域选取相对拖拽结果总像素跳变最小的方案，距离相同时优先保留拖动宽度。
+    let dist_a = (i64::from(by_width.0) - i64::from(current_w)).abs()
+        + (i64::from(by_width.1) - i64::from(current_h)).abs();
+    let dist_b = (i64::from(by_height.0) - i64::from(current_w)).abs()
+        + (i64::from(by_height.1) - i64::from(current_h)).abs();
     Some(if dist_a <= dist_b {
         by_width
     } else {
