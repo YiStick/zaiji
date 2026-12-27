@@ -104,7 +104,7 @@ export function createTauriBatchTransport(
     }
   }
 
-  /** 串行化并合并并发刷盘任务；在退出循环前同步清空 activeFlush 消除微任务滞留。 */
+  /** 串行化并合并并发刷盘任务；半开探测成功恢复时自动排空或定时续刷飞行期内入队的新日志。 */
   function triggerFlush(): Promise<void> {
     if (disposed) return Promise.resolve();
     if (activeFlush) {
@@ -120,6 +120,21 @@ export function createTauriBatchTransport(
         } while (flushPending && queue.length > 0 && !disposed);
       } finally {
         activeFlush = null;
+        if (
+          !disposed &&
+          queue.length > 0 &&
+          consecutiveFailures === 0 &&
+          timer === null
+        ) {
+          if (
+            queue.length >= batchSize ||
+            queue.some((item) => item.level === "ERROR")
+          ) {
+            void triggerFlush();
+          } else {
+            scheduleTimer();
+          }
+        }
       }
     })();
     activeFlush = run;
