@@ -1,6 +1,6 @@
 //! 真实 NTFS Junction 金丝雀零穿透清理与路径边界安全测试。
 
-use super::safe_remove_tree;
+use super::{DirFileId, resolve_non_sentinel_dir_id, safe_remove_tree};
 use std::{
     fs,
     path::{Path, PathBuf},
@@ -109,6 +109,16 @@ fn rejects_boundary_escape_and_clears_readonly_files() {
 
     safe_remove_tree(&target, &allowed).unwrap();
     assert!(!target.exists());
+    // 中间多级父目录已缺失时应幂等返回 Ok(())，但越界缺失路径与内部联接中间段仍必须拦截。
+    safe_remove_tree(&allowed.join("gone_a/gone_b/leaf"), &allowed).unwrap();
+    assert!(safe_remove_tree(&outside.join("gone_a/leaf"), &allowed).is_err());
+
+    let real_sub = allowed.join("real_sub");
+    fs::create_dir_all(real_sub.join("keep")).unwrap();
+    let internal_junc = allowed.join("junc_mid");
+    junction::create(&real_sub, &internal_junc).unwrap();
+    assert!(safe_remove_tree(&internal_junc.join("keep"), &allowed).is_err());
+    assert!(real_sub.join("keep").is_dir());
 }
 
 /// 验证含孤立 UTF-16 代理项（非 UTF-8 文件名）的带尾斜杠路径在宽字符层零损剥离并安全删除。
@@ -131,4 +141,36 @@ fn preserves_unpaired_utf16_surrogate_names_with_trailing_separator() {
 
     safe_remove_tree(&trailing_path, &allowed).unwrap();
     assert!(!target.exists());
+}
+
+/// 验证 128 位 ReFS FileId 优先采纳，且全零 / 全 `0xFF`（`FILE_INVALID_FILE_ID`）退化哨兵一律硬拒绝。
+#[test]
+fn accepts_valid_128bit_refs_file_id_and_rejects_zero_or_max_sentinels() {
+    let mut refs_a = [0u8; 16];
+    refs_a[12] = 0x42;
+    let mut refs_b = [0u8; 16];
+    refs_b[12] = 0x99;
+    let invalid_64 = (0x1234_5678, u32::MAX, u32::MAX);
+    assert_eq!(
+        resolve_non_sentinel_dir_id(Some((9, refs_a)), invalid_64),
+        Some(DirFileId::V128(9, refs_a))
+    );
+    assert_ne!(
+        resolve_non_sentinel_dir_id(Some((9, refs_a)), invalid_64),
+        resolve_non_sentinel_dir_id(Some((9, refs_b)), invalid_64)
+    );
+    assert_eq!(resolve_non_sentinel_dir_id(None, invalid_64), None);
+    assert_eq!(resolve_non_sentinel_dir_id(None, (9, 0, 0)), None);
+    assert_eq!(
+        resolve_non_sentinel_dir_id(Some((9, [0u8; 16])), (9, 0, 0)),
+        None
+    );
+    assert_eq!(
+        resolve_non_sentinel_dir_id(Some((9, [0xFFu8; 16])), invalid_64),
+        None
+    );
+    assert_eq!(
+        resolve_non_sentinel_dir_id(None, (9, 0, 7)),
+        Some(DirFileId::V64(9, 0, 7))
+    );
 }

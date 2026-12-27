@@ -1,7 +1,7 @@
 // 扫描系统进程快照，识别官方 Launch.exe 应用更新以及经 PEB 实例归属核验的引擎自重启新进程。
 use crate::{
     multi_account_process::{self, AccountProcess},
-    multi_process_marker::{ENV_WINDOW_ID, canonical_windows_key},
+    multi_process_marker::{ENV_ACCOUNT_ID, ENV_WINDOW_ID, canonical_windows_key},
     multi_process_peb::{PebReadOutcome, ProcessPebInfo, inspect_peb},
     multi_process_snapshot::process_snapshot,
 };
@@ -38,21 +38,35 @@ pub(crate) fn is_launcher_running(
     Ok(false)
 }
 
-/// 核实候选进程 PEB 中的受管窗口标识或当前工作目录确属本首窗实例，排除独立官方客户端与其他多开窗。
+/// 核实候选进程 PEB 中的受管窗口标识与实例目录/官方安装根交叉一致，防止同窗口标识跨实例误接管。
+#[rustfmt::skip]
 pub(crate) fn peb_matches_restarted_instance(
-    peb: &ProcessPebInfo,
-    instance: &Path,
-    expected_window_id: &str,
+    peb: &ProcessPebInfo, game_root: &Path, instance: &Path, expected_window_id: &str,
 ) -> bool {
-    if let Some(env_wid) = peb.env.get(ENV_WINDOW_ID).map(|s| s.trim())
-        && !env_wid.is_empty()
-    {
-        return env_wid.eq_ignore_ascii_case(expected_window_id);
+    let instance_key = canonical_windows_key(instance);
+    if let Some(env_wid) = peb.env.get(ENV_WINDOW_ID).map(|s| s.trim()) && !env_wid.is_empty() {
+        if !env_wid.eq_ignore_ascii_case(expected_window_id) { return false; }
+        let parent_name = instance.parent().and_then(|p| p.file_name()).and_then(|n| n.to_str());
+        let is_std = parent_name.is_some_and(|n| n.eq_ignore_ascii_case(".pinganchong-instances"));
+        let env_aid = peb.env.get(ENV_ACCOUNT_ID).map(String::as_str).map(str::trim).filter(|s| !s.is_empty());
+        if is_std && env_aid.is_some() { return false; }
+        if parent_name.is_some_and(|n| n.eq_ignore_ascii_case("profile"))
+            && instance.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.eq_ignore_ascii_case("game"))
+            && let Some(exp_aid) = instance.parent().and_then(Path::parent).and_then(|p| p.file_name()).and_then(|n| n.to_str())
+            && crate::multi_launch::validate_id(exp_aid).is_ok()
+            && !env_aid.is_some_and(|aid| aid.eq_ignore_ascii_case(exp_aid))
+        {
+            return false;
+        }
+        let root_key = canonical_windows_key(game_root);
+        return peb.current_dir.as_deref().map(str::trim).filter(|s| !s.is_empty()).is_some_and(|cwd| {
+            let k = canonical_windows_key(Path::new(cwd));
+            k == instance_key || k == root_key
+        });
     }
     peb.current_dir.as_deref().is_some_and(|cwd| {
         let trimmed = cwd.trim();
-        !trimmed.is_empty()
-            && canonical_windows_key(Path::new(trimmed)) == canonical_windows_key(instance)
+        !trimmed.is_empty() && canonical_windows_key(Path::new(trimmed)) == instance_key
     })
 }
 
@@ -93,7 +107,7 @@ pub(crate) fn find_restarted_game(
         else {
             continue;
         };
-        if peb_matches_restarted_instance(&peb, instance, &original.window_id) {
+        if peb_matches_restarted_instance(&peb, game_root, instance, &original.window_id) {
             matches.push(candidate);
         }
     }
@@ -123,54 +137,35 @@ fn same_path(left: &str, right: &Path) -> bool {
 }
 
 #[cfg(test)]
+#[rustfmt::skip]
 mod tests {
     use super::*;
-    use std::collections::BTreeMap;
 
     #[test]
     fn peb_matching_requires_same_window_id_or_same_instance_cwd() {
-        let win_a = "11111111-1111-4111-8111-111111111111";
-        let win_b = "22222222-2222-4222-8222-222222222222";
-        let instance = Path::new(
-            r"C:\Games\Onmyoji\.pinganchong-instances\11111111-1111-4111-8111-111111111111",
-        );
-        let official_root = Path::new(r"C:\Games\Onmyoji");
-
-        let mut env_match = BTreeMap::new();
-        env_match.insert(ENV_WINDOW_ID.to_owned(), win_a.to_ascii_uppercase());
-        let peb_same_env = ProcessPebInfo {
-            current_dir: Some(official_root.to_string_lossy().into_owned()),
-            env: env_match,
+        let (win_a, win_b) = ("11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222");
+        let inst = Path::new(r"C:\Games\Onmyoji\.pinganchong-instances\11111111-1111-4111-8111-111111111111");
+        let root = Path::new(r"C:\Games\Onmyoji");
+        let check = |p: &ProcessPebInfo, w: &str| peb_matches_restarted_instance(p, root, inst, w);
+        let mk = |cwd: &str, pairs: &[(&str, &str)]| ProcessPebInfo {
+            current_dir: Some(cwd.to_owned()),
+            env: pairs.iter().map(|&(k, v)| (k.to_owned(), v.to_owned())).collect(),
         };
-        assert!(peb_matches_restarted_instance(
-            &peb_same_env,
-            instance,
-            win_a
-        ));
-        assert!(!peb_matches_restarted_instance(
-            &peb_same_env,
-            instance,
-            win_b
-        ));
 
-        let peb_same_cwd = ProcessPebInfo {
-            current_dir: Some(format!(r"{}\", instance.display())),
-            env: BTreeMap::new(),
-        };
-        assert!(peb_matches_restarted_instance(
-            &peb_same_cwd,
-            instance,
-            win_a
-        ));
+        let peb_same_env = mk(r"C:\Games\Onmyoji", &[(ENV_WINDOW_ID, &win_a.to_ascii_uppercase())]);
+        assert!(check(&peb_same_env, win_a) && !check(&peb_same_env, win_b));
+        let peb_cross = mk(r"C:\Games\Onmyoji\.pinganchong-instances\22222222-2222-4222-8222-222222222222", &[(ENV_WINDOW_ID, win_a)]);
+        assert!(!check(&peb_cross, win_a));
+        assert!(check(&mk(&format!(r"{}\", inst.display()), &[]), win_a));
+        assert!(!check(&mk(r"C:\Games\Onmyoji", &[]), win_a));
 
-        let peb_standalone = ProcessPebInfo {
-            current_dir: Some(official_root.to_string_lossy().into_owned()),
-            env: BTreeMap::new(),
-        };
-        assert!(!peb_matches_restarted_instance(
-            &peb_standalone,
-            instance,
-            win_a
-        ));
+        let (aid_a, aid_b) = ("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb");
+        let acct_inst = Path::new(r"C:\Users\stick\AppData\Local\com.zaiji.desktop\multi-accounts\aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\profile\game");
+        let peb_acct_ok = mk(r"C:\Games\Onmyoji", &[(ENV_WINDOW_ID, win_a), (ENV_ACCOUNT_ID, &aid_a.to_ascii_uppercase())]);
+        assert!(peb_matches_restarted_instance(&peb_acct_ok, root, acct_inst, win_a));
+        assert!(!check(&peb_acct_ok, win_a));
+        assert!(!peb_matches_restarted_instance(&peb_same_env, root, acct_inst, win_a));
+        let peb_acct_other = mk(r"C:\Games\Onmyoji", &[(ENV_WINDOW_ID, win_a), (ENV_ACCOUNT_ID, aid_b)]);
+        assert!(!peb_matches_restarted_instance(&peb_acct_other, root, acct_inst, win_a));
     }
 }

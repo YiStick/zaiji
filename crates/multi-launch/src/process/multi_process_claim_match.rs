@@ -74,13 +74,18 @@ fn match_standard_instance(cwd: &str, known_game_roots: &[PathBuf]) -> Option<(S
         return None;
     }
     let game_root = instances_parent.parent()?;
-    if !is_plain_dir(&raw_instance) || !is_plain_dir(instances_parent) || !is_plain_dir(game_root) {
+    if !is_plain_dir(&raw_instance)
+        || !is_plain_dir(instances_parent)
+        || !crate::storage::reparse_guard::is_plain_or_volume_mount_dir(game_root)
+    {
         return None;
     }
     let game_root_key = canonical_windows_key(game_root);
     let root_valid = known_game_roots.iter().any(|k| canonical_windows_key(k) == game_root_key)
         || (game_root.join("Launch.exe").is_file() && crate::multi_launch::resolve_game_binary(game_root).is_some());
-    if !root_valid || !raw_instance.join(".pinganchong-ready").is_file() { return None; }
+    if !root_valid || !crate::storage::reparse_guard::has_plain_file(&raw_instance.join(".pinganchong-ready")) {
+        return None;
+    }
     Some((window_id, clean_long_dir(&raw_instance)))
 }
 

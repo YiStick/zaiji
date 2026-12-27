@@ -162,7 +162,12 @@ fn shutdown_joins_unfinished_threads_and_cancels_inflight_reader_child() {
     .unwrap();
 
     let state = Arc::new(BindingWatchState::default());
-    let sig = state.try_register("acct:win".into()).unwrap();
+    let (sig, rem_sig) = state.try_register("acct:win".into()).unwrap();
+    // 故意先推入 60s 提醒线程句柄，验证 shutdown() 同步唤醒 reminder_cancel 而非死等 60s。
+    let rem_handle = std::thread::spawn(move || {
+        assert!(rem_sig.wait_for(Duration::from_secs(60)));
+    });
+    state.push_handle(rem_handle);
     let finished_after_work = Arc::new(AtomicBool::new(false));
     let flag_clone = Arc::clone(&finished_after_work);
     let locator = StubReaderLocator {

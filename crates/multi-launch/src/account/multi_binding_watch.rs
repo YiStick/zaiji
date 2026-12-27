@@ -28,12 +28,11 @@ pub fn start(services: MultiServices, account_id: String, window_id: String) {
         return;
     };
     let key = format!("{account_id}:{window_id}");
-    let Some(task_signal) = services.binding_watch.try_register(key.clone()) else {
+    let Some((task_signal, rem_cancel)) = services.binding_watch.try_register(key.clone()) else {
         return;
     };
     let runner = services.clone();
     let handle = std::thread::spawn(move || {
-        let rem_cancel = Arc::new(CancelSignal::default());
         #[rustfmt::skip]
         let _key_guard = WatchKeyGuard { services: runner.clone(), key, reminder_cancel: rem_cancel.clone() };
         if let Err((proc_id, err)) =

@@ -3,7 +3,9 @@ use crate::{
     multi_game_settings::GameSettings,
     multi_launch::normalize_id,
     multi_resources::{needs_sync, sync_resources},
-    storage::reparse_guard::{ensure_plain_subdir_chain, is_forbidden_reparse},
+    storage::reparse_guard::{
+        ensure_plain_marker_file, ensure_plain_subdir_chain, has_plain_file, is_forbidden_reparse,
+    },
 };
 use std::{
     fs, io,
@@ -53,7 +55,7 @@ pub(crate) fn prepare_at(
             if !meta.is_dir() || is_forbidden_reparse(instance, &meta) {
                 return Err("实例目录不是独立实体目录，已停止启动。".into());
             }
-            if !marker.is_file() {
+            if !has_plain_file(&marker) {
                 crate::multi_instance_repair::repair_verified_instance_shell(root, instance)?;
             }
             sync_existing_resources(root, instance)?;
@@ -90,9 +92,10 @@ pub(crate) fn prepare_at(
             fs::copy(entry.path(), instance.join(entry.file_name()))
                 .map_err(|e| format!("无法准备游戏配置：{e}"))?;
         }
-        fs::write(instance.join(".resource-links-v2"), b"1")
+        ensure_plain_marker_file(&instance.join(".resource-links-v2"), ".resource-links-v2")
             .map_err(|e| format!("无法保存资源状态：{e}"))?;
-        fs::write(&marker, b"1").map_err(|e| format!("无法完成实例初始化：{e}"))?;
+        ensure_plain_marker_file(&marker, ".pinganchong-ready")
+            .map_err(|e| format!("无法完成实例初始化：{e}"))?;
         crate::multi_update_cache::sync(root, instance)?;
         crate::multi_game_defaults::apply(instance, settings)?;
         Ok(())
