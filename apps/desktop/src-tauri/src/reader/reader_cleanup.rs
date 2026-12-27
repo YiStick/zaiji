@@ -105,6 +105,10 @@ pub(crate) fn prepare_and_sweep_reader_dirs(results_root: &Path) -> Result<(), S
     sweep_stale_reader_results_with(results_root, |pid| {
         crate::reader_paths::verify_onmyoji_process(pid).is_ok()
     });
+    sweep_stale_batch_temp_dirs(
+        &results_root.join(crate::batch_reader::io::BATCH_JOBS_SUBDIR),
+        STALE_BATCH_TEMP_MAX_AGE,
+    );
     sweep_stale_batch_temp_dirs(&std::env::temp_dir(), STALE_BATCH_TEMP_MAX_AGE);
     Ok(())
 }

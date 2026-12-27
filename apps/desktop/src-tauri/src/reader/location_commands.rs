@@ -175,26 +175,30 @@ fn run(request: LocationRequest) -> Result<Value, String> {
     let process = crate::reader_paths::verify_onmyoji_process(request.pid)?;
     let _flight = Flight::enter()?;
     let payload = {
-        let mut sessions = SESSIONS.lock().map_err(|error| error.to_string())?;
-        prune_dead_sessions_with(&mut sessions, |pid| {
-            crate::reader_paths::verify_onmyoji_process(pid).ok()
+        let mut sessions = SESSIONS.lock().map_err(|e| e.to_string())?;
+        prune_dead_sessions_with(&mut sessions, |p| {
+            crate::reader_paths::verify_onmyoji_process(p).ok()
         });
-        let session = sessions
-            .iter()
-            .find(|item| same_session_process(item, &process));
-        build_payload(&request, session)?
+        build_payload(
+            &request,
+            sessions.iter().find(|s| same_session_process(s, &process)),
+        )?
     };
     let mut result = location_bridge::execute(request.pid, payload, &process)?;
-    let mut sessions = SESSIONS.lock().map_err(|error| error.to_string())?;
-    prune_dead_sessions_with(&mut sessions, |pid| {
-        crate::reader_paths::verify_onmyoji_process(pid).ok()
+    let mut sessions = SESSIONS.lock().map_err(|e| e.to_string())?;
+    prune_dead_sessions_with(&mut sessions, |p| {
+        crate::reader_paths::verify_onmyoji_process(p).ok()
     });
     update_sessions_for_process(&mut sessions, &request, &process, &mut result);
     Ok(result)
 }
 
 #[tauri::command]
-pub(crate) async fn desktop_location(request: LocationRequest) -> Result<Value, String> {
+pub(crate) async fn desktop_location(
+    window: tauri::WebviewWindow,
+    request: LocationRequest,
+) -> Result<Value, String> {
+    crate::window_acl::require_main_window(&window)?;
     tauri::async_runtime::spawn_blocking(move || run(request))
         .await
         .map_err(|error| error.to_string())?
