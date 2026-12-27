@@ -122,8 +122,10 @@ export function evaluateSoulAgainstGroup(
     if (allow2Legs === 'never') {
       failReason = `2腿双瘸腿（当前档位不保留2腿，有效强化 ${eff}/${max} 次）`;
       failCategory = isFullHit ? 'moderate' : 'strong';
-    } else if (allow2Legs === 'full-only' && !isFullHit) {
-      failReason = `2腿双瘸腿未全中（有效强化 ${eff}/${max} 次，需 ${max}/${max} 全中）`;
+    } else if (allow2Legs === 'full-only' && !evalResult.isFullCoreHit) {
+      failReason = isFullHit
+        ? `2腿双瘸腿未全中核心（核心强化 ${evalResult.coreUpgrades}/${max} 次，需 ${max}/${max} 全中核心）`
+        : `2腿双瘸腿未全中（有效强化 ${eff}/${max} 次，需 ${max}/${max} 全中核心）`;
       failCategory = 'strong';
     } else if (allow2Legs === 'normal' && eff < effMinKeep) {
       failReason = `有效强化 ${eff}/${max} 次（低于保留线 ${effMinKeep} 次）`;

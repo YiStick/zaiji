@@ -30,9 +30,19 @@ interface DiscardReportProps {
   readonly onStateChange?: (state: DiscardReportStateSnapshot) => void;
 }
 
-/** 根据总行数与方案跳过数生成空列表提示，避免嵌套三元表达式。 */
-function resolveEmptyMessage(rowCount: number, skippedInPlan: number): string {
-  if (rowCount > 0) {
+/**
+ * 根据候选行数、已评估满级总件数与方案跳过数生成空列表诚实提示，避免缓存恢复时把全达标误报为无 +15 御魂。
+ * @param rowCount 当前载入的候选行数。
+ * @param totalAnalyzed 本次评估的 +15 满级御魂总件数。
+ * @param skippedInPlan 因处于御魂方案中而跳过的满级御魂数。
+ * @returns 空结果区的可读说明文本。
+ */
+function resolveEmptyMessage(
+  rowCount: number,
+  totalAnalyzed: number,
+  skippedInPlan: number,
+): string {
+  if (rowCount > 0 || totalAnalyzed > 0) {
     return '当前筛选条件下没有建议弃置的满级御魂；可放宽条件或前往「御魂规则」调整档位。';
   }
   if (skippedInPlan > 0) {
@@ -156,7 +166,9 @@ export function DiscardReport({
       </div>
 
       {!filtered.length && (
-        <p className="empty-reading">{resolveEmptyMessage(rows.length, summary.skippedInPlan)}</p>
+        <p className="empty-reading">
+          {resolveEmptyMessage(rows.length, summary.totalAnalyzed, summary.skippedInPlan)}
+        </p>
       )}
 
       <ListPagination

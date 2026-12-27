@@ -1,4 +1,5 @@
 /** @file 实现 v2 规则方案的紧凑增量序列化与 78 套静态底座还原，避免单键超出 256KB 限制。 */
+import { normalizeSoulRuleGroup } from '../../../shared/preferences/soul-rule-group-normalizer';
 import { isBuiltinPresetId } from './rule-preset-builtins';
 import type {
   CompactSoulRulePreset,
@@ -10,6 +11,7 @@ import { CATALOG_GROUP_BY_ID, createCatalogRuleGroups } from './soul-set-catalog
 
 /** 将单套内存方案压缩为紧凑落盘格式：基于 78 套底座仅记录启停、删除与被改动/新增的规则组。@param preset 内存方案。@returns 紧凑落盘对象。 */
 export function compactPresetForStorage(preset: SoulRulePreset): CompactSoulRulePreset {
+  const normalizedGroups = preset.groups.map((group) => normalizeSoulRuleGroup(group));
   const baseBuiltinId =
     preset.baseBuiltinId ?? (isBuiltinPresetId(preset.id) ? preset.id : undefined);
   if (!baseBuiltinId) {
@@ -21,13 +23,13 @@ export function compactPresetForStorage(preset: SoulRulePreset): CompactSoulRule
       updatedAt: preset.updatedAt,
       upgradePolicy: preset.upgradePolicy,
       extremeProtection: preset.extremeProtection,
-      groups: preset.groups,
+      groups: normalizedGroups,
     };
   }
   const presentIds = new Set<string>();
   const disabledGroupIds: string[] = [];
   const overrideGroups: SoulRuleGroup[] = [];
-  for (const group of preset.groups) {
+  for (const group of normalizedGroups) {
     presentIds.add(group.id);
     const base = CATALOG_GROUP_BY_ID.get(group.id);
     if (!base) {
@@ -69,10 +71,17 @@ export function hydrateCompactPreset(compact: CompactSoulRulePreset): SoulRulePr
     upgradePolicy: compact.upgradePolicy,
     extremeProtection: compact.extremeProtection,
   };
-  if (compact.groups) return { ...baseFields, groups: compact.groups };
+  if (compact.groups) {
+    return { ...baseFields, groups: compact.groups.map((group) => normalizeSoulRuleGroup(group)) };
+  }
   const deleted = new Set(compact.deletedGroupIds ?? []);
   const disabled = new Set(compact.disabledGroupIds ?? []);
-  const overrides = new Map((compact.overrideGroups ?? []).map((g) => [g.id, g]));
+  const overrides = new Map(
+    (compact.overrideGroups ?? []).map((g) => {
+      const normalized = normalizeSoulRuleGroup(g);
+      return [normalized.id, normalized];
+    }),
+  );
   const groups: SoulRuleGroup[] = [];
   for (const base of createCatalogRuleGroups()) {
     if (deleted.has(base.id)) continue;

@@ -160,7 +160,8 @@ export function RuleJsonDialog({
       {mode === 'export' ? (
         <>
           <p className="discard-help">
-            导出格式为崽记标准 JSON（zaiji-soul-rule-preset v1），可随时备份或分享。
+            导出格式为崽记标准 JSON（zaiji-soul-rule-preset v2，同时兼容导入旧版
+            v1），可随时备份或分享。
           </p>
           <Textarea
             className="rule-json-textarea"
