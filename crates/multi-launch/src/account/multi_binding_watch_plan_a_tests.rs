@@ -32,14 +32,18 @@ impl BindingReaderLocator for StubReaderLocator {
     }
 }
 
-#[test]
-fn verified_binding_keeps_game_process_running_and_uses_single_lock_file() {
+// 生成按进程与纳秒戳隔离的临时测试目录路径。
+fn temp_case_dir(tag: &str) -> PathBuf {
     let stamp = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_nanos();
-    let root =
-        std::env::temp_dir().join(format!("zaiji-bind-plana-{}-{stamp}", std::process::id()));
+    std::env::temp_dir().join(format!("zaiji-{tag}-{}-{stamp}", std::process::id()))
+}
+
+#[test]
+fn verified_binding_keeps_game_process_running_and_uses_single_lock_file() {
+    let root = temp_case_dir("bind-plana");
     let app_data = root.join("app-data");
     let reader_dir = root.join("reader");
     fs::create_dir_all(&app_data).unwrap();
@@ -139,11 +143,8 @@ fn verified_binding_keeps_game_process_running_and_uses_single_lock_file() {
     assert!(multi_account_process::is_running(&target).unwrap());
     // 核心断言（L-04）：仅使用固定单槽锁文件，未生成按 PID 泄漏的锁文件。
     assert!(reader_dir.join("identity-reader.lock").is_file());
-    assert!(
-        !reader_dir
-            .join(format!("identity-{game_pid}.lock"))
-            .exists()
-    );
+    let legacy_lock = reader_dir.join(format!("identity-{game_pid}.lock"));
+    assert!(!legacy_lock.exists());
 
     services.binding_watch.shutdown();
     let _ = game_child.kill();
@@ -153,12 +154,7 @@ fn verified_binding_keeps_game_process_running_and_uses_single_lock_file() {
 
 #[test]
 fn shutdown_joins_unfinished_threads_and_cancels_inflight_reader_child() {
-    let stamp = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap()
-        .as_nanos();
-    let dir: PathBuf =
-        std::env::temp_dir().join(format!("zaiji-bind-cancel-{}-{stamp}", std::process::id()));
+    let dir = temp_case_dir("bind-cancel");
     fs::create_dir_all(&dir).unwrap();
     let slow_cmd = dir.join("slow-launcher.cmd");
     let stub_agent = dir.join("agent.py");
