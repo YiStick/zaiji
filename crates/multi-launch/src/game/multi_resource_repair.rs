@@ -1,6 +1,9 @@
 // 修复旧实例的资源联接；游戏运行中不得迁移已存在的缓存目录。
-use crate::multi_resources::{needs_sync, sync_resources};
-use std::{fs, os::windows::fs::MetadataExt, path::Path};
+use crate::{
+    multi_resources::{needs_sync, sync_resources},
+    storage::reparse_guard::is_forbidden_reparse,
+};
+use std::{fs, path::Path};
 
 // 先检查所有属于本工具的旧实例，再根据进程状态决定是否修复。
 fn repair_with(
@@ -12,7 +15,7 @@ fn repair_with(
         return Ok(());
     }
     let metadata = fs::symlink_metadata(&parent).map_err(|error| error.to_string())?;
-    if metadata.file_attributes() & 0x400 != 0 || !metadata.is_dir() {
+    if is_forbidden_reparse(&parent, &metadata) || !metadata.is_dir() {
         return Err("实例根目录异常，已停止处理。".into());
     }
     let mut pending = Vec::new();
@@ -25,7 +28,7 @@ fn repair_with(
         }
         let instance = entry.path();
         let metadata = fs::symlink_metadata(&instance).map_err(|error| error.to_string())?;
-        if metadata.file_attributes() & 0x400 != 0 || !metadata.is_dir() {
+        if is_forbidden_reparse(&instance, &metadata) || !metadata.is_dir() {
             return Err("实例目录异常，已停止处理。".into());
         }
         if !instance.join(".pinganchong-ready").is_file()

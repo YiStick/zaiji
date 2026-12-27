@@ -1,7 +1,7 @@
 //! 跨目录纯 JSON 配置影子快照仓库：滚动保留 5 份带 SHA-256 校验的快照，零联接、零凭据。
 
 use crate::{
-    multi_account_environment::private_directory,
+    multi_account_environment::private_directory_labeled,
     runtime::StoragePaths,
     storage::{json_store::rename_atomic_retry, safe_remove::safe_remove_tree, sha256::sha256_hex},
 };
@@ -85,7 +85,7 @@ pub fn save_snapshot(backup_dir: &Path, files: &BTreeMap<String, Vec<u8>>) -> Re
     }
     let _snap_lock = lock_snapshots(backup_dir)?;
     let root = snapshots_dir(backup_dir);
-    private_directory(&root)?;
+    private_directory_labeled(&root, "配置快照目录")?;
     if load_latest_valid_snapshot(backup_dir)?.is_some_and(|latest| latest.files == *files) {
         return Ok(false);
     }
@@ -95,7 +95,7 @@ pub fn save_snapshot(backup_dir: &Path, files: &BTreeMap<String, Vec<u8>>) -> Re
     let seq = SNAP_SEQ.fetch_add(1, Ordering::Relaxed);
     let final_name = format!("snap-{:020}-{seq:06}", now.as_nanos());
     let staging = root.join(format!("{final_name}.{}.next", std::process::id()));
-    private_directory(&staging)?;
+    private_directory_labeled(&staging, "配置快照目录")?;
     let write_result = (|| -> Result<(), String> {
         for (slot, bytes) in files {
             write_synced(&staging.join(slot), bytes)?;

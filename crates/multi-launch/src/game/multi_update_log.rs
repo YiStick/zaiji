@@ -5,7 +5,6 @@ use std::{
     ffi::OsStr,
     fs::{self, File},
     io::{self, Read, Seek, SeekFrom},
-    os::windows::fs::MetadataExt,
     path::{Path, PathBuf},
 };
 
@@ -154,7 +153,9 @@ impl LogStream {
 /// directory 是当前实例的独立日志目录，缺失表示进程还没建立日志。
 fn log_paths(directory: &Path) -> Result<Vec<PathBuf>, String> {
     match fs::symlink_metadata(directory) {
-        Ok(metadata) if metadata.is_dir() && metadata.file_attributes() & 0x400 == 0 => {}
+        Ok(metadata)
+            if metadata.is_dir()
+                && !crate::storage::reparse_guard::is_forbidden_reparse(directory, &metadata) => {}
         Ok(_) => return Err("首窗日志目录不是独立目录。".into()),
         Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(Vec::new()),
         Err(error) => return Err(read_error(error)),

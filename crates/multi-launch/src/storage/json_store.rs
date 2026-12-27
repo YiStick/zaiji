@@ -129,7 +129,7 @@ pub fn save_atomic_with_previous(
     validate_existing: impl FnOnce() -> Result<(), String>,
 ) -> Result<(), String> {
     if let Some(parent) = primary.parent() {
-        crate::multi_account_environment::private_directory(parent)?;
+        crate::multi_account_environment::private_directory_labeled(parent, label)?;
     }
     if primary.exists() {
         validate_existing()?;

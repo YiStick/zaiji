@@ -1,7 +1,7 @@
 //! 残缺实例壳层非破坏性修复：补建缺失共享联接、顶层配置与就绪标记，保护已有 `Documents` 数据。
 
 use crate::{
-    multi_account_environment::private_directory, multi_launch::check_root,
+    multi_account_environment::private_directory_labeled, multi_launch::check_root,
     multi_resources::SHARED, storage::reparse_guard::is_forbidden_reparse,
 };
 use serde::Serialize;
@@ -61,17 +61,14 @@ fn ensure_junction_non_destructive(
     }
 }
 
-/// 对残缺实例目录执行非破坏性壳层修复（绝不删除既有实体目录或覆盖 `Documents` 下的游戏记录）。
-/// `root` 为已安装游戏根目录，`instance` 为目标实例目录（如 `profile/game`），`is_running` 标记是否运行中。
-pub fn repair_instance_shell(
-    root: &Path,
+/// 对已核实的游戏根目录与残缺实例目录执行非破坏性壳层修复（保护已有 `Documents` 数据）。
+pub(crate) fn repair_verified_instance_shell(
+    game_root: &Path,
     instance: &Path,
-    is_running: bool,
 ) -> Result<InstanceRepairReport, String> {
-    let game_root = check_root(root)?;
-    private_directory(instance)?;
+    private_directory_labeled(instance, "游戏实例目录")?;
     let documents = instance.join("Documents");
-    private_directory(&documents)?;
+    private_directory_labeled(&documents, "游戏实例数据目录")?;
     let mut report = InstanceRepairReport::default();
 
     for name in TOP_LEVEL_SHARED {
@@ -88,7 +85,7 @@ pub fn repair_instance_shell(
         let label = format!("Documents/{name}");
         ensure_junction_non_destructive(&source, &target, &label, &mut report)?;
     }
-    for entry in fs::read_dir(&game_root).map_err(|error| error.to_string())? {
+    for entry in fs::read_dir(game_root).map_err(|error| error.to_string())? {
         let entry = entry.map_err(|error| error.to_string())?;
         let file_type = entry.file_type().map_err(|error| error.to_string())?;
         let name = entry.file_name();
@@ -139,8 +136,18 @@ pub fn repair_instance_shell(
             report.marker_restored = true;
         }
     }
-    let _ = is_running;
     Ok(report)
+}
+
+/// 对残缺实例目录执行非破坏性壳层修复（绝不删除既有实体目录或覆盖 `Documents` 下的游戏记录）。
+pub fn repair_instance_shell(
+    root: &Path,
+    instance: &Path,
+    is_running: bool,
+) -> Result<InstanceRepairReport, String> {
+    let _ = is_running;
+    let game_root = check_root(root)?;
+    repair_verified_instance_shell(&game_root, instance)
 }
 
 #[cfg(test)]

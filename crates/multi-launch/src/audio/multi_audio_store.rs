@@ -25,7 +25,7 @@ struct RecoveryFile {
 
 // 新客户端可等待旧监护释放锁，监护进程不能抢占新客户端的管理权。
 pub fn lock(root: &Path, wait: bool) -> Result<fs::File, String> {
-    crate::multi_account_environment::private_directory(root)?;
+    crate::multi_account_environment::private_directory_labeled(root, "音频配置目录")?;
     let file = fs::OpenOptions::new()
         .create(true)
         .truncate(false)
@@ -101,7 +101,7 @@ pub fn save(root: &Path, sessions: &HashMap<String, Original>) -> Result<(), Str
 }
 
 fn atomic_write(root: &Path, name: &str, bytes: &[u8]) -> Result<(), String> {
-    crate::multi_account_environment::private_directory(root)?;
+    crate::multi_account_environment::private_directory_labeled(root, "音频配置目录")?;
     crate::storage::json_store::write_atomic_synced(&root.join(name), bytes, name)
 }
 

@@ -2,7 +2,8 @@
 
 use super::MAX_SNAPSHOT_FILE_BYTES;
 use crate::{
-    multi_account_environment::private_directory, storage::reparse_guard::is_forbidden_reparse,
+    multi_account_environment::private_directory_labeled,
+    storage::reparse_guard::is_forbidden_reparse,
 };
 use std::{
     fs,
@@ -79,7 +80,7 @@ pub(super) fn write_synced(path: &Path, bytes: &[u8]) -> Result<(), String> {
 
 /// 获取影子快照目录专用互斥文件锁，串行化并发快照提交与旧快照轮转淘汰。
 pub(super) fn lock_snapshots(backup_dir: &Path) -> Result<fs::File, String> {
-    private_directory(backup_dir)?;
+    private_directory_labeled(backup_dir, "配置快照目录")?;
     let file = fs::OpenOptions::new()
         .create(true)
         .truncate(false)

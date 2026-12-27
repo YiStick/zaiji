@@ -100,8 +100,8 @@ fn configure(config: &mut Value, defaults: &GameSettings) -> Result<bool, String
 pub(crate) fn apply(instance: &Path, defaults: &GameSettings) -> Result<(), String> {
     // documents 必须保持独立；local 是本窗口配置，不读取或复制官方账号配置。
     let documents = instance.join("Documents");
-    crate::multi_account_environment::private_directory(instance)?;
-    crate::multi_account_environment::private_directory(&documents)?;
+    crate::multi_account_environment::private_directory_labeled(instance, "游戏实例配置目录")?;
+    crate::multi_account_environment::private_directory_labeled(&documents, "游戏实例配置目录")?;
     let (mut local, hexadecimal) =
         crate::multi_config_files::read(&documents.join("clientconfig"))?
             .unwrap_or((serde_json::json!({}), true));
@@ -171,8 +171,8 @@ pub(crate) fn apply_changed(
     if !config_path.exists() {
         return Ok(false);
     }
-    crate::multi_account_environment::private_directory(instance)?;
-    crate::multi_account_environment::private_directory(&documents)?;
+    crate::multi_account_environment::private_directory_labeled(instance, "游戏实例配置目录")?;
+    crate::multi_account_environment::private_directory_labeled(&documents, "游戏实例配置目录")?;
     let Some((mut local, hexadecimal)) = crate::multi_config_files::read(&config_path)? else {
         return Ok(false);
     };

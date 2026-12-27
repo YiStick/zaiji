@@ -137,3 +137,38 @@ fn rebuilds_unlinked_shared_junctions_without_losing_account_config() {
     }
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn rolls_back_failed_new_instance_and_heals_missing_ready_marker() {
+    let unique = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_nanos();
+    let root = std::env::temp_dir().join(format!("zaiji-m16-test-{}-{unique}", std::process::id()));
+    fs::create_dir_all(root.join("bin")).unwrap();
+    fs::write(root.join("Launch.exe"), b"stub").unwrap();
+    fs::write(root.join("bin/onmyoji.exe"), b"stub").unwrap();
+
+    // 1) 缺失 Documents/res 导致首次初始化失败时，新建的半成品实例目录必须原子回滚清除。
+    let failed_inst = root.join("failed-instance");
+    assert!(prepare_at(&root, &failed_inst, &GameSettings::default()).is_err());
+    assert!(!failed_inst.exists());
+
+    // 2) 补齐资源后初始化成功；若后续 .pinganchong-ready 标记丢失，prepare_at 自动非破坏性修复壳层并保留配置。
+    fs::create_dir_all(root.join("Documents/cache_server_data")).unwrap();
+    fs::create_dir_all(root.join("Documents/res")).unwrap();
+    let healed_inst = root.join("healed-instance");
+    prepare_at(&root, &healed_inst, &GameSettings::default()).unwrap();
+    fs::write(healed_inst.join("Documents/user-keep"), b"precious").unwrap();
+    fs::remove_file(healed_inst.join(".pinganchong-ready")).unwrap();
+    fs::remove_dir(healed_inst.join("bin")).unwrap();
+
+    prepare_at(&root, &healed_inst, &GameSettings::default()).unwrap();
+    assert!(healed_inst.join(".pinganchong-ready").is_file());
+    assert!(junction::exists(healed_inst.join("bin")).unwrap());
+    assert_eq!(
+        fs::read(healed_inst.join("Documents/user-keep")).unwrap(),
+        b"precious"
+    );
+    let _ = crate::storage::safe_remove::safe_remove_tree(&root, &std::env::temp_dir());
+}

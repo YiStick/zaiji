@@ -186,10 +186,21 @@ fn refuses_to_purge_orphan_when_running_conflicted_or_access_denied() {
             .join(acct_id)
             .exists()
     );
-    // 3. 存在高权限无法查证 PEB 的游戏进程时，诚实守卫必须拒绝清理。
+    // 3. 存在高权限或暂无法完成 PEB 查证的游戏进程时，诚实守卫均必须拒绝清理。
     let denied = ClaimScanReport {
         access_denied_pids: vec![99999],
         ..ClaimScanReport::default()
     };
     assert!(ensure_safe_to_purge(acct_id, &denied).is_err());
+    let unverified = ClaimScanReport {
+        unverified_pids: vec![88888],
+        ..ClaimScanReport::default()
+    };
+    let err = ensure_safe_to_purge(acct_id, &unverified).unwrap_err();
+    assert!(err.contains("暂无法核实归属"));
+    let compat: ClaimScanReport = serde_json::from_str(
+        r#"{"claimed":[],"conflicts":[],"access_denied_pids":[],"ignored_external_pids":[]}"#,
+    )
+    .unwrap();
+    assert!(compat.unverified_pids.is_empty());
 }

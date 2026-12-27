@@ -110,3 +110,25 @@ fn rejects_boundary_escape_and_clears_readonly_files() {
     safe_remove_tree(&target, &allowed).unwrap();
     assert!(!target.exists());
 }
+
+/// 验证含孤立 UTF-16 代理项（非 UTF-8 文件名）的带尾斜杠路径在宽字符层零损剥离并安全删除。
+#[test]
+fn preserves_unpaired_utf16_surrogate_names_with_trailing_separator() {
+    use std::ffi::OsString;
+    use std::os::windows::ffi::{OsStrExt, OsStringExt};
+
+    let sandbox = Sandbox::new("utf16");
+    let allowed = sandbox.path().join("allowed");
+    fs::create_dir_all(&allowed).unwrap();
+    let surrogate_name = OsString::from_wide(&[u16::from(b'd'), 0xD800, u16::from(b'z')]);
+    let target = allowed.join(&surrogate_name);
+    fs::create_dir(&target).unwrap();
+    fs::write(target.join("note.bin"), b"utf16-ok").unwrap();
+
+    let mut with_slash: Vec<u16> = target.as_os_str().encode_wide().collect();
+    with_slash.push(u16::from(b'\\'));
+    let trailing_path = PathBuf::from(OsString::from_wide(&with_slash));
+
+    safe_remove_tree(&trailing_path, &allowed).unwrap();
+    assert!(!target.exists());
+}

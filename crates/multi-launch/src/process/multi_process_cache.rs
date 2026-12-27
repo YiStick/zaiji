@@ -35,11 +35,13 @@ pub(crate) fn is_running(record: &AccountProcess) -> Result<bool, String> {
         .map(|(handle, _)| Arc::clone(handle));
     if let Some(handle) = cached {
         let live = live(&handle)?;
-        if !live {
-            cache
-                .lock()
-                .map_err(|_| "进程句柄缓存不可用。")?
-                .remove(&key);
+        let mut entries = cache.lock().map_err(|_| "进程句柄缓存不可用。")?;
+        if live {
+            if let Some(entry) = entries.get_mut(&key) {
+                entry.1 = Instant::now();
+            }
+        } else {
+            entries.remove(&key);
         }
         return Ok(live);
     }

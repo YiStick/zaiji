@@ -1,7 +1,7 @@
 // 将已安装游戏的公共资源缓存联接到各实例，同时备份已有的独立目录。
+use crate::storage::reparse_guard::is_forbidden_reparse;
 use std::{
     fs,
-    os::windows::fs::MetadataExt,
     path::{Path, PathBuf},
     time::{SystemTime, UNIX_EPOCH},
 };
@@ -21,7 +21,6 @@ pub(crate) const SHARED: &[&str] = &[
     "font_char_info",
     "videodownload",
 ];
-const REPARSE_POINT: u32 = 0x400;
 
 // 未找到关键缓存时不能安全地声称已准备好资源。
 fn validate_source(root: &Path) -> Result<(), String> {
@@ -42,7 +41,7 @@ fn link_is_ready(source: &Path, target: &Path) -> Result<bool, String> {
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(false),
         Err(error) => return Err(format!("无法检查实例资源目录：{error}")),
     };
-    if metadata.file_attributes() & REPARSE_POINT != 0 {
+    if is_forbidden_reparse(target, &metadata) {
         if !junction::exists(target).map_err(|error| error.to_string())? {
             return Err("实例资源目录存在无法识别的链接，已停止处理。".into());
         }
@@ -90,17 +89,13 @@ pub fn sync_resources(root: &Path, instance: &Path) -> Result<(), String> {
     if !documents.is_dir() {
         return Err("实例的 Documents 目录不存在。".into());
     }
-    if fs::symlink_metadata(&documents)
-        .map_err(|error| error.to_string())?
-        .file_attributes()
-        & REPARSE_POINT
-        != 0
-    {
+    let doc_meta = fs::symlink_metadata(&documents).map_err(|error| error.to_string())?;
+    if is_forbidden_reparse(&documents, &doc_meta) {
         return Err("实例的 Documents 是链接，已停止处理。".into());
     }
     let backup_base = instance.join(".resource-backups");
     if let Ok(metadata) = fs::symlink_metadata(&backup_base)
-        && (metadata.file_attributes() & REPARSE_POINT != 0 || !metadata.is_dir())
+        && (is_forbidden_reparse(&backup_base, &metadata) || !metadata.is_dir())
     {
         return Err("备份目录异常，已停止处理。".into());
     }
