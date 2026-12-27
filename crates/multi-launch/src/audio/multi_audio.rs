@@ -1,4 +1,4 @@
-// 常驻管理本工具已核实游戏的音频，包含重启后恢复的窗口。
+// 常驻管理本工具已核实游戏的音频；禁用且无待恢复记录时零轮询挂起、不拉起额外监护子进程。
 use crate::{
     multi_audio_store::{self as store, Settings},
     multi_audio_windows::SessionVolumes,
@@ -7,7 +7,7 @@ use crate::{
 use serde::Serialize;
 use std::{
     sync::{
-        Mutex,
+        Condvar, Mutex,
         atomic::{AtomicBool, Ordering},
     },
     thread::{self, JoinHandle},
@@ -18,6 +18,7 @@ use std::{
 pub struct AudioState {
     config_lock: Mutex<()>,
     settings: Mutex<Settings>,
+    wake: Condvar,
     error: Mutex<Option<String>>,
     route_mismatches: Mutex<usize>,
     stopping: AtomicBool,
@@ -32,6 +33,7 @@ impl Default for AudioState {
                 enabled: false,
                 volume: 5,
             }),
+            wake: Condvar::new(),
             error: Mutex::new(None),
             route_mismatches: Mutex::new(0),
             stopping: AtomicBool::new(false),
@@ -46,7 +48,7 @@ pub struct AudioStatus {
     route_mismatches: usize,
 }
 
-// 配置范围由后端校验；禁用时后台恢复被修改的会话音量。
+// 配置范围由后端校验；变更时立即经 Condvar 唤醒后台音频线程同步应用或恢复。
 pub fn configure_audio(enabled: bool, volume: u8, services: &MultiServices) -> Result<(), String> {
     if volume > 100 {
         return Err("音量必须在 0 到 100 之间。".into());
@@ -63,6 +65,7 @@ pub fn configure_audio(enabled: bool, volume: u8, services: &MultiServices) -> R
         .settings
         .lock()
         .map_err(|_| "音量设置不可用。")? = settings;
+    services.audio.wake.notify_all();
     Ok(())
 }
 
@@ -86,10 +89,11 @@ fn target_volume(pid: u32, foreground: Option<u32>, volume: u8) -> f32 {
 }
 
 pub fn start(services: MultiServices) {
+    services.audio.stopping.store(false, Ordering::Release);
     let handle = services.clone();
     let worker = thread::spawn(move || {
+        let root = handle.paths.audio_dir();
         let preparation = (|| {
-            let root = handle.paths.audio_dir();
             if let Some(settings) = store::settings(&root)? {
                 *handle
                     .audio
@@ -98,8 +102,9 @@ pub fn start(services: MultiServices) {
                     .unwrap_or_else(|e| e.into_inner()) = settings;
             }
             let mut sessions = SessionVolumes::new(root.clone(), true)?;
-            sessions.restore()?;
-            crate::multi_audio_guard::start(&root, &handle.paths.audio_guard_dir)?;
+            if sessions.has_pending_originals() {
+                sessions.restore()?;
+            }
             Ok::<_, String>(sessions)
         })();
         let mut sessions = match preparation {
@@ -109,6 +114,7 @@ pub fn start(services: MultiServices) {
                 return;
             }
         };
+        let mut guard_started = false;
         loop {
             let stopping = handle.audio.stopping.load(Ordering::Acquire);
             let settings = *handle
@@ -116,15 +122,33 @@ pub fn start(services: MultiServices) {
                 .settings
                 .lock()
                 .unwrap_or_else(|e| e.into_inner());
-            let result = if stopping || !settings.enabled {
-                sessions.restore()
+            let need_guard = !stopping && (settings.enabled || sessions.has_pending_originals());
+            let result = if need_guard && !guard_started {
+                match crate::multi_audio_guard::start(&root, &handle.paths.audio_guard_dir) {
+                    Ok(()) => {
+                        guard_started = true;
+                        None
+                    }
+                    Err(err) => Some(Err(err)),
+                }
             } else {
-                handle.launch.running_processes().and_then(|processes| {
+                None
+            };
+            let result = match result {
+                Some(guard_err) => guard_err,
+                None if stopping || !settings.enabled => {
+                    if sessions.has_pending_originals() {
+                        sessions.restore()
+                    } else {
+                        Ok(())
+                    }
+                }
+                None => handle.launch.running_processes().and_then(|processes| {
                     let foreground = crate::multi_audio_windows::foreground_pid();
                     sessions.apply(&processes, |pid| {
                         target_volume(pid, foreground, settings.volume)
                     })
-                })
+                }),
             };
             *handle.audio.error.lock().unwrap_or_else(|e| e.into_inner()) = result.err();
             *handle
@@ -135,7 +159,24 @@ pub fn start(services: MultiServices) {
             if stopping {
                 break;
             }
-            thread::sleep(Duration::from_millis(500));
+            let guard = handle
+                .audio
+                .settings
+                .lock()
+                .unwrap_or_else(|e| e.into_inner());
+            if handle.audio.stopping.load(Ordering::Acquire) {
+                continue;
+            }
+            if !guard.enabled && !sessions.has_pending_originals() {
+                drop(handle.audio.wake.wait(guard));
+            } else {
+                drop(
+                    handle
+                        .audio
+                        .wake
+                        .wait_timeout(guard, Duration::from_millis(500)),
+                );
+            }
         }
     });
     *services
@@ -145,9 +186,10 @@ pub fn start(services: MultiServices) {
         .unwrap_or_else(|e| e.into_inner()) = Some(worker);
 }
 
-// 正常退出时等待后台恢复音量；不会关闭游戏。
+// 正常退出时立即唤醒并等待后台恢复音量；不会关闭游戏。
 pub fn shutdown(state: &AudioState) {
     state.stopping.store(true, Ordering::Release);
+    state.wake.notify_all();
     if let Some(worker) = state
         .worker
         .lock()
@@ -159,13 +201,5 @@ pub fn shutdown(state: &AudioState) {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::target_volume;
-    #[test]
-    fn only_foreground_game_has_configured_volume() {
-        assert_eq!(target_volume(10, Some(10), 20), 0.2);
-        assert_eq!(target_volume(11, Some(10), 20), 0.0);
-        assert_eq!(target_volume(10, None, 5), 0.0);
-        assert_eq!(target_volume(10, Some(10), 5), 0.05);
-    }
-}
+#[path = "multi_audio_tests.rs"]
+mod tests;

@@ -157,4 +157,15 @@ fn finish_record_enforces_expected_role_and_updates_binding_verification() {
     finish_record(&mut other_win, &role, "win-1").unwrap();
     assert!(!other_win.binding_verified);
     assert_eq!(other_win.role.as_ref().unwrap().name, "神乐");
+
+    // 4) 用户关闭 auto_label 并填写自定义备注时，finish_record 与 store::view 均保留自定义备注。
+    let mut custom = base_record();
+    custom.auto_label = false;
+    custom.label = "斗技一号机".into();
+    finish_record(&mut custom, &role, "win-1").unwrap();
+    assert_eq!(custom.label, "斗技一号机");
+    assert_eq!(
+        crate::multi_account_store::view(&custom).unwrap().label,
+        "斗技一号机"
+    );
 }

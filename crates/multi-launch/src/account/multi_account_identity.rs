@@ -125,8 +125,10 @@ pub fn finish_record(
 ) -> Result<(), String> {
     ensure_role(record.role.as_ref(), role)?;
     ensure_role(record.expected_role.as_ref(), role)?;
-    record.label =
-        crate::multi_account_names::label(&role.name, role.server_id, role.old_server_id);
+    if record.auto_label || record.label.trim().is_empty() {
+        record.label =
+            crate::multi_account_names::label(&role.name, role.server_id, role.old_server_id);
+    }
     if record
         .binding_window_id
         .as_deref()

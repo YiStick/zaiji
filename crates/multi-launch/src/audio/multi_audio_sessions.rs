@@ -10,6 +10,21 @@ use windows::{
     },
     core::Interface,
 };
+use windows_sys::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId};
+
+/// 查询当前系统前台窗口所属进程编号（仅只读比较窗口归属，不切换用户焦点）。
+pub fn foreground_pid() -> Option<u32> {
+    // SAFETY: GetForegroundWindow 与 GetWindowThreadProcessId 为只读前台窗口归属查询。
+    unsafe {
+        let hwnd = GetForegroundWindow();
+        if hwnd.is_null() {
+            return None;
+        }
+        let mut pid = 0;
+        GetWindowThreadProcessId(hwnd, &mut pid);
+        (pid != 0).then_some(pid)
+    }
+}
 
 // devices为同一COM工作线程持有的枚举器；每次仍读取当前端点与会话，保留设备切换和恢复能力。
 pub fn visit(
