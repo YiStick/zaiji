@@ -30,6 +30,12 @@ const DEFAULT_SYNC_QUEUE: SyncQueueState = {
 let syncState: SyncQueueState = DEFAULT_SYNC_QUEUE;
 const syncListeners = new Set<() => void>();
 
+/** 局部合并期间严禁被缺省或空值意外抹除的核心角色身份键。 */
+const PROTECTED_IDENTITY_KEYS = new Set(['server_id', 'short_id', 'name']);
+
+function isNonEmptyIdentity(val: unknown): boolean {
+  return val !== undefined && val !== null && String(val).trim() !== '';
+}
 function isErrorDict(val: unknown): val is Record<string, string> {
   return typeof val === 'object' && val !== null && !Array.isArray(val);
 }
@@ -74,13 +80,21 @@ export function mergeScopedPlayerSnapshot<T extends Record<string, unknown>>(
   const merged: Record<string, unknown> = { ...previous };
   for (const scope of uniqueScopes) {
     for (const key of SNAPSHOT_KEYS_BY_SCOPE[scope] ?? []) {
-      if (Object.hasOwn(incoming, key)) {
+      if (PROTECTED_IDENTITY_KEYS.has(key) && isNonEmptyIdentity(previous[key])) {
+        if (Object.hasOwn(incoming, key) && isNonEmptyIdentity(incoming[key])) {
+          merged[key] = incoming[key];
+        }
+      } else if (Object.hasOwn(incoming, key)) {
         merged[key] = incoming[key];
+      } else {
+        delete merged[key];
       }
     }
     for (const legacyKey of LEGACY_V1_KEYS_BY_SCOPE[scope] ?? []) {
       if (Object.hasOwn(incoming, legacyKey)) {
         merged[legacyKey] = incoming[legacyKey];
+      } else {
+        delete merged[legacyKey];
       }
     }
   }

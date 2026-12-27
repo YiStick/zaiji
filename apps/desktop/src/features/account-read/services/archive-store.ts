@@ -1,13 +1,27 @@
-/** @file 将角色完整快照保存到本机 IndexedDB，统一受控事务包装确保异常路径必定关闭 IDBDatabase 连接。 */
-import { sanitizeStoredArchiveSnapshot } from '../../../shared/adapters/snapshot-schema-validator';
+/** @file 将角色完整快照保存到本机 IndexedDB：写前同构强校验，读时保留无法自愈坏档于存储层并显式隔离上报（零静默删档）。 */
 import { getClientCategoryLogger } from '../../../shared/logging/client-logger';
 import type { ArchiveRecord } from '../model/archive-model';
 import { excessArchiveIds, validArchiveLimit } from '../model/archive-retention.ts';
+import {
+  downloadCorruptedArchivesBackup,
+  exportCorruptedArchivesJson,
+  filterValidArchivesForRetention,
+  getCorruptedArchives,
+  partitionLoadedArchives,
+  subscribeCorruptedArchives,
+  validateArchiveRecordForSave,
+  type CorruptedArchiveEntry,
+} from './archive-diagnostics';
 
-/**
- * 打开档案数据库并初始化记录表。
- * @returns 打开的数据库连接。
- */
+export {
+  downloadCorruptedArchivesBackup,
+  exportCorruptedArchivesJson,
+  getCorruptedArchives,
+  subscribeCorruptedArchives,
+  type CorruptedArchiveEntry,
+};
+
+/** 打开档案数据库并初始化记录表。 */
 function openArchive(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     let blocked = false;
@@ -41,9 +55,7 @@ function openArchive(): Promise<IDBDatabase> {
   });
 }
 
-/**
- * 在受控连接上开启并提交一次 IndexedDB 事务；同步 `db.transaction(...)` 抛错、事务中止或完成时均确保关闭 `db` 连接。
- */
+/** 在受控连接上开启并提交一次 IndexedDB 事务，确保任何异常路径必定关闭 `db` 连接。 */
 async function runArchiveTransaction<T>(
   storeNames: string | string[],
   mode: IDBTransactionMode,
@@ -66,11 +78,8 @@ async function runArchiveTransaction<T>(
       const tx = db.transaction(storeNames, mode);
       tx.oncomplete = () => {
         closeDb();
-        if (customError !== undefined) {
-          reject(customError);
-        } else {
-          resolve(pendingValue as T);
-        }
+        if (customError !== undefined) reject(customError);
+        else resolve(pendingValue as T);
       };
       tx.onabort = () => {
         closeDb();
@@ -80,9 +89,7 @@ async function runArchiveTransaction<T>(
             (abortFallbackMessage ? new Error(abortFallbackMessage) : undefined),
         );
       };
-      tx.onerror = () => {
-        /* 事务中止时统一由 onabort 报告错误。 */
-      };
+      tx.onerror = () => {};
       execute(
         tx,
         (value) => {
@@ -101,10 +108,7 @@ async function runArchiveTransaction<T>(
   });
 }
 
-/**
- * 读取所有已保存快照，自动跳过结构损坏的孤立记录以防渲染崩溃。
- * @returns 所有合规档案记录。
- */
+/** 读取所有已保存快照，对无法自愈的损坏记录原位保留在 IndexedDB 并记入诊断隔离列表（绝不静默删档）。 */
 export async function loadArchives(): Promise<ArchiveRecord[]> {
   const rawList = await runArchiveTransaction<unknown[]>(
     'snapshots',
@@ -115,35 +119,17 @@ export async function loadArchives(): Promise<ArchiveRecord[]> {
       req.onerror = () => fail(req.error);
     },
   );
-  const valid: ArchiveRecord[] = [];
-  for (const entry of rawList) {
-    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
-    const rec = entry as Record<string, unknown>;
-    if (
-      typeof rec.id !== 'string' ||
-      typeof rec.accountKey !== 'string' ||
-      typeof rec.savedAt !== 'string'
-    ) {
-      continue;
-    }
-    const cleanSnap = sanitizeStoredArchiveSnapshot(rec.snapshot);
-    if (!cleanSnap) continue;
-    valid.push({
-      id: rec.id,
-      accountKey: rec.accountKey,
-      savedAt: rec.savedAt,
-      snapshot: cleanSnap,
-    });
-  }
-  return valid;
+  return partitionLoadedArchives(rawList);
 }
 
-/**
- * 将一条完整快照写入本机并按角色保留上限原子淘汰超额旧记录。
- * @param record 待保存的档案。
- * @returns 本次被淘汰的旧档案编号列表。
- */
+/** 写前执行与读盘同构的深度校验，拦截畸形快照落盘并按保留上限淘汰超额旧记录。 */
 export function saveArchive(record: ArchiveRecord): Promise<string[]> {
+  let cleanRecord: ArchiveRecord;
+  try {
+    cleanRecord = validateArchiveRecordForSave(record);
+  } catch (err) {
+    return Promise.reject(err instanceof Error ? err : new Error(String(err)));
+  }
   return runArchiveTransaction<string[]>(
     ['snapshots', 'settings'],
     'readwrite',
@@ -157,17 +143,17 @@ export function saveArchive(record: ArchiveRecord): Promise<string[]> {
           return;
         }
         if (limit === null) {
-          store.put(record);
+          store.put(cleanRecord);
           finish([]);
           return;
         }
-        const request = store.index('accountKey').getAll(record.accountKey);
+        const request = store.index('accountKey').getAll(cleanRecord.accountKey);
         request.onsuccess = () => {
-          const existing = (request.result as ArchiveRecord[]).filter(
-            (item) => item.accountKey === record.accountKey && item.id !== record.id,
+          const existing = filterValidArchivesForRetention(request.result).filter(
+            (item) => item.accountKey === cleanRecord.accountKey && item.id !== cleanRecord.id,
           );
           const removed = excessArchiveIds(existing, limit - 1);
-          store.put(record);
+          store.put(cleanRecord);
           removed.forEach((id) => store.delete(id));
           finish(removed);
         };
@@ -177,10 +163,7 @@ export function saveArchive(record: ArchiveRecord): Promise<string[]> {
   );
 }
 
-/**
- * 读取已保存的上限，旧数据库默认为不限。
- * @returns 每角色保留份数或空值。
- */
+/** 读取已保存的每角色保留份数上限，旧数据库默认为不限。 */
 export function loadArchiveLimit(): Promise<number | null> {
   return runArchiveTransaction<number | null>('settings', 'readonly', (tx, finish, fail) => {
     const request = tx.objectStore('settings').get('limit');
@@ -192,11 +175,7 @@ export function loadArchiveLimit(): Promise<number | null> {
   });
 }
 
-/**
- * 原子保存上限，并删除超过上限的最早快照。
- * @param limit 每角色的最大份数，空值表示不限。
- * @returns 被删除的快照编号。
- */
+/** 原子保存上限并删除超过上限的最早快照。 */
 export async function configureArchiveLimit(limit: number | null): Promise<string[]> {
   if (!validArchiveLimit(limit)) throw new Error('快照上限必须是正整数');
   return runArchiveTransaction<string[]>(
@@ -206,7 +185,7 @@ export async function configureArchiveLimit(limit: number | null): Promise<strin
       const store = tx.objectStore('snapshots');
       const request = store.getAll();
       request.onsuccess = () => {
-        const removed = excessArchiveIds(request.result as ArchiveRecord[], limit);
+        const removed = excessArchiveIds(filterValidArchivesForRetention(request.result), limit);
         removed.forEach((id) => store.delete(id));
         tx.objectStore('settings').put(limit, 'limit');
         finish(removed);
@@ -216,10 +195,7 @@ export async function configureArchiveLimit(limit: number | null): Promise<strin
   );
 }
 
-/**
- * 原子删除指定的多条快照。
- * @param ids 要删除的记录编号。
- */
+/** 原子删除指定的多条快照。 */
 export async function deleteArchives(ids: string[]): Promise<void> {
   if (!ids.length) return;
   await runArchiveTransaction<void>('snapshots', 'readwrite', (tx, finish) => {

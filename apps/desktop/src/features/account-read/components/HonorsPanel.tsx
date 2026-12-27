@@ -51,6 +51,20 @@ interface HonorsPanelProps {
   onPageSizeChange?: (size: CardPageSize) => void;
 }
 
+/** 按子分类提取成就或徽章错误信息：识别 `domain_readers.py` 中 `achievements: ...; badges: ...` 分段前缀，防止单侧失败抹杀另一侧已读数据。 */
+function resolveHonorSideError(
+  errors: AccountSnapshot['errors'],
+  side: 'achievements' | 'badges',
+): string {
+  if (errors?.[side]) return errors[side];
+  const combined = errors?.honors ?? '';
+  if (!combined || !/(?:^|;\s*)(?:achievements|badges):/.test(combined)) return combined;
+  return combined
+    .split(/;\s*/)
+    .filter((p) => p.startsWith(`${side}:`))
+    .join('; ');
+}
+
 /**
  * 展示成就和徽章，并按当前账号筛选、分页。
  * @param props 当前账号快照和共享的卡片分页设置。
@@ -64,15 +78,20 @@ export function HonorsPanel({ data, pageSize = 12, onPageSizeChange }: HonorsPan
   const [page, setPage] = useState(0);
   const normalizedQuery = query.trim().toLowerCase();
 
+  const achievementsError = resolveHonorSideError(data.errors, 'achievements');
+  const badgesError = resolveHonorSideError(data.errors, 'badges');
+  const activeError = section === 'achievements' ? achievementsError : badgesError;
+
   const selectedAchievements = useMemo(
-    () => buildSortedAchievements(data.achievements),
-    [data.achievements],
+    () => (achievementsError ? undefined : buildSortedAchievements(data.achievements)),
+    [achievementsError, data.achievements],
   );
   const achievements = useMemo(
     () => filterHonorAchievements(selectedAchievements, status, normalizedQuery),
     [selectedAchievements, status, normalizedQuery],
   );
-  const sortedBadges = useMemo(() => buildSortedBadges(data.badges), [data.badges]);
+  const cleanRawBadges = badgesError ? null : data.badges;
+  const sortedBadges = useMemo(() => buildSortedBadges(cleanRawBadges), [cleanRawBadges]);
   const badges = useMemo(
     () => filterHonorBadges(sortedBadges, status, normalizedQuery),
     [sortedBadges, status, normalizedQuery],
@@ -107,7 +126,7 @@ export function HonorsPanel({ data, pageSize = 12, onPageSizeChange }: HonorsPan
             setPage(0);
           }}
         >
-          徽章 {data.badges == null ? '—' : `${data.badges.length} / ${sortedBadges.length}`}
+          徽章 {cleanRawBadges == null ? '—' : `${cleanRawBadges.length} / ${sortedBadges.length}`}
         </FilterChip>
       </div>
       <div className="appearance-tools">
@@ -133,15 +152,13 @@ export function HonorsPanel({ data, pageSize = 12, onPageSizeChange }: HonorsPan
         />
         <Badge tone="neutral">{total.toLocaleString()} 项</Badge>
       </div>
-      {data.errors?.honors && (
-        <NoticeBanner tone="danger">读取失败：{data.errors.honors}</NoticeBanner>
-      )}
+      {activeError && <NoticeBanner tone="danger">读取失败：{activeError}</NoticeBanner>}
       {section === 'achievements' ? (
         !achievements ? (
           <EmptyState
             icon="folder"
             title={
-              data.errors?.honors
+              achievementsError
                 ? '成就数据读取失败，请重新读取账号。'
                 : '成就尚未读取，请重新读取账号。'
             }
@@ -156,7 +173,7 @@ export function HonorsPanel({ data, pageSize = 12, onPageSizeChange }: HonorsPan
         )
       ) : (
         <>
-          {data.badges == null && !data.errors?.honors && (
+          {cleanRawBadges == null && !badgesError && (
             <NoticeBanner tone="info">徽章状态尚未读取，请重新读取账号。</NoticeBanner>
           )}
           <div className="honor-badge-grid">

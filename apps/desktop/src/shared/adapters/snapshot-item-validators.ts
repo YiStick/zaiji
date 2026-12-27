@@ -122,12 +122,20 @@ export function validateSnapshotCollectionElements(out: Record<string, unknown>)
     );
   }
   if (Array.isArray(out.heroes)) {
-    validateGenericTextItems(
-      out.heroes as Record<string, unknown>[],
-      'heroes',
-      ['name', 'nickName', 'rarity'],
-      false,
-    );
+    const heroes = out.heroes as Record<string, unknown>[];
+    validateGenericTextItems(heroes, 'heroes', ['name', 'nickName'], false);
+    for (let i = 0; i < heroes.length; i++) {
+      const hero = heroes[i];
+      if (hero.heroId !== undefined && hero.heroId !== null && !isIdScalar(hero.heroId)) {
+        throw new Error(`快照「heroes[${i}]」字段「heroId」格式无效。`);
+      }
+      if (hero.heroUid !== undefined && hero.heroUid !== null && !isIdScalar(hero.heroUid)) {
+        throw new Error(`快照「heroes[${i}]」字段「heroUid」格式无效。`);
+      }
+      if (hero.rarity !== undefined && hero.rarity !== null && !isIdScalar(hero.rarity)) {
+        throw new Error(`快照「heroes[${i}]」字段「rarity」格式无效：预期为数字或字符串。`);
+      }
+    }
   }
   if (Array.isArray(out.souls)) {
     validateGenericTextItems(out.souls as Record<string, unknown>[], 'souls', ['name'], false);
@@ -157,11 +165,18 @@ export function validateSnapshotCollectionElements(out: Record<string, unknown>)
     );
   }
   if (Array.isArray(out.activity_calendar)) {
+    const activities = out.activity_calendar as Record<string, unknown>[];
     validateGenericTextItems(
-      out.activity_calendar as Record<string, unknown>[],
+      activities,
       'activity_calendar',
-      ['id', 'title', 'start', 'end', 'kind'],
+      ['title', 'category', 'start', 'end', 'startTime', 'endTime', 'kind'],
       false,
     );
+    for (let i = 0; i < activities.length; i++) {
+      const act = activities[i];
+      if (act.id !== undefined && act.id !== null && !isIdScalar(act.id)) {
+        throw new Error(`快照「activity_calendar[${i}]」字段「id」格式无效：预期为数字或字符串。`);
+      }
+    }
   }
 }

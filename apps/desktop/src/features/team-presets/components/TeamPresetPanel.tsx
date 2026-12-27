@@ -1,4 +1,4 @@
-/** @file 队伍预设页签复用分组筛选与队伍卡片，空态/异常统一委托 @zaiji/ui EmptyState 与 ErrorState。 */
+/** @file 队伍预设页签：按「读取失败 (ErrorState) -> 未读取 (EmptyState) -> 已就绪」诚实四态分流展示。 */
 import { EmptyState, ErrorState } from '@zaiji/ui';
 import type { AccountSnapshot } from '../../../shared/types/account-types';
 import type { PresetReadState } from '../model/preset-validation';
@@ -13,30 +13,22 @@ interface TeamPresetPanelProps {
   readonly goToReading: () => void;
 }
 
-/** 展示队伍预设。@param props 快照、队伍状态及读取入口。@returns 原有队伍浏览器或状态说明。 */
+/** 展示队伍预设。@param props 快照、队伍状态及读取入口。@returns 原有队伍浏览器或诚实状态说明。 */
 export function TeamPresetPanel({ snapshot, presets, goToReading }: TeamPresetPanelProps) {
-  if (snapshot && presets.status === 'ready')
+  const readError = snapshot?.errors?.team_presets;
+  if (snapshot && !readError && presets.status === 'ready') {
     return <TeamPresetBrowser presets={presets.data} snapshot={snapshot} />;
+  }
 
-  const title = snapshot ? '需要重新读取队伍预设' : '还没有读取账号';
-  const description = (
-    <>
-      {snapshot
-        ? '这份快照缺少队伍预设资料，请重新读取账号。'
-        : '读取账号后，即可查看游戏内的队伍预设、成员技能与御魂。'}
-      {snapshot?.errors?.team_presets && (
-        <span style={{ display: 'block', marginTop: 4 }}>
-          本次队伍预设读取失败，请重新读取账号。
-        </span>
-      )}
-    </>
-  );
-
-  if (presets.status === 'invalid') {
+  if (readError || presets.status === 'invalid') {
     return (
       <ErrorState
-        title={title}
-        description={description}
+        title="队伍预设读取失败"
+        description={
+          readError
+            ? `本次队伍预设采集异常（${readError}），请前往数据档案重新读取账号。`
+            : '当前快照中的队伍预设数据结构异常，请前往数据档案重新读取账号。'
+        }
         retryLabel="前往数据档案"
         onRetry={goToReading}
       />
@@ -46,8 +38,12 @@ export function TeamPresetPanel({ snapshot, presets, goToReading }: TeamPresetPa
   return (
     <EmptyState
       icon="folder"
-      title={title}
-      description={description}
+      title={snapshot ? '队伍预设尚未读取' : '还没有读取账号'}
+      description={
+        snapshot
+          ? '这份快照尚未包含队伍预设资料，请前往数据档案勾选「配装预设」重新读取。'
+          : '读取账号后，即可查看游戏内的队伍预设、成员技能与御魂。'
+      }
       actionLabel="前往数据档案"
       onAction={goToReading}
     />
