@@ -14,7 +14,7 @@ export interface AppUpdateConfig {
 
 /** 后端 `check_app_update` 返回的检查结果契约。 */
 export interface AppUpdateCheckResult {
-  readonly status: 'up-to-date' | 'available' | 'unconfigured';
+  readonly status: 'up-to-date' | 'available' | 'unconfigured' | 'ready-to-restart';
   readonly currentVersion: string;
   readonly latestVersion: string | null;
   readonly publishedAt: string | null;

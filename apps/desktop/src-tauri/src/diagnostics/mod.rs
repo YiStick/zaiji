@@ -19,7 +19,7 @@ use log_writer::{ClientLogRecord, append_logs_to_dir, extract_date_key};
 use std::path::PathBuf;
 use std::process::Command;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Manager, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 
 /// 解析 `%LOCALAPPDATA%/com.zaiji.desktop/logs/`（Tauri `app_local_data_dir/logs`）目录。
@@ -44,7 +44,8 @@ pub(crate) async fn append_client_logs(
 
 /// 确保日志目录安全存在，并通过经校验的 `<WINDIR>\explorer.exe` 绝对路径在资源管理器中打开。
 #[tauri::command]
-pub(crate) fn open_logs_directory(app: AppHandle) -> Result<String, String> {
+pub(crate) fn open_logs_directory(window: WebviewWindow, app: AppHandle) -> Result<String, String> {
+    crate::window_acl::require_main_window(&window)?;
     let logs_dir = resolve_logs_dir(&app)?;
     ensure_safe_logs_dir(&logs_dir)?;
     let (win_dir, explorer) = resolve_verified_explorer_exe()?;
@@ -58,7 +59,11 @@ pub(crate) fn open_logs_directory(app: AppHandle) -> Result<String, String> {
 
 /// 弹出系统原生保存对话框选取 `.zip` 诊断包输出路径并登记会话级写白名单；用户取消返回 `None`。
 #[tauri::command]
-pub(crate) async fn pick_diagnostic_export_path(app: AppHandle) -> Result<Option<String>, String> {
+pub(crate) async fn pick_diagnostic_export_path(
+    window: WebviewWindow,
+    app: AppHandle,
+) -> Result<Option<String>, String> {
+    crate::window_acl::require_main_window(&window)?;
     let secs = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or(Duration::ZERO)
@@ -92,9 +97,11 @@ pub(crate) async fn pick_diagnostic_export_path(app: AppHandle) -> Result<Option
 /// 聚合脱敏后的最近滚动日志、`error` 日志与环境摘要导出为 `.zip` 诊断包（自定义路径须经原生保存框授权）。
 #[tauri::command]
 pub(crate) async fn export_diagnostic_bundle(
+    window: WebviewWindow,
     app: AppHandle,
     destination: String,
 ) -> Result<String, String> {
+    crate::window_acl::require_main_window(&window)?;
     let logs_dir = resolve_logs_dir(&app)?;
     let version = app.package_info().version.to_string();
     let dest_trimmed = destination.trim().to_owned();

@@ -1,7 +1,7 @@
 // 桌崽模型 `.staging` 暂存目录清理与标准 UTC ISO-8601 时间戳生成。
 use crate::{
     pet_model_archive::directory_size_bytes, pet_model_download_guard::PetDownloadState,
-    pet_model_store::staging_root, protocol_utils::is_symlink_or_reparse,
+    pet_model_store::staging_root, protocol_utils::is_forbidden_ancestor_reparse,
 };
 use std::{
     collections::HashSet,
@@ -9,7 +9,7 @@ use std::{
     path::Path,
     time::{SystemTime, UNIX_EPOCH},
 };
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, State, WebviewWindow};
 use zaiji_multi_launch::storage::safe_remove::safe_remove_tree;
 
 /// 生成无外部依赖的标准 UTC ISO-8601 时间戳（YYYY-MM-DDTHH:MM:SSZ）。
@@ -65,8 +65,9 @@ pub(crate) fn clear_staging_in(
             Ok(value) => value,
             Err(_) => continue,
         };
-        if is_symlink_or_reparse(&meta) || meta.is_dir() {
-            let size = if is_symlink_or_reparse(&meta) {
+        let forbidden = is_forbidden_ancestor_reparse(&path, &meta);
+        if forbidden || meta.is_dir() {
+            let size = if forbidden {
                 0
             } else {
                 directory_size_bytes(&path).unwrap_or(0)
@@ -84,9 +85,11 @@ pub(crate) fn clear_staging_in(
 /// Tauri 命令：清理未在下载中的 `.staging` 残留文件，返回释放的磁盘字节数。
 #[tauri::command]
 pub(crate) fn clear_pet_model_staging(
+    window: WebviewWindow,
     app: AppHandle,
     downloads: State<'_, PetDownloadState>,
 ) -> Result<u64, String> {
+    crate::window_acl::require_main_window(&window)?;
     let staging = staging_root(&app)?;
     let active = downloads.active_ids()?;
     clear_staging_in(&staging, &active)

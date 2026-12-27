@@ -5,5 +5,6 @@ pub(crate) mod launcher_exec;
 pub(crate) mod live_reader;
 pub(crate) mod location_bridge;
 pub(crate) mod location_commands;
+pub(crate) mod location_geocode;
 pub(crate) mod memory_probe;
 pub(crate) mod reader_paths;

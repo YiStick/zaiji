@@ -128,9 +128,8 @@ fn write_scopes_request_file(
     Ok(ScopesFileGuard(req_path))
 }
 
-/// 异步执行账号读取；`scopes` 缺省时全量读取，传入子集时按域局部采集。
-#[tauri::command]
-pub(crate) async fn read_live_player(
+/// 供后端内部及命令层调用的异步账号读取核心实现。
+pub(crate) async fn read_live_player_for_pid(
     pid: u32,
     scopes: Option<Vec<String>>,
 ) -> Result<LivePlayer, String> {
@@ -140,6 +139,17 @@ pub(crate) async fn read_live_player(
     })
     .await
     .map_err(|e| e.to_string())?
+}
+
+/// 异步执行账号读取；仅允许主工作台窗口发起，`scopes` 缺省时全量读取。
+#[tauri::command]
+pub(crate) async fn read_live_player(
+    window: tauri::WebviewWindow,
+    pid: u32,
+    scopes: Option<Vec<String>>,
+) -> Result<LivePlayer, String> {
+    crate::window_acl::require_main_window(&window)?;
+    read_live_player_for_pid(pid, scopes).await
 }
 
 fn read_live_player_blocking(pid: u32, scopes: Option<&[String]>) -> Result<LivePlayer, String> {

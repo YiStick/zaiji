@@ -1,8 +1,9 @@
 //! 多开启动、批量创建、批次准备与网络探测 Tauri IPC 薄包装命令。
 
 use super::host::{MultiHost, services_from};
+use crate::window_acl::{check_main_window_label, require_main_window};
 use std::time::{Instant, SystemTime};
-use tauri::{AppHandle, State, Webview, ipc::JavaScriptChannelId};
+use tauri::{AppHandle, State, Webview, WebviewWindow, ipc::JavaScriptChannelId};
 use zaiji_multi_launch::{
     game::multi_game_update::UpdateStage,
     launch::{
@@ -31,6 +32,7 @@ pub(crate) async fn launch_instance(
     webview: Webview,
     app: AppHandle,
 ) -> Result<LaunchResult, String> {
+    check_main_window_label(webview.label())?;
     let services = services_from(&app)?;
     let channel = on_event.map(|cid| cid.channel_on::<_, UpdateStage>(webview));
     tauri::async_runtime::spawn_blocking(move || {
@@ -64,6 +66,7 @@ pub(crate) async fn create_batch_instances(
     webview: Webview,
     app: AppHandle,
 ) -> Result<CreationReport, String> {
+    check_main_window_label(webview.label())?;
     multi_creation_command::validate(&input)?;
     let services = services_from(&app)?;
     let received = Instant::now();
@@ -81,7 +84,12 @@ pub(crate) async fn create_batch_instances(
 
 /// 取消指定批次令牌尚未开始的窗口创建。
 #[tauri::command]
-pub(crate) fn cancel_batch_creation(token: String, app: AppHandle) -> Result<bool, String> {
+pub(crate) fn cancel_batch_creation(
+    window: WebviewWindow,
+    token: String,
+    app: AppHandle,
+) -> Result<bool, String> {
+    require_main_window(&window)?;
     let services = services_from(&app)?;
     multi_creation_command::cancel_batch_creation(token, &services.creation)
 }
@@ -89,6 +97,7 @@ pub(crate) fn cancel_batch_creation(token: String, app: AppHandle) -> Result<boo
 /// 准备单次批量启动共享的安装校验、资源修复与公共设置快照。
 #[tauri::command]
 pub(crate) async fn begin_launch_batch(
+    window: WebviewWindow,
     root: String,
     ids: Vec<String>,
     token: String,
@@ -96,6 +105,7 @@ pub(crate) async fn begin_launch_batch(
     concurrency: Option<usize>,
     prefetch_mib: Option<u32>,
 ) -> Result<bool, String> {
+    require_main_window(&window)?;
     let requested_at = SystemTime::now();
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
@@ -115,7 +125,12 @@ pub(crate) async fn begin_launch_batch(
 
 /// 释放批次准备快照并在后台应用暂缓的窗口缩放样式。
 #[tauri::command]
-pub(crate) fn end_launch_batch(token: String, app: AppHandle) -> Result<(), String> {
+pub(crate) fn end_launch_batch(
+    window: WebviewWindow,
+    token: String,
+    app: AppHandle,
+) -> Result<(), String> {
+    require_main_window(&window)?;
     let services = services_from(&app)?;
     batch::end_launch_batch(token, &services)
 }
@@ -135,10 +150,20 @@ pub(crate) fn validate_game_root(root: String) -> Result<(), String> {
     multi_launch::validate_game_root(root)
 }
 
-/// 强制结束已核实的托管游戏进程。
+/// 异步强制结束已核实的托管游戏进程（移出主 UI 线程防阻塞）。
 #[tauri::command]
-pub(crate) fn force_close_instance(id: String, state: State<'_, MultiHost>) -> Result<(), String> {
-    multi_launch::force_close_instance(id, &state.services()?.launch)
+pub(crate) async fn force_close_instance(
+    window: WebviewWindow,
+    id: String,
+    app: AppHandle,
+) -> Result<(), String> {
+    require_main_window(&window)?;
+    let services = services_from(&app)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        multi_launch::force_close_instance(id, &services.launch)
+    })
+    .await
+    .map_err(|error| error.to_string())?
 }
 
 /// 并行探测网易相关域名连通性。

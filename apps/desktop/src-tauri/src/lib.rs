@@ -26,16 +26,20 @@ mod snapshot_export;
 mod system_tray;
 mod updater;
 mod win_security;
+mod window_acl;
 mod window_appearance;
 mod workbench_notices;
 
+#[cfg(test)]
+mod batch4_hardening_tests;
+#[cfg(test)]
+mod batch4_network_tests;
 #[cfg(test)]
 mod batch6_lifecycle_tests;
 #[cfg(test)]
 mod batch6_security_tests;
 use batch_reader::read_batch_players;
 use desktop_pet::{get_desktop_pet_enabled, set_desktop_pet_enabled};
-pub(crate) use game_clients::list_game_clients;
 use live_reader::read_live_player;
 pub use multi::host::audio_recovery_mode;
 pub use updater::wait_for_parent_exit_if_requested;
@@ -69,6 +73,7 @@ pub fn run() {
             workbench_notices::fetch_workbench_notice,
             memory_probe::read_memory_probe,
             location_commands::desktop_location,
+            location_geocode::search_location_place,
             read_live_player,
             read_batch_players,
             multi::commands_launch::launch_instance,

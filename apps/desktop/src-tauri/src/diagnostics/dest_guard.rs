@@ -68,6 +68,33 @@ pub(crate) fn ensure_safe_append_target(path: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// 校验已解析的本地目标路径不属于系统受保护目录（Windows/Program Files/ProgramData）或跨用户账户目录。
+pub(crate) fn ensure_not_system_or_other_user_path(
+    check_path: &Path,
+    label: &str,
+) -> Result<(), String> {
+    let lower = check_path
+        .to_string_lossy()
+        .trim_start_matches(r"\\?\")
+        .replace('/', r"\")
+        .to_ascii_lowercase();
+    for prefix in known_protected_system_prefixes() {
+        if !prefix.is_empty() && (lower == prefix || lower.starts_with(&format!("{prefix}\\"))) {
+            return Err(format!("安全限制：禁止将{label}保存到系统受保护目录。"));
+        }
+    }
+    if let Some(my_profile) = current_user_profile_prefix()
+        && let Some((users_parent, _)) = my_profile.rsplit_once('\\')
+        && users_parent.ends_with(r":\users")
+        && lower.starts_with(&format!("{users_parent}\\"))
+        && lower != my_profile
+        && !lower.starts_with(&format!("{my_profile}\\"))
+    {
+        return Err(format!("安全限制：禁止跨用户账户目录保存{label}。"));
+    }
+    Ok(())
+}
+
 /// 校验诊断包自定义导出目标：拒绝 UNC、重解析点、系统目录（含 ProgramData）及跨用户 `Users\<other>` 目录。
 pub(crate) fn validate_diagnostic_destination(raw: &str) -> Result<PathBuf, String> {
     if raw.chars().any(char::is_control) {
@@ -121,24 +148,6 @@ pub(crate) fn validate_diagnostic_destination(raw: &str) -> Result<PathBuf, Stri
     } else {
         path.clone()
     };
-    let lower = check_path
-        .to_string_lossy()
-        .trim_start_matches(r"\\?\")
-        .replace('/', r"\")
-        .to_ascii_lowercase();
-    for prefix in known_protected_system_prefixes() {
-        if !prefix.is_empty() && (lower == prefix || lower.starts_with(&format!("{prefix}\\"))) {
-            return Err("禁止将诊断包导出到系统受保护目录。".into());
-        }
-    }
-    if let Some(my_profile) = current_user_profile_prefix()
-        && let Some((users_parent, _)) = my_profile.rsplit_once('\\')
-        && users_parent.ends_with(r":\users")
-        && lower.starts_with(&format!("{users_parent}\\"))
-        && lower != my_profile
-        && !lower.starts_with(&format!("{my_profile}\\"))
-    {
-        return Err("安全限制：禁止跨用户账户目录导出诊断包。".into());
-    }
+    ensure_not_system_or_other_user_path(&check_path, "诊断包")?;
     Ok(path)
 }

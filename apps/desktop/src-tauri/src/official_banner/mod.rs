@@ -12,7 +12,7 @@ use manifest::{
 };
 use std::path::PathBuf;
 use sync::sync_banner_with_fallback;
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Manager, WebviewWindow};
 
 /// 解析 `%LOCALAPPDATA%/com.zaiji.desktop/banners/`（Tauri `app_local_data_dir/banners`）本地绘卷缓存目录。
 pub(crate) fn resolve_banners_dir<R: tauri::Runtime>(
@@ -44,9 +44,11 @@ pub(crate) fn list_official_banners(app: AppHandle) -> Result<BannerManifest, St
 /// 切换当前激活展示的绘卷版本编号。
 #[tauri::command]
 pub(crate) fn set_active_official_banner(
+    window: WebviewWindow,
     app: AppHandle,
     banner_id: String,
 ) -> Result<BannerManifest, String> {
+    crate::window_acl::require_main_window(&window)?;
     let banners_dir = resolve_banners_dir(&app)?;
     set_active_banner_in_dir(&banners_dir, banner_id.trim())
 }
@@ -54,9 +56,11 @@ pub(crate) fn set_active_official_banner(
 /// 删除非当前激活且非内置的历史缓存绘卷文件。
 #[tauri::command]
 pub(crate) fn remove_cached_banner(
+    window: WebviewWindow,
     app: AppHandle,
     banner_id: String,
 ) -> Result<BannerManifest, String> {
+    crate::window_acl::require_main_window(&window)?;
     let banners_dir = resolve_banners_dir(&app)?;
     remove_cached_banner_in_dir(&banners_dir, banner_id.trim())
 }

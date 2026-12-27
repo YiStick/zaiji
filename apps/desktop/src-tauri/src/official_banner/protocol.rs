@@ -2,7 +2,7 @@
 
 use crate::protocol_utils::{
     allowed_origin, build_response, canonicalize_safe_protocol_root, check_read_method,
-    is_symlink_or_reparse, read_bounded_protocol_file,
+    is_forbidden_file_reparse, read_bounded_protocol_file,
 };
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -53,7 +53,7 @@ pub(crate) fn resolve_banner_file(
 
     let canonical_root = canonicalize_safe_protocol_root(banners_dir, "绘卷缓存目录不存在。")?;
     let meta = fs::symlink_metadata(&candidate).map_err(|_| "绘卷图像不存在。".to_string())?;
-    if is_symlink_or_reparse(&meta) {
+    if is_forbidden_file_reparse(&candidate, &meta) {
         return Err("拒绝通过符号链接或重解析点读取绘卷图像。".into());
     }
     let canonical_file =

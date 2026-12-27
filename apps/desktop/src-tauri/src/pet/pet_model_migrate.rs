@@ -3,7 +3,7 @@ use crate::{
     pet_model_dir::{PetModelMigrationResult, resolve_pet_models_root_with, save_custom_dir_at},
     pet_model_path_check::{PathRelation, path_key, validate_and_prepare_target},
     pet_model_store::{InstalledPetModel, META_FILE_NAME, read_installed_in},
-    protocol_utils::is_symlink_or_reparse,
+    protocol_utils::{is_forbidden_ancestor_reparse, is_forbidden_file_reparse},
 };
 use std::{
     fs,
@@ -23,7 +23,7 @@ fn copy_dir_verified(src: &Path, dst: &Path) -> Result<(usize, u64), String> {
         let src_path = entry.path();
         let meta = fs::symlink_metadata(&src_path)
             .map_err(|error| format!("读取待迁移文件属性失败：{error}"))?;
-        if is_symlink_or_reparse(&meta) {
+        if is_forbidden_ancestor_reparse(&src_path, &meta) {
             continue;
         }
         let dst_path = dst.join(entry.file_name());
@@ -89,11 +89,12 @@ pub(crate) fn migrate_pet_models(
     for model in &models {
         let existing = target_root.join(&model.id);
         if let Ok(meta) = fs::symlink_metadata(&existing) {
-            let is_owned_model = !is_symlink_or_reparse(&meta)
+            let meta_file = existing.join(META_FILE_NAME);
+            let is_owned_model = !is_forbidden_ancestor_reparse(&existing, &meta)
                 && meta.is_dir()
-                && fs::symlink_metadata(existing.join(META_FILE_NAME))
-                    .is_ok_and(|m| m.is_file() && !is_symlink_or_reparse(&m))
-                && fs::read(existing.join(META_FILE_NAME))
+                && fs::symlink_metadata(&meta_file)
+                    .is_ok_and(|m| m.is_file() && !is_forbidden_file_reparse(&meta_file, &m))
+                && fs::read(&meta_file)
                     .ok()
                     .and_then(|b| serde_json::from_slice::<InstalledPetModel>(&b).ok())
                     .is_some_and(|parsed| parsed.id == model.id);

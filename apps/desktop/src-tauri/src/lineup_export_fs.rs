@@ -24,19 +24,31 @@ pub(crate) fn display_path(path: &Path) -> String {
     raw.strip_prefix(r"\\?\").unwrap_or(&raw).to_owned()
 }
 
-/// 校验自定义导出目录路径：必须为无 `..`、无控制字符、非符号链接/重解析点的绝对目录。
+/// 校验自定义导出目录路径：拒绝 UNC/设备路径、盘符根、`.`/`..`、联接/符号链接、系统目录及跨用户目录。
 pub(crate) fn validate_export_dir(dir: &Path) -> Result<(), String> {
     let raw = dir.to_string_lossy();
-    if raw.trim().is_empty() || raw.chars().any(char::is_control) {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() || raw.chars().any(char::is_control) {
         return Err("导出目录路径包含非法字符。".into());
     }
+    if trimmed.starts_with(r"\\") || trimmed.starts_with("//") {
+        return Err("安全限制：导出目录不支持网络 UNC 或设备前缀路径。".into());
+    }
+    let has_dot_segment = trimmed
+        .split(['\\', '/'])
+        .any(|seg| seg == "." || seg == "..");
     if !dir.is_absolute()
+        || has_dot_segment
         || dir
             .components()
-            .any(|part| matches!(part, Component::ParentDir))
+            .any(|part| matches!(part, Component::ParentDir | Component::CurDir))
     {
         return Err("导出目录必须是规范的绝对路径。".into());
     }
+    if trimmed.trim_end_matches(['\\', '/']).len() <= 3 {
+        return Err("安全限制：不能直接将磁盘根目录设为导出目录。".into());
+    }
+    let mut nearest_existing: Option<PathBuf> = None;
     for ancestor in dir.ancestors() {
         let s = ancestor.to_string_lossy();
         if s.trim_end_matches(['\\', '/']).len() <= 3 {
@@ -49,9 +61,18 @@ pub(crate) fn validate_export_dir(dir: &Path) -> Result<(), String> {
             if !meta.is_dir() {
                 return Err("导出目标路径已存在同名文件，请选择文件夹。".into());
             }
+            if nearest_existing.is_none() {
+                nearest_existing = Some(ancestor.to_path_buf());
+            }
         }
     }
-    Ok(())
+    let check_path = if let Some(existing) = nearest_existing {
+        let canon = fs::canonicalize(&existing).map_err(|_| "导出目标父目录不可访问。")?;
+        canon.join(dir.strip_prefix(&existing).unwrap_or(Path::new("")))
+    } else {
+        dir.to_path_buf()
+    };
+    crate::diagnostics::dest_guard::ensure_not_system_or_other_user_path(&check_path, "导出文件")
 }
 
 /// 从指定配置文件读取自定义导出目录；缺失、空白或非法路径返回 None。

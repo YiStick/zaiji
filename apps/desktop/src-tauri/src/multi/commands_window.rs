@@ -1,7 +1,8 @@
 //! 窗口就绪查询、关闭、批量置前及三项窗口偏好（尺寸锁/纯享/16:9）Tauri IPC 薄包装命令。
 
-use super::host::{MultiHost, services_from};
-use tauri::{AppHandle, State};
+use super::host::services_from;
+use crate::window_acl::require_main_window;
+use tauri::{AppHandle, WebviewWindow};
 use zaiji_multi_launch::window::{
     multi_window::{
         self,
@@ -13,13 +14,15 @@ use zaiji_multi_launch::window::{
     multi_window_size_lock::preference::{self as size_lock_pref, SizeLockStatus},
 };
 
-/// 查询实例主窗口是否已可见。
+/// 异步查询实例主窗口是否已可见（不阻塞主 UI 线程）。
 #[tauri::command]
-pub(crate) fn instance_window_ready(
-    id: String,
-    state: State<'_, MultiHost>,
-) -> Result<bool, String> {
-    multi_window::instance_window_ready(id, &state.services()?.launch)
+pub(crate) async fn instance_window_ready(id: String, app: AppHandle) -> Result<bool, String> {
+    let services = services_from(&app)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        multi_window::instance_window_ready(id, &services.launch)
+    })
+    .await
+    .map_err(|error| error.to_string())?
 }
 
 /// 在工作线程中单段等待目标实例主窗口出现。
@@ -51,10 +54,18 @@ pub(crate) async fn list_instance_readiness(
     .map_err(|error| error.to_string())?
 }
 
-/// 向已核实的托管主窗口发送正常关闭请求（WM_CLOSE）。
+/// 在工作线程中向已核实的托管主窗口发送正常关闭请求（WM_CLOSE）。
 #[tauri::command]
-pub(crate) fn close_instance(id: String, state: State<'_, MultiHost>) -> Result<(), String> {
-    multi_window::close_instance(id, &state.services()?.launch)
+pub(crate) async fn close_instance(
+    window: WebviewWindow,
+    id: String,
+    app: AppHandle,
+) -> Result<(), String> {
+    require_main_window(&window)?;
+    let services = services_from(&app)?;
+    tauri::async_runtime::spawn_blocking(move || multi_window::close_instance(id, &services.launch))
+        .await
+        .map_err(|error| error.to_string())?
 }
 
 /// 批量恢复最小化窗口并将指定实例置前。
@@ -74,9 +85,13 @@ pub(crate) async fn bring_instances_to_front(
 /// 读取或保存固定窗口尺寸锁偏好并同步至运行中窗口。
 #[tauri::command]
 pub(crate) async fn configure_window_size_lock(
+    window: WebviewWindow,
     locked: Option<bool>,
     app: AppHandle,
 ) -> Result<SizeLockStatus, String> {
+    if locked.is_some() {
+        require_main_window(&window)?;
+    }
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         size_lock_pref::configure_window_size_lock(locked, &services)
@@ -88,9 +103,13 @@ pub(crate) async fn configure_window_size_lock(
 /// 读取或保存游戏纯享模式偏好并同步至运行中窗口。
 #[tauri::command]
 pub(crate) async fn configure_window_pure_mode(
+    window: WebviewWindow,
     app: AppHandle,
     enabled: Option<bool>,
 ) -> Result<bool, String> {
+    if enabled.is_some() {
+        require_main_window(&window)?;
+    }
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         multi_window_pure_preference::configure_window_pure_mode(&services, enabled)
@@ -102,9 +121,13 @@ pub(crate) async fn configure_window_pure_mode(
 /// 读取或保存保持 16:9 画面比例偏好并在由关切开时回正非最大化窗口。
 #[tauri::command]
 pub(crate) async fn configure_window_aspect_16_9(
+    window: WebviewWindow,
     app: AppHandle,
     enabled: Option<bool>,
 ) -> Result<bool, String> {
+    if enabled.is_some() {
+        require_main_window(&window)?;
+    }
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         multi_window_aspect_preference::configure_window_aspect_16_9(&services, enabled)

@@ -5,13 +5,19 @@ use super::{
     download_guard::{UpdateProgress, UpdaterState, emit_update_progress},
     full_installer::run_full_installer_flow,
     manifest::{ApplyUpdateResult, UpdateCheckResult, build_latest_manifest_url, is_newer_version},
-    runner::{current_install_context, run_delta_flow, select_matching_delta, updater_staging_dir},
+    pending_restart::{
+        build_available_check, build_ready_to_restart_apply, build_ready_to_restart_check,
+        detect_pending_restart,
+    },
+    runner::{
+        current_install_context, prepare_locked_work_dir, run_delta_flow, select_matching_delta,
+    },
     verify::{PublicKeyStatus, configured_public_key, verify_envelope_with_key},
     wait_pid::spawn_relaunch_waiting_self,
     win_registry::sync_uninstall_display_version,
 };
-use std::time::{SystemTime, UNIX_EPOCH};
-use tauri::{AppHandle, State, ipc::Channel};
+use crate::window_acl::require_main_window;
+use tauri::{AppHandle, State, WebviewWindow, ipc::Channel};
 use zaiji_multi_launch::storage::safe_remove::safe_remove_tree;
 
 /// 读取当前客户端编译版本号。
@@ -20,12 +26,15 @@ pub(crate) fn get_app_version(app: AppHandle) -> String {
     app.package_info().version.to_string()
 }
 
-/// 拉取并验签最新更新清单，返回诚实状态与预计采用模式（增量或完整回退）。
+/// 拉取并验签最新更新清单，返回诚实状态（含已写入待重启态）与预计采用模式。
 #[tauri::command]
 pub(crate) async fn check_app_update(
+    window: WebviewWindow,
     app: AppHandle,
+    state: State<'_, UpdaterState>,
     mirror_prefix: Option<String>,
 ) -> Result<UpdateCheckResult, String> {
+    require_main_window(&window)?;
     let current_version = app.package_info().version.to_string();
     let pubkey = match configured_public_key() {
         PublicKeyStatus::Configured(key) => key,
@@ -39,47 +48,32 @@ pub(crate) async fn check_app_update(
     if !is_newer_version(&current_version, &manifest.version)? {
         return Ok(UpdateCheckResult::up_to_date(current_version, manifest));
     }
-
     let (exe_path, install_dir, is_dev) = current_install_context()?;
+    if detect_pending_restart(&state, &manifest, &exe_path, &install_dir, is_dev).await {
+        return Ok(build_ready_to_restart_check(current_version, manifest));
+    }
     let (matched_delta, fallback_reason) =
         select_matching_delta(&manifest, &exe_path, &install_dir, is_dev).await;
-    let mode = if matched_delta.is_some() {
-        "delta"
-    } else {
-        "full"
-    };
-    crate::diagnostics::backend_log::info(
-        "ui",
-        &format!(
-            "发现可用新版本 {}（当前 {}，模式 {mode}）",
-            manifest.version, current_version
-        ),
-    );
-    Ok(UpdateCheckResult {
-        status: "available",
+    Ok(build_available_check(
         current_version,
-        latest_version: Some(manifest.version),
-        published_at: Some(manifest.published_at),
-        notes: Some(manifest.notes),
-        release_tag: Some(manifest.release_tag),
-        mode: Some(mode),
-        delta_bytes: matched_delta.as_ref().map(|d| d.size_bytes),
-        full_bytes: Some(manifest.full_installer.size_bytes),
+        manifest,
+        matched_delta.as_ref(),
         fallback_reason,
-        can_auto_apply: !is_dev,
-        message: None,
-    })
+        is_dev,
+    ))
 }
 
-/// 下载并执行增量差分更新；若命中失败、权限不足或用户指定整包，自动回退完整 NSIS `/UPDATE` 安装。
+/// 下载并执行增量差分更新；若已落盘待重启则幂等返回，否则失败时自动回退完整 NSIS `/UPDATE` 安装。
 #[tauri::command]
 pub(crate) async fn download_and_apply_update(
+    window: WebviewWindow,
     app: AppHandle,
     state: State<'_, UpdaterState>,
     mirror_prefix: Option<String>,
     prefer_full: Option<bool>,
     on_event: Channel<UpdateProgress>,
 ) -> Result<ApplyUpdateResult, String> {
+    require_main_window(&window)?;
     let guard = state.try_begin()?;
     let pubkey = match configured_public_key() {
         PublicKeyStatus::Configured(key) => key,
@@ -94,21 +88,24 @@ pub(crate) async fn download_and_apply_update(
     if !is_newer_version(&current_version, &manifest.version)? {
         return Err("当前已是最新版本，无需更新。".into());
     }
-
     let (exe_path, install_dir, is_dev) = current_install_context()?;
-    let staging = updater_staging_dir(&app)?;
-    let stamp = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap_or_default()
-        .as_millis();
-    let work_dir = staging.join(format!("job-{stamp}"));
-    crate::win_security::ensure_admin_locked_dir(&work_dir, false)
-        .map_err(|e| format!("无法创建受保护更新工作目录：{e}"))?;
+    if detect_pending_restart(&state, &manifest, &exe_path, &install_dir, is_dev).await {
+        emit_update_progress(
+            &on_event,
+            "done",
+            "delta",
+            0,
+            None,
+            "增量更新已就绪，请重启应用生效",
+        );
+        return Ok(build_ready_to_restart_apply(manifest.version));
+    }
 
+    let (staging, work_dir) = prepare_locked_work_dir(&app)?;
     if !prefer_full.unwrap_or(false) {
         let (matched, _) = select_matching_delta(&manifest, &exe_path, &install_dir, is_dev).await;
         if let Some(delta) = matched {
-            let delta_res = run_delta_flow(
+            let res = run_delta_flow(
                 &manifest,
                 &delta,
                 &install_dir,
@@ -118,9 +115,10 @@ pub(crate) async fn download_and_apply_update(
                 &on_event,
             )
             .await;
-            match delta_res {
+            match res {
                 Ok(()) => {
                     let _ = safe_remove_tree(&work_dir, &staging);
+                    state.record_pending_restart(&manifest.version);
                     sync_uninstall_display_version(&manifest.version);
                     emit_update_progress(
                         &on_event,
@@ -130,13 +128,7 @@ pub(crate) async fn download_and_apply_update(
                         Some(delta.size_bytes),
                         "增量更新已就绪，请重启应用生效",
                     );
-                    return Ok(ApplyUpdateResult {
-                        applied_mode: "delta",
-                        target_version: manifest.version,
-                        needs_restart: true,
-                        launched_installer: false,
-                        message: "增量更新已完成校验并写入，请立即重启客户端以启用新版本。".into(),
-                    });
+                    return Ok(build_ready_to_restart_apply(manifest.version));
                 }
                 Err(err) if guard.is_cancelled() => {
                     let _ = safe_remove_tree(&work_dir, &staging);
@@ -164,7 +156,6 @@ pub(crate) async fn download_and_apply_update(
             }
         }
     }
-
     let full_result = run_full_installer_flow(
         &app,
         &manifest,
@@ -182,13 +173,18 @@ pub(crate) async fn download_and_apply_update(
 
 /// 取消当前进行中的更新下载任务。
 #[tauri::command]
-pub(crate) fn cancel_app_update(state: State<'_, UpdaterState>) -> Result<bool, String> {
+pub(crate) fn cancel_app_update(
+    window: WebviewWindow,
+    state: State<'_, UpdaterState>,
+) -> Result<bool, String> {
+    require_main_window(&window)?;
     state.cancel()
 }
 
 /// 增量更新落盘后拉起新版主程序（携带 `--wait-pid` 等待旧实例释放单实例锁）并优雅退出当前进程。
 #[tauri::command]
-pub(crate) fn relaunch_after_update(app: AppHandle) -> Result<(), String> {
+pub(crate) fn relaunch_after_update(window: WebviewWindow, app: AppHandle) -> Result<(), String> {
+    require_main_window(&window)?;
     let exe_path = std::env::current_exe().map_err(|e| format!("无法定位主程序路径：{e}"))?;
     spawn_relaunch_waiting_self(&exe_path)?;
     let app_handle = app.clone();

@@ -1,5 +1,7 @@
 // 安全解包桌崽 ZIP 模型包与流式 SHA-256 校验，防御 Zip Slip、符号链接与解压炸弹。
-use crate::{pet_model_protocol::ALLOWED_EXTENSIONS, protocol_utils::is_symlink_or_reparse};
+use crate::{
+    pet_model_protocol::ALLOWED_EXTENSIONS, protocol_utils::is_forbidden_ancestor_reparse,
+};
 use sha2::{Digest, Sha256};
 use std::{
     fs::{self, File},
@@ -177,12 +179,13 @@ pub(crate) fn directory_size_bytes(path: &Path) -> io::Result<u64> {
     }
     for entry in fs::read_dir(path)? {
         let entry = entry?;
-        let meta = fs::symlink_metadata(entry.path())?;
-        if is_symlink_or_reparse(&meta) {
+        let entry_path = entry.path();
+        let meta = fs::symlink_metadata(&entry_path)?;
+        if is_forbidden_ancestor_reparse(&entry_path, &meta) {
             continue;
         }
         if meta.is_dir() {
-            total = total.saturating_add(directory_size_bytes(&entry.path())?);
+            total = total.saturating_add(directory_size_bytes(&entry_path)?);
         } else if meta.is_file() {
             total = total.saturating_add(meta.len());
         }

@@ -1,6 +1,6 @@
 //! 本地多版本官网绘卷清单 `manifest.json` 读写、周三 `07:00` 周期槽位计算与缓存清理。
 
-use crate::protocol_utils::is_symlink_or_reparse;
+use crate::protocol_utils::is_forbidden_file_reparse;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Component, Path};
@@ -23,6 +23,8 @@ pub(crate) fn lock_manifest() -> std::sync::MutexGuard<'static, ()> {
 
 /// 子包内置离线保底绘卷唯一标识（不可删除）。
 pub(crate) const BUILTIN_BANNER_ID: &str = "builtin-courtyard-v1";
+/// 本地最多保留的非内置官网历史绘卷张数。
+pub(crate) const MAX_CACHED_OFFICIAL_BANNERS: usize = 12;
 const MANIFEST_FILE: &str = "manifest.json";
 
 /// 单张本地官网绘卷或内置保底绘卷记录。
@@ -86,18 +88,10 @@ pub(crate) fn load_banner_manifest(banners_dir: &Path) -> BannerManifest {
         .and_then(|txt| serde_json::from_str::<BannerManifest>(&txt).ok())
         .unwrap_or_default();
 
-    if !manifest
-        .items
-        .iter()
-        .any(|item| item.id == BUILTIN_BANNER_ID)
-    {
+    if !manifest.items.iter().any(|i| i.id == BUILTIN_BANNER_ID) {
         manifest.items.insert(0, builtin_banner_item());
     }
-    if !manifest
-        .items
-        .iter()
-        .any(|item| item.id == manifest.active_id)
-    {
+    if !manifest.items.iter().any(|i| i.id == manifest.active_id) {
         manifest.active_id = BUILTIN_BANNER_ID.into();
     }
     manifest
@@ -144,10 +138,7 @@ pub(crate) fn set_active_banner_in_dir(
     banners_dir: &Path,
     banner_id: &str,
 ) -> Result<BannerManifest, String> {
-    let _guard = MANIFEST_LOCK
-        .get_or_init(|| Mutex::new(()))
-        .lock()
-        .unwrap_or_else(|e| e.into_inner());
+    let _guard = lock_manifest();
     let mut manifest = load_banner_manifest(banners_dir);
     if !manifest.items.iter().any(|item| item.id == banner_id) {
         return Err("指定的绘卷版本不存在。".into());
@@ -155,6 +146,39 @@ pub(crate) fn set_active_banner_in_dir(
     manifest.active_id = banner_id.to_owned();
     save_banner_manifest_locked(banners_dir, &manifest)?;
     Ok(manifest)
+}
+
+fn remove_banner_file_if_plain(banners_dir: &Path, file_name: &str) {
+    if is_safe_banner_file_name(file_name) {
+        let file_path = banners_dir.join(file_name);
+        if fs::symlink_metadata(&file_path)
+            .is_ok_and(|meta| meta.is_file() && !is_forbidden_file_reparse(&file_path, &meta))
+        {
+            let _ = fs::remove_file(file_path);
+        }
+    }
+}
+
+/// 保留最近 `max_keep` 张官网绘卷以及内置/当前激活项，自动淘汰超限旧绘卷缓存文件。
+pub(crate) fn prune_excess_official_banners(
+    banners_dir: &Path,
+    manifest: &mut BannerManifest,
+    max_keep: usize,
+) {
+    let mut kept_official = 0usize;
+    let active_id = manifest.active_id.clone();
+    manifest.items.retain(|item| {
+        if item.builtin {
+            return true;
+        }
+        if item.id == active_id || kept_official < max_keep {
+            kept_official += 1;
+            true
+        } else {
+            remove_banner_file_if_plain(banners_dir, &item.file_name);
+            false
+        }
+    });
 }
 
 /// 删除指定的非激活、非内置历史缓存绘卷。
@@ -165,10 +189,7 @@ pub(crate) fn remove_cached_banner_in_dir(
     if banner_id == BUILTIN_BANNER_ID {
         return Err("内置保底绘卷不可删除。".into());
     }
-    let _guard = MANIFEST_LOCK
-        .get_or_init(|| Mutex::new(()))
-        .lock()
-        .unwrap_or_else(|e| e.into_inner());
+    let _guard = lock_manifest();
     let mut manifest = load_banner_manifest(banners_dir);
     if manifest.active_id == banner_id {
         return Err("当前激活中的绘卷不可直接删除，请先切换其他绘卷。".into());
@@ -177,14 +198,7 @@ pub(crate) fn remove_cached_banner_in_dir(
         return Err("未找到指定的缓存绘卷。".into());
     };
     let removed = manifest.items.remove(pos);
-    if is_safe_banner_file_name(&removed.file_name) {
-        let file_path = banners_dir.join(&removed.file_name);
-        if fs::symlink_metadata(&file_path)
-            .is_ok_and(|meta| meta.is_file() && !is_symlink_or_reparse(&meta))
-        {
-            let _ = fs::remove_file(file_path);
-        }
-    }
+    remove_banner_file_if_plain(banners_dir, &removed.file_name);
     save_banner_manifest_locked(banners_dir, &manifest)?;
     Ok(manifest)
 }

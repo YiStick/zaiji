@@ -3,7 +3,7 @@ use crate::{
     pet_character::validate_model_id,
     protocol_utils::{
         allowed_origin, build_response, canonicalize_safe_protocol_root, check_read_method,
-        is_symlink_or_reparse, read_bounded_protocol_file,
+        is_forbidden_ancestor_reparse, read_bounded_protocol_file,
     },
 };
 use std::{
@@ -88,7 +88,7 @@ pub(crate) fn resolve_model_file(base_dir: &Path, uri_path: &str) -> Result<Path
     let model_root = base_dir.join(model_id);
     let root_meta =
         fs::symlink_metadata(&model_root).map_err(|_| "模型目录不存在。".to_string())?;
-    if is_symlink_or_reparse(&root_meta) || !root_meta.is_dir() {
+    if is_forbidden_ancestor_reparse(&model_root, &root_meta) || !root_meta.is_dir() {
         return Err("拒绝通过符号链接或目录联接访问模型根目录。".into());
     }
     let canonical_root =
@@ -96,12 +96,12 @@ pub(crate) fn resolve_model_file(base_dir: &Path, uri_path: &str) -> Result<Path
     if !canonical_root.starts_with(&canonical_base) {
         return Err("模型目录路径越界。".into());
     }
-    // 逐段检查路径上不存在符号链接或 NTFS 目录联接，阻止链接逃逸。
+    // 逐段检查路径上不存在符号链接或 NTFS 目录联接（放行 OneDrive 云文件），阻止链接逃逸。
     let mut cursor = model_root;
     for part in relative.components() {
         cursor.push(part.as_os_str());
         let meta = fs::symlink_metadata(&cursor).map_err(|_| "模型文件不存在。".to_string())?;
-        if is_symlink_or_reparse(&meta) {
+        if is_forbidden_ancestor_reparse(&cursor, &meta) {
             return Err("拒绝通过符号链接或目录联接读取模型文件。".into());
         }
     }

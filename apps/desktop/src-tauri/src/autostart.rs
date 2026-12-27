@@ -64,7 +64,11 @@ pub(crate) fn get_autostart_enabled() -> Result<bool, String> {
 
 /// 切换 Windows 开机自动启动状态，写入后以真实注册表回读结果作为最终返回值。
 #[tauri::command]
-pub(crate) fn set_autostart_enabled(enabled: bool) -> Result<bool, String> {
+pub(crate) fn set_autostart_enabled(
+    window: tauri::WebviewWindow,
+    enabled: bool,
+) -> Result<bool, String> {
+    crate::window_acl::require_main_window(&window)?;
     let exe = current_executable()?;
     if enabled {
         let command = format_run_command(&exe)?;

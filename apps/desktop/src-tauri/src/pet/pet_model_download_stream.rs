@@ -31,16 +31,17 @@ pub(crate) struct PetDownloadProgress {
 
 static DOWNLOAD_CLIENT: OnceLock<Result<Client, String>> = OnceLock::new();
 
-/// 连接期 DNS 解析守卫：拦截 DNS 重绑定至内网/回环/云元数据 IP；兼容国内 TUN Fake-IP、公网 NAT64 及本机代理 `localhost`。
+/// 连接期 DNS 解析守卫：拦截 DNS 重绑定至内网/回环/云元数据 IP；兼容国内 TUN Fake-IP、公网 NAT64 及显式配置的正向代理主机。
 struct SafePublicDnsResolver;
 
 impl Resolve for SafePublicDnsResolver {
     fn resolve(&self, name: Name) -> Resolving {
         let host = name.as_str().to_owned();
         Box::pin(async move {
-            // `validate_download_url` 已在初始地址与每跳重定向强制拦截 `localhost`，
-            // 因此此处解析字面量 `localhost` 仅用于用户配置的本机 HTTP 代理（如 `http://localhost:7890`）。
-            let is_local_proxy_host = host.eq_ignore_ascii_case("localhost");
+            // `validate_download_url` 已在初始地址与每跳重定向强制拦截 `localhost` 及登记的正向代理主机，
+            // 因此此处放行它们仅发生在 reqwest 连接用户配置的本机或企业内网正向代理时。
+            let is_local_proxy_host = host.eq_ignore_ascii_case("localhost")
+                || crate::pet_proxy_hosts::is_configured_forward_proxy_host(&host);
             let addrs = tauri::async_runtime::spawn_blocking(move || {
                 (host.as_str(), 443)
                     .to_socket_addrs()

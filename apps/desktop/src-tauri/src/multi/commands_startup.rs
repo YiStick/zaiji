@@ -1,8 +1,9 @@
 //! 启动期单窗初始化与就绪窗口批量收尾排列 Tauri IPC 薄包装命令。
 
 use super::host::services_from;
+use crate::window_acl::{check_main_window_label, require_main_window};
 use std::time::Instant;
-use tauri::{AppHandle, Webview, ipc::JavaScriptChannelId};
+use tauri::{AppHandle, Webview, WebviewWindow, ipc::JavaScriptChannelId};
 use zaiji_multi_launch::startup::{
     multi_startup_layout::{self, StartupLayoutInput, StartupLayoutReport},
     multi_startup_task::{self, StartupInput, StartupOutcome, StartupProgress},
@@ -16,6 +17,7 @@ pub(crate) async fn initialize_instance(
     webview: Webview,
     app: AppHandle,
 ) -> Result<StartupOutcome, String> {
+    check_main_window_label(webview.label())?;
     multi_startup_task::validate(&input)?;
     let services = services_from(&app)?;
     let received = Instant::now();
@@ -34,9 +36,11 @@ pub(crate) async fn initialize_instance(
 /// 批量找窗、规划并精确排列本次选中的就绪窗口，返回最终实测几何与耗时诊断。
 #[tauri::command]
 pub(crate) async fn arrange_ready_instances(
+    window: WebviewWindow,
     input: StartupLayoutInput,
     app: AppHandle,
 ) -> Result<StartupLayoutReport, String> {
+    require_main_window(&window)?;
     input.validate()?;
     let services = services_from(&app)?;
     let received = Instant::now();

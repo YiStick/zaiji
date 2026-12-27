@@ -1,60 +1,36 @@
-// 继承进程管理员令牌的批量账号读取、三重核验清单投递、超时子进程回收与临时目录清理。
+// 继承进程管理员令牌的批量账号读取、三重核验清单投递、超时子进程回收与受保护任务目录清理。
+#[path = "batch_reader_io.rs"]
+pub(crate) mod io;
+
 use crate::{
     launcher_exec::{
         FileCleanupGuard, check_bridge_cooldown, is_strict_uuid, record_bridge_timeout,
         spawn_batch_launcher, spawn_stderr_drain, terminate_and_wait_launcher,
     },
-    live_reader::{acquire_read_pids, read_result_with_avatar_dir},
+    live_reader::acquire_read_pids,
     multi::read_sync_bridge::ReadBindings,
     reader_paths::ReaderPaths,
 };
+use io::{build_done_event, prepare_locked_batch_job_dir};
 use std::{
     collections::{HashMap, HashSet},
-    path::{Path, PathBuf},
-    time::{Duration, Instant, SystemTime},
+    path::PathBuf,
+    time::{Duration, Instant},
 };
 use tauri::{Emitter, Manager};
 use zaiji_multi_launch::{AccountProcess, storage::safe_remove::safe_remove_tree};
 
-/// 在后台执行批量读取；`window` 接收进度事件，`pids` 为目标进程，`request_id` 为标准 UUID。
+/// 在后台执行批量读取；`window` 须为主窗口并接收进度事件，`pids` 为目标进程，`request_id` 为标准 UUID。
 #[tauri::command]
 pub(crate) async fn read_batch_players(
     window: tauri::Window,
     pids: Vec<u32>,
     request_id: String,
 ) -> Result<Vec<serde_json::Value>, String> {
+    crate::window_acl::check_main_window_label(window.label())?;
     tauri::async_runtime::spawn_blocking(move || run_batch(window, pids, request_id))
         .await
         .map_err(|error| error.to_string())?
-}
-
-fn build_done_event(
-    window: &tauri::Window,
-    bindings: &ReadBindings,
-    paths: &ReaderPaths,
-    req_id: &str,
-    pid: u32,
-    done_path: &Path,
-    before: Option<SystemTime>,
-) -> serde_json::Value {
-    let status = std::fs::read_to_string(done_path)
-        .ok()
-        .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok());
-    let res_path = paths.root.join(format!("result-{pid}.json"));
-    let result = match status {
-        Some(v) if v["ok"].as_bool() == Some(true) => {
-            read_result_with_avatar_dir(pid, &res_path, before, Some(&paths.avatars_dir))
-        }
-        Some(v) => Err(v["error"].as_str().unwrap_or("桥接读取失败").to_string()),
-        None => Err("无法解析读取状态".into()),
-    };
-    match result {
-        Ok(data) => {
-            let _ = bindings.sync(window.app_handle(), pid, &data);
-            serde_json::json!({"requestId":req_id,"pid":pid,"state":"success","data":data})
-        }
-        Err(err) => serde_json::json!({"requestId":req_id,"pid":pid,"state":"failed","error":err}),
-    }
 }
 
 fn run_batch(
@@ -95,9 +71,7 @@ fn run_batch(
         .collect();
     let _cleanup_guard = FileCleanupGuard(cleanup);
     let bindings = ReadBindings::capture(window.app_handle(), &pids).unwrap_or_default();
-    let temp_root = std::env::temp_dir();
-    let dir = temp_root.join(format!("yys-batch-{}", request_id.to_ascii_lowercase()));
-    std::fs::create_dir(&dir).map_err(|e| format!("无法创建读取任务：{e}"))?;
+    let (batch_root, dir) = prepare_locked_batch_job_dir(&paths.root, &request_id)?;
     let mut before = HashMap::with_capacity(pids.len());
     for &pid in &pids {
         let _ = std::fs::remove_file(paths.root.join(format!("scopes-{pid}.json")));
@@ -111,7 +85,7 @@ fn run_batch(
         .map_err(|e| e.to_string())
         .and_then(|b| std::fs::write(&targets_file, b).map_err(|e| e.to_string()));
     if let Err(err) = write_targets {
-        let _ = safe_remove_tree(&dir, &temp_root);
+        let _ = safe_remove_tree(&dir, &batch_root);
         return Err(format!("无法写入批量读取目标清单：{err}"));
     }
     let mut child = match spawn_batch_launcher(
@@ -123,7 +97,7 @@ fn run_batch(
     ) {
         Ok(c) => c,
         Err(err) => {
-            let _ = safe_remove_tree(&dir, &temp_root);
+            let _ = safe_remove_tree(&dir, &batch_root);
             return Err(err);
         }
     };
@@ -191,7 +165,7 @@ fn run_batch(
         if let Some(h) = stderr_handle {
             let _ = h.join();
         }
-        let _ = safe_remove_tree(&dir, &temp_root);
+        let _ = safe_remove_tree(&dir, &batch_root);
     }
     outcome
 }

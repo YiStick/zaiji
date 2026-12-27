@@ -163,11 +163,13 @@ pub(crate) async fn get_client_settings(
 // 接收已验证的完整设置快照，实际落盘成功后同步更新 L2 影子快照（快照失败不阻断主保存）。
 #[tauri::command]
 pub(crate) async fn save_client_settings(
-    // settings 为固定白名单快照，不接受目标文件路径。
+    // settings 为固定白名单快照，不接受目标文件路径；仅允许主工作台窗口修改全局设置。
+    window: tauri::WebviewWindow,
     app: AppHandle,
     control: tauri::State<'_, SettingsControl>,
     settings: ClientSettings,
 ) -> Result<(), String> {
+    crate::window_acl::require_main_window(&window)?;
     let _guard = control.0.lock().map_err(|_| "本机设置暂不可用。")?;
     let target = path(&app)?;
     save(&target, &settings)?;

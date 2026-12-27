@@ -9,7 +9,7 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 use std::{fs, os::windows::process::CommandExt, path::PathBuf, process::Command};
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Manager, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 
 // 自定义导出目录配置文件名（位于 app_config_dir()/lineup-export-dir.json）。
@@ -75,8 +75,10 @@ pub(crate) fn get_lineup_export_dir(app: AppHandle) -> Result<LineupExportDir, S
 /// Tauri 命令：打开系统原生目录选择弹框选取自定义保存目录并持久化；取消返回 None。
 #[tauri::command]
 pub(crate) async fn pick_lineup_export_dir(
+    window: WebviewWindow,
     app: AppHandle,
 ) -> Result<Option<LineupExportDir>, String> {
+    crate::window_acl::require_main_window(&window)?;
     let (current_dir, default_dir, _) = resolve_current_export_dir(&app)?;
     let config_path = export_dir_config_path(&app)?;
     let initial = current_dir.is_dir().then_some(current_dir);
@@ -113,7 +115,11 @@ pub(crate) async fn pick_lineup_export_dir(
 
 /// Tauri 命令：清除自定义保存目录并恢复系统默认下载目录。
 #[tauri::command]
-pub(crate) fn reset_lineup_export_dir(app: AppHandle) -> Result<LineupExportDir, String> {
+pub(crate) fn reset_lineup_export_dir(
+    window: WebviewWindow,
+    app: AppHandle,
+) -> Result<LineupExportDir, String> {
+    crate::window_acl::require_main_window(&window)?;
     let default_dir = default_export_dir(&app)?;
     let config_path = export_dir_config_path(&app)?;
     write_custom_export_dir(&config_path, None)?;
@@ -126,10 +132,12 @@ pub(crate) fn reset_lineup_export_dir(app: AppHandle) -> Result<LineupExportDir,
 /// Tauri 命令：安全校验并原子保存一图流 PNG，遇重名递增编号，返回完整保存路径。
 #[tauri::command]
 pub(crate) async fn save_lineup_export_png(
+    window: WebviewWindow,
     app: AppHandle,
     file_name: String,
     data_base64: String,
 ) -> Result<String, String> {
+    crate::window_acl::require_main_window(&window)?;
     let (export_dir, _, _) = resolve_current_export_dir(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         let clean_name = sanitize_png_file_name(&file_name);
@@ -144,7 +152,12 @@ pub(crate) async fn save_lineup_export_png(
 
 /// Tauri 命令：在 Windows 资源管理器中高亮定位刚刚导出的 PNG 文件。
 #[tauri::command]
-pub(crate) fn reveal_exported_file(app: AppHandle, path: String) -> Result<(), String> {
+pub(crate) fn reveal_exported_file(
+    window: WebviewWindow,
+    app: AppHandle,
+    path: String,
+) -> Result<(), String> {
+    crate::window_acl::require_main_window(&window)?;
     let (current_dir, default_dir, _) = resolve_current_export_dir(&app)?;
     let allowed = vec![current_dir, default_dir];
     let verified = validate_reveal_png_path(&PathBuf::from(path.trim()), &allowed)?;

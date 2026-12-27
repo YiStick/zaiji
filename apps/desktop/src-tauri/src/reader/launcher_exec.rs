@@ -2,11 +2,11 @@
 #[path = "reader_cleanup.rs"]
 mod cleanup;
 
-#[cfg(test)]
-pub(crate) use cleanup::sweep_stale_reader_results_with;
 pub(crate) use cleanup::{
     FileCleanupGuard, is_strict_uuid, prepare_and_sweep_reader_dirs, spawn_batch_launcher,
 };
+#[cfg(test)]
+pub(crate) use cleanup::{sweep_stale_batch_temp_dirs, sweep_stale_reader_results_with};
 
 use std::{
     collections::HashMap,

@@ -9,6 +9,7 @@ pub(crate) mod full_installer;
 pub(crate) mod install_swap;
 pub(crate) mod manifest;
 pub(crate) mod manifest_validate;
+pub(crate) mod pending_restart;
 pub(crate) mod runner;
 pub(crate) mod verify;
 pub(crate) mod wait_pid;

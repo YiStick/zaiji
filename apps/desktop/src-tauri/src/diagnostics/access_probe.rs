@@ -12,6 +12,7 @@ use windows_sys::Win32::System::Threading::{
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // lines 收集本次只读权限结果，不能把权限成功当成资产读取成功。
     let mut lines = vec!["阴阳师进程只读权限检查".to_string()];
+    // SAFETY: 仅枚举系统进程快照并对阴阳师双客户端尝试打开只读句柄，句柄均在作用域内立即关闭。
     unsafe {
         // snapshot、entry、ok 分别为进程快照、当前记录及枚举状态。
         let snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
@@ -28,7 +29,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .iter()
                 .position(|c| *c == 0)
                 .unwrap_or(entry.szExeFile.len());
-            if String::from_utf16_lossy(&entry.szExeFile[..end]).eq_ignore_ascii_case("onmyoji.exe")
+            let exe_name = String::from_utf16_lossy(&entry.szExeFile[..end]);
+            if exe_name.eq_ignore_ascii_case("onmyoji.exe")
+                || exe_name.eq_ignore_ascii_case("onmyoji_future.exe")
             {
                 // handle 仅申请查询和读取权限，完成检查后立即关闭。
                 let handle = OpenProcess(

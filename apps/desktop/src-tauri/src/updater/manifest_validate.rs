@@ -8,6 +8,11 @@ use std::{
     path::{Component, PathBuf},
 };
 
+/// 单份增量补丁包最大允许下载字节数（250 MiB）。
+pub(crate) const MAX_DELTA_DOWNLOAD_BYTES: u64 = 250 * 1024 * 1024;
+/// 单份完整覆盖安装包最大允许下载字节数（350 MiB）。
+pub(crate) const MAX_FULL_INSTALLER_BYTES: u64 = 350 * 1024 * 1024;
+
 /// 校验 GitHub Release 资产文件名或标签，仅允许安全 ASCII 字符且禁止 `.`/`..`。
 pub(crate) fn validate_safe_token(raw: &str, label: &str) -> Result<String, String> {
     let trimmed = raw.trim();
@@ -70,10 +75,16 @@ pub(crate) fn parse_and_validate_manifest(payload: &str) -> Result<UpdateManifes
     manifest.release_tag = validate_safe_token(&manifest.release_tag, "Release 标签")?;
     manifest.full_installer.asset_file =
         validate_safe_token(&manifest.full_installer.asset_file, "完整安装包文件名")?;
+    if !(1..=MAX_FULL_INSTALLER_BYTES).contains(&manifest.full_installer.size_bytes) {
+        return Err("完整安装包声明体积无效或超出安全上限。".into());
+    }
     manifest.full_installer.sha256 = normalize_sha256(&manifest.full_installer.sha256)
         .map_err(|_| "完整安装包 SHA-256 哈希无效。".to_owned())?;
     for delta in &mut manifest.deltas {
         delta.asset_file = validate_safe_token(&delta.asset_file, "增量包文件名")?;
+        if !(1..=MAX_DELTA_DOWNLOAD_BYTES).contains(&delta.size_bytes) {
+            return Err("增量补丁包声明体积无效或超出安全上限。".into());
+        }
         delta.base_exe_sha256 = normalize_sha256(&delta.base_exe_sha256)
             .map_err(|_| "增量包基准主程序 SHA-256 无效。".to_owned())?;
         delta.sha256 =
