@@ -6,6 +6,7 @@ import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { auditRepositoryFiles } from './repository-files.ts';
 import { auditConfigInvariants } from './verify-config-invariants.ts';
+import { auditNonTsLineLimits } from './verify-line-limits.ts';
 import { auditPs1Safety } from './verify-ps1-safety.ts';
 import { auditRustSafety } from './verify-rust-safety.ts';
 import { auditSafeDeletion } from './verify-safe-deletion.ts';
@@ -54,6 +55,11 @@ const rustSafety = auditRustSafety(root, files);
 ok(
   rustSafety.violations.length === 0,
   rustSafety.violations.map((item) => `${item.file} -> ${item.reason}`).join('\n'),
+);
+const lineLimits = auditNonTsLineLimits(root, files);
+ok(
+  lineLimits.length === 0,
+  lineLimits.map((item) => `${item.file} -> 维护代码行数超限（${item.lines} > 200）`).join('\n'),
 );
 /** stages 必须只有本仓库文件，不允许无意提交嵌套仓库指针。 */
 const stages = execFileSync('git', ['ls-files', '--stage', '-z'], {

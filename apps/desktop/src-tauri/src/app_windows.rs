@@ -63,7 +63,7 @@ fn validate_pet_preset_feedback(
 /// 单实例插件须先于其他插件注册。重复启动只唤醒原来的主窗口。
 pub(crate) fn single_instance_plugin() -> TauriPlugin<Wry> {
     // app 是已有实例的句柄；启动参数与工作目录不参与窗口恢复。
-    tauri_plugin_single_instance::init(|app, _args, _cwd| {
+    crate::single_instance_win32::init(|app, _args, _cwd| {
         if let Err(error) = restore_main_window(app) {
             crate::diagnostics::backend_log::warn(
                 "ui",

@@ -22,6 +22,7 @@ mod lineup_export_codec;
 mod lineup_export_fs;
 mod profile_collection_roster;
 mod protocol_utils;
+mod single_instance_win32;
 mod snapshot_export;
 mod system_tray;
 mod updater;
