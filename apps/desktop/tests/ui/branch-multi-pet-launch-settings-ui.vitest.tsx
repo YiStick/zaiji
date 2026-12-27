@@ -154,7 +154,10 @@ describe('AccountBindingSetup 分支覆盖', () => {
       />,
     );
     expect(screen.getByText('绑定完成：一号')).toBeTruthy();
-    expect(screen.getByText('账号已保存，正在自动关闭专用绑定游戏窗口…')).toBeTruthy();
+    expect(screen.getByText('账号已保存，当前游戏窗口已无损保留并可直接继续游玩。')).toBeTruthy();
+    expect(
+      (screen.getByRole('button', { name: '打开扫码绑定窗口' }) as HTMLButtonElement).disabled,
+    ).toBe(false);
     expect(screen.getByRole('alert').textContent).toBe('绑定启动失败');
 
     view.rerender(

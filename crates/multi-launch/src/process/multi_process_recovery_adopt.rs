@@ -1,24 +1,66 @@
 //! 冷启动影子快照还原与按需 PEB Level 1/2 确定性进程自动接管辅助。
 
 use super::RecoverySummary;
-use crate::{
-    multi_account_process::AccountProcess,
-    multi_account_store as accounts,
-    multi_launch::normalize_id,
-    multi_managed_process::ManagedProcess,
-    multi_process_claim::{ClaimConfidence, scan_claimable},
-    multi_process_marker::LaunchMode,
-    multi_process_store as store,
-    runtime::MultiServices,
-    storage::{
-        config_snapshot::{self, SLOT_ACCOUNTS, SLOT_PROCESSES, SLOT_SETTINGS},
-        json_store::write_atomic_synced,
-    },
-};
+use crate::multi_account_process::AccountProcess;
+use crate::multi_managed_process::ManagedProcess;
+use crate::multi_process_claim::{ClaimConfidence, scan_claimable};
+use crate::multi_process_marker::LaunchMode;
+use crate::storage::config_snapshot::{self, SLOT_ACCOUNTS, SLOT_PROCESSES, SLOT_SETTINGS};
+use crate::storage::json_store::write_atomic_synced;
+use crate::{multi_account_store as accounts, multi_launch::normalize_id};
+use crate::{multi_process_store as store, runtime::MultiServices};
 use std::collections::HashMap;
 
-/// 将已核实存活的进程表写入内存 `LaunchState`，释放锁后再经三重核验恢复原生窗口边框。
-pub(super) fn attach_verified_processes(
+/// 在账号锁内核验候选进程是否可按常规/账号窗口接管（阻断在途监听、未核实绑定会话与未登记的绑定孤儿进程）。
+#[rustfmt::skip]
+pub(super) fn can_claim_as_managed_window(
+    account_file: &accounts::AccountFile, account_id: Option<&str>,
+    mode: LaunchMode, services: &MultiServices, window_id: &str,
+) -> bool {
+    let Some(acct_id) = account_id else { return mode != LaunchMode::Binding; };
+    if services.binding_watch.is_watching(acct_id, window_id)
+        || services.binding_watch.is_watching_account(acct_id)
+    {
+        return false;
+    }
+    let rec = account_file.accounts.iter().find(|r| r.id.eq_ignore_ascii_case(acct_id));
+    if rec.is_some_and(|r| {
+        !r.binding_verified && r.binding_window_id.as_deref().is_some_and(|b| b.eq_ignore_ascii_case(window_id))
+    }) {
+        return false;
+    }
+    if mode != LaunchMode::Binding { return true; }
+    rec.is_some_and(|r| {
+        let other = r.binding_window_id.as_deref().is_none_or(|b| !b.eq_ignore_ascii_case(window_id));
+        r.binding_verified || r.binding_window_id.is_none() || (r.role.is_some() && other)
+    })
+}
+
+/// 清理其他账号档案中指向同一 `window_id` 或 `pid` 的陈旧 `active` 占用，返回是否发生变更。
+pub(crate) fn purge_cross_account_stale_active(
+    account_file: &mut accounts::AccountFile,
+    keep_account_id: Option<&str>,
+    window_id: &str,
+    pid: u32,
+) -> bool {
+    let mut changed = false;
+    for rec in &mut account_file.accounts {
+        let keep = keep_account_id.is_some_and(|k| rec.id.eq_ignore_ascii_case(k));
+        if !keep
+            && rec
+                .active
+                .as_ref()
+                .is_some_and(|a| a.pid == pid || a.window_id.eq_ignore_ascii_case(window_id))
+        {
+            rec.active = None;
+            changed = true;
+        }
+    }
+    changed
+}
+
+/// 将已核实存活的进程表写入内存 `LaunchState`（同进程保留活跃 `Child` 句柄），释放锁后再恢复原生窗口边框。
+pub(crate) fn attach_verified_processes(
     services: &MultiServices,
     verified: HashMap<String, AccountProcess>,
 ) -> Result<(), String> {
@@ -27,14 +69,19 @@ pub(super) fn attach_verified_processes(
         let mut processes = services.launch.0.lock().map_err(|_| "启动状态不可用。")?;
         for (id, identity) in verified {
             identities.push(identity.clone());
-            processes.insert(
-                id,
-                ManagedProcess {
-                    child: None,
-                    identity,
-                    recovered: true,
-                },
-            );
+            let child = processes.remove(&id).and_then(|mut prev| {
+                if (prev.identity.pid, prev.identity.created) == (identity.pid, identity.created) {
+                    prev.child.take()
+                } else {
+                    if let Some(mut stale) = prev.child.take() {
+                        let _ = stale.try_wait();
+                    }
+                    None
+                }
+            });
+            let recovered = child.is_none();
+            #[rustfmt::skip]
+            processes.insert(id, ManagedProcess { child, identity, recovered });
         }
     }
     for identity in &identities {
@@ -59,19 +106,11 @@ pub(super) fn try_restore_from_snapshot(
     let Some(bundle) = config_snapshot::load_latest_valid_snapshot(backup_dir)? else {
         return Ok(());
     };
+    let p = &services.paths;
     let targets = [
-        (
-            SLOT_PROCESSES,
-            services.paths.windows_dir().join("processes.json"),
-        ),
-        (
-            SLOT_ACCOUNTS,
-            services.paths.accounts_dir().join("accounts.json"),
-        ),
-        (
-            SLOT_SETTINGS,
-            services.paths.settings_dir().join("multi-launch.json"),
-        ),
+        (SLOT_PROCESSES, p.windows_dir().join("processes.json")),
+        (SLOT_ACCOUNTS, p.accounts_dir().join("accounts.json")),
+        (SLOT_SETTINGS, p.settings_dir().join("multi-launch.json")),
     ];
     for (slot, path) in targets {
         let Some(bytes) = (!path.exists()).then(|| bundle.files.get(slot)).flatten() else {
@@ -92,7 +131,7 @@ pub(super) fn try_restore_from_snapshot(
     Ok(())
 }
 
-/// 执行按需 PEB 确定性认领：仅自动接管 Level 1 非绑定进程，Level 2 记录待用户确认。
+/// 执行按需 PEB 确定性认领：自动接管 Level 1 常规/账号/已转正绑定进程，拦截未完成绑定会话。
 pub(super) fn adopt_deterministic_processes(
     services: &MultiServices,
     verified: &mut HashMap<String, AccountProcess>,
@@ -103,7 +142,13 @@ pub(super) fn adopt_deterministic_processes(
     summary.access_denied_pids = scan.access_denied_pids;
     summary.conflicts = scan.conflicts;
     for mut item in scan.claimed {
-        if item.mode == LaunchMode::Binding {
+        if !can_claim_as_managed_window(
+            account_file,
+            item.account_id.as_deref(),
+            item.mode,
+            services,
+            &item.process.window_id,
+        ) {
             continue;
         }
         match item.confidence {
@@ -118,6 +163,12 @@ pub(super) fn adopt_deterministic_processes(
                     continue;
                 }
                 item.process.window_id = norm_wid.clone();
+                purge_cross_account_stale_active(
+                    account_file,
+                    item.account_id.as_deref(),
+                    &norm_wid,
+                    item.process.pid,
+                );
                 if let Some(account_id) = &item.account_id
                     && let Some(rec) = account_file
                         .accounts

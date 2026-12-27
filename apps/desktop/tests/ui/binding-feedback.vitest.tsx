@@ -55,13 +55,29 @@ it('确认一次后刷新不再重复提醒，成功后仍显示独立的成功�
   expect(screen.getByText(/游戏窗口已无损保留并继续运行/)).toBeTruthy();
 });
 
-it('核对完成但尚未关闭进程时不声称全部成功', () => {
-  render(
+it('仅扫码登录但尚未完成身份核实时不提前报成功，核实完成且保留窗口运行时立即弹出成功通知', () => {
+  const view = render(
     <BindingFeedback
-      accounts={[{ ...pending, binding_logged_in: true, binding_verified: true }]}
+      accounts={[{ ...pending, binding_logged_in: true, binding_verified: false }]}
     />,
   );
   expect(screen.queryByRole('dialog')).toBeNull();
+  view.rerender(
+    <BindingFeedback
+      accounts={[
+        {
+          ...pending,
+          role: { name: '角色', server_id: 10022, short_id: 1 },
+          binding_logged_in: true,
+          binding_verified: true,
+          binding_closed: false,
+          running: true,
+        },
+      ]}
+    />,
+  );
+  expect(screen.getByRole('dialog', { name: '账号绑定成功' })).toBeTruthy();
+  expect(screen.getByText(/游戏窗口已无损保留并继续运行/)).toBeTruthy();
 });
 
 it('已读缓存丢失时，启动恢复的历史绑定不重新弹出；本次新完成的绑定仍提示', () => {

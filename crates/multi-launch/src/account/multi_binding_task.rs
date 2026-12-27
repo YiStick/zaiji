@@ -4,16 +4,12 @@ use crate::{
     multi_account_store::{self as store, AccountFile},
     runtime::MultiServices,
 };
-use std::{
-    collections::HashMap,
-    sync::{Arc, Condvar, Mutex},
-    thread::JoinHandle,
-    time::{Duration, Instant},
-};
-use windows_sys::Win32::{
-    Foundation::{CloseHandle, HANDLE},
-    System::Threading::{OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION},
-};
+use std::collections::HashMap;
+use std::sync::{Arc, Condvar, Mutex};
+use std::thread::JoinHandle;
+use std::time::{Duration, Instant};
+use windows_sys::Win32::Foundation::{CloseHandle, HANDLE};
+use windows_sys::Win32::System::Threading::{OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION};
 
 /// 两次连续读取同一稳定身份后才落盘完成绑定，避免读取初始化中的暂态对象。
 #[derive(Default)]
@@ -72,13 +68,13 @@ impl CancelSignal {
             return true;
         };
         while !*guard {
-            let Some(remaining) = deadline.checked_duration_since(Instant::now()) else {
+            let Some(rem) = deadline
+                .checked_duration_since(Instant::now())
+                .filter(|d| !d.is_zero())
+            else {
                 return false;
             };
-            if remaining.is_zero() {
-                return false;
-            }
-            let Ok((next, _)) = self.changed.wait_timeout(guard, remaining) else {
+            let Ok((next, _)) = self.changed.wait_timeout(guard, rem) else {
                 return true;
             };
             guard = next;
@@ -159,6 +155,28 @@ impl BindingWatchState {
         if let Some(sig) = reg.tasks.remove(key) {
             sig.cancel();
         }
+    }
+
+    /// 判断指定 `(account_id, window_id)` 是否存在正在运行中的后台扫码绑定监听任务。
+    pub(crate) fn is_watching(&self, account_id: &str, window_id: &str) -> bool {
+        let norm = crate::multi_launch::normalize_id;
+        let (Ok(acct), Ok(wid)) = (norm(account_id), norm(window_id)) else {
+            return false;
+        };
+        let reg = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        !reg.shutting_down && reg.tasks.contains_key(&format!("{acct}:{wid}"))
+    }
+
+    /// 判断指定 `account_id` 是否有任何在途后台扫码绑定监听任务。
+    pub(crate) fn is_watching_account(&self, account_id: &str) -> bool {
+        let Ok(acct) = crate::multi_launch::normalize_id(account_id) else {
+            return false;
+        };
+        let (prefix, reg) = (
+            format!("{acct}:"),
+            self.0.lock().unwrap_or_else(|e| e.into_inner()),
+        );
+        !reg.shutting_down && reg.tasks.keys().any(|k| k.starts_with(&prefix))
     }
 
     /// 广播取消全部后台绑定监听与 60s 提醒等待线程，并回收已唤醒的线程句柄。

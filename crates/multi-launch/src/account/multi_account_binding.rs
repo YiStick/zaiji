@@ -31,6 +31,10 @@ pub struct BindingStarted {
 #[path = "multi_account_binding_tests.rs"]
 mod tests;
 
+#[cfg(test)]
+#[path = "multi_binding_rollback_tests.rs"]
+mod rollback_tests;
+
 // 保存待绑定档案；已有角色与缓存保持不变，防止失败重试覆盖身份。
 pub(crate) fn prepare(file: &mut store::AccountFile, input: &BindingInput) -> Result<(), String> {
     let account_id = normalize_id(&input.account_id)?;
@@ -95,7 +99,7 @@ pub(crate) fn prepare(file: &mut store::AccountFile, input: &BindingInput) -> Re
     Ok(())
 }
 
-// 用户点击后单独打开绑定游戏；不创建、启动或排列常规窗口配置。
+// 用户点击后在单一互斥启动租约内原子完成绑定档案准备、游戏拉起与进程落盘（启动失败零僵尸残留）。
 pub fn begin_multi_account_binding(
     mut input: BindingInput,
     services: &MultiServices,
@@ -103,28 +107,7 @@ pub fn begin_multi_account_binding(
     input.account_id = normalize_id(&input.account_id)?;
     input.window_id = normalize_id(&input.window_id)?;
     check_root(Path::new(&input.root))?;
-    {
-        let _guard = services
-            .account
-            .0
-            .lock()
-            .map_err(|_| "账号档案暂不可用。")?;
-        let root = store::root(&services.paths);
-        let _file_lock = store::lock(&root)?;
-        let mut file = store::load(&root)?;
-        prepare(&mut file, &input)?;
-        store::save(&root, &file)?;
-    }
-    let pid = multi_launch::launch_instance(
-        input.root,
-        input.window_id.clone(),
-        Some(input.high_dpi),
-        Some(input.account_id.clone()),
-        None,
-        None,
-        None,
-        services,
-    )?;
+    let pid = multi_launch::launch_binding_instance(&input, services)?;
     crate::multi_binding_watch::start(
         services.clone(),
         input.account_id.clone(),

@@ -25,9 +25,20 @@ pub enum LaunchResult {
 }
 
 /// 参数与启动入口逐项对应；notify 开启首窗检查并报告状态，扫码绑定传 None。
-/// 进程先持久登记再等待检查；登记失败只回收本次未登记进程。
+#[rustfmt::skip]
 #[allow(clippy::too_many_arguments)]
 pub fn launch_recorded(
+    root: String, id: String, high_dpi: Option<bool>, account_id: Option<String>,
+    batch_token: Option<String>, initial_size: Option<crate::multi_launch_size::LaunchSize>,
+    priority: Option<crate::multi_launch_options::LaunchPriority>, services: &MultiServices,
+    notify: Option<&mut dyn FnMut(UpdateStage)>,
+) -> Result<(LaunchResult, crate::multi_launch_phases::LaunchPhases), String> {
+    launch_recorded_with_binding(root, id, high_dpi, account_id, batch_token, initial_size, priority, services, notify, None)
+}
+
+/// 进程先持久登记再等待检查；`binding_prep` 非空时在同一互斥租约内原子执行绑定档案准备与回滚。
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn launch_recorded_with_binding(
     root: String,
     id: String,
     high_dpi: Option<bool>,
@@ -37,6 +48,7 @@ pub fn launch_recorded(
     priority: Option<crate::multi_launch_options::LaunchPriority>,
     services: &MultiServices,
     notify: Option<&mut dyn FnMut(UpdateStage)>,
+    binding_prep: Option<&crate::multi_account_binding::BindingInput>,
 ) -> Result<(LaunchResult, crate::multi_launch_phases::LaunchPhases), String> {
     let state = &services.launch;
     let requested_week = UpdateWeek::at(SystemTime::now());
@@ -94,20 +106,22 @@ pub fn launch_recorded(
     let check_update = notify.is_some() && (check_week.is_some() || pending_engine_patch);
     phases.prepare_ms = checkpoint.elapsed().as_secs_f64() * 1000.0;
     let checkpoint = std::time::Instant::now();
-    let (child, watch) = if let Some(ref acct_id) = account_id {
-        let (child, account_phases, watch) = crate::multi_account_launch::launch_recorded(
-            &game_root,
-            &id,
-            acct_id,
-            high_dpi.unwrap_or(true),
-            services,
-            &settings,
-            initial_size,
-            priority.unwrap_or_default(),
-            check_update,
-        )?;
+    let (child, watch, acct_rollback) = if let Some(ref acct_id) = account_id {
+        let (child, account_phases, watch, prev_acct) =
+            crate::multi_account_launch::launch_recorded(
+                &game_root,
+                &id,
+                acct_id,
+                high_dpi.unwrap_or(true),
+                services,
+                &settings,
+                initial_size,
+                priority.unwrap_or_default(),
+                check_update,
+                binding_prep,
+            )?;
         phases.account = Some(account_phases);
-        (child, watch)
+        (child, watch, Some(prev_acct))
     } else {
         let instance = prepare_instance(&game_root, &id, &settings)?;
         crate::multi_launch_size::apply(&instance, initial_size)?;
@@ -131,11 +145,11 @@ pub fn launch_recorded(
             priority.unwrap_or_default(),
         )
         .map_err(|error| format!("启动失败：{error}"))?;
-        (child, watch)
+        (child, watch, None)
     };
     phases.instance_spawn_ms = checkpoint.elapsed().as_secs_f64() * 1000.0;
     let pid = child.id();
-    let (identity, other_managed_pids) = update_sync::register_spawned_process(
+    let (identity, other_managed_pids) = match update_sync::register_spawned_process(
         child,
         &id,
         check_update,
@@ -144,7 +158,15 @@ pub fn launch_recorded(
         &registry_root,
         services,
         &mut phases,
-    )?;
+    ) {
+        Ok(registered) => registered,
+        Err(error) => {
+            if let Some(rollback) = acct_rollback {
+                crate::multi_account_launch::rollback_accounts_snapshot(services, rollback);
+            }
+            return Err(error);
+        }
+    };
     phases.total_ms = began.elapsed().as_secs_f64() * 1000.0;
     drop(registry_lock);
     drop(starting);

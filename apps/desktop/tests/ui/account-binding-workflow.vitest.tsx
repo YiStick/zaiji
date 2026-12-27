@@ -98,9 +98,9 @@ it('原生自动关闭完成后显示成功弹框，不要求用户点击完成�
     label: '历史角色-相伴长情',
     role,
     binding_verified: true,
-    binding_closed: true,
+    binding_closed: false,
     binding_logged_in: true,
-    running: false,
+    running: true,
   };
   /** 触发一次真实列表刷新来模拟原生监听完成事件。 */
   /** 后台轮询刷新真实关闭状态，用户无需点击确认读取。 */
