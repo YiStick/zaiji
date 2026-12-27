@@ -77,8 +77,8 @@ fn collect_running_sets(
     };
     for (account_id, active) in account_candidates {
         if multi_account_process::is_running(&active)? {
-            running_accounts.insert(account_id);
-            account_windows.insert(active.window_id);
+            running_accounts.insert(account_id.to_ascii_lowercase());
+            account_windows.insert(active.window_id.to_ascii_lowercase());
         }
     }
     // identities 从 LaunchState 短锁复制，避免跨进程查询期间持有全局进程表锁。
@@ -89,7 +89,7 @@ fn collect_running_sets(
         .lock()
         .map_err(|_| "启动状态不可用。")?
         .iter()
-        .map(|(id, process)| (id.clone(), process.identity.clone()))
+        .map(|(id, process)| (id.to_ascii_lowercase(), process.identity.clone()))
         .collect();
     // running_ordinary 排除由绑定账号占用的窗口 ID，防止同一运行窗被重复计数。
     let mut running_ordinary = HashSet::new();

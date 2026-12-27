@@ -114,7 +114,9 @@ pub fn launch_recorded(
         let watch = check_update
             .then(|| UpdateWatch::capture(&game_root, &instance))
             .transpose()?;
-        let mut command = Command::new(instance.join("bin/onmyoji.exe"));
+        let binary = super::resolve_game_binary(&instance)
+            .ok_or("实例目录缺少游戏主程序（bin/onmyoji.exe 或 bin/onmyoji_future.exe）。")?;
+        let mut command = Command::new(binary);
         command.current_dir(&instance);
         apply_dpi(&mut command, high_dpi.unwrap_or(true));
         crate::multi_process_marker::inject(

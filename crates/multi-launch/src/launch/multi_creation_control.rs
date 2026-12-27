@@ -15,24 +15,26 @@ pub struct Lease<'a> {
     pub flag: Arc<AtomicBool>,
 }
 impl CreationState {
-    /// token已由启动协议校验；同token重复命令必须拒绝，不能重复创建窗口。
+    /// token已由启动协议校验；大小写归一化后防同token重复命令创建窗口。
     pub fn begin(&self, token: &str) -> Result<Lease<'_>, String> {
+        let norm = token.trim().to_ascii_lowercase();
         let mut tasks = self.0.lock().map_err(|_| "创建任务状态不可用。")?;
-        if tasks.contains_key(token) || tasks.len() >= 50 {
+        if tasks.contains_key(&norm) || tasks.len() >= 50 {
             return Err("创建任务已存在或数量超限。".into());
         }
         let flag = Arc::new(AtomicBool::new(false));
-        tasks.insert(token.into(), flag.clone());
+        tasks.insert(norm.clone(), flag.clone());
         Ok(Lease {
             state: self,
-            token: token.into(),
+            token: norm,
             flag,
         })
     }
-    /// 只停止尚未创建的窗口，返回是否找到本轮任务，不结束已创建的游戏。
+    /// 只停止尚未创建的窗口，按小写归一化 token 查找本轮任务，不结束已创建的游戏。
     pub fn cancel(&self, token: &str) -> Result<bool, String> {
+        let norm = token.trim().to_ascii_lowercase();
         let tasks = self.0.lock().map_err(|_| "创建任务状态不可用。")?;
-        if let Some(flag) = tasks.get(token) {
+        if let Some(flag) = tasks.get(&norm) {
             flag.store(true, Ordering::Release);
             return Ok(true);
         }

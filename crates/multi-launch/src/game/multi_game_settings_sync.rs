@@ -105,7 +105,10 @@ fn sync_directory_group(
     for entry in entries {
         let entry = entry.map_err(|error| error.to_string())?;
         let name = entry.file_name().to_string_lossy().into_owned();
-        if validate_id(&name).is_err() {
+        let Ok(norm_name) = crate::multi_launch::normalize_id(&name) else {
+            continue;
+        };
+        if validate_id(&norm_name).is_err() {
             continue;
         }
         // game_dir 为独立游戏工作目录，仅当已存在 clientconfig 时纳入计数或同步。
@@ -116,7 +119,7 @@ fn sync_directory_group(
         if !game_dir.join("Documents").join("clientconfig").exists() {
             continue;
         }
-        if running_ids.contains(&name) {
+        if running_ids.contains(&norm_name) || running_ids.contains(&name) {
             *skipped_running_count += 1;
             continue;
         }

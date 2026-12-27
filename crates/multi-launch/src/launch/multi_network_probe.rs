@@ -26,15 +26,19 @@ pub struct NetworkProbeItem {
     pub error: Option<&'static str>,
 }
 
-/// ip 为解析得到的地址；代理软件的假 IP 通常取自 198.18.0.0/15 基准测试网段。
+/// ip 为解析得到的地址；识别常见代理软件的 IPv4 (198.18.0.0/15) 与 IPv6 (fc00::/18, fdfe:dcba:9876::/64) Fake-IP 网段。
 fn is_fake_ip(ip: IpAddr) -> bool {
     match ip {
         IpAddr::V4(v4) => v4.octets()[0] == 198 && matches!(v4.octets()[1], 18 | 19),
-        IpAddr::V6(_) => false,
+        IpAddr::V6(v6) => {
+            let seg = v6.segments();
+            (seg[0] & 0xffc0) == 0xfc00
+                || (seg[0] == 0xfdfe && seg[1] == 0xdcba && seg[2] == 0x9876 && seg[3] == 0)
+        }
     }
 }
 
-/// host 与 port 为目标；timeout 为连接上限。解析和连接分别计时，失败不会 panic。
+/// host 与 port 为目标；timeout 为连接上限。优先使用 IPv4，纯 IPv6 环境平滑回退 IPv6 地址而不误报 dns_failed。
 fn probe_host(host: &'static str, port: u16, timeout: Duration) -> NetworkProbeItem {
     let mut item = NetworkProbeItem {
         host,
@@ -44,10 +48,18 @@ fn probe_host(host: &'static str, port: u16, timeout: Duration) -> NetworkProbeI
         error: None,
     };
     let dns_began = Instant::now();
-    let resolved = (host, port).to_socket_addrs();
-    let Some(address) = resolved
-        .ok()
-        .and_then(|mut addresses| addresses.find(|address| address.is_ipv4()))
+    let addresses: Vec<_> = match (host, port).to_socket_addrs() {
+        Ok(iter) => iter.collect(),
+        Err(_) => {
+            item.error = Some("dns_failed");
+            return item;
+        }
+    };
+    let Some(address) = addresses
+        .iter()
+        .copied()
+        .find(std::net::SocketAddr::is_ipv4)
+        .or_else(|| addresses.first().copied())
     else {
         item.error = Some("dns_failed");
         return item;
@@ -93,6 +105,10 @@ mod tests {
         assert!(is_fake_ip("198.19.255.1".parse().unwrap()));
         assert!(!is_fake_ip("198.20.0.1".parse().unwrap()));
         assert!(!is_fake_ip("123.58.180.7".parse().unwrap()));
+        assert!(is_fake_ip("fc00::1234".parse().unwrap()));
+        assert!(is_fake_ip("fc3f:ffff::1".parse().unwrap()));
+        assert!(is_fake_ip("fdfe:dcba:9876::1".parse().unwrap()));
+        assert!(!is_fake_ip("fc40::1".parse().unwrap()));
         assert!(!is_fake_ip("::1".parse().unwrap()));
     }
 
@@ -104,6 +120,13 @@ mod tests {
         assert_eq!(item.error, None);
         assert!(item.dns_ms.is_some() && item.connect_ms.is_some());
         assert!(!item.fake_ip);
+
+        if let Ok(v6_listener) = TcpListener::bind("[::1]:0") {
+            let v6_port = v6_listener.local_addr().unwrap().port();
+            let v6_item = probe_host("::1", v6_port, Duration::from_secs(2));
+            assert_eq!(v6_item.error, None);
+            assert!(v6_item.dns_ms.is_some() && v6_item.connect_ms.is_some());
+        }
     }
 
     #[test]

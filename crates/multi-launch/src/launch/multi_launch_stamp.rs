@@ -6,6 +6,7 @@ pub(super) type VersionStamp = Vec<Option<(u64, SystemTime)>>;
 const VERSION_MARKERS: &[&str] = &[
     "Launch.exe",
     "bin/onmyoji.exe",
+    "bin/onmyoji_future.exe",
     "bin/bin_version",
     "bin/hash_version",
     "win_version",

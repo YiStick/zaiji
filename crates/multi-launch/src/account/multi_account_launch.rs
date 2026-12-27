@@ -69,7 +69,9 @@ pub(crate) fn launch_recorded(
         &[&account_id, "profile", "game"],
     )?;
     let profile = accounts_root.join(&account_id).join("profile");
-    let mut command = Command::new(root.join("bin/onmyoji.exe"));
+    let binary = crate::multi_launch::resolve_game_binary(root)
+        .ok_or("游戏目录缺少主程序（bin/onmyoji.exe 或 bin/onmyoji_future.exe）。")?;
+    let mut command = Command::new(binary);
     configure(
         &mut command,
         &profile,

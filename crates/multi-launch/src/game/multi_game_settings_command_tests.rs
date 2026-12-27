@@ -48,11 +48,11 @@ fn sync_instances_updates_stopped_and_skips_running_for_ordinary_and_accounts() 
     let root = temp_dir("game-settings-sync");
     let app_data = root.join("app-data");
     let game_root = root.join("game-root");
-    // 四个合法 UUID 分别覆盖普通未运行、普通运行中、账号未运行与账号运行中。
+    // 四个合法 UUID 分别覆盖普通未运行、普通运行中（磁盘目录名大写模拟历史存量）、账号未运行与账号运行中。
     let ord_stopped = "11111111-1111-4111-8111-111111111111";
-    let ord_running = "22222222-2222-4222-8222-222222222222";
+    let ord_running = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
     let acc_stopped = "33333333-3333-4333-8333-333333333333";
-    let acc_running = "44444444-4444-4444-8444-444444444444";
+    let acc_running = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
     let initial_cfg = json!({
         "launchVideoState": true,
         "font_hd_new": true,
@@ -60,14 +60,16 @@ fn sync_instances_updates_stopped_and_skips_running_for_ordinary_and_accounts() 
         "graphics_quality_state": { "values": { "hd_font": 1 } }
     });
     let ord_stopped_dir = game_root.join(".pinganchong-instances").join(ord_stopped);
-    let ord_running_dir = game_root.join(".pinganchong-instances").join(ord_running);
+    let ord_running_dir = game_root
+        .join(".pinganchong-instances")
+        .join(ord_running.to_ascii_uppercase());
     let acc_stopped_dir = app_data
         .join("multi-accounts")
         .join(acc_stopped)
         .join("profile/game");
     let acc_running_dir = app_data
         .join("multi-accounts")
-        .join(acc_running)
+        .join(acc_running.to_ascii_uppercase())
         .join("profile/game");
     for dir in [
         &ord_stopped_dir,

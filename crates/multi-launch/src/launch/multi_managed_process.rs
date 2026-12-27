@@ -11,7 +11,7 @@ pub(crate) struct ManagedProcess {
 }
 
 impl ManagedProcess {
-    // 使用 PID、创建时间和路径核对；已退出子进程同时回收退出状态。
+    // 使用 PID、创建时间和路径核对；确认退出时立即释放 Child 内核句柄。
     pub(crate) fn running(&mut self) -> Result<bool, String> {
         if let Some(child) = &mut self.child
             && child
@@ -19,15 +19,21 @@ impl ManagedProcess {
                 .map_err(|error| error.to_string())?
                 .is_some()
         {
+            self.child = None;
             return Ok(false);
         }
-        multi_account_process::is_running(&self.identity)
+        let live = multi_account_process::is_running(&self.identity)?;
+        if !live {
+            self.child = None;
+        }
+        Ok(live)
     }
 
-    // 通过同一个已核实身份的终止句柄关闭，避免 PID 复用误杀其他进程。
+    // 测试辅助：通过同一个已核实身份的终止句柄关闭并回收 Child 句柄。
+    #[cfg(test)]
     pub(crate) fn terminate(&mut self) -> Result<(), String> {
         multi_account_process::terminate(&self.identity)?;
-        if let Some(child) = &mut self.child {
+        if let Some(mut child) = self.child.take() {
             child.wait().map_err(|error| error.to_string())?;
         }
         Ok(())

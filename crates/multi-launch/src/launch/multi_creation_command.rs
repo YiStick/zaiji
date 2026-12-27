@@ -61,7 +61,7 @@ pub fn validate(input: &CreationInput) -> Result<(), String> {
         || input
             .entries
             .iter()
-            .map(|entry| &entry.id)
+            .map(|entry| entry.id.trim().to_ascii_lowercase())
             .collect::<HashSet<_>>()
             .len()
             != input.entries.len()

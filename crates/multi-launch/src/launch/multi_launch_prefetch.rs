@@ -10,6 +10,7 @@ use std::{
 // 只读取不含账号数据的已知引擎入口；不扫描资源目录，不修改或清空系统缓存。
 const HOT_FILES: &[&str] = &[
     "bin/onmyoji.exe",
+    "bin/onmyoji_future.exe",
     "bin/python.dll",
     "bin/world2d.dll",
     "neox.xml",
