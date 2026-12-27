@@ -4,10 +4,18 @@ import { lstatSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/** 应用增量更新签名信封格式标识（与 Rust `updater::manifest::ENVELOPE_FORMAT` 严格一致）。 */
+export const UPDATE_ENVELOPE_FORMAT = 'zaiji-update-envelope-v1' as const;
 /** 应用增量更新签名载荷固定域分离标识。 */
 export const APP_UPDATE_MANIFEST_KIND = 'zaiji-app-update' as const;
 /** 桌崽远程模型目录签名载荷固定域分离标识。 */
 export const PET_CATALOG_MANIFEST_KIND = 'zaiji-pet-catalog' as const;
+/** 单份增量补丁包最大允许字节数（250 MiB，与 Rust `MAX_DELTA_DOWNLOAD_BYTES` 严格一致）。 */
+export const MAX_DELTA_DOWNLOAD_BYTES = 250 * 1024 * 1024;
+/** 单份完整覆盖安装包最大允许字节数（350 MiB，与 Rust `MAX_FULL_INSTALLER_BYTES` 严格一致）。 */
+export const MAX_FULL_INSTALLER_BYTES = 350 * 1024 * 1024;
+/** 单份增量补丁允许的最大文件操作条目数（与 Rust `manifest_validate.rs` 256 上限严格一致）。 */
+export const MAX_DELTA_FILE_OPS = 256;
 
 /** 仓库内置默认发布验签公钥路径（`apps/desktop/src-tauri/updater.pub`）。 */
 export const DEFAULT_UPDATER_PUBKEY_PATH = resolve(

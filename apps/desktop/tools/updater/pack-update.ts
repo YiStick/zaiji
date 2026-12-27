@@ -7,6 +7,10 @@ import { decodeZaijiDelta, encodeZaijiDelta } from './delta-codec.ts';
 import {
   APP_UPDATE_MANIFEST_KIND,
   DEFAULT_UPDATER_PUBKEY_PATH,
+  MAX_DELTA_DOWNLOAD_BYTES,
+  MAX_DELTA_FILE_OPS,
+  MAX_FULL_INSTALLER_BYTES,
+  UPDATE_ENVELOPE_FORMAT,
   assertNsisBundledExecutable,
   assertPrivateKeyMatchesPubkey,
   collectInstallFiles,
@@ -115,12 +119,16 @@ function buildDeltaForBase(
   for (const rel of prevFiles.keys()) {
     if (!newFiles.has(rel)) ops.push({ path: rel, op: 'delete' });
   }
-  if (ops.length === 0) {
-    throw new Error(`基准版本 ${fromVersion} 与新版本 ${toVersion} 文件完全一致，无需生成增量包。`);
+  if (ops.length === 0 || ops.length > MAX_DELTA_FILE_OPS) {
+    throw new Error(
+      `基准版本 ${fromVersion} 增量操作数 ${ops.length} 无效（须在 1..=${MAX_DELTA_FILE_OPS} 范围内）。`,
+    );
   }
-
   const assetFile = `zaiji-delta-${fromVersion}-to-${toVersion}.zip`;
   const zipBuffer = buildZipBuffer(entries);
+  if (zipBuffer.length > MAX_DELTA_DOWNLOAD_BYTES) {
+    throw new Error(`增量包 ${assetFile} 体积超出上限 ${MAX_DELTA_DOWNLOAD_BYTES}。`);
+  }
   writeFileSync(join(outDir, assetFile), zipBuffer);
   return {
     fromVersion,
@@ -140,11 +148,13 @@ function buildDeltaForBase(
 export function packUpdateRelease(options: PackUpdateOptions): PackUpdateSummary {
   const cleanVersion = validateReleaseSemver(options.version, '目标版本号');
   const cleanReleaseTag = validateSafeReleaseToken(options.releaseTag, 'Release 标签');
+  const seenFrom = new Set<string>();
   const cleanPrevDirs = options.previousDirs.map((prev) => {
     const fromVersion = validateReleaseSemver(prev.version, '历史基准版本号');
-    if (fromVersion === cleanVersion) {
-      throw new Error(`历史基准版本号不能与目标版本号相同：${fromVersion}`);
+    if (fromVersion === cleanVersion || seenFrom.has(fromVersion)) {
+      throw new Error(`历史基准版本号重复或与目标版本号相同：${fromVersion}`);
     }
+    seenFrom.add(fromVersion);
     return { version: fromVersion, dir: resolve(prev.dir) };
   });
   assertPrivateKeyMatchesPubkey(
@@ -155,14 +165,15 @@ export function packUpdateRelease(options: PackUpdateOptions): PackUpdateSummary
   mkdirSync(options.outDir, { recursive: true });
   const newFiles = collectInstallFiles(resolve(options.newDir));
   const newExe = newFiles.get('Zaiji.exe');
-  if (!newExe) {
-    throw new Error(`新版目录 ${options.newDir} 缺少 Zaiji.exe`);
-  }
+  if (!newExe) throw new Error(`新版目录 ${options.newDir} 缺少 Zaiji.exe`);
   assertNsisBundledExecutable(newExe, options.newDir);
   const fullAssetFile = `zaiji-${cleanVersion}-x64-setup.exe`;
   const fullDest = join(options.outDir, fullAssetFile);
   copyFileSync(resolve(options.fullInstallerPath), fullDest);
   const fullBytes = readFileSync(fullDest);
+  if (fullBytes.length === 0 || fullBytes.length > MAX_FULL_INSTALLER_BYTES) {
+    throw new Error(`完整安装包体积超出客户端上限 ${MAX_FULL_INSTALLER_BYTES}。`);
+  }
 
   const deltas = cleanPrevDirs.map((prev) =>
     buildDeltaForBase(prev.version, cleanVersion, prev.dir, newFiles, options.outDir),
@@ -184,7 +195,7 @@ export function packUpdateRelease(options: PackUpdateOptions): PackUpdateSummary
   const payload = JSON.stringify(manifest);
   const privateKey = createPrivateKey(options.privateKeyPem);
   const signature = sign(null, Buffer.from(payload, 'utf8'), privateKey).toString('base64');
-  const envelope = { format: 'zaiji-update-envelope-v1', payload, signature };
+  const envelope = { format: UPDATE_ENVELOPE_FORMAT, payload, signature };
   const manifestPath = join(options.outDir, 'update-manifest.json');
   writeFileSync(manifestPath, `${JSON.stringify(envelope, null, 2)}\n`, 'utf8');
 
