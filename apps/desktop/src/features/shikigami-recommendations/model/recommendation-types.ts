@@ -246,8 +246,12 @@ export interface ShikigamiRecommendationOverview {
   readonly totalShikigamiCount: number;
   /** 各养成梯队分别包含的式神数量。 */
   readonly tierCounts: Readonly<Record<ShikigamiTier, number>>;
-  /** 当前是否关联了包含式神列表的有效账号快照。 */
+  /** 当前是否关联了包含式神列表且无读取报错的有效账号快照。 */
   readonly accountLinked: boolean;
-  /** 关联账号时的练度汇总；未关联账号时为 null。 */
+  /** 关联账号时的练度汇总；未关联账号或式神域读取失败时为 null。 */
   readonly accountSummary: ShikigamiAccountSummary | null;
+  /** 当前快照式神域的显式读取失败原因（来自 `snapshot.errors.heroes`），正常或未读时为 null。 */
+  readonly heroesReadError?: string | null;
+  /** 是否存在已选中角色快照但尚未勾选读取 `heroes` 域的局部未读态。 */
+  readonly heroesUnreadInSnapshot?: boolean;
 }
