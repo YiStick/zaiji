@@ -67,6 +67,11 @@ pub(crate) fn validate_install_rel_path(raw: &str) -> Result<PathBuf, String> {
 pub(crate) fn parse_and_validate_manifest(payload: &str) -> Result<UpdateManifest, String> {
     let mut manifest: UpdateManifest =
         serde_json::from_str(payload).map_err(|e| format!("更新清单 JSON 解析失败：{e}"))?;
+    if let Some(kind) = manifest.kind.as_deref()
+        && kind != "zaiji-app-update"
+    {
+        return Err(format!("更新清单类型标识不匹配：{kind}"));
+    }
     if manifest.schema_version != 1 {
         return Err(format!("不支持的更新清单版本：{}", manifest.schema_version));
     }

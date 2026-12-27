@@ -1,5 +1,5 @@
 /** @file 验证桌宠模型原生 IPC 桥接、设置白名单校验及 GitHub Release ZIP 打包脚本。 */
-import { createHash, generateKeyPairSync, verify } from 'node:crypto';
+import { createHash, createPublicKey, verify } from 'node:crypto';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -16,6 +16,7 @@ import {
 } from '../src/features/desktop-pet/services/pet-model-bridge';
 import { validateClientSetting } from '../src/shared/preferences/client-settings-schema';
 import { packPetModels } from '../tools/pack-pet-models';
+import { formatPubkeyFileContent, generateUpdaterKeypair } from '../tools/updater/keygen';
 
 const tauriMocks = vi.hoisted(() => ({
   invoke: vi.fn<(...args: unknown[]) => Promise<unknown>>(),
@@ -133,14 +134,22 @@ describe('桌宠模型原生 IPC 桥接、设置白名单校验与打包工具',
         join(modelDir, 'animations.tsv'),
         'name\ttype\tframes\tfps\tseconds\nidle\tacl\t60\t30\t2.0\na\tcached-static-pose\t2\t30\t0.03\n',
       );
-      const { publicKey, privateKey } = generateKeyPairSync('ed25519');
-      const privateKeyPem = privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
+      const pair = generateUpdaterKeypair();
+      const pubPath = join(root, 'updater.pub');
+      writeFileSync(pubPath, formatPubkeyFileContent(pair.publicKeyBase64), 'utf8');
+      const spkiHeader = Buffer.from('302a300506032b6570032100', 'hex');
+      const publicKey = createPublicKey({
+        key: Buffer.concat([spkiHeader, Buffer.from(pair.publicKeyBase64, 'base64')]),
+        format: 'der',
+        type: 'spki',
+      });
       const outDir = join(root, 'out');
       const records = packPetModels({
         sourceDir: join(root, 'src'),
         outDir,
         version: '1.0.1',
-        privateKeyPem,
+        privateKeyPem: pair.privateKeyPem,
+        pubkeyPath: pubPath,
       });
       expect(records).toHaveLength(1);
       expect(records[0]?.actionCount).toBe(1);
@@ -159,6 +168,9 @@ describe('桌宠模型原生 IPC 桥接、设置白名单校验与打包工具',
         readFileSync(join(outDir, 'pet-catalog.signed.json'), 'utf8'),
       ) as { format: string; payload: string; signature: string };
       expect(signedEnvelope.format).toBe('zaiji-pet-catalog-envelope-v1');
+      expect((JSON.parse(signedEnvelope.payload) as { kind?: string }).kind).toBe(
+        'zaiji-pet-catalog',
+      );
       expect(
         verify(
           null,

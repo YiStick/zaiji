@@ -11,6 +11,12 @@ import {
 import { extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { KNOWN_PET_MODEL_META, parseAnimationsTsv } from './pack-pet-models-meta.ts';
+import {
+  DEFAULT_UPDATER_PUBKEY_PATH,
+  PET_CATALOG_MANIFEST_KIND,
+  assertPrivateKeyMatchesPubkey,
+  validateReleaseSemver,
+} from './updater/pack-update-verify.ts';
 import { buildZipBuffer, type ZipEntryInput } from './zip-writer.ts';
 
 /** 打包配置项。 */
@@ -23,6 +29,8 @@ export interface PackPetModelsOptions {
   version?: string;
   /** 可选 Ed25519 PKCS#8 私钥 PEM 文本；提供后同步产出签名版 `pet-catalog.signed.json`。 */
   privateKeyPem?: string;
+  /** 可选仓库验签公钥文件路径（签名时默认核对 `apps/desktop/src-tauri/updater.pub`）。 */
+  pubkeyPath?: string;
 }
 
 /** 写入 `pet-catalog.json` 的单个模型元数据。 */
@@ -42,17 +50,7 @@ interface PackedModelRecord {
 }
 
 const excludedFileNames = new Set(['source.json']);
-const allowedExtensions = new Set([
-  '.glb',
-  '.gltf',
-  '.json',
-  '.png',
-  '.webp',
-  '.jpg',
-  '.jpeg',
-  '.bin',
-  '.tsv',
-]);
+const allowedExtensions = new Set('.glb,.gltf,.json,.png,.webp,.jpg,.jpeg,.bin,.tsv'.split(','));
 
 /** 递归收集目录下所有符合白名单的实体运行期文件（拒绝符号链接与重解析点逃逸）。 */
 function collectRuntimeFiles(
@@ -86,7 +84,13 @@ function collectRuntimeFiles(
 export function packPetModels(options: PackPetModelsOptions = {}): PackedModelRecord[] {
   const sourceDir = resolve(options.sourceDir ?? 'public/assets/pets');
   const outDir = resolve(options.outDir ?? 'dist-pet-models');
-  const version = options.version ?? '1.0.0';
+  const version = validateReleaseSemver(options.version ?? '1.0.0', '桌宠模型包版本号');
+  if (options.privateKeyPem && options.privateKeyPem.trim().length > 0) {
+    assertPrivateKeyMatchesPubkey(
+      options.privateKeyPem,
+      options.pubkeyPath ?? DEFAULT_UPDATER_PUBKEY_PATH,
+    );
+  }
   mkdirSync(outDir, { recursive: true });
 
   const modelDirs = readdirSync(sourceDir)
@@ -147,7 +151,12 @@ export function packPetModels(options: PackPetModelsOptions = {}): PackedModelRe
     });
   }
 
-  const catalog = { version: 1, generatedAt: new Date().toISOString(), models: records };
+  const catalog = {
+    kind: PET_CATALOG_MANIFEST_KIND,
+    version: 1,
+    generatedAt: new Date().toISOString(),
+    models: records,
+  };
   writeFileSync(join(outDir, 'pet-catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
   if (options.privateKeyPem && options.privateKeyPem.trim().length > 0) {
     const payload = JSON.stringify(catalog);
@@ -182,6 +191,7 @@ function runCli(): void {
     outDir: readFlag('--out'),
     version: readFlag('--version'),
     privateKeyPem,
+    pubkeyPath: readFlag('--pubkey'),
   });
   for (const item of records) {
     const mb = (item.sizeBytes / (1024 * 1024)).toFixed(2);
