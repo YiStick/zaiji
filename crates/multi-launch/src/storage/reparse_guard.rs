@@ -108,7 +108,7 @@ pub(crate) fn is_forbidden_reparse(path: &Path, meta: &fs::Metadata) -> bool {
 }
 
 /// 推导路径的默认系统祖先挂载信任锚点（首个受控业务根的父目录，或系统临时根目录）。
-fn default_trust_anchor(target: &Path) -> Option<PathBuf> {
+pub(crate) fn default_trust_anchor(target: &Path) -> Option<PathBuf> {
     let mut cur = PathBuf::new();
     for comp in target.components() {
         if let Component::Normal(seg) = comp

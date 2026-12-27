@@ -107,6 +107,16 @@ pub(crate) struct UpdateResult {
     pub(crate) process: AccountProcess,
 }
 
+/// 首窗等待异常中止时的存活复核结论，严防在引擎自重启（P1 -> Launch.exe -> P2）期间误清仍在运行的首窗。
+pub(crate) enum FailedWatchStatus {
+    /// 原首窗及任何自重启候选进程与启动器均已确定退出，可安全清理死 `update_window` 毒丸。
+    ConfirmedClosed,
+    /// 检测到引擎自重启接班新进程仍在运行，须同步更新三端进程身份并继续保留 `update_window` 屏障。
+    RestartedAlive(AccountProcess),
+    /// 原首窗仍存活、启动器正在拷贝或状态未知/多候选歧义，保守保留原记录绝不误清。
+    KeepExisting,
+}
+
 // 进程生成前采集的日志与引擎基线，仅用于这一个窗口。
 pub(crate) struct UpdateWatch {
     // 首窗独立日志监视器。
@@ -142,6 +152,29 @@ impl UpdateWatch {
             UPDATE_TIMEOUT,
             HANDOFF_GRACE,
         )
+    }
+
+    /// 在 `wait` 失败后复核首窗真实存活与引擎自重启接班状态，遵循诚实未知态保留与零干扰守则。
+    pub(crate) fn inspect_after_error(
+        &self,
+        original: &AccountProcess,
+        excluded_pids: &HashSet<u32>,
+    ) -> FailedWatchStatus {
+        match multi_account_process::is_running(original) {
+            Ok(true) | Err(_) => return FailedWatchStatus::KeepExisting,
+            Ok(false) => {}
+        }
+        if !matches!(self.engine.launcher_running(), Ok(false)) {
+            return FailedWatchStatus::KeepExisting;
+        }
+        match self.engine.find_restarted(original, excluded_pids) {
+            Ok(Some(next)) => match multi_account_process::is_running(&next) {
+                Ok(true) | Err(_) => FailedWatchStatus::RestartedAlive(next),
+                Ok(false) => FailedWatchStatus::ConfirmedClosed,
+            },
+            Ok(None) => FailedWatchStatus::ConfirmedClosed,
+            Err(_) => FailedWatchStatus::KeepExisting,
+        }
     }
 }
 

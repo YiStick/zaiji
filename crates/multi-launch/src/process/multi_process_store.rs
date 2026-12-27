@@ -40,11 +40,28 @@ pub(crate) fn root(paths: &StoragePaths) -> PathBuf {
     paths.windows_dir()
 }
 
-pub(crate) fn lock(root: &Path) -> Result<fs::File, String> {
+/// 以有界短退避获取 `processes.lock` 独占文件锁，消除并发后台恢复/启动的瞬时 `WouldBlock` 误报错。
+fn lock_with_timeout(root: &Path, timeout: Duration, err_prefix: &str) -> Result<fs::File, String> {
     let file = lock_file(root)?;
-    file.try_lock()
-        .map_err(|error| format!("其他崽记正在处理窗口进程，请稍后重试：{error}"))?;
-    Ok(file)
+    let deadline = Instant::now() + timeout;
+    loop {
+        match file.try_lock() {
+            Ok(()) => return Ok(file),
+            Err(TryLockError::WouldBlock) if Instant::now() < deadline => {
+                std::thread::sleep(Duration::from_millis(25));
+            }
+            Err(error) => return Err(format!("{err_prefix}：{error}")),
+        }
+    }
+}
+
+/// 获取窗口进程账本的独占文件锁（含 1.5s 有界退避重试）。
+pub(crate) fn lock(root: &Path) -> Result<fs::File, String> {
+    lock_with_timeout(
+        root,
+        Duration::from_millis(1500),
+        "其他崽记正在处理窗口进程，请稍后重试",
+    )
 }
 
 fn lock_file(root: &Path) -> Result<fs::File, String> {
@@ -110,17 +127,7 @@ pub(crate) fn record_update_check(
     outcome: UpdateOutcome,
 ) -> Result<(), String> {
     let orig_wid = normalize_id(&original.window_id)?;
-    let lock = lock_file(registry)?;
-    let deadline = Instant::now() + Duration::from_secs(2);
-    loop {
-        match lock.try_lock() {
-            Ok(()) => break,
-            Err(TryLockError::WouldBlock) if Instant::now() < deadline => {
-                std::thread::sleep(Duration::from_millis(50));
-            }
-            Err(error) => return Err(format!("无法结束首窗更新状态：{error}")),
-        }
-    }
+    let _lock = lock_with_timeout(registry, Duration::from_secs(2), "无法结束首窗更新状态")?;
     let mut file = load(registry)?;
     let position = file.processes.iter().position(|record| {
         record.window_id == orig_wid
@@ -156,17 +163,11 @@ pub(crate) fn clear_closed_update_window(
     closed: &AccountProcess,
 ) -> Result<(), String> {
     let norm_wid = normalize_id(window_id)?;
-    let lock = lock_file(registry)?;
-    let deadline = Instant::now() + Duration::from_secs(2);
-    loop {
-        match lock.try_lock() {
-            Ok(()) => break,
-            Err(TryLockError::WouldBlock) if Instant::now() < deadline => {
-                std::thread::sleep(Duration::from_millis(50));
-            }
-            Err(error) => return Err(format!("无法清理已关闭的首窗进程记录：{error}")),
-        }
-    }
+    let _lock = lock_with_timeout(
+        registry,
+        Duration::from_secs(2),
+        "无法清理已关闭的首窗进程记录",
+    )?;
     let mut file = load(registry)?;
     file.processes.retain(|rec| {
         !(rec.window_id == norm_wid && rec.pid == closed.pid && rec.created == closed.created)

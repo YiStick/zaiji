@@ -12,14 +12,23 @@ use std::{
     time::{Duration, Instant},
 };
 
-/// 在工作线程内校验并执行批量创建；notify 仅汇报已登记进程数量，不作游戏就绪证明。
+/// 在工作线程内校验、归一化 UUID 并执行批量创建；notify 仅汇报已登记进程数量，不作游戏就绪证明。
 pub fn create_batch_instances(
-    input: CreationInput,
+    mut input: CreationInput,
     services: &MultiServices,
     received: Instant,
     notify: impl Fn(CreationProgress),
 ) -> Result<CreationReport, String> {
     validate(&input)?;
+    input.token = crate::multi_launch::normalize_id(&input.token)?;
+    for entry in &mut input.entries {
+        entry.id = crate::multi_launch::normalize_id(&entry.id)?;
+        entry.account_id = entry
+            .account_id
+            .as_deref()
+            .map(crate::multi_launch::normalize_id)
+            .transpose()?;
+    }
     let lease = services.creation.begin(&input.token)?;
     let cancelled = Arc::clone(&lease.flag);
     let worker_queue_ms = received.elapsed().as_secs_f64() * 1000.0;

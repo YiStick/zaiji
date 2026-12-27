@@ -68,8 +68,7 @@ fn match_account_profile(app_data_dir: &Path, peb: &ProcessPebInfo) -> Option<(S
 #[rustfmt::skip]
 fn match_standard_instance(cwd: &str, known_game_roots: &[PathBuf]) -> Option<(String, PathBuf)> {
     let raw_instance = PathBuf::from(cwd.trim().trim_end_matches(['\\', '/']));
-    let window_id = raw_instance.file_name()?.to_str()?;
-    validate_id(window_id).ok()?;
+    let window_id = crate::multi_launch::normalize_id(raw_instance.file_name()?.to_str()?).ok()?;
     let instances_parent = raw_instance.parent()?;
     if !instances_parent.file_name()?.to_str()?.eq_ignore_ascii_case(".pinganchong-instances") {
         return None;
@@ -82,7 +81,7 @@ fn match_standard_instance(cwd: &str, known_game_roots: &[PathBuf]) -> Option<(S
     let root_valid = known_game_roots.iter().any(|k| canonical_windows_key(k) == game_root_key)
         || (game_root.join("Launch.exe").is_file() && crate::multi_launch::resolve_game_binary(game_root).is_some());
     if !root_valid || !raw_instance.join(".pinganchong-ready").is_file() { return None; }
-    Some((window_id.to_owned(), clean_long_dir(&raw_instance)))
+    Some((window_id, clean_long_dir(&raw_instance)))
 }
 
 /// 组装确定性常规多开进程认领记录。
