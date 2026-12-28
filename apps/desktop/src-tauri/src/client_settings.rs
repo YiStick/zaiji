@@ -159,32 +159,33 @@ fn path(app: &AppHandle) -> Result<std::path::PathBuf, String> {
     app.path().app_data_dir().map(|root| root.join("settings/multi-launch.json")).map_err(|e| e.to_string())
 }
 
-// 启动保护先恢复文件，再允许前端配置组件挂载（app 定位应用目录，control 串行处理所有设置读写）。
+// 启动保护先恢复文件，再允许前端配置组件挂载（移入阻塞线程池串行执行锁等待与磁盘读取，绝不阻塞异步工作线程）。
+#[rustfmt::skip]
 #[tauri::command]
-pub(crate) async fn get_client_settings(
-    app: AppHandle,
-    control: tauri::State<'_, SettingsControl>,
-) -> Result<ClientSettings, String> {
-    let _guard = control.0.lock().map_err(|_| "本机设置暂不可用。")?;
-    read_with_backup(
-        &path(&app)?,
-        crate::multi::host::recovery_backup_dir(&app).as_deref(),
-    )
+pub(crate) async fn get_client_settings(app: AppHandle) -> Result<ClientSettings, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let control = app.state::<SettingsControl>();
+        let _guard = control.0.lock().map_err(|_| "本机设置暂不可用。")?;
+        read_with_backup(&path(&app)?, crate::multi::host::recovery_backup_dir(&app).as_deref())
+    }).await.map_err(|e| format!("读取本机设置任务中止：{e}"))?
 }
 
-// 接收已验证的固定白名单设置快照（仅主工作台窗口可写），落盘后同步更新 L2 影子快照（快照失败不阻断主保存）。
+// 接收已验证的固定白名单设置快照（仅主工作台窗口可写），在阻塞线程池串行落盘并同步更新 L2 影子快照。
 #[rustfmt::skip]
 #[tauri::command]
 pub(crate) async fn save_client_settings(
-    window: tauri::WebviewWindow, app: AppHandle, control: tauri::State<'_, SettingsControl>, settings: ClientSettings,
+    window: tauri::WebviewWindow, app: AppHandle, settings: ClientSettings,
 ) -> Result<(), String> {
     crate::window_acl::require_main_window(&window)?;
-    let _guard = control.0.lock().map_err(|_| "本机设置暂不可用。")?;
-    let target = path(&app)?;
-    save(&target, &settings)?;
-    let (services, backup_dir) = (crate::multi::host::services_from(&app).ok(), crate::multi::host::recovery_backup_dir(&app));
-    crate::client_settings_backup::sync_after_save(&target, services.as_ref().map(|i| i.paths.as_ref()), backup_dir.as_deref(), true);
-    Ok(())
+    tauri::async_runtime::spawn_blocking(move || {
+        let control = app.state::<SettingsControl>();
+        let _guard = control.0.lock().map_err(|_| "本机设置暂不可用。")?;
+        let target = path(&app)?;
+        save(&target, &settings)?;
+        let (services, backup_dir) = (crate::multi::host::services_from(&app).ok(), crate::multi::host::recovery_backup_dir(&app));
+        crate::client_settings_backup::sync_after_save(&target, services.as_ref().map(|i| i.paths.as_ref()), backup_dir.as_deref(), true);
+        Ok(())
+    }).await.map_err(|e| format!("保存本机设置任务中止：{e}"))?
 }
 
 #[cfg(test)]

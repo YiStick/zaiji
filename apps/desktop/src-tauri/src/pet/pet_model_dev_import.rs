@@ -1,6 +1,8 @@
 // 开发期本地导入工具：从仓库 public/assets/pets 导入现有三式神到本机 pet-models 目录。
 use crate::{
+    desktop_pet::PetControl,
     pet_model_archive::hex_lower,
+    pet_model_download_guard::PetDownloadState,
     pet_model_protocol::ALLOWED_EXTENSIONS,
     pet_model_staging::now_utc_iso,
     pet_model_store::{InstalledPetModel, commit_staged_model, models_root, write_meta_atomic},
@@ -13,7 +15,7 @@ use std::{
     path::{Path, PathBuf},
     time::{SystemTime, UNIX_EPOCH},
 };
-use tauri::{AppHandle, WebviewWindow};
+use tauri::{AppHandle, State, WebviewWindow};
 
 // 本地开发源目录名与线上动态模型 ID 的映射关系。
 const DEV_MODEL_MAPPING: [(&str, &str); 3] = [
@@ -46,6 +48,7 @@ fn locate_dev_pets_source() -> Option<PathBuf> {
     candidates.into_iter().find(|path| path.is_dir())
 }
 
+/// 发布版禁用本地源码路径探测，强制返回空值。
 #[cfg(not(debug_assertions))]
 fn locate_dev_pets_source() -> Option<PathBuf> {
     None
@@ -139,15 +142,24 @@ pub(crate) fn import_dev_models_from(
     Ok(imported)
 }
 
-/// Tauri 命令：开发态一键将本地 `public/assets/pets` 式神模型导入到 `pet-models`。
+/// Tauri 命令：开发态在阻塞线程池持有迁移守卫将本地 `public/assets/pets` 式神模型安全导入到 `pet-models`。
 #[tauri::command]
-pub(crate) fn import_dev_pet_models(
+pub(crate) async fn import_dev_pet_models(
     window: WebviewWindow,
     app: AppHandle,
+    control: State<'_, PetControl>,
+    downloads: State<'_, PetDownloadState>,
 ) -> Result<Vec<InstalledPetModel>, String> {
     crate::window_acl::require_main_window(&window)?;
-    let source = locate_dev_pets_source()
-        .ok_or("未找到本地开发素材目录 public/assets/pets，请直接通过在线下载获取模型。")?;
-    let dest = models_root(&app)?;
-    import_dev_models_from(&source, &dest)
+    let migration_guard = downloads.try_begin_migration()?;
+    let _pet_guard = control.0.lock().await;
+    tauri::async_runtime::spawn_blocking(move || {
+        let _migration_guard = migration_guard;
+        let source = locate_dev_pets_source()
+            .ok_or("未找到本地开发素材目录 public/assets/pets，请直接通过在线下载获取模型。")?;
+        let dest = models_root(&app)?;
+        import_dev_models_from(&source, &dest)
+    })
+    .await
+    .map_err(|error| format!("导入本地开发模型任务中止：{error}"))?
 }

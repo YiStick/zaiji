@@ -54,7 +54,6 @@ export function usePetModels() {
   }, []);
 
   const storageState = usePetStorageDir(setError, refreshInstalled);
-
   useEffect(() => {
     mounted.current = true;
     void refreshInstalled();
@@ -119,7 +118,6 @@ export function usePetModels() {
       if (mounted.current) setError(`取消下载失败：${String(reason)}`);
     });
   }, []);
-
   const removeModel = useCallback(async (modelId: string): Promise<boolean> => {
     setError('');
     try {
@@ -131,12 +129,11 @@ export function usePetModels() {
       return false;
     }
   }, []);
-
-  const clearStaging = useCallback(async (): Promise<number> => {
+  const clearStaging = useCallback(async (): Promise<number | null> => {
     setError('');
     return clearPetModelStaging().catch((reason) => {
       if (mounted.current) setError(`清理临时缓存失败：${String(reason)}`);
-      return 0;
+      return null;
     });
   }, []);
 
@@ -159,7 +156,6 @@ export function usePetModels() {
     () => buildPetShikigamiCatalog(sourceState.remoteCatalog),
     [sourceState.remoteCatalog],
   );
-
   const installedMap = useMemo<Record<string, InstalledPetModel>>(
     () => Object.fromEntries(installed.map((item) => [item.id, item])),
     [installed],
@@ -169,7 +165,6 @@ export function usePetModels() {
       Object.fromEntries((sourceState.remoteCatalog?.models ?? []).map((item) => [item.id, item])),
     [sourceState.remoteCatalog],
   );
-
   const totalInstalledBytes = useMemo(
     () => installed.reduce((sum, item) => sum + item.sizeBytes, 0),
     [installed],

@@ -192,7 +192,7 @@ describe('usePetModels 与 usePetDownloadSource 状态流转', () => {
       expect(await result.current.downloadModel({ ...skin, sha256: 'a'.repeat(64) })).toBeNull();
       await result.current.cancelDownload(skin.id);
       expect(await result.current.removeModel(skin.id)).toBe(false);
-      expect(await result.current.clearStaging()).toBe(0);
+      expect(await result.current.clearStaging()).toBeNull();
       expect(await result.current.importDevModels()).toEqual([]);
     });
     expect(result.current.error).toContain('本地导入模型失败');

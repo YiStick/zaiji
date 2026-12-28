@@ -30,8 +30,10 @@ pub(crate) struct InstalledPetModel {
     pub installed_at: String,
 }
 
+/// 解析当前生效的桌崽模型安装根目录。
 #[rustfmt::skip]
 pub(crate) fn models_root(app: &AppHandle) -> Result<PathBuf, String> { crate::pet_model_dir::resolve_pet_models_root(app) }
+/// 解析当前生效的桌崽模型 `.staging` 暂存目录。
 #[rustfmt::skip]
 pub(crate) fn staging_root(app: &AppHandle) -> Result<PathBuf, String> { Ok(models_root(app)?.join(".staging")) }
 
@@ -70,6 +72,7 @@ pub(crate) fn read_verified_owned_meta(
     res
 }
 
+/// 核验目标模型目录若已存在则确属匹配 `expected_id` 的受管桌崽目录。
 #[rustfmt::skip]
 pub(crate) fn verify_owned_model_dir_if_exists(dir: &Path, expected_id: &str) -> Result<bool, String> {
     read_verified_owned_meta(dir, expected_id).map(|m| m.is_some())
@@ -118,24 +121,23 @@ pub(crate) fn commit_staged_model(root: &Path, model_id: &str, staged_dir: &Path
     Ok(())
 }
 
+/// Tauri 命令：在阻塞线程池解析存储根目录并枚举已安装桌崽模型清单（零异步工作线程阻塞）。
+#[rustfmt::skip]
 #[tauri::command]
-pub(crate) fn list_installed_pet_models(app: AppHandle) -> Result<Vec<InstalledPetModel>, String> {
-    read_installed_in(&models_root(&app)?)
+pub(crate) async fn list_installed_pet_models(app: AppHandle) -> Result<Vec<InstalledPetModel>, String> {
+    tauri::async_runtime::spawn_blocking(move || read_installed_in(&models_root(&app)?))
+        .await.map_err(|error| format!("读取已安装桌崽模型清单任务中止：{error}"))?
 }
 
+/// 删除单个模型后的当前活跃形象处置动作。
 #[derive(Debug, PartialEq, Eq)]
-pub(crate) enum PostRemoveAction {
-    KeepCurrent,
-    SwitchTo(String),
-    ClearAndDisable,
-}
+#[rustfmt::skip]
+pub(crate) enum PostRemoveAction { KeepCurrent, SwitchTo(String), ClearAndDisable }
 
+/// 在剩余已安装模型中选择优先回退形象（优先默认 `shiranui`，其次按排序首项）。
+#[rustfmt::skip]
 pub(crate) fn select_fallback_character(remaining: &[InstalledPetModel]) -> Option<&str> {
-    remaining
-        .iter()
-        .find(|item| item.id == DEFAULT_PET_CHARACTER_ID)
-        .or_else(|| remaining.first())
-        .map(|item| item.id.as_str())
+    remaining.iter().find(|item| item.id == DEFAULT_PET_CHARACTER_ID).or_else(|| remaining.first()).map(|item| item.id.as_str())
 }
 
 /// 先强验 `model_id` 与 `target/meta.json` 归属（绝不误删非桌崽目录）并读取活跃角色，再安全删除目标目录。

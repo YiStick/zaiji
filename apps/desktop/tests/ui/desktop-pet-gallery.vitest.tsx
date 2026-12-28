@@ -112,7 +112,12 @@ describe('桌崽图鉴、右键菜单配置与本地空间管理', () => {
       if (cmd === 'get_pet_model_storage_dir')
         return { currentDir: 'C:\\default', defaultDir: 'C:\\default', isCustom: false };
       if (cmd === 'import_dev_pet_models') return devModels;
-      if (cmd === 'clear_pet_model_staging') return ++stagingCalls === 1 ? 2_097_152 : 0;
+      if (cmd === 'clear_pet_model_staging') {
+        stagingCalls += 1;
+        if (stagingCalls === 1) return 2_097_152;
+        if (stagingCalls === 2) return 0;
+        throw new Error('正在导入或迁移桌崽模型');
+      }
       if (cmd === 'get_desktop_pet_enabled') return true;
       if (cmd === 'set_desktop_pet_enabled') return false;
       if (cmd === 'get_desktop_pet_character') return 'ootengu';
@@ -158,5 +163,9 @@ describe('桌崽图鉴、右键菜单配置与本地空间管理', () => {
     });
     fireEvent.click(within(dialog).getByRole('button', { name: '保存下载源' }));
     await waitFor(() => expect(within(dialog).getByText('下载源配置已保存。')).toBeTruthy());
+
+    fireEvent.click(within(dialog).getByRole('button', { name: '清理残留缓存' }));
+    expect(await within(dialog).findByText(/清理临时缓存失败/)).toBeTruthy();
+    expect(within(dialog).queryByText('当前没有残留下载缓存。')).toBeNull();
   });
 });

@@ -31,7 +31,6 @@ export const SHARED_READONLY_TAURI_COMMANDS: ReadonlySet<string> = new Set([
 export const LEGACY_PENDING_ACL_COMMANDS: ReadonlySet<string> = new Set([
   'audio_status',
   'bring_instances_to_front',
-  'close_pet_fengmo',
   'fetch_profile_collection_roster',
   'fetch_remote_pet_catalog',
   'fetch_workbench_notice',
@@ -52,7 +51,6 @@ export const LEGACY_PENDING_ACL_COMMANDS: ReadonlySet<string> = new Set([
   'minimize_to_tray',
   'notify_pet_menu_config_changed',
   'notify_pet_preset_feedback',
-  'open_pet_fengmo',
   'open_pet_gallery',
   'open_pet_multi_launch',
   'open_pet_workbench',
@@ -65,8 +63,6 @@ export const LEGACY_PENDING_ACL_COMMANDS: ReadonlySet<string> = new Set([
   'set_desktop_pet_position_anchor',
   'set_desktop_pet_remember_position',
   'set_desktop_pet_render_precision',
-  'set_pet_fengmo_expanded',
-  'set_pet_fengmo_follow',
   'sync_main_window_appearance',
   'sync_official_banner',
   'take_pet_startup_notice',
@@ -74,10 +70,8 @@ export const LEGACY_PENDING_ACL_COMMANDS: ReadonlySet<string> = new Set([
   'wait_instance_window',
 ]);
 
-/** 存量非主线程同步阻塞 UI 窗口方法配额（`H-11` 修复后归零）。 */
-export const LEGACY_OFF_THREAD_WINDOW_SYNC_QUOTA: Readonly<Record<string, number>> = {
-  'apps/desktop/src-tauri/src/multi/host.rs': 3,
-};
+/** 存量非主线程同步阻塞 UI 窗口方法配额（全仓已清零收口至 `run_on_main_thread`，严禁回退）。 */
+export const LEGACY_OFF_THREAD_WINDOW_SYNC_QUOTA: Readonly<Record<string, number>> = {};
 
 /** 存量 `src-tauri/src` 裸 `create_dir_all` 配额（全仓已清零收口至安全目录原语，严禁回退）。 */
 export const LEGACY_TAURI_CREATE_DIR_ALL_QUOTA: Readonly<Record<string, number>> = {};

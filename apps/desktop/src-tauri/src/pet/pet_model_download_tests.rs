@@ -105,6 +105,22 @@ fn download_state_prevents_duplicate_and_supports_cancel_and_drop() {
     drop(guard);
     assert!(!state.is_active("ootengu").unwrap());
     assert!(state.try_begin("ootengu").is_ok());
+
+    // 存量下载进行中允许清理非活跃暂存且快照精确保留活跃 ID；清理期间阻断二次清理、新下载与迁移。
+    let active_dl = state.try_begin("shiranui").unwrap();
+    let (clean_guard, active_set) = state.try_begin_staging_clean().unwrap();
+    assert!(active_set.contains("shiranui"));
+    assert!(state.try_begin_staging_clean().is_err());
+    assert!(state.try_begin("ootengu").is_err());
+    assert!(state.try_begin_migration().is_err());
+    drop(clean_guard);
+    drop(active_dl);
+
+    // 目录迁移或开发素材导入期间严禁启动暂存清理，释放后立即恢复。
+    let mig_guard = state.try_begin_migration().unwrap();
+    assert!(state.try_begin_staging_clean().is_err());
+    drop(mig_guard);
+    assert!(state.try_begin_staging_clean().is_ok());
 }
 
 #[test]

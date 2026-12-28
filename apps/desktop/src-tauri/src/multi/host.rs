@@ -43,11 +43,14 @@ impl MultiEventSink for TauriEventSink {
 
     fn on_open_binding_foreground(&self) {
         let _ = self.0.emit_to("main", "open-multi-binding", ());
-        if let Some(window) = self.0.get_webview_window("main") {
-            let _ = window.show();
-            let _ = window.unminimize();
-            let _ = window.set_focus();
-        }
+        let handle = self.0.clone();
+        let _ = self.0.run_on_main_thread(move || {
+            if let Some(window) = handle.get_webview_window("main") {
+                let _ = window.show();
+                let _ = window.unminimize();
+                let _ = window.set_focus();
+            }
+        });
     }
 
     fn on_workload_changed(&self, busy: bool) {
