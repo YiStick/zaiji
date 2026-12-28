@@ -12,6 +12,26 @@ import { useModalFocusTrap } from "./use-modal-focus-trap.ts";
 
 export type { TourProps, TourStep } from "./tour-model.ts";
 
+/** 判断键盘事件目标是否为自带原生回车语义的交互控件（按钮、链接、输入框等）。 */
+function isInteractiveControlTarget(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    Boolean(
+      target.closest(
+        "button,a[href],input,select,textarea,[role='button'],[role='link'],[contenteditable='true']",
+      ),
+    )
+  );
+}
+
+/** 判断键盘事件目标是否为需要左右方向键移动光标的文本输入控件。 */
+function isTextCursorTarget(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    Boolean(target.closest("input,textarea,[contenteditable='true']"))
+  );
+}
+
 /** 渲染对标 AntD Tour / ElTour 的分步漫游式引导组件。 */
 export function Tour({
   open,
@@ -103,10 +123,18 @@ export function Tour({
 
     const onViewportChange = (): void => measureAndPosition(false);
     const onKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === "ArrowRight" || e.key === "Enter") {
+      if (e.defaultPrevented) return;
+      if (e.key === "ArrowRight" && !isTextCursorTarget(e.target)) {
         e.preventDefault();
         handleNext();
-      } else if (e.key === "ArrowLeft" && activeIdx > 0) {
+      } else if (e.key === "Enter" && !isInteractiveControlTarget(e.target)) {
+        e.preventDefault();
+        handleNext();
+      } else if (
+        e.key === "ArrowLeft" &&
+        activeIdx > 0 &&
+        !isTextCursorTarget(e.target)
+      ) {
         e.preventDefault();
         goStep(activeIdx - 1);
       }

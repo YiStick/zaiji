@@ -1,8 +1,17 @@
 /** @file 支持 0/1/2 位小数或任意小数精度步进、上下限夹紧与等宽对齐的数值输入原语。 */
-import { useEffect, useState, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
+import {
+  clampAndRound,
+  formatNumberDraft,
+  type NumberPrecision,
+} from "./number-input-math.ts";
 
-/** 允许的数值小数位精度档位（整数 / 1 位小数如暴伤 / 2 位小数如速度）。 */
-export type NumberPrecision = 0 | 1 | 2;
+export type { NumberPrecision } from "./number-input-math.ts";
 
 /** NumberInput 组件属性。 */
 export interface NumberInputProps {
@@ -39,34 +48,6 @@ export interface NumberInputProps {
   readonly className?: string;
 }
 
-/** 按范围与精度归一数值。 */
-function clampAndRound(
-  val: number,
-  precision: NumberPrecision,
-  allowArbitraryStep: boolean,
-  min?: number,
-  max?: number,
-): number {
-  let next = val;
-  if (min !== undefined) next = Math.max(min, next);
-  if (max !== undefined) next = Math.min(max, next);
-  if (allowArbitraryStep) return Number(next.toFixed(6));
-  const factor = 10 ** precision;
-  return Math.round(next * factor) / factor;
-}
-
-/** 按指定小数位将可控数值格式化为输入框草稿文本。 */
-function formatNumberDraft(
-  v: number | null,
-  precision: number,
-  allowArbitraryStep: boolean,
-): string {
-  if (v === null || !Number.isFinite(v)) return "";
-  return allowArbitraryStep
-    ? String(Number(v.toFixed(6)))
-    : v.toFixed(precision);
-}
-
 /** 渲染带可选步进按钮与键盘上下键微调的精密数字输入框。 */
 export function NumberInput({
   value,
@@ -91,16 +72,22 @@ export function NumberInput({
   const [draft, setDraft] = useState<string>(() =>
     formatNumberDraft(value, precision, allowArbitraryStep),
   );
+  /** 每次提交或步进递增代际，确保受控父组件将 null/越界值兜底回原 value 时草稿仍严格重同步。 */
+  const [syncEpoch, setSyncEpoch] = useState(0);
 
   useEffect(() => {
     setDraft(formatNumberDraft(value, precision, allowArbitraryStep));
-  }, [value, precision, allowArbitraryStep]);
+  }, [value, precision, allowArbitraryStep, syncEpoch]);
 
   const commitDraft = (raw: string): void => {
     const trimmed = raw.trim();
     if (!trimmed) {
-      onChange(null);
-      setDraft("");
+      if (value !== null) {
+        onChange(null);
+        setSyncEpoch((n) => n + 1);
+      } else {
+        setDraft("");
+      }
       return;
     }
     const parsed = Number(trimmed);
@@ -109,13 +96,20 @@ export function NumberInput({
       return;
     }
     const next = clampAndRound(parsed, precision, allowArbitraryStep, min, max);
-    onChange(next);
+    if (next !== value) {
+      onChange(next);
+      setSyncEpoch((n) => n + 1);
+    }
     setDraft(formatNumberDraft(next, precision, allowArbitraryStep));
   };
 
   const nudge = (deltaMultiplier: 1 | -1): void => {
     if (disabled) return;
-    const base = value ?? min ?? 0;
+    const trimmed = draft.trim();
+    const parsedDraft = trimmed ? Number(trimmed) : Number.NaN;
+    const base = Number.isFinite(parsedDraft)
+      ? parsedDraft
+      : (value ?? min ?? 0);
     const next = clampAndRound(
       base + deltaMultiplier * resolvedStep,
       precision,
@@ -123,7 +117,10 @@ export function NumberInput({
       min,
       max,
     );
-    onChange(next);
+    if (next !== value) {
+      onChange(next);
+      setSyncEpoch((n) => n + 1);
+    }
     setDraft(formatNumberDraft(next, precision, allowArbitraryStep));
   };
 
@@ -137,6 +134,13 @@ export function NumberInput({
     } else if (e.key === "Enter") {
       commitDraft(draft);
     }
+  };
+
+  /** 阻止加减按钮 mousedown 默认夺焦，避免先触发 input blur 提前舍入草稿并造成双次 onChange。 */
+  const keepInputFocusOnStepperDown = (
+    e: MouseEvent<HTMLButtonElement>,
+  ): void => {
+    if (!disabled) e.preventDefault();
   };
 
   const stepperStyle = {
@@ -181,6 +185,7 @@ export function NumberInput({
             type="button"
             disabled={disabled}
             aria-label="减少数值"
+            onMouseDown={keepInputFocusOnStepperDown}
             onClick={() => nudge(-1)}
             style={stepperStyle}
           >
@@ -190,6 +195,7 @@ export function NumberInput({
             type="button"
             disabled={disabled}
             aria-label="增加数值"
+            onMouseDown={keepInputFocusOnStepperDown}
             onClick={() => nudge(1)}
             style={stepperStyle}
           >

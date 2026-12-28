@@ -6,6 +6,7 @@ import {
   useState,
   type RefObject,
 } from "react";
+import { useOverlayEscapeLayer } from "./overlay-stack.ts";
 
 /** 浮层相对触发按钮右侧的水平间距（像素，与 Tooltip 右侧间距统一，避开侧栏内边距与右边框）。 */
 const FLYOUT_GAP_PX = 14;
@@ -77,16 +78,10 @@ export function useNavFlyoutPosition({
     return undefined;
   }, [open, itemCount, updatePosition]);
 
+  useOverlayEscapeLayer(open, onRequestClose);
+
   useEffect(() => {
     if (!open) return undefined;
-
-    const handleKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopPropagation();
-        onRequestClose();
-      }
-    };
 
     const handleOutsideClick = (event: MouseEvent): void => {
       const target = event.target as Node | null;
@@ -109,12 +104,10 @@ export function useNavFlyoutPosition({
       onRequestClose();
     };
 
-    window.addEventListener("keydown", handleKeyDown, true);
     document.addEventListener("mousedown", handleOutsideClick);
     window.addEventListener("scroll", handleScroll, true);
     window.addEventListener("resize", updatePosition);
     return () => {
-      window.removeEventListener("keydown", handleKeyDown, true);
       document.removeEventListener("mousedown", handleOutsideClick);
       window.removeEventListener("scroll", handleScroll, true);
       window.removeEventListener("resize", updatePosition);

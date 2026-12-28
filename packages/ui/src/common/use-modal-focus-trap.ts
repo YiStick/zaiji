@@ -19,6 +19,7 @@ const TABBABLE_SELECTOR = [
   "input:not(:disabled):not([type='hidden'])",
   "select:not(:disabled)",
   "textarea:not(:disabled)",
+  "summary",
   "[tabindex]:not([tabindex='-1'])",
 ].join(",");
 
@@ -26,11 +27,51 @@ const activeTraps: FocusTrapEntry[] = [];
 let nextTrapOrder = 0;
 let trapListenerAttached = false;
 
-/** 枚举容器内所有可参与 Tab 循环的未禁用、非惰性后代节点。 */
+/** 校验元素及其全部祖先均处于真实可见（含 CSS 类 display:none 与闭合 <details> 折叠排除）、未退场、非惰性且未禁用的可聚焦态。 */
+function isVisiblyFocusable(el: HTMLElement): boolean {
+  if (el.hidden || (el as HTMLButtonElement).disabled === true) return false;
+  if (
+    el.closest("[hidden],[inert],[aria-hidden='true'],[data-state='exiting']")
+  ) {
+    return false;
+  }
+  if (el.tagName === "SUMMARY" && !el.hasAttribute("tabindex")) {
+    const parent = el.parentElement;
+    const firstSummary =
+      parent instanceof HTMLDetailsElement
+        ? Array.from(parent.children).find((c) => c.tagName === "SUMMARY")
+        : null;
+    if (el !== firstSummary) return false;
+  }
+  const hasComputed =
+    typeof window !== "undefined" &&
+    typeof window.getComputedStyle === "function";
+  if (hasComputed && window.getComputedStyle(el).visibility === "hidden") {
+    return false;
+  }
+  let cur: HTMLElement | null = el;
+  while (cur) {
+    if (cur.style.display === "none") return false;
+    if (hasComputed && window.getComputedStyle(cur).display === "none") {
+      return false;
+    }
+    const parent: HTMLElement | null = cur.parentElement;
+    if (parent instanceof HTMLDetailsElement && !parent.open) {
+      const firstSummary = Array.from(parent.children).find(
+        (child) => child.tagName === "SUMMARY",
+      );
+      if (cur !== firstSummary) return false;
+    }
+    cur = parent;
+  }
+  return true;
+}
+
+/** 枚举容器内所有可参与 Tab 循环的未禁用、非隐藏、非退场后代节点。 */
 function queryTabbableElements(container: HTMLElement): HTMLElement[] {
   return Array.from(
     container.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR),
-  ).filter((el) => !el.hidden && !el.closest("[inert],[aria-hidden='true']"));
+  ).filter(isVisiblyFocusable);
 }
 
 function handleDocumentTabKey(event: KeyboardEvent): void {
@@ -74,7 +115,8 @@ function syncTrapListener(): void {
 }
 
 /**
- * 在模态层打开期间将 Tab / Shift+Tab 闭环锁定于栈顶模态容器内，并在关闭时仅向仍连接于 DOM 的触发器归还焦点。
+ * 在模态层打开期间将 Tab / Shift+Tab 闭环锁定于栈顶模态容器内，
+ * 关闭时仅向仍连接、可见且未处于 exiting 退场态的触发器归还焦点，否则回落至下层活跃模态。
  * @param containerRef 模态面板 DOM 引用。
  * @param active 当前模态是否打开。
  * @param options 初始聚焦策略。
@@ -125,8 +167,23 @@ export function useModalFocusTrap(
       const idx = activeTraps.findIndex((item) => item.id === entry.id);
       if (idx >= 0) activeTraps.splice(idx, 1);
       syncTrapListener();
-      if (savedTrigger && savedTrigger.isConnected) {
+      if (
+        savedTrigger &&
+        savedTrigger.isConnected &&
+        isVisiblyFocusable(savedTrigger)
+      ) {
         savedTrigger.focus?.();
+        return;
+      }
+      const nextModal =
+        activeTraps[activeTraps.length - 1]?.containerRef.current;
+      if (
+        nextModal &&
+        nextModal.isConnected &&
+        isVisiblyFocusable(nextModal) &&
+        !nextModal.contains(document.activeElement)
+      ) {
+        nextModal.focus?.();
       }
     };
   }, [active, containerRef, initialFocus]);

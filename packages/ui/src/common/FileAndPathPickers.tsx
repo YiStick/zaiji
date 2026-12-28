@@ -161,6 +161,8 @@ export function FileDropzone({
       <input
         ref={inputRef}
         type="file"
+        tabIndex={-1}
+        aria-hidden="true"
         accept={accept}
         multiple={multiple}
         disabled={disabled}
