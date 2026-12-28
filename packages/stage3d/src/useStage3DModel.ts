@@ -1,5 +1,5 @@
 /** @file 3D 模型切模竞态中止与旧模型深度显存释放状态机 Hook。 */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   disposeThreeSubtree,
   isDisposedThreeRoot,
@@ -30,23 +30,32 @@ export function useStage3DModel(
   spec: Stage3DModelSpec | null,
   loader?: Stage3DModelLoader,
 ): Stage3DModelState {
+  const [reloadNonce, setReloadNonce] = useState(0);
+  const inFlightRef = useRef(false);
   const [state, setState] = useState<Stage3DModelState>({
     status: spec && loader ? "loading" : "idle",
     payload: null,
     errorMessage: null,
   });
+  const payloadDisposed =
+    state.payload !== null && isDisposedThreeRoot(state.payload.root);
 
   useEffect(() => {
     if (!spec || !loader) {
+      inFlightRef.current = false;
       setState({ status: "idle", payload: null, errorMessage: null });
       return undefined;
     }
 
     const controller = new AbortController();
     let cancelled = false;
+    inFlightRef.current = true;
     setState((prev) => ({
       status: "loading",
-      payload: prev.payload,
+      payload:
+        prev.payload && !isDisposedThreeRoot(prev.payload.root)
+          ? prev.payload
+          : null,
       errorMessage: null,
     }));
 
@@ -58,6 +67,7 @@ export function useStage3DModel(
           }
           return;
         }
+        inFlightRef.current = false;
         if (isDisposedThreeRoot(nextPayload.root)) {
           setState({
             status: "error",
@@ -75,6 +85,7 @@ export function useStage3DModel(
       })
       .catch((err: unknown) => {
         if (cancelled || controller.signal.aborted) return;
+        inFlightRef.current = false;
         setState({
           status: "error",
           payload: null,
@@ -84,18 +95,34 @@ export function useStage3DModel(
 
     return () => {
       cancelled = true;
+      inFlightRef.current = false;
       controller.abort();
     };
-  }, [spec, loader]);
+  }, [spec, loader, reloadNonce]);
 
-  /** 在新状态提交并卸载旧视口之后再释放旧模型子树，彻底杜绝切换期 Use-After-Dispose 与失败期显存泄漏。 */
+  /** 在新状态提交并卸载旧视口之后再释放旧模型子树；若根节点已销毁则单次重载自愈。 */
   useEffect(() => {
     const committed = state.payload;
     if (!committed) return undefined;
+    if (isDisposedThreeRoot(committed.root)) {
+      if (!inFlightRef.current) {
+        setReloadNonce((n) => n + 1);
+      }
+      return undefined;
+    }
     return () => {
-      disposeThreeSubtree(committed.root);
+      if (!isDisposedThreeRoot(committed.root)) {
+        disposeThreeSubtree(committed.root);
+      }
     };
-  }, [state.payload]);
+  }, [state.payload, payloadDisposed]);
 
+  if (payloadDisposed) {
+    return {
+      status: spec && loader ? "loading" : "idle",
+      payload: null,
+      errorMessage: null,
+    };
+  }
   return state;
 }

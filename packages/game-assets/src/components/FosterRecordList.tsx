@@ -122,6 +122,11 @@ export function FosterRecordList({
         <NoticeBanner tone="danger">
           {message || "寄养记录读取失败，请重新读取当前角色。"}
         </NoticeBanner>
+      ) : state === "unknown" ? (
+        <NoticeBanner tone="warning">
+          {message ||
+            "当前存档无法确认寄养记录状态（未知），请重新读取当前角色。"}
+        </NoticeBanner>
       ) : state !== "ready" ? (
         <NoticeBanner tone="info">
           {message || "当前快照尚未包含寄养记录，请重新读取当前角色。"}

@@ -45,11 +45,22 @@ export function createStageRenderSurface(
   let quality: Stage3DQualityTier = normalizeStage3DQuality(initialQuality);
   let samples = resolveSamples(renderer, quality);
   let target = createOffscreenRenderTarget(samples);
-  let directMode = samples === 0;
-  let lastW = 1;
-  let lastH = 1;
-  let lastDpr = 1;
+  let [directMode, lastW, lastH, lastDpr, disposed] = [
+    samples === 0,
+    1,
+    1,
+    1,
+    false,
+  ];
   const blit = createStageSurfaceBlit(target.texture);
+  const materialQuality = (): StageMaterialQuality =>
+    readStageMaterialQuality(renderer, samples, quality);
+  const snapshotState = (particleScale: number): StageRenderSurfaceState => ({
+    quality,
+    samples,
+    particleScale,
+    materialQuality: materialQuality(),
+  });
 
   function present(): void {
     const clear = renderer.autoClear;
@@ -63,11 +74,10 @@ export function createStageRenderSurface(
   }
 
   function resize(width: number, height: number, deviceRatio: number): number {
+    if (disposed) return 1;
     const safeW = Math.max(1, Math.floor(Number.isFinite(width) ? width : 1));
     const safeH = Math.max(1, Math.floor(Number.isFinite(height) ? height : 1));
-    lastW = safeW;
-    lastH = safeH;
-    lastDpr = deviceRatio;
+    [lastW, lastH, lastDpr] = [safeW, safeH, deviceRatio];
     const res = resolveStageRenderResolution(
       deviceRatio,
       safeW,
@@ -100,9 +110,6 @@ export function createStageRenderSurface(
     return res.particleScale;
   }
 
-  const materialQuality = (): StageMaterialQuality =>
-    readStageMaterialQuality(renderer, samples, quality);
-
   function withTarget(fn: () => void): void {
     const previous = renderer.getRenderTarget();
     const clear = renderer.autoClear;
@@ -127,6 +134,7 @@ export function createStageRenderSurface(
     },
     materialQuality,
     setQuality(next: Stage3DQualityTier): StageRenderSurfaceState {
+      if (disposed) return snapshotState(1);
       quality = normalizeStage3DQuality(next);
       const nextSamples = resolveSamples(renderer, quality);
       if (nextSamples !== samples) {
@@ -136,15 +144,10 @@ export function createStageRenderSurface(
         blit.setTexture(target.texture);
         old.dispose();
       }
-      const particleScale = resize(lastW, lastH, lastDpr);
-      return {
-        quality,
-        samples,
-        particleScale,
-        materialQuality: materialQuality(),
-      };
+      return snapshotState(resize(lastW, lastH, lastDpr));
     },
     async prepare(scene: Scene, view: Camera): Promise<void> {
+      if (disposed) return;
       const previous = renderer.getRenderTarget();
       let pending: Promise<unknown>;
       try {
@@ -162,6 +165,7 @@ export function createStageRenderSurface(
     },
     resize,
     model(scene: Scene, view: Camera, presentNow = true): void {
+      if (disposed) return;
       withTarget(() => {
         renderer.autoClear = true;
         renderer.render(scene, view);
@@ -169,6 +173,7 @@ export function createStageRenderSurface(
       });
     },
     stage(scene: Scene, view: Camera, stage: Scene): void {
+      if (disposed) return;
       withTarget(() => {
         renderer.autoClear = true;
         renderer.render(stage, view);
@@ -178,12 +183,15 @@ export function createStageRenderSurface(
       });
     },
     effects(draw: () => void): void {
+      if (disposed) return;
       withTarget(() => {
         draw();
         if (!directMode) present();
       });
     },
     dispose(): void {
+      if (disposed) return;
+      disposed = true;
       target.dispose();
       blit.dispose();
     },
