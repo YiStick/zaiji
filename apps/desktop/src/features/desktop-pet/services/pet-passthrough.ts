@@ -123,8 +123,10 @@ export function startPetPassthrough(
     busy = true;
     let nextDelay = ACTIVE_POLL_MS;
     try {
-      const pointer = await invoke<PetPointer>('get_pet_pointer');
-      if (!active) return;
+      const pointer = await invoke<PetPointer | undefined>('get_pet_pointer');
+      if (!active || !pointer || typeof pointer.x !== 'number' || typeof pointer.y !== 'number') {
+        return;
+      }
       syncFullscreen(Boolean(pointer.fullscreen));
       if (fullscreen) {
         [outsideStreak, insideStreak] = [0, 0];

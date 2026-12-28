@@ -142,7 +142,10 @@ describe('一图流 Canvas 渲染、二维码与槽位不可变变更', () => {
         }
       },
     );
-    const decoded = await decodeQrFromImageFile(new File(['x'], 'qr.png', { type: 'image/png' }));
+    const pngHeader = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+    const decoded = await decodeQrFromImageFile(
+      new File([pngHeader], 'qr.png', { type: 'image/png' }),
+    );
     expect(decoded).toBeNull();
     expect(revokeSpy).toHaveBeenCalledWith('blob:mock-qr');
     vi.unstubAllGlobals();

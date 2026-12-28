@@ -156,30 +156,35 @@ describe('AccountProfileRail、ArchiveHistory、ResourceSummary 与 HonorsPanel'
     expect(container.textContent).toContain('名称未识别 1 条');
 
     const onPageSizeChange = vi.fn();
-    render(
+    const validHonorData = {
+      name: '晴明',
+      achievements: [
+        {
+          id: 235,
+          name: '非酋·初级',
+          description: '连续 200 次未出 SSR',
+          finished: true,
+          claimed: true,
+          current: 200,
+          total: 200,
+          rewards: [{ id: 1, name: '勾玉', amount: 1000 }],
+        },
+      ],
+      badges: [{ id: 999999, name: '自定义徽章', description: '扩展', category: '纪念' }],
+    };
+    const honorView = render(
       <HonorsPanel
         pageSize={8}
         onPageSizeChange={onPageSizeChange}
-        data={{
-          name: '晴明',
-          errors: { honors: '荣誉接口超时' },
-          achievements: [
-            {
-              id: 235,
-              name: '非酋·初级',
-              description: '连续 200 次未出 SSR',
-              finished: true,
-              claimed: true,
-              current: 200,
-              total: 200,
-              rewards: [{ id: 1, name: '勾玉', amount: 1000 }],
-            },
-          ],
-          badges: [{ id: 999999, name: '自定义徽章', description: '扩展', category: '纪念' }],
-        }}
+        data={{ ...validHonorData, errors: { honors: '荣誉接口超时' } }}
       />,
     );
     expect(screen.getByText(/读取失败：荣誉接口超时/)).toBeTruthy();
+    expect(screen.getByText('成就数据读取失败，请重新读取账号。')).toBeTruthy();
+
+    honorView.rerender(
+      <HonorsPanel pageSize={8} onPageSizeChange={onPageSizeChange} data={validHonorData} />,
+    );
     selectChoiceOption('成就状态', '未完成');
     expect(screen.getByText('没有找到符合条件的数据')).toBeTruthy();
 

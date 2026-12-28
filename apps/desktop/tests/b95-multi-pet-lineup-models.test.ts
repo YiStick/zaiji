@@ -76,8 +76,9 @@ describe('b95 lineup-slot-summary 与 lineup-bridge-soul 分支', () => {
     } as CharacterRecord;
     const sixSame = Array.from({ length: 6 }, (_, i) => makeSoul(300010, { uid: `p-${i}` }));
     const sixRes = deriveSoulRequirementFromEquipped(sixSame, hero);
-    expect(sixRes.pattern).toBe('broken');
+    expect(sixRes.pattern).toBe('4+2');
     expect(sixRes.mainSetId).toBe('300010');
+    expect(sixRes.subSetId).toBeNull();
 
     // 含无效 suitId 与未知首领名（走 soul.name 与 '' 回退）及无效果套装。
     const weirdSouls: SoulRecord[] = [

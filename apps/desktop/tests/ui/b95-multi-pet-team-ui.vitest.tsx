@@ -89,7 +89,8 @@ describe('b95 team-presets 组件交互与边界分支', () => {
       <TeamPresetPanel snapshot={snap} presets={{ status: 'invalid' }} goToReading={vi.fn()} />,
     );
     expect(screen.getByRole('alert')).toBeTruthy();
-    expect(screen.getByText(/本次队伍预设读取失败/)).toBeTruthy();
+    expect(screen.getByText('队伍预设读取失败')).toBeTruthy();
+    expect(screen.getByText(/本次队伍预设采集异常（read-fail）/)).toBeTruthy();
     r1.unmount();
 
     const r2 = render(

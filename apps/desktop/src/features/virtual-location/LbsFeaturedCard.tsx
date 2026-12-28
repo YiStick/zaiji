@@ -47,7 +47,7 @@ export function LbsFeaturedCard({ item, resolvingKey, onPickSpot }: LbsFeaturedC
                 size="xs"
                 variant="secondary"
                 className="location-lbs-spot-btn"
-                disabled={resolvingKey !== null}
+                disabled={resolvingKey !== null && spot.coords === null}
                 onClick={() => onPickSpot(spot, spotKey)}
               >
                 {busy ? '定位中…' : spot.name}

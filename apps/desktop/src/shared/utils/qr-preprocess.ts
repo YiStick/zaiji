@@ -10,6 +10,76 @@ export interface RgbaImage {
   readonly height: number;
 }
 
+/**
+ * 读取上传图片前 32 字节魔数头，兼容 WebView2 原生 Blob.arrayBuffer 与测试环境 FileReader。
+ * @param blob 待检测文件分片或 Blob。
+ * @returns 前缀字节数组。
+ */
+export async function readQrImageMagicHeader(blob: Blob): Promise<Uint8Array> {
+  const head = blob.slice(0, 32);
+  if (typeof head.arrayBuffer === 'function') {
+    return new Uint8Array(await head.arrayBuffer());
+  }
+  return new Promise<Uint8Array>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () =>
+      resolve(
+        reader.result instanceof ArrayBuffer ? new Uint8Array(reader.result) : new Uint8Array(),
+      );
+    reader.onerror = () => reject(new Error('图片头读取失败'));
+    reader.readAsArrayBuffer(head);
+  });
+}
+
+/**
+ * 校验字节前缀是否命中安全光栅图像格式白名单（PNG / JPEG / WebP / GIF87a / GIF89a / BMP），拦截伪装扩展名的 SVG/HTML。
+ * @param bytes 文件头部字节。
+ * @returns 是否为受支持的光栅图片魔数。
+ */
+export function isRasterQrImageBytes(bytes: Uint8Array): boolean {
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  ) {
+    return true;
+  }
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return true;
+  }
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    return true;
+  }
+  if (
+    bytes.length >= 6 &&
+    bytes[0] === 0x47 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x38 &&
+    (bytes[4] === 0x37 || bytes[4] === 0x39) &&
+    bytes[5] === 0x61
+  ) {
+    return true;
+  }
+  return bytes.length >= 26 && bytes[0] === 0x42 && bytes[1] === 0x4d;
+}
+
 /** 计算像素亮度值（0~255）。@param data RGBA 缓冲区。@param offset 像素起始偏移。@returns 灰度亮度。 */
 function pixelLuma(data: Uint8ClampedArray, offset: number): number {
   return 0.299 * data[offset] + 0.587 * data[offset + 1] + 0.114 * data[offset + 2];
