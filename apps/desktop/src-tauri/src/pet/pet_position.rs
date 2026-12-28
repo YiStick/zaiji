@@ -135,13 +135,15 @@ pub(crate) async fn get_desktop_pet_position(
     Ok(read_position_config(&app))
 }
 
-/// 切换 5 点快捷锚点：保存新锚点、清空旧拖动记忆，并在桌宠开启时立即移动到目标位置。
+/// 切换 5 点快捷锚点（仅允许主工作台窗口发起）：保存新锚点、清空旧拖动记忆，并在桌宠开启时立即移动到目标位置。
 #[tauri::command]
 pub(crate) async fn set_desktop_pet_position_anchor(
+    window: tauri::WebviewWindow,
     app: AppHandle,
     control: tauri::State<'_, PetControl>,
     anchor: PetPositionAnchor,
 ) -> Result<PetPositionConfig, String> {
+    crate::window_acl::require_main_window(&window)?;
     let _guard = control.0.lock().await;
     let path = position_config_path(&app)?;
     let mut config = read_position_config_at(&path);
@@ -153,13 +155,15 @@ pub(crate) async fn set_desktop_pet_position_anchor(
     Ok(config)
 }
 
-/// 切换是否记忆桌崽上次关闭的位置。
+/// 切换是否记忆桌崽上次关闭的位置（仅允许主工作台窗口发起）。
 #[tauri::command]
 pub(crate) async fn set_desktop_pet_remember_position(
+    window: tauri::WebviewWindow,
     app: AppHandle,
     control: tauri::State<'_, PetControl>,
     remember: bool,
 ) -> Result<PetPositionConfig, String> {
+    crate::window_acl::require_main_window(&window)?;
     let _guard = control.0.lock().await;
     let path = position_config_path(&app)?;
     let mut config = read_position_config_at(&path);
@@ -169,12 +173,14 @@ pub(crate) async fn set_desktop_pet_remember_position(
     Ok(config)
 }
 
-/// 恢复桌崽默认位置配置（右下角 + 开启记忆上次关闭位置），若桌宠已开启则立即归位。
+/// 恢复桌崽默认位置配置（仅允许主工作台窗口发起），若桌宠已开启则立即归位。
 #[tauri::command]
 pub(crate) async fn reset_desktop_pet_position(
+    window: tauri::WebviewWindow,
     app: AppHandle,
     control: tauri::State<'_, PetControl>,
 ) -> Result<PetPositionConfig, String> {
+    crate::window_acl::require_main_window(&window)?;
     let _guard = control.0.lock().await;
     let path = position_config_path(&app)?;
     let config = PetPositionConfig::default();

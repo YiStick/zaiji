@@ -125,14 +125,15 @@ pub(crate) async fn get_desktop_pet_enabled(
     Ok(enabled)
 }
 
-// 应用、保存并广播开关；开启前强制核验本地模型存在，缺失时阻止弹窗并返回中文提示。
+// 应用、保存并广播开关（仅允许主工作台或桌崽窗口自身发起）；开启前强制核验本地模型存在。
 #[tauri::command]
 pub(crate) async fn set_desktop_pet_enabled(
-    // app 为当前助手，control 为操作锁，enabled 为用户目标状态。
+    caller: tauri::WebviewWindow,
     app: AppHandle,
     control: tauri::State<'_, PetControl>,
     enabled: bool,
 ) -> Result<bool, String> {
+    crate::window_acl::require_main_or_pet_window(&caller)?;
     // guard、previous 用于串行变更及失败回滚；损坏配置可用本次选择修复。
     let _guard = control.0.lock().await;
     if enabled {

@@ -124,7 +124,13 @@ pub(crate) async fn run_full_installer_flow(
     let app_handle = app.clone();
     std::thread::spawn(move || {
         std::thread::sleep(std::time::Duration::from_millis(600));
-        crate::app_windows::quit_pingan_pet(app_handle);
+        let main_app = app_handle.clone();
+        if app_handle
+            .run_on_main_thread(move || crate::app_windows::exit_application(&main_app))
+            .is_err()
+        {
+            app_handle.exit(0);
+        }
     });
     Ok(ApplyUpdateResult {
         applied_mode: "full",

@@ -68,13 +68,15 @@ pub(crate) async fn get_desktop_pet_render_precision(
     read_precision_at(&precision_path(&app)?)
 }
 
-/// Tauri 命令：校验、原子保存并向主窗口与独立桌宠窗口广播渲染精度变更。
+/// Tauri 命令：校验、原子保存并向主窗口与独立桌宠窗口广播渲染精度变更（仅允许主工作台窗口发起）。
 #[tauri::command]
 pub(crate) async fn set_desktop_pet_render_precision(
+    window: tauri::WebviewWindow,
     app: AppHandle,
     control: tauri::State<'_, PetControl>,
     precision: String,
 ) -> Result<String, String> {
+    crate::window_acl::require_main_window(&window)?;
     let _guard = control.0.lock().await;
     let normalized = normalize_stored_render_precision(&precision)?;
     save_precision_at(&precision_path(&app)?, normalized)?;

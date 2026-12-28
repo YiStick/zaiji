@@ -129,13 +129,15 @@ pub(crate) async fn get_desktop_pet_character(
     read_character(&app)
 }
 
-// 保存选择并通知两个窗口；模型由桌宠页面卸载旧场景后重新载入。
+// 保存选择并通知两个窗口（仅允许主工作台或桌崽右键菜单发起）；模型由桌宠页面卸载旧场景后重新载入。
 #[tauri::command]
 pub(crate) async fn set_desktop_pet_character(
+    caller: tauri::WebviewWindow,
     app: AppHandle,
     control: tauri::State<'_, PetControl>,
     character: String,
 ) -> Result<String, String> {
+    crate::window_acl::require_main_or_pet_window(&caller)?;
     let _guard = control.0.lock().await;
     apply_character_locked(&app, &character)?;
     Ok(character)

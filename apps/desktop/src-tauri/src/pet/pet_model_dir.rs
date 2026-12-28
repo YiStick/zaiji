@@ -9,14 +9,12 @@ use crate::{
     },
 };
 use serde::{Deserialize, Serialize};
-use std::{
-    fs,
-    path::{Path, PathBuf},
-    sync::{OnceLock, RwLock},
-};
+#[rustfmt::skip]
+use std::{fs, path::{Path, PathBuf}, sync::{OnceLock, RwLock}};
 use tauri::{AppHandle, Manager, State, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 
+// 模型存储目录配置子目录、文件名与已审批自定义路径缓存。
 const DIR_CONFIG_SUBDIR: &str = "settings";
 const DIR_CONFIG_FILE: &str = "pet-model-dir.json";
 static ROOT_CACHE: OnceLock<RwLock<Option<(PathBuf, PathBuf, PathBuf)>>> = OnceLock::new();
@@ -42,11 +40,13 @@ pub(crate) struct PetModelMigrationResult {
     pub migrated_bytes: u64,
 }
 
+/// 解析应用数据目录下的默认桌崽模型存储根目录（`app_data_dir()/pet-models`）。
 #[rustfmt::skip]
 fn default_pet_models_root<R: tauri::Runtime>(app: &AppHandle<R>) -> Result<PathBuf, String> {
     app.path().app_data_dir().map(|r| r.join("pet-models")).map_err(|e| format!("无法定位默认桌崽模型目录：{e}"))
 }
 
+/// 解析模型存储目录自定义配置文件路径（`app_data_dir()/settings/pet-model-dir.json`）。
 #[rustfmt::skip]
 fn dir_config_path<R: tauri::Runtime>(app: &AppHandle<R>) -> Result<PathBuf, String> {
     app.path().app_data_dir().map(|r| r.join(DIR_CONFIG_SUBDIR).join(DIR_CONFIG_FILE)).map_err(|e| format!("无法定位模型目录配置文件：{e}"))
@@ -174,12 +174,13 @@ pub(crate) async fn set_pet_model_storage_dir(
     target_dir: Option<String>,
 ) -> Result<PetModelMigrationResult, String> {
     crate::window_acl::require_main_window(&window)?;
-    let _migration_guard = downloads.try_begin_migration()?;
-    let (default_root, config_path) = (default_pet_models_root(&app)?, dir_config_path(&app)?);
+    let migration_guard = downloads.try_begin_migration()?;
     #[rustfmt::skip]
     let target_path = target_dir.as_deref().map(str::trim).filter(|s| !s.is_empty()).map(PathBuf::from);
     let _pet_guard = control.0.lock().await;
     tauri::async_runtime::spawn_blocking(move || {
+        let _migration_guard = migration_guard;
+        let (default_root, config_path) = (default_pet_models_root(&app)?, dir_config_path(&app)?);
         if let Some(ref target) = target_path {
             validate_custom_storage_dir_path(target)?;
             let current_root = resolve_pet_models_root_with(&default_root, &config_path)?;

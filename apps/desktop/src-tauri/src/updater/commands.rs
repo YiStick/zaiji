@@ -187,7 +187,13 @@ pub(crate) fn relaunch_after_update(window: WebviewWindow, app: AppHandle) -> Re
     let app_handle = app.clone();
     std::thread::spawn(move || {
         std::thread::sleep(std::time::Duration::from_millis(250));
-        crate::app_windows::quit_pingan_pet(app_handle);
+        let main_app = app_handle.clone();
+        if app_handle
+            .run_on_main_thread(move || crate::app_windows::exit_application(&main_app))
+            .is_err()
+        {
+            app_handle.exit(0);
+        }
     });
     Ok(())
 }

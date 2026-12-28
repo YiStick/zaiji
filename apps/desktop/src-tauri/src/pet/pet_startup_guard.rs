@@ -134,12 +134,14 @@ pub(crate) fn check_manual_enable_allowed(
     Err(MANUAL_ENABLE_MISSING_MODEL_ERROR.into())
 }
 
-/// Tauri 命令：主窗口挂载后取走并清空一次性启动自动关闭提示。
+/// Tauri 命令：仅允许主工作台窗口挂载后取走并清空一次性启动自动关闭提示。
 #[tauri::command]
 pub(crate) fn take_pet_startup_notice(
+    window: tauri::WebviewWindow,
     notice: tauri::State<'_, PetStartupNotice>,
-) -> Option<String> {
-    notice.take()
+) -> Result<Option<String>, String> {
+    crate::window_acl::require_main_window(&window)?;
+    Ok(notice.take())
 }
 
 #[cfg(test)]
