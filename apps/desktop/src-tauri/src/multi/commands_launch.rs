@@ -135,18 +135,21 @@ pub(crate) fn end_launch_batch(
     batch::end_launch_batch(token, &services)
 }
 
-/// 读取当前批次的预读诊断报告。
+/// 读取当前批次的预读诊断报告（仅允许主工作台窗口调用）。
 #[tauri::command]
 pub(crate) fn launch_batch_diagnostics(
+    window: WebviewWindow,
     token: String,
     state: State<'_, MultiHost>,
 ) -> Result<PrefetchReport, String> {
+    require_main_window(&window)?;
     batch::launch_batch_diagnostics(token, &state.services()?.launch)
 }
 
-/// 校验用户选择的游戏根目录是否包含 Launch.exe 与 bin/onmyoji.exe。
+/// 校验用户选择的游戏根目录是否包含 `Launch.exe` 与 `bin/onmyoji.exe`（仅允许主工作台窗口调用）。
 #[tauri::command]
-pub(crate) fn validate_game_root(root: String) -> Result<(), String> {
+pub(crate) fn validate_game_root(window: WebviewWindow, root: String) -> Result<(), String> {
+    require_main_window(&window)?;
     multi_launch::validate_game_root(root)
 }
 
@@ -166,9 +169,12 @@ pub(crate) async fn force_close_instance(
     .map_err(|error| error.to_string())?
 }
 
-/// 并行探测网易相关域名连通性。
+/// 并行探测网易相关域名连通性（仅允许主工作台窗口调用）。
 #[tauri::command]
-pub(crate) async fn probe_netease_network() -> Result<Vec<NetworkProbeItem>, String> {
+pub(crate) async fn probe_netease_network(
+    window: WebviewWindow,
+) -> Result<Vec<NetworkProbeItem>, String> {
+    require_main_window(&window)?;
     tauri::async_runtime::spawn_blocking(multi_network_probe::probe_netease_network)
         .await
         .map_err(|error| error.to_string())?

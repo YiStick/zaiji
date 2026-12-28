@@ -15,15 +15,17 @@ use zaiji_multi_launch::{
     window::multi_window_resize::ResizeTuning,
 };
 
-/// 查询主显示器可用工作区物理尺寸。
+/// 查询主显示器可用工作区物理尺寸（仅允许主工作台窗口调用）。
 #[tauri::command]
-pub(crate) fn get_layout_work_area() -> Result<WorkArea, String> {
+pub(crate) fn get_layout_work_area(window: WebviewWindow) -> Result<WorkArea, String> {
+    require_main_window(&window)?;
     multi_layout::get_layout_work_area()
 }
 
-/// 枚举当前全部可用显示器及其工作区、DPI 与估算边框。
+/// 枚举当前全部可用显示器及其工作区、DPI 与估算边框（仅允许主工作台窗口调用）。
 #[tauri::command]
-pub(crate) fn list_layout_monitors() -> Result<Vec<LayoutMonitor>, String> {
+pub(crate) fn list_layout_monitors(window: WebviewWindow) -> Result<Vec<LayoutMonitor>, String> {
+    require_main_window(&window)?;
     multi_monitors::list_layout_monitors()
 }
 

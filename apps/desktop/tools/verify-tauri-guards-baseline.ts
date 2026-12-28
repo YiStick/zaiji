@@ -4,7 +4,7 @@
 export interface TauriGuardsBaseline {
   /** 允许跨主窗口与辅助浮窗共享调用的低敏只读或统一日志汇命令白名单。 */
   readonly sharedReadonlyCommands: ReadonlySet<string>;
-  /** 存量待在 PR-11 收紧精确窗口 ACL 的历史命令冻结集合（严禁新增，只许递减至空）。 */
+  /** 历史待收紧窗口 ACL 的豁免命令集合（全仓已清零收口至三层显式窗口 ACL，严禁新增）。 */
   readonly legacyPendingAclCommands: ReadonlySet<string>;
   /** 存量非主线程同步调用 WebviewWindow UI 方法的文件配额（严禁新增，PR-11 清零）。 */
   readonly legacyOffThreadWindowSyncQuota: Readonly<Record<string, number>>;
@@ -27,24 +27,8 @@ export const SHARED_READONLY_TAURI_COMMANDS: ReadonlySet<string> = new Set([
   'list_installed_pet_models',
 ]);
 
-/** 存量待在 PR-11 补齐三档精确窗口 ACL 的历史命令冻结清单（新增任何未授权命令立即阻断）。 */
-export const LEGACY_PENDING_ACL_COMMANDS: ReadonlySet<string> = new Set([
-  'audio_status',
-  'bring_instances_to_front',
-  'get_game_settings',
-  'get_layout_work_area',
-  'get_recovery_summary',
-  'instance_status',
-  'instance_window_ready',
-  'launch_batch_diagnostics',
-  'list_instance_geometries',
-  'list_instance_readiness',
-  'list_layout_monitors',
-  'list_multi_accounts',
-  'probe_netease_network',
-  'validate_game_root',
-  'wait_instance_window',
-]);
+/** 历史待收紧窗口 ACL 的豁免命令集合（全仓已 100% 清零收口至显式三层窗口权限守卫，严禁回退）。 */
+export const LEGACY_PENDING_ACL_COMMANDS: ReadonlySet<string> = new Set();
 
 /** 存量非主线程同步阻塞 UI 窗口方法配额（全仓已清零收口至 `run_on_main_thread`，严禁回退）。 */
 export const LEGACY_OFF_THREAD_WINDOW_SYNC_QUOTA: Readonly<Record<string, number>> = {};
