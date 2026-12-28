@@ -1,4 +1,4 @@
-/** @file 验证升级维护页的模板接入点，防止 Tauri 模板变化后退回默认卸载。 */
+/** @file 验证升级维护页的模板接入点、perMachine 特权源隔离卸载与计划任务清理契约。 */
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { prepareNsisTemplate } from '../tools/prepare-nsis-template';
@@ -9,7 +9,7 @@ const upstream = readFileSync(
   'utf8',
 );
 
-it('在维护页显示、被动安装、英文默认安装目录与旧卸载参数分支接入升级保护', () => {
+it('在维护页显示、被动安装、英文默认安装目录与特权隔离旧卸载分支接入升级保护', () => {
   /** template 必须在判断安装模式前确定默认操作，离页时读取选择，且默认安装目录为英文 Zaiji。 */
   const template = prepareNsisTemplate(upstream);
   expect(template).toContain('!define INSTALLDIRNAME "Zaiji"');
@@ -28,14 +28,21 @@ it('在维护页显示、被动安装、英文默认安装目录与旧卸载参�
   expect(template).toContain('    !insertmacro ZaijiFocusMaintenanceOption\n    nsDialogs::Show');
   expect(template).toContain('  reinst_uninstall:\n    HideWindow');
   expect(template).toContain(
-    '      !insertmacro ZaijiAppendSafeOldUninstallArgs\n      StrCpy $R1 "$R1 _?=$4"',
+    '    ${Else}\n' +
+      '      !insertmacro ZaijiPrepareSafeOldUninstall\n' +
+      '      !insertmacro ZaijiAppendSafeOldUninstallArgs\n' +
+      '      !insertmacro ZaijiExecuteSafeOldUninstall\n' +
+      '    ${EndIf}',
   );
+  expect(template).toContain('  !insertmacro ZaijiCheckMainBinaryRunningInstall');
+  expect(template).toContain('  !insertmacro un.ZaijiCheckMainBinaryRunningUninstall');
+  expect(template).not.toContain('CheckIfAppIsRunning "$INSTDIR\\${MAINBINARYNAME}.exe"');
   expect(template).toContain(
     '{{#each language_files}}\n  !include "{{this}}"\n{{/each}}\n!insertmacro ZaijiOverrideZhCnStrings',
   );
 });
 
-it('维护页升级默认第二项直接覆盖安装（$R0 = 1 -> 2），同版本与降级维持第一项（1）', () => {
+it('维护页升级默认第二项直接覆盖安装，且严禁管理员安装器 ExecWait 执行 HKCU UninstallString', () => {
   /** hooks 为实际并入模板的维护宏，仅升级页预选直接覆盖安装，其余分支保持第一项。 */
   const hooks = readFileSync(
     new URL('../src-tauri/windows/installer-hooks.nsh', import.meta.url),
@@ -51,7 +58,20 @@ it('维护页升级默认第二项直接覆盖安装（$R0 = 1 -> 2），同版�
       '    ${EndIf}\n' +
       '  ${EndIf}',
   );
-  expect(hooks).toContain('StrCpy $R1 "$R1 /UPDATE /P"');
+  expect(hooks).toContain('ExecWait \'"$4\\uninstall.exe" /UPDATE /P _?=$4\' $0');
+  expect(hooks).not.toContain('ReadRegStr $R1 HKCU "${UNINSTKEY}" "UninstallString"\n  StrCpy $R1');
+  expect(hooks).not.toContain('SetFileAttributesW');
+  expect(hooks).not.toContain('nsExec::ExecToStack');
+  expect(hooks).toContain('!macro ZaijiRemoveAutostartTask');
+  expect(hooks).toContain('!macro ZaijiWaitExeExitIfUpdating');
+  const tauriConf = JSON.parse(
+    readFileSync(new URL('../src-tauri/tauri.conf.json', import.meta.url), 'utf8'),
+  ) as { bundle?: { windows?: { nsis?: { installMode?: string } } } };
+  const testConf = JSON.parse(
+    readFileSync(new URL('../src-tauri/tauri.test.conf.json', import.meta.url), 'utf8'),
+  ) as { bundle?: { windows?: { nsis?: { installMode?: string } } } };
+  expect(tauriConf.bundle?.windows?.nsis?.installMode).toBe('perMachine');
+  expect(testConf.bundle?.windows?.nsis?.installMode).toBe('perMachine');
 });
 
 it('安装后清理旧读取组件，且绝不删除当前使用的组件', () => {
@@ -85,6 +105,7 @@ it('安装后清理旧读取组件，且绝不删除当前使用的组件', () =
   expect(current.length).toBeGreaterThanOrEqual(4);
   for (const name of removed) expect(current).not.toContain(name);
 });
+
 it('上游维护页定位失效时拒绝生成模板', () => {
   expect(() =>
     prepareNsisTemplate(upstream.replace('    Call PageLeaveReinstall', '    Call ChangedPage')),

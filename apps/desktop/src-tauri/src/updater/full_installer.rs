@@ -117,7 +117,7 @@ pub(crate) async fn run_full_installer_flow(
     );
     let spawn_res = Command::new(&installer_path)
         .current_dir(work_dir)
-        .arg("/UPDATE")
+        .args(["/UPDATE", "/P", "/R"])
         .spawn();
     drop(locked_installer);
     spawn_res.map_err(|e| format!("无法启动安装程序：{e}"))?;

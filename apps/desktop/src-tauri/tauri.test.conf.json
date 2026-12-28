@@ -5,7 +5,7 @@
     "targets": ["nsis"],
     "windows": {
       "nsis": {
-        "installMode": "currentUser",
+        "installMode": "perMachine",
         "languages": ["SimpChinese"],
         "displayLanguageSelector": false,
         "compression": "zlib"

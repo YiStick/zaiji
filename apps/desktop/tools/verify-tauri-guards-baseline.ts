@@ -35,7 +35,6 @@ export const LEGACY_PENDING_ACL_COMMANDS: ReadonlySet<string> = new Set([
   'fetch_profile_collection_roster',
   'fetch_remote_pet_catalog',
   'fetch_workbench_notice',
-  'get_autostart_enabled',
   'get_game_settings',
   'get_layout_work_area',
   'get_lineup_export_dir',
@@ -80,33 +79,8 @@ export const LEGACY_OFF_THREAD_WINDOW_SYNC_QUOTA: Readonly<Record<string, number
   'apps/desktop/src-tauri/src/multi/host.rs': 3,
 };
 
-/** 存量 `src-tauri/src` 裸 `create_dir_all` 配额（`win_security.rs` 为受控安全原语定义本身，豁免统计）。 */
-export const LEGACY_TAURI_CREATE_DIR_ALL_QUOTA: Readonly<Record<string, number>> = {
-  'apps/desktop/src-tauri/src/client_settings.rs': 1,
-  'apps/desktop/src-tauri/src/diagnostics/bundle_export.rs': 1,
-  'apps/desktop/src-tauri/src/diagnostics/dest_guard.rs': 1,
-  'apps/desktop/src-tauri/src/legacy_data_migration.rs': 1,
-  'apps/desktop/src-tauri/src/lineup_export_fs.rs': 2,
-  'apps/desktop/src-tauri/src/official_banner/manifest.rs': 1,
-  'apps/desktop/src-tauri/src/official_banner/sync.rs': 1,
-  'apps/desktop/src-tauri/src/pet/pet_builtin_model.rs': 4,
-  'apps/desktop/src-tauri/src/pet/pet_character.rs': 1,
-  'apps/desktop/src-tauri/src/pet/pet_model_archive.rs': 3,
-  'apps/desktop/src-tauri/src/pet/pet_model_dev_import.rs': 3,
-  'apps/desktop/src-tauri/src/pet/pet_model_dir.rs': 1,
-  'apps/desktop/src-tauri/src/pet/pet_model_download.rs': 1,
-  'apps/desktop/src-tauri/src/pet/pet_model_migrate.rs': 1,
-  'apps/desktop/src-tauri/src/pet/pet_model_path_check.rs': 1,
-  'apps/desktop/src-tauri/src/pet/pet_model_store.rs': 2,
-  'apps/desktop/src-tauri/src/pet/pet_position_store.rs': 1,
-  'apps/desktop/src-tauri/src/pet/pet_render_precision.rs': 1,
-  'apps/desktop/src-tauri/src/pet/pet_startup_guard.rs': 1,
-  'apps/desktop/src-tauri/src/reader/avatar_cache.rs': 1,
-  'apps/desktop/src-tauri/src/reader/reader_cleanup.rs': 1,
-  'apps/desktop/src-tauri/src/snapshot_export_io.rs': 1,
-  'apps/desktop/src-tauri/src/updater/apply.rs': 5,
-  'apps/desktop/src-tauri/src/updater/install_swap.rs': 3,
-};
+/** 存量 `src-tauri/src` 裸 `create_dir_all` 配额（全仓已清零收口至安全目录原语，严禁回退）。 */
+export const LEGACY_TAURI_CREATE_DIR_ALL_QUOTA: Readonly<Record<string, number>> = {};
 
 /** 默认生效的 Tauri 原生静态门禁基线。 */
 export const DEFAULT_TAURI_GUARDS_BASELINE: TauriGuardsBaseline = {

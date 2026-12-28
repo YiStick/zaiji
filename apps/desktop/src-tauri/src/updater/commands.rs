@@ -1,24 +1,31 @@
 //! 应用增量更新 Tauri IPC 命令入口：版本查询、验签检查、下载应用、取消与更新后重启。
 
+#[rustfmt::skip]
 use super::{
-    download::fetch_manifest_text,
-    download_guard::{UpdateProgress, UpdaterState, emit_update_progress},
+    download::fetch_manifest_text, download_guard::{UpdateProgress, UpdaterState, emit_update_progress},
     full_installer::run_full_installer_flow,
     manifest::{ApplyUpdateResult, UpdateCheckResult, build_latest_manifest_url, is_newer_version},
-    pending_restart::{
-        build_available_check, build_ready_to_restart_apply, build_ready_to_restart_check,
-        detect_pending_restart,
-    },
-    runner::{
-        current_install_context, prepare_locked_work_dir, run_delta_flow, select_matching_delta,
-    },
+    pending_restart::{build_available_check, build_ready_to_restart_apply, build_ready_to_restart_check, detect_pending_restart},
+    runner::{current_install_context, prepare_locked_work_dir, run_delta_flow, select_matching_delta},
     verify::{PublicKeyStatus, configured_public_key, verify_envelope_with_key},
-    wait_pid::spawn_relaunch_waiting_self,
-    win_registry::sync_uninstall_display_version,
+    wait_pid::spawn_relaunch_waiting_self, win_registry::sync_uninstall_display_version,
 };
-use crate::window_acl::require_main_window;
+use crate::{protocol_utils::is_forbidden_file_reparse, window_acl::require_main_window};
+use std::{fs, path::Path};
 use tauri::{AppHandle, State, WebviewWindow, ipc::Channel};
 use zaiji_multi_launch::storage::safe_remove::safe_remove_tree;
+
+/// 增量更新回退完整安装包前，在已锁定的 `work_dir` 内先行清理差分压缩包与中间解压产出，释放磁盘空间。
+fn clean_delta_temp_artifacts(work_dir: &Path, delta_asset: &str) {
+    let _ = safe_remove_tree(&work_dir.join("extracted"), work_dir);
+    let _ = safe_remove_tree(&work_dir.join("outputs"), work_dir);
+    let zip_path = work_dir.join(delta_asset);
+    if fs::symlink_metadata(&zip_path)
+        .is_ok_and(|m| m.is_file() && !is_forbidden_file_reparse(&zip_path, &m))
+    {
+        let _ = fs::remove_file(&zip_path);
+    }
+}
 
 /// 读取当前客户端编译版本号。
 #[tauri::command]
@@ -54,13 +61,8 @@ pub(crate) async fn check_app_update(
     }
     let (matched_delta, fallback_reason) =
         select_matching_delta(&manifest, &exe_path, &install_dir, is_dev).await;
-    Ok(build_available_check(
-        current_version,
-        manifest,
-        matched_delta.as_ref(),
-        fallback_reason,
-        is_dev,
-    ))
+    #[rustfmt::skip]
+    return Ok(build_available_check(current_version, manifest, matched_delta.as_ref(), fallback_reason, is_dev));
 }
 
 /// 下载并执行增量差分更新；若已落盘待重启则幂等返回，否则失败时自动回退完整 NSIS `/UPDATE` 安装。
@@ -90,14 +92,8 @@ pub(crate) async fn download_and_apply_update(
     }
     let (exe_path, install_dir, is_dev) = current_install_context()?;
     if detect_pending_restart(&state, &manifest, &exe_path, &install_dir, is_dev).await {
-        emit_update_progress(
-            &on_event,
-            "done",
-            "delta",
-            0,
-            None,
-            "增量更新已就绪，请重启应用生效",
-        );
+        #[rustfmt::skip]
+        emit_update_progress(&on_event, "done", "delta", 0, None, "增量更新已就绪，请重启应用生效");
         return Ok(build_ready_to_restart_apply(manifest.version));
     }
 
@@ -140,6 +136,7 @@ pub(crate) async fn download_and_apply_update(
                         let _ = safe_remove_tree(&work_dir, &staging);
                         return Err("已取消更新下载。".into());
                     }
+                    clean_delta_temp_artifacts(&work_dir, &delta.asset_file);
                     crate::diagnostics::backend_log::warn(
                         "ui",
                         &format!("增量更新应用失败，自动回退完整覆盖安装包：{err}"),

@@ -24,18 +24,33 @@ export function prepareNsisTemplate(upstream: string): string {
   const localAppDataDir = 'StrCpy $INSTDIR "$LOCALAPPDATA\\${PRODUCTNAME}"';
   /** showPage 为维护页显示前的分支；必须先确定默认值，被动模式才能直接离开。 */
   const showPage = '  ${If} $PassiveMode = 1\n    Call PageLeaveReinstall';
+  /** detectExistingUninst 为维护页探测既有安装的入口，需兼容 currentUser -> perMachine 跨 HKCU 回查。 */
+  const detectExistingUninst =
+    '  ReadRegStr $R0 SHCTX "${UNINSTKEY}" ""\n' +
+    '  ReadRegStr $R1 SHCTX "${UNINSTKEY}" "UninstallString"';
+  /** readDisplayVersion 为维护页与静默降级守卫读取已装版本号的锚点（共 2 处）。 */
+  const readDisplayVersion = '    ReadRegStr $R0 SHCTX "${UNINSTKEY}" "DisplayVersion"';
   /** readSelection 为离开维护页时读取选项的入口。 */
   const readSelection = 'Function PageLeaveReinstall\n  ${NSD_GetState} $R2 $R1';
   /** focusSelection 保证通过键盘确认时看到的焦点与默认操作一致。 */
   const focusSelection = '    ${NSD_SetFocus} $R2\n    nsDialogs::Show';
-  /** beforeOldUninstall 为安装前卸载调用旧版卸载器前读取旧路径与卸载串的唯一锚点。 */
-  const beforeOldUninstall =
+  /** oldUninstallExecBlock 为维护页调用旧卸载器的代码块，统一收口至特权源隔离宏（严禁以管理员执行 HKCU UninstallString）。 */
+  const oldUninstallExecBlock =
+    '    ${Else}\n' +
     '      ReadRegStr $4 SHCTX "${MANUPRODUCTKEY}" ""\n' +
-    '      ReadRegStr $R1 SHCTX "${UNINSTKEY}" "UninstallString"';
-  /** oldUninstallArgs 为安装前卸载给旧版卸载器拼接命令行参数的唯一锚点，统一改为强制传 /UPDATE /P。 */
-  const oldUninstallArgs =
+    '      ReadRegStr $R1 SHCTX "${UNINSTKEY}" "UninstallString"\n' +
     '      ${IfThen} $UpdateMode = 1 ${|} StrCpy $R1 "$R1 /UPDATE" ${|} ; append /UPDATE\n' +
-    '      ${IfThen} $PassiveMode = 1 ${|} StrCpy $R1 "$R1 /P" ${|} ; append /P';
+    '      ${IfThen} $PassiveMode = 1 ${|} StrCpy $R1 "$R1 /P" ${|} ; append /P\n' +
+    '      StrCpy $R1 "$R1 _?=$4" ; append uninstall directory\n' +
+    "      ExecWait '$R1' $0\n" +
+    '    ${EndIf}';
+  /** restoreLocationFn 为恢复历史安装路径的辅助函数，接入跨 HKCU 回查与方案 1B ProgramFiles 迁移。 */
+  const restoreLocationFn =
+    'Function RestorePreviousInstallLocation\n' +
+    '  ReadRegStr $4 SHCTX "${MANUPRODUCTKEY}" ""\n' +
+    '  StrCmp $4 "" +2 0\n' +
+    '    StrCpy $INSTDIR $4\n' +
+    'FunctionEnd';
   /** afterReinstallUninstall 为安装前卸载执行完毕、清理旧版卸载器后的唯一锚点。 */
   const afterReinstallUninstall = '      Delete "$4\\uninstall.exe"\n      RMDir "$4"';
   /** languageFilesEnd 为语言文件全部加载完成后的唯一锚点，用于覆写简体中文升级引导文案。 */
@@ -43,10 +58,13 @@ export function prepareNsisTemplate(upstream: string): string {
   /** unsafeAppDataClean 为上游卸载段直接递归清理 AppData 的位置，须替换为重解析点安全调用。 */
   const unsafeAppDataClean =
     '    RmDir /r "$APPDATA\\${BUNDLEID}"\n    RmDir /r "$LOCALAPPDATA\\${BUNDLEID}"';
+  const installCheckRunning =
+    '  !ifmacrodef NSIS_HOOK_PREINSTALL\n    !insertmacro NSIS_HOOK_PREINSTALL\n  !endif\n\n  !insertmacro CheckIfAppIsRunning "$INSTDIR\\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"';
+  const uninstallCheckRunning =
+    '  !ifmacrodef NSIS_HOOK_PREUNINSTALL\n    !insertmacro NSIS_HOOK_PREUNINSTALL\n  !endif\n\n  !insertmacro CheckIfAppIsRunning "$INSTDIR\\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"';
   /** helperAnchor 为模板尾部辅助函数起点，用于展开安装/卸载双版安全递归删除函数。 */
   const helperAnchor = 'Function RestorePreviousInstallLocation';
 
-  /** template 依次注入英文安装目录、维护页三个位置、卸载清理三个位置及重解析点安全删除替换，保留上游主干流程。 */
   let template = upstream.replaceAll('\r\n', '\n');
   template = replaceOnce(
     template,
@@ -82,6 +100,17 @@ export function prepareNsisTemplate(upstream: string): string {
   );
   template = replaceOnce(
     template,
+    detectExistingUninst,
+    '  !insertmacro ZaijiDetectExistingUninstallEntry',
+  );
+  template = replaceExactCount(
+    template,
+    readDisplayVersion,
+    '    !insertmacro ZaijiReadExistingDisplayVersion',
+    2,
+  );
+  template = replaceOnce(
+    template,
     showPage,
     `  !insertmacro ZaijiChooseDefaultMaintenanceOption\n\n${showPage}`,
   );
@@ -97,33 +126,20 @@ export function prepareNsisTemplate(upstream: string): string {
   );
   template = replaceOnce(
     template,
-    beforeOldUninstall,
-    `      !insertmacro ZaijiPrepareSafeOldUninstall\n${beforeOldUninstall}`,
+    oldUninstallExecBlock,
+    '    ${Else}\n' +
+      '      !insertmacro ZaijiPrepareSafeOldUninstall\n' +
+      '      !insertmacro ZaijiAppendSafeOldUninstallArgs\n' +
+      '      !insertmacro ZaijiExecuteSafeOldUninstall\n' +
+      '    ${EndIf}',
   );
-  /** 兼容历史 com.stick.yys-tauri-smoke 的注册表厂商键：恢复旧安装目录与安装前卸载两处均支持回退读取。 */
-  template = replaceExactCount(
-    template,
-    'ReadRegStr $4 SHCTX "${MANUPRODUCTKEY}" ""',
-    '!insertmacro ZaijiReadPrevInstallLocation',
-    2,
-  );
-  /** 旧安装目录末尾为 \崽记 时在恢复阶段自动切换为同级英文目录 \Zaiji，避免存量升级继续留在中文路径。 */
   template = replaceOnce(
     template,
-    'Function RestorePreviousInstallLocation\n' +
-      '  !insertmacro ZaijiReadPrevInstallLocation\n' +
-      '  StrCmp $4 "" +2 0\n' +
-      '    StrCpy $INSTDIR $4\n' +
-      'FunctionEnd',
+    restoreLocationFn,
     'Function RestorePreviousInstallLocation\n' +
       '  !insertmacro ZaijiReadPrevInstallLocation\n' +
       '  !insertmacro ZaijiApplyRestoredInstallLocation\n' +
       'FunctionEnd',
-  );
-  template = replaceOnce(
-    template,
-    oldUninstallArgs,
-    '      !insertmacro ZaijiAppendSafeOldUninstallArgs',
   );
   template = replaceOnce(
     template,
@@ -138,10 +154,17 @@ export function prepareNsisTemplate(upstream: string): string {
   template = replaceOnce(
     template,
     unsafeAppDataClean,
-    '    Push "$APPDATA\\${BUNDLEID}"\n' +
-      '    Call un.ZaijiSafeRmDirTree\n' +
-      '    Push "$LOCALAPPDATA\\${BUNDLEID}"\n' +
-      '    Call un.ZaijiSafeRmDirTree',
+    '    Push "$APPDATA\\${BUNDLEID}"\n    Call un.ZaijiSafeRmDirTree\n    Push "$LOCALAPPDATA\\${BUNDLEID}"\n    Call un.ZaijiSafeRmDirTree',
+  );
+  template = replaceOnce(
+    template,
+    installCheckRunning,
+    '  !ifmacrodef NSIS_HOOK_PREINSTALL\n    !insertmacro NSIS_HOOK_PREINSTALL\n  !endif\n\n  !insertmacro ZaijiCheckMainBinaryRunningInstall',
+  );
+  template = replaceOnce(
+    template,
+    uninstallCheckRunning,
+    '  !ifmacrodef NSIS_HOOK_PREUNINSTALL\n    !insertmacro NSIS_HOOK_PREUNINSTALL\n  !endif\n\n  !insertmacro un.ZaijiCheckMainBinaryRunningUninstall',
   );
   template = applyNsisSecurityAndDirGuards(template);
   return replaceOnce(

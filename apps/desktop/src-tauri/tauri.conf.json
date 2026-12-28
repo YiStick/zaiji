@@ -65,7 +65,7 @@
       "nsis": {
         "installerHooks": "windows/installer-hooks.nsh",
         "template": "target/nsis-template/installer.nsi",
-        "installMode": "currentUser",
+        "installMode": "perMachine",
         "languages": ["SimpChinese"],
         "displayLanguageSelector": false,
         "compression": "zlib"

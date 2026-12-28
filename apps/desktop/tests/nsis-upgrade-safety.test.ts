@@ -1,6 +1,7 @@
 /** @file 使用本机真实 makensis.exe 与真实 NTFS Junction 实盘验证升级防清数据、维护页分支与主动卸载双分支。 */
 import { execFileSync } from 'node:child_process';
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -119,13 +120,15 @@ describe('真实 makensis.exe 升级防清数据与维护页实盘验证', () =>
       expect(existsSync(ctrl.procJson)).toBe(false);
       expect(existsSync(ctrl.mpayDb)).toBe(false);
 
-      /** 实验组：经真实 ZaijiAppendSafeOldUninstallArgs 追加 /UPDATE /P，100% 保全数据。 */
+      /** 实验组：经真实 ZaijiExecuteSafeOldUninstall 核验归属并强制传 /UPDATE /P，100% 保全数据。 */
+      const expUninst = join(exp.instDir, 'uninstall.exe');
+      copyFileSync(badUninst, expUninst);
       const exitFile = join(workRoot, 'caller-exit.txt');
       const caller = compileNsis(workRoot, 'caller-upgrade', [
-        `!include LogicLib.nsh\n!include "${hooksPath}"\nSection`,
-        `  StrCpy $4 "${exp.instDir}"\n  StrCpy $R1 '"${badUninst}"'`,
-        '  !insertmacro ZaijiAppendSafeOldUninstallArgs\n  StrCpy $R1 "$R1 _?=$4"',
-        `  ExecWait '$R1' $0\n  FileOpen $1 "${exitFile}" w\n  FileWrite $1 "$0"\n  FileClose $1\nSectionEnd`,
+        `!include LogicLib.nsh\n!define PRODUCTNAME "崽记"\n!define INSTALLDIRNAME "Zaiji"\n!define MAINBINARYNAME "Zaiji"\n!define MANUKEY "Software\\zaiji"\n!define MANUPRODUCTKEY "Software\\zaiji\\__test_nonexistent__"\n!define UNINSTKEY "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\__test_nonexistent__"\nVar UpdateMode\n!include "${hooksPath}"\n!insertmacro DEFINE_ZAIJI_SAFE_RMDIR_TREE ""\nSection`,
+        `  StrCpy $UpdateMode 0\n  StrCpy $4 "${exp.instDir}"\n  StrCpy $R1 '"${expUninst}"'`,
+        '  !insertmacro ZaijiExecuteSafeOldUninstall',
+        `  FileOpen $1 "${exitFile}" w\n  FileWrite $1 "$0"\n  FileClose $1\nSectionEnd`,
       ]);
       execFileSync(caller, ['/S'], { stdio: 'pipe', windowsHide: true });
       expect(readFileSync(exitFile, 'utf8').trim()).toBe('0');
