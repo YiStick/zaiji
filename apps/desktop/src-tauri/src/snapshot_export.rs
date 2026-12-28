@@ -18,14 +18,18 @@ use std::{
 use tauri::{AppHandle, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 
+/// 进程内经系统原生目录选择器显式确认的快照导出目录白名单。
 static APPROVED_EXPORT_DIRS: ApprovedDirSet = ApprovedDirSet::new();
 
 /// 返回给前端的当前快照导出目录信息（camelCase 契约）。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct SnapshotExportDirInfo {
+    /// 当前生效导出目录绝对路径。
     pub path: String,
+    /// 当前是否为用户自定义导出目录。
     pub is_custom: bool,
+    /// 系统默认快照导出目录绝对路径。
     pub default_path: String,
 }
 
@@ -33,8 +37,11 @@ pub(crate) struct SnapshotExportDirInfo {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct SnapshotExportResult {
+    /// 实际写入的快照文件完整绝对路径。
     pub file_path: String,
+    /// 实际落盘文件名（含重名自动递增后缀）。
     pub file_name: String,
+    /// 实际写入的 UTF-8 字节数。
     pub bytes: usize,
 }
 
@@ -58,11 +65,13 @@ where
         .map_err(|error| format!("{label}：{error}"))?
 }
 
-/// Tauri 命令：异步查询当前生效的账号快照导出目录、自定义状态与默认目录路径。
+/// Tauri 命令：异步查询当前生效的账号快照导出目录、自定义状态与默认目录路径（仅允许主工作台窗口调用）。
 #[tauri::command]
 pub(crate) async fn get_snapshot_export_dir(
+    window: WebviewWindow,
     app: AppHandle,
 ) -> Result<SnapshotExportDirInfo, String> {
+    crate::window_acl::require_main_window(&window)?;
     run_export_blocking("读取快照导出目录任务异常", move || {
         let (current_dir, default_dir, is_custom) = resolve_current_export_dir(&app)?;
         Ok(build_dir_info(&current_dir, &default_dir, is_custom))

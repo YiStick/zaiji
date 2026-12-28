@@ -45,9 +45,10 @@ use live_reader::read_live_player;
 pub use multi::host::audio_recovery_mode;
 pub use updater::wait_for_parent_exit_if_requested;
 
-/// 读取官方公开图鉴，返回非联动式神类型编号或同步失败原因。
+/// 读取官方公开图鉴（仅允许主工作台窗口调用），返回非联动式神类型编号或同步失败原因。
 #[tauri::command]
-async fn fetch_profile_collection_roster() -> Result<Vec<u32>, String> {
+async fn fetch_profile_collection_roster(window: tauri::WebviewWindow) -> Result<Vec<u32>, String> {
+    window_acl::require_main_window(&window)?;
     profile_collection_roster::fetch_official_collection_ids().await
 }
 

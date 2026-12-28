@@ -24,19 +24,25 @@ pub(crate) fn resolve_banners_dir<R: tauri::Runtime>(
         .map_err(|err| format!("无法解析绘卷缓存目录：{err}"))
 }
 
-/// 异步同步官网首屏绘卷（`force=true` 忽略周三 `07:00` 周期锁立即检查；断网静默返回缓存）。
+/// 异步同步官网首屏绘卷（仅允许主工作台窗口调用；`force=true` 忽略周三 `07:00` 周期锁立即检查；断网静默返回缓存）。
 #[tauri::command]
 pub(crate) async fn sync_official_banner(
+    window: WebviewWindow,
     app: AppHandle,
     force: Option<bool>,
 ) -> Result<BannerManifest, String> {
+    crate::window_acl::require_main_window(&window)?;
     let banners_dir = resolve_banners_dir(&app)?;
     sync_banner_with_fallback(&banners_dir, force.unwrap_or(false)).await
 }
 
-/// 读取本地已缓存的多版本绘卷清单及内置保底绘卷。
+/// 读取本地已缓存的多版本绘卷清单及内置保底绘卷（仅允许主工作台窗口调用）。
 #[tauri::command]
-pub(crate) fn list_official_banners(app: AppHandle) -> Result<BannerManifest, String> {
+pub(crate) fn list_official_banners(
+    window: WebviewWindow,
+    app: AppHandle,
+) -> Result<BannerManifest, String> {
+    crate::window_acl::require_main_window(&window)?;
     let banners_dir = resolve_banners_dir(&app)?;
     Ok(load_banner_manifest(&banners_dir))
 }

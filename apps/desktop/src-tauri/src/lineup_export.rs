@@ -12,16 +12,16 @@ use std::{fs, os::windows::process::CommandExt, path::PathBuf, process::Command}
 use tauri::{AppHandle, Manager, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 
-// 自定义导出目录配置文件名（位于 app_config_dir()/lineup-export-dir.json）。
+/// 自定义导出目录配置文件名（位于 `app_config_dir()/lineup-export-dir.json`）。
 const EXPORT_DIR_CONFIG_FILE: &str = "lineup-export-dir.json";
 
 /// 返回给前端的当前攻略一图流保存目录信息（camelCase 契约）。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct LineupExportDir {
-    // 当前实际生效的保存目录绝对路径。
+    /// 当前实际生效的保存目录绝对路径。
     pub dir: String,
-    // 当前是否为用户自定义目录。
+    /// 当前是否为用户自定义目录。
     pub is_custom: bool,
 }
 
@@ -62,9 +62,13 @@ fn resolve_current_export_dir<R: tauri::Runtime>(
     }
 }
 
-/// Tauri 命令：查询当前生效的攻略一图流保存目录及是否为自定义目录。
+/// Tauri 命令：查询当前生效的攻略一图流保存目录及是否为自定义目录（仅允许主工作台窗口调用）。
 #[tauri::command]
-pub(crate) fn get_lineup_export_dir(app: AppHandle) -> Result<LineupExportDir, String> {
+pub(crate) fn get_lineup_export_dir(
+    window: WebviewWindow,
+    app: AppHandle,
+) -> Result<LineupExportDir, String> {
+    crate::window_acl::require_main_window(&window)?;
     let (current_dir, _, is_custom) = resolve_current_export_dir(&app)?;
     Ok(LineupExportDir {
         dir: display_path(&current_dir),
