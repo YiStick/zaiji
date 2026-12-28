@@ -144,12 +144,16 @@ fn validate_reveal_json_path_enforces_extension_boundary_and_recorded_dirs() {
     let allowed_list = vec![allowed.0.clone()];
     let empty_recorded = HashSet::new();
 
-    // 允许目录内的合法 JSON 应放行。
+    // 允许目录内的合法 JSON（含 DOS 保留设备名变体归一化后落盘文件）应正常落盘并放行定位。
     let verified =
         validate_reveal_json_path(&saved_allowed, &allowed_list, &empty_recorded).unwrap();
     assert!(verified.ends_with("role.json"));
+    let (dos_saved, dos_name) =
+        write_unique_json_atomic(&allowed.0, "CON .v1.json", br#"{"ok":1}"#).unwrap();
+    assert_eq!(dos_name, "snapshot-CON .v1.json");
+    assert!(validate_reveal_json_path(&dos_saved, &allowed_list, &empty_recorded).is_ok());
 
-    // 非 JSON、未登记目录外文件、目录穿越路径均必须被拦截。
+    // 非 JSON、未登记目录外文件、ADS、设备/混合斜杠 UNC 及目录穿越路径均必须被拦截。
     assert!(validate_reveal_json_path(&txt_in_allowed, &allowed_list, &empty_recorded).is_err());
     assert!(validate_reveal_json_path(&saved_outside, &allowed_list, &empty_recorded).is_err());
     assert!(
@@ -160,6 +164,10 @@ fn validate_reveal_json_path_enforces_extension_boundary_and_recorded_dirs() {
         )
         .is_err()
     );
+    let ads_json = PathBuf::from(format!("{}:ads.json", saved_allowed.display()));
+    assert!(validate_reveal_json_path(&ads_json, &allowed_list, &empty_recorded).is_err());
+    let unc_json = PathBuf::from(r"/\attacker\share\role.json");
+    assert!(validate_reveal_json_path(&unc_json, &allowed_list, &empty_recorded).is_err());
 
     // 记录本次显式导出目录后，应允许定位该目录内的已导出快照，但仍拦截未登记目录。
     record_exported_dir(&adhoc.0);

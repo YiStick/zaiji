@@ -2,14 +2,21 @@
 
 pub(crate) use super::path_redactor::sanitize_windows_user_paths;
 
-use super::log_writer::lock_log_io;
-use crate::protocol_utils::{is_forbidden_file_reparse, is_symlink_or_reparse};
+use super::{dest_guard::ensure_existing_ancestors_safe, log_writer::lock_log_io};
+use crate::{
+    protocol_utils::{is_forbidden_file_reparse, is_symlink_or_reparse},
+    win_security::ensure_safe_local_dir,
+};
 use serde_json::json;
-use std::fs::{self, OpenOptions};
-use std::io::Write;
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::{
+    fs::{self, OpenOptions},
+    io::{ErrorKind, Write},
+    os::windows::fs::OpenOptionsExt,
+    path::{Path, PathBuf},
+    sync::atomic::{AtomicU64, Ordering},
+    time::{Duration, SystemTime, UNIX_EPOCH},
+};
+use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OPEN_REPARSE_POINT;
 use zip::CompressionMethod;
 use zip::write::{SimpleFileOptions, ZipWriter};
 
@@ -17,9 +24,12 @@ use zip::write::{SimpleFileOptions, ZipWriter};
 const MAX_BUNDLE_READ_BYTES: u64 = 50 * 1024 * 1024;
 static DIAG_TMP_SEQ: AtomicU64 = AtomicU64::new(1);
 
-/// 在 `LOG_WRITE_LOCK` 保护下仅快速读取日志文件快照至内存，立即释放锁以避免压缩期阻塞实时日志落盘。
+/// 在 `LOG_WRITE_LOCK` 保护下先核验全祖先链无联接，再毫秒级快照原始日志至内存并立即释放锁。
 fn snapshot_raw_logs_quickly(logs_dir: &Path) -> Vec<(String, String)> {
     let _io_guard = lock_log_io();
+    if ensure_existing_ancestors_safe(logs_dir, "日志目录").is_err() {
+        return Vec::new();
+    }
     let Ok(dir_meta) = fs::symlink_metadata(logs_dir) else {
         return Vec::new();
     };
@@ -65,22 +75,30 @@ fn snapshot_raw_logs_quickly(logs_dir: &Path) -> Vec<(String, String)> {
     snapshots
 }
 
+/// 校验目标诊断压缩包位置（要求不存在或为非重解析普通文件，任何权限或元数据读取异常一律拒绝）。
+fn ensure_dest_zip_slot_safe(destination_zip: &Path) -> Result<(), String> {
+    match fs::symlink_metadata(destination_zip) {
+        Ok(meta) if !meta.is_file() || is_forbidden_file_reparse(destination_zip, &meta) => {
+            Err("诊断包目标路径不能是目录、设备或重解析点。".into())
+        }
+        Ok(_) => Ok(()),
+        Err(e) if e.kind() == ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(format!("无法核验诊断包目标路径状态：{e}")),
+    }
+}
+
 /// 将日志目录内的 `.jsonl` / `.log` 文件及脱敏环境摘要原子写入目标 `.zip` 诊断包。
 pub(crate) fn build_diagnostic_zip(
     logs_dir: &Path,
     destination_zip: &Path,
     app_version: &str,
 ) -> Result<PathBuf, String> {
-    if let Ok(meta) = fs::symlink_metadata(destination_zip)
-        && (is_forbidden_file_reparse(destination_zip, &meta) || meta.is_dir())
-    {
-        return Err("诊断包目标路径不能是目录或链接。".into());
-    }
     let parent = destination_zip
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
         .ok_or("诊断包目标路径缺少有效父目录。")?;
-    fs::create_dir_all(parent).map_err(|err| format!("创建诊断包目标目录失败：{err}"))?;
+    ensure_safe_local_dir(parent)?;
+    ensure_dest_zip_slot_safe(destination_zip)?;
 
     let raw_logs = snapshot_raw_logs_quickly(logs_dir);
 
@@ -96,6 +114,7 @@ pub(crate) fn build_diagnostic_zip(
     let zip_file = OpenOptions::new()
         .write(true)
         .create_new(true)
+        .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
         .open(&tmp_zip)
         .map_err(|err| format!("创建诊断临时压缩包失败：{err}"))?;
 
@@ -133,11 +152,9 @@ pub(crate) fn build_diagnostic_zip(
         let _ = fs::remove_file(&tmp_zip);
         return Err(err);
     }
-    if let Ok(meta) = fs::symlink_metadata(destination_zip)
-        && (is_forbidden_file_reparse(destination_zip, &meta) || meta.is_dir())
-    {
+    if let Err(err) = ensure_dest_zip_slot_safe(destination_zip) {
         let _ = fs::remove_file(&tmp_zip);
-        return Err("诊断包目标路径被替换为目录或重解析点，已中止落盘。".into());
+        return Err(err);
     }
     if let Err(err) = fs::rename(&tmp_zip, destination_zip) {
         let _ = fs::remove_file(&tmp_zip);
