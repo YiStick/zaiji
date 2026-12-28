@@ -52,10 +52,11 @@ function loadSettings(): AudioSettingsValue {
 }
 
 /**
- * 挂载并同步前台音量设置（乐观 UI + 120ms 尾随合并队列 + 单调请求序号）与可见性感知后台轮询。
- * @param enabled 为 false 时跳过副作用（由外部传入控制器时使用）。
+ * 挂载并同步前台音量设置（乐观 UI + 120ms 尾随合并队列 + 单调请求序号）与按需可见性状态轮询。
+ * @param enabled 为 false 时跳过全部副作用（由外部传入控制器时使用）。
+ * @param pollStatus 是否启用 3 秒 `audio_status` 诊断轮询（设置弹框关闭或页面隐藏时暂停）。
  */
-export function useAudioSettings(enabled = true): AudioSettingsController {
+export function useAudioSettings(enabled = true, pollStatus = enabled): AudioSettingsController {
   const [settings, setSettings] = useState<AudioSettingsValue>(loadSettings);
   const [error, setError] = useState('');
   const [backendError, setBackendError] = useState('');
@@ -138,7 +139,7 @@ export function useAudioSettings(enabled = true): AudioSettingsController {
   }, [enabled, settings]);
 
   useEffect(() => {
-    if (!enabled || !hasTauriRuntime()) return;
+    if (!enabled || !pollStatus || !hasTauriRuntime()) return;
     let active = true;
     let refreshInFlight = false;
     async function refresh(): Promise<void> {
@@ -163,7 +164,7 @@ export function useAudioSettings(enabled = true): AudioSettingsController {
       active = false;
       stopPoller();
     };
-  }, [enabled]);
+  }, [enabled, pollStatus]);
 
   return { settings, setSettings, error, backendError, routeMismatches };
 }

@@ -13,9 +13,10 @@ import { loadWindowFrames, saveWindowFrames } from '../services/window-frame-cac
 /** 持续测量当前正在运行的窗口，不改变保存的窗口设置。
  * @param windows 正在运行的全部托管窗口，不限于勾选项。
  * @param revision 原生操作后的刷新序号，改变时立即读取最新坐标。
+ * @param pageActive 常驻多开页是否处于前台可见态，切入后台隐藏时暂停 2 秒几何轮询。
  * @returns 实时几何、测量错误及只用于估算完整占位的装饰缓存。
  */
-export function useWindowGeometries(windows: WindowProfile[], revision = 0) {
+export function useWindowGeometries(windows: WindowProfile[], revision = 0, pageActive = true) {
   const launching = useLaunchWorkload();
   /** pureModeRevision 随纯享模式切换递增，使运行中窗口外框即时重测。 */
   const pureModeRevision = useSyncExternalStore(
@@ -29,7 +30,7 @@ export function useWindowGeometries(windows: WindowProfile[], revision = 0) {
   const [frames, setFrames] = useState(loadWindowFrames);
 
   useEffect(() => {
-    if (launching) return;
+    if (launching || !pageActive) return;
     if (!ids) {
       setGeometries((previous) => reuseSnapshot(previous, {}));
       setGeometryError('');
@@ -75,7 +76,7 @@ export function useWindowGeometries(windows: WindowProfile[], revision = 0) {
       active = false;
       stopPoller();
     };
-  }, [ids, revision, pureModeRevision, launching]);
+  }, [ids, revision, pureModeRevision, launching, pageActive]);
 
   useEffect(() => saveWindowFrames(frames), [frames]);
   return { geometries, geometryError, frames };
