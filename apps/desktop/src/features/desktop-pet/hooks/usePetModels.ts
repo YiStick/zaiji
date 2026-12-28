@@ -1,12 +1,12 @@
 /** @file 聚合全式神图鉴、本机已安装 3D 模型、按需下载进度与下载源配置的核心状态 Hook。 */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PetModelManifestItem } from '../model/pet-catalog';
-import { buildGitHubReleaseAssetUrl } from '../model/pet-download-source';
 import {
   buildPetShikigamiCatalog,
   type PetShikigamiEntry,
   type PetShikigamiSkin,
 } from '../model/pet-shikigami-catalog';
+import { resolveVerifiedSkinDownload } from '../services/pet-catalog-service';
 import {
   cancelPetModelDownload,
   clearPetModelStaging,
@@ -65,33 +65,36 @@ export function usePetModels() {
   const downloadModel = useCallback(
     async (skin: PetShikigamiSkin): Promise<InstalledPetModel | null> => {
       if (activeDownloads.current.has(skin.id)) return null;
-      const url = buildGitHubReleaseAssetUrl(sourceState.sourceConfig, skin.assetFile);
-      if (!url) {
-        setError('请先在下载源设置中配置 GitHub 仓库，或使用开发模式本地导入。');
-        return null;
-      }
-      if (!/^[a-f0-9]{64}$/i.test(skin.sha256)) {
-        setError('尚未同步远程模型清单校验值，请先刷新远程清单或使用开发模式本地导入。');
-        return null;
-      }
       activeDownloads.current.add(skin.id);
-      setError('');
-      setDownloadingMap((prev) => ({
-        ...prev,
-        [skin.id]: {
+      try {
+        const resolved = await resolveVerifiedSkinDownload(
+          skin,
+          sourceState.sourceConfig,
+          sourceState.isSessionVerified,
+          sourceState.ensureRemoteCatalogVerified,
+          sourceState.remoteCatalog,
+        );
+        if (!mounted.current || !resolved.ok) {
+          if (mounted.current && !resolved.ok && resolved.error) setError(resolved.error);
+          return null;
+        }
+        setError('');
+        const initial: PetDownloadProgress = {
           modelId: skin.id,
           stage: 'downloading',
           downloadedBytes: 0,
-          totalBytes: skin.sizeBytes > 0 ? skin.sizeBytes : null,
-        },
-      }));
-      try {
-        const result = await downloadPetModel(
-          { modelId: skin.id, url, sha256: skin.sha256, version: skin.version },
-          (progress) => {
-            if (mounted.current) setDownloadingMap((prev) => ({ ...prev, [skin.id]: progress }));
-          },
-        );
+          totalBytes: resolved.sizeBytes > 0 ? resolved.sizeBytes : null,
+        };
+        setDownloadingMap((prev) => ({ ...prev, [skin.id]: initial }));
+        const req = {
+          modelId: skin.id,
+          url: resolved.url,
+          sha256: resolved.sha256,
+          version: resolved.version,
+        };
+        const result = await downloadPetModel(req, (p) => {
+          if (mounted.current) setDownloadingMap((prev) => ({ ...prev, [skin.id]: p }));
+        });
         if (mounted.current) {
           setInstalled((prev) => [...prev.filter((item) => item.id !== result.id), result]);
         }
@@ -110,7 +113,7 @@ export function usePetModels() {
         }
       }
     },
-    [sourceState.sourceConfig],
+    [sourceState],
   );
 
   const cancelDownload = useCallback(async (modelId: string): Promise<void> => {
@@ -136,7 +139,6 @@ export function usePetModels() {
       return null;
     });
   }, []);
-
   const importDevModels = useCallback(async (): Promise<InstalledPetModel[]> => {
     setImporting(true);
     setError('');
@@ -161,8 +163,7 @@ export function usePetModels() {
     [installed],
   );
   const manifestMap = useMemo<Record<string, PetModelManifestItem>>(
-    () =>
-      Object.fromEntries((sourceState.remoteCatalog?.models ?? []).map((item) => [item.id, item])),
+    () => Object.fromEntries((sourceState.remoteCatalog?.models ?? []).map((i) => [i.id, i])),
     [sourceState.remoteCatalog],
   );
   const totalInstalledBytes = useMemo(

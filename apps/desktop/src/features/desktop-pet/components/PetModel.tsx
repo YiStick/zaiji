@@ -74,18 +74,36 @@ export function PetModel({
   useEffect(() => {
     /** active 防止卸载后创建场景或更新界面；切换形象时立即复位加载/失败/遮挡态并将穿透轮询与当前 PetScene 同生命周期绑定。 */
     let active = true;
+    let fatalFailed = false;
     let stopPerformance: (() => void) | undefined;
     let stopPassthrough: (() => void) | undefined;
     let pending: string | undefined;
     setLoaded(false);
     setFailed(false);
     setFullscreenOccluded(false);
-    /** 场景初始化失败才结束微光并显示回退，卸载后忽略旧场景反馈。@param reason 真实失败原因。@returns 无返回值。 */
+    const bindPassthrough = (targetEl: HTMLElement, targetScene: PetScene | null): void => {
+      stopPassthrough = startPetPassthrough(
+        targetEl,
+        targetScene,
+        (err) => latest.current.reportError(err),
+        (occluded) => {
+          if (active) setFullscreenOccluded(occluded);
+        },
+      );
+    };
+    /** 致命 3D 失败时销毁场景并切至 2D 立绘包围盒穿透；缺少单个动作仅提示不销毁存活 3D 场景。 */
     function fail(reason: string): void {
       if (!active) return;
+      if (reason.startsWith('当前模型缺少动作：')) return latest.current.reportError(reason);
+      fatalFailed = true;
       stopPassthrough?.();
       stopPassthrough = undefined;
-      resetPetPassthrough();
+      scene.current?.dispose();
+      scene.current = undefined;
+      const fallbackTarget = canvas.current?.parentElement ?? canvas.current;
+      if (fallbackTarget) bindPassthrough(fallbackTarget, null);
+      else resetPetPassthrough();
+      setLoaded(false);
       setFailed(true);
       latest.current.reportError(reason);
     }
@@ -108,20 +126,12 @@ export function PetModel({
         let created: PetScene | undefined;
         let readyBeforeCreated = false;
         const ensurePassthrough = (target: PetScene): void => {
-          if (!active || stopPassthrough) return;
-          stopPassthrough = startPetPassthrough(
-            element,
-            target,
-            (reason) => latest.current.reportError(reason),
-            (occluded) => {
-              if (active) setFullscreenOccluded(occluded);
-            },
-          );
+          if (active && !stopPassthrough) bindPassthrough(element, target);
         };
         created = createPetScene(
           element,
           () => {
-            if (!active) return;
+            if (!active || fatalFailed) return;
             if (created) ensurePassthrough(created);
             else readyBeforeCreated = true;
             setLoaded(true);
@@ -131,6 +141,10 @@ export function PetModel({
           character,
           latest.current.renderPrecision,
         );
+        if (fatalFailed || !active) {
+          created.dispose();
+          return;
+        }
         scene.current = created;
         if (readyBeforeCreated) ensurePassthrough(created);
         created.pause(latest.current.paused);

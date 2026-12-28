@@ -16,6 +16,7 @@ import {
 } from '../src/features/desktop-pet/services/pet-model-bridge';
 import { validateClientSetting } from '../src/shared/preferences/client-settings-schema';
 import { packPetModels } from '../tools/pack-pet-models';
+import { parseAnimationsTsv } from '../tools/pack-pet-models-meta';
 import { formatPubkeyFileContent, generateUpdaterKeypair } from '../tools/updater/keygen';
 
 const tauriMocks = vi.hoisted(() => ({
@@ -132,8 +133,13 @@ describe('桌宠模型原生 IPC 桥接、设置白名单校验与打包工具',
       writeFileSync(join(modelDir, 'notes.txt'), 'skip-non-whitelisted');
       writeFileSync(
         join(modelDir, 'animations.tsv'),
-        'name\ttype\tframes\tfps\tseconds\nidle\tacl\t60\t30\t2.0\na\tcached-static-pose\t2\t30\t0.03\n',
+        'name\ttype\tframes\tfps\tseconds\nidle\tacl\t60\t30\t2.0\na\tcached-static-pose\t2\t30\t0.03\nmouth_2f\tacl\t2\t30\t0.06\nbad_nan\tacl\tNaN\t30\t1.0\n',
       );
+      expect(
+        parseAnimationsTsv(
+          'name\ttype\tframes\tfps\tseconds\nrun\tacl\t24\t30\t0.8\npose2\tacl\t2\t30\t0.1\nbad\tacl\tabc\t30\t0.5\n',
+        ),
+      ).toEqual([{ name: 'run', frames: 24, fps: 30, duration: 0.8 }]);
       const pair = generateUpdaterKeypair();
       const pubPath = join(root, 'updater.pub');
       writeFileSync(pubPath, formatPubkeyFileContent(pair.publicKeyBase64), 'utf8');

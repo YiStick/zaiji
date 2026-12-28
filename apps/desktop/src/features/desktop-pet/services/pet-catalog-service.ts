@@ -5,6 +5,7 @@ import {
   readClientSetting,
 } from '../../../shared/preferences/client-settings';
 import {
+  buildGitHubReleaseAssetUrl,
   buildPetCatalogUrl,
   normalizePetDownloadSource,
   parsePetDownloadSource,
@@ -108,4 +109,69 @@ export async function fetchRemotePetCatalog(
     /* 浏览器配额不足时忽略缓存写入，不影响本次远端清单使用。 */
   }
   return parsed;
+}
+
+/**
+ * 为待下载皮肤解析经当次会话验签后的有效 URL、64 位十六进制 SHA-256、版本号与文件大小。
+ * @param skin 图鉴皮肤项。
+ * @param sourceConfig 当前下载源配置。
+ * @param isSessionVerified 当前会话是否已完成该源验签。
+ * @param ensureVerified 按需拉取并验签远程清单方法。
+ * @param currentCatalog 当前内存已验签清单快照（用于零请求覆盖过期缓存条目）。
+ * @returns 解析出的下载参数或带中文错误原因的结果。
+ */
+export async function resolveVerifiedSkinDownload(
+  skin: {
+    readonly id: string;
+    readonly sha256: string;
+    readonly assetFile: string;
+    readonly version: string;
+    readonly sizeBytes: number;
+  },
+  sourceConfig: PetDownloadSourceConfig,
+  isSessionVerified: (target?: PetDownloadSourceConfig) => boolean,
+  ensureVerified: (target?: PetDownloadSourceConfig) => Promise<RemotePetCatalog | null>,
+  currentCatalog?: RemotePetCatalog | null,
+): Promise<
+  | {
+      readonly ok: true;
+      readonly url: string;
+      readonly sha256: string;
+      readonly version: string;
+      readonly sizeBytes: number;
+    }
+  | { readonly ok: false; readonly error?: string }
+> {
+  if (!buildPetCatalogUrl(sourceConfig)) {
+    return {
+      ok: false,
+      error: '请先在下载源设置中配置 GitHub 仓库，或使用开发模式本地导入。',
+    };
+  }
+  let [sha256, assetFile, version, sizeBytes] = [
+    skin.sha256,
+    skin.assetFile,
+    skin.version,
+    skin.sizeBytes,
+  ];
+  const verifiedNow = isSessionVerified(sourceConfig);
+  const needsSync =
+    !verifiedNow || !/^[a-f0-9]{64}$/i.test(sha256) || !assetFile.trim() || !version.trim();
+  const synced = needsSync ? await ensureVerified(sourceConfig) : (currentCatalog ?? null);
+  if (needsSync && !synced) return { ok: false };
+  const matched = synced?.models.find((item) => item.id === skin.id);
+  if (matched) {
+    sha256 = matched.sha256;
+    assetFile = matched.assetFile;
+    version = matched.version;
+    if (matched.sizeBytes > 0) sizeBytes = matched.sizeBytes;
+  }
+  const url = buildGitHubReleaseAssetUrl(sourceConfig, assetFile);
+  if (!url || !/^[a-f0-9]{64}$/i.test(sha256) || !version.trim()) {
+    return {
+      ok: false,
+      error: '尚未同步远程模型清单校验值，请先刷新远程清单或使用开发模式本地导入。',
+    };
+  }
+  return { ok: true, url, sha256, version, sizeBytes };
 }

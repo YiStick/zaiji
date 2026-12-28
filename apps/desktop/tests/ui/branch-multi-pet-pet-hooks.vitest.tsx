@@ -29,6 +29,8 @@ vi.mock('../../src/features/desktop-pet/hooks/usePetDownloadSource', () => ({
     sourceConfig: { repo: 'org/repo', releaseTag: 'v1', mirrorPrefix: '' },
     remoteCatalog: null,
     catalogStatus: 'idle',
+    isSessionVerified: () => true,
+    ensureRemoteCatalogVerified: vi.fn(),
     refreshRemoteCatalog: vi.fn(),
     saveSourceConfig: vi.fn(),
   }),
@@ -167,8 +169,9 @@ describe('usePetModels 分支覆盖', () => {
     downloadModelMock.mockReturnValueOnce(dlErr.promise);
     const h4 = renderHook(() => usePetModels());
     let failTask!: Promise<InstalledPetModel | null>;
-    act(() => {
+    await act(async () => {
       failTask = h4.result.current.downloadModel(makeSkin(1024));
+      await Promise.resolve();
     });
     h4.unmount();
     await act(async () => {

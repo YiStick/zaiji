@@ -9,6 +9,7 @@
     margin: 0;
     background: transparent;
     overflow: hidden;
+    scrollbar-gutter: auto;
   }
   * {
     box-sizing: border-box;
