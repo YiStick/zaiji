@@ -1,6 +1,7 @@
 // 安全解包桌崽 ZIP 模型包与流式 SHA-256 校验，防御 Zip Slip、符号链接与解压炸弹。
 use crate::{
     pet_model_protocol::ALLOWED_EXTENSIONS, protocol_utils::is_forbidden_ancestor_reparse,
+    win_security::ensure_safe_local_dir,
 };
 use sha2::{Digest, Sha256};
 use std::{
@@ -110,9 +111,8 @@ pub(crate) fn extract_zip_safe(
     if archive.is_empty() || archive.len() > MAX_ARCHIVE_FILES {
         return Err("模型压缩包文件数量超出安全限制。".into());
     }
-    fs::create_dir_all(dest_dir).map_err(|error| format!("无法创建解压目录：{error}"))?;
-    let mut total_written = 0_u64;
-    let mut file_count = 0_usize;
+    ensure_safe_local_dir(dest_dir)?;
+    let (mut total_written, mut file_count) = (0_u64, 0_usize);
     for index in 0..archive.len() {
         let mut entry = archive
             .by_index(index)
@@ -133,12 +133,11 @@ pub(crate) fn extract_zip_safe(
         let rel = validate_entry_path(&raw_name, is_dir)?;
         let out_path = dest_dir.join(&rel);
         if is_dir {
-            fs::create_dir_all(&out_path)
-                .map_err(|error| format!("创建模型子目录失败：{error}"))?;
+            ensure_safe_local_dir(&out_path)?;
             continue;
         }
         if let Some(parent) = out_path.parent() {
-            fs::create_dir_all(parent).map_err(|error| format!("创建模型子目录失败：{error}"))?;
+            ensure_safe_local_dir(parent)?;
         }
         let mut out_file =
             File::create(&out_path).map_err(|error| format!("写入模型文件失败：{error}"))?;

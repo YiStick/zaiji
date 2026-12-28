@@ -5,6 +5,7 @@ use crate::{
     pet_model_staging::now_utc_iso,
     pet_model_store::{InstalledPetModel, commit_staged_model, models_root, write_meta_atomic},
     protocol_utils::is_forbidden_ancestor_reparse,
+    win_security::ensure_safe_local_dir,
 };
 use sha2::{Digest, Sha256};
 use std::{
@@ -85,7 +86,7 @@ pub(crate) fn import_dev_models_from(
     dest_root: &Path,
 ) -> Result<Vec<InstalledPetModel>, String> {
     let staging = dest_root.join(".staging");
-    fs::create_dir_all(&staging).map_err(|error| format!("创建模型暂存目录失败：{error}"))?;
+    ensure_safe_local_dir(&staging)?;
     let mut imported = Vec::new();
     for (source_name, model_id) in DEV_MODEL_MAPPING {
         let source_dir = source_root.join(source_name);
@@ -103,16 +104,14 @@ pub(crate) fn import_dev_models_from(
             .unwrap_or_default()
             .as_millis();
         let staged_dir = staging.join(format!("{model_id}.dev-{stamp}"));
-        fs::create_dir_all(&staged_dir)
-            .map_err(|error| format!("创建开发导入暂存目录失败：{error}"))?;
+        ensure_safe_local_dir(&staged_dir)?;
         let mut hasher = Sha256::new();
         let mut total_bytes = 0_u64;
         for rel in &files {
             let src = source_dir.join(rel);
             let dst = staged_dir.join(rel);
             if let Some(parent) = dst.parent() {
-                fs::create_dir_all(parent)
-                    .map_err(|error| format!("创建模型子目录失败：{error}"))?;
+                ensure_safe_local_dir(parent)?;
             }
             let bytes = fs::read(&src).map_err(|error| format!("读取本地素材失败：{error}"))?;
             fs::write(&dst, &bytes).map_err(|error| format!("复制本地素材失败：{error}"))?;

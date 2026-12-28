@@ -93,8 +93,7 @@ fn save_character(app: &AppHandle, character: &str) -> Result<(), String> {
     validate_character_selection(character)?;
     let path = preference_path(app)?;
     let temporary = path.with_extension("tmp");
-    std::fs::create_dir_all(path.parent().ok_or("桌宠形象目录无效")?)
-        .map_err(|error| format!("无法创建桌宠形象目录：{error}"))?;
+    crate::win_security::ensure_safe_local_dir(path.parent().ok_or("桌宠形象目录无效")?)?;
     let bytes = serde_json::to_vec(character).map_err(|error| error.to_string())?;
     std::fs::write(&temporary, bytes).map_err(|error| format!("无法保存桌宠形象：{error}"))?;
     std::fs::rename(temporary, path).map_err(|error| format!("无法更新桌宠形象：{error}"))

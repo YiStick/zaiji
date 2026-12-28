@@ -1,9 +1,10 @@
 // 桌崽模型跨盘安全迁移引擎：核对文件字节、原子落位、写配置、失败回滚与无关文件保护。
 use crate::{
     pet_model_dir::{PetModelMigrationResult, resolve_pet_models_root_with, save_custom_dir_at},
-    pet_model_path_check::{PathRelation, path_key, validate_and_prepare_target},
-    pet_model_store::{InstalledPetModel, META_FILE_NAME, read_installed_in},
-    protocol_utils::{is_forbidden_ancestor_reparse, is_forbidden_file_reparse},
+    pet_model_path_check::{PathRelation, is_strict_parent, path_key, validate_and_prepare_target},
+    pet_model_store::{META_FILE_NAME, read_installed_in, verify_owned_model_dir_if_exists},
+    protocol_utils::is_forbidden_ancestor_reparse,
+    win_security::ensure_safe_local_dir,
 };
 use std::{
     fs,
@@ -14,7 +15,7 @@ use zaiji_multi_launch::storage::safe_remove::safe_remove_tree;
 
 /// 递归复制模型目录并逐文件核对字节数，跳过符号链接与 NTFS 联接，返回 `(文件数, 总字节数)`。
 fn copy_dir_verified(src: &Path, dst: &Path) -> Result<(usize, u64), String> {
-    fs::create_dir_all(dst).map_err(|error| format!("无法创建迁移目标子目录：{error}"))?;
+    ensure_safe_local_dir(dst)?;
     let mut files = 0_usize;
     let mut bytes = 0_u64;
     let entries = fs::read_dir(src).map_err(|error| format!("无法读取待迁移模型目录：{error}"))?;
@@ -69,7 +70,14 @@ pub(crate) fn migrate_pet_models(
 ) -> Result<PetModelMigrationResult, String> {
     let current_root = resolve_pet_models_root_with(default_root, config_path)?;
     let target_root = target_dir.unwrap_or(default_root);
-    let is_custom = path_key(target_root) != path_key(default_root);
+    let (target_key, default_key) = (path_key(target_root), path_key(default_root));
+    let is_custom = target_key != default_key;
+    if is_custom
+        && (is_strict_parent(&default_key, &target_key)
+            || is_strict_parent(&target_key, &default_key))
+    {
+        return Err("目标目录不能与默认模型目录存在父子嵌套关系，请选择独立文件夹。".into());
+    }
     let relation = validate_and_prepare_target(&current_root, target_root)?;
     if relation == PathRelation::Same {
         if !is_custom {
@@ -88,22 +96,11 @@ pub(crate) fn migrate_pet_models(
     // 阶段零：冲突预检——若目标目录已存在同名项，必须确认为合法已安装桌崽模型子目录（非用户无关文件夹/文件/联接），绝不覆盖删除用户数据。
     for model in &models {
         let existing = target_root.join(&model.id);
-        if let Ok(meta) = fs::symlink_metadata(&existing) {
-            let meta_file = existing.join(META_FILE_NAME);
-            let is_owned_model = !is_forbidden_ancestor_reparse(&existing, &meta)
-                && meta.is_dir()
-                && fs::symlink_metadata(&meta_file)
-                    .is_ok_and(|m| m.is_file() && !is_forbidden_file_reparse(&meta_file, &m))
-                && fs::read(&meta_file)
-                    .ok()
-                    .and_then(|b| serde_json::from_slice::<InstalledPetModel>(&b).ok())
-                    .is_some_and(|parsed| parsed.id == model.id);
-            if !is_owned_model {
-                return Err(format!(
-                    "目标目录中已存在非桌崽模型的同名文件夹或文件「{}」，为保护您的数据已取消迁移，请选择空目录。",
-                    model.id
-                ));
-            }
+        if verify_owned_model_dir_if_exists(&existing, &model.id).is_err() {
+            return Err(format!(
+                "目标目录中已存在非桌崽模型的同名文件夹或文件「{}」，为保护您的数据已取消迁移，请选择空目录。",
+                model.id
+            ));
         }
     }
     let stamp = SystemTime::now()

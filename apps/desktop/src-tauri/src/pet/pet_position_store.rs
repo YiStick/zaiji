@@ -41,7 +41,7 @@ fn read_position_unlocked(path: &Path) -> PetPositionConfig {
 fn save_position_unlocked(path: &Path, config: &PetPositionConfig) -> Result<(), String> {
     let clean = sanitize_position_config(config.clone());
     let parent = path.parent().ok_or("桌宠位置配置目录无效")?;
-    fs::create_dir_all(parent).map_err(|error| format!("无法创建桌宠位置配置目录：{error}"))?;
+    crate::win_security::ensure_safe_local_dir(parent)?;
     let bytes = serde_json::to_vec_pretty(&clean).map_err(|error| error.to_string())?;
     let seq = TMP_SEQ.fetch_add(1, Ordering::Relaxed);
     let temporary = path.with_extension(format!("json.{}.{seq}.tmp", std::process::id()));

@@ -53,7 +53,7 @@ pub(crate) async fn download_pet_model(
     let guard = state.try_begin(&model_id)?;
 
     let (root, staging) = (models_root(&app)?, staging_root(&app)?);
-    fs::create_dir_all(&staging).map_err(|e| format!("无法创建下载暂存目录：{e}"))?;
+    crate::win_security::ensure_safe_local_dir(&staging)?;
     let part_path = staging.join(format!("{model_id}.part"));
     let meta_path = staging.join(format!("{model_id}.part.meta"));
     let expected_meta = PartMeta {
