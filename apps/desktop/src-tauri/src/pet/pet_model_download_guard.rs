@@ -2,20 +2,16 @@
 #[path = "pet_model_download_url.rs"]
 mod url_guard;
 
-pub(crate) use url_guard::{is_forbidden_dns_ip, validate_download_url};
+#[rustfmt::skip]
+pub(crate) use url_guard::{filter_safe_dns_addrs, precheck_proxied_target_sync, validate_download_url};
+#[cfg(test)] #[rustfmt::skip]
+pub(crate) use url_guard::{is_forbidden_dns_ip, is_official_github_download_host};
 
 use serde::{Deserialize, Serialize};
+#[rustfmt::skip]
 use std::{
-    collections::{HashMap, HashSet},
-    fs,
-    future::{Future, poll_fn},
-    path::Path,
-    pin::pin,
-    sync::{
-        Arc, Mutex,
-        atomic::{AtomicBool, Ordering},
-    },
-    task::{Poll, Waker},
+    collections::{HashMap, HashSet}, fs, future::{Future, poll_fn}, path::Path, pin::pin,
+    sync::{Arc, Mutex, atomic::{AtomicBool, Ordering}}, task::{Poll, Waker},
 };
 
 // 单个活跃下载的取消令牌与即时唤醒器（纯 std，无外部运行时依赖）。

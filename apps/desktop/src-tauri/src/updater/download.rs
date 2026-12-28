@@ -2,7 +2,8 @@
 
 use super::download_guard::{UpdateGuard, UpdateProgress, emit_update_progress};
 use crate::{
-    pet_model_download_stream::build_download_client, protocol_utils::is_forbidden_file_reparse,
+    pet_model_download_stream::{build_download_client, precheck_url_target_dns_if_proxied},
+    protocol_utils::is_forbidden_file_reparse,
 };
 use std::{
     fs::{self, File, OpenOptions},
@@ -85,9 +86,10 @@ impl Drop for PartialDownloadGuard<'_> {
 
 /// 通过 SSRF 防护客户端拉取远程更新信封 JSON（上限 2 MiB，15 秒超时）。
 pub(crate) async fn fetch_manifest_text(url: &str) -> Result<String, String> {
+    let verified_url = precheck_url_target_dns_if_proxied(url).await?;
     let client = build_download_client()?;
     let mut resp = client
-        .get(url)
+        .get(verified_url)
         .timeout(Duration::from_secs(15))
         .send()
         .await
@@ -128,9 +130,10 @@ pub(crate) async fn download_asset_to_file(
     guard: &UpdateGuard,
     on_event: &Channel<UpdateProgress>,
 ) -> Result<u64, String> {
+    let verified_url = precheck_url_target_dns_if_proxied(url).await?;
     let client = build_download_client()?;
     let mut resp = guard
-        .race_cancel(client.get(url).send(), "下载更新文件请求失败：")
+        .race_cancel(client.get(verified_url).send(), "下载更新文件请求失败：")
         .await?;
     if !resp.status().is_success() {
         return Err(format!(

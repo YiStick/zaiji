@@ -9,7 +9,7 @@ pub(crate) use verify::{
 };
 
 use crate::{
-    pet_model_download_stream::build_download_client,
+    pet_model_download_stream::{build_download_client, precheck_url_target_dns_if_proxied},
     updater::verify::{PublicKeyStatus, configured_public_key},
 };
 use std::time::Duration;
@@ -31,7 +31,8 @@ pub(crate) async fn fetch_remote_pet_catalog(
         }
         PublicKeyStatus::Invalid(msg) => return Err(msg),
     };
-    let parsed = normalize_signed_catalog_url(&url)?;
+    let normalized = normalize_signed_catalog_url(&url)?;
+    let parsed = precheck_url_target_dns_if_proxied(normalized.as_str()).await?;
     let client = build_download_client()?;
     let mut response = client
         .get(parsed)

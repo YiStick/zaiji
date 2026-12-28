@@ -1,4 +1,4 @@
-//! 虚拟定位 Nominatim 地点检索后端受控代理：固定端点、1 req/s 进程级限速、64 KiB 响应上限与零 Referer 泄露。
+//! 虚拟定位 Nominatim 地点检索后端受控代理：固定端点、有界排队 1 req/s 进程级限速、64 KiB 响应上限与零 Referer 泄露。
 
 use crate::http_fetch::{fetch_bounded_bytes, shared_https_no_redirect_client};
 use reqwest::Url;
@@ -13,6 +13,8 @@ const NOMINATIM_SEARCH_URL: &str = "https://nominatim.openstreetmap.org/search";
 const MAX_GEOCODE_QUERY_CHARS: usize = 120;
 const MAX_GEOCODE_RESPONSE_BYTES: usize = 64 * 1024;
 const MIN_REQUEST_INTERVAL: Duration = Duration::from_millis(1000);
+/// 最大允许预约排队等待时长（与单次最小间隔一致，超出时立即快速拒绝且不推进水位，数学保证最多 1 个睡眠等待线程）。
+const MAX_GEOCODE_QUEUE_WAIT: Duration = Duration::from_millis(1000);
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
 
 static LAST_GEOCODE_AT: OnceLock<Mutex<Option<Instant>>> = OnceLock::new();
@@ -90,22 +92,34 @@ pub(crate) fn build_nominatim_query_url(raw_query: &str) -> Result<Option<(Strin
     Ok(Some((trimmed.to_owned(), url)))
 }
 
-/// 遵循 OSMF 公共接口规范执行进程级 `>= 1000ms` 预约式限速（锁内零 `.await`）。
-async fn acquire_rate_limit_slot() {
+/// 纯同步预约限速槽位：当预计等待 `> 1000ms` 时不推进 `*next_allowed` 并直接快速拒绝。
+pub(crate) fn reserve_geocode_delay(
+    next_allowed: &mut Option<Instant>,
+    now: Instant,
+) -> Result<Duration, String> {
+    let scheduled = match *next_allowed {
+        Some(ts) if ts > now => ts,
+        _ => now,
+    };
+    let wait = scheduled.saturating_duration_since(now);
+    if wait > MAX_GEOCODE_QUEUE_WAIT {
+        return Err("地点搜索请求过于频繁，请稍候片刻再试。".into());
+    }
+    *next_allowed = Some(scheduled + MIN_REQUEST_INTERVAL);
+    Ok(wait)
+}
+
+/// 遵循 OSMF 公共接口规范执行有界预约式进程级 `>= 1000ms` 限速（全进程最多 1 个排队线程，锁内零 `.await`）。
+async fn acquire_rate_limit_slot() -> Result<(), String> {
     let gate = LAST_GEOCODE_AT.get_or_init(|| Mutex::new(None));
     let wait = {
         let mut next_allowed = gate.lock().unwrap_or_else(|e| e.into_inner());
-        let now = Instant::now();
-        let scheduled = match *next_allowed {
-            Some(ts) if ts > now => ts,
-            _ => now,
-        };
-        *next_allowed = Some(scheduled + MIN_REQUEST_INTERVAL);
-        scheduled.saturating_duration_since(now)
+        reserve_geocode_delay(&mut next_allowed, Instant::now())?
     };
     if !wait.is_zero() {
         let _ = tauri::async_runtime::spawn_blocking(move || std::thread::sleep(wait)).await;
     }
+    Ok(())
 }
 
 /// Tauri 命令：经后端受控 HTTPS 客户端检索虚拟定位地点名称（仅允许主工作台窗口调用）。
@@ -118,7 +132,7 @@ pub(crate) async fn search_location_place(
     let Some((clean_query, url)) = build_nominatim_query_url(&query)? else {
         return Ok(None);
     };
-    acquire_rate_limit_slot().await;
+    acquire_rate_limit_slot().await?;
     let client = shared_https_no_redirect_client()?;
     let bytes = match fetch_bounded_bytes(
         client,
