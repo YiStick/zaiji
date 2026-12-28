@@ -192,7 +192,6 @@ pub(super) fn clear_node_readonly_verified(
 /// 经 `FILE_OPEN_REPARSE_POINT` 句柄剥离节点外壳自身的 `FILE_ATTRIBUTE_READONLY`（不穿透重解析目标）。
 ///
 /// - 参数：`path` 为待剥离只读位的本地节点路径；`raw_attrs` 为 `symlink_metadata` 读取的原始 Win32 属性掩码。
-#[allow(dead_code)]
 pub(crate) fn clear_node_readonly_by_handle(path: &Path, raw_attrs: u32) {
     clear_node_readonly_verified(path, raw_attrs, false, None);
 }

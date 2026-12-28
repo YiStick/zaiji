@@ -19,7 +19,6 @@ mod system_paths;
 #[path = "win_token_sid.rs"]
 mod token_sid;
 
-#[allow(unused_imports)]
 pub(crate) use child::clear_node_readonly_by_handle;
 #[allow(unused_imports)]
 pub(crate) use local_path::has_ntfs_ads_colon;
@@ -125,7 +124,6 @@ fn walk_and_pin_dir_chain(
 ///
 /// - 参数：`path` 为目标本地磁盘绝对子目录路径（禁止盘符根、UNC、`.`/`..`、段尾空格/句点与 NTFS ADS）。
 /// - 返回：全链核验并创建成功返回 `Ok(())`，命中任何重解析逃逸或非法路径返回中文错误说明。
-#[allow(dead_code)]
 pub(crate) fn ensure_safe_local_dir(path: &Path) -> Result<(), String> {
     walk_and_pin_dir_chain(path, "本地安全目录", false, false).map(|_| ())
 }
@@ -134,7 +132,7 @@ pub(super) fn ensure_admin_locked_dir_with_cache(
     raw_path: &Path,
     allow_users_read_exec: bool,
     use_cache: bool,
-) -> Result<(), String> {
+) -> Result<fs::File, String> {
     let elevated = is_current_process_elevated();
     let _rescue = elevated.then(priv_guard::acquire_rescue_privileges);
     let dev_sid = (!elevated)
@@ -143,9 +141,9 @@ pub(super) fn ensure_admin_locked_dir_with_cache(
     let sddl = build_admin_locked_sddl(elevated, allow_users_read_exec, dev_sid.as_deref());
     let psd = token_sid::parse_protected_sddl(&sddl, elevated)?;
     let chain = walk_and_pin_dir_chain(raw_path, "受保护暂存目录", true, elevated)?;
-    let (_root_pin, node_id) = lock::lock_pinned_root_dir(&chain, &psd, elevated)?;
+    let (root_pin, node_id) = lock::lock_pinned_root_dir(&chain, &psd, elevated)?;
     if use_cache && lock::check_or_invalidate_scrub_cache(node_id, allow_users_read_exec) {
-        return Ok(());
+        return Ok(root_pin);
     }
     scrub::scrub_and_lock_children(
         &chain.path,
@@ -158,7 +156,27 @@ pub(super) fn ensure_admin_locked_dir_with_cache(
     if use_cache {
         lock::record_scrub_cache(node_id, allow_users_read_exec);
     }
-    Ok(())
+    Ok(root_pin)
+}
+
+/// 核验已打开的子文件句柄真实内核父目录与已锚定的受保护目录句柄严格一致。
+pub(crate) fn verify_child_of_pinned_dir(
+    dir_pin: &fs::File,
+    dir_path: &Path,
+    child: &fs::File,
+    child_path: &Path,
+) -> Result<(), String> {
+    let dir_final = handle_id::final_path_key_by_handle(dir_pin, dir_path)?;
+    handle_id::verify_handle_parent(child, &dir_final, child_path)
+}
+
+/// 锁权清洗受保护目录并返回持续存活的 `FILE_LIST_DIRECTORY + SHARE_READ_WRITE` 目录锚定句柄（物理阻断自身及全祖先链重命名调包）。
+pub(crate) fn ensure_admin_locked_dir_pinned(
+    raw_path: &Path,
+    allow_users_read_exec: bool,
+) -> Result<fs::File, String> {
+    let use_cache = is_current_process_elevated() && !cfg!(test);
+    ensure_admin_locked_dir_with_cache(raw_path, allow_users_read_exec, use_cache)
 }
 
 /// 自本地盘符根交替持锁校验零重解析点后施加 `Owner(BA)+High MIC+Protected DACL`，并在防重命名共享锁跨越期内清洗存量子项。
@@ -169,8 +187,7 @@ pub(crate) fn ensure_admin_locked_dir(
     raw_path: &Path,
     allow_users_read_exec: bool,
 ) -> Result<(), String> {
-    let use_cache = is_current_process_elevated() && !cfg!(test);
-    ensure_admin_locked_dir_with_cache(raw_path, allow_users_read_exec, use_cache)
+    ensure_admin_locked_dir_pinned(raw_path, allow_users_read_exec).map(|_| ())
 }
 
 #[cfg(test)]

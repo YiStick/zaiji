@@ -1,12 +1,18 @@
-// 下载并原子缓存网易游戏自定义角色头像至本机目录，失败时降级为空值不阻断读号。
-use crate::http_fetch::{fetch_bounded_bytes, shared_no_redirect_client};
+// 下载并原子缓存网易游戏自定义角色头像至受管理员独占写保护目录，失败时降级为空值不阻断读号。
+use crate::{
+    http_fetch::{fetch_bounded_bytes, shared_no_redirect_client},
+    protocol_utils::is_symlink_or_reparse,
+};
 use reqwest::Url;
 use std::{
-    fs,
+    fs::{self, OpenOptions},
+    io::Write,
+    os::windows::fs::OpenOptionsExt,
     path::Path,
     sync::atomic::{AtomicU64, Ordering},
     time::Duration,
 };
+use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OPEN_REPARSE_POINT;
 
 #[path = "avatar_validate.rs"]
 mod validate;
@@ -20,47 +26,57 @@ pub(crate) use validate::{
     parse_trusted_netease_avatar_url,
 };
 
-// 桌面端受限只读协议前缀，对应 Windows WebView2 自定义协议映射。
 pub(crate) const AVATAR_PROTOCOL_PREFIX: &str = "http://avatar.localhost/";
-// 头像下载超时与最大体积限制，防止慢连接或超大文件拖慢读号。
 const AVATAR_TIMEOUT: Duration = Duration::from_secs(6);
 const MAX_AVATAR_BYTES: usize = 2 * 1024 * 1024;
-// 原子落盘临时文件序号，避免并发读号写同一临时路径。
 static TEMP_SEQ: AtomicU64 = AtomicU64::new(0);
 
-/// 若缓存目录已存在该哈希对应的合法图片文件，直接返回文件名以避免重复下载。
+fn is_plain_regular_file(path: &Path) -> bool {
+    fs::symlink_metadata(path).is_ok_and(|meta| meta.is_file() && !is_symlink_or_reparse(&meta))
+}
+
+/// 若受锁缓存目录已存在该哈希对应的普通实体图片文件，直接返回文件名以避免重复下载。
 fn find_cached_filename(cache_dir: &Path, hash: &str) -> Option<String> {
     for ext in ["png", "jpg", "webp"] {
         let candidate = format!("{hash}.{ext}");
-        if cache_dir.join(&candidate).is_file() {
+        if is_plain_regular_file(&cache_dir.join(&candidate)) {
             return Some(candidate);
         }
     }
     None
 }
 
-/// 原子写入缓存图片：先写独立临时文件再重命名，防止读到半截图片或并发写冲突。
-fn write_cached_atomic(
+/// 在已锁定 `Owner(BA)+High MIC` 目录内以 `create_new(true)` 独占写临时文件并原子重命名。
+fn write_cached_in_locked_dir(
     cache_dir: &Path,
     hash: &str,
     ext: &str,
     bytes: &[u8],
 ) -> Result<String, String> {
-    fs::create_dir_all(cache_dir).map_err(|error| format!("无法创建头像缓存目录：{error}"))?;
     let final_name = format!("{hash}.{ext}");
     let final_path = cache_dir.join(&final_name);
-    if final_path.is_file() {
+    if is_plain_regular_file(&final_path) {
         return Ok(final_name);
     }
-    // temp_path 使用进程编号与原子序号隔离并发写入。
     let seq = TEMP_SEQ.fetch_add(1, Ordering::Relaxed);
     let temp_path = cache_dir.join(format!("{hash}.{ext}.tmp-{}-{seq}", std::process::id()));
-    fs::write(&temp_path, bytes).map_err(|error| format!("写入头像临时文件失败：{error}"))?;
+    let mut file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
+        .open(&temp_path)
+        .map_err(|error| format!("创建头像临时文件失败：{error}"))?;
+    if let Err(error) = file.write_all(bytes).and_then(|()| file.sync_all()) {
+        drop(file);
+        let _ = fs::remove_file(&temp_path);
+        return Err(format!("写入头像临时文件失败：{error}"));
+    }
+    drop(file);
     match fs::rename(&temp_path, &final_path) {
         Ok(()) => Ok(final_name),
         Err(error) => {
             let _ = fs::remove_file(&temp_path);
-            if final_path.is_file() {
+            if is_plain_regular_file(&final_path) {
                 Ok(final_name)
             } else {
                 Err(format!("原子提交头像缓存失败：{error}"))
@@ -100,6 +116,7 @@ where
     }
     let url = parse_trusted_netease_avatar_url(text)?;
     let dir = cache_dir?;
+    crate::win_security::ensure_admin_locked_dir(dir, true).ok()?;
     let hash = cache_key_hex(&url);
     if let Some(name) = find_cached_filename(dir, &hash) {
         return Some(format!("{AVATAR_PROTOCOL_PREFIX}{name}"));
@@ -109,7 +126,7 @@ where
         return None;
     }
     let ext = detect_image_extension(&bytes)?;
-    let name = write_cached_atomic(dir, &hash, ext, &bytes).ok()?;
+    let name = write_cached_in_locked_dir(dir, &hash, ext, &bytes).ok()?;
     Some(format!("{AVATAR_PROTOCOL_PREFIX}{name}"))
 }
 

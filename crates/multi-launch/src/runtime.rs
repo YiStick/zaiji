@@ -7,6 +7,7 @@ use crate::{
 };
 use std::{
     collections::HashMap,
+    fs::File,
     path::{Path, PathBuf},
     sync::{Arc, OnceLock},
 };
@@ -25,18 +26,10 @@ pub struct StoragePaths {
 }
 
 impl StoragePaths {
-    /// 构建宿主路径配置；backup_dir 默认为空，可经 `with_backup_dir` 注入跨目录快照位置。
-    pub fn new(
-        app_data_dir: PathBuf,
-        desktop_dir: Option<PathBuf>,
-        audio_guard_dir: PathBuf,
-    ) -> Self {
-        Self {
-            app_data_dir,
-            desktop_dir,
-            audio_guard_dir,
-            backup_dir: None,
-        }
+    /// 构建宿主路径配置；`backup_dir` 默认为空，可经 `with_backup_dir` 注入跨目录快照位置。
+    #[rustfmt::skip]
+    pub fn new(app_data_dir: PathBuf, desktop_dir: Option<PathBuf>, audio_guard_dir: PathBuf) -> Self {
+        Self { app_data_dir, desktop_dir, audio_guard_dir, backup_dir: None }
     }
 
     /// 为路径配置绑定跨目录影子快照根目录。
@@ -46,44 +39,31 @@ impl StoragePaths {
     }
 
     /// 返回可选的跨目录影子快照根目录。
-    pub fn backup_dir(&self) -> Option<&Path> {
-        self.backup_dir.as_deref()
-    }
-
+    #[rustfmt::skip]
+    pub fn backup_dir(&self) -> Option<&Path> { self.backup_dir.as_deref() }
     /// 账号档案与隔离运行目录。
-    pub fn accounts_dir(&self) -> PathBuf {
-        self.app_data_dir.join("multi-accounts")
-    }
-
+    #[rustfmt::skip]
+    pub fn accounts_dir(&self) -> PathBuf { self.app_data_dir.join("multi-accounts") }
     /// 托管进程身份与首窗更新记录目录。
-    pub fn windows_dir(&self) -> PathBuf {
-        self.app_data_dir.join("multi-windows")
-    }
-
+    #[rustfmt::skip]
+    pub fn windows_dir(&self) -> PathBuf { self.app_data_dir.join("multi-windows") }
     /// 窗口偏好设置目录（固定尺寸、纯享模式、16:9 比例）。
-    pub fn settings_dir(&self) -> PathBuf {
-        self.app_data_dir.join("settings")
-    }
-
+    #[rustfmt::skip]
+    pub fn settings_dir(&self) -> PathBuf { self.app_data_dir.join("settings") }
     /// 音频托管设置与退出恢复记录目录。
-    pub fn audio_dir(&self) -> PathBuf {
-        self.app_data_dir.join("audio")
-    }
-
+    #[rustfmt::skip]
+    pub fn audio_dir(&self) -> PathBuf { self.app_data_dir.join("audio") }
     /// 游戏内公共默认设置根目录。
-    pub fn game_settings_dir(&self) -> &Path {
-        &self.app_data_dir
-    }
+    #[rustfmt::skip]
+    pub fn game_settings_dir(&self) -> &Path { &self.app_data_dir }
 }
 
 /// 面向宿主的只读通知出口，屏蔽前端事件总线与主窗口操作细节。
 pub trait MultiEventSink: Send + Sync {
     /// 账号绑定状态或核对角色发生变化时通知界面刷新。
     fn on_binding_changed(&self, account_id: &str) -> Result<(), String>;
-
     /// 绑定提醒或完成需要把宿主窗口带回前台并打开绑定视图。
     fn on_open_binding_foreground(&self);
-
     /// 多开启动任务工作预算进入或退出忙碌状态时广播通知。
     fn on_workload_changed(&self, busy: bool);
 }
@@ -96,27 +76,35 @@ impl MultiEventSink for NoopEventSink {
     fn on_binding_changed(&self, _account_id: &str) -> Result<(), String> {
         Ok(())
     }
-
     fn on_open_binding_foreground(&self) {}
-
     fn on_workload_changed(&self, _busy: bool) {}
 }
 
 /// 专用绑定监听所需的只读身份读取组件路径。
 #[derive(Clone, Debug)]
 pub struct BindingReaderPaths {
-    /// 请求与结果交换目录。
     pub root: PathBuf,
-    /// 共用读取启动器可执行文件路径。
     pub launcher: PathBuf,
-    /// 轻量角色身份读取代理文件路径。
     pub identity_agent: PathBuf,
 }
 
-/// 宿主提供的绑定身份读取组件定位器，解耦客户端资源目录解析。
+/// 跨越子进程生命周期的（受锁运行目录防重命名句柄 + 启动器只读锁句柄）共享保活对。
+pub type RuntimePinPair = Arc<(File, File)>;
+
+/// 宿主提供的绑定身份读取组件定位器与启动器只读哈希校验锁接口。
 pub trait BindingReaderLocator: Send + Sync {
     /// 解析当前可用的身份读取组件路径，缺失时返回明确错误。
     fn resolve(&self) -> Result<BindingReaderPaths, String>;
+
+    /// 解析组件路径并同时返回跨越子进程全程的（受锁目录锚定锁 + 启动器只读锁）。
+    fn resolve_pinned(&self) -> Result<(BindingReaderPaths, Option<RuntimePinPair>), String> {
+        self.resolve().map(|p| (p, None))
+    }
+
+    /// 在拉起启动器子进程前获取只读校验锁句柄（离线测试替身默认返回 `Ok(None)`）。
+    fn lock_launcher(&self, _launcher: &Path) -> Result<Option<File>, String> {
+        Ok(None)
+    }
 }
 
 /// 未配置读取组件时的默认占位定位器，明确返回不可用错误而不伪造路径。
@@ -142,7 +130,6 @@ pub struct PlayerIdentity {
     pub short_id: Option<u64>,
 }
 
-/// 全局已验证区服编号到中文名称映射，由宿主启动时注入。
 static SERVER_CATALOG: OnceLock<HashMap<String, String>> = OnceLock::new();
 
 /// 注册全局区服中文名映射（JSON 对象：`{"10001": "春之樱", ...}`）；仅首次生效。
@@ -153,7 +140,7 @@ pub fn init_server_catalog(json: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// 查询区服编号对应的中文名；优先使用原区服编号，未注册或未命中时返回 None。
+/// 查询区服编号对应的中文名；优先使用原区服编号，未注册或未命中时返回 `None`。
 pub fn server_name(server_id: u64, old_server_id: Option<u64>) -> Option<&'static str> {
     let key = old_server_id
         .filter(|id| *id > 0)
@@ -167,23 +154,14 @@ pub fn server_name(server_id: u64, old_server_id: Option<u64>) -> Option<&'stati
 /// 聚合全部多开核心状态与宿主抽象接口的线程安全服务容器。
 #[derive(Clone)]
 pub struct MultiServices {
-    /// 持久化路径配置。
     pub paths: Arc<StoragePaths>,
-    /// 宿主事件广播出口。
     pub events: Arc<dyn MultiEventSink>,
-    /// 后台绑定身份读取组件定位器。
     pub binding_reader: Arc<dyn BindingReaderLocator>,
-    /// 托管进程与批次准备状态。
     pub launch: Arc<LaunchState>,
-    /// 批量创建取消与租约控制状态。
     pub creation: Arc<CreationState>,
-    /// 账号档案写锁状态。
     pub account: Arc<AccountState>,
-    /// 后台绑定监听去重状态。
     pub binding_watch: Arc<BindingWatchState>,
-    /// 托管音频后台管理状态。
     pub audio: Arc<AudioState>,
-    /// 冷启动恢复诊断与异常丢失守卫状态，供宿主与前端只读查询。
     pub recovery: Arc<RecoveryState>,
 }
 
