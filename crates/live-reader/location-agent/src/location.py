@@ -26,16 +26,14 @@ def find_holder(module_name, class_name, attribute):
 
 def locate():
     found, missing = {}, []
-    for attribute, module_name, class_name in LOCATION_TARGETS:
+    checks = list(LOCATION_TARGETS) + [
+        (TIMER_ATTRIBUTE, MAP_MODULE[0], MAP_MODULE[1]),
+        (CALLBACK_ATTRIBUTE, MAP_MODULE[0], MAP_MODULE[1]),
+    ]
+    for attribute, module_name, class_name in checks:
         holder = find_holder(module_name, class_name, attribute)
         if holder is None:
             missing.append(module_name + '.' + attribute)
-        else:
-            found[attribute] = holder
-    for attribute in (TIMER_ATTRIBUTE, CALLBACK_ATTRIBUTE):
-        holder = find_holder(MAP_MODULE[0], MAP_MODULE[1], attribute)
-        if holder is None:
-            missing.append(MAP_MODULE[0] + '.' + attribute)
         else:
             found[attribute] = holder
     return found, missing
@@ -84,9 +82,12 @@ def write_values(found, wanted):
     return failed
 
 
-def _execute_mutation(action, found, identity, order, request):
+def _execute_mutation(action, identity, order, request):
     if read_identity() != identity:
         return {'status': 'character-changed', 'identity': read_identity()}
+    found, missing = locate()
+    if missing:
+        return {'status': 'unsupported', 'missing': missing, 'identity': identity}
     current, errors = snapshot(found)
     if errors:
         return {'status': 'unsupported-format', 'errors': errors, 'identity': identity}
@@ -101,15 +102,13 @@ def _execute_mutation(action, found, identity, order, request):
             (name, build_pair(current[name], target[0], target[1], order)) for name in current
         )
     else:
-        in_process_original = get_original(identity)
-        wanted = in_process_original if in_process_original is not None else request.get('original')
+        in_proc = get_original(identity)
+        wanted = in_proc if in_proc is not None else request.get('original')
         if wanted is None:
             return {'status': 'no-record', 'identity': identity}
         if not isinstance(wanted, dict) or set(wanted) != set(current):
             return {'status': 'bad-request'}
-        if in_process_original is None and not all(
-            valid_restore_pair(pair) for pair in wanted.values()
-        ):
+        if in_proc is None and not all(valid_restore_pair(pair) for pair in wanted.values()):
             return {'status': 'bad-request'}
     failed = write_values(found, wanted)
     if failed:
@@ -166,10 +165,11 @@ def run(request):
     if busy:
         return {'status': 'busy', 'identity': identity}
     completed, mutation_res = run_on_main_thread_if_available(
-        lambda: _execute_mutation(action, found, identity, order, request)
+        lambda: _execute_mutation(action, identity, order, request)
     )
     if not completed:
-        return {'status': 'busy', 'identity': identity}
+        status = 'scheduler-unavailable' if mutation_res == 'scheduler-unavailable' else 'busy'
+        return {'status': status, 'identity': identity}
     return mutation_res
 
 
@@ -185,8 +185,13 @@ def location_main():
         result = run(request)
         result['pid'] = pid
         result['request'] = req_id
-    except Exception as error:
-        result['error'] = type(error).__name__ + ': ' + repr(error)
+    except:  # noqa: E722
+        exc_type, exc_val = sys.exc_info()[:2]
+        if isinstance(exc_val, (KeyboardInterrupt, SystemExit)):
+            raise
+        cls = getattr(exc_val, '__class__', None) if exc_val is not None else None
+        name = getattr(cls or exc_type, '__name__', 'Error')
+        result['error'] = name + ': ' + repr(exc_val if exc_val is not None else exc_type)
     write_location_json(os.path.join(root, 'location-result-%d.json' % pid), pid, result)
 
 

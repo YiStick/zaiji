@@ -35,8 +35,8 @@ export interface MonitorLayoutTileProps {
   readonly onMoveGesture: (event: PointerEvent<HTMLElement>) => void;
   /** 指针抬起结束手势。 */
   readonly onEndGesture: (event: PointerEvent<HTMLElement>) => void;
-  /** 指针取消手势。 */
-  readonly onCancelGesture: () => void;
+  /** 指针取消手势（传入事件时按 pointerId 隔离异源触控取消）。 */
+  readonly onCancelGesture: (event?: PointerEvent<HTMLElement>) => void;
 }
 
 /** 渲染真实比例显示器画布中的单个可交互窗口卡片（100% 还原 Playground 图二风格并向后兼容 button 语义）。 */

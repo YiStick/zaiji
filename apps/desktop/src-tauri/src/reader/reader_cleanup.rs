@@ -1,8 +1,5 @@
-// 读取结果目录防联接初始化、UUID 严格校验与启动期陈旧结果/批量临时目录扫除。
-use crate::{
-    launcher_exec::CREATE_NO_WINDOW_FLAG,
-    protocol_utils::{is_forbidden_ancestor_reparse, is_symlink_or_reparse},
-};
+// 读取结果目录防联接初始化、UUID 严格校验与启动期陈旧结果/身份文件/半成品临时文件扫除。
+use crate::{launcher_exec::CREATE_NO_WINDOW_FLAG, protocol_utils::is_symlink_or_reparse};
 use std::{
     fs,
     os::windows::process::CommandExt,
@@ -12,7 +9,14 @@ use std::{
 };
 use zaiji_multi_launch::storage::safe_remove::safe_remove_tree;
 
-/// 以无窗口继承令牌参数拉起批量模式 `zaiji-live-launcher.exe` 子进程。
+const STALE_BATCH_TEMP_MAX_AGE: Duration = Duration::from_secs(600);
+const STALE_TEMP_FILE_MAX_AGE: Duration = Duration::from_secs(120);
+const PERSISTENT_LOCK_FILES: [&str; 2] = [
+    "identity-reader.lock",
+    crate::location_bridge::LOCATION_BRIDGE_LOCK_FILE,
+];
+
+/// 复核启动器编译期 SHA-256 与受锁父目录归属（外层 `ReaderPaths::runtime_pin` 持续保活目录锚定锁与启动器只读锁直至批量子进程退出）并拉起批量读取器。
 pub(crate) fn spawn_batch_launcher(
     launcher: &Path,
     agent: &Path,
@@ -20,6 +24,7 @@ pub(crate) fn spawn_batch_launcher(
     targets_file: &Path,
     root: &Path,
 ) -> Result<Child, String> {
+    let _launcher_lock = crate::reader_paths::ReaderPaths::lock_verified_launcher(launcher)?;
     Command::new(launcher)
         .arg("--batch")
         .arg(agent)
@@ -36,8 +41,6 @@ pub(crate) fn spawn_batch_launcher(
         .map_err(|e| format!("无法启动批量读取器：{e}"))
 }
 
-const STALE_BATCH_TEMP_MAX_AGE: Duration = Duration::from_secs(600);
-
 /// 消费后临时结果与请求文件的 RAII 清理守卫（须在进程互斥锁之后声明以保证锁内删除）。
 pub(crate) struct FileCleanupGuard(pub(crate) Vec<PathBuf>);
 
@@ -51,13 +54,11 @@ impl Drop for FileCleanupGuard {
 
 /// 校验标准 36 位 `8-4-4-4-12` 十六进制 UUID 字符串。
 pub(crate) fn is_strict_uuid(raw: &str) -> bool {
-    if raw.len() != 36 {
-        return false;
-    }
-    raw.bytes().enumerate().all(|(idx, b)| match idx {
-        8 | 13 | 18 | 23 => b == b'-',
-        _ => b.is_ascii_hexdigit(),
-    })
+    raw.len() == 36
+        && raw.bytes().enumerate().all(|(idx, b)| match idx {
+            8 | 13 | 18 | 23 => b == b'-',
+            _ => b.is_ascii_hexdigit(),
+        })
 }
 
 fn extract_artifact_pid(file_name: &str) -> Option<u32> {
@@ -65,6 +66,9 @@ fn extract_artifact_pid(file_name: &str) -> Option<u32> {
         ("result-", ".json"),
         ("launch-", ".txt"),
         ("scopes-", ".json"),
+        ("identity-request-", ".json"),
+        ("identity-result-", ".json"),
+        ("identity-", ".lock"),
         ("location-request-", ".json"),
         ("location-result-", ".json"),
         ("location-", ".lock"),
@@ -80,28 +84,44 @@ fn extract_artifact_pid(file_name: &str) -> Option<u32> {
     None
 }
 
-/// 校验并创建无受禁重解析点的读取结果目录，随后清理已退出进程的残留结果碎片与陈旧 `%TEMP%\yys-batch-*`。
+/// 判断 `.tmp` / `.part` 半成品文件是否可安全清扫（提取出存活游戏 PID 且未满 120s 时保留，其余清扫）。
+fn should_sweep_partial_file<F>(file_name: &str, meta: &fs::Metadata, is_live_game: &mut F) -> bool
+where
+    F: FnMut(u32) -> bool,
+{
+    let lower = file_name.to_ascii_lowercase();
+    if !(lower.ends_with(".tmp") || lower.ends_with(".part")) {
+        return false;
+    }
+    let embedded_pid = [
+        "result-",
+        "launch-",
+        "scopes-",
+        "identity-request-",
+        "identity-result-",
+        "location-request-",
+        "location-result-",
+    ]
+    .into_iter()
+    .find_map(|prefix| file_name.strip_prefix(prefix))
+    .and_then(|rest| rest.split(['.', '-']).next())
+    .and_then(|digits| digits.parse::<u32>().ok());
+    if let Some(pid) = embedded_pid {
+        if !is_live_game(pid) {
+            return true;
+        }
+        return meta
+            .modified()
+            .ok()
+            .and_then(|mtime| SystemTime::now().duration_since(mtime).ok())
+            .is_some_and(|age| age >= STALE_TEMP_FILE_MAX_AGE);
+    }
+    true
+}
+
+/// 校验并创建无受禁重解析点的读取结果目录，随后清理已退出进程的残留结果/身份碎片与陈旧批量目录。
 pub(crate) fn prepare_and_sweep_reader_dirs(results_root: &Path) -> Result<(), String> {
-    for ancestor in results_root.ancestors() {
-        if ancestor
-            .to_string_lossy()
-            .trim_end_matches(['\\', '/'])
-            .len()
-            <= 3
-        {
-            break;
-        }
-        if let Ok(meta) = fs::symlink_metadata(ancestor)
-            && (is_forbidden_ancestor_reparse(ancestor, &meta) || !meta.is_dir())
-        {
-            return Err("读取结果目录祖先路径包含受禁重解析点或非目录。".into());
-        }
-    }
-    fs::create_dir_all(results_root).map_err(|e| format!("无法准备读取目录：{e}"))?;
-    let meta = fs::symlink_metadata(results_root).map_err(|e| format!("无法校验读取目录：{e}"))?;
-    if !meta.is_dir() || is_symlink_or_reparse(&meta) {
-        return Err("读取结果目录不能为符号链接或重解析点。".into());
-    }
+    crate::win_security::ensure_safe_local_dir(results_root)?;
     sweep_stale_reader_results_with(results_root, |pid| {
         crate::reader_paths::verify_onmyoji_process(pid).is_ok()
     });
@@ -113,7 +133,7 @@ pub(crate) fn prepare_and_sweep_reader_dirs(results_root: &Path) -> Result<(), S
     Ok(())
 }
 
-/// 清理 `reader-results/` 下所有对应 PID 已不再是存活游戏进程的陈旧临时文件。
+/// 清理 `reader-results/` 下所有对应 PID 已退出的读取/身份/定位残留文件以及孤儿 `.tmp`/`.part` 半成品。
 pub(crate) fn sweep_stale_reader_results_with<F>(results_root: &Path, mut is_live_game: F)
 where
     F: FnMut(u32) -> bool,
@@ -124,20 +144,31 @@ where
     for entry in entries.flatten() {
         let name = entry.file_name();
         let Some(text) = name.to_str() else { continue };
-        let Some(pid) = extract_artifact_pid(text) else {
+        if PERSISTENT_LOCK_FILES
+            .iter()
+            .any(|keep| text.eq_ignore_ascii_case(keep))
+        {
+            continue;
+        }
+        let path = entry.path();
+        let Ok(meta) = fs::symlink_metadata(&path) else {
             continue;
         };
-        if !is_live_game(pid)
-            && let Ok(meta) = fs::symlink_metadata(entry.path())
-            && meta.is_file()
-            && !is_symlink_or_reparse(&meta)
-        {
-            let _ = fs::remove_file(entry.path());
+        if !meta.is_file() || is_symlink_or_reparse(&meta) {
+            continue;
+        }
+        let should_delete = if let Some(pid) = extract_artifact_pid(text) {
+            !is_live_game(pid)
+        } else {
+            should_sweep_partial_file(text, &meta, &mut is_live_game)
+        };
+        if should_delete {
+            let _ = fs::remove_file(&path);
         }
     }
 }
 
-/// 安全清理 `%TEMP%` 下超过 `max_age` 的历史孤儿 `yys-batch-*` 目录。
+/// 安全清理 `%TEMP%` 或 `batch-jobs` 下超过 `max_age` 的历史孤儿 `yys-batch-*` 目录。
 pub(crate) fn sweep_stale_batch_temp_dirs(temp_root: &Path, max_age: Duration) {
     let Ok(entries) = fs::read_dir(temp_root) else {
         return;
@@ -145,8 +176,7 @@ pub(crate) fn sweep_stale_batch_temp_dirs(temp_root: &Path, max_age: Duration) {
     let now = SystemTime::now();
     for entry in entries.flatten() {
         let name = entry.file_name();
-        let Some(text) = name.to_str() else { continue };
-        let Some(uuid_part) = text.strip_prefix("yys-batch-") else {
+        let Some(uuid_part) = name.to_str().and_then(|t| t.strip_prefix("yys-batch-")) else {
             continue;
         };
         if !is_strict_uuid(uuid_part) {
@@ -163,3 +193,7 @@ pub(crate) fn sweep_stale_batch_temp_dirs(temp_root: &Path, max_age: Duration) {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "reader_cleanup_tests.rs"]
+mod tests;

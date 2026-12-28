@@ -1,5 +1,7 @@
-/** @file 独立桌宠透明窗口入口：首行锁定 @zaiji/ui 层叠顺序、同步双轴外观令牌并保持画布背景透明。 */
+/** @file 独立桌宠透明窗口入口：首行锁定 @zaiji/ui 令牌与层叠顺序、接入阴阳师字风映射并保持画布背景透明。 */
 import '@zaiji/ui/styles/tokens-foundation.css';
+import '@zaiji/ui/styles/fonts-onmyoji.css';
+import '@zaiji/ui/styles/base-reset.css';
 import '@zaiji/ui/styles/skins.css';
 import '@zaiji/ui/styles/patterns-fan-menu.css';
 import './features/desktop-pet/styles/pet-window.css';

@@ -63,7 +63,30 @@ pub fn validate_game_root(root: String) -> Result<(), String> {
     check_root(Path::new(&root)).map(|_| ())
 }
 
-// 启动专用扫码窗口；该入口只返回已登记进程，不参与普通多开首窗检查。
+// 启动专用扫码窗口（在同一启动队列锁与账号锁内原子完成档案准备与进程拉起）；不参与普通多开首窗检查。
+pub(crate) fn launch_binding_instance(
+    input: &crate::multi_account_binding::BindingInput,
+    services: &MultiServices,
+) -> Result<u32, String> {
+    let (result, _) = creation::launch_recorded_with_binding(
+        input.root.clone(),
+        input.window_id.clone(),
+        Some(input.high_dpi),
+        Some(input.account_id.clone()),
+        None,
+        None,
+        None,
+        services,
+        None,
+        Some(input),
+    )?;
+    match result {
+        LaunchResult::Started(pid) => Ok(pid),
+        LaunchResult::Updated { .. } => Err("扫码窗口未保留，请重新启动绑定。".into()),
+    }
+}
+
+// 启动独立窗口；该入口只返回已登记进程，不参与普通多开首窗检查。
 #[allow(clippy::too_many_arguments)]
 pub fn launch_instance(
     root: String,

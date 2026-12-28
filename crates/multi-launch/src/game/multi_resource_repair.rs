@@ -1,7 +1,7 @@
 // 修复旧实例的资源联接；游戏运行中不得迁移已存在的缓存目录。
 use crate::{
     multi_resources::{needs_sync, sync_resources},
-    storage::reparse_guard::is_forbidden_reparse,
+    storage::reparse_guard::{ensure_plain_marker_file, has_plain_file, is_forbidden_reparse},
 };
 use std::{fs, path::Path};
 
@@ -31,8 +31,8 @@ fn repair_with(
         if is_forbidden_reparse(&instance, &metadata) || !metadata.is_dir() {
             return Err("实例目录异常，已停止处理。".into());
         }
-        if !instance.join(".pinganchong-ready").is_file()
-            || instance.join(".resource-links-v2").is_file()
+        if !has_plain_file(&instance.join(".pinganchong-ready"))
+            || has_plain_file(&instance.join(".resource-links-v2"))
         {
             continue;
         }
@@ -44,7 +44,7 @@ fn repair_with(
     }
     for instance in pending {
         sync_resources(root, &instance)?;
-        fs::write(instance.join(".resource-links-v2"), b"1").map_err(|error| error.to_string())?;
+        ensure_plain_marker_file(&instance.join(".resource-links-v2"), ".resource-links-v2")?;
     }
     Ok(())
 }

@@ -168,6 +168,7 @@ export function CommandSearch({
                 placeholder={placeholder}
                 autoFocus
                 maxResults={maxResults}
+                escapeActive={paletteOpen}
                 onRequestClose={() => setOpen(false)}
                 onSelect={(item) => {
                   onSelect(item);

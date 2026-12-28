@@ -2,8 +2,10 @@
 import soulCatalog from './data/soul-catalog.json';
 import { suitDirections } from './soul-directions';
 
-/** 套装编号到官方标准名称的只读字典。 */
-export const suitNameById: Readonly<Record<string, string>> = soulCatalog;
+/** 套装编号到官方标准名称的无原型只读字典，从根源阻断 Object.prototype 原型键穿透。 */
+export const suitNameById: Readonly<Record<string, string>> = Object.freeze(
+  Object.assign(Object.create(null) as Record<string, string>, soulCatalog),
+);
 
 /** 首领御魂名称集合，供 O(1) 判定替代线性数组扫描。 */
 export const bossSuitNames: ReadonlySet<string> = new Set(suitDirections['首领御魂']);

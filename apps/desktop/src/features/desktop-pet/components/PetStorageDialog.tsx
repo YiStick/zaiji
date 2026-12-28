@@ -25,7 +25,7 @@ interface PetStorageDialogProps {
   readonly onPickStorageDir: () => Promise<void>;
   readonly onResetStorageDir: () => Promise<void>;
   readonly onRemoveModel: (modelId: string) => Promise<boolean>;
-  readonly onClearStaging: () => Promise<number>;
+  readonly onClearStaging: () => Promise<number | null>;
   readonly onImportDevModels: () => Promise<InstalledPetModel[]>;
   readonly onSaveSource: (next: PetDownloadSourceConfig) => Promise<boolean>;
   readonly onRefreshCatalog: () => Promise<void>;
@@ -68,25 +68,37 @@ export function PetStorageDialog({
     if (list.length > 0) setFeedback(`已导入 ${list.length} 个本地测试 3D 式神模型。`);
   }
 
-  /** 清理未完成下载残留并反馈释放空间。@returns 清理任务。 */
+  /** 清理未完成下载残留并反馈释放空间；失败时保持错误横幅，绝不伪造 0 字节成功提示。@returns 清理任务。 */
   async function handleClearStaging(): Promise<void> {
     setClearing(true);
     setFeedback('');
-    const freed = await onClearStaging();
-    setClearing(false);
-    setFeedback(
-      freed > 0 ? `已清理残留缓存，释放 ${formatPetBytes(freed)}。` : '当前没有残留下载缓存。',
-    );
+    try {
+      const freed = await onClearStaging();
+      if (freed !== null) {
+        setFeedback(
+          freed > 0 ? `已清理残留缓存，释放 ${formatPetBytes(freed)}。` : '当前没有残留下载缓存。',
+        );
+      }
+    } finally {
+      setClearing(false);
+    }
   }
 
   return (
     <>
-      <Dialog open title="本地空间与下载源" size="xl" closable={!migratingDir} onClose={onClose}>
+      <Dialog
+        open
+        title="本地空间与下载源"
+        size="xl"
+        closable={!migratingDir && !importing && !clearing}
+        onClose={onClose}
+      >
         <PetStorageDirSection
           storageDir={storageDir}
           migratingDir={migratingDir}
           migrationNotice={migrationNotice}
           hasActiveDownloads={hasActiveDownloads}
+          busy={importing || clearing}
           onPickStorageDir={onPickStorageDir}
           onResetStorageDir={onResetStorageDir}
         />
@@ -101,7 +113,7 @@ export function PetStorageDialog({
             <Button
               size="sm"
               variant={installed.length === 0 ? 'primary' : 'secondary'}
-              disabled={importing || migratingDir}
+              disabled={importing || clearing || migratingDir || hasActiveDownloads}
               loading={importing}
               onClick={() => void handleImportDev()}
             >
@@ -110,7 +122,7 @@ export function PetStorageDialog({
             <Button
               size="sm"
               variant="secondary"
-              disabled={clearing || migratingDir}
+              disabled={clearing || importing || migratingDir}
               loading={clearing}
               onClick={() => void handleClearStaging()}
             >
@@ -142,7 +154,7 @@ export function PetStorageDialog({
                   <Button
                     size="sm"
                     variant="danger"
-                    disabled={migratingDir}
+                    disabled={migratingDir || importing || clearing}
                     onClick={() => setPendingDelete(item)}
                   >
                     删除

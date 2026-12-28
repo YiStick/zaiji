@@ -6,7 +6,8 @@ import { isSoulDamageBonusMetric } from '../../../shared/model/soul-metric-catal
 import type { TeamRelation } from '../../soul-calculator/evaluation';
 import { gameTwoPieceEnumToDirection } from '../../soul-calculator/handoff';
 import type { LineupHandoffMember, LineupHandoffPayload } from '../../soul-calculator/handoff';
-import { MAIN_ATTR_META } from './lineup-constants';
+import { heroReferences } from '../../soul-calculator/hero-panels';
+import { DEFAULT_KYOKOTSU_ORBS, MAIN_ATTR_META } from './lineup-constants';
 import {
   lineupBoundsToSoulRules,
   lineupExtraToPanelBonus,
@@ -25,10 +26,26 @@ const MAIN_TO_SNAPSHOT_KEY = new Map<SoulMainAttrKey, string>(
   MAIN_ATTR_META.map((item) => [item.key, item.snapshotKey]),
 );
 
-/** 规范化狂骨鬼火数至 0~8 整数区间。@param orbs 原始鬼火数。@returns 合法鬼火数。 */
+/** 规范化狂骨鬼火数至 0~8 整数区间（缺省采用 DEFAULT_KYOKOTSU_ORBS）。 */
 function clampKyokotsuOrbs(orbs: number | undefined): number {
-  if (orbs === undefined || !Number.isFinite(orbs)) return 8;
+  if (orbs === undefined || !Number.isFinite(orbs)) return DEFAULT_KYOKOTSU_ORBS;
   return Math.max(0, Math.min(8, Math.trunc(orbs)));
+}
+
+/** 按图鉴与离线裸面板表归一化槽位觉醒态：SP / UR / N 等不可觉醒式神统一输出 `'none'`。 */
+function resolveSlotHandoffAwake(
+  heroIdStr: string,
+  slotAwake: boolean,
+): LineupHandoffMember['awake'] {
+  const refEntry = heroReferences.find((item) => item.id === heroIdStr);
+  const catalogEntry = shikigamiCatalog[heroIdStr];
+  const canAwaken = refEntry
+    ? refEntry.canAwaken
+    : catalogEntry
+      ? catalogEntry.rarity === 'R' || catalogEntry.rarity === 'SR' || catalogEntry.rarity === 'SSR'
+      : true;
+  if (!canAwaken) return 'none';
+  return slotAwake ? 'awake' : 'unawakened';
 }
 
 /** 构建单名槽位交接成员结构。@param slot 式神槽位。@returns LineupHandoffMember。 */
@@ -57,13 +74,15 @@ function slotToHandoffMember(slot: ShikigamiSlotConfig): LineupHandoffMember {
   const extra = lineupExtraToPanelBonus(slot.soul.extra);
   const useDamageBonus =
     isSoulDamageBonusMetric(metric) && slot.soul.damageBonusMode === 'with-set-bonus';
+  const heroIdStr = String(slot.heroId);
+  const refEntry = heroReferences.find((item) => item.id === heroIdStr);
   return {
     id: slot.id,
-    heroId: String(slot.heroId),
-    heroName: shikigamiCatalog[String(slot.heroId)]?.name ?? `式神 #${slot.heroId}`,
+    heroId: heroIdStr,
+    heroName: refEntry?.name ?? shikigamiCatalog[heroIdStr]?.name ?? `式神 #${slot.heroId}`,
     star: slot.star,
     level: slot.level,
-    awake: slot.awake ? 'awake' : 'unawakened',
+    awake: resolveSlotHandoffAwake(heroIdStr, slot.awake),
     metric,
     sets,
     setGroups: setGroups.length > 0 ? setGroups : undefined,

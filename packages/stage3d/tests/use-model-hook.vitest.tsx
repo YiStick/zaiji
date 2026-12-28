@@ -5,6 +5,8 @@ import { BoxGeometry, Group, Mesh, MeshStandardMaterial } from "three";
 import { describe, expect, it, vi } from "vitest";
 import {
   SHIKIGAMI_STAGE_MODELS,
+  disposeThreeSubtree,
+  isDisposedThreeRoot,
   useStage3DModel,
   type Stage3DLoadedPayload,
   type Stage3DModelLoader,
@@ -85,6 +87,68 @@ describe("@zaiji/stage3d 生命周期竞态 Hook 分支核验", () => {
       root.render(<ModelHookHarness spec={slowSpec} loader={strErrLoader} />);
     });
     expect(host.textContent).toContain("3D 模型加载失败");
+
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("useStage3DModel 绝不向视口暴露已释放 Object3D，并支持外部释放后单次自愈重载", async () => {
+    const seenPayloads: Array<Stage3DLoadedPayload | null> = [];
+    let loadCount = 0;
+    let resolveSecond!: (p: Stage3DLoadedPayload) => void;
+    const loader: Stage3DModelLoader = (spec) => {
+      loadCount += 1;
+      if (spec.id === "second") {
+        return new Promise((res) => {
+          resolveSecond = res;
+        });
+      }
+      return Promise.resolve({ root: new Group(), animations: [] });
+    };
+
+    function Probe({
+      spec,
+    }: {
+      readonly spec: Stage3DModelSpec;
+      readonly tick: number;
+    }) {
+      const st = useStage3DModel(spec, loader);
+      seenPayloads.push(st.payload);
+      if (st.payload) {
+        expect(isDisposedThreeRoot(st.payload.root)).toBe(false);
+      }
+      return <div data-status={st.status} />;
+    }
+
+    const firstSpec: Stage3DModelSpec = {
+      ...SHIKIGAMI_STAGE_MODELS[0]!,
+      id: "first",
+    };
+    const secondSpec: Stage3DModelSpec = {
+      ...SHIKIGAMI_STAGE_MODELS[0]!,
+      id: "second",
+    };
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+
+    await act(async () => root.render(<Probe spec={firstSpec} tick={0} />));
+    const firstPayload = seenPayloads[seenPayloads.length - 1]!;
+    expect(firstPayload).not.toBeNull();
+    expect(loadCount).toBe(1);
+
+    disposeThreeSubtree(firstPayload.root);
+    await act(async () => root.render(<Probe spec={firstSpec} tick={1} />));
+    expect(loadCount).toBe(2);
+    const healedPayload = seenPayloads[seenPayloads.length - 1]!;
+    expect(healedPayload).not.toBeNull();
+    expect(healedPayload).not.toBe(firstPayload);
+
+    disposeThreeSubtree(healedPayload.root);
+    await act(async () => root.render(<Probe spec={secondSpec} tick={2} />));
+    expect(seenPayloads[seenPayloads.length - 1]).toBeNull();
+    await act(async () => resolveSecond({ root: new Group(), animations: [] }));
+    expect(seenPayloads[seenPayloads.length - 1]).not.toBeNull();
 
     act(() => root.unmount());
     host.remove();

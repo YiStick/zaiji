@@ -12,6 +12,16 @@ fn apply(pid: u32) -> LocationRequest {
     }
 }
 
+fn update_sessions(sessions: &mut Vec<Session>, request: &LocationRequest, result: &mut Value) {
+    let stub = AccountProcess {
+        window_id: String::new(),
+        pid: request.pid,
+        created: 1,
+        image: r"C:\Games\Onmyoji\bin\onmyoji.exe".into(),
+    };
+    update_sessions_for_process(sessions, request, &stub, result);
+}
+
 #[test]
 fn rejects_invalid_coordinates() {
     assert!(validate(Some(91.0), Some(0.0)).is_err());
@@ -135,4 +145,26 @@ fn game_side_restorable_flag_decides_whether_restore_is_available() {
     };
     update_sessions(&mut sessions, &restore, &mut missing);
     assert!(sessions.is_empty());
+}
+
+#[test]
+fn status_without_session_degrades_to_probe_avoiding_false_overwrite_warning() {
+    let status_req = LocationRequest {
+        pid: 8,
+        action: "status".into(),
+        lat: None,
+        lng: None,
+    };
+    // 冷启动或未应用过虚拟定位时无内存目标基线，必须下发纯只读 probe（不传空 lat/lng 伪造 matches=false）。
+    let cold_payload = build_payload(&status_req, None).unwrap();
+    assert_eq!(cold_payload, json!({"action": "probe"}));
+
+    // 同会话应用后存在目标基线时，status 下发精确目标坐标供脚本校验是否被游戏覆盖。
+    let mut sessions = Vec::new();
+    let mut applied = json!({"status": "ok", "identity": [7, 1], "original": {"a": 1}});
+    update_sessions(&mut sessions, &apply(8), &mut applied);
+    let active_payload = build_payload(&status_req, sessions.first()).unwrap();
+    assert_eq!(active_payload["action"], "status");
+    assert_eq!(active_payload["lat"], 39.9);
+    assert_eq!(active_payload["lng"], 116.4);
 }

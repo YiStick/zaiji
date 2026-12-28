@@ -12,6 +12,7 @@ import {
   type Scene,
 } from "three";
 import {
+  createStageWebGLRenderer,
   resolveStage3DPixelRatio,
   type Stage3DQualityTier,
 } from "../core/index.ts";
@@ -63,6 +64,36 @@ export function syncPreviewRendererSize(
   camera.updateProjectionMatrix();
 }
 
+/** 初始化低功耗抗锯齿预览 WebGLRenderer，失败时回调 onError 并返回 null。 */
+export function createPreviewRendererOrNull(
+  canvas: HTMLCanvasElement,
+  onError?: (msg: string) => void,
+) {
+  try {
+    return createStageWebGLRenderer(canvas, {
+      antialias: true,
+      powerPreference: "low-power",
+    });
+  } catch (reason) {
+    onError?.(`3D 预览初始化失败：${String(reason)}`);
+    return null;
+  }
+}
+
+/** 卸载旧模型后立即清空帧缓冲并渲染空场景，防止新模型加载失败残留旧角色像素。 */
+export function clearPreviewFrame(
+  renderer: Pick<StageWebGLRendererLike, "render"> & { clear?: () => void },
+  scene: Scene,
+  camera: PerspectiveCamera,
+): void {
+  try {
+    renderer.clear?.();
+    renderer.render(scene, camera);
+  } catch {
+    /* 卸模透明清屏在上下文瞬态异常时交由后续加载或帧循环统一上报 */
+  }
+}
+
 /** 停止混合器并深度释放当前已挂载预览模型的骨骼、材质与贴图显存。 */
 export function teardownPreviewModel(
   model: Object3D | undefined,
@@ -97,7 +128,6 @@ export function loadAndMountPreviewModel(params: {
     params.signal.aborted || params.isStopped();
   const slashIdx = params.modelUrl.lastIndexOf("/");
   const baseDir = slashIdx >= 0 ? params.modelUrl.slice(0, slashIdx + 1) : "";
-
   void fetch(params.modelUrl, { signal: params.signal })
     .then((response) => {
       if (!response.ok) {
@@ -105,10 +135,9 @@ export function loadAndMountPreviewModel(params: {
       }
       return response.arrayBuffer();
     })
-    .then((buffer) => {
-      if (isCancelled()) return null;
-      return parseGlbArrayBuffer(buffer, baseDir);
-    })
+    .then((buffer) =>
+      isCancelled() ? null : parseGlbArrayBuffer(buffer, baseDir),
+    )
     .then((parsed) => {
       if (!parsed) return;
       if (isCancelled()) {
@@ -119,24 +148,19 @@ export function loadAndMountPreviewModel(params: {
       params.applyModelQuality(model);
       model.scale.setScalar(params.scale);
       params.onClipsLoaded?.(parsed.animations);
-
       const clipByName = new Map(
         parsed.animations.filter((c) => c.duration > 0).map((c) => [c.name, c]),
       );
       const fallbackClipName = clipByName.has("idle")
         ? "idle"
         : (clipByName.keys().next().value ?? "idle");
-
       let mixer: AnimationMixer | undefined;
       if (clipByName.size > 0) {
         mixer = new AnimationMixer(model);
         mixer.addEventListener("finished", () => {
-          if (!isCancelled()) {
-            params.onFinishedNonFallback(fallbackClipName);
-          }
+          if (!isCancelled()) params.onFinishedNonFallback(fallbackClipName);
         });
       }
-
       model.updateMatrixWorld(true);
       const bounds = new Box3().setFromObject(model, true);
       const center = bounds.getCenter(new Vector3());

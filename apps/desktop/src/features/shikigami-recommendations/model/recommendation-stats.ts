@@ -82,7 +82,12 @@ export function buildShikigamiOverview(
       needsUpgradeCount += 1;
     }
   }
-  const accountLinked = Boolean(snapshot && Array.isArray(snapshot.heroes));
+  const rawHeroError = snapshot?.errors?.heroes;
+  const heroesReadError = rawHeroError ? rawHeroError.trim() || '未知读取异常' : null;
+  const accountLinked = Boolean(snapshot && !heroesReadError && Array.isArray(snapshot.heroes));
+  const heroesUnreadInSnapshot = Boolean(
+    snapshot && !heroesReadError && !Array.isArray(snapshot.heroes),
+  );
   const accountSummary: ShikigamiAccountSummary | null = accountLinked
     ? {
         ownedCount,
@@ -103,5 +108,7 @@ export function buildShikigamiOverview(
     tierCounts,
     accountLinked,
     accountSummary,
+    heroesReadError,
+    heroesUnreadInSnapshot,
   };
 }

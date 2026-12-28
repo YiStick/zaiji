@@ -12,10 +12,15 @@ export interface RemotePetCatalog {
   models: PetModelManifestItem[];
 }
 
+/** 单个模型压缩包最大允许字节数（2 GiB）。 */
 const MAX_MODEL_ZIP_BYTES = 2 * 1024 * 1024 * 1024;
+/** 合法 SHA-256 十六进制摘要正则。 */
 const sha256Pattern = /^[a-f0-9]{64}$/i;
+/** 合法模型 ZIP 资源文件名白名单正则。 */
 const zipAssetFilePattern = /^[A-Za-z0-9][A-Za-z0-9._-]{0,115}\.zip$/i;
+/** 合法包内 `.glb` 相对路径白名单正则。 */
 const glbRelPathPattern = /^[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*\.glb$/i;
+/** 合法本地静态位图资源路径白名单正则。 */
 const localBitmapPathPattern =
   /^\/assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9._-]+\.(?:png|webp|jpe?g|avif)$/i;
 
@@ -33,6 +38,7 @@ export function sanitizeLocalPetBitmapPath(value: unknown): string | undefined {
   return trimmed;
 }
 
+/** 校验模型资源文件名是否为无路径穿越的合法 `.zip` 文件名。 */
 function isValidZipAssetFile(value: unknown): value is string {
   return (
     typeof value === 'string' &&
@@ -42,6 +48,7 @@ function isValidZipAssetFile(value: unknown): value is string {
   );
 }
 
+/** 校验包内模型主文件相对路径是否为合法 `.glb` 路径。 */
 function isValidGlbRelPath(value: string): boolean {
   return (
     value.length > 0 &&
@@ -51,6 +58,7 @@ function isValidGlbRelPath(value: string): boolean {
   );
 }
 
+/** 过滤并截断可选字符串数组字段，剔除空串与超长项。 */
 function optionalSafeStrings(value: unknown, maxItems = 64, maxLen = 120): string[] | undefined {
   if (!Array.isArray(value)) return undefined;
   return value
@@ -78,7 +86,7 @@ export function parseRemotePetCatalog(raw: unknown): RemotePetCatalog {
   ) {
     throw new Error('远程模型清单格式或版本无效。');
   }
-  if ('kind' in raw && raw.kind !== undefined && raw.kind !== 'zaiji-pet-catalog') {
+  if ('kind' in raw && raw.kind != null && raw.kind !== 'zaiji-pet-catalog') {
     throw new Error('远程模型清单类型标识不匹配。');
   }
   const models: PetModelManifestItem[] = [];
@@ -96,11 +104,11 @@ export function parseRemotePetCatalog(raw: unknown): RemotePetCatalog {
     ) {
       continue;
     }
-    if (item.modelFile !== undefined) {
+    if (item.modelFile != null) {
       if (typeof item.modelFile !== 'string' || !isValidGlbRelPath(item.modelFile)) continue;
     }
     if (
-      item.scale !== undefined &&
+      item.scale != null &&
       (typeof item.scale !== 'number' ||
         !Number.isFinite(item.scale) ||
         item.scale <= 0 ||
@@ -109,7 +117,7 @@ export function parseRemotePetCatalog(raw: unknown): RemotePetCatalog {
       continue;
     }
     if (
-      item.yaw !== undefined &&
+      item.yaw != null &&
       (typeof item.yaw !== 'number' ||
         !Number.isFinite(item.yaw) ||
         Math.abs(item.yaw) > Math.PI * 4)
@@ -117,7 +125,7 @@ export function parseRemotePetCatalog(raw: unknown): RemotePetCatalog {
       continue;
     }
     if (
-      item.floorOffset !== undefined &&
+      item.floorOffset != null &&
       (typeof item.floorOffset !== 'number' ||
         !Number.isFinite(item.floorOffset) ||
         Math.abs(item.floorOffset) > 50)

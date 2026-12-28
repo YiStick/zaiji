@@ -93,8 +93,7 @@ fn save_character(app: &AppHandle, character: &str) -> Result<(), String> {
     validate_character_selection(character)?;
     let path = preference_path(app)?;
     let temporary = path.with_extension("tmp");
-    std::fs::create_dir_all(path.parent().ok_or("桌宠形象目录无效")?)
-        .map_err(|error| format!("无法创建桌宠形象目录：{error}"))?;
+    crate::win_security::ensure_safe_local_dir(path.parent().ok_or("桌宠形象目录无效")?)?;
     let bytes = serde_json::to_vec(character).map_err(|error| error.to_string())?;
     std::fs::write(&temporary, bytes).map_err(|error| format!("无法保存桌宠形象：{error}"))?;
     std::fs::rename(temporary, path).map_err(|error| format!("无法更新桌宠形象：{error}"))
@@ -130,13 +129,15 @@ pub(crate) async fn get_desktop_pet_character(
     read_character(&app)
 }
 
-// 保存选择并通知两个窗口；模型由桌宠页面卸载旧场景后重新载入。
+// 保存选择并通知两个窗口（仅允许主工作台或桌崽右键菜单发起）；模型由桌宠页面卸载旧场景后重新载入。
 #[tauri::command]
 pub(crate) async fn set_desktop_pet_character(
+    caller: tauri::WebviewWindow,
     app: AppHandle,
     control: tauri::State<'_, PetControl>,
     character: String,
 ) -> Result<String, String> {
+    crate::window_acl::require_main_or_pet_window(&caller)?;
     let _guard = control.0.lock().await;
     apply_character_locked(&app, &character)?;
     Ok(character)

@@ -83,13 +83,13 @@ pub(super) fn run(receiver: mpsc::Receiver<Request>) {
             let Ok(request) = receiver.recv() else {
                 break;
             };
-            accept(request);
+            accept(request, &receiver);
         } else {
             if fg_hook.is_none() {
                 fg_hook = Some(GlobalHook::install());
             }
             match receiver.recv_timeout(Duration::from_millis(8)) {
-                Ok(request) => accept(request),
+                Ok(request) => accept(request, &receiver),
                 Err(mpsc::RecvTimeoutError::Timeout) => {}
                 Err(mpsc::RecvTimeoutError::Disconnected) => break,
             }
@@ -98,7 +98,7 @@ pub(super) fn run(receiver: mpsc::Receiver<Request>) {
             let Ok(request) = receiver.try_recv() else {
                 break;
             };
-            accept(request);
+            accept(request, &receiver);
         }
         let active_now = has_active_watches();
         if active_now && fg_hook.is_none() {
@@ -121,16 +121,26 @@ pub(super) fn run(receiver: mpsc::Receiver<Request>) {
             flush = Instant::now();
         }
         if cleanup.elapsed() >= Duration::from_secs(1) {
-            WATCHES.with(|watches| {
-                if let Ok(mut watches) = watches.try_borrow_mut() {
-                    watches.retain(|_, watch| watch.live());
-                    SCHEDULE.with(|items| {
-                        if let Ok(mut items) = items.try_borrow_mut() {
-                            items.retain(|id| watches.contains_key(&id));
-                        }
-                    });
-                }
+            let dead = WATCHES.with(|watches| {
+                let Ok(mut watches) = watches.try_borrow_mut() else {
+                    return Vec::new();
+                };
+                let dead_ids: Vec<usize> = watches
+                    .iter()
+                    .filter_map(|(&id, watch)| (!watch.live()).then_some(id))
+                    .collect();
+                let removed: Vec<Watch> = dead_ids
+                    .into_iter()
+                    .filter_map(|id| watches.remove(&id))
+                    .collect();
+                SCHEDULE.with(|items| {
+                    if let Ok(mut items) = items.try_borrow_mut() {
+                        items.retain(|id| watches.contains_key(&id));
+                    }
+                });
+                removed
             });
+            drop(dead);
             if !has_active_watches() {
                 fg_hook = None;
                 drain_thread_messages(&mut message);
@@ -151,10 +161,13 @@ pub(super) fn run(receiver: mpsc::Receiver<Request>) {
             s.clear();
         }
     });
-    WATCHES.with(|watches| {
-        if let Ok(mut w) = watches.try_borrow_mut() {
-            w.clear();
-        }
+    let remaining = WATCHES.with(|watches| {
+        watches
+            .try_borrow_mut()
+            .ok()
+            .map(|mut w| std::mem::take(&mut *w))
+            .unwrap_or_default()
     });
+    drop(remaining);
     pin_window::clear_all();
 }

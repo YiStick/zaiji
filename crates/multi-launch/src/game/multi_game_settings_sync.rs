@@ -1,11 +1,23 @@
 // 扫描普通多开与绑定账号目录并按显式变更同步未运行实例的 clientconfig。
 use crate::{
+    multi_config_files,
     multi_game_defaults::{self, ChangedGameSettings},
     multi_game_settings::{self, GameSettings},
     multi_launch::validate_id,
+    storage::reparse_guard::is_forbidden_reparse,
 };
 use serde::Serialize;
-use std::{collections::HashSet, fs, path::Path};
+use std::{collections::HashSet, fs, io::ErrorKind, path::Path};
+
+/// 核验已存在目录为非受禁重解析点实体目录；缺失时返回 `Ok(false)`，命中联接/符号链接时报错阻断。
+fn ensure_existing_plain_dir(path: &Path) -> Result<bool, String> {
+    match fs::symlink_metadata(path) {
+        Ok(meta) if meta.is_dir() && !is_forbidden_reparse(path, &meta) => Ok(true),
+        Ok(_) => Err("检测到异常联接或非目录节点，已停止同步公共游戏设置。".into()),
+        Err(err) if err.kind() == ErrorKind::NotFound => Ok(false),
+        Err(err) => Err(format!("无法检查实例目录（{}）：{err}", path.display())),
+    }
+}
 
 // 保存公共游戏设置后的同步反馈，供前端展示已同步数量与需重启提示。
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -98,7 +110,7 @@ fn sync_directory_group(
     updated_instances: &mut usize,
     skipped_running_count: &mut usize,
 ) -> Result<(), String> {
-    if !base_dir.is_dir() {
+    if !ensure_existing_plain_dir(base_dir)? {
         return Ok(());
     }
     let entries = fs::read_dir(base_dir).map_err(|error| format!("无法扫描实例目录：{error}"))?;
@@ -111,12 +123,32 @@ fn sync_directory_group(
         if validate_id(&norm_name).is_err() {
             continue;
         }
-        // game_dir 为独立游戏工作目录，仅当已存在 clientconfig 时纳入计数或同步。
+        let entry_path = entry.path();
+        if !ensure_existing_plain_dir(&entry_path)? {
+            continue;
+        }
         let game_dir = match suffix {
-            Some(sub) => entry.path().join(sub),
-            None => entry.path(),
+            Some(sub) => {
+                let mut cur = entry_path;
+                let mut all_exist = true;
+                for seg in sub.split('/') {
+                    cur.push(seg);
+                    if !ensure_existing_plain_dir(&cur)? {
+                        all_exist = false;
+                        break;
+                    }
+                }
+                if !all_exist {
+                    continue;
+                }
+                cur
+            }
+            None => entry_path,
         };
-        if !game_dir.join("Documents").join("clientconfig").exists() {
+        let docs_dir = game_dir.join("Documents");
+        if !ensure_existing_plain_dir(&docs_dir)?
+            || !multi_config_files::ordinary(&docs_dir.join("clientconfig"))?
+        {
             continue;
         }
         if running_ids.contains(&norm_name) || running_ids.contains(&name) {

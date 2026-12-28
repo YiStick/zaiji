@@ -1,8 +1,7 @@
 // 桌崽启动恢复模型核查、手动开启前置校验与一次性启动提示状态。
 use crate::{
-    pet_character::validate_model_id,
-    pet_model_store::{InstalledPetModel, META_FILE_NAME},
-    protocol_utils::is_forbidden_ancestor_reparse,
+    pet_character::validate_model_id, pet_model_store::verify_owned_model_dir_if_exists,
+    protocol_utils::is_forbidden_ancestor_reparse, win_security::ensure_safe_local_dir,
 };
 use std::{fs, path::Path, sync::Mutex};
 
@@ -53,8 +52,7 @@ pub(crate) fn read_preference_at(path: &Path) -> Result<bool, String> {
 /// 原子保存指定路径下的桌宠开关配置。
 pub(crate) fn save_preference_at(path: &Path, enabled: bool) -> Result<(), String> {
     let temporary = path.with_extension("tmp");
-    fs::create_dir_all(path.parent().ok_or("桌宠配置目录无效")?)
-        .map_err(|error| format!("无法创建桌宠设置目录：{error}"))?;
+    ensure_safe_local_dir(path.parent().ok_or("桌宠配置目录无效")?)?;
     let bytes =
         serde_json::to_vec(&PetPreference { enabled }).map_err(|error| error.to_string())?;
     fs::write(&temporary, bytes).map_err(|error| format!("无法保存桌宠设置：{error}"))?;
@@ -96,25 +94,14 @@ fn contains_model_asset(dir: &Path, depth: usize) -> bool {
     false
 }
 
-/// 检查指定模型目录是否已完整安装（合法 ID、可解析 `meta.json` 且含非空 `.glb`/`.gltf`）。
+/// 检查指定模型目录是否已完整安装（合法 ID、经归属核验的 `meta.json` 且含非空 `.glb`/`.gltf`）。
 pub(crate) fn has_usable_model_in(models_root: &Path, model_id: &str) -> bool {
     if model_id.is_empty() || validate_model_id(model_id).is_err() {
         return false;
     }
     let dir = models_root.join(model_id);
-    let Ok(dir_meta) = fs::symlink_metadata(&dir) else {
-        return false;
-    };
-    if is_forbidden_ancestor_reparse(&dir, &dir_meta) || !dir_meta.is_dir() {
-        return false;
-    }
-    let Ok(meta_bytes) = fs::read(dir.join(META_FILE_NAME)) else {
-        return false;
-    };
-    if serde_json::from_slice::<InstalledPetModel>(&meta_bytes).is_err() {
-        return false;
-    }
-    contains_model_asset(&dir, 0)
+    verify_owned_model_dir_if_exists(&dir, model_id).unwrap_or(false)
+        && contains_model_asset(&dir, 0)
 }
 
 /// 启动恢复核查：若上次保存为开启但当前模型缺失，自动落盘关闭并记录一次性提示。
@@ -147,12 +134,14 @@ pub(crate) fn check_manual_enable_allowed(
     Err(MANUAL_ENABLE_MISSING_MODEL_ERROR.into())
 }
 
-/// Tauri 命令：主窗口挂载后取走并清空一次性启动自动关闭提示。
+/// Tauri 命令：仅允许主工作台窗口挂载后取走并清空一次性启动自动关闭提示。
 #[tauri::command]
 pub(crate) fn take_pet_startup_notice(
+    window: tauri::WebviewWindow,
     notice: tauri::State<'_, PetStartupNotice>,
-) -> Option<String> {
-    notice.take()
+) -> Result<Option<String>, String> {
+    crate::window_acl::require_main_window(&window)?;
+    Ok(notice.take())
 }
 
 #[cfg(test)]

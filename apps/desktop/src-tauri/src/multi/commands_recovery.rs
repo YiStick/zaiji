@@ -9,9 +9,13 @@ use zaiji_multi_launch::{
     RecoverySummary,
 };
 
-/// 查询冷启动恢复诊断摘要与异常丢失守卫状态（纯只读）。
+/// 查询冷启动恢复诊断摘要与异常丢失守卫状态（纯只读，仅允许主工作台窗口调用）。
 #[tauri::command]
-pub(crate) fn get_recovery_summary(app: AppHandle) -> Result<RecoverySummary, String> {
+pub(crate) fn get_recovery_summary(
+    window: WebviewWindow,
+    app: AppHandle,
+) -> Result<RecoverySummary, String> {
+    require_main_window(&window)?;
     Ok(services_from(&app)?.recovery.summary())
 }
 

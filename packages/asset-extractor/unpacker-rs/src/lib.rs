@@ -2,10 +2,13 @@
 
 pub mod json;
 pub mod npk_index;
+mod npk_path_guard;
 pub mod sha256;
 
 #[cfg(test)]
 mod npk_index_tests;
+#[cfg(test)]
+mod npk_path_guard_tests;
 
 pub use json::escape_json_str;
 pub use npk_index::{

@@ -3,6 +3,7 @@ import {
   persistClientSetting,
   readClientSetting,
 } from '../../../shared/preferences/client-settings';
+import { normalizeSoulRuleGroup } from '../../../shared/preferences/soul-rule-group-normalizer';
 import { validateSoulRulePresetsPayload } from '../../../shared/preferences/soul-rule-presets-schema';
 import { createBuiltinRulePresets, defaultRulePresetsStore } from '../model/rule-preset-builtins';
 import {
@@ -66,7 +67,9 @@ function migrateV1Store(parsed: Record<string, unknown>): SoulRulePresetsStore {
       updatedAt: String(item.updatedAt ?? new Date().toISOString()),
       upgradePolicy: migrateLegacyPresetPolicy(item),
       extremeProtection: item.extremeProtection as SoulRulePreset['extremeProtection'],
-      groups: (item.groups as SoulRuleGroup[]) ?? [],
+      groups: ((item.groups as SoulRuleGroup[]) ?? []).map((group) =>
+        normalizeSoulRuleGroup(group),
+      ),
     });
   }
   const all = [...builtins, ...customs];

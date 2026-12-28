@@ -2,7 +2,11 @@
 # 虚拟定位的坐标值工具与严格 JSON 原子写盘辅助：只用 Python 2.7 与 3 共有的内置能力。
 import json
 import os
-import threading
+
+try:
+    import thread as _loc_thread
+except ImportError:
+    import _thread as _loc_thread
 
 try:
     number_types = (int, long, float)
@@ -157,7 +161,7 @@ def write_location_json(path, pid, result):
             ensure_ascii=True,
             allow_nan=False,
         ).encode('utf-8')
-    tid = threading.current_thread().ident or 0
+    tid = _loc_thread.get_ident()
     tmp_path = '%s.%d.%d.tmp' % (path, pid, tid)
     try:
         with open(tmp_path, 'wb') as f:

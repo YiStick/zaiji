@@ -1,28 +1,23 @@
-/**
- * @file 跨功能共享离线二维码生成、带标题卡片导出与游戏截图解码辅助模块（零业务耦合）。
- */
+/** @file 跨功能共享离线二维码生成、带标题卡片导出与游戏截图解码辅助模块（零业务耦合）。 */
 import jsQR from 'jsqr';
 import qrcode from 'qrcode-generator';
-import { detectQrDarkBounds, resampleRegionWithPad } from './qr-preprocess';
+import {
+  detectQrDarkBounds,
+  isRasterQrImageBytes,
+  readQrImageMagicHeader,
+  resampleRegionWithPad,
+} from './qr-preprocess';
 
-/**
- * 将阵容码文本绘制到目标 Canvas 上，用于弹窗预览或一图流二维码贴片。
- * @param canvas 目标画布元素。
- * @param text 待编码的文本（如 #TA# 官方长码）。
- * @param size 输出像素边长，默认 168。
- * @returns 是否成功绘制。
- */
+/** 将阵容码文本绘制到目标 Canvas 上（默认 168px）。@param canvas 目标画布。@param text 待编码文本。@param size 边长。@returns 是否成功。 */
 export function drawQrToCanvas(canvas: HTMLCanvasElement, text: string, size = 168): boolean {
   if (!text.trim()) return false;
   try {
-    /** qr 使用自动版本号与低纠错以容纳较长 #TA# 载荷。 */
     const qr = qrcode(0, 'L');
     qr.addData(text);
     qr.make();
     const count = qr.getModuleCount();
     const margin = 2;
-    const totalModules = count + margin * 2;
-    const cellSize = size / totalModules;
+    const cellSize = size / (count + margin * 2);
     canvas.width = size;
     canvas.height = size;
     const ctx = canvas.getContext('2d');
@@ -48,26 +43,14 @@ export function drawQrToCanvas(canvas: HTMLCanvasElement, text: string, size = 1
   }
 }
 
-/**
- * 创建离屏二维码 Canvas，供贴片或无标题 PNG 导出使用。
- * @param text 载荷文本。
- * @param size 边长像素。
- * @returns 绘制完成的离屏 Canvas，失败返回 null。
- */
+/** 创建离屏二维码 Canvas，供贴片或无标题 PNG 导出使用。@param text 载荷文本。@param size 边长像素。@returns 离屏 Canvas 或 null。 */
 export function createQrCanvas(text: string, size = 168): HTMLCanvasElement | null {
   if (typeof document === 'undefined' || !text.trim()) return null;
   const canvas = document.createElement('canvas');
   return drawQrToCanvas(canvas, text, size) ? canvas : null;
 }
 
-/**
- * 生成带清晰白边、阵容标题与来源附注的高清二维码卡片 Canvas，便于本地保存与游戏内扫码。
- * @param text 待编码的 #TA# 官方长码。
- * @param title 阵容标题。
- * @param subtitle 来源说明（如「原稿 #TA# 二维码」）。
- * @param qrSize 二维码核心区域边长，默认 320 像素。
- * @returns 绘制完成的卡片 Canvas，失败返回 null。
- */
+/** 生成带白边、阵容标题与来源附注的高清二维码卡片 Canvas。@param text #TA# 长码。@param title 标题。@param subtitle 附注。@param qrSize 核心边长。@returns Canvas 或 null。 */
 export function createTitledQrCanvas(
   text: string,
   title: string,
@@ -76,9 +59,7 @@ export function createTitledQrCanvas(
 ): HTMLCanvasElement | null {
   const qrCanvas = createQrCanvas(text, qrSize);
   if (!qrCanvas) return null;
-  const pad = 28;
-  const headerH = 58;
-  const footerH = 34;
+  const [pad, headerH, footerH] = [28, 58, 34];
   const canvas = document.createElement('canvas');
   canvas.width = qrSize + pad * 2;
   canvas.height = headerH + qrSize + footerH + pad;
@@ -99,15 +80,10 @@ export function createTitledQrCanvas(
   return canvas;
 }
 
-/**
- * 触发浏览器下载指定 Canvas 为 PNG 图片文件。
- * @param canvas 待导出的画布。
- * @param filename 文件名（含 .png）。
- */
+/** 触发浏览器下载指定 Canvas 为 PNG 图片文件。@param canvas 待导出画布。@param filename 文件名。 */
 export function downloadCanvasPng(canvas: HTMLCanvasElement, filename: string): void {
-  const url = canvas.toDataURL('image/png');
   const link = document.createElement('a');
-  link.href = url;
+  link.href = canvas.toDataURL('image/png');
   link.download = filename;
   link.click();
 }
@@ -139,13 +115,8 @@ export function decodeQrFromRgba(
     }
   }
   if (width <= 480 && height <= 480) {
-    const scaled = resampleRegionWithPad(
-      source,
-      { x: 0, y: 0, w: width, h: height },
-      width * 2,
-      height * 2,
-      24,
-    );
+    const fullRect = { x: 0, y: 0, w: width, h: height };
+    const scaled = resampleRegionWithPad(source, fullRect, width * 2, height * 2, 24);
     const fallback = jsQR(scaled.data, scaled.width, scaled.height, {
       inversionAttempts: 'dontInvert',
     });
@@ -154,18 +125,27 @@ export function decodeQrFromRgba(
   return null;
 }
 
+/** 单文件最大字节上限（15 MB）。 */
 const MAX_QR_IMAGE_FILE_BYTES = 15 * 1024 * 1024;
+/** 单边最大像素上限。 */
 const MAX_QR_RAW_DIMENSION = 16_384;
+/** 原始图像总像素面积上限（3600 万像素：放行 8K 7680×4320 与 32:9 双 4K 超宽截图，拦截 16384×16384 解压内存炸弹）。 */
+const MAX_QR_RAW_PIXELS = 36_000_000;
+/** 解码画布最大缩放边长。 */
 const MAX_QR_DECODE_DIMENSION = 2048;
 
 /**
- * 从用户上传的 PNG/JPG/WebP 二维码图片文件中解析明文载荷（限 15 MB 并等比缩放到 2048px 内防内存溢出）。
+ * 从用户上传的光栅二维码图片解析明文（强验光栅魔数禁 SVG、限 15 MB 与 3600 万总像素防内存炸弹）。
  * @param file 浏览器选择的文件对象。
  * @returns 解析出的二维码文本，未识别时返回 null。
  */
 export async function decodeQrFromImageFile(file: File): Promise<string | null> {
-  if (file.size > MAX_QR_IMAGE_FILE_BYTES) {
-    throw new Error('二维码图片文件不能超过 15 MB');
+  if (file.size <= 0) throw new Error('二维码图片文件为空');
+  if (file.size > MAX_QR_IMAGE_FILE_BYTES) throw new Error('二维码图片文件不能超过 15 MB');
+  const mime = file.type.trim().toLowerCase();
+  const header = await readQrImageMagicHeader(file);
+  if (mime.includes('svg') || !isRasterQrImageBytes(header)) {
+    throw new Error('仅支持 PNG、JPG、WebP、GIF 或 BMP 光栅二维码图片');
   }
   const objectUrl = URL.createObjectURL(file);
   try {
@@ -178,7 +158,11 @@ export async function decodeQrFromImageFile(file: File): Promise<string | null> 
     const rawW = img.naturalWidth || img.width;
     const rawH = img.naturalHeight || img.height;
     if (rawW <= 0 || rawH <= 0) return null;
-    if (rawW > MAX_QR_RAW_DIMENSION || rawH > MAX_QR_RAW_DIMENSION) {
+    if (
+      rawW > MAX_QR_RAW_DIMENSION ||
+      rawH > MAX_QR_RAW_DIMENSION ||
+      rawW * rawH > MAX_QR_RAW_PIXELS
+    ) {
       throw new Error('二维码图片分辨率超出安全上限');
     }
     const scale = Math.min(1, MAX_QR_DECODE_DIMENSION / Math.max(rawW, rawH));

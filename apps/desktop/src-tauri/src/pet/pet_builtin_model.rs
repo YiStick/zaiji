@@ -7,6 +7,7 @@ use crate::{
     pet_model_staging::now_utc_iso,
     pet_model_store::{InstalledPetModel, commit_staged_model, models_root, write_meta_atomic},
     protocol_utils::is_forbidden_ancestor_reparse,
+    win_security::ensure_safe_local_dir,
 };
 use sha2::{Digest, Sha256};
 use std::{
@@ -17,15 +18,9 @@ use std::{
 use tauri::{AppHandle, Manager};
 use zaiji_multi_launch::storage::safe_remove::safe_remove_tree;
 
-// 记录已完成一次性初始化的内置模型标识清单，避免用户手动删除后重启被强制复原。
 const SEED_MARKER_FILE_NAME: &str = "desktop-pet-builtin-seeded.json";
-const EXCLUDED_SOURCE_FILES: [&str; 5] = [
-    "source.json",
-    "dynamic-source.json",
-    "butterfly-source.json",
-    "effects.json",
-    "animations.tsv",
-];
+#[rustfmt::skip]
+const EXCLUDED_SOURCE_FILES: [&str; 5] = ["source.json", "dynamic-source.json", "butterfly-source.json", "effects.json", "animations.tsv"];
 
 fn seed_marker_path(app: &AppHandle) -> Result<PathBuf, String> {
     app.path()
@@ -43,8 +38,7 @@ fn read_seeded_ids_at(marker_path: &Path) -> Vec<String> {
 
 /// 原子写入已初始化的内置模型标识列表。
 fn write_seeded_ids_at(marker_path: &Path, ids: &[String]) -> Result<(), String> {
-    let parent = marker_path.parent().ok_or("内置桌崽初始化标记目录无效")?;
-    fs::create_dir_all(parent).map_err(|error| format!("无法创建内置桌崽标记目录：{error}"))?;
+    ensure_safe_local_dir(marker_path.parent().ok_or("内置桌崽初始化标记目录无效")?)?;
     let temporary = marker_path.with_extension("tmp");
     let bytes = serde_json::to_vec_pretty(ids).map_err(|error| error.to_string())?;
     fs::write(&temporary, bytes).map_err(|error| format!("无法写入内置桌崽标记：{error}"))?;
@@ -53,8 +47,8 @@ fn write_seeded_ids_at(marker_path: &Path, ids: &[String]) -> Result<(), String>
 
 /// 递归收集内置模型源目录下全部运行期允许的文件相对路径（跳过符号链接与开发溯源文件）。
 fn collect_builtin_files(base: &Path, cursor: &Path, out: &mut Vec<PathBuf>) -> Result<(), String> {
-    let entries = fs::read_dir(cursor).map_err(|error| format!("无法读取内置模型目录：{error}"))?;
-    for entry in entries {
+    for entry in fs::read_dir(cursor).map_err(|error| format!("无法读取内置模型目录：{error}"))?
+    {
         let entry = entry.map_err(|error| format!("遍历内置模型目录失败：{error}"))?;
         let name = entry.file_name();
         let name_str = name.to_string_lossy();
@@ -139,21 +133,20 @@ pub(crate) fn seed_builtin_model_in(
         return Ok(false);
     }
     let staging = models_root.join(".staging");
-    fs::create_dir_all(&staging).map_err(|error| format!("无法创建内置模型暂存目录：{error}"))?;
+    ensure_safe_local_dir(&staging)?;
     let stamp = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default()
         .as_millis();
     let staged_dir = staging.join(format!("{model_id}.builtin-{stamp}"));
-    fs::create_dir_all(&staged_dir)
-        .map_err(|error| format!("无法创建内置模型释放目录：{error}"))?;
+    ensure_safe_local_dir(&staged_dir)?;
 
     let copy_result = (|| -> Result<(), String> {
         let (mut hasher, mut total_bytes) = (Sha256::new(), 0_u64);
         for rel in &files {
             let (src, dst) = (source.join(rel), staged_dir.join(rel));
             if let Some(parent) = dst.parent() {
-                fs::create_dir_all(parent).map_err(|e| format!("无法创建内置模型子目录：{e}"))?;
+                ensure_safe_local_dir(parent)?;
             }
             let bytes = fs::read(&src).map_err(|e| format!("读取内置模型文件失败：{e}"))?;
             fs::write(&dst, &bytes).map_err(|e| format!("写入内置模型文件失败：{e}"))?;
@@ -191,13 +184,11 @@ pub(crate) fn seed_builtin_if_needed(app: &AppHandle) {
         return;
     };
     let source = locate_builtin_source(app, DEFAULT_PET_CHARACTER_ID);
-    if let Err(err) =
-        seed_builtin_model_in(&marker, &root, source.as_deref(), DEFAULT_PET_CHARACTER_ID)
-    {
-        crate::diagnostics::backend_log::warn(
-            "storage",
-            &format!("内置桌崽默认模型初始化失败：{err}"),
-        );
+    #[rustfmt::skip]
+    let res = seed_builtin_model_in(&marker, &root, source.as_deref(), DEFAULT_PET_CHARACTER_ID);
+    if let Err(err) = res {
+        #[rustfmt::skip]
+        crate::diagnostics::backend_log::warn("storage", &format!("内置桌崽默认模型初始化失败：{err}"));
     }
 }
 

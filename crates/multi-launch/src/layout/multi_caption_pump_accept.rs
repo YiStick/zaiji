@@ -38,30 +38,100 @@ pub(super) fn flush_due() {
     }
 }
 
-/// 处理来自工作线程的订阅、退出清理及测试查询请求。
-pub(super) fn accept(request: Request) {
+/// 订阅替换前置判定结果，确保 `Watch::new` 与旧 `Watch::drop` 均在 `WATCHES` 借用外执行。
+enum TrackPlan {
+    AlreadyLive,
+    Blocked(Option<Watch>),
+    Replace(Option<Watch>),
+}
+
+/// 在 `WATCHES` 借用外插入已构建的 `Watch`，任何被替换或因容量超限未能插入的实例均在借用外析构。
+#[rustfmt::skip]
+fn try_insert_watch_outside_borrow(owner: usize, watch: Watch, latch: &AtomicBool) -> bool {
+    if latch.load(Ordering::SeqCst) { drop(watch); return false; }
+    let mut leftover = None;
+    let inserted = WATCHES.with(|watches| {
+        let Ok(mut w) = watches.try_borrow_mut() else { leftover = Some(watch); return false; };
+        if w.len() >= 128 && !w.contains_key(&owner) { leftover = Some(watch); return false; }
+        leftover = w.insert(owner, watch);
+        true
+    });
+    drop(leftover);
+    inserted
+}
+
+/// 排空积压队列、在 `RefCell` 借用外析构全部订阅并清空浮层；`terminal` 为真时闭合停机门闩。
+#[rustfmt::skip]
+fn drain_and_clear_all(ack: mpsc::Sender<()>, receiver: &mpsc::Receiver<Request>, latch: &AtomicBool, terminal: bool) {
+    if terminal { latch.store(true, Ordering::SeqCst); }
+    let mut acks = vec![ack];
+    while let Ok(pending) = receiver.try_recv() {
+        match pending {
+            Request::Track(..) => {}
+            Request::Shutdown(extra) => { latch.store(true, Ordering::SeqCst); acks.push(extra); }
+            Request::ClearAll(extra) => acks.push(extra),
+            #[cfg(test)] #[cfg(feature = "win32-desktop-tests")]
+            Request::Ready(_, sender) => { let _ = sender.send(false); }
+            #[cfg(test)] #[cfg(feature = "win32-desktop-tests")]
+            Request::Untrack(_, extra) => acks.push(extra),
+        }
+    }
+    SCHEDULE.with(|items| { if let Ok(mut s) = items.try_borrow_mut() { s.clear(); } });
+    let drained = WATCHES.with(|w| w.try_borrow_mut().ok().map(|mut m| std::mem::take(&mut *m)).unwrap_or_default());
+    drop(drained);
+    pin_window::clear_all();
+    let mut msg = MSG::default();
+    super::drain_thread_messages(&mut msg);
+    for pending_ack in acks { let _ = pending_ack.send(()); }
+}
+
+/// 处理来自工作线程的订阅、退出清理及测试查询请求（绑定进程全局停机门闩）。
+pub(super) fn accept(request: Request, receiver: &mpsc::Receiver<Request>) {
+    accept_with_latch(request, receiver, &SHUTTING_DOWN);
+}
+
+/// 使用指定停机门闩受理单条请求（绝不跨 Win32 创建/销毁调用持 `RefCell` 借用，便于单测隔离验证）。
+pub(super) fn accept_with_latch(
+    request: Request,
+    receiver: &mpsc::Receiver<Request>,
+    latch: &AtomicBool,
+) {
     match request {
         Request::Track(owner, pid, dirty) => {
-            let added = WATCHES.with(|watches| {
-                let Ok(mut watches) = watches.try_borrow_mut() else {
-                    return false;
+            if latch.load(Ordering::SeqCst) {
+                return;
+            }
+            let plan = WATCHES.with(|watches| {
+                let Ok(mut w) = watches.try_borrow_mut() else {
+                    return TrackPlan::Blocked(None);
                 };
-                if watches
-                    .get(&owner)
-                    .is_some_and(|w| w.pid == pid && w.live())
+                if w.get(&owner)
+                    .is_some_and(|cur| cur.pid == pid && cur.live())
                 {
-                    return false;
+                    return TrackPlan::AlreadyLive;
                 }
-                watches.remove(&owner);
-                if watches.len() < 128
-                    && let Some(watch) = Watch::new(owner as HWND, pid)
-                {
-                    watches.insert(owner, watch);
-                    return true;
+                let old = w.remove(&owner);
+                if w.len() >= 128 {
+                    TrackPlan::Blocked(old)
+                } else {
+                    TrackPlan::Replace(old)
                 }
-                false
             });
-            if added || dirty {
+            let (was_live, active) = match plan {
+                TrackPlan::AlreadyLive => (true, true),
+                TrackPlan::Blocked(old) => {
+                    drop(old);
+                    (false, false)
+                }
+                TrackPlan::Replace(old) => {
+                    drop(old);
+                    let ok = !latch.load(Ordering::SeqCst)
+                        && Watch::new(owner as HWND, pid)
+                            .is_some_and(|w| try_insert_watch_outside_borrow(owner, w, latch));
+                    (false, ok)
+                }
+            };
+            if !latch.load(Ordering::SeqCst) && active && (!was_live || dirty) {
                 SCHEDULE.with(|items| {
                     if let Ok(mut s) = items.try_borrow_mut() {
                         s.arm_refresh(owner);
@@ -69,20 +139,8 @@ pub(super) fn accept(request: Request) {
                 });
             }
         }
-        Request::Shutdown(ack) => {
-            SCHEDULE.with(|items| {
-                if let Ok(mut s) = items.try_borrow_mut() {
-                    s.clear();
-                }
-            });
-            WATCHES.with(|watches| {
-                if let Ok(mut w) = watches.try_borrow_mut() {
-                    w.clear();
-                }
-            });
-            pin_window::clear_all();
-            let _ = ack.send(());
-        }
+        Request::Shutdown(ack) => drain_and_clear_all(ack, receiver, latch, true),
+        Request::ClearAll(ack) => drain_and_clear_all(ack, receiver, latch, false),
         #[cfg(test)]
         #[cfg(feature = "win32-desktop-tests")]
         Request::Ready(owner, sender) => {
@@ -100,11 +158,9 @@ pub(super) fn accept(request: Request) {
                     s.cancel(owner);
                 }
             });
-            WATCHES.with(|watches| {
-                if let Ok(mut w) = watches.try_borrow_mut() {
-                    w.remove(&owner);
-                }
-            });
+            let removed =
+                WATCHES.with(|w| w.try_borrow_mut().ok().and_then(|mut m| m.remove(&owner)));
+            drop(removed);
             let _ = ack.send(());
         }
     }
@@ -136,3 +192,7 @@ pub(crate) fn untrack_sync(owner: HWND) {
 pub(crate) fn overlay_for(owner: HWND) -> Option<HWND> {
     pin_window::overlay_hwnd_for(owner as usize).map(|raw| raw as HWND)
 }
+
+#[cfg(test)]
+#[path = "multi_caption_shutdown_tests.rs"]
+mod shutdown_latch_tests;

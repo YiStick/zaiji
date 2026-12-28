@@ -65,14 +65,10 @@ function writeCoordCache(name: string, coords: { lat: number; lng: number }): vo
     const next = readCoordsCache();
     next.delete(name);
     next.set(name, coords);
-    if (next.size > MAX_CACHED_COORDS) {
-      const staleCount = next.size - MAX_CACHED_COORDS;
-      let removed = 0;
-      for (const staleKey of next.keys()) {
-        next.delete(staleKey);
-        removed += 1;
-        if (removed >= staleCount) break;
-      }
+    while (next.size > MAX_CACHED_COORDS) {
+      const oldest = next.keys().next().value;
+      if (oldest === undefined) break;
+      next.delete(oldest);
     }
     localStorage.setItem(LBS_COORDS_CACHE_KEY, JSON.stringify(Object.fromEntries(next)));
   } catch {
@@ -92,14 +88,7 @@ const STATUS_ORDER: Readonly<Record<LbsEventStatus, number>> = {
   ended: 2,
 };
 
-/**
- * 从多期官网维护公告生成动态 LBS 活动列表：
- * 按 `active` > `upcoming` > `ended` 置顶，同状态内严格按开始日期/维护日期倒排并自动去重，
- * 同步用内置展馆库与本地地理编码缓存预填坐标。
- * @param notices 已同步的官网公告列表。
- * @param today 北京自然日（YYYY-MM-DD），默认取当前北京时间。
- * @returns 排序后的动态 LBS 条目数组。
- */
+/** 从多期官网维护公告生成动态 LBS 活动列表（按 active > upcoming > ended 与日期倒排去重并预填坐标）。@param notices 官网公告列表。@param today 北京自然日。@returns 动态 LBS 列表。 */
 export function buildDynamicLbsItems(
   notices: readonly OfficialNotice[],
   today = beijingDay(Date.now()),
@@ -132,15 +121,13 @@ export function buildDynamicLbsItems(
     }
   }
 
-  return Array.from(byKey.values()).sort((a, b) => {
-    const statusDiff = STATUS_ORDER[a.status] - STATUS_ORDER[b.status];
-    if (statusDiff !== 0) return statusDiff;
-    const startDiff = b.start.localeCompare(a.start);
-    if (startDiff !== 0) return startDiff;
-    const maintDiff = b.maintenance.localeCompare(a.maintenance);
-    if (maintDiff !== 0) return maintDiff;
-    return a.title.localeCompare(b.title);
-  });
+  return Array.from(byKey.values()).sort(
+    (a, b) =>
+      STATUS_ORDER[a.status] - STATUS_ORDER[b.status] ||
+      b.start.localeCompare(a.start) ||
+      b.maintenance.localeCompare(a.maintenance) ||
+      a.title.localeCompare(b.title),
+  );
 }
 
 /**
@@ -164,4 +151,45 @@ export async function resolveLbsSpot(name: string): Promise<Place | null> {
   } catch {
     return null;
   }
+}
+
+/** 往期 LBS 活动的扁平快捷地点条目。 */
+export interface EndedLbsSpotEntry {
+  /** 唯一列表键。 */
+  readonly key: string;
+  /** 活动地点对象。 */
+  readonly spot: DynamicLbsSpot;
+  /** 开始日期月日短标签。 */
+  readonly dateLabel: string;
+  /** 所属往期活动标题。 */
+  readonly eventTitle: string;
+}
+
+/** 将 YYYY-MM-DD 格式化为 MM/DD。@param day 北京日期串。@returns 月日短格式。 */
+export function shortLbsMonthDay(day: string): string {
+  return day.length >= 10 ? day.slice(5, 10).replace('-', '/') : day;
+}
+
+/**
+ * 去重展平往期 LBS 活动地点列表，供底部常用位置条渲染。
+ * @param items 已按时间倒排的动态 LBS 条目。
+ * @returns 去重后的往期地点数组。
+ */
+export function collectEndedLbsSpots(items: readonly DynamicLbsItem[]): EndedLbsSpotEntry[] {
+  const seen = new Set<string>();
+  const out: EndedLbsSpotEntry[] = [];
+  for (const item of items) {
+    if (item.status !== 'ended') continue;
+    for (const spot of item.spots) {
+      if (seen.has(spot.name)) continue;
+      seen.add(spot.name);
+      out.push({
+        key: `${item.id}:${spot.name}`,
+        spot,
+        dateLabel: shortLbsMonthDay(item.start),
+        eventTitle: item.title,
+      });
+    }
+  }
+  return out;
 }

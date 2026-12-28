@@ -1,16 +1,21 @@
 //! 官网首屏绘卷白名单拉取、图像魔数与体积核验、SHA-256 去重与断网静默回退。
 
-use crate::diagnostics::log_writer::extract_date_key;
-use crate::http_fetch::{fetch_bounded_bytes, shared_https_no_redirect_client};
-use sha2::{Digest, Sha256};
-use std::fmt::Write as _;
-use std::fs;
-use std::path::Path;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
-
 use super::manifest::{BannerItem, BannerManifest, load_banner_manifest, wednesday_0700_cst_slot};
+#[rustfmt::skip]
+use crate::{
+    diagnostics::log_writer::extract_date_key, protocol_utils::is_forbidden_file_reparse,
+    http_fetch::{fetch_bounded_bytes, shared_https_no_redirect_client}, win_security::ensure_safe_local_dir,
+};
+use sha2::{Digest, Sha256};
+#[rustfmt::skip]
+use std::{
+    fmt::Write as _, fs::{self, OpenOptions}, io::Write, os::windows::fs::OpenOptionsExt,
+    path::Path, sync::atomic::{AtomicU64, Ordering}, time::{Duration, SystemTime, UNIX_EPOCH},
+};
+use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OPEN_REPARSE_POINT;
 
-/// 单张官网绘卷最大允许下载字节数（8 MB）。
+static SYNC_TMP_SEQ: AtomicU64 = AtomicU64::new(1);
+
 pub(crate) const MAX_BANNER_BYTES: usize = 8 * 1024 * 1024;
 const OFFICIAL_HOME_URL: &str = "https://yys.163.com/";
 const PNG_MAGIC: [u8; 8] = [0x89, b'P', b'N', b'G', 0x0d, 0x0a, 0x1a, 0x0a];
@@ -32,22 +37,13 @@ pub(crate) fn validate_official_banner_url(url: &str) -> Result<(), String> {
 }
 
 /// 核验图像二进制魔数与 8 MB 上限，返回对应标准扩展名。
+#[rustfmt::skip]
 pub(crate) fn detect_verified_image_ext(bytes: &[u8]) -> Result<&'static str, String> {
-    if bytes.is_empty() {
-        return Err("绘卷图像内容为空。".into());
-    }
-    if bytes.len() > MAX_BANNER_BYTES {
-        return Err("绘卷图像超出 8MB 安全体积上限。".into());
-    }
-    if bytes.starts_with(&PNG_MAGIC) {
-        return Ok("png");
-    }
-    if bytes.starts_with(&JPEG_MAGIC) {
-        return Ok("jpg");
-    }
-    if bytes.len() >= 12 && &bytes[0..4] == b"RIFF" && &bytes[8..12] == b"WEBP" {
-        return Ok("webp");
-    }
+    if bytes.is_empty() { return Err("绘卷图像内容为空。".into()); }
+    if bytes.len() > MAX_BANNER_BYTES { return Err("绘卷图像超出 8MB 安全体积上限。".into()); }
+    if bytes.starts_with(&PNG_MAGIC) { return Ok("png"); }
+    if bytes.starts_with(&JPEG_MAGIC) { return Ok("jpg"); }
+    if bytes.len() >= 12 && &bytes[0..4] == b"RIFF" && &bytes[8..12] == b"WEBP" { return Ok("webp"); }
     Err("绘卷文件头魔数不是合法的 PNG / JPEG / WebP 图像。".into())
 }
 
@@ -72,10 +68,9 @@ pub(crate) fn extract_banner_url_from_html(html: &str) -> Option<String> {
             token.to_owned()
         };
         let lower = normalized.to_ascii_lowercase();
-        let is_img = lower.ends_with(".jpg")
-            || lower.ends_with(".jpeg")
-            || lower.ends_with(".png")
-            || lower.ends_with(".webp");
+        let is_img = [".jpg", ".jpeg", ".png", ".webp"]
+            .iter()
+            .any(|ext| lower.ends_with(ext));
         if is_img && validate_official_banner_url(&normalized).is_ok() {
             candidates.push(normalized);
         }
@@ -111,17 +106,31 @@ pub(crate) fn ingest_verified_banner(
         return Ok(manifest);
     }
 
-    fs::create_dir_all(banners_dir).map_err(|err| format!("创建绘卷目录失败：{err}"))?;
-    let short_hash = &sha[0..12];
-    let id = format!("official-{short_hash}");
+    ensure_safe_local_dir(banners_dir)?;
+    let id = format!("official-{}", &sha[0..12]);
     let file_name = format!("{id}.{ext}");
     let target = banners_dir.join(&file_name);
+    if let Ok(m) = fs::symlink_metadata(&target)
+        && (!m.is_file() || is_forbidden_file_reparse(&target, &m))
+    {
+        return Err("绘卷目标文件路径形态异常。".into());
+    }
     let stamp = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or(Duration::ZERO)
         .as_nanos();
-    let temp = banners_dir.join(format!("{file_name}.{}-{stamp}.tmp", std::process::id()));
-    fs::write(&temp, bytes).map_err(|err| format!("写入绘卷临时文件失败：{err}"))?;
+    let seq = SYNC_TMP_SEQ.fetch_add(1, Ordering::Relaxed);
+    let temp = banners_dir.join(format!(
+        "{file_name}.{}-{stamp}-{seq}.tmp",
+        std::process::id()
+    ));
+    #[rustfmt::skip]
+    let write_res = OpenOptions::new().write(true).create_new(true).custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
+        .open(&temp).and_then(|mut f| f.write_all(bytes));
+    if let Err(err) = write_res {
+        let _ = fs::remove_file(&temp);
+        return Err(format!("写入绘卷临时文件失败：{err}"));
+    }
     if let Err(err) = fs::rename(&temp, &target) {
         let _ = fs::remove_file(&temp);
         return Err(format!("落盘绘卷文件失败：{err}"));
@@ -162,19 +171,11 @@ pub(crate) async fn sync_banner_with_fallback(
     if !force && manifest.last_checked_slot >= slot {
         return Ok(manifest);
     }
-
     let Ok(client) = shared_https_no_redirect_client() else {
         return Ok(manifest);
     };
-    let Ok(html_bytes) = fetch_bounded_bytes(
-        client,
-        OFFICIAL_HOME_URL,
-        Duration::from_secs(8),
-        512 * 1024,
-        "官网首页",
-    )
-    .await
-    else {
+    #[rustfmt::skip]
+    let Ok(html_bytes) = fetch_bounded_bytes(client, OFFICIAL_HOME_URL, Duration::from_secs(8), 512 * 1024, "官网首页").await else {
         return Ok(manifest);
     };
     let html = String::from_utf8_lossy(&html_bytes);
@@ -185,18 +186,10 @@ pub(crate) async fn sync_banner_with_fallback(
         let _ = super::manifest::save_banner_manifest_locked(banners_dir, &updated);
         return Ok(updated);
     };
-    let Ok(img_bytes) = fetch_bounded_bytes(
-        client,
-        &img_url,
-        Duration::from_secs(12),
-        MAX_BANNER_BYTES,
-        "官网绘卷",
-    )
-    .await
-    else {
+    #[rustfmt::skip]
+    let Ok(img_bytes) = fetch_bounded_bytes(client, &img_url, Duration::from_secs(12), MAX_BANNER_BYTES, "官网绘卷").await else {
         return Ok(manifest);
     };
-
     let date_key = extract_date_key("");
     Ok(
         ingest_verified_banner(banners_dir, &img_url, &img_bytes, &date_key, slot)

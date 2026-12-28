@@ -1,4 +1,4 @@
-/** @file 式神推荐顶部总览面板，展示统计口径、梯队分布与当前账号核心达标进度。 */
+/** @file 式神推荐顶部总览面板，展示统计口径、梯队分布与当前账号核心达标进度，严格区分诚实四态。 */
 import { Badge, NoticeBanner, ProgressBarBlock, SectionHeader } from '@zaiji/ui';
 import { SHIKIGAMI_TIER_META } from '../model/recommendation-types';
 import type { ShikigamiRecommendationOverview } from '../model/recommendation-types';
@@ -10,11 +10,11 @@ interface ShikigamiOverviewPanelProps {
 }
 
 /**
- * 格式化核心梯队达标文案。
- * @param readyCount 核心梯队已达标人数。
- * @param ownedCount 核心梯队已持有人数。
- * @param totalCount 核心梯队总人数。
- * @returns 用于进度条右侧展示的状态文案。
+ * 格式化核心梯队达标与持有计数文案。
+ * @param readyCount 核心梯队已达标式神数。
+ * @param ownedCount 核心梯队已持有式神数。
+ * @param totalCount 核心梯队总式神数。
+ * @returns 用于进度条状态区的可读文本。
  */
 function formatCoreProgressStatus(
   readyCount: number,
@@ -25,21 +25,29 @@ function formatCoreProgressStatus(
 }
 
 /**
- * 渲染式神推荐总览卡片，同时清晰区分已读取与未读取账号两种状态。
+ * 渲染式神推荐总览卡片，诚实区分「式神域读取失败」「局部未读取」「未选账号」与「已读取（含 0 持有）」四态。
  * @param props 全量推荐总览统计。
  * @returns 顶部统计与账号进度区块。
  */
 export function ShikigamiOverviewPanel({ overview }: ShikigamiOverviewPanelProps) {
-  /** accountSummary 仅在关联了有效式神快照时存在。 */
   const summary = overview.accountSummary;
-  /** scopeDescription 如实说明已标注与仅含短码的阵容数量。 */
+  const readError = overview.heroesReadError ?? null;
   const scopeDescription = `基于 ${overview.analyzedLineupCount} 套已标注成员的推荐阵容统计（目录共 ${overview.totalLineupCount} 套，另有 ${overview.unannotatedLineupCount} 套仅含阵容码未计入）。`;
-
-  /** subTierText 汇总高频、场景补强与特定可选三个梯队数量。 */
   const subTierText = `场景补强 ${overview.tierCounts.situational} 位 · 特定可选 ${overview.tierCounts.niche} 位`;
-
-  /** coreMeta 为核心必养梯队的文案元信息。 */
   const coreMeta = SHIKIGAMI_TIER_META.core;
+
+  const accountMetricValue = readError
+    ? '读取失败'
+    : summary
+      ? `${summary.ownedCount} / ${overview.totalShikigamiCount}`
+      : '未读取';
+  const accountMetricSub = readError
+    ? '式神列表采集异常，请重新读取账号'
+    : summary
+      ? `已达满配 ${summary.readyCount} 位 · 待补强 ${summary.usableCount + summary.needsUpgradeCount} 位`
+      : overview.heroesUnreadInSnapshot
+        ? '当前角色快照尚未同步式神列表'
+        : '未读取账号也可完整浏览榜单';
 
   return (
     <section className="shikigami-rec-overview" aria-label="养成推荐总览">
@@ -66,19 +74,18 @@ export function ShikigamiOverviewPanel({ overview }: ShikigamiOverviewPanelProps
 
         <div className="shikigami-rec-metric">
           <span className="shikigami-rec-metric-label">当前账号练度</span>
-          <strong className="shikigami-rec-metric-value">
-            {summary ? `${summary.ownedCount} / ${overview.totalShikigamiCount}` : '未读取'}
-          </strong>
-          <span className="shikigami-rec-metric-sub">
-            {summary
-              ? `已达满配 ${summary.readyCount} 位 · 待补强 ${summary.usableCount + summary.needsUpgradeCount} 位`
-              : '未读取账号也可完整浏览榜单'}
-          </span>
+          <strong className="shikigami-rec-metric-value">{accountMetricValue}</strong>
+          <span className="shikigami-rec-metric-sub">{accountMetricSub}</span>
         </div>
       </div>
 
       <div className="shikigami-rec-account-box">
-        {overview.accountLinked && summary ? (
+        {readError ? (
+          <NoticeBanner tone="danger">
+            当前账号式神列表读取失败（{readError}
+            ），暂不展示持有与练度缺口对比；请在「数据档案」重新读取角色后再试。
+          </NoticeBanner>
+        ) : overview.accountLinked && summary ? (
           <>
             <ProgressBarBlock
               variant="plain"
@@ -99,6 +106,10 @@ export function ShikigamiOverviewPanel({ overview }: ShikigamiOverviewPanelProps
               <Badge tone="neutral">未拥有 {summary.unownedCount}</Badge>
             </div>
           </>
+        ) : overview.heroesUnreadInSnapshot ? (
+          <NoticeBanner tone="info">
+            当前角色快照尚未读取式神列表（未读取），正展示全量推荐优先级；可在「数据档案」勾选式神后同步对比。
+          </NoticeBanner>
         ) : (
           <NoticeBanner tone="info">
             当前未读取账号，正展示全量推荐优先级与技能门槛；可通过右上角顶栏切换或读取角色以自动对比持有与练度缺口。

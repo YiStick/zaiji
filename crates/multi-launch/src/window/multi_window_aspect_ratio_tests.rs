@@ -46,6 +46,15 @@ fn fit_client_16_9_clamps_to_min_max_and_minimizes_jump() {
     assert_eq!(fit_client_16_9(200, 150, 1920, 1000), Some((356, 200)));
     // 工作区本身放不下最小 16:9 客户区时返回 None。
     assert_eq!(fit_client_16_9(800, 500, 300, 150), None);
+    // 极端 i32::MIN / i32::MAX 拖拽宽高不得发生曼哈顿距离 i32 减法溢出。
+    assert_eq!(
+        fit_client_16_9(i32::MIN, i32::MIN, 1920, 1080),
+        Some((356, 200))
+    );
+    assert_eq!(
+        fit_client_16_9(i32::MAX, i32::MAX, 1920, 1080),
+        Some((1920, 1080))
+    );
 }
 
 #[cfg(feature = "win32-desktop-tests")]

@@ -43,6 +43,7 @@ pub(crate) fn configure_builder(builder: tauri::Builder<tauri::Wry>) -> tauri::B
                 updater::cleanup_stale_staging(&local_dir);
             }
             system_tray::setup(app)?;
+            crate::autostart::prewarm_autostart_migration(app.handle());
             pet_builtin_model::seed_builtin_if_needed(app.handle());
             desktop_pet::reconcile_startup_state(app.handle());
             multi::host::initialize_and_restore(app.handle())?;

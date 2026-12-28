@@ -5,37 +5,29 @@ use crate::npk_index::{diff_index_entries, parse_npk_index_bytes, scan_package_f
 use crate::sha256::sha256_hex;
 
 /// 构造最小合法 NXPK 测试包字节流。
-fn build_mock_nxpk(payloads: &[(u32, &[u8])]) -> Vec<u8> {
-    let mut buf = Vec::new();
-    buf.extend_from_slice(b"NXPK");
+pub(crate) fn build_mock_nxpk(payloads: &[(u32, &[u8])]) -> Vec<u8> {
+    let mut buf = Vec::from(&b"NXPK"[..]);
     buf.extend_from_slice(&(payloads.len() as u32).to_le_bytes());
-    buf.extend_from_slice(&0u32.to_le_bytes());
-    buf.extend_from_slice(&0u32.to_le_bytes());
-    buf.extend_from_slice(&0u32.to_le_bytes());
-
+    buf.extend_from_slice(&[0u8; 16]);
     let mut offsets = Vec::with_capacity(payloads.len());
-    let data_start = 24usize;
-    buf.extend_from_slice(&0u32.to_le_bytes());
-
-    let mut cursor = data_start;
     for (_, data) in payloads {
-        offsets.push(cursor as u32);
+        offsets.push(buf.len() as u32);
         buf.extend_from_slice(data);
-        cursor += data.len();
     }
-
     let index_offset = buf.len() as u32;
     buf[20..24].copy_from_slice(&index_offset.to_le_bytes());
-
     for (idx, (key_hash, data)) in payloads.iter().enumerate() {
-        buf.extend_from_slice(&key_hash.to_le_bytes());
-        buf.extend_from_slice(&offsets[idx].to_le_bytes());
-        buf.extend_from_slice(&(data.len() as u32).to_le_bytes());
-        buf.extend_from_slice(&(data.len() as u32).to_le_bytes());
-        buf.extend_from_slice(&0x12345678u32.to_le_bytes());
-        buf.extend_from_slice(&0u32.to_le_bytes());
-        buf.extend_from_slice(&0u16.to_le_bytes());
-        buf.extend_from_slice(&0u16.to_le_bytes());
+        for word in [
+            *key_hash,
+            offsets[idx],
+            data.len() as u32,
+            data.len() as u32,
+            0x12345678,
+            0,
+        ] {
+            buf.extend_from_slice(&word.to_le_bytes());
+        }
+        buf.extend_from_slice(&[0u8; 4]);
     }
     buf
 }

@@ -1,10 +1,12 @@
-/**
- * @file 阵容文档递归结构校验与 activeVariantId 归一化：拦截损坏 JSON 致死渲染并给出明确字段诊断。
- */
+/** @file 阵容文档递归结构校验与 activeVariantId 归一化：拦截损坏 JSON 致死渲染并给出明确字段诊断。 */
+import { getSoulMetricMeta } from '../../../shared/model/soul-metric-catalog';
+import type { SoulMetricKey } from '../../../shared/model/soul-metric-catalog';
 import {
   LINEUP_CATEGORY_LABELS,
   LINEUP_STAT_META,
   MAIN_ATTR_META,
+  MAX_LINEUP_DIFFICULTY,
+  MAX_LINEUP_SLOT_SKILLS,
 } from '../model/lineup-constants';
 import type { LineupDocument } from '../model/lineup-types';
 import { cloneValidatedLineupDocument } from './lineup-document-clean';
@@ -20,22 +22,19 @@ const EXTRA_KEYS =
     ',',
   );
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-function hasStrings(rec: Record<string, unknown>, keys: readonly string[]): boolean {
-  return keys.every((key) => typeof rec[key] === 'string');
-}
-function isFiniteNum(value: unknown): value is number {
-  return typeof value === 'number' && Number.isFinite(value);
-}
-function isFiniteNumArray(value: unknown, maxLen = 32): value is number[] {
-  return Array.isArray(value) && value.length <= maxLen && value.every((n) => isFiniteNum(n));
-}
-function isValidAiPolicy(value: unknown): boolean {
-  return (typeof value === 'string' && VALID_AI_STRINGS.has(value)) || isFiniteNum(value);
-}
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+const hasStrings = (rec: Record<string, unknown>, keys: readonly string[]): boolean =>
+  keys.every((k) => typeof rec[k] === 'string');
+const isFiniteNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const isFiniteNumArray = (v: unknown, maxLen = 32): v is number[] =>
+  Array.isArray(v) && v.length <= maxLen && v.every(isFiniteNum);
+const isValidAiPolicy = (v: unknown): boolean =>
+  (typeof v === 'string' && VALID_AI_STRINGS.has(v)) || isFiniteNum(v);
+const isValidMetricKey = (v: unknown): v is SoulMetricKey =>
+  typeof v === 'string' && getSoulMetricMeta(v as SoulMetricKey) !== undefined;
 
+/** 递归校验式神槽位的御魂条件对象（含可选计算指标与增伤口径）。 */
 function checkSoulRequirement(value: unknown): string | null {
   if (!isRecord(value)) return 'soul 非对象';
   if (
@@ -50,12 +49,20 @@ function checkSoulRequirement(value: unknown): string | null {
     !isFiniteNum(value.metricId) ||
     value.metricId < 1 ||
     value.metricId > 12 ||
+    (value.calculatorMetric !== undefined && !isValidMetricKey(value.calculatorMetric)) ||
     (value.targetScore != null && !isFiniteNum(value.targetScore)) ||
     (value.highestStat != null &&
       (typeof value.highestStat !== 'string' ||
         !Object.hasOwn(LINEUP_STAT_META, value.highestStat))) ||
+    (value.damageBonusMode !== undefined &&
+      value.damageBonusMode !== 'panel' &&
+      value.damageBonusMode !== 'with-set-bonus') ||
+    (value.kyokotsuOrbs !== undefined &&
+      (!isFiniteNum(value.kyokotsuOrbs) || value.kyokotsuOrbs < 0 || value.kyokotsuOrbs > 8)) ||
     typeof value.sixStarOnly !== 'boolean' ||
     typeof value.maxLevelOnly !== 'boolean' ||
+    (value.unequippedOnly !== undefined && typeof value.unequippedOnly !== 'boolean') ||
+    (value.excludeOccupied !== undefined && typeof value.excludeOccupied !== 'boolean') ||
     !Array.isArray(value.bounds) ||
     !isRecord(value.extra)
   )
@@ -68,8 +75,7 @@ function checkSoulRequirement(value: unknown): string | null {
   for (const bound of value.bounds) {
     if (
       !isRecord(bound) ||
-      typeof bound.stat !== 'string' ||
-      !bound.stat.trim() ||
+      !isValidMetricKey(bound.stat) ||
       (bound.min != null && !isFiniteNum(bound.min)) ||
       (bound.max != null && !isFiniteNum(bound.max))
     )
@@ -81,6 +87,7 @@ function checkSoulRequirement(value: unknown): string | null {
     : 'soul.extra 非法';
 }
 
+/** 校验阴阳师与契灵槽位对象。 */
 function checkOnmyojiSlot(value: unknown): string | null {
   if (!isRecord(value)) return 'onmyoji 非对象';
   return isFiniteNum(value.roleId) &&
@@ -89,7 +96,7 @@ function checkOnmyojiSlot(value: unknown): string | null {
     isFiniteNum(value.speed) &&
     isFiniteNumArray(value.skillIds, 16) &&
     isRecord(value.skillLevels) &&
-    Object.values(value.skillLevels).every((lv) => isFiniteNum(lv)) &&
+    Object.values(value.skillLevels).every(isFiniteNum) &&
     isValidAiPolicy(value.aiSkill) &&
     (value.hunlingId == null || isFiniteNum(value.hunlingId)) &&
     typeof value.hunlingShiny === 'boolean' &&
@@ -99,6 +106,7 @@ function checkOnmyojiSlot(value: unknown): string | null {
     : 'onmyoji 字段非法';
 }
 
+/** 校验单个式神槽位对象及其御魂要求。 */
 function checkShikigamiSlot(value: unknown): string | null {
   if (!isRecord(value)) return 'slot 非对象';
   if (
@@ -109,7 +117,7 @@ function checkShikigamiSlot(value: unknown): string | null {
     !isFiniteNum(value.star) ||
     !isFiniteNum(value.level) ||
     typeof value.awake !== 'boolean' ||
-    !isFiniteNumArray(value.skills, 8) ||
+    !isFiniteNumArray(value.skills, MAX_LINEUP_SLOT_SKILLS) ||
     !isValidAiPolicy(value.aiSkill) ||
     !isFiniteNumArray(value.substitutes, 32) ||
     typeof value.note !== 'string'
@@ -118,25 +126,20 @@ function checkShikigamiSlot(value: unknown): string | null {
   return checkSoulRequirement(value.soul);
 }
 
-function isValidRelation(value: unknown): boolean {
-  return (
-    isRecord(value) &&
-    hasStrings(value, ['id', 'leftSlotId', 'rightSlotId', 'stat', 'operator']) &&
-    VALID_REL_STATS.has(value.stat as string) &&
-    VALID_REL_OPS.has(value.operator as string) &&
-    (value.scale === undefined || isFiniteNum(value.scale)) &&
-    (value.offset === undefined || isFiniteNum(value.offset)) &&
-    (value.label === undefined || typeof value.label === 'string')
-  );
-}
+const isValidRelation = (v: unknown): boolean =>
+  isRecord(v) &&
+  hasStrings(v, ['id', 'leftSlotId', 'rightSlotId', 'stat', 'operator']) &&
+  VALID_REL_STATS.has(v.stat as string) &&
+  VALID_REL_OPS.has(v.operator as string) &&
+  (v.scale === undefined || isFiniteNum(v.scale)) &&
+  (v.offset === undefined || isFiniteNum(v.offset)) &&
+  (v.label === undefined || typeof v.label === 'string');
 
-function isValidFlowStep(value: unknown): boolean {
-  return (
-    isRecord(value) &&
-    hasStrings(value, ['id', 'wave', 'actorSlotId', 'action', 'targetMark', 'condition', 'detail'])
-  );
-}
+const isValidFlowStep = (v: unknown): boolean =>
+  isRecord(v) &&
+  hasStrings(v, ['id', 'wave', 'actorSlotId', 'action', 'targetMark', 'condition', 'detail']);
 
+/** 校验单个阵容档位的全部槽位、关系与流程节点。 */
 function checkVariant(value: unknown): string | null {
   if (
     !isRecord(value) ||
@@ -172,7 +175,7 @@ export function validateLineupDocumentIssue(value: unknown): string | null {
     !Object.hasOwn(LINEUP_CATEGORY_LABELS, value.category as string) ||
     !isFiniteNum(value.difficulty) ||
     value.difficulty < 1 ||
-    value.difficulty > 5 ||
+    value.difficulty > MAX_LINEUP_DIFFICULTY ||
     typeof value.starred !== 'boolean' ||
     !Array.isArray(value.variants) ||
     value.variants.length === 0
@@ -185,8 +188,9 @@ export function validateLineupDocumentIssue(value: unknown): string | null {
   return null;
 }
 
-/** 递归校验单套阵容文档、按白名单拷贝字段、清洗 `taPreservedMeta` 并归一化 `activeVariantId`。 */
+/** 递归校验单套阵容文档、按白名单深拷贝字段、清洗 `taPreservedMeta` 并归一化 `activeVariantId`。 */
 export function sanitizeLineupDocument(value: unknown): LineupDocument | null {
-  if (validateLineupDocumentIssue(value) !== null) return null;
-  return cloneValidatedLineupDocument(value as LineupDocument);
+  return validateLineupDocumentIssue(value) === null
+    ? cloneValidatedLineupDocument(value as LineupDocument)
+    : null;
 }

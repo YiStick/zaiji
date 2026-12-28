@@ -1,4 +1,4 @@
-# 只检查已加载的活动模块与公共 cdata 配置，防御 sys.modules 缓存 None 项导致 vars(None) 崩溃。
+# 只检查已加载的活动模块与公共 cdata 配置，原生键值对遍历 sys.modules 防 Py2 字节键失配与 None 模块崩溃。
 
 
 def _zaiji_read_activity_overview():
@@ -11,6 +11,11 @@ def _zaiji_read_activity_overview():
     import types
 
     try:
+        import thread as _act_thread
+    except ImportError:
+        import _thread as _act_thread
+
+    try:
         str_types = (basestring,)
         int_types = (int, long)
     except NameError:
@@ -20,20 +25,20 @@ def _zaiji_read_activity_overview():
     result = {'pid': os.getpid(), 'probe_version': 3, 'ok': False, 'modules': []}
     try:
         terms = ('activity', 'huodong', 'actcenter', 'eventcenter', 'welfare')
-        mod_names = [
-            _safe_pub_text(n)
-            for n in list(sys.modules.keys())
-            if isinstance(n, str_types + (bytes,))
-        ]
-        result['modules'] = sorted(
-            name for name in mod_names if any(term in name.lower() for term in terms)
+        all_pairs = []
+        for raw_name, mod_obj in list(sys.modules.items()):
+            if isinstance(raw_name, str_types + (bytes,)):
+                all_pairs.append((_safe_pub_text(raw_name), mod_obj))
+        matched_pairs = sorted(
+            ((name, obj) for name, obj in all_pairs if any(t in name.lower() for t in terms)),
+            key=lambda pair: pair[0],
         )
+        result['modules'] = [name for name, _obj in matched_pairs]
         shapes = {}
         hints = {}
         public_tables = ('Activity_UI', 'activity', 'activity_notice', 'activity_upcoming')
         targets = ('ui.ActivityPanel', 'com.ActivityData', 'com.EnterActivity')
-        for name in result['modules'][:500]:
-            mod_obj = sys.modules.get(name)
+        for name, mod_obj in matched_pairs[:500]:
             if mod_obj is None or not hasattr(mod_obj, '__dict__'):
                 continue
             namespace = vars(mod_obj)
@@ -99,17 +104,26 @@ def _zaiji_read_activity_overview():
         if dynamic is not None and hasattr(dynamic, '__dict__'):
             dynamic_data = vars(dynamic).get('DATA_ACTIVITY')
             result['dynamic_activity'] = _zaiji_activity_public_rows(dynamic_data)
-        result['dynamic_modules'] = [name for name in mod_names if 'DynamicConfigData' in name]
+        result['dynamic_modules'] = [name for name, _o in all_pairs if 'DynamicConfigData' in name]
         result['ok'] = True
     except Exception:
         result['error'] = _safe_pub_text(traceback.format_exc())
 
+    pid = os.getpid()
+    tid = _act_thread.get_ident()
     path = os.path.join(
-        __reader_root__, 'activity-overview-%d-%d.json' % (os.getpid(), int(time.time() * 1000))
+        __reader_root__, 'activity-overview-%d-%d.json' % (pid, int(time.time() * 1000))
     )
-    temporary = path + '.tmp'
-    clean_res = _zaiji_activity_sanitize_json(result)
-    raw = json.dumps(clean_res, ensure_ascii=True, allow_nan=False).encode('utf-8')
+    temporary = '%s.%d.%d.tmp' % (path, pid, tid)
+    try:
+        clean_res = _zaiji_activity_sanitize_json(result)
+        raw = json.dumps(clean_res, ensure_ascii=True, allow_nan=False).encode('utf-8')
+    except Exception as enc_err:
+        raw = json.dumps(
+            {'pid': pid, 'ok': False, 'error': _safe_pub_text(repr(enc_err))},
+            ensure_ascii=True,
+            allow_nan=False,
+        ).encode('utf-8')
     try:
         with open(temporary, 'wb') as output:
             output.write(raw)

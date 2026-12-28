@@ -52,8 +52,7 @@ pub(crate) fn read_precision_at(path: &Path) -> Result<String, String> {
 pub(crate) fn save_precision_at(path: &Path, precision: &str) -> Result<(), String> {
     validate_render_precision(precision)?;
     let temporary = path.with_extension("tmp");
-    std::fs::create_dir_all(path.parent().ok_or("桌崽渲染精度目录无效")?)
-        .map_err(|error| format!("无法创建桌崽渲染精度目录：{error}"))?;
+    crate::win_security::ensure_safe_local_dir(path.parent().ok_or("桌崽渲染精度目录无效")?)?;
     let bytes = serde_json::to_vec(precision).map_err(|error| error.to_string())?;
     std::fs::write(&temporary, bytes).map_err(|error| format!("无法保存桌崽渲染精度：{error}"))?;
     std::fs::rename(temporary, path).map_err(|error| format!("无法更新桌崽渲染精度：{error}"))
@@ -69,13 +68,15 @@ pub(crate) async fn get_desktop_pet_render_precision(
     read_precision_at(&precision_path(&app)?)
 }
 
-/// Tauri 命令：校验、原子保存并向主窗口与独立桌宠窗口广播渲染精度变更。
+/// Tauri 命令：校验、原子保存并向主窗口与独立桌宠窗口广播渲染精度变更（仅允许主工作台窗口发起）。
 #[tauri::command]
 pub(crate) async fn set_desktop_pet_render_precision(
+    window: tauri::WebviewWindow,
     app: AppHandle,
     control: tauri::State<'_, PetControl>,
     precision: String,
 ) -> Result<String, String> {
+    crate::window_acl::require_main_window(&window)?;
     let _guard = control.0.lock().await;
     let normalized = normalize_stored_render_precision(&precision)?;
     save_precision_at(&precision_path(&app)?, normalized)?;

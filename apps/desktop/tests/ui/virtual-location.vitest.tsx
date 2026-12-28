@@ -28,7 +28,7 @@ beforeEach(() => {
     if (command === 'list_game_clients') return Promise.resolve(clients);
     return Promise.resolve({
       status: 'ok',
-      applied: args?.request.action !== 'restore',
+      applied: args?.request.action === 'apply',
       current: { win32_pos: { kind: 'tuple', values: [106.47892, 29.656608] } },
     });
   });
@@ -86,7 +86,13 @@ it('全选后依次应用，单个窗口失败不影响其他窗口', async () =
   fireEvent.click(screen.getByRole('button', { name: '启用虚拟定位' }));
   expect(await screen.findByText(/游戏尚未完成初始化/)).toBeTruthy();
   await waitFor(() =>
-    expect(invoke.mock.calls.filter(([name]) => name === 'desktop_location')).toHaveLength(2),
+    expect(
+      invoke.mock.calls.filter(
+        ([name, arg]) =>
+          name === 'desktop_location' &&
+          (arg as { request?: { action?: string } })?.request?.action === 'apply',
+      ),
+    ).toHaveLength(2),
   );
   expect((await screen.findAllByText(/操作成功/)).length).toBe(1);
 });
@@ -98,7 +104,10 @@ it('坐标无效时拒绝启用，角色切换与游戏忙碌给出明确状态'
   fireEvent.change(screen.getByLabelText('经度'), { target: { value: '2' } });
   fireEvent.click(screen.getByRole('button', { name: '启用虚拟定位' }));
   expect(await screen.findByText('坐标无效，请检查纬度和经度。')).toBeTruthy();
-  expect(invoke).not.toHaveBeenCalledWith('desktop_location', expect.anything());
+  expect(invoke).not.toHaveBeenCalledWith(
+    'desktop_location',
+    expect.objectContaining({ request: expect.objectContaining({ action: 'apply' }) }),
+  );
   fireEvent.change(screen.getByLabelText('纬度'), { target: { value: '1' } });
   invoke.mockResolvedValueOnce({ status: 'character-changed', applied: false });
   fireEvent.click(screen.getByRole('button', { name: '启用虚拟定位' }));
@@ -120,7 +129,15 @@ it('搜索框粘贴“纬度, 经度”直接定位，不访问网络', async ()
 it('刷新窗口可识别游戏内已有原值，还原时没有记录给出明确提示', async () => {
   await open();
   pick('一号');
-  // 游戏进程里保存着原值时，刷新窗口会读到 restorable，恢复原位置才可用。
+  // 游戏进程里保存着原值时，刷新窗口只读 status 探测会读到 applied=true，恢复原位置才可用。
+  invoke.mockImplementation((command: string, args?: { request: { action: string } }) => {
+    if (command === 'list_game_clients') return Promise.resolve(clients);
+    return Promise.resolve({
+      status: 'ok',
+      applied: args?.request.action !== 'restore',
+      current: { win32_pos: { kind: 'tuple', values: [106.47892, 29.656608] } },
+    });
+  });
   fireEvent.click(screen.getByRole('button', { name: '刷新窗口' }));
   await waitFor(() =>
     expect(screen.getByRole('button', { name: '恢复原位置' }).hasAttribute('disabled')).toBe(false),

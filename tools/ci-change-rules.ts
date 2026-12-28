@@ -30,11 +30,11 @@ export const FORCE_ALL_PATTERNS: readonly RegExp[] = [
 export const PURE_DOC_PATTERNS: readonly RegExp[] = [
   /^(?:README|CONTRIBUTING|SECURITY|AGENTS|CHANGELOG)\.md$/i,
   /^LICENSE$/i,
-  /^(?:docs|apps\/desktop\/docs)\//,
+  /^(?:docs|apps\/desktop\/docs)\/.+\.(?:md|txt|png|webp|jpg|jpeg|gif|svg|pdf)$/i,
   /^apps\/desktop\/references\/.+\.md$/i,
   /^(?:crates|probes|packages)\/[^/]+\/README\.md$/i,
   /^apps\/desktop\/src-tauri\/(?:app-)?config-guide\.md$/i,
-  /^\.github\/(?:ISSUE_TEMPLATE\/.+|PULL_REQUEST_TEMPLATE\.md|CODEOWNERS)$/,
+  /^\.github\/(?:ISSUE_TEMPLATE\/.+\.(?:md|yml|yaml)|PULL_REQUEST_TEMPLATE\.md|CODEOWNERS)$/i,
   /^\.(?:gitignore|gitattributes)$/,
 ];
 
@@ -73,8 +73,23 @@ export const DOMAIN_RULES: readonly ScopeRule[] = [
   },
   {
     match: /^crates\/live-reader\//,
-    reason: "只读读取器",
-    flags: { runRustReader: true, runRustDesktopNative: true },
+    reason: "只读读取器（联动桌面跨层打包一致性测试）",
+    flags: {
+      runDesktop: true,
+      runRustReader: true,
+      runRustDesktopNative: true,
+    },
+  },
+  {
+    match: /^apps\/desktop\/src-tauri\/tauri(?:\.test)?\.conf\.json$/,
+    reason: "Tauri 应用配置（被前端 TS 类型与桌面跨层单测静态导入）",
+    flags: { runFrontend: true, runDesktop: true, runRustDesktopNative: true },
+  },
+  {
+    match:
+      /^apps\/desktop\/src-tauri\/(?:windows\/|capabilities\/|Cargo\.(?:toml|lock)$|updater\.pub$|src\/reader\/reader_paths\.rs$)/,
+    reason: "Tauri 安装钩子、窗口权限、依赖清单、更新公钥或读取器路径契约",
+    flags: { runDesktop: true, runRustDesktopNative: true },
   },
   {
     match: /^apps\/desktop\/src-tauri\//,

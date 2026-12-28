@@ -1,16 +1,21 @@
-// 复用原生 TLS HTTP 客户端连接池，并提供禁重定向、限时、限体积的流式字节读取辅助。
+// 复用原生 TLS HTTP 客户端连接池（支持 WinINet 系统代理指纹动态刷新），并提供禁重定向、限时、限体积的流式字节读取辅助。
 use reqwest::{Client, redirect::Policy};
-use std::{sync::OnceLock, time::Duration};
+use std::{
+    collections::HashMap,
+    sync::{Mutex, OnceLock},
+    time::Duration,
+};
 
-// 连接阶段默认超时，单次请求总超时由调用方传入。
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(6);
-// 统一客户端标识，便于服务端识别正常桌面请求。
 const USER_AGENT: &str = concat!("Zaiji/", env!("CARGO_PKG_VERSION"));
+const MAX_CACHED_PROXY_STATES: usize = 64;
 
-static NO_REDIRECT_HTTPS: OnceLock<Result<Client, String>> = OnceLock::new();
-static NO_REDIRECT_ANY: OnceLock<Result<Client, String>> = OnceLock::new();
+type ClientPoolMap = Mutex<HashMap<String, &'static Client>>;
 
-/// 构造禁重定向且复用系统 TLS 证书与代理的共享 HTTP 客户端。
+static NO_REDIRECT_HTTPS: OnceLock<ClientPoolMap> = OnceLock::new();
+static NO_REDIRECT_ANY: OnceLock<ClientPoolMap> = OnceLock::new();
+
+/// 构造禁重定向且复用系统 TLS 证书与当前时刻系统代理快照的 HTTP 客户端。
 fn build_no_redirect_client(https_only: bool) -> Result<Client, String> {
     let mut builder = Client::builder()
         .tls_backend_native()
@@ -25,20 +30,46 @@ fn build_no_redirect_client(https_only: bool) -> Result<Client, String> {
         .map_err(|error| format!("初始化网络客户端失败：{error}"))
 }
 
-/// 获取仅允许 HTTPS 且禁用重定向的共享客户端（复用 TLS 会话与连接池）。
-pub(crate) fn shared_https_no_redirect_client() -> Result<&'static Client, String> {
-    NO_REDIRECT_HTTPS
-        .get_or_init(|| build_no_redirect_client(true))
-        .as_ref()
-        .map_err(Clone::clone)
+/// 按代理配置指纹从受限连接池获取或创建共享客户端；超出状态槽位上限时严格 Fail-Closed 拒绝错配旧代理。
+pub(super) fn resolve_pooled_client_for_fp(
+    pool_lock: &'static OnceLock<ClientPoolMap>,
+    https_only: bool,
+    fp: String,
+) -> Result<&'static Client, String> {
+    let pool = pool_lock.get_or_init(|| Mutex::new(HashMap::new()));
+    let mut map = pool.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(&cached) = map.get(&fp) {
+        return Ok(cached);
+    }
+    if map.len() >= MAX_CACHED_PROXY_STATES {
+        return Err("系统代理切换次数已达当前会话安全上限，请重启应用刷新网络连接池。".into());
+    }
+    let built = build_no_redirect_client(https_only)?;
+    let leaked: &'static Client = Box::leak(Box::new(built));
+    map.insert(fp, leaked);
+    Ok(leaked)
 }
 
-/// 获取禁用重定向的共享客户端（供已白名单校验的头像下载复用连接池）。
+/// 读取当前实时系统代理指纹并解析对应的共享 HTTP 客户端。
+fn resolve_pooled_client(
+    pool_lock: &'static OnceLock<ClientPoolMap>,
+    https_only: bool,
+) -> Result<&'static Client, String> {
+    resolve_pooled_client_for_fp(
+        pool_lock,
+        https_only,
+        crate::pet_proxy_hosts::current_proxy_fingerprint(),
+    )
+}
+
+/// 获取仅允许 HTTPS 且禁用重定向的共享客户端（代理配置不变时 O(1) 复用同一实例，运行期开关代理自动切换）。
+pub(crate) fn shared_https_no_redirect_client() -> Result<&'static Client, String> {
+    resolve_pooled_client(&NO_REDIRECT_HTTPS, true)
+}
+
+/// 获取禁用重定向的共享客户端（供已白名单校验的头像下载复用连接池，运行期开关代理自动切换）。
 pub(crate) fn shared_no_redirect_client() -> Result<&'static Client, String> {
-    NO_REDIRECT_ANY
-        .get_or_init(|| build_no_redirect_client(false))
-        .as_ref()
-        .map_err(Clone::clone)
+    resolve_pooled_client(&NO_REDIRECT_ANY, false)
 }
 
 /// 使用指定客户端流式读取响应体，强制校验成功状态码与最大字节上限。

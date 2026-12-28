@@ -1,4 +1,5 @@
 /** @file 复用词法感知扫描器提取生产 Rust、JS/TS 与 PowerShell 非注释代码行，供安全删除门禁消费。 */
+import { lexPowerShell } from './ps1-lexer.ts';
 import { scanProductionRustLines } from './rust-production-scanner.ts';
 
 /**
@@ -17,23 +18,20 @@ export function collectProductionRustLines(
 }
 
 /**
- * 剥离 PowerShell `<# ... #>` 块注释与 `#` 行注释，并合并反引号续行（保留起始 1-based 行号）。
+ * 基于单遍词法扫描剥离 PowerShell 真实注释（保护引号及 `foo#bar` 参数中的 `#`）并合并反引号续行。
  * @param lines 原始脚本行数组。
  * @returns 合并续行后的逻辑代码行。
  */
 export function collectPs1LogicalLines(
   lines: readonly string[],
 ): readonly { readonly lineNo: number; readonly code: string }[] {
-  const stripped = lines
-    .join('\n')
-    .replace(/<#[\s\S]*?#>/g, (m) => '\n'.repeat(m.split('\n').length - 1));
-  const rawLines = stripped.split('\n');
+  const rawLines = lexPowerShell(lines.join('\n')).uncommentedRaw.split('\n');
   const logical: { lineNo: number; code: string }[] = [];
   let acc = '';
   let startLine = 1;
-  for (let i = 0; i < rawLines.length; i += 1) {
-    const clean = rawLines[i]!.replace(/#.*$/, '').trim();
-    if (!acc) startLine = i + 1;
+  for (let idx = 0; idx < rawLines.length; idx += 1) {
+    const clean = rawLines[idx]!.trim();
+    if (!acc) startLine = idx + 1;
     if (clean.endsWith('`')) {
       acc += `${clean.slice(0, -1)} `;
       continue;

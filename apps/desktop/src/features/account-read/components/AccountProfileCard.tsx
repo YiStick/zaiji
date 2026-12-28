@@ -64,14 +64,17 @@ export const AccountProfileCard = memo(function AccountProfileCard({
   onOpen,
   children,
 }: AccountProfileCardProps) {
-  /** souls、heroes 分别保留读取成功与缺失的区别。 */
-  const souls = snapshot.souls;
-  const heroes = snapshot.heroes;
+  const souls = snapshot.errors?.souls ? null : snapshot.souls;
+  const heroes = snapshot.errors?.heroes ? null : snapshot.heroes;
+  const heroesFailed = Boolean(snapshot.errors?.heroes);
+  const soulsFailed = Boolean(snapshot.errors?.souls);
   /** collection 与 heroCount 仅随快照或图鉴范围变化重算。 */
   const collection = useMemo(
     () => profileCollection(snapshot, collectionIds),
     [snapshot, collectionIds],
   );
+  const collectionFailed = Boolean(snapshot.errors?.collected_hero_ids);
+  const collectionLabel = collectionFailed ? '图鉴读取失败' : collection.label;
   const heroCount = useMemo(
     () => (heroes ? splitCharacters(heroes).heroes.length : null),
     [heroes],
@@ -153,19 +156,38 @@ export const AccountProfileCard = memo(function AccountProfileCard({
         </div>
         <div>
           <span>式神数量</span>
-          <strong>{heroCount == null ? '未读取' : heroCount.toLocaleString('zh-CN')}</strong>
+          <strong>
+            {heroesFailed
+              ? '读取失败'
+              : heroCount == null
+                ? '未读取'
+                : heroCount.toLocaleString('zh-CN')}
+          </strong>
           <small
-            className={collection.complete ? 'profile-collection-complete' : undefined}
+            className={
+              !collectionFailed && collection.complete ? 'profile-collection-complete' : undefined
+            }
             title="非联动式神图鉴"
-            aria-label={`非联动式神图鉴：${collection.label}`}
+            aria-label={`非联动式神图鉴：${collectionLabel}`}
           >
-            {collection.label}
+            {collectionLabel}
           </small>
         </div>
         <div>
           <span>御魂总数</span>
-          <strong>{souls ? souls.length.toLocaleString('zh-CN') : '未读取'}</strong>
-          <small>+15 · {enhanced == null ? '未读取' : enhanced.toLocaleString('zh-CN')}</small>
+          <strong>
+            {soulsFailed ? '读取失败' : souls ? souls.length.toLocaleString('zh-CN') : '未读取'}
+          </strong>
+          <small>
+            +15 ·{' '}
+            {soulsFailed
+              ? '读取失败'
+              : !souls
+                ? '未读取'
+                : enhanced == null
+                  ? '未知'
+                  : enhanced.toLocaleString('zh-CN')}
+          </small>
         </div>
       </div>
       <ProfileResources snapshot={snapshot} />

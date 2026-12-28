@@ -1,8 +1,12 @@
 // 验证共享 HTTP 客户端连接池复用、禁重定向、仅 HTTPS 门控与流式响应体积上限校验。
-use super::{fetch_bounded_bytes, shared_https_no_redirect_client, shared_no_redirect_client};
+use super::{
+    ClientPoolMap, MAX_CACHED_PROXY_STATES, fetch_bounded_bytes, resolve_pooled_client_for_fp,
+    shared_https_no_redirect_client, shared_no_redirect_client,
+};
 use std::{
     io::{Read, Write},
     net::TcpListener,
+    sync::OnceLock,
     thread,
     time::Duration,
 };
@@ -129,4 +133,25 @@ fn fetch_bounded_bytes_enforces_content_length_and_streaming_size_limits() {
     .unwrap_err();
     let _ = h2.join();
     assert!(err_stream.contains("流式载荷响应超出大小限制"));
+}
+
+#[test]
+fn pooled_client_isolates_proxy_fingerprints_and_fails_closed_at_capacity() {
+    static ISOLATED_POOL: OnceLock<ClientPoolMap> = OnceLock::new();
+    let c0 = resolve_pooled_client_for_fp(&ISOLATED_POOL, true, "fp-0".into()).unwrap();
+    let c0_again = resolve_pooled_client_for_fp(&ISOLATED_POOL, true, "fp-0".into()).unwrap();
+    let c1 = resolve_pooled_client_for_fp(&ISOLATED_POOL, true, "fp-1".into()).unwrap();
+    assert!(std::ptr::eq(c0, c0_again));
+    assert!(!std::ptr::eq(c0, c1));
+
+    for idx in 2..MAX_CACHED_PROXY_STATES {
+        assert!(resolve_pooled_client_for_fp(&ISOLATED_POOL, true, format!("fp-{idx}")).is_ok());
+    }
+    // 满额后已有指纹继续命中，未见新指纹严格 Fail-Closed 拒绝错配旧代理连接。
+    assert!(std::ptr::eq(
+        c0,
+        resolve_pooled_client_for_fp(&ISOLATED_POOL, true, "fp-0".into()).unwrap()
+    ));
+    let overflow = resolve_pooled_client_for_fp(&ISOLATED_POOL, true, "fp-overflow".into());
+    assert!(overflow.is_err());
 }

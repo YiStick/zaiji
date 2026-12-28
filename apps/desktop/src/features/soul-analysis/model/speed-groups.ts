@@ -1,10 +1,7 @@
 /** @file 定义板块一（一速御魂）五大分组共 42 项监控清单，严格绑定 `soul-catalog.json` 套装编号。 */
-import soulCatalog from '../../../shared/catalog/data/soul-catalog.json';
 import { suitDirections } from '../../../shared/catalog/soul-directions';
+import { suitNameById, suitNameOf } from '../../../shared/catalog/soul-suit-index';
 import type { SpeedGroupCategory, SpeedGroupItemDef, SpeedSolveModes } from './speed-types';
-
-/** 套装编号到标准名称的映射表。 */
-const catalogNames: Readonly<Record<string, string>> = soulCatalog;
 
 /** 五大分组的固定顺序与中文标题说明。 */
 export const SPEED_GROUP_META: ReadonlyArray<{
@@ -52,7 +49,7 @@ export const DEFAULT_SPEED_MODES: SpeedSolveModes = {
 function setItem(category: SpeedGroupCategory, suitId: string): SpeedGroupItemDef {
   return {
     id: `${category}-${suitId}`,
-    label: catalogNames[suitId] ?? `未知套装(${suitId})`,
+    label: suitNameOf(suitId, `未知套装(${suitId})`),
     category,
     kind: 'set',
     suitId,
@@ -73,7 +70,7 @@ export const BASIC_NAMED_SET_IDS: ReadonlySet<string> = new Set([
 /** 全部可组成普通四件套的套装编号集合（不含首领御魂与助势御魂）。 */
 export const ALL_NORMAL_SET_IDS: readonly string[] = (() => {
   const excluded = new Set([...suitDirections['首领御魂'], ...suitDirections['助势御魂']]);
-  return Object.entries(catalogNames)
+  return Object.entries(suitNameById)
     .filter(([, name]) => !excluded.has(name))
     .map(([id]) => id);
 })();

@@ -35,6 +35,10 @@ export type MessageTone = 'good' | 'warn' | 'bad';
 const locationMessages: Readonly<Record<string, { tone: MessageTone; text: string }>> = {
   ok: { tone: 'good', text: '操作成功。' },
   busy: { tone: 'warn', text: '游戏正在获取定位，请稍后再试。' },
+  'scheduler-unavailable': {
+    tone: 'warn',
+    text: '当前客户端引擎主线程调度接口待适配，为保护游戏安全已暂停写入。',
+  },
   'no-record': {
     tone: 'warn',
     text: '没有可还原的记录：该窗口还没有应用过虚拟定位。',
@@ -51,7 +55,9 @@ const locationMessages: Readonly<Record<string, { tone: MessageTone; text: strin
   error: { tone: 'bad', text: '游戏内脚本执行出错。' },
 };
 
-/** 未登记的状态按失败处理，保留原始状态码便于排查。 */
+/** 未登记的状态按失败处理，使用 `Object.hasOwn` 阻断原型键穿透并保留原始状态码便于排查。 */
 export function describeStatus(status: string): { tone: MessageTone; text: string } {
-  return locationMessages[status] ?? { tone: 'bad', text: `未知状态：${status}` };
+  return Object.hasOwn(locationMessages, status)
+    ? locationMessages[status]
+    : { tone: 'bad', text: `未知状态：${status}` };
 }

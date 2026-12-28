@@ -1,6 +1,10 @@
 /** @file @zaiji/logger 核心分类分级日志工厂，串联脱敏器、环形轨迹缓冲与传输通道。 */
 import { normalizeUnknownError } from "./error-contract.ts";
-import { redactLogContext, redactMessageText } from "./redactor.ts";
+import {
+  redactLogContext,
+  redactMessageText,
+  toWellFormedUtf16,
+} from "./redactor.ts";
 import { DEFAULT_RING_CAPACITY, LogRingBuffer } from "./ring-buffer.ts";
 import {
   LOG_LEVEL_WEIGHT,
@@ -54,7 +58,8 @@ export function createLogger(options: CreateLoggerOptions = {}): ZaijiLogger {
     }
 
     const safeMessage = redactMessageText(rawMessage);
-    const timestamp = clock();
+    const timestamp = toWellFormedUtf16(clock());
+    const safeCode = meta?.code ? toWellFormedUtf16(meta.code) : undefined;
 
     const safeContext = redactLogContext(meta?.context);
     const breadcrumbsSnapshot =
@@ -64,7 +69,7 @@ export function createLogger(options: CreateLoggerOptions = {}): ZaijiLogger {
       timestamp,
       level,
       category: cat,
-      ...(meta?.code ? { code: meta.code } : {}),
+      ...(safeCode ? { code: safeCode } : {}),
       message: safeMessage,
       ...(meta?.retryable !== undefined ? { retryable: meta.retryable } : {}),
       ...(safeContext !== undefined ? { context: safeContext } : {}),
@@ -78,7 +83,7 @@ export function createLogger(options: CreateLoggerOptions = {}): ZaijiLogger {
       level,
       category: cat,
       message: safeMessage,
-      ...(meta?.code ? { code: meta.code } : {}),
+      ...(safeCode ? { code: safeCode } : {}),
     };
     ringBuffer.push(crumb);
 
@@ -132,10 +137,10 @@ export function createLogger(options: CreateLoggerOptions = {}): ZaijiLogger {
         });
         return (
           written ?? {
-            timestamp: clock(),
+            timestamp: toWellFormedUtf16(clock()),
             level: "ERROR",
             category: normalized.category,
-            code: normalized.code,
+            code: toWellFormedUtf16(normalized.code),
             message: redactMessageText(displayMessage),
             retryable: normalized.retryable,
           }

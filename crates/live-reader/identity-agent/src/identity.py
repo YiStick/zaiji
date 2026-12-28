@@ -3,7 +3,11 @@
 import json
 import os
 import sys
-import threading
+
+try:
+    import thread as _id_thread
+except ImportError:
+    import _thread as _id_thread
 
 
 def _decode_identity_text(val):
@@ -19,7 +23,7 @@ def _decode_identity_text(val):
 
 def _atomic_write_identity_json(path, payload):
     raw = json.dumps(payload, ensure_ascii=True, allow_nan=False).encode('utf-8')
-    tid = threading.current_thread().ident or 0
+    tid = _id_thread.get_ident()
     tmp_path = '%s.%d.%d.tmp' % (path, os.getpid(), tid)
     try:
         with open(tmp_path, 'wb') as f:

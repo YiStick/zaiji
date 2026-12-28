@@ -1,54 +1,45 @@
-// 桌崽模型下载并发控制、取消令牌与断点续传元信息读写；URL/SSRF 校验委托给独立模块。
+// 桌崽模型下载并发控制、暂存清理互斥守卫、取消令牌与断点续传元信息读写；URL/SSRF 校验委托给独立模块。
 #[path = "pet_model_download_url.rs"]
 mod url_guard;
 
-pub(crate) use url_guard::{is_forbidden_dns_ip, validate_download_url};
+#[rustfmt::skip]
+pub(crate) use url_guard::{filter_safe_dns_addrs, precheck_proxied_target_sync, validate_download_url};
+#[cfg(test)]
+#[rustfmt::skip]
+pub(crate) use url_guard::{is_forbidden_dns_ip, is_official_github_download_host};
 
 use serde::{Deserialize, Serialize};
+#[rustfmt::skip]
 use std::{
-    collections::{HashMap, HashSet},
-    fs,
-    future::{Future, poll_fn},
-    path::Path,
-    pin::pin,
-    sync::{
-        Arc, Mutex,
-        atomic::{AtomicBool, Ordering},
-    },
-    task::{Poll, Waker},
+    collections::{HashMap, HashSet}, fs, future::{Future, poll_fn}, path::Path, pin::pin,
+    sync::{Arc, Mutex, atomic::{AtomicBool, Ordering}}, task::{Poll, Waker},
 };
 
 // 单个活跃下载的取消令牌与即时唤醒器（纯 std，无外部运行时依赖）。
-struct CancelToken {
-    flag: AtomicBool,
-    committing: AtomicBool,
-    waker: Mutex<Option<Waker>>,
-}
+#[rustfmt::skip]
+struct CancelToken { flag: AtomicBool, committing: AtomicBool, waker: Mutex<Option<Waker>> }
 
-// 内部并发注册表：记录正在下载的模型取消令牌及是否处于存储目录迁移锁定期。
+// 内部并发注册表：记录活跃下载令牌、目录迁移/导入互斥态与 `.staging` 清理互斥态。
 #[derive(Default)]
-struct DownloadRegistry {
-    active: HashMap<String, Arc<CancelToken>>,
-    migrating: bool,
-}
+#[rustfmt::skip]
+struct DownloadRegistry { active: HashMap<String, Arc<CancelToken>>, migrating: bool, cleaning_staging: bool }
 
-/// 跟踪当前活跃的模型下载任务与迁移互斥状态，防止并发重复写入或边下边迁。
+/// 跟踪活跃下载、目录迁移/本地导入与 `.staging` 暂存清理的全局互斥状态。
 #[derive(Default)]
-pub(crate) struct PetDownloadState {
-    registry: Arc<Mutex<DownloadRegistry>>,
-}
+#[rustfmt::skip]
+pub(crate) struct PetDownloadState { registry: Arc<Mutex<DownloadRegistry>> }
 
-/// 下载任务 RAII 守卫：无论成功、失败或取消，离开作用域时都会清理活跃状态。
-pub(crate) struct DownloadGuard {
-    model_id: String,
-    token: Arc<CancelToken>,
-    registry: Arc<Mutex<DownloadRegistry>>,
-}
+/// 下载任务 RAII 守卫：离开作用域时自动清理该模型的活跃下载状态。
+#[rustfmt::skip]
+pub(crate) struct DownloadGuard { model_id: String, token: Arc<CancelToken>, registry: Arc<Mutex<DownloadRegistry>> }
 
-/// 目录迁移 RAII 守卫：迁移期间阻塞新下载启动，离开作用域后自动释放。
-pub(crate) struct MigrationGuard {
-    registry: Arc<Mutex<DownloadRegistry>>,
-}
+/// 目录迁移与开发模型导入 RAII 守卫：阻塞新下载与暂存清理，离开作用域后自动释放。
+#[rustfmt::skip]
+pub(crate) struct MigrationGuard { registry: Arc<Mutex<DownloadRegistry>> }
+
+/// `.staging` 暂存清理 RAII 守卫：清理期间冻结新下载与导入迁移，防止并发误删新创建的暂存或回滚备份。
+#[rustfmt::skip]
+pub(crate) struct StagingCleanGuard { registry: Arc<Mutex<DownloadRegistry>> }
 
 impl DownloadGuard {
     /// 检查用户是否已请求取消当前模型下载。
@@ -56,7 +47,7 @@ impl DownloadGuard {
         self.token.flag.load(Ordering::Acquire)
     }
 
-    /// 原子进入最终不可中断的模型切换阶段：若此前已取消则立即返回错误，进入后 `cancel()` 将诚实返回 `Ok(false)`。
+    /// 原子进入最终不可中断的模型切换阶段：若此前已取消则立即返回错误，进入后 `cancel()` 诚实返回 `Ok(false)`。
     pub(crate) fn try_enter_commit(&self) -> Result<(), String> {
         let _reg = self.registry.lock().map_err(|error| error.to_string())?;
         if self.is_cancelled() {
@@ -94,57 +85,68 @@ impl DownloadGuard {
 }
 
 impl Drop for DownloadGuard {
-    fn drop(&mut self) {
-        if let Ok(mut reg) = self.registry.lock() {
-            reg.active.remove(&self.model_id);
-        }
-    }
+    #[rustfmt::skip]
+    fn drop(&mut self) { if let Ok(mut reg) = self.registry.lock() { reg.active.remove(&self.model_id); } }
 }
 
 impl Drop for MigrationGuard {
-    fn drop(&mut self) {
-        if let Ok(mut reg) = self.registry.lock() {
-            reg.migrating = false;
-        }
-    }
+    #[rustfmt::skip]
+    fn drop(&mut self) { if let Ok(mut reg) = self.registry.lock() { reg.migrating = false; } }
+}
+
+impl Drop for StagingCleanGuard {
+    #[rustfmt::skip]
+    fn drop(&mut self) { if let Ok(mut reg) = self.registry.lock() { reg.cleaning_staging = false; } }
 }
 
 impl PetDownloadState {
-    /// 登记一个模型下载任务；若正在迁移或同一模型正在下载则拒绝启动。
+    /// 登记一个模型下载任务；若正在迁移/导入、正在清理暂存或同一模型正在下载则拒绝启动。
     pub(crate) fn try_begin(&self, model_id: &str) -> Result<DownloadGuard, String> {
         let mut reg = self.registry.lock().map_err(|error| error.to_string())?;
         if reg.migrating {
-            return Err("正在迁移模型存储目录，请稍后再下载。".into());
+            return Err("正在迁移或导入模型存储目录，请稍后再下载。".into());
+        }
+        if reg.cleaning_staging {
+            return Err("正在清理模型暂存缓存，请稍后再下载。".into());
         }
         if reg.active.contains_key(model_id) {
             return Err("该式神模型正在下载中，请勿重复启动。".into());
         }
-        let token = Arc::new(CancelToken {
-            flag: AtomicBool::new(false),
-            committing: AtomicBool::new(false),
-            waker: Mutex::new(None),
-        });
+        #[rustfmt::skip]
+        let token = Arc::new(CancelToken { flag: AtomicBool::new(false), committing: AtomicBool::new(false), waker: Mutex::new(None) });
         reg.active.insert(model_id.to_owned(), Arc::clone(&token));
-        Ok(DownloadGuard {
-            model_id: model_id.to_owned(),
-            token,
-            registry: Arc::clone(&self.registry),
-        })
+        #[rustfmt::skip]
+        let guard = DownloadGuard { model_id: model_id.to_owned(), token, registry: Arc::clone(&self.registry) };
+        Ok(guard)
     }
 
-    /// 申请目录迁移独占守卫；若存在活跃下载或其他迁移任务则直接拒绝。
+    /// 申请目录迁移/本地导入独占守卫；若存在活跃下载、暂存清理或其他迁移任务则直接拒绝。
     pub(crate) fn try_begin_migration(&self) -> Result<MigrationGuard, String> {
         let mut reg = self.registry.lock().map_err(|error| error.to_string())?;
         if !reg.active.is_empty() {
-            return Err("请先等待或取消正在进行的下载后再更改存储目录。".into());
+            return Err("请先等待或取消正在进行的下载后再操作。".into());
         }
         if reg.migrating {
-            return Err("正在迁移模型存储目录，请稍候。".into());
+            return Err("正在迁移或导入模型存储目录，请稍候。".into());
+        }
+        if reg.cleaning_staging {
+            return Err("正在清理模型暂存缓存，请稍后再操作。".into());
         }
         reg.migrating = true;
-        Ok(MigrationGuard {
+        let guard = MigrationGuard {
             registry: Arc::clone(&self.registry),
-        })
+        };
+        Ok(guard)
+    }
+
+    /// 原子申请 `.staging` 暂存清理守卫并快照当前存量活跃下载 ID（阻断迁移期清理及清理期并发新任务）。
+    #[rustfmt::skip]
+    pub(crate) fn try_begin_staging_clean(&self) -> Result<(StagingCleanGuard, HashSet<String>), String> {
+        let mut reg = self.registry.lock().map_err(|error| error.to_string())?;
+        if reg.migrating { return Err("正在导入或迁移桌崽模型，请稍后再清理缓存。".into()); }
+        if reg.cleaning_staging { return Err("正在清理模型暂存缓存，请勿重复操作。".into()); }
+        reg.cleaning_staging = true;
+        Ok((StagingCleanGuard { registry: Arc::clone(&self.registry) }, reg.active.keys().cloned().collect()))
     }
 
     /// 触发指定模型的取消标记并唤醒挂起中的网络流；若未在下载或已进入原子提交阶段则诚实返回 `Ok(false)`。
@@ -170,25 +172,16 @@ impl PetDownloadState {
         let reg = self.registry.lock().map_err(|error| error.to_string())?;
         Ok(reg.active.contains_key(model_id))
     }
-
-    /// 获取当前所有正在下载的模型 ID 集合，供暂存清理避让。
-    pub(crate) fn active_ids(&self) -> Result<HashSet<String>, String> {
-        let reg = self.registry.lock().map_err(|error| error.to_string())?;
-        Ok(reg.active.keys().cloned().collect())
-    }
 }
 
 /// 断点续传 `.part.meta` 记录，用于核对 `.part` 是否与当前下载源和目标哈希一致。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub(crate) struct PartMeta {
-    pub url: String,
-    pub sha256: String,
-}
+#[rustfmt::skip]
+pub(crate) struct PartMeta { pub url: String, pub sha256: String }
 
 /// 读取 `.part.meta`；不存在或损坏时返回 None，由调用方安全重下。
 pub(crate) fn read_part_meta(path: &Path) -> Option<PartMeta> {
-    let bytes = fs::read(path).ok()?;
-    serde_json::from_slice(&bytes).ok()
+    serde_json::from_slice(&fs::read(path).ok()?).ok()
 }
 
 /// 写入 `.part.meta`，标记当前 `.part` 归属的 URL 与 SHA-256。

@@ -25,7 +25,9 @@ def _zaiji_foster_text(value):
 
 
 def _zaiji_foster_uid_text(uid_val):
-    """安全将好友 UID 转换为文本键，避免 Py2 对 unicode 调用 str() 报错。"""
+    """安全将好友 UID 转换为非空去空白文本键，拒绝布尔/空串并避免 Py2 对 unicode 调用 str() 报错。"""
+    if uid_val is None or isinstance(uid_val, bool):
+        return None
     if isinstance(uid_val, bytes):
         return _zaiji_foster_text(uid_val)
     try:
@@ -33,8 +35,10 @@ def _zaiji_foster_uid_text(uid_val):
     except NameError:
         text_types = (str,)
     if isinstance(uid_val, text_types):
-        return uid_val
-    return str(uid_val)
+        stripped = uid_val.strip()
+        return stripped if stripped else None
+    num = _zaiji_foster_int(uid_val, 1)
+    return str(num) if num is not None else None
 
 
 def _zaiji_foster_int(value, minimum=0):
@@ -96,22 +100,25 @@ def _zaiji_foster_friend_index():
 
 
 def _zaiji_foster_reward_amounts(raw_rewards):
-    """解析单笔寄养的 hreward 列表，返回勾玉/体力/经验，缺失或非法时回退 None。"""
-    if not isinstance(raw_rewards, (list, tuple)):
+    """解析单笔寄养的 hreward 列表，返回勾玉/体力/经验；缺省返回 None，结构损坏时抛错。"""
+    if raw_rewards is None:
         return None, None, None
+    if not isinstance(raw_rewards, (list, tuple)):
+        raise TypeError('hreward is not a sequence')
     totals = {}
     for pair in list(raw_rewards):
         if not isinstance(pair, (list, tuple)) or len(pair) != 2:
-            continue
+            raise ValueError('hreward entry is not a 2-element pair')
         rid = _zaiji_foster_int(pair[0], 1)
         amt = _zaiji_foster_int(pair[1], 0)
-        if rid is not None and amt is not None:
-            totals[rid] = totals.get(rid, 0) + amt
+        if rid is None or amt is None:
+            raise ValueError('hreward entry contains invalid id or amount')
+        totals[rid] = totals.get(rid, 0) + amt
     return totals.get(900002), totals.get(900003), totals.get(900015)
 
 
 def _zaiji_parse_foster_list(shrine, key, uid_field, friend_index, card_table, include_rewards):
-    """解析纸人手札单个分类的 recent_info 列表并按时间倒序排列。"""
+    """解析纸人手札单个分类的 recent_info 列表并按时间倒序排列；单条损坏整组抛错防折叠为空列表。"""
     entry = shrine.get(key)
     if entry is None:
         entry = shrine.get(int(key))
@@ -132,19 +139,22 @@ def _zaiji_parse_foster_list(shrine, key, uid_field, friend_index, card_table, i
     rows = []
     for row in list(raw_list):
         if not isinstance(row, dict):
-            continue
+            raise TypeError('recent_info item is not a dict')
         uid_val = row.get(uid_field)
         ts = _zaiji_foster_int(row.get('t'), 1)
         if uid_val is None or ts is None:
-            continue
+            raise ValueError('recent_info item missing %s or valid timestamp' % uid_field)
         uid = _zaiji_foster_uid_text(uid_val)
         if not uid:
-            continue
+            raise ValueError('recent_info item has blank %s' % uid_field)
         friend = friend_index.get(uid)
         card_id = _zaiji_foster_int(row.get('card_item'), 1)
-        card_cfg = (
-            card_table.get(card_id) if (card_table is not None and card_id is not None) else None
+        raw_cfg = (
+            card_table.get(card_id)
+            if (isinstance(card_table, dict) and card_id is not None)
+            else None
         )
+        card_cfg = raw_cfg if isinstance(raw_cfg, dict) else None
         item = {
             'uid': uid,
             'name': friend['name'] if friend else None,

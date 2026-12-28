@@ -1,6 +1,6 @@
 /** @file 御魂雷达库存预处理：复用公共分桶分流六星+15成品、0~14级胚子、排除助势并校验真实强化记录。 */
 import type { SoulRecord } from '../../../shared/types/account-types';
-import soulCatalog from '../../../shared/catalog/data/soul-catalog.json';
+import { suitNameOf } from '../../../shared/catalog/soul-suit-index';
 import { getSoulEnhancementCounts } from '../../souls/scoring';
 import { buildSoulBuckets } from './soul-buckets';
 import type { AnalyzableSoul, SoulBuckets } from './soul-buckets-types';
@@ -11,9 +11,6 @@ export {
   sumTwoPieceForKey,
   twoPieceBonusOf,
 } from './radar-normalize';
-
-/** 套装编号到中文规范名称的只读索引。 */
-const CATALOG_NAMES: Readonly<Record<string, string>> = soulCatalog;
 
 /** 单件御魂预处理后的数值结构。 */
 export interface ParsedRadarSoul {
@@ -76,7 +73,11 @@ function extractHitCounts(soul: SoulRecord): Record<string, number> | null {
   return enhanced ? countsToHits(enhanced) : null;
 }
 
-/** 将公共分桶条目直接转换为雷达预处理结构，零重复解码位置、星级与固有属性。 */
+/**
+ * 将公共分桶条目直接转换为雷达预处理结构，零重复解码位置、星级与固有属性。
+ * @param item 已通过六星校验的公共分桶御魂条目。
+ * @returns 雷达预处理御魂结构；缺失基础或随机属性字典时返回 `null`。
+ */
 function fromAnalyzableSoul(item: AnalyzableSoul): ParsedRadarSoul | null {
   if (!item.soul.baseAttrs || !item.soul.randomAttrs) return null;
   const base = item.baseValues;
@@ -92,7 +93,7 @@ function fromAnalyzableSoul(item: AnalyzableSoul): ParsedRadarSoul | null {
     soul: item.soul,
     uid: item.uid,
     suitId: item.suitId,
-    suitName: CATALOG_NAMES[item.suitId] ?? item.soul.name ?? '',
+    suitName: suitNameOf(item.suitId, item.soul.name ?? ''),
     position: item.position,
     star: item.star,
     strongLevel: item.level,

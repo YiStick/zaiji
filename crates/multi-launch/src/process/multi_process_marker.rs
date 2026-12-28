@@ -1,6 +1,5 @@
 //! 多开游戏进程确定性归属指纹：启动时仅向子进程环境块注入无凭据 UUID 标识与模式。
 
-use crate::multi_launch::validate_id;
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, fs, path::Path, process::Command};
 
@@ -37,9 +36,9 @@ impl LaunchMode {
         }
     }
 
-    /// 解析环境变量中的启动模式文本，未知值直接拒绝。
+    /// 解析环境变量中的启动模式文本（ASCII 大小写无关），未知值直接拒绝。
     pub fn parse(raw: &str) -> Option<Self> {
-        match raw.trim() {
+        match raw.trim().to_ascii_lowercase().as_str() {
             "account" => Some(Self::Account),
             "standard" => Some(Self::Standard),
             "binding" => Some(Self::Binding),
@@ -112,13 +111,14 @@ pub fn inject(
     let clean_root = normalized_root
         .strip_prefix(r"\\?\")
         .unwrap_or(&normalized_root);
+    let clean_wid = window_id.trim().to_ascii_lowercase();
     command
         .env(ENV_VERSION, "1")
         .env(ENV_APP_DATA, clean_root)
-        .env(ENV_WINDOW_ID, window_id)
+        .env(ENV_WINDOW_ID, clean_wid)
         .env(ENV_MODE, mode.as_str());
     if let Some(account_id) = account_id {
-        command.env(ENV_ACCOUNT_ID, account_id);
+        command.env(ENV_ACCOUNT_ID, account_id.trim().to_ascii_lowercase());
     } else {
         command.env_remove(ENV_ACCOUNT_ID);
     }
@@ -133,14 +133,11 @@ pub fn parse_env_pairs(env: &BTreeMap<String, String>) -> Option<ProcessMarker> 
     if app_data_dir.is_empty() {
         return None;
     }
-    let window_id = env.get(ENV_WINDOW_ID)?.trim();
-    validate_id(window_id).ok()?;
+    let window_id = crate::multi_launch::normalize_id(env.get(ENV_WINDOW_ID)?).ok()?;
     let mode = LaunchMode::parse(env.get(ENV_MODE)?)?;
     let account_id = match env.get(ENV_ACCOUNT_ID) {
         Some(value) if !value.trim().is_empty() => {
-            let trimmed = value.trim();
-            validate_id(trimmed).ok()?;
-            Some(trimmed.to_owned())
+            Some(crate::multi_launch::normalize_id(value).ok()?)
         }
         _ => None,
     };
@@ -152,7 +149,7 @@ pub fn parse_env_pairs(env: &BTreeMap<String, String>) -> Option<ProcessMarker> 
     }
     Some(ProcessMarker {
         app_data_dir: app_data_dir.to_owned(),
-        window_id: window_id.to_owned(),
+        window_id,
         account_id,
         mode,
     })

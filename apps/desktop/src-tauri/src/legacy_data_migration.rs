@@ -95,84 +95,63 @@ fn can_descend_into_dir(parent_old_dir: &Path, child_old_dir: &Path) -> bool {
     !child_is_webview
 }
 
-/// 将旧目录内容安全迁移至新目录：优先整目录同卷改名；失败或目标已存在时递归补移缺失子项，绝不覆盖新数据或穿透联接。
+/// 将旧目录内容安全迁移至新目录：前置核验父级全祖先链无联接/SUBST/UNC，优先同卷改名，失败或已存在时仅补移非联接子项。
+#[rustfmt::skip]
 pub(crate) fn migrate_dir_pair(old_dir: &Path, new_dir: &Path) {
-    let Ok(old_meta) = fs::symlink_metadata(old_dir) else {
-        return;
-    };
-    if !old_meta.is_dir() || is_symlink_or_reparse(&old_meta) {
+    let (Some(old_parent), Some(new_parent)) = (old_dir.parent(), new_dir.parent()) else { return; };
+    let anc_check = crate::diagnostics::dest_guard::ensure_existing_ancestors_safe(old_parent, "旧版数据父目录")
+        .and_then(|()| crate::diagnostics::dest_guard::ensure_existing_ancestors_safe(new_parent, "新版数据父目录"));
+    if let Err(err) = anc_check {
+        record_warning(format!("旧版数据迁移祖先路径安全校验未通过（{} -> {}）：{err}", old_dir.display(), new_dir.display()));
         return;
     }
+    let Ok(old_meta) = fs::symlink_metadata(old_dir) else { return; };
+    if !old_meta.is_dir() || is_symlink_or_reparse(&old_meta) { return; }
 
     match fs::symlink_metadata(new_dir) {
-        Err(_) => {
-            if fs::rename(old_dir, new_dir).is_ok() {
-                return;
-            }
-            if let Err(error) = fs::create_dir_all(new_dir) {
-                record_warning(format!(
-                    "旧版数据目录整目录迁移失败且无法创建目标目录（{} -> {}）：{error}",
-                    old_dir.display(),
-                    new_dir.display()
-                ));
+        Err(e) if e.kind() == ErrorKind::NotFound => {
+            if fs::rename(old_dir, new_dir).is_ok() { return; }
+            if let Err(error) = crate::win_security::ensure_safe_local_dir(new_dir) {
+                record_warning(format!("旧版数据目录整目录迁移失败且无法安全创建目标目录（{} -> {}）：{error}", old_dir.display(), new_dir.display()));
                 return;
             }
         }
-        Ok(new_meta) if !new_meta.is_dir() || is_symlink_or_reparse(&new_meta) => {
-            return;
-        }
-        Ok(_) => {}
+        Ok(new_meta) if new_meta.is_dir() && !is_symlink_or_reparse(&new_meta) => {}
+        Ok(_) | Err(_) => return,
     }
 
-    let Ok(entries) = fs::read_dir(old_dir) else {
-        return;
-    };
+    let Ok(entries) = fs::read_dir(old_dir) else { return; };
     let mut has_remaining = false;
     for entry in entries.flatten() {
-        let src = entry.path();
-        let dest = new_dir.join(entry.file_name());
-        let Ok(src_meta) = fs::symlink_metadata(&src) else {
-            continue;
-        };
-        let src_plain_dir = src_meta.is_dir() && !is_symlink_or_reparse(&src_meta);
-        if let Ok(dest_meta) = fs::symlink_metadata(&dest) {
-            if src_plain_dir
-                && dest_meta.is_dir()
-                && !is_symlink_or_reparse(&dest_meta)
-                && can_descend_into_dir(old_dir, &src)
-            {
-                migrate_dir_pair(&src, &dest);
-                if fs::symlink_metadata(&src).is_ok() {
-                    has_remaining = true;
-                }
-            } else {
-                has_remaining = true;
-            }
-            continue;
-        }
-        if let Err(error) = fs::rename(&src, &dest) {
-            if src_plain_dir && is_in_use_error(&error) && can_descend_into_dir(old_dir, &src) {
-                migrate_dir_pair(&src, &dest);
-                if fs::symlink_metadata(&src).is_ok() {
+        let (src, dest) = (entry.path(), new_dir.join(entry.file_name()));
+        let Ok(src_meta) = fs::symlink_metadata(&src) else { has_remaining = true; continue; };
+        if is_symlink_or_reparse(&src_meta) { has_remaining = true; continue; }
+        let src_plain_dir = src_meta.is_dir();
+        match fs::symlink_metadata(&dest) {
+            Ok(dest_meta) => {
+                if src_plain_dir && dest_meta.is_dir() && !is_symlink_or_reparse(&dest_meta) && can_descend_into_dir(old_dir, &src) {
+                    migrate_dir_pair(&src, &dest);
+                    if !matches!(fs::symlink_metadata(&src), Err(e) if e.kind() == ErrorKind::NotFound) { has_remaining = true; }
+                } else {
                     has_remaining = true;
                 }
                 continue;
             }
-            if is_in_use_error(&error) {
-                BUSY_SKIPPED.fetch_add(1, Ordering::Relaxed);
-            } else {
-                record_warning(format!(
-                    "旧版数据子项迁移跳过（{} -> {}）：{error}",
-                    src.display(),
-                    dest.display()
-                ));
+            Err(e) if e.kind() == ErrorKind::NotFound => {}
+            Err(_) => { has_remaining = true; continue; }
+        }
+        if let Err(error) = fs::rename(&src, &dest) {
+            if src_plain_dir && is_in_use_error(&error) && can_descend_into_dir(old_dir, &src) {
+                migrate_dir_pair(&src, &dest);
+                if !matches!(fs::symlink_metadata(&src), Err(e) if e.kind() == ErrorKind::NotFound) { has_remaining = true; }
+                continue;
             }
+            if is_in_use_error(&error) { BUSY_SKIPPED.fetch_add(1, Ordering::Relaxed); }
+            else { record_warning(format!("旧版数据子项迁移跳过（{} -> {}）：{error}", src.display(), dest.display())); }
             has_remaining = true;
         }
     }
-    if !has_remaining {
-        let _ = fs::remove_dir(old_dir);
-    }
+    if !has_remaining { let _ = fs::remove_dir(old_dir); }
 }
 
 #[cfg(test)]

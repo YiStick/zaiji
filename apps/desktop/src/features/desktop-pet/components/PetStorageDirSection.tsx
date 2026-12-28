@@ -12,6 +12,8 @@ interface PetStorageDirSectionProps {
   readonly migrationNotice: string | null;
   /** 是否存在进行中的模型下载任务；为真时禁止变更目录。 */
   readonly hasActiveDownloads: boolean;
+  /** 是否正处于本地导入或缓存清理等互斥任务中。 */
+  readonly busy?: boolean;
   /** 选择新目录并自动迁移现有模型。 */
   readonly onPickStorageDir: () => Promise<void>;
   /** 恢复默认存储目录并自动迁回现有模型。 */
@@ -28,11 +30,12 @@ export function PetStorageDirSection({
   migratingDir,
   migrationNotice,
   hasActiveDownloads,
+  busy = false,
   onPickStorageDir,
   onResetStorageDir,
 }: PetStorageDirSectionProps) {
-  /** disableActions 在无目录信息、迁移中或有活跃下载时锁定目录变更按钮。 */
-  const disableActions = !storageDir || migratingDir || hasActiveDownloads;
+  /** disableActions 在无目录信息、迁移/导入/清理互斥态或有活跃下载时锁定目录变更按钮。 */
+  const disableActions = !storageDir || migratingDir || hasActiveDownloads || busy;
 
   return (
     <section className="pet-storage-dir" aria-label="模型存储目录">

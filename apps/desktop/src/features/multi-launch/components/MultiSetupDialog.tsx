@@ -14,6 +14,8 @@ interface MultiSetupDialogProps {
   /** 档案列表使用较宽弹框；提交期间可保护关闭动作。 */
   readonly wide?: boolean;
   readonly busy?: boolean;
+  /** 弹框实际可见态变更回调，供内部高开销诊断轮询按需启停。 */
+  readonly onOpenChange?: (open: boolean) => void;
   /** 已有表单在关闭后继续保留状态。 */
   readonly children: ReactNode;
 }
@@ -26,14 +28,19 @@ export function MultiSetupDialog({
   active,
   wide,
   busy,
+  onOpenChange,
   children,
 }: MultiSetupDialogProps) {
   /** open 为用户选择；summaryId 将摘要作为无障碍说明。 */
   const [open, setOpen] = useState(false);
   const summaryId = useId();
+  const effectiveOpen = active && open;
   useEffect(() => {
     if (!active) setOpen(false);
   }, [active]);
+  useEffect(() => {
+    onOpenChange?.(effectiveOpen);
+  }, [effectiveOpen, onOpenChange]);
   return (
     <>
       <Button
@@ -58,7 +65,7 @@ export function MultiSetupDialog({
       </Button>
       <Dialog
         title={title}
-        open={active && open}
+        open={effectiveOpen}
         className="multi-panel multi-setup-dialog"
         size={wide ? 'xl' : 'lg'}
         closable={!busy}

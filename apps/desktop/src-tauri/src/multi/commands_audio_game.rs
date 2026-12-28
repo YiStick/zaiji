@@ -25,15 +25,23 @@ pub(crate) fn configure_audio(
     multi_audio::configure_audio(enabled, volume, &services)
 }
 
-/// 查询音频后台管理器的最新错误及输出设备不匹配计数。
+/// 查询音频后台管理器的最新错误及输出设备不匹配计数（仅允许主工作台窗口调用）。
 #[tauri::command]
-pub(crate) fn audio_status(state: State<'_, MultiHost>) -> Result<AudioStatus, String> {
+pub(crate) fn audio_status(
+    window: WebviewWindow,
+    state: State<'_, MultiHost>,
+) -> Result<AudioStatus, String> {
+    require_main_window(&window)?;
     multi_audio::audio_status(&state.services()?.audio)
 }
 
-/// 读取当前客户端保存的游戏内公共默认设置。
+/// 读取当前客户端保存的游戏内公共默认设置（仅允许主工作台窗口调用）。
 #[tauri::command]
-pub(crate) async fn get_game_settings(app: AppHandle) -> Result<GameSettings, String> {
+pub(crate) async fn get_game_settings(
+    window: WebviewWindow,
+    app: AppHandle,
+) -> Result<GameSettings, String> {
+    require_main_window(&window)?;
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         multi_game_settings_command::get_game_settings(&services)

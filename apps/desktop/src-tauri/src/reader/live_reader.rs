@@ -8,7 +8,6 @@ use crate::{
 };
 use std::{
     collections::HashSet,
-    path::{Path, PathBuf},
     process::Command,
     sync::{Mutex, OnceLock},
     time::Duration,
@@ -17,10 +16,13 @@ use std::{
 #[path = "live_reader_result.rs"]
 mod result;
 
-#[cfg(test)]
-pub(crate) use result::read_result;
 pub(crate) use result::{LivePlayer, read_result_with_avatar_dir};
+#[cfg(test)]
+pub(crate) use result::{read_result, read_result_with_scopes};
 
+#[cfg(test)]
+#[path = "live_reader_scopes_tests.rs"]
+mod scopes_tests;
 #[cfg(test)]
 #[path = "live_reader_tests.rs"]
 mod tests;
@@ -28,15 +30,9 @@ mod tests;
 const SINGLE_READ_TIMEOUT: Duration = Duration::from_secs(45);
 
 /// 允许的 8 大只读数据采集域白名单（与 `@zaiji/game-assets` EIGHT_SYNC_SCOPES 严格一致）。
+#[rustfmt::skip]
 pub(crate) const ALLOWED_READ_SCOPES: [&str; 8] = [
-    "profile",
-    "resources",
-    "shikigami",
-    "souls",
-    "presets",
-    "realm",
-    "cosmetics",
-    "activity",
+    "profile", "resources", "shikigami", "souls", "presets", "realm", "cosmetics", "activity",
 ];
 
 /// 校验并去重可选的局部采集域集合；缺省或覆盖全部 8 域时归一为 `None`（全量读取）。
@@ -101,33 +97,6 @@ pub(crate) fn acquire_read_pids(pids: &[u32]) -> Result<PidReadGuard, String> {
     Ok(PidReadGuard(pids.to_vec()))
 }
 
-struct ScopesFileGuard(PathBuf);
-
-impl Drop for ScopesFileGuard {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_file(&self.0);
-    }
-}
-
-fn write_scopes_request_file(
-    root: &Path,
-    pid: u32,
-    scopes: Option<&[String]>,
-) -> Result<ScopesFileGuard, String> {
-    let req_path = root.join(format!("scopes-{pid}.json"));
-    match scopes {
-        Some(list) => {
-            let payload = serde_json::json!({ "pid": pid, "scopes": list });
-            std::fs::write(&req_path, payload.to_string().as_bytes())
-                .map_err(|err| format!("写入局部读取域请求失败：{err}"))?;
-        }
-        None => {
-            let _ = std::fs::remove_file(&req_path);
-        }
-    }
-    Ok(ScopesFileGuard(req_path))
-}
-
 /// 供后端内部及命令层调用的异步账号读取核心实现。
 pub(crate) async fn read_live_player_for_pid(
     pid: u32,
@@ -157,29 +126,25 @@ fn read_live_player_blocking(pid: u32, scopes: Option<&[String]>) -> Result<Live
     let _pid_guard = acquire_read_pids(&[pid])?;
     let verified = crate::reader_paths::verify_onmyoji_process(pid)?;
     check_bridge_cooldown(&verified)?;
-    let ReaderPaths {
-        root,
-        avatars_dir,
-        launcher,
-        live_agent: agent,
-        ..
-    } = ReaderPaths::current()?;
-    if !launcher.is_file() || !agent.is_file() {
+    let paths = ReaderPaths::current()?;
+    if !paths.launcher.is_file() || !paths.live_agent.is_file() {
         return Err("实时读取组件不存在，请先编译桥接程序。".into());
     }
-    let output = root.join(format!("result-{pid}.json"));
-    let launch_log = root.join(format!("launch-{pid}.txt"));
+    let output = paths.root.join(format!("result-{pid}.json"));
+    let launch_log = paths.root.join(format!("launch-{pid}.txt"));
+    let stale_scopes = paths.root.join(format!("scopes-{pid}.json"));
     let _ = std::fs::remove_file(&output);
     let _ = std::fs::remove_file(&launch_log);
-    let _cleanup_guard = FileCleanupGuard(vec![output.clone(), launch_log.clone()]);
-    let _scopes_guard = write_scopes_request_file(&root, pid, scopes)?;
-    let mut cmd = Command::new(&launcher);
-    cmd.arg(pid.to_string()).arg(&agent);
+    let _ = std::fs::remove_file(&stale_scopes);
+    let _cleanup_guard = FileCleanupGuard(vec![output.clone(), launch_log.clone(), stale_scopes]);
+    let _launcher_lock = ReaderPaths::lock_verified_launcher(&paths.launcher)?;
+    let mut cmd = Command::new(&paths.launcher);
+    cmd.arg(pid.to_string()).arg(&paths.live_agent);
     if let Some(list) = scopes {
         cmd.arg("--scopes").arg(list.join(","));
     }
     cmd.arg("--data-dir")
-        .arg(&root)
+        .arg(&paths.root)
         .arg("--expected-created")
         .arg(verified.created.to_string())
         .arg("--expected-image")
@@ -200,8 +165,7 @@ fn read_live_player_blocking(pid: u32, scopes: Option<&[String]>) -> Result<Live
                 };
                 return Err(format!("读取组件失败：{details}。{}", result::VERSION_HINT));
             }
-            drop(_scopes_guard);
-            read_result_with_avatar_dir(pid, &output, None, Some(&avatars_dir))
+            result::read_result_with_scopes(pid, &output, None, Some(&paths.avatars_dir), scopes)
         }
     }
 }

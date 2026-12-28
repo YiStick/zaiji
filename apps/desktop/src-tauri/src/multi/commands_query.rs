@@ -1,7 +1,7 @@
 //! 进程、窗口几何、标题、账号档案列表与启动负载查询 Tauri IPC 薄包装命令。
 
 use super::host::services_from;
-use crate::window_acl::require_main_window;
+use crate::window_acl::{require_main_or_pet_window, require_main_window};
 use tauri::{AppHandle, WebviewWindow};
 use zaiji_multi_launch::{
     account::{multi_account_commands, multi_account_store::AccountView},
@@ -13,9 +13,14 @@ use zaiji_multi_launch::{
     },
 };
 
-/// 查询单个实例实时进程状态。
+/// 查询单个实例实时进程状态（允许主工作台与桌崽右键多开菜单探测调用）。
 #[tauri::command]
-pub(crate) async fn instance_status(id: String, app: AppHandle) -> Result<InstanceStatus, String> {
+pub(crate) async fn instance_status(
+    caller: WebviewWindow,
+    id: String,
+    app: AppHandle,
+) -> Result<InstanceStatus, String> {
+    require_main_or_pet_window(&caller)?;
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         multi_launch::instance_status(id, &services.launch)
@@ -41,9 +46,13 @@ pub(crate) async fn set_instance_title(
     .map_err(|error| error.to_string())?
 }
 
-/// 列出账号档案与经核实的实时运行占用状态。
+/// 列出账号档案与经核实的实时运行占用状态（仅允许主工作台窗口调用）。
 #[tauri::command]
-pub(crate) async fn list_multi_accounts(app: AppHandle) -> Result<Vec<AccountView>, String> {
+pub(crate) async fn list_multi_accounts(
+    window: WebviewWindow,
+    app: AppHandle,
+) -> Result<Vec<AccountView>, String> {
+    require_main_window(&window)?;
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         multi_account_commands::list_multi_accounts(&services)
@@ -52,12 +61,14 @@ pub(crate) async fn list_multi_accounts(app: AppHandle) -> Result<Vec<AccountVie
     .map_err(|error| error.to_string())?
 }
 
-/// 批量读取指定托管窗口的实时物理像素几何。
+/// 批量读取指定托管窗口的实时物理像素几何（仅允许主工作台窗口调用）。
 #[tauri::command]
 pub(crate) async fn list_instance_geometries(
+    window: WebviewWindow,
     ids: Vec<String>,
     app: AppHandle,
 ) -> Result<Vec<InstanceGeometry>, String> {
+    require_main_window(&window)?;
     let services = services_from(&app)?;
     tauri::async_runtime::spawn_blocking(move || {
         multi_window_bounds::list_instance_geometries(ids, &services.launch)

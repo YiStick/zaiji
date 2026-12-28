@@ -4,7 +4,12 @@
 import type { AccountSnapshot, SoulRecord } from '../../../shared/types/account-types';
 import type { TeamPreset } from '../../../shared/types/team-preset-types';
 import { deriveSoulRequirementFromEquipped } from './lineup-bridge-soul';
-import { createDefaultOnmyojiSlot, createEmptyShikigamiSlot } from './lineup-constants';
+import {
+  MAX_LINEUP_SLOT_SKILLS,
+  createDefaultOnmyojiSlot,
+  createEmptyShikigamiSlot,
+} from './lineup-constants';
+import { extractHeroSkillLevels } from './lineup-hero-match';
 import type {
   AiSkillPolicy,
   LineupDocument,
@@ -12,17 +17,24 @@ import type {
   ShikigamiSlotConfig,
 } from './lineup-types';
 
-/** 映射游戏行动锁整数至内部 `AiSkillPolicy`。@param index 游戏原值。@returns 内部策略值。 */
+/** 将任意未知数值安全归一为有限整数，非法时返回兜底值。 */
+function toFiniteInt(value: unknown, fallback: number): number {
+  const num = typeof value === 'number' ? value : Number(value);
+  return Number.isFinite(num) ? Math.trunc(num) : fallback;
+}
+
+/** 映射游戏行动锁整数至内部 `AiSkillPolicy`（兼容扩展锁定目标哨兵值与负整数）。 */
 function mapAiSkill(index: number | null | undefined): AiSkillPolicy {
-  if (index === null || index === undefined || index === 0 || index === 11) return 'auto';
+  if (index == null || !Number.isFinite(index) || index === 0 || index === 11) return 'auto';
+  if (index < 0) return 99;
   if (index === 1) return 's1';
   if (index === 2) return 's2';
   if (index === 3) return 's3';
   if (index === 4) return 's4';
-  return index;
+  return Math.trunc(index);
 }
 
-/** 将当前角色「我的预设」快照队伍转换为可编辑的 `LineupDocument`。@param preset 队伍预设。@param snapshot 账号快照。@param groupName 所属游戏分组名。@returns 可编辑阵容文档。 */
+/** 将当前角色「我的预设」快照队伍转换为可编辑且 100% 满足同构校验的 `LineupDocument`。 */
 export function convertPresetToLineupDocument(
   preset: TeamPreset,
   snapshot: AccountSnapshot,
@@ -34,28 +46,33 @@ export function convertPresetToLineupDocument(
   const onmyojiHero = preset.onmyojiUid ? (heroMap.get(preset.onmyojiUid) ?? null) : null;
   const hunling = preset.hunlingUid ? (hunlingMap.get(preset.hunlingUid) ?? null) : null;
   const defaultOnmyoji = createDefaultOnmyojiSlot();
-  const skillIds = onmyojiHero?.selectedSkillIds?.length
-    ? onmyojiHero.selectedSkillIds.slice(0, 2)
-    : defaultOnmyoji.skillIds;
+  const validSelectedIds = (onmyojiHero?.selectedSkillIds ?? [])
+    .map((id) => Number(id))
+    .filter((id) => Number.isFinite(id))
+    .slice(0, 2);
+  const skillIds = validSelectedIds.length > 0 ? validSelectedIds : defaultOnmyoji.skillIds;
   const skillLevels: Record<number, number> = {};
   for (const id of skillIds) {
     const found = onmyojiHero?.skills?.find((s) => Number(s.skill_id ?? s.id) === id);
-    skillLevels[id] = typeof found?.level === 'number' ? found.level : 5;
+    skillLevels[id] =
+      typeof found?.level === 'number' && Number.isFinite(found.level) ? found.level : 5;
   }
+  const rawHunlingId = hunling?.id != null ? Number(hunling.id) : Number.NaN;
+  const rawRoleId = onmyojiHero ? Number(onmyojiHero.heroId) : Number.NaN;
   const onmyoji = {
     ...defaultOnmyoji,
-    roleId: onmyojiHero ? Number(onmyojiHero.heroId) || 10 : 10,
-    star: onmyojiHero?.star ?? 2,
-    level: onmyojiHero?.level ?? 60,
+    roleId: Number.isFinite(rawRoleId) && rawRoleId > 0 ? Math.trunc(rawRoleId) : 10,
+    star: toFiniteInt(onmyojiHero?.star, 2),
+    level: toFiniteInt(onmyojiHero?.level, 60),
     skillIds,
     skillLevels,
     aiSkill: mapAiSkill(preset.onmyojiAiSkill),
-    hunlingId:
-      hunling && hunling.id !== null && hunling.id !== undefined ? Number(hunling.id) : null,
+    hunlingId: Number.isFinite(rawHunlingId) ? Math.trunc(rawHunlingId) : null,
     hunlingShiny: hunling?.shiny === true,
     hunlingMarks: (hunling?.marks ?? [])
       .map((m) => Number(m))
-      .filter((n) => Number.isInteger(n) && n > 0),
+      .filter((n) => Number.isInteger(n) && n > 0)
+      .slice(0, 16),
   };
   const slots: ShikigamiSlotConfig[] = [0, 1, 2, 3, 4].map((index) => {
     const empty = createEmptyShikigamiSlot(index + 1);
@@ -67,12 +84,13 @@ export function convertPresetToLineupDocument(
       loadout?.source === 'preset' && Array.isArray(loadout.uids)
         ? loadout.uids.flatMap((sid) => (sid && soulMap.has(sid) ? [soulMap.get(sid)!] : []))
         : [];
-    const skillVals = (hero.skills ?? []).map((s) => (typeof s.level === 'number' ? s.level : 1));
+    const skillVals = (extractHeroSkillLevels(hero) ?? [1, 1, 1]).slice(0, MAX_LINEUP_SLOT_SKILLS);
+    const rawHeroId = Number(hero.heroId);
     return {
       ...empty,
-      heroId: Number(hero.heroId) || null,
-      star: hero.star ?? 6,
-      level: hero.level ?? 40,
+      heroId: Number.isFinite(rawHeroId) && rawHeroId > 0 ? Math.trunc(rawHeroId) : null,
+      star: toFiniteInt(hero.star, 6),
+      level: toFiniteInt(hero.level, 40),
       awake: (hero.awake ?? 1) !== 0,
       skills: skillVals.length > 0 ? skillVals : [1, 1, 1],
       aiSkill: mapAiSkill(preset.heroAiSkills?.[index]),

@@ -1,15 +1,24 @@
-# 只读采样角色头像字段、轮换状态及 recommendhead/head_skin 公共配置结构（实时字典快照 + 原子写盘）。
+# -*- coding: utf-8 -*-
+# 只读采样角色头像字段、轮换状态及公共配置结构（查 __dict__ 防惰性导入，顶层递归消毒 GBK/NaN 后保护写盘）。
 import json
 import os
 import sys
 
 try:
+    import thread as _av_thread
+except ImportError:
+    import _thread as _av_thread
+
+try:
     _av_str_types = (basestring,)
+    _av_int_types = (int, long)
 except NameError:
     _av_str_types = (str,)
+    _av_int_types = (int,)
 
 
 def _safe_key(val):
+    """将任意键或字节串无损转为安全文本（兼容 UTF-8 / GBK）。"""
     if isinstance(val, bytes):
         for enc in ('utf-8', 'gbk'):
             try:
@@ -17,9 +26,7 @@ def _safe_key(val):
             except Exception:
                 pass
         return val.decode('utf-8', 'replace')
-    if isinstance(val, _av_str_types):
-        return val
-    return str(val)
+    return val if isinstance(val, _av_str_types) else str(val)
 
 
 def _safe_repr(value, limit=400):
@@ -30,27 +37,46 @@ def _safe_repr(value, limit=400):
     return _safe_key(text)[:limit]
 
 
+def _sanitize_av(obj, depth=0):
+    """递归消毒输出字典，转换非 UTF-8 字节串并剔除 NaN/Inf。"""
+    if depth > 20 or obj is None or isinstance(obj, bool) or isinstance(obj, _av_int_types):
+        return obj if depth <= 20 else None
+    if isinstance(obj, float):
+        return obj if (obj == obj and obj != float('inf') and obj != float('-inf')) else None
+    if isinstance(obj, bytes) or isinstance(obj, _av_str_types):
+        return _safe_key(obj)
+    if isinstance(obj, (list, tuple)):
+        return [_sanitize_av(v, depth + 1) for v in list(obj)]
+    if isinstance(obj, dict):
+        return dict((_safe_key(k), _sanitize_av(v, depth + 1)) for k, v in list(obj.items()))
+    return _safe_repr(obj)
+
+
 def _dump_mapping(mapping, max_items=12):
     if mapping is None or not hasattr(mapping, 'items'):
         return None
-    rows = {}
-    for key, value in list(mapping.items())[:max_items]:
-        rows[_safe_key(key)] = _safe_repr(value)
-    return rows
+    return dict((_safe_key(k), _safe_repr(v)) for k, v in list(mapping.items())[:max_items])
+
+
+def _dump_val(row, max_items=24):
+    return _dump_mapping(row, max_items) if hasattr(row, 'items') else _safe_repr(row)
 
 
 def _inspect_config(module_name, extra_keys):
+    """只读检查已加载的头像配置表（直查包 __dict__ 防惰性导入副作用）。"""
     module = sys.modules.get(module_name)
     if module is None and module_name.startswith('com.data.cdata.'):
-        cdata_pkg = sys.modules.get('com.data.cdata')
-        short_name = module_name.rsplit('.', 1)[-1]
-        module = getattr(cdata_pkg, short_name, None) if cdata_pkg is not None else None
+        pkg_dict = getattr(sys.modules.get('com.data.cdata'), '__dict__', None)
+        module = (
+            pkg_dict.get(module_name.rsplit('.', 1)[-1]) if isinstance(pkg_dict, dict) else None
+        )
     if module is None:
         return {'loaded': False, 'error': 'module not loaded in sys.modules'}
     table = getattr(module, 'data', None)
+    members = [_safe_key(n) for n in dir(module) if not _safe_key(n).startswith('_')][:40]
     info = {
         'loaded': True,
-        'members': [name for name in dir(module) if not name.startswith('_')][:40],
+        'members': members,
         'has_data': table is not None,
         'sample_rows': {},
         'extra_rows': {},
@@ -62,31 +88,23 @@ def _inspect_config(module_name, extra_keys):
     except Exception:
         info['total_count'] = None
     try:
-        keys = list(table.keys())[:10] if hasattr(table, 'keys') else []
-        for key in keys:
-            row = table.get(key)
-            info['sample_rows'][_safe_key(key)] = (
-                _dump_mapping(row, 24) if hasattr(row, 'items') else _safe_repr(row)
-            )
+        for key in list(table.keys())[:10] if hasattr(table, 'keys') else ():
+            info['sample_rows'][_safe_key(key)] = _dump_val(table.get(key), 24)
     except Exception as error:
         info['sample_error'] = _safe_repr(error)
     for key in extra_keys:
-        if key is None:
-            continue
-        try:
-            row = table.get(key)
-            info['extra_rows'][_safe_key(key)] = (
-                _dump_mapping(row, 24) if hasattr(row, 'items') else _safe_repr(row)
-            )
-        except Exception as error:
-            info['extra_rows'][_safe_key(key)] = {'error': _safe_repr(error)}
+        if key is not None:
+            try:
+                info['extra_rows'][_safe_key(key)] = _dump_val(table.get(key), 24)
+            except Exception as error:
+                info['extra_rows'][_safe_key(key)] = {'error': _safe_repr(error)}
     return info
 
 
-out = {'ok': False, 'pid': os.getpid()}
+pid = os.getpid()
+out = {'ok': False, 'pid': pid}
 try:
-    globals_module = sys.modules.get('Globals')
-    player = getattr(globals_module, 'player1', None) if globals_module is not None else None
+    player = getattr(sys.modules.get('Globals'), 'player1', None)
     if type(player).__name__ != 'ClientAvatar':
         out['error'] = 'Globals.player1 is not a ClientAvatar'
     else:
@@ -98,65 +116,64 @@ try:
             'space_head_id',
             'team_bg_head_id',
         )
-        attrs = {}
+        attrs, extra_attrs, record_hits = {}, {}, {}
         for name in attr_names:
             try:
-                value = getattr(player, name, None)
-                attrs[name] = {
-                    'type': type(value).__name__,
-                    'value': _dump_mapping(value, 20)
-                    if hasattr(value, 'items')
-                    else _safe_repr(value),
-                }
+                val = getattr(player, name, None)
+                attrs[name] = {'type': _safe_key(type(val).__name__), 'value': _dump_val(val, 20)}
             except Exception as error:
                 attrs[name] = {'error': _safe_repr(error)}
-        extra_attrs = {}
         for name in dir(player):
-            lower = name.lower()
-            if name.startswith('_') or name in attrs:
-                continue
-            if not any(token in lower for token in ('head', 'avatar', 'turn')):
-                continue
-            try:
-                value = getattr(player, name)
-                if callable(value):
-                    continue
-                extra_attrs[name] = {'type': type(value).__name__, 'value': _safe_repr(value, 200)}
-            except Exception as error:
-                extra_attrs[name] = {'error': _safe_repr(error)}
-        record_hits = {}
+            name_u = _safe_key(name)
+            if (
+                not name_u.startswith('_')
+                and name_u not in attrs
+                and any(t in name_u.lower() for t in ('head', 'avatar', 'turn'))
+            ):
+                try:
+                    val = getattr(player, name)
+                    if not callable(val):
+                        extra_attrs[name_u] = {
+                            'type': _safe_key(type(val).__name__),
+                            'value': _safe_repr(val, 200),
+                        }
+                except Exception as error:
+                    extra_attrs[name_u] = {'error': _safe_repr(error)}
         records = getattr(player, 'recordparam', None)
-        if isinstance(records, dict):
-            for key, value in list(records.items()):
-                key_u = _safe_key(key)
-                if any(token in key_u.lower() for token in ('head', 'avatar', 'icon', 'turn')):
-                    record_hits[key_u] = {
-                        'type': type(value).__name__,
-                        'value': _safe_repr(value, 240),
-                    }
-        lookup_keys = [getattr(player, 'headSkin', None)]
+        for key, val in list(records.items()) if isinstance(records, dict) else ():
+            key_u = _safe_key(key)
+            if any(t in key_u.lower() for t in ('head', 'avatar', 'icon', 'turn')):
+                record_hits[key_u] = {
+                    'type': _safe_key(type(val).__name__),
+                    'value': _safe_repr(val, 240),
+                }
         head_icon = getattr(player, 'headIcon', None)
-        if hasattr(head_icon, 'values'):
-            for item in list(head_icon.values()):
-                if isinstance(item, int) and not isinstance(item, bool):
-                    lookup_keys.append(item)
+        icon_vals = list(head_icon.values()) if hasattr(head_icon, 'values') else ()
+        lookup_keys = [getattr(player, 'headSkin', None)] + [
+            v for v in icon_vals if isinstance(v, _av_int_types) and not isinstance(v, bool)
+        ]
         out['player_avatar'] = {
             'attrs': attrs,
             'extra_attrs': extra_attrs,
             'recordparam_hits': record_hits,
         }
-        out['configs'] = {
-            'head_skin': _inspect_config('com.data.cdata.head_skin', lookup_keys),
-            'recommendhead': _inspect_config('com.data.cdata.recommendhead', lookup_keys),
-            'recommendhead_gc': _inspect_config('com.data.cdata.recommendhead_gc', lookup_keys),
-        }
+        out['configs'] = dict(
+            (short, _inspect_config('com.data.cdata.' + short, lookup_keys))
+            for short in ('head_skin', 'recommendhead', 'recommendhead_gc')
+        )
         out['ok'] = True
 except Exception as error:
     out['error'] = _safe_repr(error)
 
-output_path = os.path.join(__probe_root__, 'avatar-probe-%d.json' % os.getpid())
-tmp_path = '%s.%d.tmp' % (output_path, os.getpid())
-raw_bytes = json.dumps(out, ensure_ascii=True, allow_nan=False, indent=2).encode('utf-8')
+output_path = os.path.join(__probe_root__, 'avatar-probe-%d.json' % pid)
+tmp_path = '%s.%d.%d.tmp' % (output_path, pid, _av_thread.get_ident())
+try:
+    raw_bytes = json.dumps(_sanitize_av(out), ensure_ascii=True, allow_nan=False, indent=2).encode(
+        'utf-8'
+    )
+except Exception as enc_err:
+    err_doc = {'ok': False, 'pid': pid, 'error': 'encode: ' + _safe_repr(enc_err)}
+    raw_bytes = json.dumps(err_doc, ensure_ascii=True, allow_nan=False).encode('utf-8')
 try:
     with open(tmp_path, 'wb') as output:
         output.write(raw_bytes)
@@ -168,9 +185,9 @@ try:
             os.remove(output_path)
         os.rename(tmp_path, output_path)
 except Exception:
-    try:
-        if os.path.exists(tmp_path):
+    if os.path.exists(tmp_path):
+        try:
             os.remove(tmp_path)
-    except Exception:
-        pass
+        except Exception:
+            pass
     raise

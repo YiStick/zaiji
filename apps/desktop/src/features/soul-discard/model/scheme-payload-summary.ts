@@ -20,6 +20,8 @@ function decodeBase64(base64: string): Uint8Array {
 
 const MAX_INFLATED_SCHEME_BYTES = 16 * 1024 * 1024;
 const MAX_SUMMARY_CACHE_ENTRIES = 64;
+/** 编码态二维码载荷字符串最大允许字符数（约 192 KiB 压缩体，远大于真实二维码容量上限，阻断超大串主线程阻塞）。 */
+export const MAX_ENCODED_SCHEME_PAYLOAD_CHARS = 262_144;
 
 /** 使用 Web 标准 `DecompressionStream('deflate')` 有界解压 zlib 载荷（16 MiB 上限且捕获写入流异常）。@param compressed 压缩字节。@returns 解压后的原始二进制块。 */
 export async function inflateZlibBytes(compressed: Uint8Array): Promise<Uint8Array> {
@@ -110,6 +112,12 @@ const summaryCache = new Map<string, SchemePayloadSummary>();
  * @returns 可读规则摘要。
  */
 export async function decodeSchemePayloadSummary(payload: string): Promise<SchemePayloadSummary> {
+  if (typeof payload !== 'string' || payload.length < 4) {
+    throw new Error('方案载荷格式无效');
+  }
+  if (payload.length > MAX_ENCODED_SCHEME_PAYLOAD_CHARS) {
+    throw new Error('方案载荷长度超出安全上限');
+  }
   const cached = summaryCache.get(payload);
   if (cached) {
     summaryCache.delete(payload);

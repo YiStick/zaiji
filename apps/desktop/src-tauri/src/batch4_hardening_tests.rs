@@ -19,7 +19,9 @@ use crate::{
         pending_restart::is_delta_already_applied_on_disk,
     },
     win_security::current_user_profile_prefix,
-    window_acl::check_main_window_label,
+    window_acl::{
+        check_main_or_fengmo_window_label, check_main_or_pet_window_label, check_main_window_label,
+    },
 };
 use std::{
     fs,
@@ -43,6 +45,14 @@ fn window_acl_memory_triple_batch_dacl_and_export_dir_guards_work() {
     assert!(check_main_window_label("main").is_ok());
     assert!(check_main_window_label("desktop-pet").is_err());
     assert!(check_main_window_label("pet-fengmo").is_err());
+    assert!(check_main_or_pet_window_label("main").is_ok());
+    assert!(check_main_or_pet_window_label("desktop-pet").is_ok());
+    assert!(check_main_or_pet_window_label("pet-fengmo").is_err());
+    assert!(check_main_or_pet_window_label("attacker").is_err());
+    assert!(check_main_or_fengmo_window_label("main").is_ok());
+    assert!(check_main_or_fengmo_window_label("pet-fengmo").is_ok());
+    assert!(check_main_or_fengmo_window_label("desktop-pet").is_err());
+    assert!(check_main_or_fengmo_window_label("").is_err());
 
     let expected = AccountProcess {
         window_id: "w1".into(),

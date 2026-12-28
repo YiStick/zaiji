@@ -1,10 +1,10 @@
 //! NeoX `.npk` / `.idx` 静态资源包只读索引解析与版本差集比对器。
 
 use std::collections::{BTreeMap, HashMap};
-use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
 use std::path::Path;
 
+use crate::npk_path_guard::open_verified_regular_package;
 use crate::sha256::sha256_hex;
 
 /// NXPK 标准四字节文件头魔数。
@@ -42,11 +42,9 @@ fn read_le<const N: usize>(buf: &[u8], pos: usize) -> Result<[u8; N], String> {
         .and_then(|b| b.try_into().ok())
         .ok_or_else(|| format!("索引越界：pos={pos}"))
 }
-
 fn read_u32_le(buf: &[u8], pos: usize) -> Result<u32, String> {
     read_le::<4>(buf, pos).map(u32::from_le_bytes)
 }
-
 fn read_u16_le(buf: &[u8], pos: usize) -> Result<u16, String> {
     read_le::<2>(buf, pos).map(u16::from_le_bytes)
 }
@@ -89,19 +87,20 @@ where
     let max_budget = total_len
         .saturating_mul(2)
         .min(MAX_TOTAL_HASH_HARD_CAP_BYTES);
-    let mut total_hashed = 0u64;
-    let mut range_cache: HashMap<(u32, u32), String> = HashMap::new();
+    let (mut total_hashed, mut range_cache) = (0u64, HashMap::<(u32, u32), String>::new());
     let mut index_by_key: HashMap<u32, usize> = HashMap::with_capacity(entry_count);
     let mut entries = Vec::with_capacity(entry_count);
-
     for i in 0..entry_count {
         let base = i * 28;
-        let key_hash = read_u32_le(table, base)?;
-        let offset = read_u32_le(table, base + 4)?;
-        let compressed_size = read_u32_le(table, base + 8)?;
-        let raw_size = read_u32_le(table, base + 12)?;
-        let expected_crc = read_u32_le(table, base + 16)?;
-        let compress_flag = read_u16_le(table, base + 24)?;
+        let (key_hash, offset) = (read_u32_le(table, base)?, read_u32_le(table, base + 4)?);
+        let (compressed_size, raw_size) = (
+            read_u32_le(table, base + 8)?,
+            read_u32_le(table, base + 12)?,
+        );
+        let (expected_crc, compress_flag) = (
+            read_u32_le(table, base + 16)?,
+            read_u16_le(table, base + 24)?,
+        );
         let size_u64 = u64::from(compressed_size);
         let in_bounds = compressed_size > 0
             && size_u64 <= MAX_ENTRY_HASH_BYTES
@@ -179,14 +178,13 @@ pub fn diff_index_entries(
     }
 }
 
-/// 以严格只读文件句柄按需 `Seek` 扫描本机静态包头部、索引表与条目指纹，防 OOM 与重叠偏移放大。
+/// 以严格只读文件句柄按需 `Seek` 扫描本机普通静态包（拦截符号链接、目录联接、ADS 与设备节点），防 OOM 与重叠偏移放大。
 pub fn scan_package_file_readonly(path: &Path) -> Result<Vec<NpkIndexEntry>, String> {
-    let err = |label: &'static str| move |e: std::io::Error| format!("{label}：{e}");
-    let mut file = File::open(path).map_err(err("只读打开静态包失败"))?;
-    let file_len = file.metadata().map_err(err("读取静态包元信息失败"))?.len();
+    let (mut file, file_len) = open_verified_regular_package(path)?;
     if file_len < 24 {
         return Err("文件长度不足 NXPK 最小头部 24 字节".to_string());
     }
+    let err = |label: &'static str| move |e: std::io::Error| format!("{label}：{e}");
     let mut header = [0u8; 24];
     file.read_exact(&mut header)
         .map_err(err("读取静态包头部失败"))?;

@@ -1,11 +1,40 @@
 /**
- * @file 将式神实例按类型汇总，选择一只真实实例作为列表展示代表。
+ * @file 将式神实例按类型汇总，选择一只真实实例作为列表展示代表，并为未收录新式神保留归一化原生稀有度。
  */
 import type {
   CharacterCatalogEntry,
   CharacterRecord,
   HeroSummary,
 } from '../../shared/types/character-types';
+
+/** 游戏内存原生整数稀有度编码映射（与官方面板采集器 `tools/hero-panels/generate.ts` 严格一致）。 */
+const NATIVE_RARITY_BY_CODE: Readonly<Record<number, string>> = {
+  1: 'N',
+  2: 'R',
+  3: 'SR',
+  4: 'SSR',
+  5: 'SP',
+  6: 'UR',
+};
+
+const KNOWN_RARITY_LABELS = new Set(['UR', 'SP', 'SSR', 'SR', 'R', 'N', '呱', '素材']);
+
+/** 将实例携带的原生整数或字符串稀有度归一化为标准品级文本；无法识别时返回 `null`。 */
+export function normalizeNativeHeroRarity(raw: unknown): string | null {
+  if (typeof raw === 'number' && Number.isInteger(raw)) {
+    return NATIVE_RARITY_BY_CODE[raw] ?? null;
+  }
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    const upper = trimmed.toUpperCase();
+    if (KNOWN_RARITY_LABELS.has(upper)) return upper;
+    if (KNOWN_RARITY_LABELS.has(trimmed)) return trimmed;
+    const asInt = Number(trimmed);
+    if (Number.isInteger(asInt)) return NATIVE_RARITY_BY_CODE[asInt] ?? null;
+  }
+  return null;
+}
 
 /**
  * 汇总同类型式神并选择代表实例。
@@ -17,46 +46,22 @@ export function summarizeHeroes(
   heroes: CharacterRecord[],
   catalog: Record<string, CharacterCatalogEntry>,
 ): HeroSummary[] {
-  /**
-   * groups：按类型编号归集当前持有的式神实例。
-   */
   const groups = new Map<string, CharacterRecord[]>();
-  /**
-   * hero 为单个实例，id 为对应类型编号。
-   */
   for (const hero of heroes) {
-    /** id 是实例对应的式神类型编号。 */
     const id = String(hero.heroId);
     if (!groups.has(id)) groups.set(id, []);
     groups.get(id)?.push(hero);
   }
-  /**
-   * skillScore：计算实例的技能等级之和；缺失技能记录时返回 -1。
-   * @param h 当前式神实例。
-   * @returns 技能等级之和；缺失技能记录时返回 -1。
-   */
   const skillScore = (h: CharacterRecord): number =>
     Array.isArray(h.skills)
       ? h.skills.reduce((sum, skill) => sum + (Number(skill.level) || 0), 0)
       : -1;
-  /**
-   * ids 为资料和实际持有类型的并集。
-   */
   const ids = new Set([...Object.keys(catalog), ...groups.keys()]);
-  /**
-   * rarityOrder 规定游戏稀有度分组顺序，未识别稀有度排在末尾。
-   */
   const rarityOrder = new Map(
     ['UR', 'SP', 'SSR', 'SR', 'R', 'N', '呱', '素材'].map((rarity, index) => [rarity, index]),
   );
-  /**
-   * id 是类型编号；同一种式神按技能、等级、星级选择代表。
-   */
   return [...ids]
     .map((id) => {
-      /**
-       * copies 是持有实例；representative 是用于展示的真实实例；info 是资料库记录。
-       */
       const copies = groups.get(id) || [];
       const representative = [...copies].sort(
         (a, b) =>
@@ -64,7 +69,6 @@ export function summarizeHeroes(
           (Number(b.level) || 0) - (Number(a.level) || 0) ||
           (Number(b.star) || 0) - (Number(a.star) || 0),
       )[0];
-      /** info 是当前类型的图鉴资料。 */
       const info = catalog[id];
       return {
         ...representative,
@@ -74,7 +78,7 @@ export function summarizeHeroes(
         avatar: info?.avatar ?? null,
         referenceSkills: info?.referenceSkills ?? [],
         collected: copies.length ? '已收集' : '未收集',
-        rarity: info?.rarity ?? null,
+        rarity: info?.rarity ?? normalizeNativeHeroRarity(representative?.rarity),
         releaseDate: info?.releaseDate ?? null,
         count: copies.length,
       };

@@ -31,13 +31,14 @@ export function AccountBindingSetup({
   const binding = useAccountBinding(root, highDpi, controller.refresh);
   const expected = roles.find((role) => `${role.server_id}:${role.short_id}` === selected) ?? null;
   const busy = disabled || controller.busy || binding.busy || !controller.loaded;
-  /** 只跟踪专用绑定窗口，不将普通多开进程当作绑定步骤。 */
+  /** 跟踪当前运行中的绑定窗口；已核实转正的窗口不再阻塞后续新账号扫码绑定。 */
   const active = controller.accounts.filter(
     (account) =>
       account.binding_window_id &&
       account.running &&
       account.window_id === account.binding_window_id,
   );
+  const inProgress = active.filter((account) => !account.binding_verified);
   const unfinished = controller.accounts.filter((account) => !account.role && !account.running);
   const options = [
     { value: '', label: '扫码绑定新账号' },
@@ -58,7 +59,7 @@ export function AccountBindingSetup({
       >
         <div className="multi-binding-source">
           <span>绑定来源</span>
-          {busy || active.length > 0 ? (
+          {busy || inProgress.length > 0 ? (
             <p>{expected?.name ?? '扫码绑定新账号'}</p>
           ) : (
             <ChoiceMenu
@@ -84,7 +85,7 @@ export function AccountBindingSetup({
           variant="primary"
           size="sm"
           type="submit"
-          disabled={busy || active.length > 0 || controller.accounts.length >= 50}
+          disabled={busy || inProgress.length > 0 || controller.accounts.length >= 50}
         >
           打开扫码绑定窗口
         </Button>
@@ -101,8 +102,8 @@ export function AccountBindingSetup({
           </strong>
           <p>
             {account.binding_verified
-              ? '账号已保存，正在自动关闭专用绑定游戏窗口…'
-              : '请在独立游戏窗口扫码并进入庭院。程序正在后台监听，成功后会自动保存、关闭窗口并弹出提示。'}
+              ? '账号已保存，当前游戏窗口已无损保留并可直接继续游玩。'
+              : '请在独立游戏窗口扫码并进入庭院。程序正在后台监听，成功后会自动保存并无损保留窗口继续运行。'}
           </p>
           {account.expected_role && !account.binding_verified && (
             <small>
@@ -124,7 +125,7 @@ export function AccountBindingSetup({
               <Button
                 variant="secondary"
                 size="sm"
-                disabled={busy || active.length > 0}
+                disabled={busy || inProgress.length > 0}
                 onClick={() => {
                   void binding.start(account.label, account.expected_role ?? null, account);
                 }}

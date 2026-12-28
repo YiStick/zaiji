@@ -39,6 +39,8 @@ export interface CommandSearchPanelProps {
   readonly items: readonly CommandSearchItem[];
   readonly onSelect: (item: CommandSearchItem) => void;
   readonly onRequestClose?: () => void;
+  /** 显式控制 Escape 栈绑定开关（模态退场动效期内传 false 立即让出栈顶）。 */
+  readonly escapeActive?: boolean;
   readonly placeholder?: string;
   readonly autoFocus?: boolean;
   readonly maxResults?: number;
@@ -49,6 +51,7 @@ export function CommandSearchPanel({
   items,
   onSelect,
   onRequestClose,
+  escapeActive,
   placeholder = "输入组件名、中文功能或路由路径检索…",
   autoFocus = false,
   maxResults = 36,
@@ -80,7 +83,7 @@ export function CommandSearchPanel({
     if (autoFocus) wrapRef.current?.querySelector("input")?.focus();
   }, [autoFocus]);
 
-  useOverlayEscapeLayer(hasCloseHandler, () => {
+  useOverlayEscapeLayer(escapeActive ?? hasCloseHandler, () => {
     if (queryRef.current) {
       setQuery("");
       setActiveIndex(0);

@@ -104,7 +104,7 @@ describe("@zaiji/game-assets FosterRecordList", () => {
     host.remove();
   });
 
-  it("诚实区分未读取、读取失败与空记录态", () => {
+  it("诚实区分未读取、未知、读取失败与空记录四态", () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const root = createRoot(host);
@@ -115,6 +115,26 @@ describe("@zaiji/game-assets FosterRecordList", () => {
       );
     });
     expect(host.textContent).toContain("尚未包含寄养记录");
+
+    act(() => {
+      root.render(
+        <FosterRecordList myRecords={[]} friendRecords={[]} state="unknown" />,
+      );
+    });
+    expect(host.textContent).toContain("无法确认寄养记录状态（未知）");
+    expect(host.textContent).not.toContain("尚未包含寄养记录");
+
+    act(() => {
+      root.render(
+        <FosterRecordList
+          myRecords={[]}
+          friendRecords={[]}
+          state="unknown"
+          message="存档字段版本未知"
+        />,
+      );
+    });
+    expect(host.textContent).toContain("存档字段版本未知");
 
     act(() => {
       root.render(

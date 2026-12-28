@@ -118,14 +118,17 @@ fn rejects_stale_or_invalid_identity_results() {
 #[test]
 fn shutdown_interrupts_watch_cancel_signal_immediately() {
     let state = crate::multi_binding_watch::BindingWatchState::default();
-    let sig = state.try_register("k1".into()).unwrap();
+    let (sig, rem_sig) = state.try_register("k1".into()).unwrap();
     assert!(state.try_register("k1".into()).is_none());
     let waiter = sig.clone();
+    let rem_waiter = rem_sig.clone();
     let began = std::time::Instant::now();
     let th = std::thread::spawn(move || waiter.wait_for(std::time::Duration::from_secs(60)));
+    let rem_th =
+        std::thread::spawn(move || rem_waiter.wait_for(std::time::Duration::from_secs(60)));
     std::thread::sleep(std::time::Duration::from_millis(20));
     state.shutdown();
-    assert!(th.join().unwrap());
+    assert!(th.join().unwrap() && rem_th.join().unwrap());
     assert!(began.elapsed() < std::time::Duration::from_secs(2));
 }
 

@@ -125,8 +125,9 @@ describe('式神技能锁动态联动与 3 层全量计算属性', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: '计入套装/首领对怪增伤' }));
     ctrl.sync();
     expect(ctrl.getSlot().soul.damageBonusMode).toBe('with-set-bonus');
-    commitNumberInput(screen.getByLabelText(/狂骨计算鬼火数/), 8);
-    expect(ctrl.getSlot().soul.kyokotsuOrbs).toBe(8);
+    expect((screen.getByLabelText(/狂骨计算鬼火数/) as HTMLInputElement).value).toBe('8');
+    commitNumberInput(screen.getByLabelText(/狂骨计算鬼火数/), 6);
+    expect(ctrl.getSlot().soul.kyokotsuOrbs).toBe(6);
 
     fireEvent.click(screen.getByRole('button', { name: '满暴' }));
     commitNumberInput(screen.getByLabelText('目标指标下限'), 24000);

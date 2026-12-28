@@ -1,4 +1,5 @@
 /** @file 实现御魂规则方案的双格式 JSON 导出与导入（兼容崽记 v2/v1 `zaiji-soul-rule-preset` 与平安志 `yys-rule-preset`）。 */
+import { normalizeSoulRuleGroup } from '../../../shared/preferences/soul-rule-group-normalizer';
 import { validateSingleSoulRulePreset } from '../../../shared/preferences/soul-rule-presets-schema';
 import { DEFAULT_UPGRADE_POLICY, isBuiltinPresetId } from './rule-preset-builtins';
 import { hydrateCompactPreset } from './rule-preset-compact';
@@ -71,6 +72,7 @@ export function parseImportedRulePreset(rawText: string): RulePresetImportPrevie
   const record = parsed as Record<string, unknown>;
   if (record.format === 'yys-rule-preset') {
     const { preset, warnings } = convertPingAnZhiPreset(record);
+    validateSingleSoulRulePreset(preset);
     return {
       sourceFormat: 'yys-rule-preset',
       preset,
@@ -113,7 +115,9 @@ export function parseImportedRulePreset(rawText: string): RulePresetImportPrevie
           updatedAt: now,
           upgradePolicy,
           extremeProtection,
-          groups: rawPreset.groups as SoulRulePreset['groups'],
+          groups: (rawPreset.groups as SoulRulePreset['groups']).map((group) =>
+            normalizeSoulRuleGroup(group),
+          ),
         }
       : hydrateCompactPreset({
           ...(rawPreset as unknown as CompactSoulRulePreset),
@@ -126,6 +130,7 @@ export function parseImportedRulePreset(rawText: string): RulePresetImportPrevie
           upgradePolicy,
           extremeProtection,
         });
+    validateSingleSoulRulePreset(preset);
     return {
       sourceFormat: 'zaiji-soul-rule-preset',
       preset,

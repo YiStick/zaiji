@@ -72,10 +72,8 @@ try {
         Write-Host ("[cargo-audit] ({0}/{1}) 正在审计 {2} ..." -f ($taskIdx + 1), $taskLocks.Count, $taskLock)
         if ($taskUseStaleOffline) {
             & $taskAuditCmd.Source audit --file $taskLock --no-fetch --stale --no-yanked
-        } elseif ($RequireOnline -and $taskIdx -eq 0) {
-            # CI 首份锁文件同步刷新 crates.io 索引以严查 yanked 撤回包，后续锁文件直接复用本地缓存避免重复拉取。
-            & $taskAuditCmd.Source audit --file $taskLock --deny yanked
         } else {
+            # 前置 update-db 已完成单次漏洞库同步；此处统一传 --no-fetch 避免重复 git fetch advisory-db，同时由 --deny yanked 在线核查撤回包。
             & $taskAuditCmd.Source audit --file $taskLock --no-fetch --deny yanked
         }
         if ($LASTEXITCODE -ne 0) {

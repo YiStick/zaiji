@@ -67,6 +67,19 @@ fn maximized_outer_rect_expands_right_gap_and_skips_aligned_windows() {
         maximized_outer_rect(&negative_clamped, negative_work).map(edges),
         Some([-2563, -1403, 3, 3])
     );
+
+    // 极端坐标（i32::MIN / i32::MAX）或倒置工作区不得发生 i32 减法溢出或 panic。
+    let extreme_bounds = sample_bounds(
+        rect(i32::MIN, i32::MIN, i32::MAX, i32::MAX),
+        rect(i32::MIN + 1, i32::MIN + 1, i32::MAX - 1, i32::MAX - 1),
+        rect(0, 0, 1280, 720),
+    );
+    assert_eq!(
+        maximized_outer_rect(&extreme_bounds, work).map(edges),
+        Some([-1, -1, 3841, 2089])
+    );
+    assert!(maximized_outer_rect(&clamped, rect(i32::MIN, 0, 100, 100)).is_none());
+    assert!(maximized_outer_rect(&clamped, rect(100, 0, 50, 100)).is_none());
 }
 
 /// 验证状态机隔离最小化瞬态、区分还原按钮与鼠标拖下撕裂还原，以及正常拖动更新快照。

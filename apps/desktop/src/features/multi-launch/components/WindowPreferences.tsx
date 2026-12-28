@@ -1,4 +1,5 @@
 /** @file 将前台音量、游戏窗口画面设置与游戏内默认设置集中在同一弹框。 */
+import { useState } from 'react';
 import { settingHelpCopy } from '../model/setting-help-copy';
 import { AudioSettings, useAudioSettings } from './AudioSettings';
 import { GameDefaultSettings } from './GameDefaultSettings';
@@ -33,13 +34,15 @@ export function WindowPreferences({
   onRatio,
   onHighDpi,
 }: WindowPreferencesProps) {
-  /** 音量控制器常驻父层，确保关闭设置弹框时仍持续与后端同步音量偏好。 */
-  const audio = useAudioSettings();
+  /** 音量配置常驻父层维持后端同步，但 3 秒设备诊断轮询仅在页面可见且弹框展开时激活。 */
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const audio = useAudioSettings(true, active && dialogOpen);
   return (
     <MultiSetupDialog
       title="声音与画面设置"
       summary="前台音量 · 画面比例 · 游戏默认"
       active={active}
+      onOpenChange={setDialogOpen}
     >
       <AudioSettings controller={audio} />
       <div className="multi-display-options">

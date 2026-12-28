@@ -1,11 +1,18 @@
 /** @file 虚拟定位页动态 LBS 活动高亮面板与时间倒排快捷地点条，复用工作台周三官网公告同步源。 */
-import { useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Button } from '@zaiji/ui';
 import { beijingDay } from '../../shared/time/beijing-date';
 import { canFetchOfficialNotices, officialNoticeStore } from '../workbench/official-notices';
-import { buildDynamicLbsItems, resolveLbsSpot, type DynamicLbsSpot } from './lbs-events';
+import {
+  buildDynamicLbsItems,
+  collectEndedLbsSpots,
+  resolveLbsSpot,
+  shortLbsMonthDay,
+  type DynamicLbsSpot,
+} from './lbs-events';
 import { LbsFeaturedCard } from './LbsFeaturedCard';
 import { locationPresets } from './location-presets';
+import { bumpLocationSelectionEpoch, getLocationSelectionEpoch } from './location-service';
 import './location-lbs.css';
 
 /** LbsEventsBar 的选点与回退搜索契约。 */
@@ -16,20 +23,7 @@ interface LbsEventsBarProps {
   readonly onFallbackQuery: (query: string, notice: string) => void;
 }
 
-/** 往期 LBS 活动的扁平快捷地点条目。 */
-interface EndedSpotEntry {
-  readonly key: string;
-  readonly spot: DynamicLbsSpot;
-  readonly dateLabel: string;
-  readonly eventTitle: string;
-}
-
-/** 将 YYYY-MM-DD 格式化为 MM/DD。@param day 北京日期串。@returns 月日短格式。 */
-function shortMonthDay(day: string): string {
-  return day.length >= 10 ? day.slice(5, 10).replace('-', '/') : day;
-}
-
-/** 生成顶部状态摘要文案。@param activeCount 进行中数。@param upcomingCount 即将开启数。@param checkedAt 上次同步时刻。@param phase 同步阶段。@returns 状态摘要。 */
+/** 生成顶部状态摘要文案。 */
 function buildStatusText(
   activeCount: number,
   upcomingCount: number,
@@ -38,22 +32,19 @@ function buildStatusText(
 ): string {
   if (phase === 'failed') return '官网公告同步失败，可稍后重试';
   if (activeCount > 0 || upcomingCount > 0) {
-    const parts: string[] = [];
-    if (activeCount > 0) parts.push(`${activeCount} 个进行中`);
-    if (upcomingCount > 0) parts.push(`${upcomingCount} 个即将开启`);
+    const parts = [
+      ...(activeCount > 0 ? [`${activeCount} 个进行中`] : []),
+      ...(upcomingCount > 0 ? [`${upcomingCount} 个即将开启`] : []),
+    ];
     return parts.join(' · ');
   }
-  const syncSuffix = checkedAt ? ` · 上次同步 ${shortMonthDay(beijingDay(checkedAt))}` : '';
+  const syncSuffix = checkedAt ? ` · 上次同步 ${shortLbsMonthDay(beijingDay(checkedAt))}` : '';
   return phase === 'waiting'
     ? `本周周三公告尚未发布${syncSuffix}`
     : `本周公告暂无新 LBS 活动${syncSuffix}`;
 }
 
-/**
- * 渲染虚拟定位页动态 LBS 活动高亮卡片与时间倒排地点条；挂载时不主动拉网，由用户按需触发同步。
- * @param props 选点定位与解析失败回退搜索回调。
- * @returns 动态 LBS 与常用位置面板。
- */
+/** 渲染动态 LBS 活动高亮卡片与时间倒排地点条；带单调请求序号与卸载守卫防慢解析竞态覆盖。 */
 export function LbsEventsBar({ onSelectPlace, onFallbackQuery }: LbsEventsBarProps) {
   const noticeState = useSyncExternalStore(
     officialNoticeStore.subscribe,
@@ -61,7 +52,16 @@ export function LbsEventsBar({ onSelectPlace, onFallbackQuery }: LbsEventsBarPro
     officialNoticeStore.getSnapshot,
   );
   const [resolvingKey, setResolvingKey] = useState<string | null>(null);
+  const mountedRef = useRef(true);
+  const resolvingRef = useRef(false);
+  const pickSeqRef = useRef(0);
   const today = beijingDay(Date.now());
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const items = useMemo(
     () => buildDynamicLbsItems(noticeState.notices, today),
@@ -71,25 +71,7 @@ export function LbsEventsBar({ onSelectPlace, onFallbackQuery }: LbsEventsBarPro
     () => items.filter((item) => item.status === 'active' || item.status === 'upcoming'),
     [items],
   );
-  const endedSpots = useMemo<readonly EndedSpotEntry[]>(() => {
-    const seen = new Set<string>();
-    const out: EndedSpotEntry[] = [];
-    for (const item of items) {
-      if (item.status !== 'ended') continue;
-      for (const spot of item.spots) {
-        if (seen.has(spot.name)) continue;
-        seen.add(spot.name);
-        out.push({
-          key: `${item.id}:${spot.name}`,
-          spot,
-          dateLabel: shortMonthDay(item.start),
-          eventTitle: item.title,
-        });
-      }
-    }
-    return out;
-  }, [items]);
-
+  const endedSpots = useMemo(() => collectEndedLbsSpots(items), [items]);
   const activeCount = highlighted.filter((item) => item.status === 'active').length;
   const checking = noticeState.phase === 'checking';
   const canRefresh = canFetchOfficialNotices() || import.meta.env.MODE === 'test';
@@ -100,31 +82,55 @@ export function LbsEventsBar({ onSelectPlace, onFallbackQuery }: LbsEventsBarPro
     noticeState.phase,
   );
 
+  /** 直接选中内置精确坐标地点，并递增序号与共享选点世代号作废任何在途慢地理编码。 */
+  const commitImmediatePlace = (name: string, lat: number, lng: number): void => {
+    ++pickSeqRef.current;
+    bumpLocationSelectionEpoch();
+    resolvingRef.current = false;
+    setResolvingKey(null);
+    onSelectPlace(name, lat, lng);
+  };
+
   /** 处理任意 LBS 地点点击：命中内置坐标秒定位，否则自动地理编码并在失败时回填搜索框。 */
   async function handlePickSpot(spot: DynamicLbsSpot, spotKey: string): Promise<void> {
-    if (spot.coords) {
-      onSelectPlace(spot.name, spot.coords.lat, spot.coords.lng);
-      return;
-    }
-    if (resolvingKey !== null) return;
+    if (spot.coords) return commitImmediatePlace(spot.name, spot.coords.lat, spot.coords.lng);
+    if (resolvingRef.current) return;
+    const seq = ++pickSeqRef.current;
+    const epoch = bumpLocationSelectionEpoch();
+    resolvingRef.current = true;
     setResolvingKey(spotKey);
     try {
       const resolved = await resolveLbsSpot(spot.name);
-      if (resolved) {
-        onSelectPlace(resolved.name || spot.name, resolved.lat, resolved.lng);
-      } else {
+      if (
+        !mountedRef.current ||
+        seq !== pickSeqRef.current ||
+        getLocationSelectionEpoch() !== epoch
+      ) {
+        return;
+      }
+      if (resolved) onSelectPlace(resolved.name || spot.name, resolved.lat, resolved.lng);
+      else {
         onFallbackQuery(
           spot.name,
           `未自动解析到「${spot.name}」的坐标，已填入搜索框，可微调关键词或粘贴“纬度, 经度”。`,
         );
       }
     } catch {
-      onFallbackQuery(
-        spot.name,
-        `解析「${spot.name}」坐标失败，已填入搜索框，请稍后重试或手动搜索。`,
-      );
+      if (
+        mountedRef.current &&
+        seq === pickSeqRef.current &&
+        getLocationSelectionEpoch() === epoch
+      ) {
+        onFallbackQuery(
+          spot.name,
+          `解析「${spot.name}」坐标失败，已填入搜索框，请稍后重试或手动搜索。`,
+        );
+      }
     } finally {
-      setResolvingKey(null);
+      if (seq === pickSeqRef.current) {
+        resolvingRef.current = false;
+        if (mountedRef.current) setResolvingKey(null);
+      }
     }
   }
 
@@ -150,7 +156,6 @@ export function LbsEventsBar({ onSelectPlace, onFallbackQuery }: LbsEventsBarPro
           {checking ? '同步中…' : '同步周三公告'}
         </Button>
       </div>
-
       {highlighted.length > 0 && (
         <div className="location-lbs-featured" aria-label="当期 LBS 活动">
           {highlighted.map((item) => (
@@ -163,31 +168,27 @@ export function LbsEventsBar({ onSelectPlace, onFallbackQuery }: LbsEventsBarPro
           ))}
         </div>
       )}
-
       <div className="location-presets" aria-label="常用位置">
-        {endedSpots.map((entry) => {
-          const busy = resolvingKey === entry.key;
-          return (
-            <Button
-              key={entry.key}
-              size="auto"
-              variant="secondary"
-              className="location-preset-ended"
-              title={`${entry.eventTitle}（往期 ${entry.dateLabel}）`}
-              disabled={resolvingKey !== null}
-              onClick={() => void handlePickSpot(entry.spot, entry.key)}
-            >
-              <span>{busy ? '定位中…' : entry.spot.name}</span>
-              <small className="location-preset-tag">往期 {entry.dateLabel}</small>
-            </Button>
-          );
-        })}
+        {endedSpots.map((entry) => (
+          <Button
+            key={entry.key}
+            size="auto"
+            variant="secondary"
+            className="location-preset-ended"
+            title={`${entry.eventTitle}（往期 ${entry.dateLabel}）`}
+            disabled={resolvingKey !== null && entry.spot.coords === null}
+            onClick={() => void handlePickSpot(entry.spot, entry.key)}
+          >
+            <span>{resolvingKey === entry.key ? '定位中…' : entry.spot.name}</span>
+            <small className="location-preset-tag">往期 {entry.dateLabel}</small>
+          </Button>
+        ))}
         {locationPresets.map((item) => (
           <Button
             key={item.name}
             size="xs"
             variant="secondary"
-            onClick={() => onSelectPlace(item.name, item.lat, item.lng)}
+            onClick={() => commitImmediatePlace(item.name, item.lat, item.lng)}
           >
             {item.name}
           </Button>

@@ -10,6 +10,7 @@ import {
   computeChoiceMenuCoords,
   type ChoiceOption,
 } from "./choice-menu-helpers.ts";
+import { useOverlayEscapeLayer } from "../common/overlay-stack.ts";
 
 /** useChoiceMenuState 输入契约。 */
 export interface UseChoiceMenuStateInput<T extends string> {
@@ -61,6 +62,11 @@ export function useChoiceMenuState<T extends string>({
     if (isDisabled) setOpen(false);
   }, [isDisabled]);
 
+  useOverlayEscapeLayer(open, () => {
+    setOpen(false);
+    (searchable ? searchInputRef?.current : triggerRef.current)?.focus();
+  });
+
   useEffect(() => {
     if (!open) {
       onResetSearch?.();
@@ -88,23 +94,13 @@ export function useChoiceMenuState<T extends string>({
       }
       syncPosition();
     };
-    const handleEsc = (event: globalThis.KeyboardEvent): void => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
-      setOpen(false);
-      (searchable ? searchInputRef?.current : triggerRef.current)?.focus();
-    };
     document.addEventListener("mousedown", handleOutside);
     window.addEventListener("resize", syncPosition);
     window.addEventListener("scroll", handleScroll, true);
-    window.addEventListener("keydown", handleEsc, true);
     return () => {
       document.removeEventListener("mousedown", handleOutside);
       window.removeEventListener("resize", syncPosition);
       window.removeEventListener("scroll", handleScroll, true);
-      window.removeEventListener("keydown", handleEsc, true);
     };
   }, [
     open,
@@ -112,7 +108,6 @@ export function useChoiceMenuState<T extends string>({
     syncPosition,
     wrapRef,
     menuRef,
-    triggerRef,
     searchInputRef,
     onResetSearch,
   ]);
@@ -123,7 +118,7 @@ export function useChoiceMenuState<T extends string>({
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
-    if (isDisabled) return;
+    if (isDisabled || event.target === searchInputRef?.current) return;
     if (
       !open &&
       (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ")
@@ -133,11 +128,7 @@ export function useChoiceMenuState<T extends string>({
       return;
     }
     if (!open) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      event.stopPropagation();
-      setOpen(false);
-    } else if (event.key === "Tab") {
+    if (event.key === "Tab") {
       setOpen(false);
     } else if (event.key === "ArrowDown") {
       event.preventDefault();
@@ -158,10 +149,11 @@ export function useChoiceMenuState<T extends string>({
     }
   };
 
-  /** 顶框搜索输入独立接管上下箭头、回车、IME 组合态与关闭，并阻止向容器冒泡避免重复触发。 */
+  /** 顶框搜索输入独立接管上下箭头、回车与 IME 组合态；Escape 交由全局 LIFO 浮层栈统一仲裁防击穿。 */
   const handleSearchKeyDown = (
     event: KeyboardEvent<HTMLInputElement>,
   ): void => {
+    if (event.key === "Escape") return;
     event.stopPropagation();
     if (event.nativeEvent.isComposing) return;
     if (!open) {
@@ -181,8 +173,7 @@ export function useChoiceMenuState<T extends string>({
       event.preventDefault();
       const target = options[activeIndex];
       if (target) onToggleOption(target);
-    } else if (event.key === "Tab" || event.key === "Escape") {
-      if (event.key === "Escape") event.preventDefault();
+    } else if (event.key === "Tab") {
       setOpen(false);
     }
   };

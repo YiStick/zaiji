@@ -30,7 +30,7 @@ import './styles/multi-launch-20.css';
 interface MultiLaunchPageProps {
   /** 已读取的角色候选，只用于预填与核对，不作为登录凭据。 */
   readonly knownRoles?: RoleIdentity[];
-  /** 常驻页面可见时允许打开设置弹框。 */
+  /** 常驻页面可见时启用后台轮询并允许打开设置弹框。 */
   readonly active?: boolean;
   /** 应用层共享的档案控制器；独立页面使用自身控制器。 */
   readonly controller?: ReturnType<typeof useMultiAccounts>;
@@ -46,7 +46,7 @@ export function MultiLaunchPage({
   const layout = useWindowLayout();
   const localAccounts = useMultiAccounts(!controller);
   const accounts = controller ?? localAccounts;
-  const launch = useMultiLaunchLayout(layout, accounts.accounts);
+  const launch = useMultiLaunchLayout(layout, accounts.accounts, active);
   const { saved, states, busy, progress } = launch;
   const displayProfiles = saved.profiles.map((profile, index) => ({
     ...profile,
@@ -54,7 +54,7 @@ export function MultiLaunchPage({
   }));
   const running = Object.values(states).some((state) => state.running);
   const runningWindows = displayProfiles.filter((profile) => states[profile.id]?.running);
-  const geometryState = useWindowGeometries(runningWindows, layout.geometryRevision);
+  const geometryState = useWindowGeometries(runningWindows, layout.geometryRevision, active);
   const runningIds = runningWindows.filter((p) => p.selected).map((p) => p.id);
   const runningIdSet = useMemo(() => new Set(runningWindows.map((p) => p.id)), [runningWindows]);
   const { autofitSizes, handleProfileUpdate, handleCanvasResize, handleSyncAutofitSizes } =
@@ -71,9 +71,7 @@ export function MultiLaunchPage({
   ).length;
   const { fixedRatio, setFixedRatio } = useFixedRatio();
   const [focusedWindowId, setFocusedWindowId] = useState<string | null>(null);
-  const activeFocusedWindowId = saved.profiles.some(
-    (profile) => profile.id === focusedWindowId && profile.selected,
-  )
+  const activeFocusedWindowId = saved.profiles.some((p) => p.id === focusedWindowId && p.selected)
     ? focusedWindowId
     : null;
   const [removing, setRemoving] = useState<string | null>(null);
@@ -113,13 +111,7 @@ export function MultiLaunchPage({
       {progress && (
         <LaunchProgress
           value={progress}
-          onCancel={
-            busy === 'batch'
-              ? () => {
-                  launch.cancelBatch.current = true;
-                }
-              : undefined
-          }
+          onCancel={busy === 'batch' ? () => void (launch.cancelBatch.current = true) : undefined}
         />
       )}
       <OperationNotice items={noticeItems} onDismiss={launch.dismissMessage} />
@@ -132,7 +124,7 @@ export function MultiLaunchPage({
           toolbar={
             <MultiLaunchToolbar
               total={saved.profiles.length}
-              selected={saved.profiles.filter((profile) => profile.selected).length}
+              selected={saved.profiles.filter((p) => p.selected).length}
               running={runningWindows.length}
               runningSelected={runningIds.length}
               startable={startable}

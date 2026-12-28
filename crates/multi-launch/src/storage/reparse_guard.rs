@@ -15,6 +15,14 @@ use windows_sys::Win32::{
     Storage::FileSystem::{FindClose, FindFirstFileW, WIN32_FIND_DATAW},
 };
 
+#[path = "reparse_volume.rs"]
+mod volume;
+pub(crate) use volume::{
+    ensure_plain_marker_file, has_plain_file, is_plain_or_volume_mount_dir, is_volume_mount_point,
+};
+#[cfg(test)]
+pub(crate) use volume::{is_volume_mount_substitute_name, read_mount_point_substitute_name};
+
 /// Windows 重解析点文件属性位（`FILE_ATTRIBUTE_REPARSE_POINT`）。
 pub(crate) const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
 /// 受控业务根目录边界名：此边界及以上允许系统级用户目录分区挂载点，边界自身及内部严禁任何联接。
@@ -49,23 +57,14 @@ impl PlainDirError {
 }
 
 /// 在宽字符层零损剥离路径末尾斜杠与反斜杠（盘符根如 `C:\` 保留根斜杠），返回规范路径与 UTF-16 单元数。
+#[rustfmt::skip]
 pub(crate) fn strip_trailing_separators_wide(path: &Path) -> (PathBuf, usize) {
     let mut wide: Vec<u16> = path.as_os_str().encode_wide().collect();
     let min_len = match wide.as_slice() {
-        [_, colon, sep, ..]
-            if *colon == u16::from(b':')
-                && (*sep == u16::from(b'\\') || *sep == u16::from(b'/')) =>
-        {
-            3
-        }
+        [_, colon, sep, ..] if *colon == u16::from(b':') && (*sep == u16::from(b'\\') || *sep == u16::from(b'/')) => 3,
         _ => 0,
     };
-    while wide.len() > min_len
-        && matches!(
-            wide.last().copied(),
-            Some(c) if c == u16::from(b'\\') || c == u16::from(b'/')
-        )
-    {
+    while wide.len() > min_len && matches!(wide.last().copied(), Some(c) if c == u16::from(b'\\') || c == u16::from(b'/')) {
         wide.pop();
     }
     let len = wide.len();
@@ -108,14 +107,12 @@ pub(crate) fn is_forbidden_reparse(path: &Path, meta: &fs::Metadata) -> bool {
 }
 
 /// 推导路径的默认系统祖先挂载信任锚点（首个受控业务根的父目录，或系统临时根目录）。
-fn default_trust_anchor(target: &Path) -> Option<PathBuf> {
+#[rustfmt::skip]
+pub(crate) fn default_trust_anchor(target: &Path) -> Option<PathBuf> {
     let mut cur = PathBuf::new();
     for comp in target.components() {
         if let Component::Normal(seg) = comp
-            && let Some(text) = seg.to_str()
-            && MANAGED_ROOT_NAMES
-                .iter()
-                .any(|name| text.eq_ignore_ascii_case(name))
+            && seg.to_str().is_some_and(|t| MANAGED_ROOT_NAMES.iter().any(|n| t.eq_ignore_ascii_case(n)))
         {
             return (!cur.as_os_str().is_empty()).then_some(cur);
         }
@@ -125,44 +122,45 @@ fn default_trust_anchor(target: &Path) -> Option<PathBuf> {
     target.starts_with(&temp).then_some(temp)
 }
 
-/// 在可选系统信任锚点之下逐级校验并创建纯实体目录（锚点自身及上方允许系统分区挂载，锚点下方严禁任何联接）。
-pub(crate) fn ensure_plain_dir_under(
-    target: &Path,
-    trusted_anchor: Option<&Path>,
+/// 判断路径是否位于任一受控业务根目录边界（`MANAGED_ROOT_NAMES`）内。
+#[rustfmt::skip]
+fn has_managed_root_component(target: &Path) -> bool {
+    target.components().any(|c| {
+        matches!(c, Component::Normal(s) if s.to_str().is_some_and(|t| MANAGED_ROOT_NAMES.iter().any(|n| t.eq_ignore_ascii_case(n))))
+    })
+}
+
+/// 在可选系统信任锚点之下逐级校验并创建纯实体目录（`allow_volume_mount` 为真时允许系统卷挂载点但仍阻断目录联接）。
+#[rustfmt::skip]
+fn ensure_plain_dir_under_ext(
+    target: &Path, trusted_anchor: Option<&Path>, allow_volume_mount: bool,
 ) -> Result<(), PlainDirError> {
+    let is_allowed_dir = |path: &Path, meta: &fs::Metadata| {
+        (meta.is_dir() && !is_forbidden_reparse(path, meta))
+            || (allow_volume_mount && is_volume_mount_point(path, meta))
+    };
     let mut cur = PathBuf::new();
     for comp in target.components() {
         match comp {
             Component::Prefix(p) => cur.push(p.as_os_str()),
             Component::RootDir => cur.push(comp.as_os_str()),
             Component::CurDir => {}
-            Component::ParentDir => {
-                return Err(PlainDirError::InvalidPath("包含非法父级跳转（..）"));
-            }
+            Component::ParentDir => return Err(PlainDirError::InvalidPath("包含非法父级跳转（..）")),
             Component::Normal(seg) => {
                 cur.push(seg);
-                let above_or_at_anchor =
-                    trusted_anchor.is_some_and(|anchor| anchor.starts_with(&cur));
+                let above_or_at_anchor = trusted_anchor.is_some_and(|a| a.starts_with(&cur));
                 match fs::symlink_metadata(&cur) {
-                    Ok(meta) if above_or_at_anchor && cur.is_dir() => {
-                        let _ = meta;
-                    }
-                    Ok(meta) => {
-                        if !meta.is_dir() || is_forbidden_reparse(&cur, &meta) {
-                            return Err(PlainDirError::ForbiddenReparse);
-                        }
-                    }
+                    Ok(_) if above_or_at_anchor && cur.is_dir() => {}
+                    Ok(meta) if is_allowed_dir(&cur, &meta) => {}
+                    Ok(_) => return Err(PlainDirError::ForbiddenReparse),
                     Err(err) if err.kind() == ErrorKind::NotFound => {
                         match fs::create_dir(&cur) {
                             Ok(()) => {}
                             Err(e) if e.kind() == ErrorKind::AlreadyExists => {}
                             Err(e) => return Err(PlainDirError::Io(cur, e)),
                         }
-                        let meta = fs::symlink_metadata(&cur)
-                            .map_err(|e| PlainDirError::Io(cur.clone(), e))?;
-                        if !meta.is_dir()
-                            || (!above_or_at_anchor && is_forbidden_reparse(&cur, &meta))
-                        {
+                        let meta = fs::symlink_metadata(&cur).map_err(|e| PlainDirError::Io(cur.clone(), e))?;
+                        if !(above_or_at_anchor && cur.is_dir()) && !is_allowed_dir(&cur, &meta) {
                             return Err(PlainDirError::ForbiddenReparse);
                         }
                     }
@@ -171,18 +169,22 @@ pub(crate) fn ensure_plain_dir_under(
             }
         }
     }
-    let meta =
-        fs::symlink_metadata(target).map_err(|e| PlainDirError::Io(target.to_path_buf(), e))?;
-    if !meta.is_dir() || is_forbidden_reparse(target, &meta) {
-        return Err(PlainDirError::ForbiddenReparse);
-    }
+    let meta = fs::symlink_metadata(target).map_err(|e| PlainDirError::Io(target.to_path_buf(), e))?;
+    if !is_allowed_dir(target, &meta) { return Err(PlainDirError::ForbiddenReparse); }
     Ok(())
+}
+
+/// 在可选系统信任锚点之下逐级校验并创建纯实体目录（锚点自身及上方允许系统分区挂载，锚点下方严禁任何联接）。
+pub(crate) fn ensure_plain_dir_under(
+    target: &Path,
+    anchor: Option<&Path>,
+) -> Result<(), PlainDirError> {
+    ensure_plain_dir_under_ext(target, anchor, false)
 }
 
 /// 按默认受控锚点校验并创建纯实体目录，保留详细错误分类供调用方生成准确业务提示。
 pub(crate) fn ensure_plain_dir_all_detailed(target: &Path) -> Result<(), PlainDirError> {
-    let anchor = default_trust_anchor(target);
-    ensure_plain_dir_under(target, anchor.as_deref())
+    ensure_plain_dir_under(target, default_trust_anchor(target).as_deref())
 }
 
 /// 逐级校验并创建纯实体目录（兼容 OneDrive 云同步与系统级用户分区挂载，阻断受控树内一切联接）。
@@ -191,14 +193,14 @@ pub(crate) fn ensure_plain_dir_all(target: &Path) -> Result<(), String> {
     ensure_plain_dir_all_detailed(target).map_err(|err| err.format_labeled("目标目录"))
 }
 
-/// 从已存在的基目录开始逐段校验并创建子目录链（`base` 自身及每段子目录均禁止任何联接/符号链接）。
+/// 从基目录开始逐段校验并创建子目录链（非受控根如游戏安装目录允许为系统卷挂载点，但阻断目录联接；各子目录段严禁任何重解析点）。
 pub(crate) fn ensure_plain_subdir_chain(base: &Path, segments: &[&str]) -> Result<PathBuf, String> {
     let anchor = default_trust_anchor(base);
-    let effective_anchor = anchor
+    let eff_anchor = anchor
         .as_deref()
         .filter(|anc| *anc != base)
         .or_else(|| base.parent());
-    ensure_plain_dir_under(base, effective_anchor)
+    ensure_plain_dir_under_ext(base, eff_anchor, !has_managed_root_component(base))
         .map_err(|err| err.format_labeled("实例基目录"))?;
     let mut cur = base.to_path_buf();
     for &seg in segments {
@@ -208,7 +210,8 @@ pub(crate) fn ensure_plain_subdir_chain(base: &Path, segments: &[&str]) -> Resul
             _ => return Err(format!("子目录段非法：{seg}")),
         }
         cur.push(seg);
-        ensure_plain_dir_under(&cur, Some(base)).map_err(|err| err.format_labeled("实例子目录"))?;
+        ensure_plain_dir_under_ext(&cur, Some(base), false)
+            .map_err(|err| err.format_labeled("实例子目录"))?;
     }
     Ok(cur)
 }

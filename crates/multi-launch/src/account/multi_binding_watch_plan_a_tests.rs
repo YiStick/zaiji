@@ -14,7 +14,7 @@ use std::{
     fs,
     os::windows::process::CommandExt,
     path::{Path, PathBuf},
-    process::{Command, Stdio},
+    process::{Child, Command, Stdio},
     sync::{
         Arc,
         atomic::{AtomicBool, Ordering},
@@ -22,10 +22,17 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
+struct KillChildGuard(Child);
+impl Drop for KillChildGuard {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
 struct StubReaderLocator {
     paths: BindingReaderPaths,
 }
-
 impl BindingReaderLocator for StubReaderLocator {
     fn resolve(&self) -> Result<BindingReaderPaths, String> {
         Ok(self.paths.clone())
@@ -52,14 +59,16 @@ fn verified_binding_keeps_game_process_running_and_uses_single_lock_file() {
     let fake_game_exe = root.join("onmyoji_future.exe");
     let ping = Path::new(&std::env::var_os("SystemRoot").unwrap()).join("System32/ping.exe");
     fs::copy(ping, &fake_game_exe).unwrap();
-    let mut game_child = Command::new(&fake_game_exe)
-        .args(["-t", "127.0.0.1"])
-        .creation_flags(0x0800_0000)
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn()
-        .unwrap();
-    let game_pid = game_child.id();
+    let mut game_guard = KillChildGuard(
+        Command::new(&fake_game_exe)
+            .args(["-t", "127.0.0.1"])
+            .creation_flags(0x0800_0000)
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .unwrap(),
+    );
+    let game_pid = game_guard.0.id();
 
     // 编写无 BOM UTF-8 假 launcher.cmd：使用 .NET WriteAllText 输出零 BOM 角色 JSON 结果。
     let launcher_cmd = reader_dir.join("fake-launcher.cmd");
@@ -89,46 +98,34 @@ fn verified_binding_keeps_game_process_running_and_uses_single_lock_file() {
         .unwrap()
         .unwrap();
     let paths = StoragePaths::new(app_data.clone(), None, app_data.join("audio"));
+    #[rustfmt::skip]
+    let r_paths = BindingReaderPaths { root: reader_dir.clone(), launcher: launcher_cmd, identity_agent: agent_stub };
     let services = MultiServices::new(
         paths,
         Arc::new(NoopEventSink),
-        Arc::new(StubReaderLocator {
-            paths: BindingReaderPaths {
-                root: reader_dir.clone(),
-                launcher: launcher_cmd,
-                identity_agent: agent_stub,
-            },
-        }),
+        Arc::new(StubReaderLocator { paths: r_paths }),
     );
     let acct_root = store::root(&services.paths);
-    store::save(
-        &acct_root,
-        &AccountFile {
-            version: 1,
-            accounts: vec![AccountRecord {
-                id: acct_id.into(),
-                label: "我的斗技号".into(),
-                role: None,
-                active: Some(target.clone()),
-                expected_role: None,
-                binding_window_id: Some(win_id.into()),
-                binding_verified: false,
-                auto_label: false,
-                binding_logged_in: false,
-                binding_closed: false,
-                binding_reminded: false,
-                binding_error: None,
-            }],
-        },
-    )
-    .unwrap();
+    #[rustfmt::skip]
+    let init_rec = AccountRecord {
+        id: acct_id.into(), label: "我的斗技号".into(), role: None, active: Some(target.clone()),
+        expected_role: None, binding_window_id: Some(win_id.into()), binding_verified: false,
+        auto_label: false, binding_logged_in: false, binding_closed: false,
+        binding_reminded: false, binding_error: None,
+    };
+    let doc = AccountFile {
+        version: 1,
+        accounts: vec![init_rec],
+    };
+    store::save(&acct_root, &doc).unwrap();
 
     start(services.clone(), acct_id.into(), win_id.into());
     let deadline = Instant::now() + Duration::from_secs(15);
     loop {
         let loaded = store::load(&acct_root).unwrap();
         let rec = &loaded.accounts[0];
-        if rec.binding_verified && rec.binding_closed {
+        if rec.binding_verified && !services.binding_watch.is_watching(acct_id, win_id) {
+            assert!(!rec.binding_closed);
             assert_eq!(rec.label, "我的斗技号");
             assert_eq!(rec.role.as_ref().unwrap().short_id, 8888);
             assert!(rec.active.is_some());
@@ -139,7 +136,7 @@ fn verified_binding_keeps_game_process_running_and_uses_single_lock_file() {
     }
 
     // 核心断言（M-19 方案 A）：游戏进程绝未被 TerminateProcess 强杀，依然健康运行！
-    assert!(game_child.try_wait().unwrap().is_none());
+    assert!(game_guard.0.try_wait().unwrap().is_none());
     assert!(multi_account_process::is_running(&target).unwrap());
     // 核心断言（L-04）：仅使用固定单槽锁文件，未生成按 PID 泄漏的锁文件。
     assert!(reader_dir.join("identity-reader.lock").is_file());
@@ -147,8 +144,7 @@ fn verified_binding_keeps_game_process_running_and_uses_single_lock_file() {
     assert!(!legacy_lock.exists());
 
     services.binding_watch.shutdown();
-    let _ = game_child.kill();
-    let _ = game_child.wait();
+    drop(game_guard);
     let _ = safe_remove_tree(&root, &std::env::temp_dir());
 }
 
@@ -166,7 +162,12 @@ fn shutdown_joins_unfinished_threads_and_cancels_inflight_reader_child() {
     .unwrap();
 
     let state = Arc::new(BindingWatchState::default());
-    let sig = state.try_register("acct:win".into()).unwrap();
+    let (sig, rem_sig) = state.try_register("acct:win".into()).unwrap();
+    // 故意先推入 60s 提醒线程句柄，验证 shutdown() 同步唤醒 reminder_cancel 而非死等 60s。
+    let rem_handle = std::thread::spawn(move || {
+        assert!(rem_sig.wait_for(Duration::from_secs(60)));
+    });
+    state.push_handle(rem_handle);
     let finished_after_work = Arc::new(AtomicBool::new(false));
     let flag_clone = Arc::clone(&finished_after_work);
     let locator = StubReaderLocator {

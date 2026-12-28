@@ -38,13 +38,14 @@ export function parseAnimationsTsv(
     const type = cols[idxType]?.trim();
     if (!name || type === 'cached-static-pose') continue;
     const frames = Number(cols[idxFrames] ?? 0);
+    if (!Number.isFinite(frames) || frames <= 2) continue;
     const fps = Number(cols[idxFps] ?? 30);
     const duration = Number(cols[idxSeconds] ?? 0);
     if (!Number.isFinite(duration) || duration <= 0) continue;
     clips.push({
       name,
-      frames: Number.isFinite(frames) ? frames : 0,
-      fps: Number.isFinite(fps) ? fps : 30,
+      frames,
+      fps: Number.isFinite(fps) && fps > 0 ? fps : 30,
       duration,
     });
   }

@@ -41,9 +41,7 @@ export function BindingFeedback({ accounts, ready = true }: BindingFeedbackProps
     if (!ready || restoredCompleted !== null) return;
     setRestoredCompleted(
       accounts.flatMap((account) =>
-        account.binding_verified && account.binding_closed && account.binding_window_id
-          ? [account.binding_window_id]
-          : [],
+        account.binding_verified && account.binding_window_id ? [account.binding_window_id] : [],
       ),
     );
   }, [accounts, ready, restoredCompleted]);
@@ -52,7 +50,6 @@ export function BindingFeedback({ accounts, ready = true }: BindingFeedbackProps
       restoredCompleted !== null &&
       account.binding_window_id &&
       account.binding_verified &&
-      account.binding_closed &&
       !restoredCompleted.includes(account.binding_window_id) &&
       !seen.includes(`success:${account.binding_window_id}`),
   );

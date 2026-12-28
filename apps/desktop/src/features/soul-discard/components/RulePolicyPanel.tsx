@@ -25,6 +25,29 @@ function resolveLegPreset(allow2: LegRetentionMode, allow3: LegRetentionMode): L
   return 'relaxed-3';
 }
 
+/**
+ * 双向钳制强化保留线与优秀线，确保 `0 <= minKeepUpgrades <= excellentUpgrades <= 5` 且 `excellentUpgrades >= 1`。
+ * @param current 当前升级策略。
+ * @param patch 局部参数更新。
+ * @returns 满足 Schema 不变量的升级策略。
+ */
+export function clampUpgradePolicyPatch(
+  current: SoulUpgradePolicy,
+  patch: Partial<SoulUpgradePolicy>,
+): SoulUpgradePolicy {
+  const merged: SoulUpgradePolicy = { ...current, ...patch };
+  let minKeep = Math.max(0, Math.min(5, Math.round(merged.minKeepUpgrades)));
+  let excellent = Math.max(1, Math.min(5, Math.round(merged.excellentUpgrades)));
+  if (patch.minKeepUpgrades !== undefined && patch.excellentUpgrades === undefined) {
+    excellent = Math.max(Math.max(1, minKeep), excellent);
+  } else if (patch.excellentUpgrades !== undefined && patch.minKeepUpgrades === undefined) {
+    minKeep = Math.min(minKeep, excellent);
+  } else {
+    excellent = Math.max(Math.max(1, minKeep), excellent);
+  }
+  return { ...merged, minKeepUpgrades: minKeep, excellentUpgrades: excellent };
+}
+
 /** RulePolicyPanel 的输入与更新契约。 */
 interface RulePolicyPanelProps {
   readonly draft: SoulRulePreset;
@@ -41,9 +64,9 @@ export function RulePolicyPanel({ draft, disabled, onChange }: RulePolicyPanelPr
   const { upgradePolicy, extremeProtection } = draft;
   const legPreset = resolveLegPreset(upgradePolicy.allow2Legs, upgradePolicy.allow3Legs);
 
-  /** 更新强化与冗余策略字段。@param patch 局部字段更新。@returns 无返回值。 */
+  /** 更新强化与冗余策略字段（自动双向钳制强弃线与优秀线）。@param patch 局部字段更新。@returns 无返回值。 */
   const patchPolicy = (patch: Partial<SoulUpgradePolicy>): void =>
-    onChange({ ...draft, upgradePolicy: { ...upgradePolicy, ...patch } });
+    onChange({ ...draft, upgradePolicy: clampUpgradePolicyPatch(upgradePolicy, patch) });
 
   /** 更新极速与头尾独立保护字段。@param patch 局部字段更新。@returns 无返回值。 */
   const patchExtreme = (patch: Partial<SoulExtremeProtection>): void =>

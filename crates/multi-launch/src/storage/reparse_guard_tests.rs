@@ -66,3 +66,52 @@ fn allows_system_partition_junction_above_app_data_while_blocking_inner_junction
 
     let _ = safe_remove_tree(&root, &std::env::temp_dir());
 }
+
+#[test]
+fn distinguishes_volume_mount_targets_from_junctions_and_protects_marker_files() {
+    assert!(is_volume_mount_substitute_name(
+        r"\??\Volume{01234567-89ab-cdef-0123-456789abcdef}\"
+    ));
+    assert!(is_volume_mount_substitute_name(
+        r"\\?\volume{01234567-89AB-CDEF-0123-456789ABCDEF}"
+    ));
+    assert!(!is_volume_mount_substitute_name(
+        r"\??\Volume{01234567-89ab-cdef-0123-456789abcdef}\Games"
+    ));
+    assert!(!is_volume_mount_substitute_name(r"\??\C:\Games\Onmyoji"));
+    assert!(!is_volume_mount_substitute_name(r"\??\D:\阴阳师"));
+    assert!(!is_volume_mount_substitute_name(r"\??\E:\游戏目录\阴阳师"));
+    assert!(!is_volume_mount_substitute_name(r"\??\Volume{not-a-guid}\"));
+
+    let stamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_nanos();
+    let root = std::env::temp_dir().join(format!("zaiji-repmount-{}-{stamp}", std::process::id()));
+    let real_target = root.join("real-target");
+    let junc_base = root.join("junc-game-root");
+    let inst = root.join("plain-inst");
+    fs::create_dir_all(&real_target).unwrap();
+    fs::create_dir_all(&inst).unwrap();
+    junction::create(&real_target, &junc_base).unwrap();
+
+    let sub_name = read_mount_point_substitute_name(&junc_base).expect("应读出联接重解析目标");
+    assert!(!is_volume_mount_substitute_name(&sub_name));
+    let junc_meta = fs::symlink_metadata(&junc_base).unwrap();
+    assert!(!is_volume_mount_point(&junc_base, &junc_meta));
+    assert!(
+        ensure_plain_subdir_chain(&junc_base, &[".pinganchong-instances"]).is_err(),
+        "普通目录联接伪装的游戏根目录必须被阻断，不得误认作系统卷挂载点"
+    );
+
+    // 实例标记被重解析点占据时：has_plain_file 返回 false，ensure_plain_marker_file 仅摘外壳再独占新建。
+    let marker = inst.join(".pinganchong-ready");
+    junction::create(&real_target, &marker).unwrap();
+    assert!(!has_plain_file(&marker));
+    assert!(ensure_plain_marker_file(&marker, ".pinganchong-ready").unwrap());
+    assert!(has_plain_file(&marker));
+    assert!(!ensure_plain_marker_file(&marker, ".pinganchong-ready").unwrap());
+    assert!(real_target.is_dir());
+
+    let _ = safe_remove_tree(&root, &std::env::temp_dir());
+}

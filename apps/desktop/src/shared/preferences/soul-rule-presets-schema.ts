@@ -1,5 +1,7 @@
 /** @file 校验御魂规则方案持久化与导出结构（同时支持 v2 紧凑增量/全量与 v1 旧版迁移，规则上限 600 条）。 */
 
+import { normalizeSingleSlotMainPair, normalizeSoulAttrKey } from './soul-rule-group-normalizer';
+
 /** 单套方案允许的最大规则组数量（完整覆盖平安志 529 条与 78 套全量展开）。 */
 export const MAX_SOUL_RULE_GROUPS = 600;
 
@@ -7,12 +9,6 @@ const VALID_LEG_MODES = new Set(['never', 'full-only', 'normal']);
 const VALID_BUILTIN_BASES = new Set(['high-strict', 'medium-balanced', 'low-novice']);
 const VALID_RULE_TIERS = new Set(['L1', 'L2', 'L3']);
 const VALID_ARCHETYPES = new Set(Array.from({ length: 14 }, (_, idx) => `A${idx + 1}`));
-const VALID_SOUL_ATTR_KEYS = new Set(
-  'attackAdditionVal,attackAdditionRate,defenseAdditionVal,defenseAdditionRate,maxHpAdditionVal,maxHpAdditionRate,speedAdditionVal,critRateAdditionVal,critPowerAdditionVal,debuffEnhance,debuffResist,攻击,攻击加成,防御,防御加成,生命,生命加成,速度,暴击,暴击伤害,效果命中,效果抵抗'.split(
-    ',',
-  ),
-);
-const LEGACY_V1_SLOT_MAIN_RE = /^[1-6]:[^:\s]{1,16}$/;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -36,21 +32,14 @@ function isAttrKeyArray(value: unknown, maxLen = 16): value is string[] {
   return (
     Array.isArray(value) &&
     value.length <= maxLen &&
-    value.every((item) => typeof item === 'string' && VALID_SOUL_ATTR_KEYS.has(item))
+    value.every((item) => normalizeSoulAttrKey(item) !== null)
   );
 }
 function isSlotMainPairArray(value: unknown): boolean {
   return (
     Array.isArray(value) &&
     value.length <= 36 &&
-    value.every(
-      (item) =>
-        (typeof item === 'string' && LEGACY_V1_SLOT_MAIN_RE.test(item)) ||
-        (isRecord(item) &&
-          isIntInRange(item.slot, 1, 6) &&
-          typeof item.main === 'string' &&
-          VALID_SOUL_ATTR_KEYS.has(item.main)),
-    )
+    value.every((item) => normalizeSingleSlotMainPair(item) !== null)
   );
 }
 

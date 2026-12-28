@@ -150,18 +150,21 @@ pub fn maximized_outer_rect(actual: &WindowBounds, work: RECT) -> Option<RECT> {
     if work.right <= work.left || work.bottom <= work.top {
         return None;
     }
-    let aligned = (actual.visible.left - work.left).abs() <= MAXIMIZE_EDGE_TOLERANCE_PX
-        && (actual.visible.top - work.top).abs() <= MAXIMIZE_EDGE_TOLERANCE_PX
-        && (actual.visible.right - work.right).abs() <= MAXIMIZE_EDGE_TOLERANCE_PX
-        && (actual.visible.bottom - work.bottom).abs() <= MAXIMIZE_EDGE_TOLERANCE_PX;
+    let tol = i64::from(MAXIMIZE_EDGE_TOLERANCE_PX);
+    let aligned = (i64::from(actual.visible.left) - i64::from(work.left)).abs() <= tol
+        && (i64::from(actual.visible.top) - i64::from(work.top)).abs() <= tol
+        && (i64::from(actual.visible.right) - i64::from(work.right)).abs() <= tol
+        && (i64::from(actual.visible.bottom) - i64::from(work.bottom)).abs() <= tol;
     if aligned {
         return None;
     }
-    // 按当前实测的不可见阴影边距反推满工作区外框，兼容 100%~200% 缩放及固定尺寸无厚框态。
-    let left_pad = (actual.visible.left - actual.outer.left).clamp(0, MAX_INVISIBLE_PAD_PX);
-    let top_pad = (actual.visible.top - actual.outer.top).clamp(0, MAX_INVISIBLE_PAD_PX);
-    let right_pad = (actual.outer.right - actual.visible.right).clamp(0, MAX_INVISIBLE_PAD_PX);
-    let bottom_pad = (actual.outer.bottom - actual.visible.bottom).clamp(0, MAX_INVISIBLE_PAD_PX);
+    // 按当前实测的不可见阴影边距在 i64 域反推满工作区外框，杜绝极端窗口坐标减法溢出。
+    let max_pad = i64::from(MAX_INVISIBLE_PAD_PX);
+    let pad = |hi: i32, lo: i32| (i64::from(hi) - i64::from(lo)).clamp(0, max_pad) as i32;
+    let left_pad = pad(actual.visible.left, actual.outer.left);
+    let top_pad = pad(actual.visible.top, actual.outer.top);
+    let right_pad = pad(actual.outer.right, actual.visible.right);
+    let bottom_pad = pad(actual.outer.bottom, actual.visible.bottom);
     let target = RECT {
         left: work.left.checked_sub(left_pad)?,
         top: work.top.checked_sub(top_pad)?,

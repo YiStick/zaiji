@@ -19,6 +19,7 @@ import {
   resolveSlotCalculatorMetric,
   soulRulesToLineupBounds,
 } from '../model/lineup-stat-adapter';
+import { DEFAULT_KYOKOTSU_ORBS } from '../model/lineup-constants';
 import type { ShikigamiSlotConfig } from '../model/lineup-types';
 import { LineupQuickStatFields, LineupSoulFilterFlags } from './LineupQuickStatFields';
 
@@ -110,7 +111,7 @@ export const LineupShikigamiStatFields = memo(function LineupShikigamiStatFields
           onModeChange={(damageBonusMode) =>
             onChange((prev) => ({ ...prev, soul: { ...prev.soul, damageBonusMode } }))
           }
-          kyokotsuOrbs={soul.kyokotsuOrbs ?? 6}
+          kyokotsuOrbs={soul.kyokotsuOrbs ?? DEFAULT_KYOKOTSU_ORBS}
           onKyokotsuOrbsChange={(kyokotsuOrbs) =>
             onChange((prev) => ({ ...prev, soul: { ...prev.soul, kyokotsuOrbs } }))
           }

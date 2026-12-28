@@ -1,9 +1,15 @@
-# 只读导出已核实编号的公共结界卡配置与包内静态资源路径（严禁异线程调用 cc.Image，交由离线提取器解包）。
+# -*- coding: utf-8 -*-
+# 纯只读导出已核实编号的公共结界卡静态 cdata 配置与资源路径（严禁调用 ui.ItemIcon 或 cc.Image 等任何游戏方法）。
 import io
 import json
 import os
 import sys
 import traceback
+
+try:
+    import thread as _rc_thread
+except ImportError:
+    import _thread as _rc_thread
 
 try:
     _rc_text_types = (basestring,)
@@ -50,9 +56,19 @@ def _sanitize_rc(val, depth=0):
     return _to_unicode(repr(val))
 
 
+def _lookup_cdata_table(short_name):
+    mod = sys.modules.get('com.data.cdata.' + short_name)
+    if mod is None:
+        pkg = sys.modules.get('com.data.cdata')
+        pkg_dict = getattr(pkg, '__dict__', None) if pkg is not None else None
+        mod = pkg_dict.get(short_name) if isinstance(pkg_dict, dict) else None
+    table = getattr(mod, 'data', None) if mod is not None else None
+    return (mod, table) if isinstance(table, dict) else (mod, None)
+
+
 def _atomic_write_utf8(path, text):
     data = _to_unicode(text).encode('utf-8')
-    tmp_path = '%s.%d.tmp' % (path, os.getpid())
+    tmp_path = '%s.%d.%d.tmp' % (path, os.getpid(), _rc_thread.get_ident())
     try:
         with open(tmp_path, 'wb') as output:
             output.write(data)
@@ -79,18 +95,18 @@ if not os.path.isdir(root):
 try:
     with io.open(os.path.join(root, 'request.json'), 'r', encoding='utf-8') as source:
         request = json.load(source)
-    icons = sys.modules.get('ui.ItemIcon')
-    cards = sys.modules.get('com.data.cdata.JJCard')
-    if cards is None:
+    cards, cards_table = _lookup_cdata_table('JJCard')
+    if cards is None or cards_table is None:
         raise RuntimeError('com.data.cdata.JJCard is not loaded')
-    card_pairs = list(cards.data.items())
+    _item_mod, item_table = _lookup_cdata_table('item')
+    card_pairs = list(cards_table.items())
     catalog_payload = _sanitize_rc(
         {
             'fields': [name for name in dir(cards) if not name.startswith('_')],
             'data': [
                 {
                     'id': int(key),
-                    'config': dict(list(cfg.items())) if hasattr(cfg, 'items') else None,
+                    'config': dict(list(cfg.items())) if isinstance(cfg, dict) else None,
                 }
                 for key, cfg in card_pairs
             ],
@@ -106,39 +122,37 @@ try:
         expected_name = _to_unicode(entry['name'])
         row = {'id': item_id, 'name': expected_name, 'star': entry['star'], 'saved': False}
         try:
-            config = cards.data.get(item_id) or {}
+            raw_cfg = cards_table.get(item_id)
+            config = raw_cfg if isinstance(raw_cfg, dict) else {}
             cfg_name = _to_unicode(config.get('name'))
             row['configuredName'] = cfg_name
             if cfg_name != expected_name or config.get('star') != entry['star']:
                 raise ValueError('当前游戏定义与请求名称或星级不一致')
-            getter = getattr(icons, 'getItemIconPathByItemId', None) if icons is not None else None
-            src_path = (
-                _to_unicode(getter(item_id))
-                if callable(getter)
-                else _to_unicode(config.get('icon'))
-            )
+            raw_icon = config.get('icon')
+            if not raw_icon and item_table is not None:
+                item_cfg = item_table.get(item_id)
+                if isinstance(item_cfg, dict):
+                    raw_icon = item_cfg.get('icon')
+            src_path = _to_unicode(raw_icon)
             if not isinstance(src_path, _rc_text_types) or not src_path:
-                raise ValueError('游戏未返回明确的静态图像路径')
+                raise ValueError('游戏静态配置未提供图像路径')
             row['source'] = src_path
             row['mode'] = 'metadata-only'
         except Exception as error:
-            row['error'] = repr(error)
+            row['error'] = _to_unicode(repr(error))
         out.append(row)
-    result = _sanitize_rc(
-        {
-            'icons': out,
-            'modules': [
-                _to_unicode(name)
-                for name in list(sys.modules.keys())
-                if isinstance(name, _rc_text_types + (bytes,))
-                and _to_unicode(name).startswith('com.data.cdata.')
-                and ('jiejie' in _to_unicode(name).lower() or 'card' in _to_unicode(name).lower())
-            ],
-        }
-    )
+    mod_names = []
+    for raw_name, mod_obj in list(sys.modules.items()):
+        if mod_obj is None or not isinstance(raw_name, _rc_text_types + (bytes,)):
+            continue
+        name_u = _to_unicode(raw_name)
+        low_u = name_u.lower()
+        if name_u.startswith('com.data.cdata.') and ('jiejie' in low_u or 'card' in low_u):
+            mod_names.append(name_u)
+    result = _sanitize_rc({'icons': out, 'modules': sorted(mod_names)})
     _atomic_write_utf8(
         os.path.join(root, 'result-v4.json'),
         json.dumps(result, ensure_ascii=True, allow_nan=False),
     )
 except Exception:
-    _atomic_write_utf8(os.path.join(root, 'error.txt'), traceback.format_exc())
+    _atomic_write_utf8(os.path.join(root, 'error.txt'), _to_unicode(traceback.format_exc()))

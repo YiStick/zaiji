@@ -1,5 +1,5 @@
 /** @file 严格基于游戏原始 randomAttrRolls 统计六星 +15 首领输出与普通输出传家宝御魂。 */
-import soulCatalog from '../../../shared/catalog/data/soul-catalog.json';
+import { suitNameById, suitNameOf } from '../../../shared/catalog/soul-suit-index';
 import type { SoulRecord } from '../../../shared/types/account-types';
 import { fieldToPanelBonusKey } from './pve-hero-stats';
 import type { HeirloomAccumulator, PveHeirloomReport } from './pve-heirloom-types';
@@ -23,8 +23,8 @@ export type {
   PveHeirloomSuitSummary,
 } from './pve-heirloom-types';
 
-/** 套装编号到官方标准名的静态字典。 */
-const suitNames: Readonly<Record<string, string>> = soulCatalog;
+/** 套装编号到官方标准名的无原型静态字典。 */
+const suitNames: Readonly<Record<string, string>> = suitNameById;
 
 /** 输出向首领御魂套装编号集合（荒骷髅、鬼灵歌伎、土蜘蛛、地震鲶、天羽羽斩、八咫镜）。 */
 export const bossOutputSuitIds: readonly string[] = [
@@ -109,7 +109,7 @@ function recordHeirloomCandidate(
   acc.entries.push({
     soul: item.soul,
     suitId: item.suitId,
-    suitName: suitNames[item.suitId] ?? item.suitId,
+    suitName: suitNameOf(item.suitId, item.suitId),
     position: item.position,
     initialLegs: rollInfo.initialLegs,
     initialNoSpeedLegs: initialNoSpeedCount,

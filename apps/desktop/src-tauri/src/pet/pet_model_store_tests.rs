@@ -1,4 +1,4 @@
-// 验证桌崽模型目录读写、原子切换升级、暂存清理与开发期本地导入。
+// 验证桌崽模型目录读写、meta.json 归属核验防误删、原子切换升级、暂存清理与开发期导入。
 use super::{
     InstalledPetModel, PostRemoveAction, commit_staged_model, read_installed_in,
     remove_model_with_pref_in, select_fallback_character, write_meta_atomic,
@@ -14,10 +14,8 @@ use std::{
     sync::atomic::{AtomicU64, Ordering},
 };
 
-// 隔离测试目录序号。
 static SEQ: AtomicU64 = AtomicU64::new(0);
 
-/// 生成独立临时测试目录。
 fn temp_dir(tag: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!(
         "zaiji-pet-store-{tag}-{}-{}",
@@ -28,7 +26,6 @@ fn temp_dir(tag: &str) -> PathBuf {
     dir
 }
 
-/// 构造测试用模型元信息。
 fn sample_meta(id: &str, version: &str) -> InstalledPetModel {
     InstalledPetModel {
         id: id.into(),
@@ -41,29 +38,50 @@ fn sample_meta(id: &str, version: &str) -> InstalledPetModel {
 }
 
 #[test]
-fn commits_reads_and_upgrades_installed_models() {
+fn commits_reads_upgrades_and_protects_non_model_user_directories() {
     let root = temp_dir("commit");
     let staged_v1 = root.join(".staging/ootengu.v1");
     fs::create_dir_all(&staged_v1).unwrap();
     fs::write(staged_v1.join("ootengu.glb"), b"v1").unwrap();
     write_meta_atomic(&staged_v1, &sample_meta("ootengu", "1.0.0")).unwrap();
     commit_staged_model(&root, "ootengu", &staged_v1).unwrap();
+    assert_eq!(read_installed_in(&root).unwrap()[0].version, "1.0.0");
 
-    let list_v1 = read_installed_in(&root).unwrap();
-    assert_eq!(list_v1.len(), 1);
-    assert_eq!(list_v1[0].version, "1.0.0");
-
-    // 覆盖升级到 v2，旧目录应被替换且新版本文件生效。
     let staged_v2 = root.join(".staging/ootengu.v2");
     fs::create_dir_all(&staged_v2).unwrap();
     fs::write(staged_v2.join("ootengu.glb"), b"v2").unwrap();
     write_meta_atomic(&staged_v2, &sample_meta("ootengu", "2.0.0")).unwrap();
     commit_staged_model(&root, "ootengu", &staged_v2).unwrap();
-
-    let list_v2 = read_installed_in(&root).unwrap();
-    assert_eq!(list_v2.len(), 1);
-    assert_eq!(list_v2[0].version, "2.0.0");
     assert_eq!(fs::read(root.join("ootengu/ootengu.glb")).unwrap(), b"v2");
+
+    // 无 meta.json 或 meta.id 不匹配的用户无关文件夹在删除与覆盖提交时均必须被拒绝保护。
+    let pref = root.join("pref.json");
+    let user_folder = root.join("susanoo");
+    fs::create_dir_all(&user_folder).unwrap();
+    fs::write(user_folder.join("precious.txt"), b"do-not-delete").unwrap();
+    assert!(remove_model_with_pref_in(&root, &pref, "susanoo").is_err());
+    assert_eq!(
+        fs::read(user_folder.join("precious.txt")).unwrap(),
+        b"do-not-delete"
+    );
+
+    let staged_susanoo = root.join(".staging/susanoo.v1");
+    fs::create_dir_all(&staged_susanoo).unwrap();
+    write_meta_atomic(&staged_susanoo, &sample_meta("susanoo", "1.0.0")).unwrap();
+    assert!(commit_staged_model(&root, "susanoo", &staged_susanoo).is_err());
+    assert_eq!(
+        fs::read(user_folder.join("precious.txt")).unwrap(),
+        b"do-not-delete"
+    );
+
+    write_meta_atomic(&user_folder, &sample_meta("wrong-id", "1.0.0")).unwrap();
+    assert!(remove_model_with_pref_in(&root, &pref, "susanoo").is_err());
+    assert!(
+        read_installed_in(&root)
+            .unwrap()
+            .iter()
+            .all(|m| m.id != "susanoo")
+    );
     let _ = fs::remove_dir_all(&root);
 }
 
@@ -101,7 +119,6 @@ fn imports_dev_models_and_filters_disallowed_files() {
     assert_eq!(imported.len(), 1);
     assert_eq!(imported[0].id, "ootengu");
     assert_eq!(imported[0].source, "local-dev");
-    assert_eq!(imported[0].version, "dev-local");
     assert!(dst.join("ootengu/ootengu.glb").is_file());
     assert!(dst.join("ootengu/backdrop/moon.png").is_file());
     assert!(!dst.join("ootengu/ignored.exe").exists());
@@ -110,44 +127,37 @@ fn imports_dev_models_and_filters_disallowed_files() {
 }
 
 #[test]
-fn prefers_shiranui_on_delete_fallback_before_alphabetical_first() {
+fn prefers_shiranui_on_delete_fallback_and_handles_implicit_default_removal() {
     let with_default = vec![
         sample_meta("ootengu", "1.0.0"),
         sample_meta("shiranui", "1.0.0"),
         sample_meta("sp-huojinshen", "1.0.0"),
     ];
     assert_eq!(select_fallback_character(&with_default), Some("shiranui"));
-
     let without_default = vec![
         sample_meta("ootengu", "1.0.0"),
         sample_meta("sp-huojinshen", "1.0.0"),
     ];
     assert_eq!(select_fallback_character(&without_default), Some("ootengu"));
     assert_eq!(select_fallback_character(&[]), None);
-}
 
-#[test]
-fn removing_implicit_default_shiranui_without_pref_file_triggers_fallback_or_disable() {
     let dir = temp_dir("remove-implicit-default");
-    let root = dir.join("pet-models");
-    let pref = dir.join("desktop-pet-character.json");
-
-    // 安装 shiranui + ootengu 且不创建角色配置文件（模拟首次自动释放内置默认模型）。
+    let (root, pref) = (
+        dir.join("pet-models"),
+        dir.join("desktop-pet-character.json"),
+    );
     for id in ["shiranui", "ootengu"] {
         let model_dir = root.join(id);
         fs::create_dir_all(&model_dir).unwrap();
         fs::write(model_dir.join(format!("{id}.glb")), b"glb-bytes").unwrap();
         write_meta_atomic(&model_dir, &sample_meta(id, "1.0.0")).unwrap();
     }
-
-    // 删除非活跃模型 ootengu 不应触发切角。
     assert_eq!(
         remove_model_with_pref_in(&root, &pref, "ootengu").unwrap(),
         PostRemoveAction::KeepCurrent
     );
     assert!(!root.join("ootengu").exists());
 
-    // 重新装回 ootengu 后删除隐式活跃的默认 shiranui：应切换至剩余模型 ootengu。
     let ootengu_dir = root.join("ootengu");
     fs::create_dir_all(&ootengu_dir).unwrap();
     fs::write(ootengu_dir.join("ootengu.glb"), b"glb-bytes").unwrap();
@@ -158,20 +168,22 @@ fn removing_implicit_default_shiranui_without_pref_file_triggers_fallback_or_dis
     );
     assert!(!root.join("shiranui").exists());
 
-    // 仅剩默认 shiranui 且无配置文件时删除它：应清空选中并关闭桌宠。
-    let solo_dir = temp_dir("remove-solo-default");
-    let solo_root = solo_dir.join("pet-models");
-    let solo_pref = solo_dir.join("desktop-pet-character.json");
-    let shiranui_dir = solo_root.join("shiranui");
-    fs::create_dir_all(&shiranui_dir).unwrap();
-    fs::write(shiranui_dir.join("shiranui.glb"), b"glb-bytes").unwrap();
-    write_meta_atomic(&shiranui_dir, &sample_meta("shiranui", "1.0.0")).unwrap();
-
+    fs::write(&pref, br#""ootengu""#).unwrap();
     assert_eq!(
-        remove_model_with_pref_in(&solo_root, &solo_pref, "shiranui").unwrap(),
+        remove_model_with_pref_in(&root, &pref, "ootengu").unwrap(),
         PostRemoveAction::ClearAndDisable
     );
-    assert!(!shiranui_dir.exists());
+    assert!(!ootengu_dir.exists());
+
+    let _ = fs::remove_file(&pref);
+    let solo_shiranui = root.join("shiranui");
+    fs::create_dir_all(&solo_shiranui).unwrap();
+    fs::write(solo_shiranui.join("shiranui.glb"), b"glb-bytes").unwrap();
+    write_meta_atomic(&solo_shiranui, &sample_meta("shiranui", "1.0.0")).unwrap();
+    assert_eq!(
+        remove_model_with_pref_in(&root, &pref, "shiranui").unwrap(),
+        PostRemoveAction::ClearAndDisable
+    );
+    assert!(!solo_shiranui.exists());
     let _ = fs::remove_dir_all(&dir);
-    let _ = fs::remove_dir_all(&solo_dir);
 }

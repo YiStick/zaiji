@@ -77,9 +77,14 @@ export function FanMenu({
     const onPointerDown = (e: MouseEvent): void => {
       if (!rootRef.current?.contains(e.target as Node)) onCloseRef.current();
     };
+    const onWindowBlur = (e: FocusEvent): void => {
+      if (e.target === window) onCloseRef.current();
+    };
     document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("blur", onWindowBlur);
     return () => {
       document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("blur", onWindowBlur);
     };
   }, [open, inline]);
 

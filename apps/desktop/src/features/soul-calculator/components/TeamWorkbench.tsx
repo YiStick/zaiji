@@ -32,7 +32,7 @@ export const TeamWorkbench = memo(function TeamWorkbench({ team }: TeamWorkbench
 
       <TeamMemberEditor
         lineupTitle={team.lineupTitle}
-        outcome={team.outcome}
+        outcome={team.liveOutcome}
         members={team.members}
         activeMember={team.activeMember}
         onSelect={team.setActiveMemberId}

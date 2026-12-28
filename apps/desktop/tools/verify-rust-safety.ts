@@ -5,6 +5,11 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scanProductionRustLines } from './rust-production-scanner.ts';
 import { RUST_SAFETY_BASELINE, type RustSafetyQuota } from './rust-safety-baseline.ts';
+import { auditTauriStaticGuards } from './verify-tauri-guards.ts';
+import {
+  DEFAULT_TAURI_GUARDS_BASELINE,
+  type TauriGuardsBaseline,
+} from './verify-tauri-guards-baseline.ts';
 
 /** 单条 Rust 安全违规记录。 */
 export interface RustSafetyViolation {
@@ -72,16 +77,18 @@ export function countProductionRustSafetyIssues(source: string): RustSafetyQuota
 }
 
 /**
- * 审计全仓 Rust 生产源码的安全注释与零新增 `.unwrap()` 门禁。
+ * 审计全仓 Rust 生产源码的安全注释、零新增 `.unwrap()` 与 Tauri 宿主三大物理护栏门禁。
  * @param root 仓库根目录绝对路径。
  * @param files 仓库文件相对路径列表。
- * @param baseline 可选覆盖基线（便于单元测试）。
+ * @param baseline 可选覆盖安全基线（便于单元测试）。
+ * @param tauriGuardsBaseline 可选覆盖 Tauri 宿主静态护栏基线（便于单元测试）。
  * @returns 扫描统计、实际计数与违规列表。
  */
 export function auditRustSafety(
   root: string,
   files: readonly string[],
   baseline: Readonly<Record<string, RustSafetyQuota>> = RUST_SAFETY_BASELINE,
+  tauriGuardsBaseline: TauriGuardsBaseline = DEFAULT_TAURI_GUARDS_BASELINE,
 ): {
   readonly scanned: number;
   readonly counts: Readonly<Record<string, RustSafetyQuota>>;
@@ -115,6 +122,7 @@ export function auditRustSafety(
       });
     }
   }
+  violations.push(...auditTauriStaticGuards(root, targets, tauriGuardsBaseline));
   return { scanned: targets.length, counts, violations };
 }
 

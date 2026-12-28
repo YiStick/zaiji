@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, edited, synchronize, reopened]
   schedule:
     # 每周一北京时间 04:00（UTC 20:00）全量巡检，防范上游 Runner 或工具链隐性漂移
     - cron: '0 20 * * 0'
@@ -36,12 +37,12 @@ jobs:
       force_all: ${{ steps.scope.outputs.force_all }}
     steps:
       - name: 检出仓库（完整历史供精确 Diff）
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: 安装 Node.js 24
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
@@ -88,21 +89,42 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: 检出仓库
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: 安装 pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 12
 
       - name: 安装 Node.js 24
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
 
       - name: 安装前端依赖
         run: pnpm install --frozen-lockfile
+
+      - name: 前后端 npm 依赖安全漏洞在线审计（含瞬时网络抖动重试，真实漏洞立即阻断）
+        shell: pwsh
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = 'Stop'
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            $ErrorActionPreference = 'Continue'
+            $out = & pnpm audit 2>&1
+            $code = $LASTEXITCODE
+            $ErrorActionPreference = 'Stop'
+            $text = ($out | Out-String)
+            Write-Host $text
+            if ($code -eq 0) { break }
+            $isTransient = $text -match 'ERR_PNPM_AUDIT_BAD_RESPONSE|ECONNRESET|ETIMEDOUT|EAI_AGAIN|ENOTFOUND|\b50[234]\b'
+            if (-not $isTransient -or $attempt -eq 3) {
+              throw "pnpm audit 未通过（exit=$code，attempt=$attempt）"
+            }
+            Write-Warning "pnpm audit 遭遇上游审计接口瞬时网络错误，5 秒后重试（$attempt/3）..."
+            Start-Sleep -Seconds 5
+          }
 
       - name: 前端静态门禁检查
         run: pnpm --dir apps/desktop check:static
@@ -123,15 +145,15 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: 检出仓库
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: 安装 pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 12
 
       - name: 安装 Node.js 24
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
@@ -150,21 +172,21 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: 检出仓库
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: 安装 pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 12
 
       - name: 安装 Node.js 24
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
       - name: 安装 Python 3.12（读取器检查需要）
         if: needs.detect-and-guard.outputs.run_rust_reader == 'true'
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 

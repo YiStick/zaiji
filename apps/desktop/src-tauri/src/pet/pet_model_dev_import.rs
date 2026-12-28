@@ -1,10 +1,13 @@
 // 开发期本地导入工具：从仓库 public/assets/pets 导入现有三式神到本机 pet-models 目录。
 use crate::{
+    desktop_pet::PetControl,
     pet_model_archive::hex_lower,
+    pet_model_download_guard::PetDownloadState,
     pet_model_protocol::ALLOWED_EXTENSIONS,
     pet_model_staging::now_utc_iso,
     pet_model_store::{InstalledPetModel, commit_staged_model, models_root, write_meta_atomic},
     protocol_utils::is_forbidden_ancestor_reparse,
+    win_security::ensure_safe_local_dir,
 };
 use sha2::{Digest, Sha256};
 use std::{
@@ -12,7 +15,7 @@ use std::{
     path::{Path, PathBuf},
     time::{SystemTime, UNIX_EPOCH},
 };
-use tauri::{AppHandle, WebviewWindow};
+use tauri::{AppHandle, State, WebviewWindow};
 
 // 本地开发源目录名与线上动态模型 ID 的映射关系。
 const DEV_MODEL_MAPPING: [(&str, &str); 3] = [
@@ -45,6 +48,7 @@ fn locate_dev_pets_source() -> Option<PathBuf> {
     candidates.into_iter().find(|path| path.is_dir())
 }
 
+/// 发布版禁用本地源码路径探测，强制返回空值。
 #[cfg(not(debug_assertions))]
 fn locate_dev_pets_source() -> Option<PathBuf> {
     None
@@ -85,7 +89,7 @@ pub(crate) fn import_dev_models_from(
     dest_root: &Path,
 ) -> Result<Vec<InstalledPetModel>, String> {
     let staging = dest_root.join(".staging");
-    fs::create_dir_all(&staging).map_err(|error| format!("创建模型暂存目录失败：{error}"))?;
+    ensure_safe_local_dir(&staging)?;
     let mut imported = Vec::new();
     for (source_name, model_id) in DEV_MODEL_MAPPING {
         let source_dir = source_root.join(source_name);
@@ -103,16 +107,14 @@ pub(crate) fn import_dev_models_from(
             .unwrap_or_default()
             .as_millis();
         let staged_dir = staging.join(format!("{model_id}.dev-{stamp}"));
-        fs::create_dir_all(&staged_dir)
-            .map_err(|error| format!("创建开发导入暂存目录失败：{error}"))?;
+        ensure_safe_local_dir(&staged_dir)?;
         let mut hasher = Sha256::new();
         let mut total_bytes = 0_u64;
         for rel in &files {
             let src = source_dir.join(rel);
             let dst = staged_dir.join(rel);
             if let Some(parent) = dst.parent() {
-                fs::create_dir_all(parent)
-                    .map_err(|error| format!("创建模型子目录失败：{error}"))?;
+                ensure_safe_local_dir(parent)?;
             }
             let bytes = fs::read(&src).map_err(|error| format!("读取本地素材失败：{error}"))?;
             fs::write(&dst, &bytes).map_err(|error| format!("复制本地素材失败：{error}"))?;
@@ -140,15 +142,24 @@ pub(crate) fn import_dev_models_from(
     Ok(imported)
 }
 
-/// Tauri 命令：开发态一键将本地 `public/assets/pets` 式神模型导入到 `pet-models`。
+/// Tauri 命令：开发态在阻塞线程池持有迁移守卫将本地 `public/assets/pets` 式神模型安全导入到 `pet-models`。
 #[tauri::command]
-pub(crate) fn import_dev_pet_models(
+pub(crate) async fn import_dev_pet_models(
     window: WebviewWindow,
     app: AppHandle,
+    control: State<'_, PetControl>,
+    downloads: State<'_, PetDownloadState>,
 ) -> Result<Vec<InstalledPetModel>, String> {
     crate::window_acl::require_main_window(&window)?;
-    let source = locate_dev_pets_source()
-        .ok_or("未找到本地开发素材目录 public/assets/pets，请直接通过在线下载获取模型。")?;
-    let dest = models_root(&app)?;
-    import_dev_models_from(&source, &dest)
+    let migration_guard = downloads.try_begin_migration()?;
+    let _pet_guard = control.0.lock().await;
+    tauri::async_runtime::spawn_blocking(move || {
+        let _migration_guard = migration_guard;
+        let source = locate_dev_pets_source()
+            .ok_or("未找到本地开发素材目录 public/assets/pets，请直接通过在线下载获取模型。")?;
+        let dest = models_root(&app)?;
+        import_dev_models_from(&source, &dest)
+    })
+    .await
+    .map_err(|error| format!("导入本地开发模型任务中止：{error}"))?
 }

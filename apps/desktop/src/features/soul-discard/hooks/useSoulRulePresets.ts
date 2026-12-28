@@ -25,7 +25,10 @@ import {
   saveSoulRulePresetsStore,
 } from '../services/rule-presets-storage';
 
-/** 统一管理御魂规则方案库状态与紧凑持久化，供「御魂规则」双视图编辑器与「+15 满级整理」共享。@returns 方案状态与操作集。 */
+/**
+ * 统一管理御魂规则方案库状态与紧凑持久化，写盘校验成功后再更新已确认状态，保护失败时的编辑器未存草稿。
+ * @returns 方案库状态、保存进度、错误提示及全部变更操作。
+ */
 export function useSoulRulePresets() {
   const [initState] = useState<{ store: SoulRulePresetsStore; error: string }>(() => {
     try {
@@ -39,7 +42,6 @@ export function useSoulRulePresets() {
   });
   const [store, setStore] = useState<SoulRulePresetsStore>(initState.store);
   const confirmedStoreRef = useRef(initState.store);
-  const pendingStoreRef = useRef(initState.store);
   const writeChainRef = useRef<Promise<void>>(Promise.resolve());
   const pendingCountRef = useRef(0);
   const [saving, setSaving] = useState(false);
@@ -49,16 +51,20 @@ export function useSoulRulePresets() {
     async <T = undefined>(
       compute: (latest: SoulRulePresetsStore) => { next: SoulRulePresetsStore | null; value?: T },
     ): Promise<{ ok: boolean; value?: T }> => {
-      const { next, value } = compute(pendingStoreRef.current);
-      if (!next) return { ok: false };
-      pendingStoreRef.current = next;
-      setStore(next);
-      setError('');
       pendingCountRef.current += 1;
       setSaving(true);
+      let outcome: { ok: boolean; value?: T } = { ok: false };
       const run = writeChainRef.current.then(async () => {
+        const { next, value } = compute(confirmedStoreRef.current);
+        if (!next) {
+          outcome = { ok: false };
+          return;
+        }
         await saveSoulRulePresetsStore(next);
         confirmedStoreRef.current = next;
+        setStore(next);
+        setError('');
+        outcome = { ok: true, value };
       });
       writeChainRef.current = run.then(
         () => undefined,
@@ -66,12 +72,8 @@ export function useSoulRulePresets() {
       );
       try {
         await run;
-        return { ok: true, value };
+        return outcome;
       } catch (reason) {
-        if (pendingStoreRef.current === next) {
-          pendingStoreRef.current = confirmedStoreRef.current;
-          setStore(confirmedStoreRef.current);
-        }
         setError(`保存御魂规则方案失败：${String(reason)}`);
         return { ok: false };
       } finally {
@@ -120,7 +122,7 @@ export function useSoulRulePresets() {
   );
   const duplicatePreset = useCallback(
     (id: string, name?: string) => {
-      const cur = pendingStoreRef.current;
+      const cur = confirmedStoreRef.current;
       const target = cur.presets.find((p) => p.id === id) ?? cur.presets[0];
       return createPreset(name ?? `${target.name}（副本）`, target.id);
     },
@@ -149,7 +151,7 @@ export function useSoulRulePresets() {
     [commitUpdater],
   );
   const exportPresetJson = useCallback((id?: string): string => {
-    const cur = pendingStoreRef.current;
+    const cur = confirmedStoreRef.current;
     return exportRulePresetJson(
       cur.presets.find((p) => p.id === (id ?? cur.activeId)) ?? cur.presets[0],
     );

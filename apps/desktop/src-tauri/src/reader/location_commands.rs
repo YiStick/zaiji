@@ -78,7 +78,7 @@ pub(crate) fn validate(lat: Option<f64>, lng: Option<f64>) -> Result<(f64, f64),
     }
 }
 
-/// 按动作和当前进程会话生成桥接脚本请求载荷。
+/// 按动作和当前进程会话生成桥接脚本请求载荷；无内存目标基线时 `status` 自动退化为纯只读 `probe` 防止误报覆盖。
 pub(crate) fn build_payload(
     request: &LocationRequest,
     session: Option<&Session>,
@@ -94,13 +94,15 @@ pub(crate) fn build_payload(
             let original = session.map(|item| item.original.clone());
             Ok(json!({"action": "restore", "original": original, "identity": identity}))
         }
-        "status" => {
-            let target = session.map(|item| item.target);
-            Ok(json!({
-                "action": "status", "identity": identity,
-                "lat": target.map(|value| value.0), "lng": target.map(|value| value.1),
-            }))
-        }
+        "status" => match session {
+            Some(item) => Ok(json!({
+                "action": "status",
+                "identity": item.identity.clone(),
+                "lat": item.target.0,
+                "lng": item.target.1,
+            })),
+            None => Ok(json!({"action": "probe"})),
+        },
         _ => Err("未知的定位操作。".into()),
     }
 }
@@ -115,14 +117,14 @@ pub(crate) fn update_sessions_for_process(
     sessions.retain(|item| item.pid != process.pid || same_session_process(item, process));
     let status = result["status"].as_str().unwrap_or_default().to_string();
     let result_restorable = result["restorable"].as_bool();
-    let position = sessions
+    let pos = sessions
         .iter()
         .position(|item| same_session_process(item, process));
     if status == "character-changed"
         || status == "no-record"
         || (status == "ok" && request.action == "restore")
     {
-        if let Some(index) = position {
+        if let Some(index) = pos {
             sessions.remove(index);
         }
     } else if status == "ok" && request.action == "apply" {
@@ -130,7 +132,7 @@ pub(crate) fn update_sessions_for_process(
             request.lat.unwrap_or_default(),
             request.lng.unwrap_or_default(),
         );
-        match position {
+        match pos {
             Some(index) => sessions[index].target = target,
             None => sessions.push(Session {
                 pid: process.pid,
@@ -151,21 +153,6 @@ pub(crate) fn update_sessions_for_process(
         });
         object.insert("applied".into(), Value::Bool(applied));
     }
-}
-
-#[cfg(test)]
-pub(crate) fn update_sessions(
-    sessions: &mut Vec<Session>,
-    request: &LocationRequest,
-    result: &mut Value,
-) {
-    let stub = AccountProcess {
-        window_id: String::new(),
-        pid: request.pid,
-        created: 1,
-        image: r"C:\Games\Onmyoji\bin\onmyoji.exe".into(),
-    };
-    update_sessions_for_process(sessions, request, &stub, result);
 }
 
 fn run(request: LocationRequest) -> Result<Value, String> {

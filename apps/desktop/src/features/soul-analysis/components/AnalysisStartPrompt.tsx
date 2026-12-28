@@ -20,7 +20,11 @@ export interface AnalysisUnavailableStateProps {
   readonly goToReading: () => void;
 }
 
-/** 诚实区分未读取角色、御魂域读取失败、御魂域未读取与真实持有 0 件御魂四种状态。 */
+/**
+ * 诚实区分未读取角色、御魂域读取失败、御魂域未读取与真实持有 0 件御魂四种状态。
+ * @param props 当前账号快照与跳转数据档案页回调。
+ * @returns 对应状态的引导或告警视图。
+ */
 export function AnalysisUnavailableState({ snapshot, goToReading }: AnalysisUnavailableStateProps) {
   if (!snapshot) {
     return (
@@ -34,9 +38,10 @@ export function AnalysisUnavailableState({ snapshot, goToReading }: AnalysisUnav
     );
   }
   if (snapshot.errors?.souls) {
+    const reason = snapshot.errors.souls.trim() || '未知读取异常';
     return (
       <>
-        <NoticeBanner tone="danger">读取失败：{snapshot.errors.souls}</NoticeBanner>
+        <NoticeBanner tone="danger">读取失败：{reason}</NoticeBanner>
         <EmptyState
           icon="folder"
           title="御魂数据读取失败"

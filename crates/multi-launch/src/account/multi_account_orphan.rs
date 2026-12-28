@@ -1,10 +1,13 @@
 //! 孤儿 `multi-accounts/<uuid>` 目录只读诊断、确定性重挂与 NTFS 零穿透安全清理。
 
 use crate::{
-    launch::multi_instance_repair::InstanceRepairReport, multi_account_process::AccountProcess,
-    multi_account_store as accounts, multi_launch::normalize_id,
-    multi_process_claim::scan_claimable, runtime::MultiServices,
-    storage::reparse_guard::is_forbidden_reparse,
+    launch::multi_instance_repair::InstanceRepairReport,
+    multi_account_process::AccountProcess,
+    multi_account_store as accounts,
+    multi_launch::normalize_id,
+    multi_process_claim::scan_claimable,
+    runtime::MultiServices,
+    storage::reparse_guard::{has_plain_file, is_forbidden_reparse},
 };
 use serde::Serialize;
 use std::{collections::HashSet, fs, io::ErrorKind, path::Path, time::UNIX_EPOCH};
@@ -159,7 +162,7 @@ pub fn list_orphan_accounts(services: &MultiServices) -> Result<Vec<OrphanAccoun
             account_id,
             has_profile_dir,
             has_game_dir,
-            has_ready_marker: has_game_dir && game.join(".pinganchong-ready").is_file(),
+            has_ready_marker: has_game_dir && has_plain_file(&game.join(".pinganchong-ready")),
             has_login_cache_hint: has_profile_dir && detect_login_cache_hint(&profile),
             junction_count: if has_profile_dir {
                 count_known_junctions(&profile)

@@ -60,12 +60,15 @@ pub struct ClaimScanReport {
     /// 本次扫描因账号或窗口冲突而被剔出 `claimed` 的所有账号 UUID（仅供核心层安全拦截，不改变外部 JSON）。
     #[serde(skip)]
     pub(crate) conflicted_account_ids: Vec<String>,
+    /// 本次扫描因账号或窗口冲突而被剔出 `claimed` 的所有窗口 UUID（仅供核心层安全拦截，不改变外部 JSON）。
+    #[serde(skip)]
+    pub(crate) conflicted_window_ids: Vec<String>,
 }
 
 /// 剔除同账号或同窗口被多个存活进程占用的冲突条目，严禁擅自猜测选其一。
 pub(crate) fn resolve_conflicts(
     candidates: Vec<ClaimedProcess>,
-) -> (Vec<ClaimedProcess>, Vec<String>, Vec<String>) {
+) -> (Vec<ClaimedProcess>, Vec<String>, Vec<String>, Vec<String>) {
     let mut by_account: BTreeMap<String, Vec<u32>> = BTreeMap::new();
     let mut by_window: HashMap<String, Vec<u32>> = HashMap::new();
     for item in &candidates {
@@ -99,6 +102,7 @@ pub(crate) fn resolve_conflicts(
     }
     let mut clean = Vec::new();
     let mut conflicted_accounts = Vec::new();
+    let mut conflicted_windows = Vec::new();
     for item in candidates {
         let account_ok = item
             .account_id
@@ -111,14 +115,22 @@ pub(crate) fn resolve_conflicts(
                 <= 1;
         if account_ok && window_ok {
             clean.push(item);
-        } else if let Some(account_id) = item.account_id {
-            let lower = account_id.to_ascii_lowercase();
-            if !conflicted_accounts.contains(&lower) {
-                conflicted_accounts.push(lower);
+        } else {
+            if let Some(account_id) = item.account_id {
+                let lower = account_id.to_ascii_lowercase();
+                if !conflicted_accounts.contains(&lower) {
+                    conflicted_accounts.push(lower);
+                }
+            }
+            if !item.process.window_id.is_empty() {
+                let lower_w = item.process.window_id.to_ascii_lowercase();
+                if !conflicted_windows.contains(&lower_w) {
+                    conflicted_windows.push(lower_w);
+                }
             }
         }
     }
-    (clean, conflicts, conflicted_accounts)
+    (clean, conflicts, conflicted_accounts, conflicted_windows)
 }
 
 /// 按需扫描系统中的阴阳师进程并执行 PEB 确定性归属认领（严禁在常规轮询中常驻调用）。
@@ -164,10 +176,12 @@ pub fn scan_claimable(
             }
         }
     }
-    let (claimed, conflicts, conflicted_accounts) = resolve_conflicts(raw_claimed);
+    let (claimed, conflicts, conflicted_accounts, conflicted_windows) =
+        resolve_conflicts(raw_claimed);
     report.claimed = claimed;
     report.conflicts = conflicts;
     report.conflicted_account_ids = conflicted_accounts;
+    report.conflicted_window_ids = conflicted_windows;
     Ok(report)
 }
 

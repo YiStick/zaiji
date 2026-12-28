@@ -4,17 +4,11 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { usePetModels } from '../src/features/desktop-pet/hooks/usePetModels';
 import type { PetShikigamiSkin } from '../src/features/desktop-pet/model/pet-shikigami-catalog';
-import type {
-  InstalledPetModel,
-  PetDownloadProgress,
-} from '../src/features/desktop-pet/services/pet-model-bridge';
+import type { InstalledPetModel } from '../src/features/desktop-pet/services/pet-model-bridge';
 
 const bridgeMocks = vi.hoisted(() => ({
   listInstalledPetModels: vi.fn<() => Promise<InstalledPetModel[]>>(),
-  downloadPetModel:
-    vi.fn<
-      (input: unknown, onProgress?: (p: PetDownloadProgress) => void) => Promise<InstalledPetModel>
-    >(),
+  downloadPetModel: vi.fn(),
   cancelPetModelDownload: vi.fn<(id: string) => Promise<boolean>>(),
   removePetModel: vi.fn<(id: string) => Promise<void>>(),
   clearPetModelStaging: vi.fn<() => Promise<number>>(),
@@ -108,12 +102,13 @@ describe('usePetModels 与 usePetDownloadSource 状态流转', () => {
       expect(ok).toBe(true);
     });
     await waitFor(() => expect(result.current.catalogStatus).toBe('ready'));
-
+    const unverifiedSkin = result.current.entries
+      .flatMap((e) => e.skins)
+      .find((s) => s.id !== firstSkin.id) as PetShikigamiSkin;
     await act(async () => {
-      expect(await result.current.downloadModel({ ...firstSkin, sha256: '' })).toBeNull();
+      expect(await result.current.downloadModel({ ...unverifiedSkin, sha256: '' })).toBeNull();
     });
     expect(result.current.error).toContain('校验值');
-
     const installed = installedFixture(firstSkin.id);
     bridgeMocks.downloadPetModel.mockImplementationOnce(async (_input, onProgress) => {
       onProgress?.({
@@ -192,7 +187,7 @@ describe('usePetModels 与 usePetDownloadSource 状态流转', () => {
       expect(await result.current.downloadModel({ ...skin, sha256: 'a'.repeat(64) })).toBeNull();
       await result.current.cancelDownload(skin.id);
       expect(await result.current.removeModel(skin.id)).toBe(false);
-      expect(await result.current.clearStaging()).toBe(0);
+      expect(await result.current.clearStaging()).toBeNull();
       expect(await result.current.importDevModels()).toEqual([]);
     });
     expect(result.current.error).toContain('本地导入模型失败');

@@ -1,8 +1,10 @@
 //! 残缺实例壳层非破坏性修复：补建缺失共享联接、顶层配置与就绪标记，保护已有 `Documents` 数据。
 
 use crate::{
-    multi_account_environment::private_directory_labeled, multi_launch::check_root,
-    multi_resources::SHARED, storage::reparse_guard::is_forbidden_reparse,
+    multi_account_environment::private_directory_labeled,
+    multi_launch::check_root,
+    multi_resources::SHARED,
+    storage::reparse_guard::{ensure_plain_marker_file, is_forbidden_reparse},
 };
 use serde::Serialize;
 use std::{fs, io::ErrorKind, os::windows::fs::MetadataExt, path::Path};
@@ -130,9 +132,7 @@ pub(crate) fn repair_verified_instance_shell(
     }
     for marker_name in [".resource-links-v2", ".pinganchong-ready"] {
         let marker = instance.join(marker_name);
-        if !marker.is_file() {
-            fs::write(&marker, b"1")
-                .map_err(|error| format!("无法写入实例标记 {marker_name}：{error}"))?;
+        if ensure_plain_marker_file(&marker, marker_name)? {
             report.marker_restored = true;
         }
     }

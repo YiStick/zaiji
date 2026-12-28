@@ -1,4 +1,4 @@
-/** @file 管理计算器和多开页面的首次加载及常驻挂载，切页继续保留表单和后台轮询。 */
+/** @file 管理计算器和多开页面的首次加载及常驻挂载，切页继续保留表单状态并按可见性收敛后台同步。 */
 import { lazy, memo, Suspense, useEffect, useState } from 'react';
 import type { AccountReadState } from '../features/account-read/overview';
 import { useBackgroundWindowTitles } from '../features/multi-launch/hooks/useBackgroundWindowTitles';
@@ -42,9 +42,9 @@ export const RetainedPages = memo(function RetainedPages({
   /** opened 仅记录访问事实，显示状态直接由 section 派生。 */
   const [calculatorOpened, setCalculatorOpened] = useState(false);
   const [multiOpened, setMultiOpened] = useState(false);
-  /** keepMultiMounted 表示多开页负责维护窗口；首次访问前由后台同步自动标题。 */
+  /** keepMultiMounted 表示多开页已挂载保活；切离多开页期间统一交由事件驱动同步已核对角色标题。 */
   const keepMultiMounted = section === 'windows' || multiOpened;
-  useBackgroundWindowTitles(multiAccounts.accounts, !keepMultiMounted);
+  useBackgroundWindowTitles(multiAccounts.accounts, section !== 'windows');
   useEffect(() => {
     if (section === soulCalculatorPage.id) setCalculatorOpened(true);
     if (section === 'windows') setMultiOpened(true);

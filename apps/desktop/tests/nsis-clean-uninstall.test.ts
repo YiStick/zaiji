@@ -33,6 +33,7 @@ it('模板生成精准注入维护页与前置摘联接护盾，清零上游 RmD
     '!insertmacro ZaijiFocusMaintenanceOption',
     '!insertmacro ZaijiPrepareSafeOldUninstall',
     '!insertmacro ZaijiAppendSafeOldUninstallArgs',
+    '!insertmacro ZaijiExecuteSafeOldUninstall',
     '!insertmacro ZaijiCheckReinstallUninstallResidual',
     '!insertmacro ZaijiPurgeAfterReinstallUninstall',
     '!insertmacro ZaijiOverrideZhCnStrings',
@@ -49,13 +50,13 @@ it('模板生成精准注入维护页与前置摘联接护盾，清零上游 RmD
   expect(template).not.toContain('ZaijiInitUninstallConfirm');
   expect(template).not.toContain('ZaijiForceUninstallDeleteData');
   expect(template.match(unsafeRmDirPattern) ?? []).toHaveLength(0);
-  expect(countOccurrences(template, '!insertmacro ZaijiReadPrevInstallLocation')).toBe(2);
+  expect(countOccurrences(template, '!insertmacro ZaijiReadPrevInstallLocation')).toBe(1);
   expect(template).toContain(
-    '      !insertmacro ZaijiPrepareSafeOldUninstall\n' +
-      '      !insertmacro ZaijiReadPrevInstallLocation\n' +
-      '      ReadRegStr $R1 SHCTX "${UNINSTKEY}" "UninstallString"\n' +
+    '    ${Else}\n' +
+      '      !insertmacro ZaijiPrepareSafeOldUninstall\n' +
       '      !insertmacro ZaijiAppendSafeOldUninstallArgs\n' +
-      '      StrCpy $R1 "$R1 _?=$4" ; append uninstall directory',
+      '      !insertmacro ZaijiExecuteSafeOldUninstall\n' +
+      '    ${EndIf}',
   );
   expect(template).toContain(
     '{{#each language_files}}\n  !include "{{this}}"\n{{/each}}\n!insertmacro ZaijiOverrideZhCnStrings',
@@ -108,7 +109,8 @@ it('installer-hooks.nsh 默认覆盖升级、手选先卸强传 /UPDATE /P、仅
     '${If} $R0 = 1',
     'StrCpy $ReinstallPageCheck 2',
     '!macro ZaijiAppendSafeOldUninstallArgs',
-    'StrCpy $R1 "$R1 /UPDATE /P"',
+    '!macro ZaijiExecuteSafeOldUninstall',
+    'ExecWait \'"$4\\uninstall.exe" /UPDATE /P _?=$4\' $0',
     '!macro ZaijiOverrideZhCnStrings',
     '!macro DEFINE_ZAIJI_SAFE_RMDIR_TREE UN',
     'StrCpy $1 $0 "" -1',

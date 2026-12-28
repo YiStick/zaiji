@@ -150,31 +150,30 @@ describe("@zaiji/logger 批次 3 全面脱敏加固与半开窗口刷盘闭环",
     await vi.advanceTimersByTimeAsync(0);
     expect(batches).toEqual([["trip-1"]]);
 
-    // 2. 冷却期满后发起 Half-Open 探测（挂起在飞行中），期间写入普通 INFO（未满批）
+    // 2. 冷却期满（500ms）自动触发 Half-Open 探测（挂起在飞行中），期间写入普通 INFO（未满批）
     fail = false;
     releaseProbe = () => {};
-    await vi.advanceTimersByTimeAsync(600);
-    transport.write(makeRecord("INFO", "probe-1"));
+    await vi.advanceTimersByTimeAsync(500);
     await Promise.resolve();
     transport.write(makeRecord("INFO", "during-probe-info"));
 
     // 放行探测成功：队列中的单条 INFO 应自动挂上 100ms 定时器并在到期后送达
-    releaseProbe();
+    const unlockFirst = releaseProbe;
     releaseProbe = null;
+    unlockFirst();
     await vi.advanceTimersByTimeAsync(0);
     expect(batches).toHaveLength(2);
     await vi.advanceTimersByTimeAsync(110);
     expect(batches[2]).toEqual(["during-probe-info"]);
 
-    // 3. 再次触发熔断，验证半开飞行期内写入 ERROR 在探测恢复瞬间立即续刷
+    // 3. 再次触发熔断，验证半开自动探测飞行期内写入 ERROR 在探测恢复瞬间立即续刷
     fail = true;
     transport.write(makeRecord("ERROR", "trip-2"));
     await vi.advanceTimersByTimeAsync(0);
 
     fail = false;
     releaseProbe = () => {};
-    await vi.advanceTimersByTimeAsync(600);
-    transport.write(makeRecord("INFO", "probe-2"));
+    await vi.advanceTimersByTimeAsync(500);
     await Promise.resolve();
     transport.write(makeRecord("ERROR", "during-probe-err"));
 
@@ -182,10 +181,7 @@ describe("@zaiji/logger 批次 3 全面脱敏加固与半开窗口刷盘闭环",
     releaseProbe = null;
     unlock();
     await vi.advanceTimersByTimeAsync(0);
-    expect(batches.slice(-2)).toEqual([
-      ["trip-2", "probe-2"],
-      ["during-probe-err"],
-    ]);
+    expect(batches.slice(-2)).toEqual([["trip-2"], ["during-probe-err"]]);
     transport.dispose?.();
   });
 });

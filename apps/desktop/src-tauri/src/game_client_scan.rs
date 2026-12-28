@@ -7,9 +7,13 @@ use windows_sys::Win32::{
 };
 use zaiji_multi_launch::window::multi_window_search;
 
-/// app 提供托管进程状态。窗口尚未出现或标题不可读时，仍返回该客户端。
+/// 枚举当前阴阳师进程及托管窗口标题（仅允许主工作台窗口调用）。
 #[tauri::command]
-pub(crate) async fn list_game_clients(app: tauri::AppHandle) -> Result<Vec<GameProcess>, String> {
+pub(crate) async fn list_game_clients(
+    window: tauri::WebviewWindow,
+    app: tauri::AppHandle,
+) -> Result<Vec<GameProcess>, String> {
+    crate::window_acl::require_main_window(&window)?;
     tauri::async_runtime::spawn_blocking(move || {
         // clients 是本轮检测结果；pids 来自核实过创建时间和进程路径的托管记录。
         let mut clients = super::list_game_clients()?;
@@ -74,6 +78,7 @@ fn distinguishable_title(title: &str) -> Option<&str> {
 mod tests {
     use super::distinguishable_title;
 
+    /// 仅展示用户自定义或带区服角色名的可区分窗口标题，过滤默认客户端名与纯序号后缀。
     #[test]
     fn only_distinguishable_captions_are_displayed() {
         for title in ["", "  ", "阴阳师", "阴阳师 01", "阴阳师客户端 6", "Onmyoji"] {

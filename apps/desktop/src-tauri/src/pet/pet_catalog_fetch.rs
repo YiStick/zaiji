@@ -9,21 +9,23 @@ pub(crate) use verify::{
 };
 
 use crate::{
-    pet_model_download_stream::build_download_client,
+    pet_model_download_stream::{build_download_client, precheck_url_target_dns_if_proxied},
     updater::verify::{PublicKeyStatus, configured_public_key},
 };
 use std::time::Duration;
-use tauri::State;
+use tauri::{State, WebviewWindow};
 
 /// 远程模型清单信封最大允许体积（2 MiB），防止异常响应耗尽内存。
 const MAX_CATALOG_BYTES: usize = 2 * 1024 * 1024;
 
-/// 校验并拉取远程 `pet-catalog.signed.json`，强制校验 Ed25519 签名后返回内部 JSON 清单文本。
+/// 校验并拉取远程 `pet-catalog.signed.json`（仅允许主工作台窗口发起），强制校验 Ed25519 签名后返回内部 JSON 清单文本。
 #[tauri::command]
 pub(crate) async fn fetch_remote_pet_catalog(
+    window: WebviewWindow,
     state: State<'_, VerifiedPetCatalogState>,
     url: String,
 ) -> Result<String, String> {
+    crate::window_acl::require_main_window(&window)?;
     let pubkey = match configured_public_key() {
         PublicKeyStatus::Configured(key) => key,
         PublicKeyStatus::Unconfigured => {
@@ -31,7 +33,8 @@ pub(crate) async fn fetch_remote_pet_catalog(
         }
         PublicKeyStatus::Invalid(msg) => return Err(msg),
     };
-    let parsed = normalize_signed_catalog_url(&url)?;
+    let normalized = normalize_signed_catalog_url(&url)?;
+    let parsed = precheck_url_target_dns_if_proxied(normalized.as_str()).await?;
     let client = build_download_client()?;
     let mut response = client
         .get(parsed)

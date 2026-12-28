@@ -56,23 +56,32 @@ class ProbeTests(unittest.TestCase):
             ],
         )
 
-    # 验证技能字段筛选、长度约束和单条异常不影响其余技能。
+    # 验证技能探针仅只读访问静态 data 字典（严禁调用 getSkillData），且保持字段筛选、长度约束与单条异常隔离。
     def test_skill_probe_preserves_fields_and_failure_isolation(self):
-        def lookup(skill_id, level, awake):
-            self.assertEqual((level, awake), (1, False))
-            if skill_id == 2732:
-                raise ValueError('缺失技能')
-            return {'icon': '真实路径', 'desc': '字' * 350, 'unrelated': 7}
+        class SkillDataTable(dict):
+            def get(self, key, default=None):
+                if key in (2732, (2732, 1)):
+                    raise ValueError('缺失技能')
+                if isinstance(key, int):
+                    return {'icon': '真实路径', 'desc': '字' * 350, 'unrelated': 7}
+                return default
 
+        forbidden_call = Mock(side_effect=AssertionError('远程线程严禁调用 skills.getSkillData'))
         script = (ROOT / 'inspect-collection/src/probe.py').read_text(encoding='utf-8')
         with tempfile.TemporaryDirectory(prefix='zaiji-skill-') as tmp_dir:
             probe_dir = pathlib.Path(tmp_dir) / 'inspect-collection'
             probe_dir.mkdir()
             namespace = {'__probe_root__': str(probe_dir)}
             with patch.dict(
-                sys.modules, {'com.data.cdata.skill': types.SimpleNamespace(getSkillData=lookup)}
+                sys.modules,
+                {
+                    'com.data.cdata.skill': types.SimpleNamespace(
+                        data=SkillDataTable(), getSkillData=forbidden_call
+                    )
+                },
             ):
                 exec(compile(script, '<skill-probe>', 'exec'), namespace)
+            forbidden_call.assert_not_called()
             saved = json.loads((pathlib.Path(tmp_dir) / 'skill-icon-probe.json').read_text('utf-8'))
         self.assertEqual(saved['2732'], {'error': '缺失技能'})
         self.assertEqual(saved['6111'], {'icon': '真实路径', 'desc': '字' * 300})

@@ -116,11 +116,10 @@ export function validateSnapshotFields(raw: Record<string, unknown>): Record<str
     if (!isPlainRecord(out.foster_records)) {
       throw new Error('快照字段「foster_records」格式无效：预期为对象。');
     }
-    if (out.foster_records.my !== undefined && out.foster_records.my !== null) {
-      assertObjectArray(out.foster_records.my, 'foster_records.my');
-    }
-    if (out.foster_records.friend !== undefined && out.foster_records.friend !== null) {
-      assertObjectArray(out.foster_records.friend, 'foster_records.friend');
+    for (const key of ['my_records', 'friend_records', 'my', 'friend'] as const) {
+      if (out.foster_records[key] !== undefined && out.foster_records[key] !== null) {
+        assertObjectArray(out.foster_records[key], `foster_records.${key}`);
+      }
     }
   }
 

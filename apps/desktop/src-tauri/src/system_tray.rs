@@ -31,7 +31,7 @@ pub(crate) fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
                     );
                 }
             }
-            "quit-app" => crate::app_windows::quit_pingan_pet(app.clone()),
+            "quit-app" => crate::app_windows::exit_application(app),
             _ => {}
         })
         // tray 为唯一托盘实例，event 用于识别左键释放，避免右键菜单触发恢复。

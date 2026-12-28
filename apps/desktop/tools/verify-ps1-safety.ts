@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lexPowerShell } from './ps1-lexer.ts';
 
 /** 单条 PowerShell 安全违规记录。 */
 export interface Ps1SafetyViolation {
@@ -20,9 +21,9 @@ const LEGACY_STRICT_MODE_EXEMPT = new Set<string>([
   'apps/desktop/tools/verify-installer-payload.ps1',
 ]);
 
-/** 匹配 PowerShell 动态代码执行原语（含模块限定名、[ScriptBlock]::Create 与 InvokeScript）。 */
+/** 匹配 PowerShell 动态代码执行原语（含直调、括号/块紧邻调用、`&`/`.` 字符串命令调用、`[ScriptBlock]::Create` 与 `InvokeScript`）。 */
 const FORBIDDEN_DYNAMIC_EXEC =
-  /(?:(?:^|[\s;|&(])(?:Microsoft\.PowerShell\.Utility\\)?(?:Invoke-Expression|iex)(?:\s|$)|\[\s*(?:System\.Management\.Automation\.)?ScriptBlock\s*\]\s*::\s*Create\b|\.InvokeCommand\.InvokeScript\b)/im;
+  /(?:(?:^|[\s;|&({])(?:Microsoft\.PowerShell\.Utility\\)?(?:Invoke-Expression|iex)(?=[\s;|&)}()]|$)|(?:^|[\s;|&({])[&.]\s*['"\u2018-\u201E](?:Microsoft\.PowerShell\.Utility\\)?(?:Invoke-Expression|iex)['"\u2018-\u201E]|\[\s*(?:System\.Management\.Automation\.)?ScriptBlock\s*\]\s*::\s*Create\b|\.InvokeCommand\.InvokeScript\b)/im;
 
 /** 匹配 PowerShell 错误即停声明。 */
 const ERROR_ACTION_STOP = /\$ErrorActionPreference\s*=\s*['"]Stop['"]/;
@@ -30,34 +31,9 @@ const ERROR_ACTION_STOP = /\$ErrorActionPreference\s*=\s*['"]Stop['"]/;
 /** 匹配 PowerShell 严格模式声明。 */
 const STRICT_MODE_LATEST = /Set-StrictMode\s+-Version\s+Latest/i;
 
-/** 剥离 PowerShell `<# ... #>` 块注释与 `#` 行注释（跳过引号内 `#`），防止注释伪造安全声明。 */
+/** 剥离 PowerShell 注释、掩码非 Stop 字符串字面量并还原反引号命令混淆，防止注释伪造或字符串对包裹绕过。 */
 export function stripPowerShellComments(source: string): string {
-  const withoutBlocks = source.replace(/<#[\s\S]*?#>/g, '');
-  return withoutBlocks
-    .split(/\r?\n/)
-    .map((line) => {
-      let quote: "'" | '"' | null = null;
-      for (let i = 0; i < line.length; i += 1) {
-        const ch = line[i]!;
-        if (quote !== null) {
-          if (quote === '"' && ch === '`') {
-            i += 1;
-          } else if (quote === "'" && ch === "'" && line[i + 1] === "'") {
-            i += 1;
-          } else if (ch === quote) {
-            quote = null;
-          }
-          continue;
-        }
-        if (ch === "'" || ch === '"') {
-          quote = ch;
-        } else if (ch === '#') {
-          return line.slice(0, i);
-        }
-      }
-      return line;
-    })
-    .join('\n');
+  return lexPowerShell(source).maskedForSafety;
 }
 
 /**

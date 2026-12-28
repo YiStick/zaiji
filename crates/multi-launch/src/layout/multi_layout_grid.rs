@@ -1,5 +1,8 @@
 // 整齐网格三模式契约与自适应尺寸计算，适配多显示器与多 DPI 边框。
-use super::{FrameInsets, autofit_horizontal_insets, autofit_vertical_inset, valid_size};
+use super::{
+    FrameInsets, WORK_COORD_LIMIT, autofit_horizontal_insets, autofit_vertical_inset, clamp_i32,
+    valid_size, valid_work_rect,
+};
 use windows_sys::Win32::Foundation::RECT;
 
 pub use super::grid_place::grid_positions;
@@ -74,67 +77,58 @@ impl GridOptions {
     }
 }
 
-/// 将可用跨度按槽数与间距整数均分，返回第 index 槽的 `[start, end)`，无舍入像素丢失。
-pub(super) fn slot_span(
-    origin: i32,
-    usable: i32,
-    count: usize,
-    gap: i32,
-    index: usize,
-) -> (i32, i32) {
-    let n = count.max(1) as i64;
-    let i = index as i64;
-    let total_gap = (n - 1) * gap as i64;
-    let space = (usable as i64 - total_gap).max(n);
-    let left = origin as i64 + i * gap as i64 + (space * i) / n;
-    let right = origin as i64 + i * gap as i64 + (space * (i + 1)) / n;
-    (left as i32, right as i32)
+/// 将可用跨度按槽数与间距在 `i64` 域整数均分，返回第 index 槽的 `[start, end)`，无舍入像素丢失。
+#[rustfmt::skip]
+pub(super) fn slot_span(origin: i32, usable: i32, count: usize, gap: i32, index: usize) -> (i32, i32) {
+    let n = i64::try_from(count.max(1)).unwrap_or(i64::MAX);
+    let i = i64::try_from(index).unwrap_or(i64::MAX);
+    let gap64 = i64::from(gap.max(0));
+    let space = i64::from(usable).saturating_sub((n - 1).saturating_mul(gap64)).max(n);
+    let base = i64::from(origin).saturating_add(i.saturating_mul(gap64));
+    (clamp_i32(base.saturating_add(space.saturating_mul(i) / n)), clamp_i32(base.saturating_add(space.saturating_mul(i.saturating_add(1)) / n)))
 }
 
-/// 按对齐方向将长度为 `size` 的可见段放入 `[slot_left, slot_right)` 内。
+/// 按对齐方向将长度为 `size` 的可见段在 `i64` 域放入 `[slot_left, slot_right)` 内。
 pub(super) fn align_in_span(slot_left: i32, slot_right: i32, size: i32, align: GridAlign) -> i32 {
-    let span = slot_right - slot_left;
-    match align {
-        GridAlign::Start => slot_left,
-        GridAlign::Center => slot_left + (span - size) / 2,
-        GridAlign::End => slot_right - size,
-    }
+    let (sl, sr, sz) = (i64::from(slot_left), i64::from(slot_right), i64::from(size));
+    let pos = match align {
+        GridAlign::Start => sl,
+        GridAlign::Center => sl + (sr - sl - sz) / 2,
+        GridAlign::End => sr - sz,
+    };
+    clamp_i32(pos)
 }
 
 /// 自适应网格下根据目标显示器单元格与实时 DPI 装饰开销计算目标客户区宽高。
 #[allow(clippy::too_many_arguments)]
+#[rustfmt::skip]
 pub fn autofit_client_size(
-    work: RECT,
-    count: usize,
-    index: usize,
-    columns: usize,
-    gap: i32,
-    margin: i32,
-    extra_w: i32,
-    extra_h: i32,
-    frame: FrameInsets,
-    keep_aspect: bool,
+    work: RECT, count: usize, index: usize, columns: usize, gap: i32, margin: i32,
+    extra_w: i32, extra_h: i32, frame: FrameInsets, keep_aspect: bool,
 ) -> Result<(i32, i32), String> {
-    if count == 0 || columns == 0 || index >= count {
+    if !valid_work_rect(work) || gap < 0 || margin < 0 {
+        return Err("目标显示器工作区尺寸或留白参数无效。".into());
+    }
+    let max_n = WORK_COORD_LIMIT as usize;
+    if count == 0 || columns == 0 || index >= count || count > max_n || columns > max_n {
         return Err("自适应网格窗口数量或列数无效。".into());
     }
-    let rows = count.div_ceil(columns).max(1);
-    let col = index % columns;
-    let row = index / columns;
-    let usable_w = (work.right - work.left - 2 * margin).max(1);
-    let usable_h = (work.bottom - work.top - 2 * margin).max(1);
-    let (sl, sr) = slot_span(work.left + margin, usable_w, columns, gap, col);
-    let (st, sb) = slot_span(work.top + margin, usable_h, rows, gap, row);
+    let (rows, col, row, margin64) = (count.div_ceil(columns).max(1), index % columns, index / columns, i64::from(margin));
+    let usable_w = clamp_i32((i64::from(work.right) - i64::from(work.left) - 2 * margin64).max(1));
+    let usable_h = clamp_i32((i64::from(work.bottom) - i64::from(work.top) - 2 * margin64).max(1));
+    let (sl, sr) = slot_span(clamp_i32(i64::from(work.left) + margin64), usable_w, columns, gap, col);
+    let (st, sb) = slot_span(clamp_i32(i64::from(work.top) + margin64), usable_h, rows, gap, row);
     // 仅扣除可藏入屏外或合法共享的透明细边框，顶部保持在工作区内且行间至多共享 1 层透明细边框。
     let (h_left, h_right) = autofit_horizontal_insets(col, columns, frame, gap, margin);
     let v_inset = autofit_vertical_inset(row, rows, frame, gap, margin);
-    let vis_extra_w = (extra_w - h_left - h_right).max(0);
-    let vis_extra_h = (extra_h - v_inset).max(0);
-    let avail_cw = (sr - sl) - vis_extra_w;
-    let avail_ch = (sb - st) - vis_extra_h;
-    if avail_cw < 320 || avail_ch < 200 {
+    let vis_extra_w = (i64::from(extra_w) - i64::from(h_left) - i64::from(h_right)).max(0);
+    let vis_extra_h = (i64::from(extra_h) - i64::from(v_inset)).max(0);
+    let avail_cw64 = i64::from(sr) - i64::from(sl) - vis_extra_w;
+    let avail_ch64 = i64::from(sb) - i64::from(st) - vis_extra_h;
+    if avail_cw64 < 320 || avail_ch64 < 200 {
         return Err("目标显示器单元格过小（不足 320 × 200），请减少同屏窗口数或调整列数。".into());
     }
+    let (avail_cw, avail_ch) = (clamp_i32(avail_cw64), clamp_i32(avail_ch64));
     let (cw, ch) = if keep_aspect {
         if avail_cw as i64 * 9 <= avail_ch as i64 * 16 {
             let h = (((avail_cw as i64 * 9) + 8) / 16) as i32;
@@ -157,36 +151,34 @@ pub fn autofit_client_size(
 mod tests;
 
 #[cfg(test)]
+#[rustfmt::skip]
 mod zero_guard_tests {
     use super::*;
     use crate::multi_layout_math::WindowSize;
 
     #[test]
-    fn guards_against_zero_columns_and_empty_windows() {
-        let work = RECT {
-            left: 0,
-            top: 0,
-            right: 1920,
-            bottom: 1080,
-        };
-        assert!(
-            autofit_client_size(work, 0, 0, 2, 0, 0, 0, 0, FrameInsets::default(), true).is_err()
-        );
-        assert!(
-            autofit_client_size(work, 2, 0, 0, 0, 0, 0, 0, FrameInsets::default(), true).is_err()
-        );
-        assert!(
-            grid_positions(work, &[], &[], 0, 0, 0, GridOptions::default())
-                .unwrap()
-                .is_empty()
-        );
-        let w = [WindowSize {
-            id: "1".into(),
-            width: 640,
-            height: 480,
-            x: 0,
-            y: 0,
-        }];
+    fn guards_against_zero_columns_invalid_work_rects_and_extreme_coords() {
+        let work = RECT { left: 0, top: 0, right: 1920, bottom: 1080 };
+        assert!(autofit_client_size(work, 0, 0, 2, 0, 0, 0, 0, FrameInsets::default(), true).is_err());
+        assert!(autofit_client_size(work, 2, 0, 0, 0, 0, 0, 0, FrameInsets::default(), true).is_err());
+        assert!(grid_positions(work, &[], &[], 0, 0, 0, GridOptions::default()).unwrap().is_empty());
+        let w = [WindowSize { id: "1".into(), width: 640, height: 480, x: 0, y: 0 }];
         assert!(grid_positions(work, &w, &[], 0, 0, 0, GridOptions::default()).is_err());
+        assert!(grid_positions(work, &w, &[], 1, -1, 0, GridOptions::default()).is_err());
+        assert!(grid_positions(work, &w, &[], 1, 0, -5, GridOptions::default()).is_err());
+
+        for bad in [
+            RECT { left: 1000, top: 0, right: 500, bottom: 1080 },
+            RECT { left: 0, top: 500, right: 1920, bottom: 500 },
+            RECT { left: i32::MIN, top: 0, right: i32::MAX, bottom: 1080 },
+        ] {
+            assert!(autofit_client_size(bad, 2, 0, 2, 0, 0, 0, 0, FrameInsets::default(), true).is_err());
+            assert!(grid_positions(bad, &w, &[], 1, 0, 0, GridOptions::default()).is_err());
+        }
+        assert_eq!(align_in_span(i32::MIN + 10, i32::MAX - 10, -100, GridAlign::Center), 49);
+        let huge_cols = (i64::MAX as usize) + 1;
+        let _ = slot_span(0, 1920, huge_cols, 4, huge_cols);
+        assert!(autofit_client_size(work, usize::MAX, 0, huge_cols, 0, 0, 0, 0, FrameInsets::default(), true).is_err());
+        assert!(grid_positions(work, &w, &[], huge_cols, 0, 0, GridOptions { style: GridStyle::Columns, ..GridOptions::default() }).is_err());
     }
 }

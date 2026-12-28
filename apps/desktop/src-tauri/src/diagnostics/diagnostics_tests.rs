@@ -142,12 +142,22 @@ fn exports_sanitized_diagnostic_zip_archive() {
     drop(jsonl_entry);
     drop(archive);
 
-    // 验证斜杠、ProgramData、跨用户目录和 UNC 路径均被诊断包目标校验拦截。
-    assert!(super::validate_diagnostic_destination("C:/Windows/pwn.zip").is_err());
-    assert!(super::validate_diagnostic_destination("C:/ProgramData/pwn.zip").is_err());
-    assert!(super::validate_diagnostic_destination(r"C:\Users\__Other_Account__\pwn.zip").is_err());
-    assert!(super::validate_diagnostic_destination(r"\\?\C:\Windows\pwn.zip").is_err());
-    assert!(super::validate_diagnostic_destination(r"\\attacker\share\pwn.zip").is_err());
+    // 验证 ADS、混合斜杠 UNC、设备前缀、保留名及变体、ProgramData、Users 根与跨用户目录均被拦截，合法本地路径正常放行。
+    #[rustfmt::skip]
+    let bad_paths = [
+        r"C:\pwn.zip", "C:/Windows/pwn.zip", "C:/ProgramData/pwn.zip", r"C:\Users\pwn.zip", r"C:\Users\__Other_Account__\pwn.zip",
+        r"\\?\C:\Windows\pwn.zip", "//?/C:/out/pwn.zip", r"\\attacker\share\pwn.zip", r"/\attacker\share\pwn.zip",
+        r"C:\out\CON.zip", r"C:\out\CON .zip", r"C:\out\CONIN$.zip", "C:\\out\\COM\u{00b9}.zip",
+        &format!("{}:ads.zip", dir.join("bundle.zip").display()), &format!("{}\\pwn.zip ", dir.display()),
+    ];
+    for bad in bad_paths {
+        assert!(
+            super::validate_diagnostic_destination(bad).is_err(),
+            "应拦截：{bad}"
+        );
+    }
+    let ok_zip = dir.join("ok-bundle.zip");
+    assert!(super::validate_diagnostic_destination(&ok_zip.to_string_lossy()).is_ok());
 
     let _ = fs::remove_dir_all(dir);
 }

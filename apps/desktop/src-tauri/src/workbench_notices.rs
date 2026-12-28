@@ -3,12 +3,15 @@
 use crate::http_fetch::{fetch_bounded_bytes, shared_https_no_redirect_client};
 use std::time::Duration;
 
-// SITE 仅接受固定 HTTPS 来源；公告使用该目录自己的 23024 栏目编号。
+/// 网易《阴阳师》官网唯一固定受信任 HTTPS 源站。
 const SITE: &str = "https://yys.163.com";
+/// 官网正式服维护更新公告列表页固定目录路径。
 const INDEX_PATH: &str = "/news/update/";
+/// 正式服维护公告文章文件名固定栏目编号前缀。
 const ARTICLE_PREFIX: &str = "23024_";
-// 超时和响应大小分别限制一次请求的等待时间及内存占用。
+/// 单次官网公告 HTTP 请求总超时上限。
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(8);
+/// 单篇官网公告 HTML 响应允许读取的最大字节数（512 KiB）。
 const MAX_HTML_BYTES: usize = 512 * 1024;
 
 /// 检查 article_path 是公告目录内的日期与文章编号，不接受完整网址、参数或跳转地址。
@@ -31,10 +34,14 @@ fn valid_article_path(article_path: &str) -> bool {
         })
 }
 
-/// article_path 省略时下载目录，否则下载已核实格式的公告页。
+/// article_path 省略时下载目录，否则下载已核实格式的公告页（仅允许主工作台窗口调用）。
 /// 公开内容以 UTF-8 HTML 返回；命令不接收账号或任何身份参数。
 #[tauri::command]
-pub(crate) async fn fetch_workbench_notice(article_path: Option<String>) -> Result<String, String> {
+pub(crate) async fn fetch_workbench_notice(
+    window: tauri::WebviewWindow,
+    article_path: Option<String>,
+) -> Result<String, String> {
+    crate::window_acl::require_main_window(&window)?;
     // path 在拼接之前校验，固定主机之外无法指定其他请求目标。
     let path = match article_path.as_deref() {
         Some(path) if valid_article_path(path) => path,

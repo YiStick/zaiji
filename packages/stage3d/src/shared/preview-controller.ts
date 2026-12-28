@@ -7,14 +7,12 @@ import {
   type AnimationClip,
   type AnimationMixer,
   type Object3D,
-  type WebGLRenderer,
 } from "three";
 import {
   DEFAULT_STAGE3D_QUALITY,
   applyStageModelQuality,
   createStageFrameLoop,
   createStagePowerTracker,
-  createStageWebGLRenderer,
   normalizeStage3DQuality,
   readStageMaterialQuality,
   releaseRendererContext,
@@ -22,6 +20,8 @@ import {
 } from "../core/index.ts";
 import {
   NOOP_PREVIEW_STAGE,
+  clearPreviewFrame,
+  createPreviewRendererOrNull,
   loadAndMountPreviewModel,
   syncPreviewRendererSize,
   teardownPreviewModel,
@@ -44,18 +44,10 @@ export function createStagePreviewStage(
   let quality = normalizeStage3DQuality(
     options.quality ?? DEFAULT_STAGE3D_QUALITY,
   );
-  let renderer: WebGLRenderer;
-  try {
-    renderer = createStageWebGLRenderer(canvas, {
-      antialias: true,
-      powerPreference: "low-power",
-    });
-  } catch (reason) {
-    options.onError?.(`3D 预览初始化失败：${String(reason)}`);
-    return NOOP_PREVIEW_STAGE;
-  }
-  const scene = new Scene();
-  const camera = new PerspectiveCamera(30, 1, 0.1, 400);
+  const maybeRenderer = createPreviewRendererOrNull(canvas, options.onError);
+  if (!maybeRenderer) return NOOP_PREVIEW_STAGE;
+  const renderer = maybeRenderer;
+  const [scene, camera] = [new Scene(), new PerspectiveCamera(30, 1, 0.1, 400)];
   const power = createStagePowerTracker(quality, "stage");
   let model: Object3D | undefined;
   let mixer: AnimationMixer | undefined;
@@ -122,16 +114,19 @@ export function createStagePreviewStage(
     wake();
     return true;
   }
+  function resetMountedState(): void {
+    model = mixer = undefined;
+    currentActionName = pendingAction = undefined;
+    currentAction = null;
+    readyEmitted = false;
+  }
   function mountModel(next: StagePreviewModelInput): void {
+    const hadMountedModel = Boolean(model);
     loadAbort?.abort();
     teardownPreviewModel(model, mixer, clipByName);
-    [model, mixer, currentAction, currentActionName, readyEmitted] = [
-      undefined,
-      undefined,
-      null,
-      undefined,
-      false,
-    ];
+    resetMountedState();
+    if (hadMountedModel && !isStopped())
+      clearPreviewFrame(renderer, scene, camera);
     loadAbort = new AbortController();
     loadAndMountPreviewModel({
       modelUrl: next.modelUrl,
@@ -165,7 +160,11 @@ export function createStagePreviewStage(
   mountModel(options);
   return {
     playAction: (clipName) =>
-      mixer ? startClip(clipName) : ((pendingAction = clipName), true),
+      isStopped()
+        ? false
+        : mixer
+          ? startClip(clipName)
+          : ((pendingAction = clipName), true),
     setModel(next) {
       if (isStopped()) return;
       orbit.reset(next.yaw ?? 0);
@@ -183,12 +182,9 @@ export function createStagePreviewStage(
       if (fullyDisposed) return;
       [fullyDisposed, halted] = [true, true];
       loadAbort?.abort();
-      [loadAbort, model, mixer, currentAction] = [
-        null,
-        (teardownPreviewModel(model, mixer, clipByName), undefined),
-        undefined,
-        null,
-      ];
+      loadAbort = null;
+      teardownPreviewModel(model, mixer, clipByName);
+      resetMountedState();
       stopDpr();
       loop.dispose();
       observer.disconnect();

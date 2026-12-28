@@ -43,11 +43,14 @@ impl MultiEventSink for TauriEventSink {
 
     fn on_open_binding_foreground(&self) {
         let _ = self.0.emit_to("main", "open-multi-binding", ());
-        if let Some(window) = self.0.get_webview_window("main") {
-            let _ = window.show();
-            let _ = window.unminimize();
-            let _ = window.set_focus();
-        }
+        let handle = self.0.clone();
+        let _ = self.0.run_on_main_thread(move || {
+            if let Some(window) = handle.get_webview_window("main") {
+                let _ = window.show();
+                let _ = window.unminimize();
+                let _ = window.set_focus();
+            }
+        });
     }
 
     fn on_workload_changed(&self, busy: bool) {
@@ -58,14 +61,22 @@ impl MultiEventSink for TauriEventSink {
 /// 桥接宿主 `ReaderPaths` 到纯 Rust 绑定监听读取组件定位器。
 struct DesktopBindingReaderLocator;
 
+type RuntimePinPair = Arc<(std::fs::File, std::fs::File)>;
+
 impl BindingReaderLocator for DesktopBindingReaderLocator {
     fn resolve(&self) -> Result<BindingReaderPaths, String> {
-        let paths = crate::reader_paths::ReaderPaths::current()?;
-        Ok(BindingReaderPaths {
-            root: paths.root,
-            launcher: paths.launcher,
-            identity_agent: paths.identity_agent,
-        })
+        self.resolve_pinned().map(|(p, _)| p)
+    }
+
+    fn resolve_pinned(&self) -> Result<(BindingReaderPaths, Option<RuntimePinPair>), String> {
+        let p = crate::reader_paths::ReaderPaths::current()?;
+        #[rustfmt::skip]
+        let out = BindingReaderPaths { root: p.root, launcher: p.launcher, identity_agent: p.identity_agent };
+        Ok((out, p.runtime_pin))
+    }
+
+    fn lock_launcher(&self, launcher: &std::path::Path) -> Result<Option<std::fs::File>, String> {
+        crate::reader_paths::ReaderPaths::lock_verified_launcher(launcher).map(Some)
     }
 }
 

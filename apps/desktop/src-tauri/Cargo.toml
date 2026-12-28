@@ -31,8 +31,7 @@ tauri-build = { version = "2", features = [] }
 # 纯 Rust 多开核心子包（零 Tauri 依赖），负责窗口布局、启动编排、音频与账号进程托管。
 zaiji-multi-launch = { path = "../../../crates/multi-launch" }
 tauri = { version = "2", features = ["tray-icon"] }
-# 单实例按应用标识识别，测试版与正式版共用同一个崽记窗口。
-tauri-plugin-single-instance = { version = "2.5.5", default-features = false }
+# 单实例通过自研纯 Win32 模块（single_instance_win32）实现，保持 com.zaiji.desktop-sim/sic/siw 协议兼容且零跨平台 D-Bus 依赖。
 tauri-plugin-window-state = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -54,8 +53,10 @@ windows-sys = { version = "0.61", features = [
     "Win32_Security_Authorization",
     "Win32_Storage_FileSystem",
     "Win32_System_Com",
+    "Win32_System_DataExchange",
     "Win32_System_Diagnostics_Debug",
     "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_LibraryLoader",
     "Win32_System_Registry",
     "Win32_System_SystemInformation",
     "Win32_System_Threading",

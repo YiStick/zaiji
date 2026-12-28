@@ -82,15 +82,20 @@ pub(crate) fn clear_staging_in(
     Ok(freed)
 }
 
-/// Tauri 命令：清理未在下载中的 `.staging` 残留文件，返回释放的磁盘字节数。
+/// Tauri 命令：在阻塞线程池独占持有清理守卫并清理未在下载中的 `.staging` 残留文件，返回释放字节数。
 #[tauri::command]
-pub(crate) fn clear_pet_model_staging(
+pub(crate) async fn clear_pet_model_staging(
     window: WebviewWindow,
     app: AppHandle,
     downloads: State<'_, PetDownloadState>,
 ) -> Result<u64, String> {
     crate::window_acl::require_main_window(&window)?;
-    let staging = staging_root(&app)?;
-    let active = downloads.active_ids()?;
-    clear_staging_in(&staging, &active)
+    let (clean_guard, active) = downloads.try_begin_staging_clean()?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let _clean_guard = clean_guard;
+        let staging = staging_root(&app)?;
+        clear_staging_in(&staging, &active)
+    })
+    .await
+    .map_err(|error| format!("清理模型暂存目录任务中止：{error}"))?
 }

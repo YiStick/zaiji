@@ -59,7 +59,7 @@ export function parsePositiveInt(value: unknown): number | null {
 export function buildAccountHeroIndex(
   snapshot: AccountSnapshot | null | undefined,
 ): AccountHeroIndex | null {
-  if (!snapshot || !Array.isArray(snapshot.heroes)) return null;
+  if (!snapshot || Boolean(snapshot.errors?.heroes) || !Array.isArray(snapshot.heroes)) return null;
   /** heroesById 过滤主角阴阳师、英杰及独立御灵记录，同时兼容省略 name 字段的式神记录。 */
   const heroesById = new Map<string, CharacterRecord[]>();
   for (const hero of snapshot.heroes) {
@@ -71,9 +71,10 @@ export function buildAccountHeroIndex(
     list.push(hero);
     heroesById.set(key, list);
   }
-  const collectedIds = Array.isArray(snapshot.collected_hero_ids)
-    ? new Set(snapshot.collected_hero_ids.map((id) => String(id)))
-    : null;
+  const collectedIds =
+    !snapshot.errors?.collected_hero_ids && Array.isArray(snapshot.collected_hero_ids)
+      ? new Set(snapshot.collected_hero_ids.map((id) => String(id)))
+      : null;
   return { heroesById, collectedIds };
 }
 
