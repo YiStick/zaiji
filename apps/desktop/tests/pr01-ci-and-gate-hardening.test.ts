@@ -187,6 +187,8 @@ describe('PR-01 — 门禁词法防绕过、CI 零盲区与正反双极回归测
     expect(ciYml).toContain('pnpm audit');
     const releaseYml = readFileSync(join(repoRoot, '.github/workflows/release.yml'), 'utf8');
     expect(releaseYml).toContain('release not found|HTTP 404');
+    const resetMatches = releaseYml.match(/^\s*\$global:LASTEXITCODE\s*=\s*0\s*$/gm) ?? [];
+    expect(resetMatches.length).toBeGreaterThanOrEqual(2);
     expect(releaseYml).toContain('$actualAssetNames.Count -ne $verifiedNames.Count');
     expect(readFileSync(join(repoRoot, 'apps/desktop/src-tauri/Cargo.toml'), 'utf8')).not.toContain(
       'tauri-plugin-single-instance',

@@ -79,6 +79,8 @@ jobs:
               throw "查询目标 Release ($tagName) 状态失败（严禁在 API 异常时盲目继续构建）：$relText"
             }
             $relExists = $false
+            # 预期 404 后重置原生退出码，避免 pwsh 步骤尾部残留 $LASTEXITCODE = 1 误判整步失败。
+            $global:LASTEXITCODE = 0
           } else {
             $relExists = -not [string]::IsNullOrWhiteSpace($relText)
           }
@@ -335,6 +337,8 @@ jobs:
               throw "发布阶段复核目标 Release ($tag) 状态失败：$relText"
             }
             $exists = $false
+            # 预期 404 后重置原生退出码，确保后续分支无残留失败退出码。
+            $global:LASTEXITCODE = 0
           } else {
             $exists = -not [string]::IsNullOrWhiteSpace($relText)
           }
