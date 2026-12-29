@@ -1,4 +1,4 @@
-/** @file @zaiji/ui 8 类分层字体栈（含阴阳师客户端古风与平安雅宋栈）、字风/字号偏好与 12 级文字角色矩阵。 */
+/** @file @zaiji/ui 8 类分层开源字体栈（SIL OFL 1.1）、5 档字风偏好与 12 级文字角色矩阵。 */
 export {
   FONT_SCALE_FACTORS,
   FONT_SCALE_PRESETS,
@@ -19,21 +19,21 @@ export {
   type FontStylePreset,
 } from "./font-preferences.ts";
 
-/** 分层字体栈 CSS 变量名与回退序列（game 直连客户端原版方正北魏楷书与田氏颜体，serif 提供平安雅宋衬线栈）。 */
+/** 分层字体栈 CSS 变量名与回退序列（全部绑定合规去保留名 WOFF2 子集与系统优雅回退）。 */
 export const FONT_FAMILY_TOKENS = {
   sans: "'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif",
   numeric:
     "'ZaijiInterNum', 'Inter', 'Segoe UI Variable Display', 'SF Pro Display', var(--z-font-sans)",
   display:
-    "'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif",
+    "'ZaijiFangsong', 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif",
   serif:
-    "'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif",
-  game: "'ZaijiOnmyojiUI', 'FZBeiWeiKaiShu-S19', '方正北魏楷书_GBK', 'ZaijiOnmyojiDisplay', 'Tianshi-Yanti', '田氏颜体大字库', 'STKaiti', '华文楷体', 'FZLiBian-S02S', 'Noto Serif SC', serif",
+    "'ZaijiFangsong', 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif",
+  game: "'ZaijiWenKai', 'ZaijiBrush', 'STKaiti', '华文楷体', 'KaiTi', 'Noto Serif SC', serif",
   rarity:
-    "'ZaijiOnmyojiDisplay', 'Tianshi-Yanti', '田氏颜体大字库', 'ZaijiOnmyojiUI', 'FZBeiWeiKaiShu-S19', '方正北魏楷书_GBK', 'Cinzel', 'Georgia', serif",
-  mono: "'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', 'Consolas', monospace",
+    "'ZaijiBrush', 'ZaijiWenKai', 'STKaiti', '华文楷体', 'Cinzel', 'Georgia', serif",
+  mono: "'ZaijiMonoNum', 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', 'Consolas', var(--z-font-sans-base), monospace",
   rounded:
-    "'FZZhunYuan-M02S', 'YouYuan', 'Hiragino Maru Gothic ProN', 'PingFang SC', var(--z-font-sans)",
+    "'ZaijiMarker', 'YouYuan', 'Hiragino Maru Gothic ProN', 'PingFang SC', var(--z-font-sans-base)",
 } as const;
 
 /** 全站允许使用的 4 档标准字重阶梯（禁用 300 Light 与 800/900 Black）。 */

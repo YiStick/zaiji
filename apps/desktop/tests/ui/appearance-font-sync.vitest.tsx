@@ -157,6 +157,20 @@ describe('appearance-storage 与 appearance-store 像素字号迁移、持久化
     expect(getAppearanceSnapshot().fontSizePx).toBe(13);
     expect(document.documentElement.dataset.fontSize).toBe('13');
 
+    // 覆盖第 5 档极客等宽写入、冷启动存储往返、跨窗正向同步与非法值拦截
+    act(() => selectFontStyle('mono'));
+    expect(result.current.fontStyle).toBe('mono');
+    expect(document.documentElement.dataset.fontStyle).toBe('mono');
+    expect(readAppearanceFromStorage().fontStyle).toBe('mono');
+    act(() => syncAppearanceFromStorage());
+    expect(getAppearanceSnapshot().fontStyle).toBe('mono');
+    act(() => tauriEvent.trigger({ fontStyle: 'invalid-font-mode' }));
+    expect(getAppearanceSnapshot().fontStyle).toBe('mono');
+    act(() => tauriEvent.trigger({ fontStyle: 'serif' }));
+    expect(getAppearanceSnapshot().fontStyle).toBe('serif');
+    act(() => tauriEvent.trigger({ fontStyle: 'mono' }));
+    expect(getAppearanceSnapshot().fontStyle).toBe('mono');
+
     // 模拟跨窗口 storage 事件同步
     localStorage.setItem(
       APPEARANCE_STORAGE_KEY,

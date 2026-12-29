@@ -42,7 +42,7 @@ export interface AppearanceState {
   readonly neutralSurface: NeutralSurfacePreference;
   readonly density: DensityMode;
   readonly radius: RadiusMode;
-  /** 全局字体种类（modern / onmyoji / serif / rounded）。 */
+  /** 全局字体种类（modern / onmyoji / serif / rounded / mono）。 */
   readonly fontStyle: FontStyleMode;
   /** 全局正文字号像素值（12–20px，默认 14px）。 */
   readonly fontSizePx: number;

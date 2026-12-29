@@ -1,4 +1,4 @@
-/** @file 独立桌宠透明窗口入口：首行锁定 @zaiji/ui 令牌与层叠顺序、接入阴阳师字风映射并保持画布背景透明。 */
+/** @file 独立桌宠透明窗口入口：首行锁定 @zaiji/ui 令牌与层叠顺序、接入五档开源字风映射并保持画布背景透明。 */
 import '@zaiji/ui/styles/tokens-foundation.css';
 import '@zaiji/ui/styles/fonts-onmyoji.css';
 import '@zaiji/ui/styles/base-reset.css';

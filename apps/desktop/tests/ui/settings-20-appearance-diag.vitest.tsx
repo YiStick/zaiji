@@ -95,10 +95,14 @@ describe('5 大通用设置分区：精简外观、像素字号与数据诊断',
     fireEvent.click(screen.getByRole('radio', { name: '温润' }));
     expect(getAppearanceSnapshot().radius).toBe('soft');
 
-    // 分区 4：字体种类与像素字号（快捷胶囊 + 滑块 + 实时预览）
-    fireEvent.click(screen.getByRole('radio', { name: '阴阳师原风' }));
+    // 分区 4：字体种类（5 档开源字风）与像素字号（快捷胶囊 + 滑块 + 实时预览）
+    fireEvent.click(screen.getByRole('radio', { name: '和风楷韵' }));
     expect(getAppearanceSnapshot().fontStyle).toBe('onmyoji');
     expect(document.documentElement.dataset.fontStyle).toBe('onmyoji');
+
+    fireEvent.click(screen.getByRole('radio', { name: '极客等宽' }));
+    expect(getAppearanceSnapshot().fontStyle).toBe('mono');
+    expect(document.documentElement.dataset.fontStyle).toBe('mono');
 
     fireEvent.click(screen.getByRole('button', { name: '16px' }));
     expect(getAppearanceSnapshot().fontSizePx).toBe(16);

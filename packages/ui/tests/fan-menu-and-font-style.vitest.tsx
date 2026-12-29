@@ -1,4 +1,4 @@
-/** @file 验证 @zaiji/ui 扇形菜单 FanMenu 几何避障、子扇面键盘交互与阴阳师字体令牌。 */
+/** @file 验证 @zaiji/ui 扇形菜单 FanMenu 几何避障、子扇面键盘交互与五档开源字风挂载。 */
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -12,16 +12,20 @@ import {
   resolveAdaptiveFanArc,
 } from "../src/index.ts";
 
-describe("@zaiji/ui FanMenu 与阴阳师字体模式全分支核验", () => {
-  it("4 档字风令牌与 applyAppearanceToElement fontStyle 挂载正确", () => {
-    expect(FONT_FAMILY_TOKENS.game).toContain("ZaijiOnmyojiUI");
-    expect(FONT_FAMILY_TOKENS.game).toContain("FZBeiWeiKaiShu-S19");
-    expect(FONT_FAMILY_TOKENS.rarity).toContain("ZaijiOnmyojiDisplay");
+describe("@zaiji/ui FanMenu 与五档开源字风模式全分支核验", () => {
+  it("5 档开源字风令牌与 applyAppearanceToElement fontStyle 挂载正确", () => {
+    expect(FONT_FAMILY_TOKENS.numeric).toContain("ZaijiInterNum");
+    expect(FONT_FAMILY_TOKENS.game).toContain("ZaijiWenKai");
+    expect(FONT_FAMILY_TOKENS.rarity).toContain("ZaijiBrush");
+    expect(FONT_FAMILY_TOKENS.serif).toContain("ZaijiFangsong");
+    expect(FONT_FAMILY_TOKENS.rounded).toContain("ZaijiMarker");
+    expect(FONT_FAMILY_TOKENS.mono).toContain("ZaijiMonoNum");
     expect(FONT_STYLE_MODES.map((m) => m.id)).toEqual([
       "modern",
       "onmyoji",
       "serif",
       "rounded",
+      "mono",
     ]);
 
     const host = document.createElement("div");
@@ -29,6 +33,8 @@ describe("@zaiji/ui FanMenu 与阴阳师字体模式全分支核验", () => {
     expect(host.dataset.fontStyle).toBe("modern");
     applyAppearanceToElement(host, { style: "obsidian", fontStyle: "onmyoji" });
     expect(host.dataset.fontStyle).toBe("onmyoji");
+    applyAppearanceToElement(host, { style: "obsidian", fontStyle: "mono" });
+    expect(host.dataset.fontStyle).toBe("mono");
   });
 
   it("describeAnnularSector、八向自适应张角与 computeFanLayout 边界完备", () => {

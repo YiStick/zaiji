@@ -1,4 +1,4 @@
-/** @file 分区 4：字体设置卡片（4 档字体种类 + 12px–20px 具体像素字号滑块与实时预览）。 */
+/** @file 分区 4：字体设置卡片（5 档 SIL OFL 1.1 开源字体风格 + 12px–20px 具体像素字号滑块与实时预览）。 */
 import type { FontStyleMode } from '@zaiji/ui';
 import {
   Badge,
@@ -20,7 +20,7 @@ import {
 import './settings-panel.css';
 
 /**
- * 渲染分区 4「字体设置」：4 档字体风格切换、12px–20px 快捷像素胶囊 + 滑块微调与实时预览。
+ * 渲染分区 4「字体设置」：5 档开源字体风格切换、12px–20px 快捷像素胶囊 + 滑块微调与实时预览。
  * @returns 字体设置分区卡片。
  */
 export function TypographySettingsCard() {
@@ -96,9 +96,12 @@ export function TypographySettingsCard() {
             className="settings-font-preview-sample"
             style={{ fontSize: `${appearance.fontSizePx}px` }}
           >
-            当前字号实时预览：晴明庭院日常清单与御魂属性 123456
+            当前字号实时预览：晴明庭院日常清单与御魂属性{' '}
+            <span className="z-num">158.42 / 285%</span> · SP / SSR / 素材
           </span>
-          <Badge tone="neutral">{appearance.fontSizePx}px</Badge>
+          <Badge tone="neutral">
+            {activeStyleMeta.name} · {appearance.fontSizePx}px
+          </Badge>
         </Card>
       </div>
     </section>

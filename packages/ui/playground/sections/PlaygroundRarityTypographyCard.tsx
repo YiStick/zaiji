@@ -25,7 +25,7 @@ export function PlaygroundRarityTypographyCard({
         </strong>
         <div style={{ fontSize: 11, color: "var(--z-text-2)", marginTop: 2 }}>
           由客户端 pickcard / ghost_common 原版纹章逐行实测：上深饱和 → 下亮高光
-          + 四向深墨描边，直载田氏颜体与方正北魏楷书
+          + 四向深墨描边，搭配 SIL OFL 1.1 开源马善政毛笔楷书与霞鹜文楷 Screen
         </div>
       </div>
 

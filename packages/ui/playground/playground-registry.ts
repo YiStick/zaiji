@@ -25,10 +25,10 @@ export const PLAYGROUND_SEARCH_ITEMS: readonly (CommandSearchItem & {
     id: "route-typography",
     title: "字体与排版阶梯 (/foundations/typography)",
     subtitle:
-      "客户端原版方正北魏楷书 uifont.ttf + 田氏颜体 uifont2.ttf 与 12 级字阶",
+      "5 档 SIL OFL 1.1 开源字风（霞鹜文楷 / 马善政 / 朱雀仿宋 / 霞鹜漫黑 / 等宽数字）与 12 级字阶",
     group: "设计基础",
     badge: "路由",
-    keywords: ["字体", "北魏楷书", "田氏颜体", "uifont"],
+    keywords: ["字体", "霞鹜文楷", "马善政", "朱雀仿宋", "霞鹜漫黑", "OFL"],
     routeId: "typography",
   },
   {

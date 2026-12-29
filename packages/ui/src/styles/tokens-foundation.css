@@ -3,31 +3,31 @@
 
 @layer tokens {
   :root {
-    --z-font-sans:
+    --z-font-sans-base:
       "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI",
       "Microsoft YaHei", system-ui, sans-serif;
+    --z-font-sans: var(--z-font-sans-base);
     --z-font-numeric:
       "ZaijiInterNum", "Inter", "Segoe UI Variable Display", "SF Pro Display",
       var(--z-font-sans);
     --z-font-display:
-      "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun",
-      serif;
+      "ZaijiFangsong", "Source Han Serif SC", "Noto Serif SC", "Songti SC",
+      "STSong", "SimSun", serif;
     --z-font-serif:
-      "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun",
-      serif;
+      "ZaijiFangsong", "Source Han Serif SC", "Noto Serif SC", "Songti SC",
+      "STSong", "SimSun", serif;
     --z-font-game:
-      "ZaijiOnmyojiUI", "FZBeiWeiKaiShu-S19", "方正北魏楷书_GBK",
-      "ZaijiOnmyojiDisplay", "Tianshi-Yanti", "田氏颜体大字库", "STKaiti",
-      "华文楷体", "FZLiBian-S02S", "Noto Serif SC", serif;
+      "ZaijiWenKai", "ZaijiBrush", "STKaiti", "华文楷体", "KaiTi",
+      "Noto Serif SC", serif;
     --z-font-rarity:
-      "ZaijiOnmyojiDisplay", "Tianshi-Yanti", "田氏颜体大字库",
-      "ZaijiOnmyojiUI", "FZBeiWeiKaiShu-S19", "方正北魏楷书_GBK", "Cinzel",
-      "Georgia", serif;
+      "ZaijiBrush", "ZaijiWenKai", "STKaiti", "华文楷体", "Cinzel", "Georgia",
+      serif;
     --z-font-mono:
-      "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", "Consolas", monospace;
+      "ZaijiMonoNum", "JetBrains Mono", "Cascadia Mono", "SFMono-Regular",
+      "Consolas", var(--z-font-sans-base), monospace;
     --z-font-rounded:
-      "FZZhunYuan-M02S", "YouYuan", "Hiragino Maru Gothic ProN", "PingFang SC",
-      var(--z-font-sans);
+      "ZaijiMarker", "YouYuan", "Hiragino Maru Gothic ProN", "PingFang SC",
+      var(--z-font-sans-base);
     --z-font-scale: 1;
     --z-font-size-px: 14px;
     --z-type-kpi: 1.75rem;

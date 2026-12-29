@@ -1,4 +1,4 @@
-/** @file 验证侧边导航专用按钮原语 NavItemButton、NavMenu 与 4 档字风/字号缩放偏好挂载。 */
+/** @file 验证侧边导航专用按钮原语 NavItemButton、NavMenu 与 5 档开源字风/字号缩放偏好挂载。 */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -121,13 +121,14 @@ describe("@zaiji/ui NavItemButton、NavMenu 与字风/字号缩放核验", () =>
     expect(onSelect).toHaveBeenCalledWith("realm-card");
   });
 
-  it("4 档字风与 4 档字号缩放预设、类型守卫及 applyAppearanceToElement DOM 注入完整生效", () => {
-    expect(FONT_FAMILY_TOKENS.serif).toContain("Source Han Serif SC");
+  it("5 档开源字风与 4 档字号缩放预设、类型守卫及 applyAppearanceToElement DOM 注入完整生效", () => {
+    expect(FONT_FAMILY_TOKENS.serif).toContain("ZaijiFangsong");
     expect(FONT_STYLE_MODES.map((m) => m.id)).toEqual([
       "modern",
       "onmyoji",
       "serif",
       "rounded",
+      "mono",
     ]);
     expect(FONT_SCALE_PRESETS.map((s) => s.id)).toEqual([
       "sm",
@@ -136,9 +137,16 @@ describe("@zaiji/ui NavItemButton、NavMenu 与字风/字号缩放核验", () =>
       "xl",
     ]);
     expect(FONT_SCALE_FACTORS).toEqual({ sm: 0.92, md: 1, lg: 1.08, xl: 1.16 });
+    expect(isFontStyleMode("modern")).toBe(true);
+    expect(isFontStyleMode("onmyoji")).toBe(true);
     expect(isFontStyleMode("serif")).toBe(true);
     expect(isFontStyleMode("rounded")).toBe(true);
+    expect(isFontStyleMode("mono")).toBe(true);
     expect(isFontStyleMode("unknown")).toBe(false);
+    expect(isFontStyleMode("")).toBe(false);
+    expect(isFontStyleMode(null)).toBe(false);
+    expect(isFontStyleMode(undefined)).toBe(false);
+    expect(isFontStyleMode(123)).toBe(false);
     expect(isFontScaleMode("lg")).toBe(true);
     expect(isFontScaleMode("xl")).toBe(true);
     expect(isFontScaleMode("xxl")).toBe(false);
@@ -166,5 +174,14 @@ describe("@zaiji/ui NavItemButton、NavMenu 与字风/字号缩放核验", () =>
     expect(host.dataset.fontStyle).toBe("rounded");
     expect(host.dataset.fontScale).toBe("xl");
     expect(host.style.getPropertyValue("--z-font-scale")).toBe("1.16");
+
+    applyAppearanceToElement(host, {
+      style: "obsidian",
+      fontStyle: "mono",
+      fontScale: "sm",
+    });
+    expect(host.dataset.fontStyle).toBe("mono");
+    expect(host.dataset.fontScale).toBe("sm");
+    expect(host.style.getPropertyValue("--z-font-scale")).toBe("0.92");
   });
 });
