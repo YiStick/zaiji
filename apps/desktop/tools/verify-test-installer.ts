@@ -2,6 +2,8 @@
 import { deepStrictEqual, ok } from 'node:assert/strict';
 import { existsSync, lstatSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
+import { EXPECTED_PET_ASSETS, assertInstallerSizeBudgets } from './installer-size-budgets.ts';
+import { assertNsisLzmaScript } from './nsis-lzma-guard.ts';
 import { nsisPayloadSha256 } from './nsis-payload.ts';
 import { peImports, sha256, verifyUpdaterPublicKeyFile } from './pe-imports.ts';
 import { readTestInstallerPaths } from './test-installer-paths.ts';
@@ -112,34 +114,16 @@ ok(
   bootstrapperData.subarray(0, 2).toString() === 'MZ' && bootstrapperData.length > 100_000,
   '内嵌 WebView2 引导程序不是有效的 Windows PE 可执行文件',
 );
+assertNsisLzmaScript(script);
 
-/** expectedReaders 为允许携带的读取组件；expectedPetAssets 为内置默认桌崽模型运行期资源。 */
+/** expectedReaders 为允许携带的读取组件；内置桌崽白名单由 installer-size-budgets 统一维护。 */
 const expectedReaders = [
   'readers/zaiji-live-launcher.exe',
   'readers/zaiji_identity_agent_v1.dll',
   'readers/zaiji_live_agent_v1.dll',
   'readers/zaiji_location_agent_v1.dll',
 ];
-const expectedPetAssets = [
-  'pet-models/shiranui/animations.json',
-  'pet-models/shiranui/backdrop/flow-mask.png',
-  'pet-models/shiranui/backdrop/flow-noise-a.png',
-  'pet-models/shiranui/backdrop/flow-noise-b.png',
-  'pet-models/shiranui/backdrop/lantern-sprites.png',
-  'pet-models/shiranui/backdrop/lantern.glb',
-  'pet-models/shiranui/backdrop/lantern.png',
-  'pet-models/shiranui/backdrop/light-streak.png',
-  'pet-models/shiranui/backdrop/light.png',
-  'pet-models/shiranui/backdrop/moon.png',
-  'pet-models/shiranui/backdrop/ripple.png',
-  'pet-models/shiranui/backdrop/water-flow.glb',
-  'pet-models/shiranui/butterfly/book2-butterfly.glb',
-  'pet-models/shiranui/butterfly/book2-butterfly.png',
-  'pet-models/shiranui/shiranui.glb',
-  'pet-models/shiranui/texture-0.png',
-  'pet-models/shiranui/texture-1.png',
-];
-const expected = [...expectedReaders, ...expectedPetAssets];
+const expected = [...expectedReaders, ...EXPECTED_PET_ASSETS];
 const resources = [...script.matchAll(/^\s*File \/a "\/oname=([^"]+)" "([^"]+)"/gm)].map(
   (match) => ({ name: match[1].replaceAll('\\', '/'), source: resolve(match[2]) }),
 );
@@ -175,8 +159,15 @@ const records = [{ name: basename(main), source: main }, ...resources].map((item
 const packageData = readFileSync(installer);
 ok(packageData.subarray(0, 2).toString() === 'MZ', '安装程序头部无效');
 ok(statSync(installer).size > 1_000_000, '安装程序大小异常');
+const sizeBudget = assertInstallerSizeBudgets({
+  installerBytes: packageData.length,
+  mainBinaryName: basename(main),
+  components: records,
+});
 const verified = [
   'nsis-input-allowlist',
+  'nsis-lzma-compression',
+  'installer-size-budgets',
   'x64-components',
   'no-extra-vc-runtime',
   'bundled-default-pet-model',
@@ -189,6 +180,7 @@ const record = {
   build: isRelease ? (version.includes('-') ? 'prerelease' : 'release') : 'release-test',
   signed: false,
   installer: { name: basename(installer), bytes: packageData.length, sha256: sha256(packageData) },
+  sizeBudget,
   components: records,
   verified,
   fullInstallTested: false,
