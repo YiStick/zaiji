@@ -102,6 +102,7 @@ it('动态动画、HTML 图标、模型实际外部贴图和许可保留，原�
     project.put('public/assets/pets/model/exported.png', png);
     project.put('public/assets/hunlings/1-shiny-transparent.webp', 'animation fixture');
     project.put('public/third-party/fengmo/LICENSE.txt', 'license fixture');
+    project.put('public/third-party/fonts/inter/LICENSE.txt', 'ofl font license fixture');
     project.put('public/assets/pets/model/source.json', '{}');
     /** report 的必要文件与未发布项互不混淆。 */
     const report = await prepareImagePublication(project);
@@ -111,6 +112,7 @@ it('动态动画、HTML 图标、模型实际外部贴图和许可保留，原�
       'assets/pets/model/actual.png',
       'assets/hunlings/1-shiny-transparent.webp',
       'third-party/fengmo/LICENSE.txt',
+      'third-party/fonts/inter/LICENSE.txt',
     ])
       expect(existsSync(join(project.output, file))).toBe(true);
     expect(readFileSync(join(project.output, 'assets/pets/model/actual.png')).equals(png)).toBe(

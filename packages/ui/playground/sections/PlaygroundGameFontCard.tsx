@@ -1,8 +1,8 @@
-/** @file 阴阳师游戏客户端字体风格（中英双语混排与品级纹章字栈）检视卡。 */
+/** @file 开源和风楷韵与品级书法纹章字栈（SIL OFL 1.1 WOFF2 子集）检视卡。 */
 import { RarityBadge } from "@zaiji/game-assets";
 import { Badge, Card, FONT_FAMILY_TOKENS, SplitPane } from "@zaiji/ui";
 
-/** 渲染阴阳师客户端中英古风字栈与品级纹章字形实景对比卡。 */
+/** 渲染 SIL OFL 1.1 开源和风楷韵与品级书法纹章字栈实景对比卡。 */
 export function PlaygroundGameFontCard() {
   return (
     <Card style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -15,10 +15,9 @@ export function PlaygroundGameFontCard() {
         }}
       >
         <strong>
-          5. 阴阳师游戏客户端原版双字体（uifont.ttf 北魏楷书 + uifont2.ttf
-          田氏颜体）
+          5. 开源和风楷韵与书法纹章字栈（霞鹜文楷 Screen + 马善政毛笔楷书）
         </strong>
-        <Badge tone="brand">客户端原版 TTF 直载</Badge>
+        <Badge tone="brand">SIL OFL 1.1 WOFF2 子集</Badge>
       </div>
 
       <SplitPane
@@ -42,9 +41,9 @@ export function PlaygroundGameFontCard() {
               春樱夏荷，秋枫冬雪 · Shiranui &amp; Seimei Courtyard Chronicles
             </div>
             <div style={{ fontSize: 12, color: "var(--z-text-3)" }}>
-              直接内置客户端主 UI 字体「方正北魏楷书_GBK
-              (font/uifont.ttf)」与标题礼仪书法体「田氏颜体大字库
-              (font/uifont2.ttf)」；切换顶部「阴阳师原风」可全站应用。
+              内置 SIL OFL 1.1 开源 WOFF2 子集字库：正文「霞鹜文楷 Screen」与
+              品级书法「马善政毛笔楷书」，同时提供「朱雀仿宋」「霞鹜漫黑」与
+              「极客等宽」五档字风即时切换。
             </div>
           </div>
         }

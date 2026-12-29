@@ -1,17 +1,49 @@
-/* @zaiji/ui 阴阳师客户端原版双字体（方正北魏楷书 uifont.ttf + 田氏颜体 uifont2.ttf）注册。 */
+/* @zaiji/ui 五档开源字风 WOFF2 子集注册（全部基于 SIL OFL 1.1 上游字体，遵循第 3 条保留名规范）。 */
 @layer tokens {
   @font-face {
-    font-family: "ZaijiOnmyojiUI";
-    src: url("../../assets/fonts/uifont.ttf") format("truetype");
+    font-family: "ZaijiInterNum";
+    src: url("../../assets/fonts/inter-num.woff2") format("woff2");
     font-weight: 400 700;
     font-style: normal;
     font-display: swap;
   }
 
   @font-face {
-    font-family: "ZaijiOnmyojiDisplay";
-    src: url("../../assets/fonts/uifont2.ttf") format("truetype");
+    font-family: "ZaijiMonoNum";
+    src: url("../../assets/fonts/jetbrains-mono.woff2") format("woff2");
     font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "ZaijiWenKai";
+    src: url("../../assets/fonts/wenkai-screen.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "ZaijiBrush";
+    src: url("../../assets/fonts/mashanzheng-brush.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "ZaijiFangsong";
+    src: url("../../assets/fonts/zhuque-fangsong.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "ZaijiMarker";
+    src: url("../../assets/fonts/marker-gothic.woff2") format("woff2");
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
   }

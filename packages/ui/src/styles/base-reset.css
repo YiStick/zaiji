@@ -66,6 +66,11 @@
     --z-font-sans: var(--z-font-rounded);
   }
 
+  .zaiji-root[data-font-style="mono"] {
+    --z-font-sans: var(--z-font-mono);
+    --z-font-numeric: var(--z-font-mono);
+  }
+
   .z-font-game {
     font-family: var(--z-font-game);
     letter-spacing: 0.02em;

@@ -1,7 +1,7 @@
-/** @file 全局字体种类（4 档）与字体大小缩放（4 档）偏好预设及类型守卫。 */
+/** @file 全局字体种类（5 档 SIL OFL 1.1 开源字风）与字体大小缩放（4 档）偏好预设及类型守卫。 */
 
-/** 全局排版字风模式：现代无衬线 / 阴阳师原风 / 平安雅宋 / 柔和圆体。 */
-export type FontStyleMode = "modern" | "onmyoji" | "serif" | "rounded";
+/** 全局排版字风模式：现代无衬线 / 和风楷韵 / 平安雅宋 / 柔和圆体 / 极客等宽。 */
+export type FontStyleMode = "modern" | "onmyoji" | "serif" | "rounded" | "mono";
 
 /** 单个字风模式元数据。 */
 export interface FontStylePreset {
@@ -13,28 +13,37 @@ export interface FontStylePreset {
   readonly summary: string;
 }
 
-/** 可切换的 4 档字风模式说明列表。 */
+/** 可切换的 5 档开源字风模式说明列表（全部遵循 SIL OFL 1.1 协议，保留历史枚举 ID 兼容存量配置）。 */
 export const FONT_STYLE_MODES: readonly FontStylePreset[] = [
   {
     id: "modern",
     name: "现代无衬线",
-    summary: "HarmonyOS / 雅黑无衬线 + 等宽数字，高频测算清晰利落",
+    summary:
+      "系统无衬线 + Inter 开源等宽数字，推荐搭配「现代科技 / 极简暗色」高频测算",
   },
   {
     id: "onmyoji",
-    name: "阴阳师原风",
+    name: "和风楷韵",
     summary:
-      "直载客户端原版方正北魏楷书 (uifont.ttf) + 田氏颜体 (uifont2.ttf)，原汁原味还原游戏字感",
+      "霞鹜文楷 Screen 正文 + 马善政毛笔楷书纹章（OFL 1.1），推荐搭配「平安京手账」",
   },
   {
     id: "serif",
     name: "平安雅宋",
-    summary: "思源宋体 / 传统宋韵衬线，书卷典雅适配和风手账长文阅读",
+    summary:
+      "朱雀仿宋开源书卷衬线（OFL 1.1），民国雕版韵味推荐搭配「平安京手账」长文阅读",
   },
   {
     id: "rounded",
     name: "柔和圆体",
-    summary: "方正准圆 / 幼圆温润字形，柔和轻快适配日常看板与桌崽陪伴",
+    summary:
+      "霞鹜漫黑开源手写圆体（OFL 1.1），活泼温润推荐搭配日常看板与桌崽陪伴",
+  },
+  {
+    id: "mono",
+    name: "极客等宽",
+    summary:
+      "JetBrains Mono 开源等宽拉丁数字 + 系统无衬线（OFL 1.1），推荐搭配「极简暗色」御魂数据",
   },
 ] as const;
 
@@ -172,7 +181,8 @@ export function isFontStyleMode(val: unknown): val is FontStyleMode {
     val === "modern" ||
     val === "onmyoji" ||
     val === "serif" ||
-    val === "rounded"
+    val === "rounded" ||
+    val === "mono"
   );
 }
 
