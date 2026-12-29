@@ -1,4 +1,4 @@
-/** @file 列出使用公共图片组件的静态资源家族，以及经过显示尺寸核对的缩略图边界。 */
+/** @file 列出使用公共图片组件的静态资源家族，以及经过显示尺寸核对的高 DPI 缩略图边界。 */
 import type { ImageBounds } from './image-types.ts';
 
 /** 家族内全部类型均离线发布，不依据当前账号持有量删图片。 */
@@ -30,10 +30,19 @@ export function isPublishedImage(file: string): boolean {
   );
 }
 
-/** 返回已核对卡片所需的三倍物理尺寸。@param file public 相对路径。@returns 缩略图边界或空值。 */
+/**
+ * 返回已核对组件显示尺寸的高 DPI 物理像素上限（不放大原图）；皮肤/庭院/战斗等大图保留原始分辨率。
+ * @param file public 相对路径。
+ * @returns 缩略图边界或空值。
+ */
 export function imageThumbnailBounds(file: string): ImageBounds | undefined {
-  // 仅头像框仍使用 62×84 CSS 小图；庭院、战斗主题和皮肤都有大图，保留原始分辨率。
-  return /^assets\/cosmetics\/frame-[^/]+\.png$/.test(file)
-    ? { width: 186, height: 252 }
-    : undefined;
+  // 头像框卡片显示框为 62×84 CSS（3× = 186×252）。
+  if (/^assets\/cosmetics\/frame-[^/]+\.png$/.test(file)) return { width: 186, height: 252 };
+  // 成就徽章图标框为 64×80 CSS（3× = 192×240）。
+  if (/^assets\/badges\/[^/]+\.png$/.test(file)) return { width: 192, height: 240 };
+  // 契灵（最大 240px CSS、同位动图 384²）与阴阳师角色（最大 210px CSS）按 512×512（2×+ 高 DPI）约束。
+  if (/^assets\/(?:hunlings|roles)\/[^/]+\.png$/.test(file)) return { width: 512, height: 512 };
+  // 桌宠肖像在 3D 降级态最大约 383×323 CSS，按 768×768 覆盖 200% DPI 避免放大发糊。
+  if (/^assets\/pets\/[^/]+\.png$/.test(file)) return { width: 768, height: 768 };
+  return undefined;
 }

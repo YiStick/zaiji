@@ -8,7 +8,7 @@ import sharp from 'sharp';
 
 /** 生成确定性像素图。@param width 宽度。@param height 高度。@param profile 是否嵌入 ICC。@returns 真正可解码的 PNG。 */
 export async function imageFixture(width = 24, height = 24, profile = false): Promise<Buffer> {
-  /** pixels 包含零透明度下非零颜色及半透明边缘，用于核对 exact 编码。 */
+  /** pixels 包含零透明度下非零颜色及半透明边缘，用于核对视觉无损（alpha>0 逐字节一致、alpha=0 归一化）。 */
   const pixels = Buffer.alloc(width * height * 4);
   for (let offset = 0; offset < pixels.length; offset += 4) {
     pixels[offset] = (offset * 7 + 31) % 256;

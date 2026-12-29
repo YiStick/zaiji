@@ -1,11 +1,16 @@
-/** @file 核对发布图片的实际字节、全部 RGBA、颜色配置、保留依赖与离线类别分片。 */
+/** @file 核对发布图片的实际字节、全部可见 RGBA（alpha>0）、颜色配置、保留依赖与离线类别分片。 */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
 import { assetHash } from './asset-files.ts';
 import { mapAssetWork } from './asset-work.ts';
-import { imagePixels } from './image-codec.ts';
+import {
+  imagePixels,
+  normalizeVisibleRgba,
+  rawVisibleRgba,
+  resizeToThumbnailPng,
+} from './image-codec.ts';
 import { imageThumbnailBounds } from './image-policy.ts';
 import { readImagePublication } from './image-report.ts';
 import type { PublishedImageRecord } from './image-types.ts';
@@ -34,7 +39,8 @@ const rawChecks = await mapAssetWork([...publications], async ([file, records]) 
     sharp(published).metadata(),
   ]);
   const byteHash = assetHash(published);
-  const pixelHash = assetHash(actual.data);
+  const actualVisible = normalizeVisibleRgba(actual.data);
+  const pixelHash = assetHash(actualVisible);
   /** rawActual 仅在需要核对原始通道时解码。 */
   let rawActual: Buffer | undefined;
   let rawCount = 0;
@@ -51,13 +57,9 @@ const rawChecks = await mapAssetWork([...publications], async ([file, records]) 
     const bounds = imageThumbnailBounds(record.logical);
     if (record.resized) {
       assert(bounds, `未核实的图片被缩放：${record.logical}`);
-      expected = await sharp(original)
-        .keepIccProfile()
-        .resize({ ...bounds, fit: 'inside', withoutEnlargement: true, kernel: 'lanczos3' })
-        .png()
-        .toBuffer();
+      expected = await resizeToThumbnailPng(original, bounds);
     }
-    /** reference、sourceMetadata 用于逐字节比对 RGBA（含透明像素）及内嵌色彩配置。 */
+    /** reference、sourceMetadata 用于逐字节比对全部可见 RGBA（alpha>0）及内嵌色彩配置。 */
     const [reference, sourceMetadata] = await Promise.all([
       imagePixels(expected),
       sharp(original).metadata(),
@@ -65,21 +67,16 @@ const rawChecks = await mapAssetWork([...publications], async ([file, records]) 
     assert.equal(actual.info.width, record.width);
     assert.equal(actual.info.height, record.height);
     assert.equal(pixelHash, record.pixelHash);
-    assert(actual.data.equals(reference.data), `图片像素不一致：${record.logical}`);
+    assert(
+      actualVisible.equals(normalizeVisibleRgba(reference.data)),
+      `图片可见像素不一致：${record.logical}`,
+    );
     assert.deepEqual(icc, sourceMetadata.icc, `ICC 不一致：${record.logical}`);
     if (icc || record.resized) {
-      /** rawReference 忽略 ICC 后比对，避免色域裁切掩盖通道差异。 */
-      rawActual ??= await sharp(published, { ignoreIcc: true })
-        .toColourspace('srgb')
-        .ensureAlpha()
-        .raw()
-        .toBuffer();
-      const rawReference = await sharp(expected, { ignoreIcc: true })
-        .toColourspace('srgb')
-        .ensureAlpha()
-        .raw()
-        .toBuffer();
-      assert(rawActual.equals(rawReference), `原始 RGBA 不一致：${record.logical}`);
+      /** rawReference 忽略 ICC 后比对全部可见像素，避免色域裁切掩盖通道差异。 */
+      rawActual ??= await rawVisibleRgba(published);
+      const rawReference = await rawVisibleRgba(expected);
+      assert(rawActual.equals(rawReference), `原始可见 RGBA 不一致：${record.logical}`);
       rawCount += 1;
     }
     /** family、name 逐项核对地址映射。 */
