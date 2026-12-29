@@ -14,7 +14,7 @@ export interface EncodedImage {
   /** 发布高度。 */ height: number;
   /** 原始宽、高用于审计缩放范围。 */ sourceWidth: number;
   /** 原始高度。 */ sourceHeight: number;
-  /** 解码后 RGBA 像素哈希，包含透明像素的颜色。 */ pixelHash: string;
+  /** 解码后可见像素（alpha>0）视觉等价 RGBA 哈希。 */ pixelHash: string;
   /** 是否真正改变分辨率。 */ resized: boolean;
   /** 选择格式或保留原件的实际原因。 */ reason: string;
 }
@@ -30,7 +30,7 @@ export interface PublishedImageRecord {
   /** 发布像素尺寸。 */ width: number;
   /** 发布高度。 */ height: number;
   /** 发布文件及其解码像素校验值。 */ sha256: string;
-  /** 解码后的 RGBA 校验值。 */ pixelHash: string;
+  /** 解码后可见像素（alpha>0）视觉等价 RGBA 校验值。 */ pixelHash: string;
   /** 是否经过缩略图尺寸调整。 */ resized: boolean;
   /** 编码选择原因。 */ reason: string;
 }

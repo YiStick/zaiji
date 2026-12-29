@@ -25,7 +25,7 @@
 
 - `optimizedPublicAssets` 构建时使用 `.asset-cache/published/` 发布副本，开发仍读取原始 `public/`；界面使用相同逻辑 URL，生产由 `AssetImage` 映射到真实格式和内容地址。
 - `tools/png-metadata.ts` 仅移除合法 PNG 中关键字精确为 `XML:com.adobe.xmp` 的 `iTXt` 块。所有非 XMP 块、颜色信息、透明度、动画和尾部数据原样保留；格式或 CRC 异常时保留整个原文件。
-- `tools/image-codec.ts` 采用 WebP lossless／exact，核对像素与 ICC，特殊精度及颜色解释保留原件；缩略图策略与原尺寸无损编码分开记录。
+- `tools/image-codec.ts` 采用 WebP 视觉无损（`lossless` + `exact: false`，`q100/m5`），逐字节核对全部可见像素（`alpha>0`）与 ICC（含忽略 ICC 原始通道对照），特殊颜色解释及未缩略 16 位原图保留原件；缩略图策略与原尺寸无损编码分开记录。
 - `tools/image-publication.ts` 按运行引用、完整静态家族及 GLB 外部依赖生成发布清单，原稿和维护输出保留于开发目录。逻辑游戏编号不因内容重复而合并，映射按类别离线加载。
 - `tools/public-assets.ts` 保留元数据清理副本能力，与正式发布流程共用 `asset-files.ts` 的目录边界、文件枚举和原子缓存写入。
 - `.asset-cache/` 是可重新生成的构建输出，不提交；`.asset-cache/image-codec/` 按源内容、编码器及尺寸缓存结果，首次编码后重复构建复用。完整阶段统计与验收流程见 `docs/图片资源优化.md`。
