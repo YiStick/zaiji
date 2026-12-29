@@ -132,10 +132,13 @@ jobs:
       - name: 五大内部子包 95% 覆盖率检查
         run: pnpm --dir apps/desktop test:packages:coverage
 
-      - name: 前端生产构建与摇树检查（跳过全量图冷转码）
+      - name: 前端生产构建（跳过全量图冷转码）
         env:
           ZAIJI_CI_SKIP_IMAGE_ENCODE: '1'
         run: pnpm --dir apps/desktop build
+
+      - name: Tree Shaking 产物隔离与体积预算门禁
+        run: pnpm verify:treeshake
 
   desktop-coverage:
     name: 桌面端单测与覆盖率

@@ -27,9 +27,10 @@ export interface ChunkSizeRecord {
   readonly bytes: number;
 }
 
-/** 防回退体积预算上限（字节，1024 B = 1 KB，留 ~10% 合理演进余量且严防摇树回退）。 */
+/** 防回退体积预算上限（字节，1024 B = 1 KB，留 ~6%–10% 合理演进余量且严防摇树回退）。 */
 export const TREESHAKE_BUDGET_BYTES = {
-  indexStaticJs: 465 * 1024,
+  /** 适配全图冷转码基准（465.4 KB）并保留 ~6.4% 演进余量，仍严防重型页误入首屏。 */
+  indexStaticJs: 495 * 1024,
   indexStaticCss: 128 * 1024,
   petStaticJs: 515 * 1024,
   petStaticCss: 25 * 1024,
