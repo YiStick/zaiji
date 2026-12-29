@@ -73,19 +73,27 @@ export function auditConfigInvariants(
     'apps/desktop/src-tauri/tauri.test.conf.json',
   ]) {
     const confAbs = resolve(root, confRel);
-    if (!existsSync(confAbs)) continue;
+    if (!existsSync(confAbs)) {
+      violations.push({ file: confRel, reason: '缺少必需的 Tauri 配置文件。' });
+      continue;
+    }
     const raw = readJsonUnknown(confAbs);
-    const mode =
-      isRecord(raw) &&
-      isRecord(raw.bundle) &&
-      isRecord(raw.bundle.windows) &&
-      isRecord(raw.bundle.windows.webviewInstallMode)
-        ? raw.bundle.windows.webviewInstallMode.type
+    const win =
+      isRecord(raw) && isRecord(raw.bundle) && isRecord(raw.bundle.windows)
+        ? raw.bundle.windows
         : undefined;
+    const mode = win && isRecord(win.webviewInstallMode) ? win.webviewInstallMode.type : undefined;
     if (mode !== 'embedBootstrapper') {
       violations.push({
         file: confRel,
         reason: `bundle.windows.webviewInstallMode.type 必须为 embedBootstrapper（禁止退回不安全 NSISdl 在线下载），当前为 ${String(mode)}。`,
+      });
+    }
+    const compression = win && isRecord(win.nsis) ? win.nsis.compression : undefined;
+    if (compression !== 'lzma') {
+      violations.push({
+        file: confRel,
+        reason: `bundle.windows.nsis.compression 必须为 lzma（确保固实高压缩率），当前为 ${String(compression)}。`,
       });
     }
   }

@@ -68,7 +68,7 @@
         "installMode": "perMachine",
         "languages": ["SimpChinese"],
         "displayLanguageSelector": false,
-        "compression": "zlib"
+        "compression": "lzma"
       },
       "webviewInstallMode": {
         "type": "embedBootstrapper",

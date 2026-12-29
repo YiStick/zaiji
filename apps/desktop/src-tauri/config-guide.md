@@ -6,7 +6,7 @@
 - Cargo 中的工程名与库名（`zaiji-desktop` / `zaiji_desktop_lib`）是内部编译标识，不作为交付程序名称。
 - Windows 主程序和单元测试链接 `rlib`。桌面构建因此只生成一种 Rust 库，沿用现有发布优化参数。
 - 原生调试构建使用 Tauri CLI，使文件名覆盖配置与正式打包一致；不要仅手动改名某个生成文件。
-- `tauri.conf.json` 已内置正式发布所需的 Windows NSIS 参数（当前用户安装、简体中文、zlib 压缩与 WebView2 静默引导安装）；`tauri.test.conf.json` 覆盖测试版本号（当前为 `0.1.0-test.133`，每次打新测试包前递增）。同一份 `test.53` 输入的封装对照约为 46.4 秒（LZMA）和 4.5 秒（zlib），两种产物均约 139 MiB。
+- `tauri.conf.json` 已内置正式发布所需的 Windows NSIS 参数（`perMachine` 系统级安装、简体中文、`lzma` 固实压缩与 WebView2 静默内嵌引导器）；`tauri.test.conf.json` 覆盖测试版本号（每次打新测试包前递增）。`tools/verify-config-invariants.ts` 与 `tools/verify-test-installer.ts` 强制守护 `lzma` 固实压缩与安装包分项体积红线。
 - 测试包只保留在 `target/release/bundle/nsis/test.N/`。Tauri 生成后在同一 NSIS 输出树内重命名归档，不复制到 `artifacts` 或其他交付目录。
 - `tools/build-test-installer.ps1` 统一构建、归档及验收，并行检查前端产物与实际解包内容。`build.log` 和同名哈希清单跟随版本目录。已有同版本安装包时拒绝覆盖。
 - 打包脚本先运行 `pnpm check:prebuild` 完成全部检查，原生检查复用 `target/package-native-check/` 来避开开发目录的资源文件锁。Tauri 的 `beforeBuildCommand` 随后生成前端生产产物。独立 `pnpm check` 仍包含检查和生产构建。
